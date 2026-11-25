@@ -1,0 +1,777 @@
+# Research log
+
+Record substantive attempts and checked outcomes here. The mathematical
+roadmap is [proof-plan.md](proof-plan.md); current dependencies and statuses are
+in [proof-blueprint.md](proof-blueprint.md). Operational instructions and
+source adaptations are in [proof-workflow.md](proof-workflow.md).
+
+## 2026-11-24 — Meta-plan execution and bounded interval pilot
+
+### Authorization and baseline
+
+The user authorized execution of [meta-proof-plan.md](meta-proof-plan.md) and
+one smallest useful unfinished milestone supporting the proof plan. They
+excluded paid external services, sub-agents, and an indefinite π proof attempt.
+Selected and announced endpoint: Step 2's explicit interval-hitting reduction,
+including a general equivalence and a conditional π specialization. The
+suggested implementation-order row also mentions a margin transfer theorem;
+that separate Step 4 result was deliberately left for another bounded task.
+
+Initial checkout: `feature/attempt-02`, HEAD
+`990cd1316c678517419c2981a08ad9794f78ffe9`. The proof plan's older
+`feature/attempt-01` commit is a historical planning baseline, not this run's
+checkout. Read `AGENTS.md`, the formulation, dependency/trust policy,
+consolidated review, follow-up, proof plan, and current Lean source/audit before
+implementation. Formulation milestones A–C were complete; there were fifteen
+audited theorems and no `OrbitCriteria.lean`.
+
+Initial unrelated work: modified `docs/.obsidian/workspace.json`, untracked
+`docs/.obsidian/hotkeys.json`, and untracked `docs/notes/`. Left untouched.
+No dependencies, toolchain pins, existing mathematical definitions, or prior
+proofs were changed.
+
+With `export PATH="$HOME/.elan/bin:$PATH"`:
+
+| Command/inspection | Actual baseline result |
+| --- | --- |
+| `command -v lake lean rg` | Existing executables found; no installation required. |
+| `lake --version` | Lake `5.0.0-src+0b77e12`, Lean `4.37.0-rc1`. |
+| `lean --version` | Lean `4.37.0-rc1`, `arm64-apple-darwin24.6.0`, commit `0b77e12952ad39077d80d8bd6b66d601f225c321`. |
+| `lake build` | Passed: 6653 jobs, no warnings. |
+| `lake env lean Test.lean` | Passed silently: fifteen theorem type/axiom guards and two expanded-definition checks. |
+| `git diff --check` | Passed. |
+| Available tool catalog | No Lean LSP/MCP tools exposed. Shell fallback used throughout; optional compatibility not tested. |
+
+### Source inspection and adaptation
+
+Read original method sections in arXiv `2602.24273v1`, `2610.17331v1`,
+`2606.06468v1`, and `2602.10177v2`, plus Goedel-Architect's README,
+lean4-skills' `SKILL.md`, and lean-lsp-mcp's README. Exact links, inspected
+repository revisions, adoption decisions, and omissions are recorded in
+[the adaptation table](proof-workflow.md#source-adaptations).
+
+The useful components were local search, real compiler feedback, explicit
+dependency records, and separate criticism of a proposed argument. No source
+framework was installed or run. No benchmark was reproduced. The review was
+performed sequentially in this session, not by an independent agent.
+
+### Specify, search, and sketch
+
+For `x ≥ 0`, prove exactly
+
+```text
+IsDisjunctive 16 x ↔
+  ∀ k m : ℕ, m < 16^k → ∃ n : ℕ,
+    fract(16^n*x) ∈ [m/16^k, (m+1)/16^k).
+```
+
+Then specialize the reverse direction to `Real.pi`, leaving the displayed
+interval-hitting property as an explicit parameter. This needs no new
+π-specific fact beyond the already available positivity theorem.
+
+Project search with
+`rg -n 'blockValue_lt|exists_blockValue_eq|block_iff_mem_interval' PiDisjunctivity`
+located the full required API. Searching pinned Mathlib for
+`disjunctiv|hexadecimalOrbit|block_iff_mem_interval` returned no matches (exit 1),
+consistent with these being project-specific declarations. It was not a claim
+to exhaust all related library mathematics. `#check` in the scratch file
+confirmed the three exact signatures.
+
+Forward sketch: given a cell value `m < 16^k`, obtain a length-`k` word from
+`exists_blockValue_eq`, use disjunctivity once for that word, and apply
+`block_iff_mem_interval`. Reverse sketch: for a given word, its value is below
+`16^k` by `blockValue_lt`; the assumed visit and the reverse correspondence
+give every digit at a single position `n`.
+
+### Separate statement and argument criticism
+
+Reviewed the displayed statement, short argument, and prerequisite signatures
+as a distinct pass before formalization; checked the final proof again after
+compilation. No fresh context or independent review is claimed.
+
+- Natural `k,m,n` include zero and make the lower index bounds implicit.
+  At `k = 0`, `m < 1` forces `m = 0`, so the cell is `[0,1)` and the word is
+  empty. Existing range and correspondence proofs include this case.
+- `k` remains independent of `m`: `00A` uses `k = 3, m = 10`, not the one-digit
+  interval for `A`. All words retain their length and digit bounds.
+- `Set.Ico` includes the left boundary and excludes the right boundary. The
+  final cell has upper endpoint 1, which a fractional part never attains.
+- `∀ k m, ∃ n` lets the position depend on the entire word. The reverse proof
+  uses that same `n` for every `i : Fin k`; it does not choose positions per digit.
+- Nonnegativity is retained for the `Nat.floor` digit interpretation; π uses
+  `Real.pi_pos.le`. There is no extension to arbitrary signed inputs.
+- Neither direction creates independent visitation evidence. The forward
+  direction assumes disjunctivity and must not be used circularly to supply the
+  π wrapper's premise. No normality, almost-everywhere theorem, finite digit
+  experiment, BBP identity, or approximation estimate enters this proof.
+
+No mathematical gap or counterexample was found in the reduction. The missing
+unconditional π interval-hitting claim is exactly the original conjecture in
+another form, as the checked equivalence makes explicit.
+
+### Formalization and feedback
+
+`lake env lean /tmp/pi-disjunctivity-interval-pilot.lean` passed on the first
+candidate. It used the two project imports now in `OrbitCriteria.lean`, the
+three `#check` commands, the complete proofs, `trace_state` before closing the
+reverse implication, and unguarded `#print axioms` for the two additions.
+The actual goal after obtaining the cell visit was:
+
+```text
+hn : fract(16^n*x) ∈ Ico (blockValue k s / 16^k) ((blockValue k s + 1) / 16^k)
+⊢ ∃ n, ∀ i : Fin k, baseDigit 16 x (n + i.val) = (s i).val
+```
+
+This is a readable transcription; Lean's printed context additionally included
+`x`, `hx`, the universal hitting hypothesis, `k`, `s`, and `n`, with casts.
+The final line applies the existing correspondence at that `n`.
+Both actual axiom lists were exactly `[propext, Classical.choice, Quot.sound]`.
+No failed tactic repairs, resource-limit failures, or mathematical route changes
+were needed; none are invented as evidence of iteration.
+
+Production proofs are in [OrbitCriteria.lean](../PiDisjunctivity/OrbitCriteria.lean):
+`isDisjunctive_iff_hitsHexadecimalIntervals` and
+`piHexadecimalDisjunctivity_of_hitsHexadecimalIntervals`. The root exports the
+module. `Test.lean` adds both explicit type checks and exact axiom guards while
+retaining the earlier checks. The temporary diagnostics are absent from the
+production module. Each proof step uses one of the three searched prerequisites
+or π positivity; no extra supporting API was needed.
+
+### Final validation and outcome
+
+| Command/inspection | Result |
+| --- | --- |
+| `lake env lean PiDisjunctivity/OrbitCriteria.lean` | Passed silently. |
+| `lake build` | Passed: 6655 jobs, no build or linter warnings. Builds the new module and root export. |
+| `lake env lean Test.lean` | Passed silently: seventeen theorem-type/axiom checks plus the two original expanded-definition checks. |
+| Scratch `#print axioms` for both new declarations | Each reports exactly `propext`, `Classical.choice`, `Quot.sound`; these observed lists are guarded in the integrated audit. |
+| Byte comparison with `git show HEAD:<path>` | Every pre-existing Lean module is unchanged. Root and `Test.lean` have insertions only; all old proof, example, type-check, and guard lines are retained. |
+| Dependency/configuration inspection | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, and CI are byte-identical to HEAD. One direct Mathlib dependency, locked to `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`; no new imports outside Mathlib/project modules. |
+| Project source scan | No placeholder proofs, new axiom declarations, `native_decide`, or unsafe shortcuts. Seventeen exact axiom guards counted. |
+| Documentation review | Local link targets and heading anchors in task-edited Markdown checked by a temporary Python inspection; status counts reconciled in the roadmap, formulation status, trust document, and README. |
+| `git diff --check` | Passed. |
+
+The preservation/import/link inspection used standard Python library code in
+the shell, not an installed tool or a new project dependency. No remote CI,
+clean-environment rebuild, or independent audit of all imported Mathlib
+artifacts is claimed. The checks use the existing local dependency artifacts.
+Changes were uncommitted at the pilot handoff; no publication was requested
+or performed. The subsequent commit request is recorded below.
+
+### Workflow assessment and handoff
+
+The pilot completed Step 2, not the combined interval/transfer suggestion or
+the BBP route. Local signature search avoided duplicating foundational theory;
+the compiler displayed the needed goal without an LSP service; the type and
+axiom audit checked the exported result. The blueprint makes the still-open
+premise explicit. Source review and status reconciliation took more work than
+this elementary proof; no additional orchestration would have helped it.
+
+Remaining exact obstruction: for the fixed BBP recurrence, no independent proof
+of visits to every interior interval beyond every threshold is supplied (node
+V). BBP convergence/identity and the orbit/tail bridge also remain unformalized.
+The next recommended bounded task is the generic interior-margin transfer
+lemma and open-interval-to-cell conversion, keeping late visitation as a
+hypothesis. Stop this session after the present pilot and documentation.
+
+## 2026-11-24 — Record the next bounded task and prepare the requested commit
+
+The user asked whether the conditional interior-margin transfer task was in
+both plans, requested any missing addition, and authorized a commit. It was
+already outlined in proof-plan Step 4 and its implementation-order table, but
+was not explicitly named as the next task in the meta-plan.
+
+Added a linked next-task entry to the meta-plan and a precise bounded-task
+subsection to the proof plan: general sequences, vanishing error, arbitrarily
+late visitation as a hypothesis, the interior-margin conclusion, conversion
+to hexadecimal-cell visits, and the required validation. This records the
+next task without starting it. The commit includes the completed pilot and
+its documentation; unrelated Obsidian and notes changes are excluded.
+
+## 2026-11-24 — Independent review triage and approved documentation follow-up
+
+Independently assessed the [external review](agy-reports/meta-proof-plan-review-report.md)
+at `0a59212` on `feature/attempt-02`. The user first authorized read-only triage,
+then approved the targeted documentation patch, commit, and push, followed by
+a pause. No proof milestone, tooling installation, or delegation was authorized.
+
+The preceding triage located the nested repository root, read the cited source
+and documentation, and checked the original papers and three pinned GitHub
+documents. With `$HOME/.elan/bin` on `PATH`, Lean reported `4.37.0-rc1`;
+`lake build` passed with 6655 jobs and no warnings, `lake env lean Test.lean`
+passed silently with seventeen type/axiom audits, and `git diff --check` passed.
+All nine dependency checkouts matched the manifests and were clean. Elan's
+parent-directory selection was `4.36.0`; the reported wrong-toolchain cache
+overwrite was not reproduced. Disposable `/tmp` probes, with the exact
+`lakefile.toml` options passed to Lean, confirmed an `unusedVariables` warning
+for an unused named `Prop` hypothesis and availability of the three search
+tactics. No B4 or cell-conversion proof was implemented.
+
+Adopted D1–D3 and R2: remove B4's redundant range premise, track independent
+cell conversion as P3, correct the status summaries, and add root/version and
+preservation-diff checks. The margin argument works at both boundary endpoints
+and for signed errors: with `δ = (b-a)/4`, a late visit to `(a+δ,b-δ)` and
+`|r n| < δ` keep the perturbed value in `(a,b) ⊆ (0,1)`. B2's range fact
+remains valid independently.
+Recurrence indexing, cell boundaries including `k = 0`, and both tail constants
+were also checked mathematically; visitation V remains open.
+
+Adapted R1, R3, and R4: retain the user-owned Viewpoint policies and requested
+next-task entries in both plans; distinguish implementation milestones M1–M5
+from roadmap Steps 1–7; use `Set.Ioo` consistently for B4/P3; and recommend
+optional scratch tactic search and advisory fresh-session criticism. Aletheia's
+suggested reasoning-trace mechanism is not a demonstrated guarantee here.
+The report's Lean-size estimate is unverified, its source count should be eleven
+files including `Test.lean`, and negative inputs need not have nontrivial
+fractional-part orbits (for example, `x = -1`). D1 strengthens a valid statement;
+it does not repair a false theorem.
+
+For OQ1, examples remain selective semantic/boundary checks, supplementing
+universal proofs and audits. For OQ2, weighted-series/tail summability and B3
+could precede B1, but changing that order awaits a separate user decision.
+The existing order and commit cadence are preserved. Late-output strengthening
+and an extra composition theorem are deferred. B4 and P3 remain unformalized;
+Hπ and T remain blocked. The external report and historical log entries are
+preserved, as are unrelated Obsidian and notes files.
+
+Documentation validation: `git diff --check` and relative Markdown file/heading
+link checks passed. File hashes confirmed that only the seven approved Markdown
+files changed; Viewpoint policy text was also compared directly with HEAD.
+The preservation diff for all project Lean sources and dependency pins was empty.
+The Lean build/audit results above are from the preceding triage; no rerun was
+needed for this documentation-only change. Stop after the requested commit and
+push, before beginning B4/P3.
+
+
+## 2026-11-25 — B4 conditional transfer and P3 cell conversion
+
+### Scope, checkout, and baseline
+
+Executed `docs/proof-attempt-session-prompt.md` at the user's request. The
+endpoint was exactly B4 and P3, their exports and audits, a retrospective,
+plan/status reconciliation, local milestone commits and post-commit review,
+and a committed handoff followed by a pause. No later milestone was authorized.
+
+The repository root is the nested `pi-disjunctivity/` directory containing
+both `lakefile.toml` and `lean-toolchain`, alongside another Lean project.
+Initial branch: `feature/attempt-02`; HEAD:
+`04ac826016f51cb190e44f8ba43dd9b4cc9a5a2a`. Existing user changes in
+`docs/proof-attempt-session-prompt.md`, `docs/.obsidian/`, and `docs/notes/`
+were preserved and excluded from staging. The prompt's working-copy addition
+requests a committed Markdown handoff; it was followed without staging the
+user's edit itself.
+
+Read the required repository instructions, plans, workflow, blueprint, log,
+formulation/trust records, current modules and audits, and dependency files.
+With `$HOME/.elan/bin` on `PATH` and all Lean commands run from that root,
+`lean --version` reported `4.37.0-rc1` (commit `0b77e12952ad39077d80d8bd6b66d601f225c321`).
+Baseline `lake build` passed (6655 jobs, no warnings), `lake env lean Test.lean`
+passed silently (seventeen theorem audits and both definition checks), and
+`git diff --check` passed.
+
+### Search, argument, and separate criticism
+
+Project search located the cell endpoint arithmetic in `OrbitEquivalence.lean`.
+Pinned Mathlib search and scratch `#check` confirmed `Metric.tendsto_atTop`,
+`Int.fract_eq_self`, `Real.dist_eq`, `div_lt_div_iff_of_pos_right`, and
+`div_le_iff₀`. These supply the entire required API; no new helper declaration
+or external source adaptation was needed.
+
+B4: for `u r : ℕ → ℝ`, assume only `r → 0` at infinity and visits of `u` to
+every `Set.Ioo a b` with `0 ≤ a < b ≤ 1` beyond every natural threshold.
+Set `δ = (b-a)/4 > 0`, choose `N` such that `n ≥ N` gives `|r n| < δ`, then
+choose a visit to `(a+δ,b-δ)` at such an `n`. The signed error bounds give
+`a < u n + r n < b`. Thus the perturbed value is in `[0,1)` and its fractional
+part equals itself. The conclusion asserts one visit for each target interval.
+
+P3: for arbitrary `t : ℕ → ℝ`, assume one visit to every such open interval.
+For `k m : ℕ`, `m < 16^k`, the denominator `(16 : ℝ)^k` is positive, the lower
+cell endpoint is nonnegative, the endpoints are strictly ordered, and the upper
+endpoint is at most 1 by casting `m+1 ≤ 16^k`. Apply the hypothesis to that open
+interior and weaken only its lower strict inequality to obtain `Set.Ico`.
+
+Reviewed the statements and arguments in a distinct pass before formalization
+and checked the resulting source again after compilation. This was sequential
+self-review, not an independent agent or fresh-context audit.
+
+- In B4 the convergence threshold is chosen before the late visit, and the
+  occurrence can depend on the whole target interval. Single visits of `u`
+  alone would not justify this choice.
+- At `a = 0` and/or `b = 1`, the quarter-width margin still yields strict
+  perturbed bounds inside `(0,1)`. Splitting `abs_lt` covers errors of either
+  sign. No global range bound on `u` or Lipschitz assertion about `Int.fract`
+  enters the proof.
+- In P3, `k = 0` forces `m = 0`, with open interior `(0,1)` and output cell
+  `[0,1)`. For any `k`, the first cell has lower endpoint 0, and the last cell
+  `m = 16^k-1` has upper endpoint 1 because `16^k > 0`. The strict upper
+  inequality is retained. There is no assumption that all values of `t`
+  lie in `[0,1)`.
+- P3 does not depend on B4 or any BBP fact. Neither lemma proves the input
+  visitation hypothesis, and neither adds a π-specific analytic identity.
+
+### Formalization and validation
+
+The disposable `/tmp/pi-disjunctivity-b4-p3.lean` contained the signature probes,
+both complete candidate proofs, and unguarded axiom reports. It compiled on the
+first attempt. Each actual axiom list was exactly
+`[propext, Classical.choice, Quot.sound]`; the integrated guards use those lists.
+No compiler, library, mathematical, or environment obstruction occurred.
+
+Added only two public theorems to `OrbitCriteria.lean`:
+
+- `hitsOpenIntervals_fract_add_of_tendsto_zero` (B4).
+- `hitsHexadecimalIntervals_of_hitsOpenIntervals` (P3).
+
+The existing `public import PiDisjunctivity.OrbitCriteria` in the library root
+already exports both results; the root needed no edit. `Test.lean` checks both
+complete types through that root and guards their axioms, retaining all earlier
+seventeen theorem audits and both expanded conjecture-definition checks.
+The only added import is `Mathlib.Tactic`, following the neighboring module's
+convention. Production proofs contain no scratch diagnostics. No helpers,
+late-output strengthening, composition theorem, or `Examples.lean` additions
+were needed; the complete type checks and universal proofs cover the specified
+boundary cases without duplicating them as examples.
+
+| Command/inspection | Actual result |
+| --- | --- |
+| `lake env lean /tmp/pi-disjunctivity-b4-p3.lean` | Passed; printed the exact library signatures and permitted axiom lists. |
+| `lake env lean PiDisjunctivity/OrbitCriteria.lean` | Passed silently. |
+| `lake build` | Passed: 6655 jobs, no compiler/linter warnings. |
+| `lake env lean Test.lean` | Passed silently: nineteen complete theorem-type/axiom audits and both definition checks. |
+| `git diff --check` | Passed after integration. |
+| `git diff HEAD -- lean-toolchain lakefile.toml lake-manifest.json PiDisjunctivity/Definitions.lean PiDisjunctivity/Conjectures.lean` | Empty: pins, dependencies, and reviewed definitions unchanged. |
+| Preservation/source inspection | All earlier Lean proofs and root exports are byte-identical to baseline; every prior `Test.lean` line remains in order. Nineteen guards and twenty-one type/definition examples counted. No forbidden proof constructs; Viewpoint policy unchanged. |
+| Documentation inspection | Relative Markdown file/heading links in edited documents passed, including the preserved session-prompt anchor; historical audit counts retained. |
+
+Validation used existing local dependency artifacts; no clean-environment
+rebuild, remote CI, or independent audit of all Mathlib artifacts is claimed.
+
+### Retrospective and plan adjustment
+
+The mathematical endpoint is met without extra hypotheses. Local library search
+and the scratch/compiler loop sufficed; no optional tooling or automation
+bottleneck appeared. The proof design needed no revision. The work confirms
+that the manual loop handles these elementary lemmas, without measuring its
+comparative performance or testing a solution of universal visitation.
+
+Updated the blueprint to mark B4/P3 checked, and reconciled the current audit
+count to nineteen in the proof plan, README, formulation, foundations, and trust
+summaries. Historical validation counts are preserved. Reviewed both plans:
+M1 is complete; B1–B3 and V remain unfinished. The next-task entries now propose
+a bounded B1 source and proof review, ending with the argument, source/license
+assessment, pinned-library map, and smallest implementation slice. No source
+review for that next milestone was begun here. The mathematical route, B1/B3
+order, Viewpoint commit cadence, and operational workflow are retained; the
+cycle supplied no evidence warranting a process rewrite. Tail/summability work
+and B3 before B1 remain a separate user-owned option, not an adopted reorder.
+
+Remaining obstruction to the target: V, arbitrarily late visitation of the fixed
+BBP recurrence, has no independent proof; B1's identity, B2's orbit bridge, and
+B3's tail control are unformalized. Hπ and T remain unproved. Completing B4/P3
+supplies conditional infrastructure only. Stop after local commits, the required
+post-commit proof-necessity review, and the final committed handoff; do not begin
+the proposed next task.
+
+
+### Post-commit proof-necessity review and final handoff
+
+Milestone code, audits, plans, and status documentation were committed locally
+as `203e16c56c120072dba04301ef975b76ee342300`. Reviewed the committed proof
+pieces after that commit, following Viewpoint. B4's margin, convergence
+threshold, late visit, signed bounds, and fractional-part identity each serve
+the required implication. P3's denominator positivity and three endpoint
+conditions are exactly the inputs needed to apply open visitation. Both lemmas
+are needed in the planned chain; neither needs a new helper or composition
+result. The existing P1/P2 proofs remain relevant and unchanged.
+
+Simplified B4's final bounds to explicit order transitivity, replacing two
+`linarith` calls, and used `div_le_one` for P3's upper endpoint, removing the
+extra `one_mul` rewrite. The statements, imports, and axiom guards are unchanged.
+After these actual follow-up changes, reran
+`lake env lean PiDisjunctivity/OrbitCriteria.lean`, `lake build` (6655 jobs),
+`lake env lean Test.lean`, and `git diff --check`; all passed without warnings.
+The preservation diff against initial `04ac826` for pins and reviewed definitions
+was empty. No further proof simplification was warranted.
+
+The [final handoff](b4-p3-handoff.md) records the exact results, changed files,
+validation, remaining gaps, and proposed next bounded task. It accompanies the
+simplification commit; its introducing commit records that follow-up without
+an empty commit or history rewrite. Nothing was pushed. Pause here for the
+user's questions and next-milestone decision.
+
+
+## 2026-11-25 — Review policy and next-session prompt preparation
+
+The user requested the B4/P3 completion information in the proof plan,
+Gemini Carbon High code reviews through `agy` at milestones and useful
+intermediate points, and a current next-session prompt before an explicitly
+inactive archive. This is a documentation follow-up, not execution of B1.
+
+Starting checkout: `feature/attempt-02`, HEAD `76f6e40`. Read the current
+`AGENTS.md`, including the user-added `agy` instructions, and retained that
+file unchanged. The proof plan already marked B4/P3 checked; added the exact
+implementation/follow-up commit references and linked the active B1 prompt.
+Added the required review policy to Viewpoint and aligned the meta-plan and
+workflow, retaining the existing post-commit necessity review and B1/B3 order.
+The completed B4/P3 cycle is not retroactively labeled externally reviewed.
+
+`docs/session-prompts.md` now starts with the bounded B1 source-and-proof-review
+prompt. Both the B4/P3 and formulation-review prompts are retained under
+`Old prompts - do not use`, unchanged apart from heading depth.
+`docs/proof-attempt-session-prompt.md` redirects to the current prompt, and the
+README points to the current prompt/archive arrangement. Invocation in a future
+session authorizes the B1 review and local milestone commits, followed by a pause;
+it does not authorize BBP implementation or universal-visitation work.
+
+Local validation: changed Markdown file/heading links and `git diff --check`
+passed; direct comparisons confirmed both archived prompts were preserved.
+SHA-256 comparisons confirmed that `AGENTS.md`, all project Lean source and
+`Test.lean`, and all three dependency/pin files were untouched. No Lean build
+was rerun for this documentation-only change; the B4/P3 validation remains
+recorded above. Unrelated Obsidian and notes changes were left untouched.
+
+
+Gemini review used `agy --model gemini-4-carbon-high --mode plan` and explicit
+conversation `4a903f42-ee6d-4555-9609-9b6a401614bd`, scoped to the six plan/prompt/
+README files against baseline `76f6e40`, excluding Obsidian and notes. The host
+sandbox initially blocked runtime log writes and localhost binding; the approved
+scoped retry ran without a permission-bypass flag. Its first result exited zero
+with `status: SUCCESS`, an empty `response`, and a denied Bash action. That result
+was treated as incomplete. A follow-up restricted to read-only file tools
+returned a substantive `SUCCESS` response and one Medium finding: the new review
+instructions needed explicit empty-success/denied-action handling and a supplied
+diff to avoid headless shell denial.
+
+Accepted that finding after comparison with the actual returned JSON. Updated
+the proof plan, workflow, and active prompt to require substantive findings or
+an explicit no-findings response, inspect `denied_actions`, and record unresolved
+coverage. Headless reviewers should use file tools, with the exact task-owned
+diff supplied by the caller. Host execution approval is explicitly distinct
+from permissions of the reviewer's internal tools. Gemini reported no other
+actionable issues. Its broad pass inspected current files and surrounding
+repository context, not the Git baseline diff; local diff, archival, and link
+checks were performed separately. The reviewer did not run Lean checks, verify
+external BBP sources, or begin B1 work.
+
+
+A final focused follow-up in the same Gemini Carbon High conversation reviewed
+the supplied fix diff without tools and returned `status: SUCCESS` with a
+substantive response: resolved, with no remaining actionable issues. This was
+a supplied-patch recheck, not a fresh repository/build audit. Final preservation,
+archive, Markdown link/anchor, and whitespace checks passed. The documentation
+follow-up is committed locally; no next-milestone work or push is included.
+
+
+## 2026-11-25 — Persist unattended `agy` invocation guidance
+
+At the user's request, updated `AGENTS.md` and linked its persistent-approval
+procedure from the proof workflow. Future sessions should invoke the literal
+`agy --model gemini-4-carbon-high --mode plan` prefix directly, capture output
+through the execution tool, and save it separately. Shell redirects, wrappers,
+substitutions, and inline environment assignments can prevent the saved prefix
+rule from matching. The guidance distinguishes host rules from Gemini's internal
+permissions, records startup/restart behavior, and retains file-tool-only review,
+explicit diff input, and incomplete-result handling. No permission rule or global
+approval setting was changed.
+
+Validation: the saved host rule was inspected; `codex execpolicy check` returned
+`decision: allow` for the direct prefix. Markdown links/anchors and
+`git diff --check` passed. The diff for Lean source, audits, pins, and CI is empty,
+so no Lean build was rerun. Unrelated Obsidian and notes work is excluded.
+
+A bounded Gemini Carbon High review of the supplied two-file diff was attempted
+through direct `agy` invocation, with no shell redirection or reviewer tools.
+Conversation: `65b42fe3-3019-4a94-bcb0-e4075583afb3`. It reached the three-minute
+CLI deadline and exited 3 with `status: ERROR`, an empty response, and
+`finished_reason: print_timeout`. This is an **incomplete external review**;
+there are no returned findings or review approval to claim. The requested
+documentation commit proceeds with the local checks and this explicit limitation.
+No proof milestone or B1 work was started.
+
+
+## 2026-11-25 — Bound and observe `agy` review waits
+
+The user requested the timeout fix in the agent instructions and appropriate
+docs, with the live trial deferred to the next session. `AGENTS.md` now defaults
+both initial reviews and explicit-conversation follow-ups to streaming JSON and
+a twenty-minute CLI deadline. The proof plan, workflow, and current B1 prompt
+link the same progress and bounded-retry procedure. Capture meaningful event
+changes and per-invocation timestamps, distinguish permission/service errors
+from an unexplained deadline, inspect logs before at most one focused recovery
+attempt, and avoid overlapping runs. Unlimited unattended waits are not the
+default. No host permission rule, effort level, or model was changed.
+
+The diagnosis used existing results and CLI logs: the substantive review in
+conversation `4a903f42-ee6d-4555-9609-9b6a401614bd` took about eight minutes twenty
+seconds (00:28:20 to 00:36:40 in the log), and its focused recheck took about one
+minute. The resumed conversation's reported duration was cumulative, not the
+recheck's wall time. In conversation `65b42fe3-3019-4a94-bcb0-e4075583afb3`, the
+log recorded a generation RPC at 00:48:48 and the three-minute CLI timeout at
+00:51:40, without a substantive response. This establishes deadline expiry;
+it does not distinguish slow reasoning or service waiting from a hung request.
+Twenty minutes is a pragmatic starting limit, not an empirically verified cure.
+
+No new `agy` run was launched: the user explicitly deferred that trial to the
+next session. External review of this documentation follow-up is therefore
+deferred, not passed. Local validation passed: all 48 local Markdown links/anchors
+in the changed files, `git diff --check`, archive preservation, and preservation
+of Lean source, audits, dependency pins, CI, and the agent trust/scope policies.
+No Lean build was rerun for these documentation-only edits. No B1 work
+or next proof milestone was started.
+
+
+## 2026-11-25 — B1 source and proof review
+
+### Authorized endpoint and baseline
+
+Executed only **Current prompt: B1 source and proof review**, ignoring the
+archived prompts. Initial checkout: `feature/attempt-02`,
+`a3feb6bf02cea0aafdba29331e551d9e8173477d`. Announced a documentation-only
+endpoint: source/license assessment, mathematical argument, pinned-Mathlib map,
+smallest implementation slice, validation, Gemini Carbon High review, local
+commits, retrospective and handoff, then pause. No BBP declaration, external
+code adaptation, B2/B3 implementation, or V attempt was authorized or made.
+Unrelated Obsidian and notes changes are preserved and excluded from staging.
+
+Read the repository instructions, both plans, workflow, blueprint/log, B4/P3
+handoff, literature report, formulation/trust records, relevant current Lean
+source/root/audits, and dependency files. From the correct root with Elan on
+`PATH`, Lean reported `4.37.0-rc1`; `lake build` passed (6655 jobs, no warnings),
+`lake env lean Test.lean` passed silently (nineteen theorem audits and both
+definition checks), and `git diff --check` passed.
+
+### Source assessment, mathematical review, and API feedback
+
+[The complete B1 review](b1-source-proof-review.md) records exact source URLs,
+the external commit `e5376424f932afdbf529c696f985e516836e6601`, the original PDF
+hash, inspected proof bodies/imports/configuration, and the scope of inspection.
+The original Theorem 1 page was rendered and visually checked. The external
+identity uses the same real coefficients and `Real.pi`; its source constructs
+`HasSum` before exporting a `tsum` equality. No external project was rebuilt or
+axiom-audited. Its referenced H04 planning document returned 404. The PDF shell
+download initially hit sandbox DNS restrictions; the scoped approved retry
+succeeded. Existing macOS PDFKit supplied rendering; nothing was installed.
+
+The external code is Apache 2.0, with applicable third-party notice requirements;
+the external paper text is CC BY 4.0. These notices cannot be replaced with the
+project's Adam-Feuer-only MIT header. Recommend independent local proof scripts,
+with scholarly source references, rather than code adaptation. This is a
+project-policy constraint, not a claim that Apache 2.0 and MIT are inherently
+incompatible. No external library or copied source entered the checkout.
+
+Reviewed the scaled-kernel argument on `[0,1]`, its termwise integral, geometric
+ratio bound, summable domination, almost-everywhere measurability, positive
+denominators, rational identity, log/arctangent derivative, FTC, and endpoints.
+Retain `HasSum` directly from dominated convergence; no preliminary tail layer
+is necessary. The report explicitly retains every local proof obligation.
+This is established mathematics awaiting local formalization, with no visit or
+distribution hypothesis discharged.
+
+Pinned-source searches and an imports/`#check`-only `/tmp` probe confirmed the
+needed API on Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
+Initial probes failed for the guessed `intervalIntegral.integral_pow` and
+`HasSum.congr`/`hasSum_congr` names. Corrected to root `integral_pow` and ordinary
+rewriting; the final probe passed. These are lookup/compiler diagnostics, not
+missing mathematics. No BBP definitions or proofs were made even in scratch.
+
+Both plans and the blueprint now propose the same **B1a coefficient and
+one-term integral** slice. Its exact definition, sole public theorem,
+prerequisites, checks, and stop condition are in the report. B1 is not marked
+checked; B1-before-B3 and Viewpoint's commit cadence are unchanged. No optional
+tooling or process expansion is justified by this cycle.
+
+### Review and final validation record
+
+Gemini Carbon High completed a supplied-evidence review of the exact seven-file
+diff against `a3feb6b`, with explicit **no findings**. Conversation:
+`a8f04fb2-eee8-4285-873b-cfcda7b64149`. The
+[detailed record](agy-reports/b1-source-proof-review.md) preserves both terminal
+payloads, progress observations, response, and independent assessment. The
+initial attempt had an internal read-file denial, empty response, and nominal
+`SUCCESS`; it was treated as incomplete. Stream/stderr and the CLI log confirmed
+cancellation/shutdown. One recovery retained the conversation and supplied the
+full diff, AGENTS, and source excerpts inline, requesting no tools. It finished
+with exit 0, `SUCCESS`, a substantive response, and no error/denial fields.
+The recovery took 5 min 47 s by caller observations. Both invocations used the
+required twenty-minute deadline, direct approved prefix, and bounded waits;
+neither timed out, and no overlapping invocation or permission bypass occurred.
+
+No substantive fixes were requested. The caller independently rechecked the
+argument and API mapping. Gemini did not perform fresh source retrieval,
+compile proposed BBP statements, or reproduce builds/audits; omitted external
+files and unchanged context were outside its independent inspection. The
+complete changed-file diff was still supplied. Baseline checks and the successful
+signature probe remain local validation; they do not prove B1.
+
+Pre-review checks passed for 112 local Markdown links/anchors, byte preservation
+of 18 protected Lean/config/CI/instruction files, all nineteen axiom guards,
+archive preservation, and whitespace. Final staging and post-commit necessity
+review are recorded with the handoff. No Lean-related input changed, so a
+second Lean build/audit is unnecessary for these documentation edits.
+
+During the external review, an unrelated `.codex/config.toml` appeared already
+staged. A global `git diff --cached --check` flags a trailing blank line there;
+it was left untouched. Task-scoped staged whitespace checks are used alongside
+`git diff --check`, and commits select explicit task paths to preserve that
+unrelated staged work. This is a user-file validation limitation, not a B1 or
+Lean failure.
+
+### Post-commit necessity review and handoff
+
+Committed the reviewed milestone and finalized review record locally as
+`2b7a74529c47df66c7beb4f0218cbb1f0e3cb0a2`, selecting the eight task-owned
+documentation paths explicitly. The unrelated staged config was excluded and
+its index blob preserved. An untracked `papers/` directory also appeared during
+the session and is left untouched.
+
+After that commit, reread the committed mathematical outline and proposed proof
+pieces. The coefficient fixes the intended terms; the one-term integral links
+them to the kernel; the geometric bound and measurability justify interchange;
+the rational identity, derivative, FTC, and endpoints identify `Real.pi`.
+Each is needed. The direct `HasSum` route already avoids a preliminary tail
+layer and separate summability theorem. B1a needs no public monomial helper,
+separate summand definition, or new general analytic API. No further substantive
+simplification or fix was justified, hence no focused-fix Gemini follow-up or
+empty implementation commit is needed. The handoff/log update is actual
+follow-up documentation, with no changed mathematical proposal.
+
+Pre-milestone-commit validation passed for 115 local links/anchors and all
+preservation checks; a trailing blank line in the new saved reviewer report was
+caught by the staged check, removed, and the task-scoped check rerun successfully.
+The global cached check's unrelated config finding remains explicitly excluded.
+The [final handoff](b1-review-handoff.md) records results, remaining obligations,
+validation, review limits, process lessons, commits, and the B1a proposal. Final
+handoff links, preservation, and scoped whitespace are checked again before its
+commit, then the handoff is printed. No push, new Lean declaration, B2/B3 work,
+or visitation attempt follows. Pause for the user's decision.
+
+
+## 2026-11-25 — B1a coefficient and single-term integral
+
+### Authorized endpoint, baseline, and proof
+
+The user explicitly authorized only B1a, following the completed B1 source/proof
+review at `2b7a745` and `ab43f71`. Verified actual HEAD:
+`ab43f71285be84d92952765c4b67990866fed6f0`, branch `feature/attempt-02`.
+Read `AGENTS.md` and `b1-review-handoff.md` first, then the current plans,
+blueprint, log, workflow, session instructions, and relevant sources. Ignored
+archived prompts as instructions; their bytes are preserved. Did not repeat
+the completed source review or retrieve/copy/translate external proof scripts.
+
+Announced endpoint before editing: independent `bbpCoeff`, unconditional
+`integral_bbpTerm (j : ℕ)`, root export, guarded audit, coefficient/sign/index
+checks, validation, required review, local commits, necessity review, and handoff.
+Excluded infinite interchange, π integral evaluation, B2/B3, and V.
+
+The fresh-session saved-rule check returned `decision: allow` for the exact
+Gemini Carbon High plan-mode prefix. The active profile restricts filesystem
+writes to workspace/temporary roots and provides no escalation; permission
+settings were left unchanged. Baseline `lean --version` was `4.37.0-rc1`;
+`lake build` passed (6655 jobs), `lake env lean Test.lean` passed with nineteen
+audits and two definition checks, and `git diff --check` passed.
+A temporary hash snapshot records sixteen unrelated files and the staged
+config blob `f26b0af1c41298dc2e43bd7637febe853ecfa800` for preservation checks.
+
+Pinned Mathlib search confirmed `integral_pow`, interval-integral subtraction,
+constant multiplication/division, and continuity-based interval integrability.
+The independent proof expands powers to four monomials, pulls out `16^j`, uses
+linearity and the power integral, and normalizes casts/algebra. A local `hp`
+fact avoids repeating monomial integrability; no public helper was introduced.
+The module compiled on its first attempt. The first root-import audit then
+failed because the definition body was not exposed. Existing definitions use
+`@[expose]`; adding it to `bbpCoeff` fixed the export. This was a visibility
+compiler failure, not a failed mathematical claim or missing mathematics.
+
+The rebuilt library passed with 7201 jobs and no warnings. The root audit
+passes with twenty exact theorem type/axiom checks, both previous π definition
+checks, the coefficient expansion, and the exact `j = 0` value `47/15`.
+A separate actual `#print axioms` probe reported exactly `propext`,
+`Classical.choice`, `Quot.sound` for the theorem and coefficient; the theorem
+list is now guarded. `git diff --check` passes. No pin, dependency, old theorem,
+problem definition, linter, CI, or instruction change was needed.
+
+### Status, review, and stopping point
+
+Only B1a/T1 is checked. Full B1 still needs pointwise summation,
+domination/measurability, interchange, rational algebra, derivative,
+integrability, endpoint evaluation, and final `HasSum ... Real.pi` assembly.
+B2/B3 and V are untouched; V, Hπ, T, and the π conjecture remain unproved.
+B4 retains vanishing error and arbitrarily late visits; P3 retains open-interval
+visits. The updated plans and blueprint propose B1b (pointwise geometric sum
+and majorant) only for separate authorization; nothing in that slice is begun.
+Keep the integral route, direct `HasSum`, B1-before-B3 order, and existing
+workflow. The ordinary compiler loop sufficed; optional tooling is unwarranted.
+
+### Gemini review and final validation
+
+Gemini Carbon High completed the exact thirteen-file supplied-diff review with
+**no actionable correctness findings**. Conversation:
+`97aef234-10e0-4246-a752-904553cb1ce9`. The
+[review record](agy-reports/b1a-review.md) preserves the diff hash, terminal fields,
+full response, progress observations, persistence limitations, and independent
+triage. One invocation used the required literal prefix, plan mode, stream JSON,
+and twenty-minute deadline. It finished in about 6 min 46 s, exit 0, `SUCCESS`,
+nonempty response, no terminal error/finished-reason/denied-action fields.
+No recovery attempt or substantive-fix follow-up was required.
+
+The CLI could not persist its own log/conversation/artifact/cache files under
+the active sandbox. It nevertheless authenticated, received the complete
+supplied review, and returned its full response. The caller saved combined
+stdout/stderr chunks separately. A shutdown diagnostic interleaved into the
+terminal JSON was removed solely for parsing; the parsed response exactly
+matches concatenated agent-response text deltas. CLI-storage continuation is
+unverified; no permissions were changed or bypassed. This limits runtime
+persistence, not the supplied-diff review coverage. The reviewer ran no tools,
+builds, or independent source retrieval.
+
+The reviewer requested two nonblocking finalization checks. A concurrent user
+commit had advanced HEAD from the initial `ab43f71` observation to
+`855bb40f340ce7f70946975d2e017016291aa293` before the snapshot/review packet.
+It contains only the existing `.codex` permissions configuration. The prompt
+intro cited `ab43f71`, while the packet cited `855bb40`; exact task-owned diff
+equality against both was verified. The user commit and configuration bytes
+are preserved. A historical link in `proof-attempt-session-prompt.md` uses the
+former current-prompt anchor; retaining that anchor in `session-prompts.md`
+keeps it working without changing archived prompt bytes or milestone scope.
+
+Preservation passed for sixteen unrelated files, the original config index blob,
+sixteen protected source/configuration files, and all nineteen earlier axiom
+guards. Pre-review local Markdown links/anchors passed (156); task-scoped staged
+whitespace also passed. The reviewed Lean source has not changed after the
+successful build/audit, so those checks remain valid. Final link/preservation
+and staged-diff checks include the review report and outcome records.
+The [durable B1a handoff](b1a-handoff.md) records the milestone. The local commit
+and post-commit necessity review follow; no push or next milestone follows.
+
+
+### Post-commit necessity review and final handoff
+
+Committed the reviewed B1a milestone locally as
+`b60656d6498d30a887a2d2101b0662844701e0ef`, selecting the fourteen task-owned
+paths explicitly with `git commit --only`. Its parent is the preserved user
+permissions commit `855bb40`. The remaining working-tree changes are unrelated
+Obsidian/notes and papers. No push or history rewrite occurred.
+
+Then reread the committed `BBP/Series.lean`, root export, and new audits.
+The coefficient fixes the intended term; the local `hp` fact is reused by the
+subtraction premises; `hexpand` rewrites the scaled integrand into monomials;
+linearity and `integral_pow` evaluate them; cast/algebra normalization identifies
+the exact coefficient. The exposed definition and root export enable the required
+importer checks, and the guarded audit preserves the trust boundary. Each piece
+is needed for the statement, proof, or acceptance checks. No additional public
+API or removable proof layer was found. No substantive simplification or fix
+arose, so no focused Gemini follow-up or empty code commit was warranted.
+
+Pre-milestone-commit validation passed for 163 local Markdown links/anchors,
+task-scoped staged whitespace, `git diff --check`, preservation of sixteen
+unrelated files and sixteen protected files, the config blob, archived prompts,
+and all nineteen earlier axiom guards. Final handoff/log edits are factual
+records only; the reviewed Lean inputs are unchanged after their successful
+build and twenty-theorem audit. Their final links, whitespace, preservation,
+and two-file staged scope are checked again before the handoff commit.
+
+The [final B1a handoff](b1a-handoff.md) records results, review/runtime limitations,
+commits, the necessity check, remaining obligations, and B1b as a proposal only.
+The final documentation commit contains this actual retrospective and handoff;
+its own ID is printed after committing. No infinite-sum interchange, π evaluation,
+B2/B3, or visitation work follows. Pause for the user's decision.
