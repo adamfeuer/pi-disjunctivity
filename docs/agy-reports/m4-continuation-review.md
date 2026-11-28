@@ -7077,3 +7077,57 @@ Full focused correction return:
 > I1 is implemented. The append now defines the first split as the least qualifying index and explicitly restricts gap-based agreement and the pure-deletion estimate to m>=T.
 >
 > No defects or new improvements remain in scope. Q1 remains open: the argument does not force a premature split or establish an actual visit. That does not block acceptance of the bounded paper result.
+
+## Sol joint-erasure compatibility screen — 2026-11-28 UTC
+
+Independent fresh Sol/Medium reviewer `/root/joint_erasure_review` assessed
+`/tmp/pi-m4-joint-cut-erasure.ohPFSI/report.md`, hash
+`441e0d99c9410a2abe96679688a30202f3b8ac97c2c2357502c960584876cbf8`,
+checker hash `a4b178384b376437b21ddbce81c46602f2e1ad4c7cdb55fd6b07fe72031ed27b`,
+replay hash `e0e71de4dcb6a8a0383a5d62c83ff5125a8362f96f72857ab9b955838f2c0967`,
+and only the joint-erasure owner append against preappend snapshot
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-joint-erasure-integration-l_s6u3w9/`.
+Parent captured replay exited0 and matched frozen stdout exactly:22977 checks,
+three clusters and all twenty sign patterns, finite fixture margins only.
+Baseline build/Test passed, no Lean changes.
+
+Dispositions: initial mathematical review had no D. Focused transcription
+D1 misstated earlier reinjection time and ambient divisibility; corrected to
+4m_j>=4m>M and the exact ambient induction, then independently rechecked.
+I1 fixed span/threshold quantifiers and I2 existence-versus-all-edits wording
+applied/rechecked. Q1 nearest-only case and actual visitation remain open.
+Full returns follow, math notation rendered plainly.
+
+> **Verdict.** No blocking defect found. The frozen argument establishes that, under the actual eventual cut gap, a fixed finite cluster of fresh primes admits successive complementary-lattice edits with any prescribed signs that preserve the cut floors through m+floor(cm) for every fixed c<6/log16. The selected primes all remain absent from the edited denominators through4m-1. The common envelope gives an unconditional upper bound with the same leading scale for the best first-split lag in this class. Neither bound establishes a visit or decides the prescribed nearest-only algorithm.
+>
+> **Defects.** None found. I checked the following implications independently.
+>
+> - In `report.md:22–36`, freshness follows from the ambient divisibility bound on the previous state and the other three current summands. The unedited comparison denominator is exactly p_i*D_i, and the edited denominator divides D_i. Later grid edits cannot introduce a prime absent from the unedited state. The next ordinary multiple occurs at4m_i, since2p_i and3p_i have ineligible offsets modulo8 and4p_i=8(4m_i)+4.
+> - In `report.md:34–42`, the estimate for D_i uses the stepwise denominator-loss bound and only the earlier unit choices. The Möbius count then supplies a current unit on either side within subexponential width. No current-unit assumption is used to prove that its search interval suffices.
+> - In `report.md:46–52`, the global margin controls floors, not interval avoidance by the comparison. At M, the actual and comparison denominators differ in support at p_r, so the common E^-1*Z lattice separates their states by at least1/E. Once the difference is amplified to one, even cut floors with no margin cannot coincide. The fixed-progression PNT and disjoint-tuple averaging in line11 suffice for arbitrarily late clusters without a short-interval estimate.
+>
+> **Nonblocking improvement.** I1 (`report.md:11–16`) State the quantifier on span explicitly. For every fixed r and span constant C, the estimates apply for all sufficiently large m to clusters with M-m<=C logm. The PNT supplies arbitrarily late clusters for some such C=C(r). This separates uniformity within a span bound from existence. It is a wording clarification, not a change to the proof.
+>
+> **Open question.** Q1 (`report.md:42,56`) The nearest-only case remains open and does not block this diagnostic. A precise sufficient check for a prescribed nearest path would be a subexponential upper bound for the successive numerator gcds gcd(x_i,D_i). Their logarithms are the extra denominator losses the unit construction avoids. The present replay does not test such an asymptotic bound.
+>
+> **Coverage.** Read `AGENTS.md`, the replacement procedure, and both adversarial guides in full. Verified all three supplied SHA-256 hashes and inspected the frozen report, checker, replay, and relevant local denominator and PNT references against checkout HEAD `bc333ab2ce4145913405bd14bcb661f30f6bab81`. The22977 checks, byte-identical replay, and passing baseline Lean checks are caller receipts, not reviewer executions. The three finite fixtures cover all twenty sign patterns and use finite cut minima only. This is a paper-level review conditional on the cited asymptotic inputs, with no new Lean result.
+
+Full focused transcription review:
+
+> **Focused review verdict.** The production append preserves the frozen result except for one reinjection-index error in transcription.
+>
+> **D1 — Correct the prime-support argument at `docs/m4-crt-phase.md:950–956`.** An earlier erased p_j reinjects at4m_j<4m_i when j<i, contrary to the assertion that earlier removed primes do not recur before4m_i. The needed bound is4m_j>=4m>M for sufficiently late clusters. Also state ambient divisibility directly. Ordinary forcing can add primes and exponents within the current ambient lcm, while grid edits have denominators dividing the unedited denominator. These corrections recover the frozen argument without changing the result.
+>
+> **I1 — Resolved.** The append fixes r,C before taking the late-cluster limit and separates that uniformity from PNT existence for some C(r). The floor-matching threshold also depends on the fixed c,T,delta, so the opening uniformity sentence can be limited to denominator estimates or name those parameters.
+>
+> **I2 — Nonblocking clarity at lines999–1000.** Say the result rules out a mandatory premature split for every choice in the flexible grids, even within each prescribed sign pattern. It does not show that each edit succeeds.
+>
+> **Q1 — Still open and nonblocking.** No nearest-only denominator-loss estimate or exact orbit visitation follows. The append retains that limitation and does not assert an actual global hole.
+>
+> Scope was the append only, compared against the supplied preappend snapshot. The appended byte span starts at line929 and has SHA-256 `ce8774cf1d40f9ed0c4dbbe9620a6cad582583f7000c12d5bef6fecbe6eb46bc`. No checks were rerun. The caller’s exact replay remains a finite fixture receipt.
+
+Full final correction verification:
+
+> Focused recheck complete. D1 is resolved. The append now states the ambient divisibility induction correctly and uses4m_j>=4m>M for earlier erased primes. I1 and I2 are implemented. The span bound is fixed explicitly, the floor threshold retains its dependence on c,T,delta, and compatible edits are asserted to exist for each sign pattern without claiming every edit succeeds. Q1 remains open and nonblocking. The nearest-only case is outside the result.
+>
+> No new defects found. The corrected append matches the frozen conditional argument. The appended span has SHA-256 `ef86b982fa6948a9711dd1a46d312f0fbffc599deff7cb1baa2861abc83725f3`. I compared it read-only against the preappend snapshot and did not rerun checks.

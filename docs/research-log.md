@@ -8205,3 +8205,26 @@ The next joint-erasure compatibility test asks whether nearby injections can
 remain consistent through a subcritical linear shadow, keeping the actual
 initialized history as reference. It must not infer an eventual hole from
 finite fixture minima or rule out every prescribed edit. V/M4 remain open.
+
+## 2026-11-28 — Sol experiment: joint cut-floor compatibility
+
+The [joint-erasure test](m4-crt-phase.md#nearby-prime-erasures-admit-compatible-unit-edits)
+constructs compatible exact-cofactor unit edits for every fixed sign pattern
+on an arbitrarily late fixed-size prime cluster. Under the global gap, floors
+match through every c*m with c<6/log16; a common envelope gives the same upper
+scale for the optimized first split. This is flexible-edit existence, not
+success of every edit or a nearest-only rule. No actual hole or hit is asserted.
+
+Separate review found transcription D1: earlier reinjections were incorrectly
+compared with4m_i rather than the common4m. Corrected/rechecked ambient
+induction and4m_j>=4m>M; I1 span/threshold and I2 existential qualifiers applied.
+Q1 nearest-only denominator losses remain open. [Full review](agy-reports/m4-continuation-review.md#sol-joint-erasure-compatibility-screen--2026-11-28-utc)
+retains all findings and scope hashes. Parent replay matched22977 frozen exact
+checks on three finite clusters/twenty sign patterns. Paper asymptotics/PNT
+remain explicit dependencies. No Lean changes or universal phase certificate.
+
+Fresh23:11:22 meter schema1/exit0/nonstale,same account/prolite/reset,97%
+remaining,credits31793.4978140000 unchanged:3charged,2block/57trial remain.
+A fresh branch-aware discovery pass now seeks one materially different actual
+constraint, rather than extend denominator or flexible-edit bounds alone.
+No candidate placement argument is yet accepted; V/M4 remain open.

@@ -926,3 +926,94 @@ holes, and observed splits certify no universal visitation claim. No Lean
 changes. Independent mathematical/transcription review completed: D1 model
 fixture coefficient corrected in v2 and rechecked, I1 split/tail qualifiers
 applied, Q1 premature split remains open. V/M4 remain open.
+
+## Nearby prime erasures admit compatible unit edits
+
+Continue with the actual global cut-gap hypothesis and fixed tau,delta.
+Fix r>=2 and C>0, and consider primes p_i=8m_i+1 with
+m=m_1<...<m_r=M and M-m<=C*log m. The estimates below are uniform within
+this span bound for denominator estimates once m is sufficiently large,
+depending on r,C. Floor agreement also depends on fixed c,T,delta. Arbitrarily
+late clusters exist for some C=C(r), by the already
+used fixed-progression PNT: class1 mod8 has at least a constant times
+X/logX primes in[X,2X]. Grouping them into disjoint r-tuples, whose total
+diameters are at most X, gives one tuple of diameter O_r(logX). No
+short-interval or bounded-gap theorem is needed.
+
+There are comparison histories, identical to actual history before m and
+with only the r fresh4/p_i summands replaced, that remove every selected
+prime at every index n<4m and preserve all actual cut floors through m+floor(c*m),
+for every fixed0<c<6/log16 and sufficiently late clusters. Compatible
+choices exist for any prescribed signs of the local edits. This is an
+existence statement in a flexible current-cofactor class, not a prescribed
+nearest-entry algorithm or an assertion of actual avoidance.
+
+At m_i let U_i be the unedited step from the current comparison history,
+and B_i=U_i-4/p_i. Previous-state and forcing denominators divide the
+current ambient lcm(1,...,8n+6); a grid output has denominator dividing
+the unedited denominator. Ordinary forcing can add factors within that
+ambient lcm. Future selected primes are absent before their own injections,
+since8(m_i-1)+6=p_i-3. Each earlier erased p_j first reinjects at
+4m_j>=4m>M for sufficiently late clusters, and cannot be introduced by
+a grid whose unedited denominator lacks it.
+Thus B_i is p_i-free. With D_i=den(B_i), U_i has exact denominator p_i*D_i,
+by coprimality of the two denominators. Entries in D_i^-1*Z correspond
+exactly to replacing4/p_i by k_i/D_i. An entry x_i/D_i has exact denominator
+D_i if and only if gcd(x_i,D_i)=1. The lattice is based on the current
+comparison, not necessarily the true S_(m_i).
+
+Let b_n=den(A(n)) and E=lcm(q_(m-1),b_m,...,b_M). This clears actual,
+comparison and pre-edit states through M even for nonunit entries. Since
+b_n<=(8n+6)^4 and M-m=O_r(logm),
+ log E=log q_(m-1)+O_r(log^2 m)=6m+o(m).
+For an ordinary step V=16U+A(n), denominators d,d' satisfy
+ d' divides d*b_n,   d divides16*d'*b_n.
+So the logarithmic denominator loss per step is O(logm). Unit entries lose
+only log p_i at each edit. Inductively, before choosing the i-th unit entry,
+ log D_i=6m+o(m).
+Only earlier unit choices are used in this induction; there is no circular
+assumption that the current choice already preserves its denominator.
+
+For w=omega(D), inclusion-exclusion over squarefree divisors gives at least
+ W*phi(D)/D-2^w >= W*2^-w-2^w
+units in any W consecutive integers. W=2*4^w suffices. Since D>=(w+1)!
+and log D_i=O(m), w=O(m/logm), and hence W=exp(o(m)). Choose a unit numerator
+in a block starting at ceil(D_i*U_i) or ending at floor(D_i*U_i), according
+to the prescribed sign. The target is not integral; the resulting nonzero
+edit eta_i has the chosen sign and abs(eta_i)<=W/D_i=exp(-6m+o(m)).
+
+The exact difference from the actual raw state is
+ sum_(m_i<=n)16^(n-m_i)*eta_i.
+Through n<=m+floor(c*m), its absolute value is at most
+ r*exp((c*log16-6)*m+o(m)),
+which tends to zero. For m>=T, this lies below the actual cut margin and
+preserves all floors and their increments. No comparison is claimed to
+avoid the entire original interval. Simultaneous prime absence holds to4m-1;
+for large clusters the matched window ends earlier because6/log16<3.
+
+A matching unconditional upper bound applies to every successive regridding
+in this class, including nonunit choices. At M, the actual denominator has
+p_r but the comparison denominator does not, so their difference is nonzero.
+E clears it, giving magnitude at least1/E. After M it amplifies by16 each
+step, and equal floors are impossible by M+ceil(log_16 E). Thus under the
+cut gap the optimized first-split lag from m has the same leading scale
+6m/log16. The later forced split is not a target hit.
+
+Thus these congruences do not force a premature split for every choice in
+the flexible grids: for each prescribed sign pattern, compatible choices
+exist. This does not decide a stricter
+nearest-only selection, coherent removal across reinjection or an infinite
+common-hole seed family. A new consumer must constrain actual selected
+numerators or another genuine input, rather than count removable primes.
+
+Immutable packet `/tmp/pi-m4-joint-cut-erasure.ohPFSI/`: report hash
+`441e0d99c9410a2abe96679688a30202f3b8ac97c2c2357502c960584876cbf8`,
+checker hash `a4b178384b376437b21ddbce81c46602f2e1ad4c7cdb55fd6b07fe72031ed27b`,
+replay hash `e0e71de4dcb6a8a0383a5d62c83ff5125a8362f96f72857ab9b955838f2c0967`.
+Parent replay passed22977 exact checks on three clusters and twenty sign
+patterns, with stdout identical to the frozen replay. Finite fixture cut
+minima are not eventual holes. The asymptotics and PNT use are paper inputs,
+not certified by those checks. Independent mathematical/transcription review
+completed: D1 reinjection-index wording corrected and rechecked; I1 span/
+threshold and I2 existential-choice clarifications applied. Q1 nearest-only
+case remains open. No Lean changes; V/M4 remain open.
