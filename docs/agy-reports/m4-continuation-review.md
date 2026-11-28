@@ -6883,3 +6883,35 @@ Full transcription follow-up:
 Full final correction verification:
 
 > D1 is fixed. The lower bound now holds almost everywhere, consistent with the zero endpoint values. I1 remains resolved by the three explicit forward comparisons. I2 is implemented by defining P before using it. No remaining defects, improvements, or open questions in the reviewed scope. This was a read-only verification with no new experiment.
+
+## Sol sparse-contract screen — 2026-11-28 UTC
+
+Independent fresh Sol/Medium reviewer `/root/sparse_review` reviewed immutable
+`/tmp/pi-m4-sol-sparse-contract.dxtUkY/report-v1.md`, hash
+`0cf9568c6d81b1be90f3f8decb98107976b6f0cf2192df084bde85ec049f3059`,
+checker hash `11332deb0a1bfdd469e3289df50bd17a499b03132863f07e26309c009f74b8b3`,
+and only the generic sparse-time owner append relative to preappend copy
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-sparse-integration-obcgqlvx/`.
+Parent replay `python3 /tmp/pi-m4-sol-sparse-contract.dxtUkY/check-v1.py`,
+exit0:481 shift/gap,455 count,5689 cells,630 affected-block fixtures and one
+circular bound. Baseline build/Test passed; no Lean edits or actual BBP census.
+Dispositions: no D. I1 production now explicitly says unrestricted late hits
+and sufficiently late selected misses persist under vanishing circular error;
+no perturbed normality claim. I2 immutable “increasing h” phrase is not adopted
+and applies only while j<=s^2. Q1 actual BBP margined placement remains open.
+Full final review return follows, with plain mathematical notation.
+
+> The generic separation holds. A base-16 orbit can visit every open interval arbitrarily late while missing(3/4,7/8) at every index2^s+j with s>=32 and0<=j<=s^2. This covers all shifts permitted by the checked transfer. It does not establish anything about whether the actual BBP frozen prefixes hit those targets.
+>
+> **Defects:** None found. I checked the zero-based indexing, strict cylinder endpoints, protected-set and gap counts, normality-preservation bound, and circular-distance argument.
+>
+> **Nonblocking improvements**
+>
+> - **I1 — Production, lines2733–35.** State explicitly that vanishing circular error preserves unrestricted late visitation and the miss at all sufficiently late selected indices. Finite initial errors can create early selected hits, and an arbitrary perturbed sequence need not itself be a radix orbit.
+> - **I2 — Immutable report, line38.** If reusing the phrase “merely increasing h,” qualify it to shifts that remain within j<=s^2. Production already omits that phrase.
+>
+> **Open question**
+>
+> - **Q1 — Actual BBP placement.** For each target and threshold, the checked route still needs an admissible anchor and shift whose actual frozen phase lies in(a+e_s,b). This is open but does not block acceptance of the generic separation.
+>
+> I verified both supplied hashes, read both adversarial guides and the replacement procedure, inspected the Lean signature and audit guards, and confirmed that the production diff only appends the scoped section. Build, test, and finite-check results are caller receipts, not independently rerun. No files or Git state were changed.

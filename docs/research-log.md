@@ -8080,3 +8080,27 @@ At22:18:08 the schema1 meter was nonstale/exit0, same account/prolite/reset,
 59trial remain. A fresh strategy test now quantifies whether selected dyadic
 hits are stronger than unrestricted V, via sparse digit constraints; this
 cannot refute the actual BBP contract. M4 remains open.
+
+## 2026-11-28 — Sol experiment: sparse selected hits are a stronger generic target
+
+The [generic contract test](m4-fourier-windows.md#generic-late-visitation-does-not-imply-these-sparse-selected-hits)
+constructs a rich radix orbit with digits0 at all2^s+j,0<=j<=s^2. Protected
+positions have density0 and leave unbounded gaps for every word. Zeroing the
+same positions preserves normality of any normal input. This separates generic
+unrestricted V-style visits from selected visits, not two propositions about
+actual BBP. The conditional Lean transfer and exact margin/index are unchanged.
+Vanishing circular error preserves late visits and sufficiently late misses.
+
+Separate mathematical/transcription review found no D. I1 eventual-perturbation
+scope applied; I2 overly broad increasing-h phrase excluded; Q1 actual placement
+remains open. [Full review/hashes](agy-reports/m4-continuation-review.md#sol-sparse-contract-screen--2026-11-28-utc)
+and parent finite replay retain481/455/5689/630/one fixtures with no BBP data.
+No Lean edits. Normality preservation is conditional on a normal input; the
+rich construction is unconditional. No new consumer or novelty is claimed.
+
+At22:22:40 the meter was schema1/exit0/nonstale,same original account/plan/reset,
+99% and credits31793.4978140000 unchanged:1point charged,4block/59trial left.
+Fresh Gaussian-tail test now investigates a genuinely different rational
+approximation after the optimal finite-truncation obstruction. It must verify
+positive quadrature error, rationality and exact source hypotheses before any
+claim of a phase consumer. Actual target hits remain required; V/M4 open.

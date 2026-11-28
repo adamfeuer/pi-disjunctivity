@@ -2698,3 +2698,59 @@ No digit census or new Lean result. Independent mathematical review found no
 defects; I1 three-comparison clarification is included above. Production
 transcription review completed: D1 endpoint qualifier fixed and rechecked,
 I2 upper-bound name applied. V/M4 remain open.
+
+### Generic late visitation does not imply these sparse selected hits
+
+This is a generic radix-orbit comparison, not a statement that the actual
+BBP selected hits fail. Let phi_x(n)=fract(16^n*x), with zero-based digits.
+There exists x in[0,1) with visits arbitrarily late to every real interval
+0<=a<b<=1, yet phi_x(2^s+j)<1/16 for all s>=32 and0<=j<=s^2.
+Thus unrestricted late visitation does not imply visits in(3/4,7/8) on
+these windows. Selected all-interval hits at unbounded exponents would imply
+late visitation, so they are strictly stronger in this generic class.
+
+Put digit d_i=0 on U=union_(s>=32)[2^s,2^s+s^2]. Every suffix contains a
+later zero, making x=sum_i d_i*16^(-(i+1)) a canonical expansion. At n inU
+its first fractional digit is d_n=0, so phi_x(n)<1/16. The original shift
+constraints imply j<=s(s+4)/16<=s^2. Every permitted shift and every compatible
+grid-anchor subfamily is therefore included. The miss persists with the
+interior margin imposed; this is not a test of actual BBP digits or prefixes.
+
+For K=floor(log_2 M), the protected count through M is at most
+sum_(s=32)^K(s^2+1)<=(K+1)(K^2+1)=O((log M)^3), hence has density zero.
+The gaps have2^s-s^2-1 positions and grow without bound. At stage k put the
+concatenation of every word of lengths1 through k in a fresh sufficiently
+large gap, and fill all other positions with zero. Every finite word occurs
+arbitrarily late. For any target choose ell with2*16^-ell<b-a and
+m=floor(16^ell*a)+1. Its padded word has cell
+[m/16^ell,(m+1)/16^ell) strictly inside(a,b), proving late visits including
+a=0 or b=1.
+
+Alternatively, for any normal input, changing only U to zero preserves
+normality: at most ell*#(U intersect[0,M+ell-2])=o(M) of the first M
+length-ell blocks can change. This is a preservation statement, not a new
+normal-number existence proof. The rich construction itself is unconditional.
+The unrestricted late hits and the selected-time miss persist under
+vanishing circular error, with the miss guaranteed at all sufficiently late
+selected indices. Shrink a target strictly inside itself for the late-hit
+transfer; for the selected miss,
+the circular separation of[0,1/16] from(3/4,7/8) is at least1/8.
+
+The invalid generic inference would be from a late hit at an arbitrary index
+to one inside these windows. This neither refutes actual BBP placement nor
+changes the checked one-way transfer, its margin e_s or recurrence index
+2^s+j+1. It is not a logical separation of two propositions about one fixed
+BBP sequence. No new larger-anchor consumer is claimed. A route proving
+these selected hits needs additional BBP-specific input and may establish
+more placement information than V alone requires.
+
+Immutable report `/tmp/pi-m4-sol-sparse-contract.dxtUkY/report-v1.md`, hash
+`0cf9568c6d81b1be90f3f8decb98107976b6f0cf2192df084bde85ec049f3059`;
+checker `check-v1.py`, hash
+`11332deb0a1bfdd469e3289df50bd17a499b03132863f07e26309c009f74b8b3`.
+Parent replay passed481 shift/gap,455 count,5689 cell,630 affected-block
+fixtures and one circular bound. These are finite combinatorial diagnostics,
+not BBP data, a universal proof certificate or a novelty claim. No Lean edits.
+Independent mathematical/transcription review found no defects. I1 eventual
+perturbation wording applied; I2 unbounded-h wording excluded. Q1 actual
+BBP placement remains open; V/M4 remain open.
