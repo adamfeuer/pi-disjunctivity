@@ -2,6 +2,45 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## First Sol block closeout — 2026-11-28, 23:31 UTC
+
+New research stopped at the23:27 conservative resource guard. All thirteen
+paper screens and the first-block retrospective have completed their required
+independent Codex review; corrections and D/I/Q dispositions are retained in
+`docs/agy-reports/m4-continuation-review.md`. No Lean theorem or unconditional
+visit was added. V/M4 remain incomplete. The strongest analytic gain is a
+growing-order Gaussian rational predictor whose signed forward error tends
+to zero; actual target placement with its required margin remains unproved.
+
+Original fresh baseline:2026-11-28T21:35:38.146768Z, account fingerprint
+cee2e59cde1858c5,prolite,weekly reset2026-12-05T21:34:44Z,100% remaining,
+credits31793.4978140000. Fresh schema1/exit0/nonstale closeout reading
+2026-11-28T23:31:59.372398Z: same account/plan/window,96% remaining and
+unchanged credits. Charge4 measured account-wide points; retain1 first-block
+point for whole-point uncertainty and finalization under the5-point ceiling.
+The60-point trial has56 unused points. Neither ceiling is claimed exhausted;
+no reset, purchase or spending-credit use was initiated. Preserve this
+baseline across chats. Model/speed selection was user-confirmed; ask the user
+when the setting cannot be read rather than infer it from tool visibility.
+
+The thirteenth screen refutes a uniform-from73 three-return spacing claim
+at p=73, not an eventual law or V. Parent replay matched101 exact checks.
+The retrospective is `docs/retrospectives/retrospective-2026-11-28-m4-sol-block-1.md`.
+Baseline pinned `lake build` and `lake env lean Test.lean` passed; no Lean,
+pin or dependency changes were introduced. Final scoped publication includes
+this closeout, the spacing screen, its log/review and the retrospective;
+identify it with `git log -1 -- docs/retrospectives/retrospective-2026-11-28-m4-sol-block-1.md`.
+Earlier twelve screens are published throughf9bf98e. Verify final HEAD against
+the configured remote after pushing. Preserve unrelated working-tree edits.
+
+Next bounded test: distinguish enough actual return indices from distribution
+of their exact complementary phases; test a target-dependent placement claim
+or canonical cut-branch constraint. Keep the actual initialization, unbounded
+thresholds, interior margins and recurrence index n+1. Count alone does not
+supply spacing or a hit. No known hit-producing argument was cut short.
+This block ended for its resource reserve, not mathematical difficulty or
+M4 acceptance. The trial remains incomplete with its saved unused budget.
+
 ## Current continuation — 2026-11-27
 
 **V/M4 remain open.** B1–B3 and conditional B4/P3 remain the checked frontier;

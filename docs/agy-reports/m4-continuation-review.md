@@ -7184,3 +7184,46 @@ Full final correction verification:
 > Focused recheck passed. D1 is resolved by restoring m>=T and1/p<delta for positivity at all three returns. I2 is implemented by separating arc disjointness,5h<3h_next, from containment,5*13<p. No remaining defects in the reviewed append.
 >
 > The v2 hashes are unchanged, so I1 remains resolved. Q1 remains open and nonblocking for this diagnostic. No cofactor-spacing or visitation result is claimed. I did not rerun the checker or builds.
+
+## Sol actual-return spacing and block checkpoint — 2026-11-28 UTC
+
+Independent fresh Sol/Medium reviewer `/root/spacing_checkpoint_review`
+assessed `/tmp/pi-m4-actual-return-spacing.fPNmtn/report.md`, hash
+`2bd4f5b63da3a0c7fd43ad16660a969d14f7963d04e22c360c9f10adcda7b02d`,
+checker `4ba0c852d901b322eafa39d369347d9608bb26fdf70406a277d49738da1d388f`,
+receipt `55ac69760de5a341e87b7e3031090931b0f108b8d722250c4a483d89a8fd72e1`,
+and only the return-spacing owner append against preappend snapshot
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-return-spacing-integration-neggzlu8/`.
+It also reviewed the new first-block retrospective as a dated observational
+checkpoint, then its23:27 resource-closeout paragraph. Parent captured replay
+exited0 with101 checks and was byte-identical to the frozen receipt. Baseline
+build/Test passed; no Lean changes. Fresh96% caller meter retains same account,
+reset and credit balance,4points charged,1block/56trial reserved/unused.
+
+Dispositions: no D. I1 self-contained cut-free decomposition applied and
+rechecked. Q1 actual late placements or adequate spaced return sets remains
+open. Retrospective claims no controlled model advantage or exhausted cap.
+The one remaining point is reserved, not reported spent. Full returns follow
+in plain mathematical notation.
+
+> The exact screen and its production append are sound. At p=73, the first three anchors are all the quiet returns. Their maximum cofactor gap exceeds6759/10000>1/2, refuting the stated uniform-from-73 claim. The known shift4/73 also leaves all three phases outside(2/5,9/10). Neither fact refutes an unspecified eventual law or V.
+>
+> The covering criterion correctly uses a strict inequality. At equality an open arc can occupy the entire gap while excluding both endpoints. The resulting N>1/w bound concerns coverage under every translation, not a hit under the fixed actual shift.
+>
+> The retrospective is a dated observational checkpoint. The twelve completed screens match local commit history and review entries. Its97% caller reading is consistent with three measured points charged and two block points and57 trial points remaining. It distinguishes the prospective guard from exhaustion, and does not claim M4 acceptance or a measured model-quality advantage.
+>
+> - **Defects:** None found.
+> - **I1, nonblocking:** Make the cut-free decomposition self-contained in `report.md:18–24` or the owner append. For0<=i<=n<4m, all denominators are below4p, and p,2p,3p have residues1,2,3 mod8. The only divisible denominator is8i+1=p at i=m. Thus the cofactor is p-integral independently of the cut used in the preceding owner section.
+> - **Q1, nonblocking:** Actual late placement remains open. The next candidate must produce a hit for the known shift, or prove sufficient circular spacing for arbitrary target width at arbitrarily late anchors. A return-count bound alone settles neither.
+>
+> I read both adversarial guides, `AGENTS.md`, and the replacement procedure in full. I verified the three supplied packet hashes, inspected the exact owner append against its preappend copy at baseline `f9bf98e`, and reviewed retrospective hash `c0175043…`. I inspected the checker, frozen output, Lean interface, and relevant budget and review records. The101-check replay, build and Test results, live publication verification, and23:25:24 meter reading are caller evidence, not independent executions. I made no edits or mutations and ran no probes or builds.
+
+Full focused correction/resource return:
+
+> Focused recheck passed. I1 is resolved. The owner append now identifies the unique p-pole and establishes that C_n is p-integral without a cut or avoidance hypothesis. The mathematical claim is unchanged.
+>
+> The23:27 resource paragraph agrees with the handoff and caller receipt. A reading of96% against the original100% baseline charges four measured points, leaving one first-block point and56 trial points. The paragraph distinguishes the reserved point from measured spend, the earlier active snapshot from closeout, and the guard from exhaustion.
+>
+> **Defects:** None. **New improvements or questions:** None. Q1 remains open and nonblocking. V/M4 remain incomplete.
+>
+> I inspected the changed paragraphs and handoff read-only. Reviewed hashes were `a206f3f2…` for the owner document and `76223036…` for the retrospective. I did not rerun the meter, checker, or builds.

@@ -8253,3 +8253,35 @@ A narrow exact spacing screen tests the proposed uniform-from73 three-return
 max-gap<1/2 claim on the fixed primes. A finite counterexample cannot refute
 an eventual unspecified-threshold claim or V. Keep room for required review
 and checkpoint under the5-point first-block ceiling.
+
+## 2026-11-28 — Sol first-block resource checkpoint and actual spacing screen
+
+The [exact spacing screen](m4-language-auxiliaries.md#the-uniform-from73-three-return-spacing-claim-is-false)
+refutes the specified uniform-from73 max-gap<1/2 claim at p=73. Its actual
+three-return gap exceeds6759/10000; all six eligible fixed fixtures fail.
+This does not refute an unspecified eventual threshold or V. The strict
+translated-covering criterion and return-count necessity are stronger than
+one target hit at the actual shift. Parent replay matched101 frozen exact
+checks; no prime hunt, digit-word census or universal phase certificate.
+
+Independent mathematical/transcription and checkpoint review found no
+D; I1 cut-free decomposition applied/rechecked. Q1 actual late placement
+remains open. [Full review/evidence](agy-reports/m4-continuation-review.md#sol-actual-return-spacing-and-block-checkpoint--2026-11-28-utc)
+retains hashes and all dispositions. The [first-block retrospective](retrospectives/retrospective-2026-11-28-m4-sol-block-1.md)
+records observational progress and limits, without a controlled Sol/Astra
+quality claim. No Lean/dependency changes; baseline build/Test passed.
+
+At23:27:27.377074Z the original account/prolite/reset meter was schema1,
+exit0,nonstale and96% remaining; credits31793.4978140000 unchanged. Charge
+4points from the original100% baseline, leaving1first-block/56trial points.
+No new research after this guard: retain the point for whole-point meter
+uncertainty, the already-running review and finalization within the5-point
+ceiling. It is not reported as spent, and neither cap is called exhausted.
+This is the actual reason for ending new research in this block, not a proof
+result or mathematical difficulty. V/M4 remain incomplete.
+
+Next bounded research question: distinguish supply of enough actual return
+indices from distribution of their exact complementary phases; test a
+weaker target-dependent placement claim or an exact branch constraint before
+assuming uniform covering. No known hit-producing argument was truncated by
+the allowance. Resume from the saved baseline/budget rather than resetting it.

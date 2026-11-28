@@ -1911,3 +1911,53 @@ certificate. Independent mathematical/transcription review completed: I1
 expanded replay coverage applied, D1 eventual-time qualifier restored and
 rechecked, I2 arc justification clarified. Q1 actual spacing remains open;
 V/M4 remain open.
+
+## The uniform-from73 three-return spacing claim is false
+
+The exact actual cofactor-return screen refutes this precise assertion:
+for every prime p=8m+1>=73, the three phases at m,m+d,m+2d have maximum
+circular gap<1/2, where d=ord_p(16). It does not refute an eventual claim
+with an unspecified threshold or V. No prime search beyond the preceding
+eight fixed fixtures was performed. For m<=n<4m, set
+C_n=S_n-4*16^(n-m)/p. All original denominators through n are below4p;
+among p,2p,3p only residue1 modulo8 matches an actual pole, at i=m.
+Thus C_n is p-integral independently of any cut or avoidance hypothesis.
+
+At p=73, m=d=9, set x_n=fract(C_n). Exact arithmetic gives
+ floor(10000*x_9)=2973, floor(10000*x_18)=449,
+ floor(10000*x_27)=9733, and x_18<x_9<x_27.
+Hence the gap x_27-x_9 is greater than6759/10000>1/2. These are all three
+quiet returns at that prime. After the actual translation by4/73, all three
+also miss(2/5,9/10); this is a finite window, not permanent avoidance.
+All eight fixture gaps exceed1/2; only the six primes>=73 address the
+screened claim. The initialized recurrence and p-free complementary phases
+are exact rational values, not resampled data or decimal approximations.
+
+For a nonempty set X of N distinct circle points and0<w<=1, every translation
+of X meets a prescribed open arc of width w if and only if maxGap(X)<w.
+An empty open arc lies between consecutive points and has length at most
+the largest cyclic gap; conversely a gap of length at least w supplies a
+missing open subarc of width w. Equality fails because endpoints are not
+inside the open arc. Cyclic gaps sum to1, so this uniform covering requires
+N>1/w. It is not a cardinality necessity for a hit under just the one
+actual translation4/p.
+
+In the whole quiet block m<=n<4m, the exact common-p returns are
+n=m+j*d for0<=j<3m/d, because d divides m. There are3m/d indices before
+deduplicating cofactor phases. Three points can never supply this strict
+uniform consumer for w<=1/3, even at perfect spacing. Suitable larger return
+sets at arbitrarily late anchors would be a sufficient route only if their
+actual spacing were proved; the exact translate identity would then yield
+bbpRecurrence(n+1) in the target. Neither the required spacing nor a new
+late visit follows here. A weaker target-dependent hit could hold without
+this stronger covering property.
+
+Immutable packet `/tmp/pi-m4-actual-return-spacing.fPNmtn/`: report hash
+`2bd4f5b63da3a0c7fd43ad16660a969d14f7963d04e22c360c9f10adcda7b02d`,
+checker hash `4ba0c852d901b322eafa39d369347d9608bb26fdf70406a277d49738da1d388f`,
+receipt hash `55ac69760de5a341e87b7e3031090931b0f108b8d722250c4a483d89a8fd72e1`.
+Parent replay passed101 exact checks, byte-identical to the frozen receipt.
+No digit-word census, Lean change or eventual-law counterexample. Independent
+mathematical/transcription review completed with no defects. I1 cut-free
+decomposition clarification applied; Q1 actual late placement remains open.
+V/M4 remain open.
