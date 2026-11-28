@@ -2898,3 +2898,85 @@ novelty claim or V result. Independent mathematical/transcription review
 completed without defects. The two correction formulas are algebraic
 consistency checks sharing moments; Q1 combined cancellation remains open.
 M4 remains open.
+
+### Combined predictor cancellation and an order-dependent odd resultant
+
+Keep actual S_N and the same Gaussian order N, and write
+ F_N=16^N*(S_N+R_N(N))-R_N(2N),
+ q=den(S_N), d1=oddDen(R_N(N)), d2=oddDen(R_N(2N)),
+ g1=gcd(d1,lcm(q,d2)), c1=d1/g1.
+For an odd prime, a unique deepest denominator term survives with its whole
+prime power. Thus c1 divides oddDen(F_N). This is only a weaker excess
+factor: if its prime has depth e1>max(eq,e2), the full p^e1 survives.
+Full unique-depth divisors can be extracted without factorization by
+ gcd(d1,c1^bit_length(d1)),
+and analogously for the other terms, using modular exponentiation.
+
+Ties need the actual numerator. Use the full denominator
+D=lcm(q,den(R_N(N)),den(R_N(2N))), retaining any powers of2, and the
+integer common numerator K. Then den(F_N)=D/gcd(D,K). At an odd prime
+of maximum depth E>0, cancellation occurs exactly when the sum of the signed
+deepest units is0 modulo p, with surviving depth E-min(E,v_p(K)).
+
+The exact diagonal fixtures give genuine cancellation by3 at N=4:
+the3-valuations of(q,d1,d2,D,K,den(F_N)) are(2,2,0,2,1,1).
+At N=1,2,4,8,16 the bit lengths of(d1,d2,c1,den(F_N)) are respectively
+(11,12,4,25),(38,38,35,90),(152,158,143,335),
+(661,674,653,1394),(2983,3008,2971,6110).
+In these five fixtures d1,d2 are coprime and the full combined denominator
+is odd; neither fact is asserted universally. No blanket non-cancellation
+claim is valid merely from the isolated corrections.
+
+There is an actual order-dependent overlap bound at m=N=2^s. Let A_m be
+the primitive integer polynomial proportional to the preceding p_m. Its
+constant is odd, its nonconstant coefficients are even, and its leading
+coefficient has2-valuation1 because v2(binom(2m,m))=1. Clearing odd
+denominators and removing odd content preserves these facts. Its reversal
+is Eisenstein at2, so A_m is irreducible over Q. Define
+ V_m(X)=(A_m(2X)-A_m(X))/(2X), T_m=abs(Res(A_m,V_m)).
+V_m is integral of degree m-1 and has odd leading coefficient. Thus T_m
+is nonzero by irreducibility and odd by reducing Res(V_m,A_m) modulo2:
+V_m keeps its leading unit while A_m becomes constant1.
+At a=-8m, A_m(a) is odd and2a is a signed power of2. Hence
+ gcd(A_m(a),A_m(2a))=gcd(A_m(a),V_m(a)) divides T_m.
+
+With L_m=lcm_(k<=2m-2)den(h_k), the divided-difference square formula
+bounds the two full Gaussian denominators by L_m*A_m(a)^2 and
+L_m*A_m(2a)^2. Consequently
+ gcd(d1,d2) divides oddpart(L_m)*T_m^2,
+ g1 divides q*oddpart(L_m)*T_m^2.
+These constants depend on m. No uniform nontrivial c1 follows. Even the
+sufficient size comparison d1>q*oddpart(L_m)*T_m^2 fails at m=1, although
+c1=13 there. Irreducibility and real roots alone do not imply coprimality:
+the toy2X^2-6X+1 shares3 at(-16,-32); it is not the actual polynomial.
+
+A separate sufficient local criterion retains explicit hypotheses. At odd
+ell, assume h_k integral for k<=2m-1, the moment Hankel determinant is a
+unit, and the leading coefficient of A_m and Res(A_m,A_m') are units.
+At a root z modulo ell the integrated divided difference C(z) cannot vanish:
+otherwise orthogonality puts A_m(X)/(X-z) in the kernel of the unit Hankel
+matrix. The derivative numerator A_m'(z)*C(z)-A_m(z)*C'(z) is then a unit,
+so a Gaussian pole has exactly even depth2*v_ell(A_m(z)). If ell does not
+divide T_m, at most one evaluation has a pole. An odd positive depth of
+q therefore survives in the combined predictor, either as that odd depth
+or as a unique larger even Gaussian depth.
+
+Every prime ell=1 mod4 with4m+3<ell<=8m+1 has depth1 in the actual q:
+exactly one original BBP summand has that pole. Its moment-integrality
+hypothesis is automatic since den(h_k) divides(k+1)*15^(k+1). What is
+not proved is that arbitrarily large dyadic orders admit such a prime
+avoiding the leading/discriminant/Hankel/dilation exceptional factors.
+Even that missing lemma would obstruct clearing only; it would not locate
+an interior target or control a nearest integer. No V result follows.
+
+Immutable packet `/tmp/pi-m4-combined-gaussian.IV7zLb/` contains
+`report-v2.md`, hash
+`940af9e71cb50c9b08afed1424292c2b3fd9c68a9cc2bb383853e97c53a86208`,
+checker hash `410f7be8a77a6251606f4a6194e382583f4cb5bbdd086ee09ef45a2d37f96d9b`,
+and fixture hash `e5e444cb12faeb711060e4fbfc33bdfbad7e179d1a74155a2c46af0cccc2f730`.
+The checker replay reproduces all five full rational fixtures exactly, with
+no factorization, initialized phase, target or digit census. Paper proofs,
+not the finite fixtures, support the valuation/resultant claims. Formatting
+cleanup and independent mathematical/transcription review are complete.
+No defects found; I1 local-screening simplification deferred, Q1 uniform
+non-clearing and Q2 actual placement remain open. No Lean changes, V/M4 open.

@@ -6992,3 +6992,41 @@ Full focused production return:
 > - **Q1.** Unchanged. Combined-predictor cancellation and interior placement remain unproved, and neither blocks the isolated result.
 >
 > Read-only comparison found one append, `docs/m4-fourier-windows.md` lines2831–2897, with no preceding changes against the supplied snapshot. The append SHA-256 is `66c3472b9a92bfb0dc1d555c8c1958128823cc6b5a1ffbd591e6d90d05a5ccae`. The reviewed full-file SHA-256 is `db41adc95ed5d2d87bdb68da9321769a03eb6b85ece94bbd3fac0794d3743cae`. The replay remains caller evidence.
+
+## Sol combined-Gaussian cancellation screen — 2026-11-28 UTC
+
+Independent fresh Sol/Medium reviewer `/root/combined_review` assessed
+`/tmp/pi-m4-combined-gaussian.IV7zLb/report-v2.md`, hash
+`940af9e71cb50c9b08afed1424292c2b3fd9c68a9cc2bb383853e97c53a86208`,
+checker hash `410f7be8a77a6251606f4a6194e382583f4cb5bbdd086ee09ef45a2d37f96d9b`,
+fixtures hash `e5e444cb12faeb711060e4fbfc33bdfbad7e179d1a74155a2c46af0cccc2f730`,
+and only the combined-cancellation owner append versus preappend snapshot
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-combined-integration-ia2_d9e2/`.
+The earlier immutable v1 has formatting escape damage and is superseded by
+v2's plain notation; no mathematical claim or checker was changed. Parent
+replayed the checker with captured stdout: exit0, full output byte-identical
+to frozen fixtures, all three scope hashes matched. Five N=1,2,4,8,16 fixtures
+include actual factor3 cancellation at N=4. No prime factoring or phase/digit
+census. Baseline build/Test passed; no Lean changes.
+
+Dispositions: no D. I1 optional removal of redundant leading-unit hypothesis
+and cheaper local residue/derivative screening deferred: stronger explicit
+hypotheses are correct, and no prime screen is adopted in this task. Q1
+uniform good-prime/non-clearing and Q2 actual placement remain open. The
+next research question changes to global avoidance rather than extending
+more denominator-only criteria. Full final return follows in plain notation.
+
+> **Verdict.** The combined-predictor valuation rule, odd dilation resultant, order-dependent overlap bound, and conditional even-pole rule are sound. The five fixtures support the stated finite results, including loss of exactly one factor of3 at the initialization–old-Gaussian tie at N=4. Nothing in the reviewed material proves uniform non-clearing, controls admissible timing, or establishes V/M4.
+>
+> **Defects.** None.
+>
+> **Nonblocking improvements.**
+>
+> - **I1 · Local criterion, report lines117–149.** The leading-coefficient unit hypothesis follows from integral moments through degree2m-1 and a unit det H_m. Solving the monic orthogonality equations over Z_(ell) gives integral monic coefficients. If the primitive integer polynomial’s leading coefficient were divisible by ell, all its coefficients would then be divisible by ell, contradicting primitivity. For a specific candidate prime, the global resultant exclusions can also be replaced by checking the two evaluation residues directly and checking the derivative only at a sole root, if present. These are optional simplifications for future prime screening. The current stronger hypotheses are correct. No screening was run.
+>
+> **Open questions.**
+>
+> - **Q1 · Uniform non-clearing.** The bound involves order-dependent factors. The good-prime route still needs arbitrarily large dyadic orders admitting a prime in the stated class and range with the required local avoidance, or another sufficient mechanism. A finite replay cannot establish this. This remains open without blocking acceptance of the conditional result.
+> - **Q2 · Actual placement.** Non-clearing does not establish the error-margined interior condition at an admissible shift. A route to V still needs the actual predicted phase in the required interval for every target at arbitrarily large permitted anchors. Denominator growth or the exclusion of an exact integer does not resolve that obligation.
+>
+> **Evidence and scope.** I checked the three frozen hashes against the request and compared the appended production section against its supplied preappend snapshot. The last production version inspected has SHA-256 `45d2c369f82f27758ec263ee3f79f1a224c39a323b47a01c987878ba64f5c8b3`. I read `AGENTS.md`, the replacement procedure and disposition contract, and both adversarial guides. I traced the checker’s exact rational arithmetic, the normalization from the prior appendix, the degree-drop convention in the mod-2 resultant, and the Hankel and derivative arguments. The five-fixture replay and baseline Lean build/Test results were caller receipts, not independently rerun. No edits, builds, probes, services, or Git mutations were performed. The paper arguments are not new kernel-checked Lean results.

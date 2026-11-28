@@ -8154,3 +8154,28 @@ remaining,credits31793.4978140000 unchanged:2points charged,3block/58trial left.
 The next task directly tests cancellation in the full actual rational
 predictor through coprime-excess denominator factors, not an inference from
 isolated denominator growth. No target placement or V/M4 acceptance follows.
+
+## 2026-11-28 — Sol experiment: actual combined cancellation
+
+The [combined predictor screen](m4-fourier-windows.md#combined-predictor-cancellation-and-an-order-dependent-odd-resultant)
+finds exact factor3 cancellation at N=4, so isolated correction denominators
+cannot justify blanket non-cancellation. Unique deepest terms retain full prime
+powers, and explicit excess divisors survive. Actual diagonal orthogonal
+polynomials have reversed Eisenstein form; an odd nonzero dilation resultant
+bounds overlaps, with constants depending on order. A good-prime criterion
+retains its moment/Hankel/discriminant assumptions; infinitely often avoiding
+all exceptional factors is unproved and would still give no target placement.
+
+Separate mathematical/transcription review found no defects. I1 optional local
+screening simplifications deferred; Q1 uniform non-clearing and Q2 actual
+placement remain open. [Full evidence/review](agy-reports/m4-continuation-review.md#sol-combined-gaussian-cancellation-screen--2026-11-28-utc)
+records formatting-only report-v2 cleanup, all hashes and parent captured
+replay byte-identical to five frozen fixtures. No phase census, factoring or
+Lean changes. No uniform coprimality inferred from small fixtures.
+
+Fresh22:45:40 meter schema1/nonstale/exit0,same account/prolite/reset,98%
+remaining,credits31793.4978140000 unchanged:2charged,3block/58trial remain.
+Fresh global_avoidance_recovery worker now tests a consequence of permanent
+avoidance at every sufficiently late actual index, rather than extend
+clearing-only bounds or demand the stronger sparse-selected property.
+Actual A and zero history stay fixed; V/M4 remain open.
