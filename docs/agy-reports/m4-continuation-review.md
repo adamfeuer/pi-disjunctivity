@@ -7131,3 +7131,56 @@ Full final correction verification:
 > Focused recheck complete. D1 is resolved. The append now states the ambient divisibility induction correctly and uses4m_j>=4m>M for earlier erased primes. I1 and I2 are implemented. The span bound is fixed explicitly, the floor threshold retains its dependence on c,T,delta, and compatible edits are asserted to exist for each sign pattern without claiming every edit succeeds. Q1 remains open and nonblocking. The nearest-only case is outside the result.
 >
 > No new defects found. The corrected append matches the frozen conditional argument. The appended span has SHA-256 `ef86b982fa6948a9711dd1a46d312f0fbffc599deff7cb1baa2861abc83725f3`. I compared it read-only against the preappend snapshot and did not rerun checks.
+
+## Sol synchronized-lift norm screen — 2026-11-28 UTC
+
+Independent fresh Sol/Medium reviewer `/root/branch_norm_review` assessed
+v1 in `/tmp/pi-m4-branch-aware-norm.DEjqfB/` and only the synchronized-lifts
+append to `docs/m4-language-auxiliaries.md` versus preappend snapshot
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-branch-norm-integration-hg3ytukr/`.
+Original scope: report `0ec1a31bbbb2c39ca73f1206fa6a37f6da42194100a64bf518a8e453ce29cc7e`,
+checker `b0e1ea81795d53bef0f0ad39314f6d2e586e0ebfa8d47764bea6f4ee7d9ca3c5`,
+replay `79566e96f68b62ce94adaf95159021dfc407667700f3359bf6cd9649017433cc`.
+I1 identified weak cofactor-branch coverage, addressed in immutable v2:
+report `866ccd94a6bfe27aa4b620a8a5e3088b030d2ffb0fda4b225965d0d14587b5c1`,
+checker `b3e7dd03643e953958cbf1a729964e1a128fd56de569cf830969aa8ebafc91e2`,
+replay `e1e6fc2f0193660d6c3c1520d60a49c45841bc10f6145e4e0d9ec9f62ff7f71f`.
+Parent replay exit0 expanded12330 to14876 assertions:24 true self-cases,
+822 matching-p/different-cofactor cases and a required such case at every
+prime. The mathematical report is unchanged apart from evidence clarification;
+v1 remains immutable. Baseline build/Test passed, no Lean changes.
+
+Dispositions: I1 fixed/rechecked. Production D1 omitted m>=T for initialized
+positivity; restored/rechecked. I2 disjoint-arc inequality distinguished from
+containment and rechecked. Q1 actual cofactor spacing remains open. All time
+identification statements concern phases, not injectivity of scalar ratio
+values. No global gap or actual hit is asserted. Full returns follow in
+plain mathematical notation.
+
+> The scoped paper argument is sound. At three actual quiet returns, the symmetric ratio is an algebraic unit of relative norm one. Under the stated eventual cut-gap hypothesis and size conditions, its initialized product is positive and1-Theta_delta(p^-2), while one common relative embedding makes all three factors negative. For p=9 mod16, that embedding can be chosen outside<16>, so none of its three conjugate phases is an actual quiet-time phase. This rejects exact phase identification as the proposed transfer step. It does not rule out ratio-value coincidences or settle visitation.
+>
+> **Defects:** None. The unit argument includes beta=1 through ratios of geometric sums, without treating the individual factors as units. The coprime conductors exclude zero denominators and arc endpoints. The signed candidate arcs stay disjoint, and the quiet-time criterion requires both the matching p-component and equality of the cofactors modulo one.
+>
+> **Nonblocking improvement I1** — `check-v1.py:120–128`. In all six fixtures that exercise the time criterion, the selected k lies outside<16>. The783 criterion checks therefore never reach a matching p-component and cannot detect omission of the cofactor condition. If extending the replay, add a true self-identification and require a case with k in<16>, matching p-component, and differing cofactors modulo one. This is an unrun test suggestion, not a gap in the paper proof.
+>
+> **Open question Q1** — `report-v1.md:151–162`. The proposed next screen still needs an actual cofactor-spacing bound. For targets of width w, extending this fixed-component covering approach beyond three returns also needs enough returns. The full quiet block has exactly3m/d such return indices, and a maximum gap strictly below w requires more than1/w distinct points. The proposed exact three-return screen can inform the next route choice but cannot establish arbitrarily late hits. This does not block the diagnostic.
+>
+> **Coverage:** I read `AGENTS.md`, `docs/gemini-review.md`, and both adversarial guides in full. The proof and strategy guide SHA-256 hashes were `798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c` and `c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b`. All three scoped artifact hashes matched at baseline `35cb262c989dd2f77f17802c4ee58e9138e24c83`. I inspected the proof, checker, and replay, and did not run builds or probes or make changes. The replay exit zero,12330 assertions across eight finite blocks, and baseline build/Test passes are caller receipts. They neither kernel-check this paper argument nor establish an eventual hole.
+
+Full focused v2/production return:
+
+> The v2 replay resolves I1. It records24 true self-identifications and822 matching-p, differing-cofactor cases, with the latter branch required at each of the eight primes. All six artifact hashes matched, v1 remains unchanged, and the v2 report makes no mathematical changes.
+>
+> **D1 — Production append, near-line1868.** The initialized positivity and near-one estimate omit m>=T. The assumed gap holds only from T onward, and the first return is m. Restore m>=T alongside1/p<delta, as in the reviewed packet. This affects the production statement, not the packet or the unconditional negative-conjugate construction.
+>
+> **I2 — Production append, near-line1876.** The inequality65<p proves containment of the arcs in(0,1), not disjointness. Cite5h<3h_next for consecutive listed values to justify disjointness. The arcs themselves are correct.
+>
+> **Q1** remains open and nonblocking for this screen. No actual cofactor-spacing bound or visitation result follows. The production phase criterion correctly disclaims scalar-ratio injectivity.
+>
+> I inspected only the specified production append against its preappend copy and the v1-to-v2 artifact changes under the prior review guides. I did not rerun the checker. Exit zero and14876 assertions are caller receipts for finite evidence.
+
+Full final correction verification:
+
+> Focused recheck passed. D1 is resolved by restoring m>=T and1/p<delta for positivity at all three returns. I2 is implemented by separating arc disjointness,5h<3h_next, from containment,5*13<p. No remaining defects in the reviewed append.
+>
+> The v2 hashes are unchanged, so I1 remains resolved. Q1 remains open and nonblocking for this diagnostic. No cofactor-spacing or visitation result is claimed. I did not rerun the checker or builds.

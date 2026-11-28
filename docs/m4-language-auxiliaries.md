@@ -1829,3 +1829,85 @@ The [review record](agy-reports/m4-continuation-review.md) preserves the exact
 source scope and 786 formal/synthetic checks, which certify neither the
 asymptotics nor the source theorem. No actual-state census, Lean theorem,
 originality determination, odd-carry conclusion or V/M4 acceptance is claimed.
+
+## Synchronized actual cyclotomic lifts still have mixed signs
+
+This screen fixes the actual initialized history, rather than resampling a
+finite entry phase. Assume a permanent actual hole(a,b) after T, choose
+rational a<tau<b, and delta=min(tau-a,b-tau)>0. For prime p=8m+1 not dividing
+den(tau), the fresh-pole calculation gives
+ S_n=C_n+4*16^(n-m)/p for m<=n<4m,
+with every C_n p-integral. Before m the actual prefix is already p-free.
+Let d=ord_p(16). The supplement(2/p)=1 gives16^m=1 mod p, so d divides m.
+The three times n_j=m+j*d, j=0,1,2, lie below4m and have the same p-residue4.
+All recurrence indices remain n_j+1.
+
+Choose one p-free conductor L clearing tau, the C_n and all p-free forcing
+through the quiet block. In K=Q(zeta_L,zeta_p) over B=Q(zeta_L), the same
+relative automorphisms sigma_k fix B and send zeta_p to zeta_p^k.
+Set beta_n=exp(2*pi*i*(C_n-tau)). The actual cut phase at a return is
+z_n=beta_n*zeta_p^4. The two fixed lifts k=1+4^-1 and1-4^-1 correspond to
+changing the sole fresh4/p to(4+1)/p and(4-1)/p, while fixing the exact
+past and all quiet future forcing. Their shifts are the same plus/minus1/p
+at all three returns. Define
+ R_n=(1-beta_n*zeta_p^5)*(1-beta_n*zeta_p^3)/(1-beta_n*zeta_p^4)^2.
+No factor vanishes, by the p-free order of beta_n and p>5.
+
+The relative norm is1, since all products
+prod_(k=1)^(p-1)(1-beta*zeta_p^(a*k)), a=3,4,5,
+are the same F(beta)=1+beta+...+beta^(p-1). R_n is an algebraic unit.
+For beta of order D>1, coprime to p, a positive h with ph=1 mod D gives
+F(beta)^-1=sum_(i=0)^(h-1)(beta^p)^i, an algebraic integer; each factor
+then has integral inverse by the norm-product identity. If beta=1, the
+ratios(1-zeta_p^a)/(1-zeta_p^4) and their inverses are finite geometric
+sums because a,4 are p-units. All conjugates are real by the sine identity.
+
+Keeping the actual b_n=fract(C_n-tau), put x=b_n+4k/p and s=k/p. Exactly
+ sigma_k(R_n)=1-sin(pi*s)^2/sin(pi*x)^2.
+Its sign is positive when the circular distance of x from an integer exceeds
+that of s, negative for the reverse strict inequality. If m>=T and
+1/p<delta, the assumed cut gap applies at all three returns. Each actual
+R_n is then positive and less than1, and the
+three-factor product P satisfies1-P=Theta_delta(p^-2). Its relative norm
+is still1. This is conditional, not an assertion that the actual gap exists.
+
+Nevertheless for p>=73 a single nonidentity relative embedding makes all
+three factors negative. Use k=(p-h)/2 for h=1,3,7,13. Positivity requires
+ b_n in(1/2+3h/(2p),1/2+5h/(2p)).
+The four arcs are disjoint because5h<3h_next for successive listed h,
+and contained in(0,1) because5*13<p. Their endpoints
+have denominator divisible by p and cannot equal the p-free b_n. Each of
+three actual phases blocks at most one candidate; one candidate is negative
+at every return. Its image of P is negative. The product is not assembled
+from independently chosen embeddings.
+
+For p=9 mod16, m and d are odd, so-1 is not in H=<16> modulo p. For each
+candidate choose k or-k outside H; at least one is outside. Negating k
+reflects its positive arc about1/2. These four chosen arcs remain disjoint,
+so a common negative embedding can be chosen outside H.
+
+There is an exact phase-to-time criterion. At a return n_j and any quiet
+index ell, sigma_k(z_(n_j)) equals the actual z_ell if and only if
+ 16^(ell-m)=k mod p and C_ell-C_(n_j) is integral.
+It is uniqueness of the p-part/p-free decomposition. At repeated return
+indices only k=1 can satisfy the first condition. For the outside-H choice
+no actual quiet phase can represent that conjugate phase. This concerns
+phase identification, not an assertion that a scalar ratio is injective.
+Thus a global all-index gap does not transfer to these other embeddings;
+near1 at the initialized embedding and norm1 do not imply total positivity.
+No visitation result or exclusion of every possible norm argument follows.
+
+Immutable packet `/tmp/pi-m4-branch-aware-norm.DEjqfB/`: report hash
+`866ccd94a6bfe27aa4b620a8a5e3088b030d2ffb0fda4b225965d0d14587b5c1`,
+checker hash `b3e7dd03643e953958cbf1a729964e1a128fd56de569cf830969aa8ebafc91e2`,
+replay hash `e1e6fc2f0193660d6c3c1520d60a49c45841bc10f6145e4e0d9ec9f62ff7f71f`.
+Expanded branch-coverage v2 replay passed14876 exact assertions across
+eight finite actual quiet
+blocks, including24 true self-identifications and822 matching-p/different-
+cofactor cases. The old criterion checks all failed the p-component test.
+Finite cut gaps are not permanent holes; the norm and asymptotic
+arguments are paper proofs. No Lean changes, digit census or actual late-hit
+certificate. Independent mathematical/transcription review completed: I1
+expanded replay coverage applied, D1 eventual-time qualifier restored and
+rechecked, I2 arc justification clarified. Q1 actual spacing remains open;
+V/M4 remain open.

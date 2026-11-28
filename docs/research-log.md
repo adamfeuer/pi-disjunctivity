@@ -8228,3 +8228,28 @@ remaining,credits31793.4978140000 unchanged:3charged,2block/57trial remain.
 A fresh branch-aware discovery pass now seeks one materially different actual
 constraint, rather than extend denominator or flexible-edit bounds alone.
 No candidate placement argument is yet accepted; V/M4 remain open.
+
+## 2026-11-28 — Sol experiment: actual synchronized lifts retain mixed signs
+
+The [same-lift test](m4-language-auxiliaries.md#synchronized-actual-cyclotomic-lifts-still-have-mixed-signs)
+uses three actual quiet returns and the exact initialized complement, not
+resampled entry phases. Its unit product has relative norm1 and would be
+positive near1 under a global cut gap, yet one common conjugate makes all
+three factors negative. For p=9 mod16 it can lie outside<16>, so no actual
+quiet phase identifies it. The two-condition phase/time criterion retains
+the cofactor and does not assert injectivity of ratio values. No actual gap
+or visit follows; this rejects total-positivity transfer, not every norm use.
+
+Separate review found replay I1: old tests never exercised matching p with
+different cofactors. Expanded v2 passed14876 assertions including24 true
+self-cases and822 nontrivial cofactor cases. Production D1 eventual m>=T
+qualifier restored/rechecked; I2 arc disjointness clarified/rechecked. Q1
+actual cofactor spacing remains open. [Full cycle/evidence](agy-reports/m4-continuation-review.md#sol-synchronized-lift-norm-screen--2026-11-28-utc)
+retains immutable v1/v2 hashes and evidence limits. No Lean changes.
+
+Fresh23:23:05 meter schema1/exit0/nonstale,same account/prolite/reset,97%
+remaining,credits31793.4978140000 unchanged:3charged,2block/57trial left.
+A narrow exact spacing screen tests the proposed uniform-from73 three-return
+max-gap<1/2 claim on the fixed primes. A finite counterexample cannot refute
+an eventual unspecified-threshold claim or V. Keep room for required review
+and checkpoint under the5-point first-block ceiling.
