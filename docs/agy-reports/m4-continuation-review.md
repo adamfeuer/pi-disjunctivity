@@ -6802,3 +6802,40 @@ rendered plainly.
 > I independently reconstructed the pole and congruence calculations, both rational separation examples, and the CRT branches. In the one-mutable-top branch, no immutable top can remain because every immutable index has two mutable denominator repetitions. Thus the actual scaled prefix is a unit locally, forcing the target to be a unit as required. In the other branch two units suffice modulo every odd prime power. Positive representatives preserve reduction, and Q_N>1 eventually. The archived fixed-progression PNT result concerns the same inclusive reduced denominator, so s^2 log16-log Q_(2^s) tends to negative infinity. The generic grid contract depends on that denominator and a unit numerator, and the signed shadow depends on the unchanged future. For the separate density claim, a residue-class orbit closure with interior fills the circle under some iterate of x ->16^m x. Surjectivity then yields density in the other classes, so eventual periodicity of a rational phase shift and vanishing recurrence tails give the claimed unrestricted equivalence.
 >
 > Scope was the supplied hash-matched `report-v2.md` (`cf182c3e…fd3f0`), `check-v1.py` (`a3e25ad8…71cc0`), and only the appended `docs/m4-fourier-windows.md` section, compared with the supplied preappend copy. I applied `AGENTS.md`, the replacement/disposition procedure, and both complete adversarial guides. I inspected the archived denominator proof and checked grid/shadow contracts without opening the external PNT source or running checks. The 10,001 coefficient samples, moments, four CRT reconstructions, 178 frozen phases below the nonvacuous shadow range, and baseline Lean checks are caller receipts. No edits, builds, probes, Git operations, services, or delegation were performed.
+
+## Sol actual two-anchor screen — 2026-11-28 UTC
+
+Independent reviewer `/root/two_anchor_review`, fresh GPT-6.2 Sol/Medium,
+reviewed `/tmp/pi-m4-sol-two-anchor.MmUfZr/report-v1.md`, hash
+`4b59a37c3843f964785abbdfd1954bbbb3a03b65133d63691c37783e648a89a1`,
+checker hash `a6d871cedae676cd21297dd0791b2f8f8853df5f3fa132b482313248c3e3e4b9`,
+and only the actual two-anchor owner append against preappend copy
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-two-anchor-integration-werud07s/`.
+Caller replay `python3 /tmp/pi-m4-sol-two-anchor.MmUfZr/check-v1.py`, exit0,
+9312 compressed segments,2433 p-local tests,1910 bands,72 branch fixtures.
+Baseline build/Test passed; no Lean change. Dispositions: D1 rejected the
+immutable report's unsupported exhaustion sentence; production excludes it
+and the reviewer confirmed that repair. I1 accepted/applied, explicitly
+naming16^L*z. Q1 actual canonical branch control remains open, without
+blocking acceptance of the diagnostic. Full final return follows in plain
+math notation.
+
+> The two-anchor calculation is sound as a paper result. It establishes a signed near-identity for the normalized earlier-scale phases, an exact back-projection requiring the actual floor block, and log den(I_N)=10N+o(N) for the actual forward innovation. It proves no visit.
+>
+> **Defects**
+>
+> - **D1, resolved in production.** `report-v1.md:157–158` claims to exhaust “all identities obtainable” from normalization and the shadow. No class of identities or completeness argument is supplied. The production entry confines the conclusion to the displayed transfer and expressly disclaims exhaustive exclusion at `docs/m4-fourier-windows.md:2630–2631`. That resolves the overclaim without changing either result. No other defect found.
+>
+> **Nonblocking improvement**
+>
+> - **I1.** At `docs/m4-fourier-windows.md:2588–2591`, naming the integer as16^L*z in the identity16^j'*I_N=16^L*z-16^L*delta would make the amplification claim self-contained. The current nearest-integer caveat is correct.
+>
+> **Open questions**
+>
+> - **Q1, not acceptance-blocking for this screen.** There is still no signed estimate selecting or controlling the actual m on unbounded admissible anchors. A next test can fix h=1,v=0 and require an estimate for the canonical branch from actual inputs, rather than an average over alternative m. The denominator asymptotic alone cannot provide such an estimate.
+>
+> I checked the two segment signs independently. In the positive state, the first negative term dominates the geometric bound on all later positive terms. In the negative state,H(u)<=8/(8u+2)<8/(8u-1)=16g(u-1), which telescopes through the final partial block. For fixed eta, the finite nonzero segment numerators eventually avoid every p>eta*N, and the pole cofactors are units. The bands are (0,4] union(8,16] and (0,8], respectively. The fixed-progression PNT gives (10-eta)N+o(N) for0<eta<1, and the lcm cap gives O(sqrtN logN) for higher powers. The odd denominator is preserved by the dyadic multiplier. This differs from the earlier short-stencil bound both in lag and in exact old-prefix cancellation.
+>
+> I also traced the shadow to the checked K=3 remainder. Its kernel multiplied by N^5 converges pointwise to4u^3 and is bounded by4u^3. Thus the positive third moment gives the stated4*8^4*mu_3/N asymptotic, and delta>=epsilon suffices for divergence of16^L*delta, without a nearest-integer conclusion.
+>
+> I verified the exact report and checker hashes, read `AGENTS.md`, the replacement procedure, and both adversarial guides in full, and compared the production append against the supplied preappend snapshot. The reviewed append hash was `8598bb3c9b409b0944f9a8657160795fb84583a5ae8130bb157913b6d9cca588`. The replay counts and baseline build/Test results are caller receipts. I did not rerun them, re-audit the classical PNT proof, or test digits or visits.

@@ -8032,3 +8032,29 @@ Fresh22:03:33 meter: schema1 exit0 nonstale, original account/prolite/reset,
 59 trial. Fresh worker actual_phase_recovery now seeks one exact initialized
 rational-forcing consequence and a discriminating test, with the three
 failure screens supplied. V/M4 remain open; reviews are diagnostics.
+
+## 2026-11-28 — Sol experiment: actual two-anchor branch and denominator
+
+The [actual transition screen](m4-fourier-windows.md#actual-two-anchor-back-projection-and-the-forward-denominator)
+keeps A fixed everywhere. Its normalized phases differ by a positive vanishing
+circular error, but inversion from the later selected phase needs the actual
+long floor block m. The unnormalized innovation has ln den(I_N)=10N+o(N),
+including the lag-N/exact-old-prefix-cancellation case outside the prior short
+stencil result. The signed amplification diverges from a particular integer,
+without a nearest-integer lower bound or an exclusion of modular cancellation.
+No visit follows.
+
+Separate mathematical/transcription review completed. D1 unsupported exhaustion
+claim in the immutable draft was rejected and excluded from production; I1
+named-integer identity applied; Q1 actual branch estimate remains open.
+[Full review](agy-reports/m4-continuation-review.md#sol-actual-two-anchor-screen--2026-11-28-utc)
+records hashes, exact scope and limits. Parent replay passed9312 segments,
+2433 local-prime tests,1910 bands and72 branch fixtures, including unadmitted
+small parameters; no visit census or universal analytic/PNT check follows.
+No Lean edits; baseline build/Test passed.
+
+Fresh22:12:33 meter: nonstale schema1 exit0, original account/prolite/reset,
+99% remaining,credits31793.4978140000 unchanged. Charge1point, leave4block/
+59trial. Next actual analytic test asks whether optimal finite truncation of
+the positive Stieltjes tail expansion can control the fixed h=1 forward
+phase, or whether the best signed remainder still amplifies. V/M4 remain open.

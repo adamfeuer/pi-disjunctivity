@@ -2561,3 +2561,74 @@ lie below the nonvacuous DS range. No actual BBP hit evidence or Lean change
 is claimed. Independent mathematical and transcription review found no
 defects. I1 quantifiers, I2 grid meaning and I3 CRT handoff clarifications
 were applied; V/M4 remain open.
+
+### Actual two-anchor back-projection and the forward denominator
+
+This screen fixes A at every index. Set I_N=S_(2N)-16^N*S_N,
+the inclusive block sum from N+1 through2N. For N=2^s and h,v admissible
+at both s and s+1, write j=h(s+3)+v, j'=j+h and L=N+h.
+For raw x=16^j*S_N, y=(16^j/16^N)*S_(2N), x'=16^j'*S_(2N),
+
+    y-x=(16^j/16^N)*I_N=z-delta,
+    delta=epsilon_(s,h,v)+(16^j/16^N)*E_(2N)>0,
+    x'=16^L*x+16^j'*I_N,   y=x'/16^L.
+
+The actual shadow and E_(2N)<=1/(256N^2) give, uniformly over common
+admissible shifts, delta<2^(-s/4)+16^(s^2-N)/(256N^2), tending to zero.
+Thus X=fract(x) and Y=fract(y) are signed-close modulo1. Each fixed-frequency
+normalized difference character tends uniformly to1, not0. This concerns Y,
+not the later selected X'=fract(x'). If K'=floor(x') and
+m=K' mod16^L, then exactly
+
+    Y=(m+X')/16^L,   0<=m<16^L.
+
+The actual long floor block m is missing from a description of X' alone.
+The circular distance of X from m/16^L is at most delta+16^(-L), but no
+control of which m occurs follows. Forward multiplication amplifies the
+error. At h=1,v=0, the positive moment remainder gives
+ epsilon_(s,1,0) ~4*8^4*mu_3/N, with mu_3>0,
+so 16^L*delta tends to infinity. Explicitly,
+16^j'*I_N=16^L*z-16^L*delta. This concerns error from the particular
+shadow integer, not distance to the nearest integer or independence of
+X and X'. Neither direction gives the original margined hit or index
+N+j+1 at unbounded anchors.
+
+The exact forward innovation also retains a large reduced denominator:
+ln den(I_N)=10N+o(N), with natural logarithms. Here is the paper argument.
+For p>eta*N at fixed eta>0 and large N, p^2>16N+6. The compressed p-principal
+part of the block is, up to a unit, a contiguous segment of the weighted
+chains16^-t*(4/(8t+1),-2/(8t+4),-1/(8t+5),-1/(8t+6)) for p=1 mod4,
+or16^-t*(-4/(8t+2),-2/(8t+3),-2/(8t+4),1/[2(8t+7)]) for p=3 mod4.
+Every nonempty segment has a nonzero ordinary rational sum. For the first
+chain, an initial negative term has magnitude at least1/(8t+6), exceeding
+all later positive terms4/[15(8t+9)], while a positive start gives positive
+full/initial blocks. For the second chain, a negative start dominates its
+block's last positive term and all subsequent full/initial blocks are
+negative. A positive start g(t)=1/[2(8t+7)] dominates the remaining negative
+loads by telescoping H(u)<16*g(u-1), where
+H(u)=4/(8u+2)+2/(8u+3)+2/(8u+4), u>=1.
+
+Only finitely many compressed segments occur at fixed eta, so their nonzero
+numerators are prime to p for large N. Each eligible p survives to exponent1.
+The pole factors run over odd numbers in (2N,4N], 3 mod4 numbers in (4N,8N],
+and1 mod4 numbers in (8N,16N], up to bounded endpoint changes. Their prime
+cofactor bands combine to (0,4] union(8,16] for p=1 mod4 and(0,8] for
+p=3 mod4, in units p/N. Fixed-progression PNT gives leading logarithmic
+mass(12+8)N/2=10N. Small primes cost O(eta*N)+o(N), and higher powers
+cost O(sqrt(N)*log N); let eta tend to zero. Multiplication by16^j'
+preserves this odd denominator. This rules out a small-denominator forward
+innovation after exact old-prefix cancellation, without excluding useful
+signed estimates at that denominator. Unlike the earlier short-stencil bound,
+it covers lag H=N and a zero coefficient on the old prefix.
+
+Immutable report `/tmp/pi-m4-sol-two-anchor.MmUfZr/report-v1.md`, hash
+`4b59a37c3843f964785abbdfd1954bbbb3a03b65133d63691c37783e648a89a1`;
+checker `check-v1.py`, hash
+`a6d871cedae676cd21297dd0791b2f8f8853df5f3fa132b482313248c3e3e4b9`.
+Parent replay passed9312 compressed segments,2433 p-local block identities/
+valuation tests,1910 band checks and72 branch identities. Small algebra
+fixtures include unadmitted h,v and give no visit census or universal PNT/
+shadow certification. Independent review completed: D1 exhaustion wording
+was rejected, I1 named-integer clarification applied, Q1 actual branch
+control remains open. No Lean change, target
+hit or exhaustive exclusion of two-anchor methods is claimed; V/M4 remain open.
