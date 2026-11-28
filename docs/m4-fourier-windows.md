@@ -2828,3 +2828,73 @@ the actual support gaps. No initialized phase or target census, Lean change,
 novelty or visitation claim. Independent mathematical/transcription review
 completed without defects. I1 optional reverse-placement equivalence is
 deferred; Q1 actual placement remains open. V/M4 remain open.
+
+### A uniform odd-denominator bound at growing Gaussian order
+
+For the same actual Gaussian correction and all positive integers m,N, put
+e=floor(log_2(2m-1)). A finite rational moment argument proves
+ v2(R_m(N))>=2-e,   oddDen(R_m(N))>256*N^2/2^e.
+At m=N=2^s this gives oddDen(R_N(N))>256N; at the same order N evaluated
+at2N it gives oddDen(R_N(2N))>1024N. Thus no power of16 clears either
+isolated correction. This does not substitute growing m into the earlier
+fixed-order Bezout estimate and does not assume R_N(N) is2-integral.
+
+Normalize nu as the pushforward of64mu by x=8u, with mass1 and moments
+h_k=64*8^k*mu_k. Its five unit subintervals per geometric layer have starts
+8r+a, a=9,10,11,12,13, and weights4,4,4,2,1 times16^(-r-1).
+Work over Z_(2), rationals with odd denominator. Real geometric power sums
+M_i=sum_(r>=0)16^(-r-1)*r^i satisfy
+ M_0=1/15,   15M_i=sum_(j<i)binom(i,j)M_j for i>=1.
+Hence M_i are2-integral and the real polynomial sum is a finite rational
+functional. No2-adic convergence of the original real series is used.
+Integrating x^k over the unit intervals shows(k+1)h_k is that functional
+applied to an integer polynomial congruent to1 modulo2. Consequently
+ v2(h_k)=-v2(k+1).
+
+Let L_i(x)=(1/i!)*D^i[x^i(x-1)^i], with leading coefficient
+C_i=binom(2i,i). Rodrigues and integration by parts give
+integral_0^1 L_i*L_j=delta_ij/(2i+1), and L_i(1)=1,L_i(0)=(-1)^i.
+The monomial coefficient formula shows L_i congruent to1 modulo2.
+In Legendre coordinates, the derivative matrix has entries
+(2j+1)*(1-(-1)^(i+j)) for j<i, all even. Thus Taylor translation
+I+sum_(a>=1)t^a*D^a/a! is congruent toI over Z_(2)[t], since
+v2(2^a/a!)>=1. The translated unit-interval Gram matrix is congruent toI.
+Apply the finite M_i functional to the five weighted intervals: the actual
+Gram G_ij=integral L_i*L_j dnu lies in Z_(2) and G_ij=delta_ij modulo2.
+The constant layer weight is15, and M_0=1/15.
+
+Let p_m=C_m times the monic nu-orthogonal polynomial. Its expansion
+p_m=L_m+sum_(i<m)c_i*L_i has c_i in2Z_(2), because its Gram system is
+invertible modulo2 and its cross column is zero there. Hence p_m is
+congruent to1 in monomial coordinates. These are two different coordinate
+reductions; no coefficientwise monomial independence is asserted.
+
+At a=-8N, p_m(a) is a2-adic unit and the divided difference
+ T(x)=(p_m(x)-p_m(a))/(x-a)
+has coefficients in2Z_(2). Exact Gaussian integration of T^2, of degree
+at most2m-2, gives
+ R_m(N)=integral T(x)^2 dnu(x)/p_m(a)^2.
+The scaling is exact: nodes multiply by8 and weights by64. Coefficients
+of T^2 are in4Z_(2), and all moments used have k+1<=2m-1, proving
+v2(R_m(N))>=2-e. Positive weights of total original mass1/64 give
+0<R_m(N)<1/(64N^2). Write R=2^v*b/d with b,d positive odd integers,
+d=oddDen(R). Then d=2^v*b/R>=2^v/R>256*N^2/2^e, as claimed.
+
+This does not control oddDen(S_N+R_N(N)), the innovation difference or
+predictor sums: odd factors may cancel. It supplies no nearest-integer
+bound or selected placement. Arbitrarily larger m relative to N may also
+fall outside a useful odd-denominator lower bound. The accurate nonzero
+rational-residue consumer retains its unproved placement premise.
+
+Immutable report `/tmp/pi-m4-gaussian-dyadic.krhPyQ/report-v1.md`, hash
+`b4bbae9f0793e940cd7bfc104ef4113366955f62c2c8c500329b3c2cac7838f0`;
+checker `check-v1.py`, hash
+`89a5ec448bacedc9af2f2bef191e01ce648a53efc35701e65251a4cf38d2ab2c`.
+Parent replay passed33 moments,289 Gram entries,68 shifts,16 independent
+monomial/Legendre solve pairs and80 correction values. At diagonal orders
+1,2,4,8,16 the observed valuations are2,2,5,6,7; no universal2-integrality
+is inferred. No initialized phase or digit computation, new Lean theorem,
+novelty claim or V result. Independent mathematical/transcription review
+completed without defects. The two correction formulas are algebraic
+consistency checks sharing moments; Q1 combined cancellation remains open.
+M4 remains open.

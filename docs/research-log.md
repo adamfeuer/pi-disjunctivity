@@ -8130,3 +8130,27 @@ Fresh22:28:58 meter schema1 exit0/nonstale,same original account/prolite/reset,
 59trial left. The next arithmetic screen tests exact odd denominators/2-adic
 normalization at growing m=N, where the prior fixed-order Bezout condition
 cannot simply be substituted. V/M4 stay open.
+
+## 2026-11-28 — Sol experiment: uniform growing-order non-clearing
+
+The [actual moment/Legendre screen](m4-fourier-windows.md#a-uniform-odd-denominator-bound-at-growing-gaussian-order)
+proves v2(R_m(N))>=2-floor(log2(2m-1)) and
+oddDen(R_m(N))>256N^2/2^floor(log2(2m-1)). At m=N=2^s this excludes
+clearing the isolated corrections at N and2N, without the fixed-order Bezout
+condition. The normalized Gram is identity modulo2; finite rational geometric
+moment recurrences, not a divergent2-adic interpretation of the real series,
+justify reduction. Uniform2-integrality of R itself is not assumed or proved.
+
+Separate mathematical/transcription review found no defects. I1 evidence
+clarifies that correction formulas share moments/p_m and give algebraic
+consistency, while coordinate solves separately check representations. Q1
+combined-predictor cancellation and placement remains open. [Full receipts](agy-reports/m4-continuation-review.md#sol-gaussian-dyadic-arithmetic-screen--2026-11-28-utc)
+retain hashes,33 moments,289 Gram entries,68 shifts,16 solve pairs and80 values.
+No digits, initialized phases or Lean changes. The finite data prove no
+universal claim by themselves.
+
+Fresh22:37:21 meter schema1/nonstale/exit0,same account/prolite/reset,98%
+remaining,credits31793.4978140000 unchanged:2points charged,3block/58trial left.
+The next task directly tests cancellation in the full actual rational
+predictor through coprime-excess denominator factors, not an inference from
+isolated denominator growth. No target placement or V/M4 acceptance follows.

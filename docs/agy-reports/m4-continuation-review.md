@@ -6956,3 +6956,39 @@ Full focused transcription return:
 > - **Open questions:** Q1 remains open. The actual initialized predictor has not been shown to hit each target at arbitrarily late admissible shifts. This does not block the paper enclosure.
 >
 > Read-only comparison against the supplied preappend file and reviewed packet. The baseline SHA-256 is `96e1ac2b3985db9bafd490bd86f4f0c70b80f12abe694e7d68dc9bf017a887`, postimage SHA-256 is `da5cf05d1b3b905617606888fc12ed14dcd3adc54fc53bb904c0e73ca3af61e7`, and append SHA-256, including its leading blank line, is `434cd46fe24d17551650d0957e96bcfc4fb988f13a285535aa049f5b158e58c5`. No other production changes reviewed. Source inspection and executed checks remain caller receipts.
+
+## Sol Gaussian dyadic-arithmetic screen — 2026-11-28 UTC
+
+Independent fresh Sol/Medium reviewer `/root/gaussian_arithmetic_review`
+reviewed `/tmp/pi-m4-gaussian-dyadic.krhPyQ/report-v1.md`, hash
+`b4bbae9f0793e940cd7bfc104ef4113366955f62c2c8c500329b3c2cac7838f0`,
+checker hash `89a5ec448bacedc9af2f2bef191e01ce648a53efc35701e65251a4cf38d2ab2c`,
+and only the uniform odd-denominator owner append against preappend copy
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-dyadic-arithmetic-integration-uhbkbkev/`.
+Caller replay `python3 /tmp/pi-m4-gaussian-dyadic.krhPyQ/check-v1.py`,exit0:
+33 moments,289 Gram entries,68 translation fixtures,16 coordinate-solve pairs,
+80 correction values. Baseline build/Test passed; no Lean changes.
+Dispositions: no D; I1 accepted evidence clarification: two correction
+formulas share moments and p_m and are algebraic consistency checks, not an
+independent real quadrature validation. Q1 cancellation in combined sums and
+actual interior placement remains open. Full returns follow in plain notation.
+
+> **Verdict.** The paper argument establishes v2(R_m(N))>=2-floor(log2(2m-1)) and oddDen(R_m(N))>256N^2/2^floor(log2(2m-1)) for positive integers m,N. At m=N=2^s, no power of16 clears the isolated correction at either N or2N.
+>
+> **Defects.** None found. The normalization uses dx=ds within each layer, and the real geometric sums give a finite rational functional before any reduction modulo2. Translation is the identity modulo2 in Legendre coordinates because v2(2^a/a!)>=1 for a>=1. The Gram solve in those coordinates and the subsequent monomial reduction are distinct and valid. Quadrature scaling cancels as64/8^2=1, and the strict upper bound on the positive correction gives the strict denominator bound.
+>
+> **I1 — Nonblocking evidence clarification.** Report lines149–155 and checker lines108–114 give two valid formulas for each correction, but they reuse the moments and p_m. Call this an exact algebraic consistency check, not an independent validation of real Gaussian quadrature. The second formula follows from-(C/p_m)', where C is the integrated divided difference.
+>
+> **Q1 — Open beyond this claim.** Report lines135–146 correctly leave cancellation in the innovation or corrected prefix, and nonzero-residue interior placement, unresolved. A stronger arithmetic claim would first need a direct congruence or cancellation analysis of the combined predictor. A large odd denominator alone gives no useful distance from an integer. This does not block acceptance of the isolated-correction result.
+>
+> **Scope and evidence.** Reviewed frozen `report-v1.md` (`b4bbae9f0793e940cd7bfc104ef4113366955f62c2c8c500329b3c2cac7838f0`) and `check-v1.py` (`89a5ec448bacedc9af2f2bef191e01ce648a53efc35701e65251a4cf38d2ab2c`) in full, with the existing Gaussian construction and predictor as context. Read `AGENTS.md`, the replacement procedure, and both adversarial guides in full. The guide hashes were `798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c` and `c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b`. I checked the hashes and argument by read-only inspection, including an initial branch/worktree status read. The finite replay and baseline Lean checks are caller receipts, not reviewer executions. There is no new kernel-checked result or phase, digit, or visitation evidence.
+
+Full focused production return:
+
+> The production append faithfully transcribes the reviewed result. It preserves the uniform valuation and odd-denominator bounds, exact non-clearing at the two isolated dyadic evaluations, and the distinction between Legendre-coordinate and monomial reduction. It makes no claim about cancellation or placement for the combined predictor.
+>
+> - **Defects.** No mathematical or transcription defects. Line2897 still says the independent review is pending. Update that status when recording this receipt, while leaving M4 open.
+> - **I1.** No new issue. The append describes two coordinate solves and reports80 correction values without implying independent quadrature validation. The receipt should retain the distinction that the two correction formulas are an algebraic consistency check using shared moments and p_m.
+> - **Q1.** Unchanged. Combined-predictor cancellation and interior placement remain unproved, and neither blocks the isolated result.
+>
+> Read-only comparison found one append, `docs/m4-fourier-windows.md` lines2831–2897, with no preceding changes against the supplied snapshot. The append SHA-256 is `66c3472b9a92bfb0dc1d555c8c1958128823cc6b5a1ffbd591e6d90d05a5ccae`. The reviewed full-file SHA-256 is `db41adc95ed5d2d87bdb68da9321769a03eb6b85ece94bbd3fac0794d3743cae`. The replay remains caller evidence.
