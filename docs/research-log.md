@@ -7981,3 +7981,28 @@ Measured drop from the original21:35 baseline is0 points (not a claim of
 zero underlying cost); unused ceilings remain5 block/60 trial points.
 Next bounded test: paired sparse pulses with odd denominators, distinguishing
 odd-denominator information from actual bounded pole/prime support. V/M4 open.
+
+## 2026-11-28 — Sol experiment: odd-denominator and prime-power packets
+
+The [paired-pulse screen](m4-fourier-windows.md#odd-denominator-packets-and-the-numerical-height-distinction)
+retains all dyadic phases, grids, original DS bounds/margin, irrationality and
+fixed-order asymptotics with odd denominators. Its full-repunit variant still
+avoids the target globally, but when started at k=4 breaches linear prime
+support. The LCM-divisor variant retains even den(F*(n)) dividing
+lcm(1,...,8n+15), while proving only selected-phase avoidance. Do not infer
+global avoidance for that variant. Both lose polynomial numerical denominator
+height and exact rational-function forcing. Parent replay passed704 phase
+samples, the257 witness,9 LCM checks and17126 admissible-index bounds.
+
+Separate review completed with one production defect D1 (missing aggregate
+D definition), fixed and rechecked. I1 wording and I2 starting-index qualifier
+were applied; I1 optional local-identity extension deferred. Full return,
+hashes, scope and limits are in the [review record](agy-reports/m4-continuation-review.md#sol-odd-packet-screen--2026-11-28-utc).
+No Lean changes; baseline checks passed. The next fresh worker tests whether
+finite-order rational separation plus actual coefficient height yields any
+new timing constraint, beyond re-encoding the exact recurrence.
+
+Post-task21:55:13 and predelegation21:57:09 meter readings returned schema1,
+exit0, nonstale, same original account/plan/window,100% remaining and unchanged
+credits31793.4978140000. Measured drop0, unused ceilings5 block/60 trial points.
+V/M4 remain open; neither new screen proves a visit for actual BBP.

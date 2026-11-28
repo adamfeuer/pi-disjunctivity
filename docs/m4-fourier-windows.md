@@ -2406,3 +2406,79 @@ The exact rational-function identity is lost: F-F* has infinitely many zeros
 and nonzero values, impossible for a nonzero rational function. The next
 question is which exact consequence of the fixed forcing can control the
 selected real residue. Irrationality and fixed-order asymptotics alone cannot.
+
+### Odd-denominator packets and the numerical height distinction
+
+A second paper screen replaces the single dyadic pulse by a pair with odd
+denominator. In a chosen dyadic gap (N,2N), take p=3N/2, 1<=d<=N/4 and
+Q>1 dividing 16^d-1. Subtract 1/Q from F(p), add 1/Q to F(p+d), and put
+A=(16^d-1)/Q. At the second endpoint the prefix correction is exactly -A;
+all later corrections are integral. Every dyadic frozen fractional prefix,
+its denominator, period and complete-period grid are unchanged. The constant
+changes by -A*16^(-(p+d)). For the complete packet family, define
+D=C-C_*=sum_packets A*16^(-(p+d)); W*_M and E_*(M) denote its
+inclusive prefix and tail. Completed packets contribute integers to the
+prefix correction. Both variants below have arbitrarily delayed starts.
+
+The full-repunit choice N=2^k, k>=4, d=N/4, Q=16^d-1 gives A=1.
+Its amplitudes decay exponentially, preserving positivity and all fixed-order
+asymptotics. The constant's correction has sparse base-16 digits zero or one,
+so is irrational. Odd denominators are retained, but when started at k=4
+the first Q=65535
+introduces prime257 at p=24 and p+d=28, beyond 8*28+15=239.
+The bound E_*(M)<1/150+1/(15*65535), together with
+fract(16^M D)<=1/15 and 2/21>1/15+1/150+1/(15*65535), proves global
+avoidance of (3/4,7/8), with no wrap.
+
+A second choice retains even a numerical linear prime-power envelope:
+N=16^(k^2), k>=4, e_i=k^2-i (0<=i<k),
+d=lcm_i e_i and Q=lcm_i(16^e_i-1). Then Q divides 16^d-1,
+d<=(k^2)^k<=N/4 and Q divides lcm(1,...,N).
+The product divided by pairwise gcds bounds the LCM below. Using
+gcd(16^a-1,16^b-1)=16^gcd(a,b)-1 and gcd(e_i,e_j)<=j-i gives
+log_16 Q>(5k^3-3k^2-2k)/6>=2k^2+2.
+Thus Q>256N^2, giving positivity from the preceding F lower bound;
+log Q/log N tends to infinity, so the perturbation is flat to every fixed
+order. The original odd simple-pole denominator and the packet denominator
+both divide lcm(1,...,8n+15). Every new reduced-denominator prime power
+therefore remains <=8n+15. The correction's base-16 expansion has nonzero
+blocks [p+1,p+d] separated by arbitrarily long zero gaps, proving
+irrationality. No within-block digit bound of the same kind is proved; no
+global recurrence avoidance is claimed for this LCM-divisor variant.
+
+For either variant, at a dyadic L=2^s all future pairs begin at p>=3L/2,
+and E_*(L)=E_F(L)-T(L), with 0<=T(L)<2*16^(-L/2).
+For the original admissible shifts j<=s^2 and s>=32, this gives
+16^j*T(L)<2^(-s/2)/16. Adding to the original signed error retains
+0<epsilon_*<16^v*2^(-s/2)/8<2^(-s/4).
+At L+j<3L/2 there is no unfinished packet, so
+0<E_*(L+j)<=E_F(L+j)<=1/(64L^2). The original interior margin and
+recurrence index L+j+1 remain unchanged. At every permitted frozen phase
+with s>=128, both variants still miss (3/4,7/8) exactly as F does.
+The LCM-divisor variant refutes these inputs as a sufficient condition for
+selected hits, without claiming that its recurrence misses the interval
+at all other times.
+
+Both variants lose the polynomial bound on the numerical denominator.
+At an endpoint, if H=den(F(n)) and H*=den(F*(n)), then
+Q divides lcm(H,H*) and H*>=Q/H, while H<=(8n+15)^13.
+Their new denominator heights are superpolynomial along the endpoints.
+More generally, two rational sequences with polynomial denominator bounds
+and difference smaller than every inverse power must agree eventually:
+a nonzero difference is at least the reciprocal product of the denominators.
+This blocks the flat-packet method under that stronger constraint; it does
+not give a timing estimate or a BBP visit. Both models also lose the exact
+rational-function forcing identity and need not retain actual residue or
+numerator congruences.
+
+Immutable report `/tmp/pi-m4-sol-odd-packet.GBiOHB/report-v2.md`, SHA-256
+`dd0b5be2a8e5f4c14428fd9673b2b5c5d826cedbd4cf6129dd62907a3df9e842`;
+checker `check-v2.py`, SHA-256
+`1704045ea0d3b536cb327113a2647c7ee86bd0f3fb8120887516dc4e8dcd3b7c`.
+Parent replay passed:704 exact comparison phase samples through N=1024,
+prime257 at indices24/28, nine LCM-divisor checks and17,126 admissible-index
+checks. Large-index checks do not evaluate the prefixes. Universal claims
+come from the paper argument, not finite checks. No actual BBP phases or new
+Lean theorem are involved. Independent mathematical and transcription review
+completed: D1 missing definition fixed, I1 wording corrected, I2 witness
+start qualified. V/M4 remain open.

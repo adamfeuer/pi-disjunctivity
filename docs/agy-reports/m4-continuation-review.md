@@ -6729,3 +6729,43 @@ obligations or unresolved mathematical questions within this narrow scope.
 The second return's formulas are transcribed in plain notation above; its
 mathematical content is unchanged. The first-return pending status describes
 the historical checkpoint and is superseded by this completed follow-up.
+
+## Sol odd-packet screen — 2026-11-28 UTC
+
+Reviewer `/root/packet_review`, fresh GPT-6.2 Sol/Medium, completed separate
+read-only review of immutable report `/tmp/pi-m4-sol-odd-packet.GBiOHB/report-v2.md`
+(hash `dd0b5be2a8e5f4c14428fd9673b2b5c5d826cedbd4cf6129dd62907a3df9e842`),
+checker `check-v2.py` (hash
+`1704045ea0d3b536cb327113a2647c7ee86bd0f3fb8120887516dc4e8dcd3b7c`),
+and only the appended odd-packet owner section, against the preappend copy
+in `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-packet-integration-38a7qvk1/`.
+Baseline HEAD `7c82b73061a240c357ac9374f29bdcd5127f5f75`.
+Parent replay `python3 /tmp/pi-m4-sol-odd-packet.GBiOHB/check-v2.py`, exit0:
+704 exact small-anchor phase comparisons through N1024, prime257 at indices
+24/28, nine LCM-divisor packet checks,17126 admissible-index bounds. No
+actual BBP samples, new Lean file or kernel-checked universal claim.
+
+Dispositions: D1 fixed and independently rechecked; I1 limited wording
+accepted/applied, its optional local-identity refinement deferred because it
+is not required for the selected-phase claim; I2 applied with explicit k=4
+start. No open acceptance-blocking Q. The mathematical frontier stays V/M4
+open. Full final review return follows (math notation rendered plainly).
+
+> The v2 packet establishes the advertised paper diagnostic. Both constructions preserve all dyadic frozen phases, complete-period grids, the original signed DS window and transfer margin, positivity, irrationality, and every fixed-order asymptotic. The full repunit also avoids `(3/4,7/8)` at every recurrence index. The LCM divisor preserves the numerical prime-power envelope and proves selected-phase avoidance, not all-index avoidance. Both lose polynomial denominator height. Neither establishes actual BBP visitation or completes M4.
+>
+> The key bounds check out independently. Each completed pair contributes `−A` at its second endpoint and an integer thereafter. In the divisor variant, comparing maximal prime exponents with their sums minus pairwise minima proves the LCM lower bound. Its logarithmic lower bound is cubic in `k`, versus quadratic for log_16 N, so it gives both positivity and flatness. The disjoint digit blocks have infinitely many nonzero digits and arbitrarily long zero gaps, ruling out eventual periodicity. At admissible shifts the next packet has not started, and its scaled tail correction fits within the existing DS slack. At either changed endpoint, `Q | lcm(H,H*)` gives `H* ≥ Q/H`, which is superpolynomial.
+>
+> **Defects**
+>
+> - **D1, fixed in production.** The initial transcription used `D` in the full-repunit no-wrap argument without rebinding it from the preceding single-pulse example. The immutable packet already defined the correct `D`. The focused production diff now explicitly defines `D=C−C_*` as the sum over the new packets. I confirmed this closes the dependency. No remaining defects.
+>
+> **Nonblocking improvements**
+>
+> - **I1.** The production revision now correctly says the proof does not establish a comparable within-block digit bound. The immutable report’s “can be arbitrary” should be understood in that limited sense. The digits are determined by `A`, not freely chosen. A useful but nonessential refinement is the exact local identity: outside every `[p,p+d)` the two recurrences agree, including all selected `L+j+1`. Inside that interval the new phase is `fract(v_F(M+1)−16^(M−p)/Q)`. This follows directly from the inclusive prefix and isolates the only indices relevant to any future all-index LCM analysis.
+> - **I2.** Qualify the production prime-257 witness with “when started at `k=4`.” The immutable report already does so. The fixed witness does not itself establish a breach for arbitrary delayed starts.
+>
+> **Open questions**
+>
+> None that block acceptance of the scoped diagnostic. All-index avoidance for the LCM variant is outside the claim, and V/M4 remain open.
+>
+> Read-only review covered the frozen report `dd0b5be2…f9e842`, checker `1704045e…3b7c`, cited F owner sections, and the production appendix relative to its supplied preappend copy. The focused D1 follow-up was inspected at production file hash `12fb5ca2…319d3`, on baseline HEAD `7c82b730…f5f75`. I read both adversarial guides in full, hashes `798c3cc9…667c` and `c4a04d75…ad3b`, and the replacement and disposition procedures. I inspected the checker but did not run it, build, probe, edit, or mutate Git. Caller receipts were exit 0 for 704 small-anchor phase comparisons, the prime-257 witness, nine LCM spot checks, and 17,126 admissible-index inequalities, with baseline build and `Test.lean` passing. These receipts neither evaluate large prefixes nor kernel-check the paper argument.
