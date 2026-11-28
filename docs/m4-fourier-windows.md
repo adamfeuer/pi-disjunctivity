@@ -2338,3 +2338,71 @@ finite-M improvement threshold or uniform estimate in d is established.
 This separately assessed prior theorem is a source input, not a new proof of
 its dependency chain. Neither estimate gives a digit visit or a timing bound;
 the explicit elementary estimate remains available without this input.
+
+### Sparse flat perturbations preserve every dyadic frozen phase
+
+The Sol experiment's first screen strengthens the preceding resource-only
+comparison at paper level: adding irrationality and every fixed-order forcing
+and tail asymptotic still does not force permitted-shift hits. This is not a
+counterexample for the actual BBP forcing or for rational-function forcing.
+
+Use the thirteen-pole F, C=32/21 and inclusive W_M above. Fix k0>=5 and set
+n_k=3*2^(k-1), k>=k0. Let g(n_k)=16^(-n_k/8), zero elsewhere, and F*=F-g.
+Its constant is C*=C-D, where D=sum_k 16^(-9*n_k/8). These integer exponents
+double; the base-16 digits of D have infinitely many ones with unbounded zero
+gaps, so C* is irrational. Increasing k0 preserves any prescribed finite
+initialized history of F.
+
+At every dyadic N=2^s, all included pulses satisfy n_k<=3N/4 and
+N-9*n_k/8>=5N/32. Their contributions to W*_N-W_N are integers. Consequently
+W*_N-W_N is integral: all fractional phases at every nonnegative shift,
+reduced denominators, periods and complete-period grids are identical.
+This universal identity, rather than sampled phase agreement, supplies the
+counterexample's anchor information.
+
+Positivity follows from F(n)>=15/[4(8n+1)(8n+5)]: the pulse at n=48 is
+smaller than this lower bound, and doubling n squares the pulse while the
+lower bound decreases by less than a factor four. Thus F*>0. Its tail is
+E_*(M)=E_F(M)-T(M), with T(M)=sum_(n_k>M)16^(M-n_k)g(n_k), so
+0<E_*(M)<=E_F(M)<=1/(64M^2) for M>0. Also
+T(M)<=16^(-M/8)/(16^(9/8)-1); both perturbations are smaller than every
+fixed inverse power. This preserves fixed-order asymptotics, without claiming
+preservation of the all-order signed remainder theorem or positive moments.
+
+For the original permitted s,h,v,j, the F shadow proof has spare room:
+log_2(32h)<=2log_2(s+2)-1 gives
+epsilon_F<16^v*2^(-s/2)/16<=2^(-s/4)/16.
+The next pulse after N is at least 3N/2. Using j<=s^2 and
+2^(s-1)>=s^2+s+2 for s>=32 gives
+16^j*T(N)<2*16^(j-N/2)<2^(-s/4)/16. Therefore
+16^j*E_*(N)=z-(epsilon_F+16^j*T(N)) retains the original positive error
+less than 2^(-s/4). More precisely, the combined error is below
+16^v*2^(-s/2)/8, retaining the stronger v=0 bound as well. The later
+positive-tail bound retains exactly the margin
+2^(-s/4)+1/(64N^2) and recurrence index N+j+1.
+
+Every selected frozen phase at s>=128 still misses (3/4,7/8), since it is
+identical to F's phase. In fact all perturbed recurrence phases avoid that
+interval. The digit expansion gives 0<=fract(16^M*D)<=1/15, the original
+tail obeys E_F(M)<1/150, and the rational phases of 16^M*C lie in
+{2/21,8/21,11/21}. Subtracting fract(16^M*D)+E_*(M) cannot wrap because
+2/21-1/15-1/150=23/1050>0; the resulting phase is below 11/21.
+
+The immutable argument is `/tmp/pi-m4-sol-dyadic-flat.xXxHRC/report-v1.md`,
+SHA-256 `3058eb1ad209e6df4761f3ce0ffab61db64dc2f5faaff1cc93cc89b0950f0c4c`.
+Its `check-v1.py` (hash
+`0230eb306e890e3869f530b7351d257adde42cf58eea433350d316f399bc8d47`)
+was replayed successfully by the supervisor: 640 exact sampled phase
+comparisons through N=512 and 17,126 admissible-index checks for 32<=s<=512.
+The small-prefix samples lie outside the nonvacuity range; large-index checks
+do not evaluate those prefixes. No actual BBP phases were sampled. The
+universal argument is on paper, not kernel checked. Independent mathematical
+review found no defects; its I1 stronger-bound clarification is included above
+and Q1 finite-check evidence is recorded here. Production transcription review
+is complete with no defects; I2 wording and status clarifications were applied.
+No new Lean theorem or V/M4 acceptance is claimed.
+
+The exact rational-function identity is lost: F-F* has infinitely many zeros
+and nonzero values, impossible for a nonzero rational function. The next
+question is which exact consequence of the fixed forcing can control the
+selected real residue. Irrationality and fixed-order asymptotics alone cannot.

@@ -7954,3 +7954,30 @@ wrap and Q3 the exact-identity consumer remain open. Full return in the
 Parent d5dedc reverified 12 frozen entries, 11 direct sources, nested 17/8
 inventories, three owners, 146 protected and 10 untracked files before factual
 updates. The affine screen remains unadopted. Final checks/publication remain.
+
+## 2026-11-28 — Sol experiment: irrational dyadic-flat avoiding comparison
+
+The first Sol/Standard/Medium task produced the paper counterexample in
+[m4-fourier-windows.md](m4-fourier-windows.md#sparse-flat-perturbations-preserve-every-dyadic-frozen-phase).
+Sparse exponentially small pulses preserve every dyadic frozen fractional
+prefix and full-period grid, the exact signed shadow bounds, positivity and
+all fixed-order asymptotics, while making the constant irrational. The entire
+perturbed recurrence still misses (3/4,7/8). Exact rational-function forcing
+is lost. This screens out irrationality as a sufficient added input; it is
+not a statement about pi, V, or a rational-function-forcing dichotomy.
+
+Independent Sol review and focused integration review completed with no D;
+I1 stronger-v=0-bound clarification and I2 wording/status were applied, and
+Q1 caller-check evidence was supplied. The [review record](agy-reports/m4-continuation-review.md#sol-sparse-flat-screen--2026-11-28-utc)
+retains scope hashes, full returns, dispositions and evidence limits. Parent
+replayed 640 exact comparison phase checks and 17,126 admissible-index checks;
+finite checks are distinct from the universal paper argument. Baseline
+`lake build` and `lake env lean Test.lean` passed on pinned Lean; no Lean edit.
+
+Meter readings at 21:45:24, 21:48:37 after the first task, and 21:51:12 before
+the next worker were nonstale schema-1 successes: original account, prolite,
+weekly reset 2026-12-05T21:34:44Z, 100% remaining, credits31793.4978140000.
+Measured drop from the original21:35 baseline is0 points (not a claim of
+zero underlying cost); unused ceilings remain5 block/60 trial points.
+Next bounded test: paired sparse pulses with odd denominators, distinguishing
+odd-denominator information from actual bounded pole/prime support. V/M4 open.

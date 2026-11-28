@@ -6675,3 +6675,57 @@ publication receipts remain caller evidence; no fresh proof of the retained
 Ramanujan identity or transitive source chain, Lean certification or novelty
 determination is supplied. Parent d5dedc reverified all inventories/live
 owners before factual completion updates. Final checks/publication remain.
+
+## Sol sparse-flat screen — 2026-11-28 UTC
+
+Reviewer `/root/flat_review`, GPT-6.2 Sol / Medium, fresh context, completed
+read-only mathematical review at HEAD `463f999`. Scope: immutable report
+`/tmp/pi-m4-sol-dyadic-flat.xXxHRC/report-v1.md`, SHA-256
+`3058eb1ad209e6df4761f3ce0ffab61db64dc2f5faaff1cc93cc89b0950f0c4c`,
+and checker SHA-256
+`0230eb306e890e3869f530b7351d257adde42cf58eea433350d316f399bc8d47`.
+Production scope is solely the appended sparse-flat section of
+[m4-fourier-windows.md](../m4-fourier-windows.md), relative to the pre-edit copy
+in `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-integration-01mcd7_5/`.
+Caller replay: `python3 /tmp/pi-m4-sol-dyadic-flat.xXxHRC/check-v1.py`, exit 0,
+640 phase checks and 17,126 admissible-index checks; both scope hashes matched.
+Baseline `lake build` and `lake env lean Test.lean` passed with pinned Lean.
+No Lean changes. The separate pending Frobenius review is outside this scope.
+
+Dispositions: no D. I1 accepted and applied to the production explanation,
+retaining the v-dependent stronger bound; Q1 satisfied by the replay receipt
+above with its finite/universal distinction. Focused transcription follow-up
+is pending. The full first mathematical return follows.
+
+> **Verdict.** The sparse perturbation is a valid paper counterexample to deriving selected dyadic hits from the stated combination of irrationality, identical frozen phases and complete-period grids, signed selected-shift estimates, positivity, and all fixed-order asymptotics. The perturbed recurrence avoids \(3/4,7/8\) at every index. It does not preserve rational-function forcing, and it establishes no new Lean theorem or result about V.
+>
+> **Defects:** None found.
+>
+> **Nonblocking improvement I1.** In `report-v1.md:69–83`, retain the \(v\)-dependence in the displayed estimate to make preservation of the Fourier owner’s stronger \(v=0\) bound explicit. The argument already gives \(\epsilon_F<16^v2^{-s/2}/16\). The pulse bound \(16^jT(N)<2\cdot16^{-s-2}\) is also below \(2^{-s/2}/16\) for \(s\ge32\). Thus the combined error is less than \(16^v2^{-s/2}/8\), which implies both the main DS bound and the sharper \(v=0\) bound. This is a clarification within the current scope, not a needed repair.
+>
+> **Open questions or missing evidence Q1.** The checker was inspected but not executed by this reviewer. The caller’s replay receipt should record the command, scope hash, exit status and counts. It verifies the finite checks only and is not needed to infer the universal inequalities from the formulas. No unresolved mathematical question blocks the scoped result.
+>
+> **Independent mathematical checks.**
+>
+> - For every dyadic \(N=2^s\), any included pulse is at most \(3N/4\). Its scaled contribution is \(16^{N-9n_k/8}\) with a nonnegative integer exponent, since \(9n_k/8\) is integral and \(N-9n_k/8\ge5N/32\). This proves equality of every frozen fractional phase, not just sampled ones. Integer translation also retains the reduced denominator and the full-period orbit of fractional phases.
+> - The cited kernel yields \(L(n)=15/[4(8n+1)(8n+5)]\). At the smallest possible pulse, \(16^{-6}<L(48)\). Under doubling, \(L(2n)>L(n)/4\) while \(g(2n)=g(n)^2<g(n)/4\), proving positivity for every \(k_0\ge5\). The positive series for \(E_*\) gives the lower bound, and \(E_*\le E_F\) transmits the upper bounds. The geometric estimate on \(T(M)\) and the exponential bound on \(g(n)\) preserve all fixed-order expansions without transferring the all-order finite-remainder theorem.
+> - In the DS range, \(h\le s/16\), \(64h\le(s+2)^2\), and \(4h(2\log_2(s+2)-1)\le s/2-4h\). Also \(j\le s(s+4)/16\le s^2\), and \(2^{s-1}\ge s^2+s+2\) follows by induction from \(s=32\). The first possible future pulse is at \(3N/2\) or later. Summing over all integers from there and dropping amplitude decay bounds the scaled perturbation by \(2\cdot16^{j-N/2}\). It adds to the positive DS error, so the sign is retained. The later positive tail contributes at most \(1/(64N^2)\), with the same \(N+j+1\) offset.
+> - The shifted sparse base-16 digit string contributes a fractional part at most \(1/15\). The rational part is one of \(2/21,8/21,11/21\), and \(0<E_*(M)\le E_F(M)<1/150\). The lower margin after subtraction is exactly \(23/1050>0\), so there is no wrap even at \(M=0\). The resulting fraction is below \(11/21\). The sparse digit string defining \(D\) has infinitely many ones with unbounded gaps, so it is not eventually periodic. Finally, a rational-function difference would have infinitely many zeros and nonzero values, which rules out such a difference.
+>
+> **Scope and verification record.** Read-only review by `/root/flat_review` at checkout HEAD `463f999f9c874f9043f33bdf493cfb1a225bba4d`. Matched the immutable scope hashes under `/tmp/pi-m4-sol-dyadic-flat.xXxHRC/`: `report-v1.md` `3058eb1ad209e6df4761f3ce0ffab61db64dc2f5faaff1cc93cc89b0950f0c4c` and `check-v1.py` `0230eb306e890e3869f530b7351d257adde42cf58eea433350d316f399bc8d47`. Read `AGENTS.md`, the reviewer replacement and disposition procedure, both guides in full, the cited forcing and Fourier owner sections, and the relevant proof-plan and Lean consumer contracts. Guide hashes were `798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c` for the proof guide and `c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b` for the strategy/tooling guide. Baseline build and Test passes were supplied by the caller. No builds, probes, checker execution, edits, or Git mutations were performed by the reviewer. The paper argument was independently assessed against the established owner results, not kernel checked.
+
+Focused integration follow-up completed. Full return:
+
+> **Focused integration verdict:** The appended section faithfully transcribes the reviewed paper argument. The read-only diff showed only the 67-line append to `docs/m4-fourier-windows.md`. No defects or acceptance-blocking questions remain in that section.
+>
+> - **I1 implemented.** The stronger combined error bound is sound. The displayed j bound gives 16^j*T(N)<2*16^(-s-2)<2^(-s/2)/16. Adding epsilon_F<16^v*2^(-s/2)/16 proves the transcribed bound 16^v*2^(-s/2)/8, including v=0.
+> - **Q1 resolved by caller receipt.** `python3 /tmp/pi-m4-sol-dyadic-flat.xXxHRC/check-v1.py` exited 0 with 640 exact sampled phase comparisons and 17,126 admissible-index checks on the matched hashes. I did not rerun it. The section correctly distinguishes those finite checks from the universal paper argument.
+> - **I2, nonblocking wording and status.** Change “Their contributions to W_N are integers” to “Their contributions to W*_N − W_N are integers,” since the original prefix does not contain the pulses. Replace “Production transcription review is pending” with the completed status after recording this review. Neither change affects the mathematics.
+>
+> Reviewed only the appended heading against the supplied baseline and immutable report. The owner baseline SHA-256 was `db7c1d145972cab74fa515858ae6176238c9757fd888c4b213e32c76993d21e5`, and the reviewed owner SHA-256 was `93eba9ea1a1812a18aa2a7f557f7dd2f2b1d70f8aee53429dcbb1fe63bfb6aae`. No edits, builds, probes, or Git mutations were performed. The section makes no new Lean, actual BBP, or V/M4 acceptance claim.
+
+Final disposition: I2 wording/status applied; no defects, remaining review
+obligations or unresolved mathematical questions within this narrow scope.
+The second return's formulas are transcribed in plain notation above; its
+mathematical content is unchanged. The first-return pending status describes
+the historical checkpoint and is superseded by this completed follow-up.
