@@ -8006,3 +8006,29 @@ Post-task21:55:13 and predelegation21:57:09 meter readings returned schema1,
 exit0, nonstale, same original account/plan/window,100% remaining and unchanged
 credits31793.4978140000. Measured drop0, unused ceilings5 block/60 trial points.
 V/M4 remain open; neither new screen proves a visit for actual BBP.
+
+## 2026-11-28 — Sol experiment: height rigidity versus initialized timing
+
+The [height/CRT screen](m4-fourier-windows.md#coefficient-height-and-exact-finite-anchor-numerator-freedom)
+gives b_n=Theta(n^4), sharp little-o(n^-8) rational rigidity against
+height-four rivals, and sharp little-o(n^-4) under denominator divisibility.
+These recover an eventual forcing identity, without a timing estimate.
+A finite CRT edit preserves prescribed initial history, every exact reduced
+coefficient denominator and exact future while defeating the frozen hit at
+a chosen large anchor. The witness may depend on the anchor: this is not
+one fixed avoiding model or a refutation of eventual selected hits for A.
+The paper prefix-denominator asymptotic is an explicit dependency.
+
+Separate mathematical/transcription review found no defects; I1 quantified
+wording,I2 grid versus identical point sets,I3 CRT modulus handoff were
+applied. [Full review/evidence](agy-reports/m4-continuation-review.md#sol-coefficient-height-and-finite-anchor-screen--2026-11-28-utc)
+retains hashes and limits. Parent replay passed10001 coefficient samples,
+four CRT reconstructions and178 edited phases below the DS range; no Lean
+or actual hit result follows. The external rwst equivalence raised by the
+user was already inspected in the November24 comparison; it supplies no V.
+
+Fresh22:03:33 meter: schema1 exit0 nonstale, original account/prolite/reset,
+99% remaining,credits31793.4978140000 unchanged. Charge1point, leave4 block/
+59 trial. Fresh worker actual_phase_recovery now seeks one exact initialized
+rational-forcing consequence and a discriminating test, with the three
+failure screens supplied. V/M4 remain open; reviews are diagnostics.

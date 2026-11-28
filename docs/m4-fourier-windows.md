@@ -2482,3 +2482,82 @@ come from the paper argument, not finite checks. No actual BBP phases or new
 Lean theorem are involved. Independent mathematical and transcription review
 completed: D1 missing definition fixed, I1 wording corrected, I2 witness
 start qualified. V/M4 remain open.
+
+### Coefficient height and exact finite-anchor numerator freedom
+
+The actual rational coefficient is A(n)=P(n)/D(n), where
+P(n)=120n^2+151n+47 and D(n)=(2n+1)(4n+3)(8n+1)(8n+5).
+Its reduced denominator b_n is D(n)/(g3(n)*g5(n)): g3 is9 at n=7 mod9,
+3 at other n=1 mod3,1 otherwise; g5 is25 at n=23 mod25,5 at other
+n=3 mod5,1 otherwise. Pole evaluations bound cancellation by225, attained
+at n=223. Consequently b_n=Theta(n^4). These sharper assertions are paper
+results; the existing Lean theorem supplies the displayed rational identity
+and divisibility b_n|D(n).
+
+For a rational rival B with denominator O(n^e),
+B(n)-A(n)=o(n^(-4-e)) forces eventual equality, by the reciprocal-product
+lower bound on any nonzero rational difference. For e=4 this is sharp:
+choose odd v in [b_n,3b_n) with a_n*v=1 mod b_n, where A=a_n/b_n.
+Then B=((a_n*v-1)/b_n)/v has odd denominator Theta(n^4), is positive for
+large n, and A-B=1/(b_n*v)=Theta(n^-8). Thus O(n^-8) is insufficient.
+If instead den(B(n))|D(n) pointwise, little-o(n^-4) suffices. That threshold
+is sharp even with the exact same reduced denominator: subtract1/D(n)
+when n=0 mod435 and leave A unchanged otherwise. Both fractions are
+reduced on that progression. Exact tail identity
+A(n)=16E_A(n-1)-E_A(n) transmits the analogous little-o precision from
+tail expansions. The rational avoiding F is excluded: its denominator is
+Theta(n^13) and its n^-3 coefficient is -41/128, versus -89/512 for A.
+None of these rigidity statements supplies a visitation estimate.
+
+There is nevertheless finite-anchor freedom even with exact pointwise
+coefficient denominators. For any fixed initial segment through M and all
+sufficiently large N, there exists positive rational B_N equal to A for
+n<=M and n>N, with den(B_N(n))=b_n at every n, such that its inclusive
+prefix W_N has fractional part1/Q_N, where Q_N is the actual reduced
+prefix denominator. The finite-edited witness may depend on N.
+
+Here is the local construction. Let L=lcm_(n<=N)b_n. For each fixed i,
+indices j=i+kD(i) satisfy b_i|b_j, by congruence of P and D modulo D(i).
+Choose N large enough to contain two such mutable repetitions of each
+immutable index. For each p^e||L, impose on the coefficient numerators x_n
+sum_(n<=N)16^(N-n)*(L/b_n)*x_n=L/Q_N mod p^e.
+All p are odd. Indices with v_p(b_n)=e have unit weights; lower ones
+vanish modulo p. If there is just one mutable top index, it is the only
+top index, so v_p(Q_N)=e and the required numerator is a unit. If there
+are at least two mutable top indices, any remaining residue is a sum of
+two units modulo p^e. Keep immutable numerators fixed and combine the local
+choices by CRT separately at each index: changing x_n by its modulus
+p^v_p(b_n) changes its weighted contribution by a multiple of p^e.
+Positive unit representatives give
+exactly b_n as reduced denominator and the requested prefix phase.
+
+Take a sufficiently large checked common dyadic anchor N=2^s. The reviewed
+paper denominator estimate ln Q_N=6N+o(N) in
+[m4-prime-compression.md](m4-prime-compression.md) implies
+16^(s^2)/Q_N<3/4 eventually. Every permitted j is <=s^2, so
+fract(16^j*W_N)=16^j/Q_N<3/4. The prefix denominator and period are unchanged; the same grid depth,
+translate-cover property and strict discrepancy bound survive. The orbit
+point set need not be identical. Since future forcing is exactly A, all tail
+shadow bounds, the interior margin e_s and recurrence index N+j+1 also
+remain unchanged. The weighted constant differs from pi by a rational
+number and remains irrational. This misses the chosen frozen target interior
+(3/4+e_s,7/8), not necessarily the interval at every recurrence time.
+
+The quantifiers are: for each M and each sufficiently large qualifying N,
+there exists B_N with this miss. This does not construct one B with misses
+at all arbitrarily large anchors. A fixed finite rational edit preserves
+unrestricted radix-orbit density, by residue-class density and eventual
+periodicity of rational shifts; the same follows for the recurrences using
+vanishing tails. No invariance along the sparse dyadic selection is claimed.
+Actual forcing A at every index remains a distinguishing requirement.
+
+Immutable report `/tmp/pi-m4-sol-height-timing.ZhoWUQ/report-v2.md`, hash
+`cf182c3e2bd25e72027f8593fc1c61d5635f85ab6c409676b008e4dd5c7fd3f0`;
+checker `check-v1.py`, hash
+`a3e25ad8dc95f2bd36d2e17eaf5a997d8bf139b81b0201057b4ded6930771cc0`.
+Parent replay passed10001 exact coefficient samples/moments,four CRT
+reconstructions and178 edited frozen-phase checks. Small anchors s=5..8
+lie below the nonvacuous DS range. No actual BBP hit evidence or Lean change
+is claimed. Independent mathematical and transcription review found no
+defects. I1 quantifiers, I2 grid meaning and I3 CRT handoff clarifications
+were applied; V/M4 remain open.

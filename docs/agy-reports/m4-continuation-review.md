@@ -6769,3 +6769,36 @@ open. Full final review return follows (math notation rendered plainly).
 > None that block acceptance of the scoped diagnostic. All-index avoidance for the LCM variant is outside the claim, and V/M4 remain open.
 >
 > Read-only review covered the frozen report `dd0b5be2…f9e842`, checker `1704045e…3b7c`, cited F owner sections, and the production appendix relative to its supplied preappend copy. The focused D1 follow-up was inspected at production file hash `12fb5ca2…319d3`, on baseline HEAD `7c82b730…f5f75`. I read both adversarial guides in full, hashes `798c3cc9…667c` and `c4a04d75…ad3b`, and the replacement and disposition procedures. I inspected the checker but did not run it, build, probe, edit, or mutate Git. Caller receipts were exit 0 for 704 small-anchor phase comparisons, the prime-257 witness, nine LCM spot checks, and 17,126 admissible-index inequalities, with baseline build and `Test.lean` passing. These receipts neither evaluate large prefixes nor kernel-check the paper argument.
+
+## Sol coefficient-height and finite-anchor screen — 2026-11-28 UTC
+
+Separate read-only reviewer `/root/height_review`, fresh GPT-6.2 Sol/Medium,
+completed review of `/tmp/pi-m4-sol-height-timing.ZhoWUQ/report-v2.md`, hash
+`cf182c3e2bd25e72027f8593fc1c61d5635f85ab6c409676b008e4dd5c7fd3f0`,
+and `check-v1.py`, hash
+`a3e25ad8dc95f2bd36d2e17eaf5a997d8bf139b81b0201057b4ded6930771cc0`.
+Production scope: only appended coefficient-height owner section, against
+preappend copy `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-height-integration-sygztg8k/`.
+Parent replay `python3 /tmp/pi-m4-sol-height-timing.ZhoWUQ/check-v1.py`, exit0,
+10001 exact coefficient samples/moments,four CRT reconstructions,178 edited
+phase checks at s=5..8 (below DS nonvacuity). Baseline build/Test passed.
+Dispositions: no D; I1 quantifier wording, I2 grid-meaning clarification and
+I3 CRT modulus reduction accepted and applied in production. The immutable
+report is unchanged. No blocking Q. Full final return follows, math notation
+rendered plainly.
+
+> The exact coefficient-height calculation, both sharp rigidity thresholds, and the finite-anchor CRT construction are sound as paper results. For each prescribed initial segment and each sufficiently large qualifying dyadic anchor, a positive rational forcing can preserve all pointwise reduced denominators and the exact future while missing the selected frozen target at that anchor. This does not refute selected hits for the actual initialized BBP history or for a single fixed edit. V and M4 remain open.
+>
+> **Defects:** None.
+>
+> **Nonblocking improvements:**
+>
+> - **I1 — Quantifier wording.** At `docs/m4-fourier-windows.md:2517`, replace “a different finite-edited forcing for each N” with “the finite-edited forcing may depend on N.” The proof gives the latter directly. Pairwise distinct witnesses are also possible by ensuring the coefficient at the last mutable index N differs from A(N), using a positive integer increment if needed. No new check is needed for the wording change beyond comparison with the quantified claim.
+> - **I2 — Grid wording.** At `docs/m4-fourier-windows.md:2536–2537`, say the period, grid depth, and strict discrepancy bound are preserved. The translated grid is based at 1/Q_N, so “grid remain unchanged” could be misread as equality of point sets. The generic grid theorem is uniform in the unit numerator, which is exactly what the argument needs.
+> - **I3 — CRT handoff.** At `report-v2.md:103–105` and `docs/m4-fourier-windows.md:2528–2530`, it would help to spell out why merging classes modulo the prime powers in each b_n preserves the equations modulo p^e. If f=v_p(b_n), the weight has valuation e-f, so the summand only depends on x_n mod p^f. This is already implicit in the proof and implemented in the checker.
+>
+> **Open questions or missing evidence:** None that block acceptance of this scoped checkpoint. Actual selected-time hits are still unproved. No invariance of the sparse dyadic selection follows from the density argument.
+>
+> I independently reconstructed the pole and congruence calculations, both rational separation examples, and the CRT branches. In the one-mutable-top branch, no immutable top can remain because every immutable index has two mutable denominator repetitions. Thus the actual scaled prefix is a unit locally, forcing the target to be a unit as required. In the other branch two units suffice modulo every odd prime power. Positive representatives preserve reduction, and Q_N>1 eventually. The archived fixed-progression PNT result concerns the same inclusive reduced denominator, so s^2 log16-log Q_(2^s) tends to negative infinity. The generic grid contract depends on that denominator and a unit numerator, and the signed shadow depends on the unchanged future. For the separate density claim, a residue-class orbit closure with interior fills the circle under some iterate of x ->16^m x. Surjectivity then yields density in the other classes, so eventual periodicity of a rational phase shift and vanishing recurrence tails give the claimed unrestricted equivalence.
+>
+> Scope was the supplied hash-matched `report-v2.md` (`cf182c3e…fd3f0`), `check-v1.py` (`a3e25ad8…71cc0`), and only the appended `docs/m4-fourier-windows.md` section, compared with the supplied preappend copy. I applied `AGENTS.md`, the replacement/disposition procedure, and both complete adversarial guides. I inspected the archived denominator proof and checked grid/shadow contracts without opening the external PNT source or running checks. The 10,001 coefficient samples, moments, four CRT reconstructions, 178 frozen phases below the nonvacuous shadow range, and baseline Lean checks are caller receipts. No edits, builds, probes, Git operations, services, or delegation were performed.
