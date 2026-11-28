@@ -852,3 +852,77 @@ Independent review and 501 exact synthetic checks are recorded in the
 [review record](agy-reports/m4-continuation-review.md). Those checks do not
 certify trigonometric bounds, asymptotics, source theorems or actual states.
 No Lean or V/M4 conclusion, actual-state census or originality claim follows.
+
+## Global avoidance synchronizes a compensated fresh-pole erasure
+
+Assume the actual recurrence misses(a,b),0<=a<b<=1, at every orbit index
+i>=T, retaining y_(i+1)=fract(S_i). Fix rational a<tau<b and
+ delta=min(tau-a,b-tau)>0,
+ K_i=floor(S_i-tau), v_i=S_i-tau-K_i.
+Then delta<=v_i<=1-delta for i>=T. These are cut-relative floors; their
+increments K_i-16K_(i-1) are not asserted to be ordinary digit carries.
+No global hole is claimed to exist for the actual sequence.
+
+For prime p=8m+1,m>=2, actual zero history gives no p in any denominator
+before m. Its first occurrence is the single4/p summand at m; there is
+none again for m<i<4m. At4m the next forcing residue is-1/2 after
+multiplication by p. Thus p*S_m=4 mod p and den(S_m)=pD_m, p not dividing D_m.
+There are unbounded such primes: prime divisors of2^(2^k)+1 for k>=2
+have distinct exact orders2^(k+1) for the base2, hence lie in1 mod8.
+
+In a comparison only, replace4/p by t at m and use actual A again at all
+later indices, with identical history before m. For eta=t-4/p the raw
+comparison at m+j is S_(m+j)+16^j*eta. The first floor split is the
+least j>=0 satisfying16^j*abs(eta)>v_(m+j) when eta<0, or satisfying
+16^j*eta>=1-v_(m+j) when eta>0. The strict/weak difference is the half-open floor
+cell. For m>=T, while16^j*abs(eta)<delta, both floors and their increments
+agree under the global hypothesis. Once that absolute difference is at least1,
+floor equality is impossible. Pure deletion t=0 stays p-free through4m-1;
+for m>=T its first split is log_16(p/4)+O_delta(1).
+
+A longer comparison uses the exact complementary entry lattice. Since
+S_m-4/p has denominator dividing D_m, requiring the new entry in D_m^-1*Z
+is exactly t=k/D_m, k integer. This does not cover all p-free rational
+entries. Write4D_m=p*u+r,1<=r<p. The two closest one-sided offsets are
+ eta_-=-r/(pD_m), eta_+=(p-r)/(pD_m).
+They remove p through4m-1. A farther edit on the same side cannot improve
+the uninterrupted floor-shadow horizon. The optimum is therefore among
+these two, although the nearer edit need not maximize that horizon.
+
+Let d_m=min(r,p-r)/(pD_m), and let J_m be the maximum first-split index
+over this lattice. For eligible m>=T the exact bounds are
+ ceil(log_16(delta/d_m))<=J_m<=ceil(log_16(1/d_m)).
+The nearest edit gives the lower bound; every offset has magnitude at least
+d_m, giving the upper bound. Since1/(pD_m)<=d_m<=1/(2D_m), the reviewed
+paper estimate log den(S_m)=6m+o(m) gives
+ J_m/m -> 6/log16 <3.
+Thus even the best edit in this denominator-bounded lattice stops matching
+before the next p injection at lag3m for sufficiently large primes. The
+upper bound is unconditional; the matching lower scale uses avoidance.
+The classical denominator asymptotic remains an explicit dependency.
+
+The rational avoiding F has coefficients3/8 at offset9 and3/2 at offset1.
+It already injects p at m-1 with p-prefix residue3/8; at m the residue is
+15/2. Deleting its own current pole leaves6, so does not remove p. Erasing
+at m-1 faces reinjection one step later. It lacks this specific actual
+fresh single-pole/long-quiet-stretch signature, although elementary floor
+synchronization is not BBP-specific.
+
+An actual split while the amplified edit is below delta would contradict
+the global cut gap. Neither r nor the next injection forces such an early
+split. For any fixed0<c<6/log16, both closest offsets amplified through
+j<=c*m tend to zero; infinitely many early splits would give actual late
+approaches to the cut. No such placement is proved. The forced split at
+absolute distance1 is not a hit. Extending bounded comparisons to a single
+common-hole history forever or coherent all-prime removal is unjustified.
+
+Immutable packet `/tmp/pi-m4-global-cut-erasure.q7aAA1/` contains corrected v2 report hash
+`1a2d9921d29a8b5771bc0c9c5bb034e5e36a0531818d61207e0b01138a6a2f6e`,
+checker hash `9c9cdc2805f5702a84b9326d72cfa46098d4bc233728e1baecb3cd2c97dddf20`,
+and receipt hash `95ac74389b2e5e29f383916383a789e51154cff3458a3b397df972619a335296`.
+Parent corrected captured replay passed3245 exact checks over11 primes17..257; stdout
+matches the frozen receipt hash. Finite fixture cut minima are not eventual
+holes, and observed splits certify no universal visitation claim. No Lean
+changes. Independent mathematical/transcription review completed: D1 model
+fixture coefficient corrected in v2 and rechecked, I1 split/tail qualifiers
+applied, Q1 premature split remains open. V/M4 remain open.

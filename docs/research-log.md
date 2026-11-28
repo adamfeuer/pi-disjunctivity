@@ -8179,3 +8179,29 @@ Fresh global_avoidance_recovery worker now tests a consequence of permanent
 avoidance at every sufficiently late actual index, rather than extend
 clearing-only bounds or demand the stronger sparse-selected property.
 Actual A and zero history stay fixed; V/M4 remain open.
+
+## 2026-11-28 — Sol experiment: global avoidance and fresh-pole cut floors
+
+The [global cut-floor test](m4-crt-phase.md#global-avoidance-synchronizes-a-compensated-fresh-pole-erasure)
+uses an assumed permanent actual hole, not a sparse-hit assertion. At p=8m+1,
+removing the fresh pole on the exact complementary denominator lattice yields
+two closest edits. Their best first-split index is bounded by the cut-gap and
+unit-distance thresholds, with conditional scale6m/log16<3m. The next forcing
+injection is at lag3m. F lacks the isolated-pole prehistory signature, but no
+actual arithmetic result forces a premature split and hence a target hit.
+
+Separate review found D1: the finite F model had offset4 coefficient1/4
+instead of1/2. Corrected frozen v2 plus two normalization guards passed3245
+checks; fixture results and cut were unchanged, and parent replay exactly
+matched the v2 receipt. The actual A checks and paper residue proof were
+unaffected. D1 fixed/rechecked; I1 split/tail qualifications applied/rechecked;
+Q1 premature split remains open. [Full records/hashes](agy-reports/m4-continuation-review.md#sol-global-cut-erasure-screen--2026-11-28-utc)
+retain the entire review cycle, old evidence limitation and corrected receipt.
+No Lean change, global-hole assertion or unconditional visit follows.
+
+Fresh23:03:47 meter schema1/exit0/nonstale,same account/prolite/reset,97%
+remaining,credits31793.4978140000 unchanged:3points charged,2block/57trial left.
+The next joint-erasure compatibility test asks whether nearby injections can
+remain consistent through a subcritical linear shadow, keeping the actual
+initialized history as reference. It must not infer an eventual hole from
+finite fixture minima or rule out every prescribed edit. V/M4 remain open.

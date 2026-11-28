@@ -7030,3 +7030,50 @@ more denominator-only criteria. Full final return follows in plain notation.
 > - **Q2 · Actual placement.** Non-clearing does not establish the error-margined interior condition at an admissible shift. A route to V still needs the actual predicted phase in the required interval for every target at arbitrarily large permitted anchors. Denominator growth or the exclusion of an exact integer does not resolve that obligation.
 >
 > **Evidence and scope.** I checked the three frozen hashes against the request and compared the appended production section against its supplied preappend snapshot. The last production version inspected has SHA-256 `45d2c369f82f27758ec263ee3f79f1a224c39a323b47a01c987878ba64f5c8b3`. I read `AGENTS.md`, the replacement procedure and disposition contract, and both adversarial guides. I traced the checker’s exact rational arithmetic, the normalization from the prior appendix, the degree-drop convention in the mod-2 resultant, and the Hankel and derivative arguments. The five-fixture replay and baseline Lean build/Test results were caller receipts, not independently rerun. No edits, builds, probes, services, or Git mutations were performed. The paper arguments are not new kernel-checked Lean results.
+
+## Sol global-cut erasure screen — 2026-11-28 UTC
+
+Independent fresh Sol/Medium reviewer `/root/global_erasure_review` assessed
+v1 in `/tmp/pi-m4-global-cut-erasure.q7aAA1/` and only the new global-cut
+owner section in `docs/m4-crt-phase.md`, against preappend snapshot
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-global-erasure-integration-0ra4fbd0/`.
+D1 found the wrong offset4 coefficient in the finite F comparison; original
+v1 artifacts remain immutable and are superseded for evidence by v2:
+report `1a2d9921d29a8b5771bc0c9c5bb034e5e36a0531818d61207e0b01138a6a2f6e`,
+checker `9c9cdc2805f5702a84b9326d72cfa46098d4bc233728e1baecb3cd2c97dddf20`,
+receipt `95ac74389b2e5e29f383916383a789e51154cff3458a3b397df972619a335296`.
+Parent corrected1/4 to1/2 at F offset4 and added coefficient-sum0 and
+weighted-sum-15 guards. Captured v2 replay exited0 with3245 checks and was
+byte-identical to the frozen v2 receipt; cut and all fixture results were
+unchanged from v1. Actual A fixtures and the paper residue proof were unaffected.
+Baseline build/Test passed; no Lean changes.
+
+Dispositions: D1 corrected and separately rechecked; I1 least-index and m>=T
+qualifiers applied/rechecked; Q1 no premature split/placement remains open.
+The single-edit conclusion is restricted to the exact complementary-entry
+lattice, not all p-free entries. Full review and correction returns follow,
+math notation rendered plainly.
+
+> **Verdict.** The paper argument establishes conditional synchronization of canonical cut floors for the two compensated edits. In the exact D_m^-1*Z entry lattice, the best first-split index has conditional scale6m/log16. The unconditional upper bound and the prior denominator asymptotic put that split strictly before the next injection at lag3m for sufficiently large primes. Neither result supplies a premature split or an actual target visit. V/M4 remain open.
+>
+> **Defects**
+>
+> - **D1 — Exact-fixture mismatch, high confidence.** `check-v1.py:9` uses offset-4 coefficient1/4, whereas archived F uses1/2 (`docs/m4-rational-forcing.md:97`). Thus v1 does not literally replay the archived F. All four tested residues nevertheless carry over mathematically: every affected denominator8i+4 for i<=m is a p-unit, including p+3 at m. The paper comparison and all actual-A tests are unaffected. Preserve v1 and either record this evidence limitation or freeze and replay a corrected checker.
+>
+> **Nonblocking improvements**
+>
+> - **I1 — Make the production split rule and tail restriction explicit.** In `docs/m4-crt-phase.md`, say the first split is the least j satisfying the appropriate signed test. Restrict the gap-based floor and increment agreement, including the pure-deletion estimate, explicitly to m>=T. The packet already makes these distinctions. This is a clarification of the transcription, not a change to the argument.
+>
+> **Open questions**
+>
+> - **Q1 — The missing arithmetic placement.** No supplied result yields a split where16^j*abs(eta)<delta. The signed test requires actual one-sided cut placement, not just the fresh residue or a second denominator injection. The smallest meaningful next test is whether interacting injections constrain a selected numerator strongly enough to force that one-sided inequality. This blocks the proposed visitation implication, not the bounded paper result.
+>
+> I reviewed the frozen v1 report, checker, and receipt, verified their supplied hashes, and inspected only the named production append against its preappend snapshot. I read `AGENTS.md`, the replacement procedure, and both full adversarial guides. I independently checked the endpoint inequalities, ceiling bounds, same-side monotonicity, lattice restriction, actual and F residue arguments, and the Fermat-factor order argument. The denominator asymptotic was used as the reviewed paper dependency, not re-proved. The3243-check replay and build/Test results are caller receipts. I ran no replay, builds, or probes. Finite fixture minima are not evidence of an eventual hole.
+
+Full focused correction return:
+
+> Focused recheck complete. D1 is resolved. The v2 coefficient table matches archived F, and the receipt adds the two normalization checks without changing any fixture result. I verified all three v2 hashes against the production append. The3245-check replay is caller evidence, not an independent rerun.
+>
+> I1 is implemented. The append now defines the first split as the least qualifying index and explicitly restricts gap-based agreement and the pure-deletion estimate to m>=T.
+>
+> No defects or new improvements remain in scope. Q1 remains open: the argument does not force a premature split or establish an actual visit. That does not block acceptance of the bounded paper result.
