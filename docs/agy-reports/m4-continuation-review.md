@@ -6839,3 +6839,47 @@ math notation.
 > I also traced the shadow to the checked K=3 remainder. Its kernel multiplied by N^5 converges pointwise to4u^3 and is bounded by4u^3. Thus the positive third moment gives the stated4*8^4*mu_3/N asymptotic, and delta>=epsilon suffices for divergence of16^L*delta, without a nearest-integer conclusion.
 >
 > I verified the exact report and checker hashes, read `AGENTS.md`, the replacement procedure, and both adversarial guides in full, and compared the production append against the supplied preappend snapshot. The reviewed append hash was `8598bb3c9b409b0944f9a8657160795fb84583a5ae8130bb157913b6d9cca588`. The replay counts and baseline build/Test results are caller receipts. I did not rerun them, re-audit the classical PNT proof, or test digits or visits.
+
+## Sol optimal-remainder screen — 2026-11-28 UTC
+
+Independent fresh Sol/Medium reviewer `/root/remainder_review` assessed
+`/tmp/pi-m4-sol-optimal-remainder.AnJHWV/report-v1.md`, SHA-256
+`8be18e2ca041454bb47948ea94e2884c96431a117602e1c11c2df42e5d4d3ca9`,
+checker SHA-256
+`2ccb8d996c14e9301fe86e4255c340c7a8714a203131966498dcefaf9c82eedf`,
+and then only the optimal-remainder owner append against preappend snapshot
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-remainder-integration-rqqvpzxg/`.
+Caller replay `python3 -B /tmp/pi-m4-sol-optimal-remainder.AnJHWV/check-v1.py`,
+exit0:12 masses,27 moments,1944 identities,18 finite brackets,992 bands.
+Root also opened the DLMF5.11.7 primary source; Stirling is the only classical
+external ingredient in this local estimate. Baseline build/Test passed.
+
+Dispositions: mathematical review had no D. I1 applied explicit three
+comparisons/lower and upper bounds. Transcription D1 closed-endpoint lower
+bound was corrected to almost everywhere and independently rechecked;
+I2 explicitly named P. No unresolved D/I/Q in this scope. No Lean theorem or
+actual visit is claimed. Full returns, with plain math rendering, follow.
+
+> **Verdict.** The paper argument establishes min_(K>=0)d_K(N)=Theta(16^-N/sqrtN) for the actual BBP tail, uniformly in the truncation order for the lower bound. For h=1,v=0, the resulting best absolute real forward error is Theta(N^(7/2)) in all three reviewed comparisons. This is not a modular obstruction or a visitation result.
+>
+> **D — Defects.** None. The density normalization and cell mass agree with the existing BBP representation. For K>=lambda*N/2, the band is on the side of N where (K-lambda*N)log(u/N)>=0. Each band contains floor(sqrtN) whole cells, and the argument uses only their positively supported subintervals. The small-order bound includes K=0. For fixed N>0, one positive-measure subinterval above2N gives a geometric lower bound in K, so a minimum is attained. Stirling gives an O(sqrtK) factorial prefactor and the external factor is O(N^-1), with the floor costing at most a constant. The checker’s geometric envelope is also sound. Its factor B decreases in u, and the adjacent-cell power growth is at most e<3 after the stated cutoff.
+>
+> **I1 — Nonblocking improvement, report line 56.** Specify the three approximants as using the later tail exactly, setting it to zero, or truncating it at the same order. State the matching upper bound explicitly for the last two. Omitting the later tail changes the magnitude by at most O(N^2) in either direction. Same-order truncation gives a multiplier between16^N-2^-K and16^N on16^j'*d_K(N). In each case K=floor(lambda*N) supplies the upper bound. This is a prose clarification, not a missing estimate.
+>
+> **Q — Open questions.** None blocking the paper estimate. Modular cancellation, independent truncation orders at the two anchors, and the margined target hit are outside the conclusion and remain unestablished here.
+>
+> **Coverage.** Read-only review of the exact report (`8be18e2ca041454bb47948ea94e2884c96431a117602e1c11c2df42e5d4d3ca9`) and checker (`2ccb8d996c14e9301fe86e4255c340c7a8714a203131966498dcefaf9c82eedf`), with repository HEAD `ba4057a3c02f2ab79825be42f8181b2c949e764e`. Read `AGENTS.md`, the replacement procedure, and both adversarial guides in full. The proof guide hash is `798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c` and the strategy/tooling guide hash is `c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b`. Inspected the existing density, remainder, two-anchor identity, dyadic transfer context, and pinned Mathlib Stirling statement. The caller supplied the DLMF source check, baseline build and audit passes, and checker exit zero with12 mass,27 moment,1944 identity,18 bracket,and992 band checks. I did not run those checks, edit files, or contact services. The finite replay is a sanity check and the new asymptotic estimate is not kernel-checked.
+
+Full transcription follow-up:
+
+> **D1 — New, low severity, `docs/m4-fourier-windows.md:2641`.** The transcription defines w on open intervals, then claims p>=1/2 on a closed subinterval where both endpoints actually have p=0. Restore “almost everywhere on[1/8,1/2]” from the reviewed report. The integral estimates and conclusions are unaffected.
+>
+> **I1 — Resolved.** All three approximants are explicit. The omitted-tail O(N^2) perturbation, same-order multiplier bounds, and choice K=floor(lambda*N) support both bounds in all three cases.
+>
+> **I2 — New, nonblocking.** Name the upper bound as p<=P when introducing it, since P appears in the factorial estimate at line2665.
+>
+> **Q — None.** The transcription preserves the uniform lower bound, the matching upper bound, and the distinction between absolute real error and modular or visitation claims. Review was limited to the appended section. No experiments or edits were performed.
+
+Full final correction verification:
+
+> D1 is fixed. The lower bound now holds almost everywhere, consistent with the zero endpoint values. I1 remains resolved by the three explicit forward comparisons. I2 is implemented by defining P before using it. No remaining defects, improvements, or open questions in the reviewed scope. This was a read-only verification with no new experiment.

@@ -2632,3 +2632,69 @@ shadow certification. Independent review completed: D1 exhaustion wording
 was rejected, I1 named-integer clarification applied, Q1 actual branch
 control remains open. No Lean change, target
 hit or exhaustive exclusion of two-anchor methods is claimed; V/M4 remain open.
+
+### Optimal finite tail truncation still has a large forward real error
+
+For the actual BBP measure, lambda=ln16 and u=m+a (integer m>=1,0<=a<1)
+give dmu/du=exp(-lambda*u)*p(a), p(a)=exp(lambda*a)*w(8a)/8.
+Here w is4,2,1 on intervals(1,4),(4,5),(5,6), zero elsewhere.
+Thus p<=P for a constant P, and p>=1/2 almost everywhere on[1/8,1/2]
+in every cell. It is
+not bounded below on entire cells. Let R_K(N) contain the first K natural
+inverse-power terms, R_0=0. The exact positive remainder is
+
+    d_K(N)=(-1)^K*(E_N-R_K(N))
+          =integral (u/N)^K*B(N,K,u) dmu(u),
+    B(N,K,u)=((K+1)+K*u/N)/(N+u)^2.
+
+There are c,C>0,N0 such that for every integer N>=N0,
+
+    c*16^(-N)/sqrtN <= min_(K>=0) d_K(N) <= C*16^(-N)/sqrtN.
+
+The minimum exists: a positive subcell above2N forces d_K(N) to infinity
+as K grows with N fixed. The lower bound is uniform in every K. For
+K>=lambda*N/2, use u=N+t with t in[0,sqrtN] when K>=lambda*N and in
+[-sqrtN,0] otherwise. Then
+K*log(1+t/N)-lambda*t>=lambda*N*(log(1+t/N)-t/N)>=-lambda.
+The supported subcells occupy at least3*floor(sqrtN)/8 of the band, and
+B>=lambda/(18N), giving the lower bound. For K<lambda*N/2, including0,
+use a supported subcell at m=ceil(N/2). Its exponential factor relative
+to16^-N is at least exp(lambda*(1-log2)*N/2-2lambda), while B>=1/(4N^2),
+which is a stronger lower bound for large N.
+
+For K=floor(lambda*N), the bounded density and B<=(K+1)/N^2 give
+ d_K(N)<=P*(K+1)*K!/(N^(K+2)*lambda^(K+1)).
+Classical factorial Stirling makes this O(16^-N/sqrtN). The only external
+analytic ingredient is [DLMF5.11.7](https://dlmf.nist.gov/5.11.E7), on the
+positive real axis; the pinned Mathlib Stirling statement was also inspected.
+This direct local estimate carries no novelty claim or full prior-work audit.
+
+At fixed admissible h=1,v=0, N=2^s,j'=s+4,16^j'=16^4*N^4.
+The forward innovation is16^j'*I_N=16^(N+j')*E_N-16^j'*E_(2N).
+Consider three explicit approximants: replace E_N by R_K(N) and either
+keep the later tail exact, set it to zero, or replace it by R_K(2N).
+In every case the minimum absolute real error over K is Theta(N^(7/2)).
+For the exact-later-tail comparison this follows directly by scaling.
+Omitting it changes the magnitude by at most O(N^2), giving both the
+uniform lower and matching upper bound. For same-order truncation,
+d_K(2N)<=2^-K*d_K(N), so the error multiplier on16^j'*d_K(N) lies
+between16^N-2^-K and16^N. In all three cases K=floor(lambda*N) supplies
+the matching upper bound. Independent orders with separately large errors
+are not covered.
+
+These are absolute signed real errors from particular approximants, not
+nearest-integer lower bounds. They do not exclude modular cancellation,
+resummation, different rational approximants or carry control by another
+argument. The original interior margins and recurrence indices at both
+anchors are unchanged; no selected hit or V result follows.
+
+Immutable report `/tmp/pi-m4-sol-optimal-remainder.AnJHWV/report-v1.md`, hash
+`8be18e2ca041454bb47948ea94e2884c96431a117602e1c11c2df42e5d4d3ca9`;
+checker `check-v1.py`, hash
+`2ccb8d996c14e9301fe86e4255c340c7a8714a203131966498dcefaf9c82eedf`.
+Parent replay passed12 masses,27 moments,1944 signed remainder identities,
+18 finite brackets with geometric tail bounds and992 supported-band checks.
+No digit census or new Lean result. Independent mathematical review found no
+defects; I1 three-comparison clarification is included above. Production
+transcription review completed: D1 endpoint qualifier fixed and rechecked,
+I2 upper-bound name applied. V/M4 remain open.

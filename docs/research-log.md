@@ -8058,3 +8058,25 @@ Fresh22:12:33 meter: nonstale schema1 exit0, original account/prolite/reset,
 59trial. Next actual analytic test asks whether optimal finite truncation of
 the positive Stieltjes tail expansion can control the fixed h=1 forward
 phase, or whether the best signed remainder still amplifies. V/M4 remain open.
+
+## 2026-11-28 — Sol experiment: optimal actual tail truncation
+
+The [actual remainder estimate](m4-fourier-windows.md#optimal-finite-tail-truncation-still-has-a-large-forward-real-error)
+proves min_K d_K(N)=Theta(16^-N/sqrtN). For fixed h=1,v=0, the best forward
+absolute real error is Theta(N^(7/2)), with the later tail exact, omitted or
+truncated at the same order. The lower bound covers every K, including0;
+K=floor(ln16*N) gives the matching upper. This is not a nearest-integer
+lower bound, excludes no modular cancellation/resummation and proves no visit.
+
+Independent mathematical and production reviews completed. I1 explicit
+three-comparison bounds applied; transcription D1 endpoints corrected to
+almost everywhere and rechecked; I2 named upper constant applied. No open
+review finding in scope. [Full returns/hashes](agy-reports/m4-continuation-review.md#sol-optimal-remainder-screen--2026-11-28-utc)
+retain exact limitations. Parent replay passed12 masses,27 moments,1944
+identities,18 brackets,992 bands; DLMF Stirling source inspected. No Lean edits.
+
+At22:18:08 the schema1 meter was nonstale/exit0, same account/prolite/reset,
+99% remaining and unchanged credits31793.4978140000:1point charged,4block/
+59trial remain. A fresh strategy test now quantifies whether selected dyadic
+hits are stronger than unrestricted V, via sparse digit constraints; this
+cannot refute the actual BBP contract. M4 remains open.
