@@ -6915,3 +6915,44 @@ Full final review return follows, with plain mathematical notation.
 > - **Q1 — Actual BBP placement.** For each target and threshold, the checked route still needs an admissible anchor and shift whose actual frozen phase lies in(a+e_s,b). This is open but does not block acceptance of the generic separation.
 >
 > I verified both supplied hashes, read both adversarial guides and the replacement procedure, inspected the Lean signature and audit guards, and confirmed that the production diff only appends the scoped section. Build, test, and finite-check results are caller receipts, not independently rerun. No files or Git state were changed.
+
+## Sol growing-Gaussian screen — 2026-11-28 UTC
+
+Independent fresh Sol/Medium reviewer `/root/gaussian_review` assessed
+`/tmp/pi-m4-sol-gaussian-tail.ksdHCf/report-v1.md`, hash
+`dce29635657ebc57287984d36b05045e36768d6cdcc67ccf403db4787bd30390`,
+checker hash `3a93ddee05758c21428bcc1b48bb7c459d9f2c018f1ae4d81a02b642d725bb5a`,
+and only the growing-Gaussian owner append against preappend copy
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-sol-gaussian-integration-ac8w47pp/`.
+Parent replay `python3 /tmp/pi-m4-sol-gaussian-tail.ksdHCf/check-v1.py`,exit0:
+25 moments,78 orthogonality,12 norms,288 rational evaluations/tail brackets/
+signs,24 one-node identities. Root inspected the existing Gaussian owner and
+DLMF3.5.19–20/3.5.27 (alpha0 monic norm) primary pages. The direct proof
+handles gaps in the actual measure and does not need the unbounded mean-value
+remainder. Baseline build/Test passed, no Lean edit.
+
+Dispositions: no D. I1 optional equivalence of unbounded placement obligations
+after target shrink is deferred: the one-way consumer is the accepted scope,
+and proving equivalence would not supply placement. Q1 actual margined hits
+remains open, without blocking the analytic estimate. Full returns follow,
+math notation rendered plainly.
+
+> **Verdict:** The growing-order Gaussian rule gives a valid, strictly one-sided rational enclosure for the actual double-anchor forward error. Its width tends to zero uniformly over the later selected shifts. The same-order predictor supplies a valid conditional recurrence hit, but does not establish any actual selected placement or advance V/M4 to acceptance.
+>
+> **Defects:** None found. The proof uses the existing Gaussian rule. The direct Hermite argument handles the measure’s gaps without a mean-value remainder, and the Laguerre norm bound applies at growing order without using a fixed-order asymptotic. The factor9/25 after amplification by16^N checks out. The consumer correctly applies `dyadic_frozen_prefix_hit_transfer` at t=s+1 with recurrence index2N+j'+1.
+>
+> **Nonblocking improvement I1:** In `report-v1.md:71–75`, consider stating that the universal, arbitrarily late selected-placement obligations for the predictor and the earlier raw prefix are equivalent after shrinking target intervals. The forward direction is already given. For the reverse, take a strictly interior target(a',b'), use the old raw-prefix condition there at an arbitrarily late admissible shift, and take the uniform enclosure width B<min(a'-a,b-b'). Subtracting an error in(0,B) then cannot cross an integer and puts the predictor in the claimed margin. This is an optional clarification of what the analytic gain does and does not buy, not a new placement argument or a prerequisite for accepting this screen.
+>
+> **Open question Q1:** What BBP-specific arithmetic input forces actual rational predictor placements in(a+dyadicShadowError(t),b-B) at arbitrarily late admissible shifts for every target? The first missing step is a placement argument on the selected set for actual initialized phases, with the margins retained. Approximation accuracy, rationality, a finite witness, or full-period coverage alone cannot discharge that obligation. This blocks V/M4, not the paper enclosure.
+>
+> I verified both frozen hashes and read `AGENTS.md`, the replacement procedure, and both adversarial guides in full. I inspected the checker, the existing Gaussian rule, the prior truncation comparison, and the checked transfer statement. The two guide hashes are `798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c` and `c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b`, respectively. The checker replay, source inspection, and baseline Lean checks are caller receipts, not independent executions. No arithmetic-height or distribution advantage is established, and the new enclosure is paper mathematics.
+
+Full focused transcription return:
+
+> Production transcription review complete. The diff adds only the72-line section “Growing Gaussian order gives a one-sided forward predictor” in `docs/m4-fourier-windows.md`. The append preserves the same rule, uniform bound, same-order signed error, and conditional transfer with the correct margin and recurrence index. It introduces no universal placement claim.
+>
+> - **Defects:** None found.
+> - **Nonblocking improvements:** I1 remains deferred. The one-way consumer is the accepted scope, and the reverse implication would not prove actual placement. The receipt’s “review is pending” wording can now be updated to mark this review complete while retaining V/M4 as open.
+> - **Open questions:** Q1 remains open. The actual initialized predictor has not been shown to hit each target at arbitrarily late admissible shifts. This does not block the paper enclosure.
+>
+> Read-only comparison against the supplied preappend file and reviewed packet. The baseline SHA-256 is `96e1ac2b3985db9bafd490bd86f4f0c70b80f12abe694e7d68dc9bf017a887`, postimage SHA-256 is `da5cf05d1b3b905617606888fc12ed14dcd3adc54fc53bb904c0e73ca3af61e7`, and append SHA-256, including its leading blank line, is `434cd46fe24d17551650d0957e96bcfc4fb988f13a285535aa049f5b158e58c5`. No other production changes reviewed. Source inspection and executed checks remain caller receipts.

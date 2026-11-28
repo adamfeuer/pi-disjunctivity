@@ -2754,3 +2754,77 @@ not BBP data, a universal proof certificate or a novelty claim. No Lean edits.
 Independent mathematical/transcription review found no defects. I1 eventual
 perturbation wording applied; I2 unbounded-h wording excluded. Q1 actual
 BBP placement remains open; V/M4 remain open.
+
+### Growing Gaussian order gives a one-sided forward predictor
+
+This extends the existing rational-tail Gaussian rule R_m above; it does
+not introduce a new quadrature construction. The actual density satisfies
+ dmu(u)<=2*exp(-lambda*u)du, lambda=ln16,
+since its periodic factor16^a*w(8a)/8 is at most2 almost everywhere.
+For the monic orthogonal q_m, monic norm minimization and the comparison
+polynomial(-1)^m*m!*lambda^-m*L_m(lambda*u) give
+ kappa_m<=2*(m!)^2/lambda^(2m+1).
+The monic Laguerre norm is(m!)^2 for weight exp(-u): Rodrigues followed
+by m integrations by parts proves it, with zero boundary terms. This is
+also [DLMF3.5.27](https://dlmf.nist.gov/3.5.E27) at alpha=0.
+
+For completeness the squared-tail rational rule has a direct Hermite proof.
+With c_m(x)=Q_m'(x)/Q_m(x) and Q_m(x)=(-1)^m*q_m(-x),
+ H_x(u)=[1-(q_m(u)/q_m(-x))^2*(1+2*c_m(x)*(x+u))]/(x+u)^2
+is a polynomial of degree at most2m-1: both numerator and derivative vanish
+at u=-x. It matches(x+u)^-2 and its first derivative at each Gaussian node.
+Integrating H_x gives R_m(x) and proves rationality for rational x>0 from
+rational moments, without rational individual nodes. The exact positive
+error identity in the earlier owner yields
+ 0<Delta_m(x)=E(x)-R_m(x)<=(2m+1)*kappa_m/x^(2m+2).
+For fixed m the error is strictly decreasing in x>0, directly from that
+integral identity. No unbounded-interval mean-value theorem is required.
+
+At m=N use the all-rational bound
+ D_N=2*(2N+1)*(N!)^2*(3/8)^(2N+1)/N^(2N+2),
+ 0<Delta_N(N)<D_N.
+Here ln16>8/3 follows from the integral for ln2. The elementary bound
+N!<=e*N*(N/e)^N and5/2<e<3 give
+ D_N<(27/4)*(2N+1)*(9/400)^N,
+ 16^N*D_N=O(N*(9/25)^N).
+In particular at N=2^s,j'=s+4, the amplified bound is O(N^5*(9/25)^N),
+and it tends to zero uniformly for all j'=O(s^2), including every shift
+admissible at the later anchor2N. This uses a uniform norm bound, not a
+fixed-order asymptotic evaluated at growing order.
+
+Define the rational innovation predictor, using the same order N twice,
+ Jhat=16^j'*(16^N*R_N(N)-R_N(2N)),   B=16^(N+j')*D_N.
+Strict decrease of Delta_N implies
+ 0<16^j'*I_N-Jhat=16^j'*(16^N*Delta_N(N)-Delta_N(2N))<B.
+Add16^(N+j')*S_N to Jhat and call the result Yhat. This retains the exact
+old initialized prefix. Then16^j'*S_(2N) lies in(Yhat,Yhat+B), with B
+rational and tending to zero on the selected shifts. Dropping the later
+tail is not justified:16^j'*E_(2N) need not vanish.
+
+For t=s+1 and j'=h(t+3)+v admissible in the checked transfer, the sufficient
+condition
+ fract(Yhat) in(a+dyadicShadowError(t),b-B)
+with0<=a<b<=1 ensures no wrap and puts the actual later frozen phase in
+(a+dyadicShadowError(t),b). Thus the checked transfer yields recurrence
+index2N+j'+1 in(a,b). The premise remains unproved at arbitrarily large
+anchors for each target. Rationality and small signed real error supply no
+such placement, automatic floor equality or arithmetic height advantage.
+
+This escapes the particular finite inverse-power truncation barrier. It
+neither proves exact radix clearing, evades the earlier fixed-order Bezout
+obstruction, nor supplies a uniform bound on growing-order denominators.
+The other Padé residual families retain their recorded scopes. Ordinary
+future BBP truncation can also approximate accurately; no comparative runtime
+or residue-distribution benefit is claimed here.
+
+Immutable report `/tmp/pi-m4-sol-gaussian-tail.ksdHCf/report-v1.md`, hash
+`dce29635657ebc57287984d36b05045e36768d6cdcc67ccf403db4787bd30390`;
+checker `check-v1.py`, hash
+`3a93ddee05758c21428bcc1b48bb7c459d9f2c018f1ae4d81a02b642d725bb5a`.
+Parent replay passed25 moments,78 orthogonality identities,12 norms,
+288 rational values/brackets/signs and24 one-node checks. Sources checked
+include DLMF quadrature and monic Laguerre norms; the direct proof retains
+the actual support gaps. No initialized phase or target census, Lean change,
+novelty or visitation claim. Independent mathematical/transcription review
+completed without defects. I1 optional reverse-placement equivalence is
+deferred; Q1 actual placement remains open. V/M4 remain open.

@@ -8104,3 +8104,29 @@ Fresh Gaussian-tail test now investigates a genuinely different rational
 approximation after the optimal finite-truncation obstruction. It must verify
 positive quadrature error, rationality and exact source hypotheses before any
 claim of a phase consumer. Actual target hits remain required; V/M4 open.
+
+## 2026-11-28 — Sol experiment: growing Gaussian rule beats the real-error floor
+
+The [growing-order Gaussian bound](m4-fourier-windows.md#growing-gaussian-order-gives-a-one-sided-forward-predictor)
+uses the existing actual tail rule, sharpened by a monic Laguerre norm bound.
+At orderN, its explicit rational error D_N satisfies16^N*D_N=O(N*(9/25)^N).
+The same-order forward predictor has a strictly positive error below B,
+vanishing uniformly at all selected later-anchor shifts. A rational phase
+in(a+e_t,b-B) therefore certifies a hit via the existing transfer. Unbounded
+actual placements are not supplied. No exact clearing, height advantage or
+new quadrature construction is claimed.
+
+Separate mathematical/transcription reviews found no defects. I1 optional
+reverse-placement equivalence deferred because it supplies no placement and
+the one-way consumer is sufficient scope. Q1 actual placement remains open.
+[Full review/source/check receipts](agy-reports/m4-continuation-review.md#sol-growing-gaussian-screen--2026-11-28-utc)
+retain hashes and limitations. Parent replay passed25 moments,78 orthogonality,
+12 norms,288 values/brackets/signs and24 one-node checks. No initialized phase
+or digit census. An interim extra1/N prefactor was removed before freeze;
+the final rational exponential bound avoids Stirling. No Lean changes.
+
+Fresh22:28:58 meter schema1 exit0/nonstale,same original account/prolite/reset,
+99% remaining and unchanged credits31793.4978140000:1point charged,4block/
+59trial left. The next arithmetic screen tests exact odd denominators/2-adic
+normalization at growing m=N, where the prior fixed-order Bezout condition
+cannot simply be substituted. V/M4 stay open.
