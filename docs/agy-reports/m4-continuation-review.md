@@ -8008,3 +8008,59 @@ Focused follow-up returned in full:
 
 I1 accepted/applied/rechecked; no defects; both Q items remain explicit.
 Review complete. No kernel-checking or originality claim.
+
+
+## Independent Pschill head and unselected initialized phase — 2026-11-29 UTC
+
+Fresh independent Sol/Medium `/root/actual_pschill_coupling_review`, read-only
+replacement procedure. Baseline f7357912e15c1bb67bb46e06038bda107948840e,
+exact three-document task patch `/tmp/pi-m4-pschill-integration/scope.patch`,
+SHA256802a410ef3374b50c79e20cf4dd0bdc17e030514ca80caf5b3377210f4c5e865.
+Owner CRT append, blueprint row and proof-plan subsection; unrelated edits
+excluded. Both full guides read/hashed: Lean798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c,
+strategyc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+
+Author fresh Sol/Medium `/root/actual_global_phase_discovery`; exact frozen
+packet/report/checker/receipt/bridge hashes in owner. Parent read all,
+reconstructed compression/sieve and source regrouping, replayed unchanged:
+childexit0, empty stderr, byte-identical. Finite60 coefficient slots,
+128 Euler groups,4032 normalizedstates,2 rationalenclosures,1186folds,
+474 exclusive primechecks,1372 supportchecks,10 changed-entry fixtures.
+No finite asymptotic/visitation inference. Parent separate source-contract
+skill extraction and PDF skill visual verification do not replace review.
+Both author and parent independently downloaded same PDF hash; parent viewed
+both source renders. The apparent plus45 was a divergent parser rendering;
+both printed pages have minus. No source erratum is claimed. No new Lean,
+dependency or axiom. B1 original HasSum is already checked, distinct identity
+and new denominator/sieve proofs remain paper-level.
+
+D: none. I1 comparable coincident scale made explicit u,v=m+o(m), finite
+phase sets/asymptotic arc coverage clarified. Q1 actual initialized placement
+retained open. Reviewer identified old quadratic sign-to-zero interval's
+precision failure; parent independently reconstructed it and integrated a
+scoped derivation. Focused review requested for that paragraph and summaries.
+Full first return follows with mathematical typography normalized.
+
+> Verdict: Pass for the paper-level screen. At aligned m=15L, the actual Pschill prefix has log reduced denominator (8/3)m+o(m). The unequal-cutoff gcd formulas follow from the fixed-scale pole survival and the prime number theorem modulo4. Even with all three exact tails and all three reduced denominators retained, relaxing the initialized numerators leaves unit-preserving translated phases that can hit or avoid a target over the stated short windows. The translations lose zero initialization and the reconstructed value of pi. They neither prove nor refute V.
+>
+> I reconstructed the absolutely convergent logarithm regrouping and the prime fold, including the even offsets and endpoint. Both rendered source formulas show the negative offset-45 term. In the prime fold, the leading contribution has magnitude2 and the remaining absolute sum is at most3/2. That gives nonzero rational states before modular reduction, and fixing H before taking the cutoff to infinity makes the finite-state unit argument valid. The gcd and inclusion-exclusion calculations preserve actual denominator prime powers under the stated restrictions. The dyadic comparison uses the distinct aligned cutoff and its entire signed tail. It does not repurpose any checked dyadic bound at m=15L.
+>
+> Defects: None confirmed.
+>
+> I1 — Nonblocking. In the blueprint and proof-plan summaries, spell out u,v=m+o(m) for the shared (8/3)m exponent and call the translation coverage asymptotic. At any fixed cutoff there are only finitely many compatible phases modulo1. The owner section already gives the precise statements.
+>
+> Q1 — Open, nonblocking for this screen. The first unsupported implication is from arithmetic compatibility to cofinal target placement for the actual zero-initialized phase. For the proposed quadratic test, first exhibit a certified tail interval with Q2*eps<1/2 and a way to evaluate the necessary test from initialized data without treating the unknown W as available. At square cutoff t, the old sign-to-zero enclosure has width at least16^(2N−t)|F_t|. The odd conductor is at least exp(8t+o(t)) and |F_t|~1/(32t²), so that enclosure makes the test vacuous at large t. A sharper enclosure would still need to exclude the actual missing-word candidate, keeping the full integer part of W. Exact uniqueness under rational translation is not placement.
+>
+> Coverage and limits. Reviewed the three task-owned hunks only, against baseline f7357912e15c1bb67bb46e06038bda107948840e and patch SHA256802a410ef3374b50c79e20cf4dd0bdc17e030514ca80caf5b3377210f4c5e865. Read both adversarial guides in full and matched their supplied hashes. Inspected the frozen report, checker, bridge addendum, source renders, current Series/Orbit contracts, and prior compression and quadratic screens. Matched the packet hashes and compared the supplied receipt with the parent replay. I did not execute the checker, run Lean or builds, contact services, edit files, or mutate Git. Finite fixtures are evidence about the tested cases, not proofs of an asymptotic or visitation. No new Lean declaration or V/M4 acceptance is supported.
+
+Focused follow-up returned in full:
+
+> Focused follow-up passes. I1 is implemented in both summaries. They now specify u,v=m+o(m) and distinguish finite phase sets at each cutoff from eventual coverage of each fixed open arc.
+>
+> Q1 remains open, with a valid partial resolution. Scaling the quadratic prefix by a power of16 preserves its odd denominator. Any interval containing both zero and the actual scaled tail has width at least16^(2N−t)|F_t|. With the archived denominator and tail estimates, Q2*eps diverges as t tends to infinity, uniformly for N>=0. The revised text correctly limits this obstruction to the sign-to-zero enclosure and retains the need for a sharper initialized-data test, the full corrected conductor, and actual missing-word exclusion.
+>
+> No new defects or recommendations. I matched the final patch SHA2566628b537d6c19285f49a35ab11ecf6705f192f1c45807671be310be54b9c20b9 and inspected the changed hunks and archived estimates read-only. I did not rerun the caller’s checks. The result remains paper-level, with V/M4 open.
+
+I1 accepted/applied/rechecked. Q1 precision substep partially resolved only
+for the sign-to-zero interval; full initialized placement retained open.
+Review complete. No acceptance of V/M4.

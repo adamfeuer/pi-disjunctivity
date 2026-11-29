@@ -8834,3 +8834,41 @@ baseline96% gives9used16unused; original100baseline13used47unused.
 Astra7 launch87→end87 whole points, not zero usage. Reserve72%,ceiling71%;
 no reset/purchase/credit use. V/M4 remain incomplete; continue authorized
 investigation of an actual global phase or the precise residual test.
+
+
+## 2026-11-29 — Independent period denominator improves, initialized phase remains
+
+The [Pschill/Euler paper investigation](m4-crt-phase.md#independent-pschill-head-and-the-unselected-common-phase)
+adds a genuinely distinct exact pi period after the simpler Euler series
+collapses to(A-Ahat)/2. Its signed logarithm regrouping reconstructs the
+published identity independently at paper level. Both rendered source
+pages show negative c45; the apparent plus was a web-parser artifact, not
+a source error. No source Lean code was imported or rebuilt.
+
+At aligned physical m=15L the actual reduced denominator has log=(8/3)m+o(m).
+Normalized prime compression has leading magnitude2 and remainder<=3/2,
+so every fixed-scale rational state is nonzero before reducing modulo p.
+Fixed H before cutoff infinity, and PNT, justify the exact exponent.
+Actual unequal A/Ahat and triple gcds follow; at u,v=m+o(m), the shared
+exponent falls from4 to8/3. This still leaves unit-preserving translated
+phase alternatives for the denominator/relative-tail interface. They
+preserve full raw/scaled denominators and exact relative tails, but change
+the initialized numerators and reconstructed period. They are not pi or V
+counterexamples. Aligned m is not dyadic; comparisons use entire exact
+tails with explicit scaling and no new amplified-small-error assertion.
+
+Parent full read/reconstruction and unchanged replay exit0, empty stderr,
+byte-identical receipt. Both source images inspected. Full counts/hashes
+and independent returns in owner/review record. Review found no defects;
+I1 precise scale/asymptotic coverage clarified. Q1 retained actual target
+placement. A quadratic relation would break exact rational-translation
+symmetry, but uniqueness does not give a visit. Its old sign-to-zero tail
+interval has Q2*width→infinity, so its necessary modular test is vacuous.
+Next changed test must supply a sharper interval and FULL corrected
+conductor with Q2*width<1/2, initialized-data evaluation and actual
+missing-word exclusion. Do not repeat scalar square-root enclosures.
+
+Latest04:00:45.893138Z86%, sameaccount/reset/credits; additional25 baseline96
+now10used15unused, original100 now14used46unused. Sol discovery interval
+87→86 includes parent work. Reserveguard72%,ceiling71%; no credit/reset/
+purchase use. No new Lean theorem. V/M4 incomplete; authorized work continues.

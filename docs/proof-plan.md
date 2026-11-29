@@ -1277,6 +1277,30 @@ in this paper test; neither target placement nor even that single-pole
 collapse is proved. Do not replace the open placement with more relative
 brackets or a full-period argument.
 
+### Independent period heads and the actual numerator — 2026-11-29
+
+The [three-head paper screen](m4-crt-phase.md#independent-pschill-head-and-the-unselected-common-phase)
+checks a genuinely distinct Pschill/Euler representation after the simpler
+alternating Euler formula collapses to(A-Ahat)/2. Its exact reduced-
+denominator exponent is8/3 per aligned physical index, and its common gcd
+with A/Ahat has the same exponent at u,v=m+o(m). This
+improves denominator information but leaves finite phase sets that meet
+every fixed open arc asymptotically for an interface relaxing initialized
+numerators.
+Those alternatives do not obey all original zero-entry identities for pi.
+Aligned m=15L is not a dyadic anchor; any comparison there uses the full
+exact signed tail rather than a new small-error dyadic consumer. Independent
+review found no defects; the distinct identity and compression are paper results.
+
+A possible changed question is a quantitative nonlinear pi-squared lattice
+constraint; uniqueness under exact rational translations is insufficient.
+Its precision, conductor and actual missing-word exclusion would need to be
+tested against the [earlier scalar pi-squared screen](m4-shared-residuals.md#quadratic-periods-and-equal-cutoff-enclosures),
+without retaining an unknown W as though it were an available numeric bound.
+The old quadratic sign-to-zero enclosure fails Q_2 ε<1/2 asymptotically;
+a sharper enclosure must charge its full corrected rational conductor. No
+such exclusion, new Lean theorem or V claim is supplied here.
+
 ## 6. Assemble the proof of the original conjecture
 
 Once Step 5 succeeds, use Step 4 to obtain visits of the actual pi orbit.

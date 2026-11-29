@@ -1892,3 +1892,149 @@ actual canonical phase in a target. No implementation, benchmark replay,
 originality claim or V inference follows from this scan. Existing project
 principal-part compression remains the mathematical baseline. This limited
 search found no applicable visitation theorem for the new cofinal pole test.
+
+
+## Independent Pschill head and the unselected common phase
+
+Baseline f7357912e15c1bb67bb46e06038bda107948840e, branch feature/m4-universal-visitation. Paper work and exact Python fixtures only. No production edit, Git mutation, Lean declaration, compiler check, independent review or visitation claim from this worker.
+
+### Endpoint and sources
+
+The bounded test asks whether exact opposite-period initialized tails plus a truly distinct binary period determine the macroscopic common-output phase using actual reduced-denominator constraints. The target stays the initialized A recurrence, every 0<=a<b<=1 and every natural threshold, with output index n+1. This investigation is not a revised dyadic placement condition.
+
+Source: David H. Bailey, *A Compendium of BBP-Type Formulas for Mathematical Constants*, Apr 8 2023, published PDF p.2 equations (1)--(3) and p.9 §4 equations (17)--(19), https://www.davidhbailey.com/dhbpapers/bbp-formulas.pdf. Local PDF hash cb3909fbbcb47e13e77ec253471673c8b657ec4f56836800dc87f76b5cff6e9e. PDFKit rendered p.2 and p.9 and they were visually inspected. In particular both printed forms of the Pschill/Euler formula have MINUS 2^5 in the numerator at offset45 before dividing by 2^26. One web-parsed rendering gave a plus, an extraction artifact, not a source erratum. The corrected test below checks the real effect of that wrong transcription. The already assessed classical asymptotic input is the prime number theorem in fixed progressions (Sutherland, slide3, https://math.mit.edu/~drew/PrimeGapsOberwolfach1.pdf, fixed modulus4, coprime classes1 and3; ordinary PNT for the aggregate). No moving progression estimate. Existing compression and null-state results in docs/m4-prime-compression.md are retained as paper inputs. This is not the conditioned gcd-one Padé triple in docs/m4-shared-residuals.md; no approximation order or algebraic height comparison is asserted.
+
+Write A(n)=4/(8n+1)-2/(8n+4)-1/(8n+5)-1/(8n+6), Ahat(n)=-4/(8n+2)-2/(8n+3)-2/(8n+4)+1/[2(8n+7)], and their exact initialized partials S_n and Shat_n with radix16. Their periods are pi and -pi. The Bailey (2) alternating radix -4 Euler/Adamchik–Wagon series has coefficient E(k)=2/(4k+1)+2/(4k+2)+1/(4k+3). Two rows at 2n,2n+1 give E(2n)-E(2n+1)/4 with offsets r=1,...,8 and coefficients (2,2,1,0,-1/2,-1/2,-1/4,0). This is precisely (A-Ahat)/2 coefficientwise. Its matching prefix adds no independent old-head expression: it is (S_n-Shat_n)/2. At coincident cutoff it does not remove any common fixed-scale prime mass: compressed R=A-Ahat has nonempty ordered initial sums positive, because its positive coefficients at 1,2,3 dominate the later negatives; it transforms by chi_4(p). Thus the known rational counterpart to E is not a new phase discriminator.
+
+### The genuinely distinct signed-base period
+
+Let B(k)=sum_r c_r/(60k+r), P_K=sum_(j=0)^K (-2^30)^(K-j)*B(j), P_-1=0. Here is the complete normalized integer coefficient table b_r=2^floor(r/2)c_r, zeros omitted. This is equivalent to source (3)/(19) with its outer 2^-26 included in c_r.
+
+    r    3  5  6  9 10 15  18  21  25 27 30 33  35  39  42 45 50 51 54 55 57
+    b_r 12 10 24 12 20 -2 -24 -12 -10 12  4 12 -10 -12 -24 -2 20 12 24 10 12
+
+The real value has an independent paper derivation. For a=4,8, J_a=Im sum_(j>=1) ((1+i)/a)^j/j = atan(1/(a-1)) using the absolutely convergent logarithm on |z|<1 and the right-half-plane value of 1-z. The angle argument in (3-i)^2(7-i)=50(1-i) gives 2J_4+J_8=pi/4. In detail 0<J_8<J_4<pi/4 and hence the sum is in (0,pi), where the prescribed argument is unique. Splitting powers mod4 gives
+
+    8 J_4 = sum_(k>=0) (-1/64)^k (2/(4k+1)+1/(4k+2)+(1/4)/(4k+3)),
+    4 J_8 = sum_(k>=0) (-1/1024)^k ((1/2)/(4k+1)+(1/8)/(4k+2)+(1/64)/(4k+3)).
+
+Put k=5n+a in the first and k=3n+b in the second, 0<=a<5 and 0<=b<3. Scaling denominators by3 or5 gives common ratio -2^-30, offsets 12a+3r and 20b+5r for r=1,2,3, respectively. The three overlaps 15,30,45 are added before taking b_r. At45 the resulting c_45=-2^-21, consistent with the visually verified source. Thus sum B(k)/(-2^30)^k = pi. A plus transcription differs by 2^-20 times the strictly positive alternating geometric-weighted sum of 1/(60k+45). All weights and periods in the three-head comparison below are literal, not replaced by a conditional visitation theorem. The distinct identity is not presently kernel checked.
+
+### Actual reduced denominators
+
+At aligned physical m=15L take K=2L, so (-2^30)^K=16^m, and put L_m=60K+57=8m+57. For p>5 any nonzero term denominator d=60j+r is divisible by3 or5. If p^e|d, then d/p^e>=3, so p^e<=L_m/3. At p=3,5 the largest possible exponent is O(log m), and the dyadic denominator divides 2^27 since c_r has dyadic exponent <=26 and every even supported offset is 2 modulo4. Therefore log den(P_K)<=(8/3)m+o(m) by fixed-cutoff odd lcm/PNT and the usual negligible higher powers. This upper bound does not require primality of any individual denominator.
+
+For p>5 prime with p^2>L_m, let the cofactor be a=(60j+r)/p when a term has a pole. Then a is divisible by3 or5 and a< p. Take 1<=r<=60 congruent to pa mod60, and set b_r=0 for unsupported r. Using 30j=(pa-r)/2=a(p-1)/2+(a-r)/2 and the supplementary law for 2 yields the literal p-integral congruence
+
+    p*16^(-m)*P_K = sum_(1<=a<=floor(L_m/p))
+                    sigma_(p,a) b_r/(a*2^floor(a/2))  (mod p),
+    sigma_(p,a)=(-1)^((pa-r)/60) chi_2(p)^a.
+
+For nonzero b_r, r determines j=(pa-r)/60 >=0 and cutoff j<=K exactly because r<=57. The formula sets unsupported terms to zero. The signs and r depend only on p mod120 and a, and unsampled residues are not inserted across the endpoint. The a=3 term exists precisely when 3p<=L_m: since p is a unit mod20 its r is in {3,9,21,27,33,39,51,57}, all with |b_r|=12. Thus it has absolute size2. The only other possible terms below9 have a=5,6 and are each at most1/2 because their offsets respectively have |b_r|=10,24. For a>=9 the total absolute size is at most (24/9) sum_(a>=9) 2^-floor(a/2) = 1/2. Consequently every rational compressed initial sum containing a=3 has its sign and abs>=1/2. This is a real sign of the rational compressed sum, NOT its canonical residue modulo p or the real sign of the global phase.
+
+Fix integer H. On p>m/(H+1), p<=L_m/3, eventually p^2>L_m. The compressed values range over a finite set of nonzero rationals indexed by p mod120 and upper cofactor <=8(H+1)+O(1), so their finitely many numerators and denominators are units for all such p eventually. Then v_p(P_K)=-1. Taking m large first and H large second, and using the upper bound gives
+
+    log den(P_(2L)) = (8/3)m+o(m), m=15L -> infinity.
+
+No claim of every prime surviving below this fixed-scale range, or uniformly for growing H. The result also applies to the odd denominator, since the dyadic factor is bounded. In the exclusive a=3 band (L_m/5,L_m/3], absence of all other pole cofactors gives direct survival for p>5 when p^2>L_m.
+
+For exact A and Ahat, their eligible large primes p=1 mod4 have respective thresholds 8u+5 and 4v+O(1) at cutoffs u,v, and p=3 mod4 thresholds 4u+3 and 8v+O(1). For Ahat this follows from its two odd offsets3,7 and even offsets2,4: the first p=1 mod4 pole is 2p at offset2 and the first p=3 mod4 pole is p at offset3 or7. The exact fixed-scale survival for Ahat follows by the same symmetric compression as A: its transform interchanges the two states if p=3 mod4, and the nonempty ordered initial sums of each state retain their fixed strict signs. Ahat has odd reduced denominator by combining its apparent halves. For comparable growing cutoffs u,v,m (all between cL and CL for fixed c,C>0 and common L->infinity, with m aligned), we obtain
+
+    log gcd(q_A(u),q_hat(v)) =
+         min(4u,2v)+min(2u,4v)+o(L),
+    log gcd(q_A(u),q_hat(v),den(P_(2m/15))) =
+        1/2 min(8u,4v,(8/3)m)+1/2 min(4u,8v,(8/3)m)+o(L).
+
+For proof, intersect the eligible intervals for each mod4 class, disregard the bounded endpoint offsets, remove p<=CL/(H+1) in the lower bound, apply the reviewed fixed-H principle and PNT mod4, then H->infinity. Higher powers add o(L), since all relevant individual supported powers are O(L). At the same physical scale u,v=m+o(m), the denominator exponent drops from 4m+o(m) for the opposite-period pair to (8/3)m+o(m) for the triple. That reduction still does not fix a sign or target placement.
+
+### Whole-tail readout and its exact ambiguity
+
+At common output N>=max(u,v,m), put W=16^N*pi. Orient the three old rational heads as
+
+    X_1=16^(N-u)*S_u,
+    X_2=-16^(N-v)*Shat_v,
+    X_3=16^(N-m)*P_(2m/15).
+
+There are exact individual signed tails t_i with W=X_i+t_i. They are the actual remaining parts of the three formulas with those signs and scales; their pairwise differences are exact rational head differences. Let q_i be the three actual reduced denominators of X_i. Multiplying by powers of16 does not change their odd parts, and q_1 and q_2 are odd; thus g=gcd(q_i) is exactly the gcd above. If one retains t_i, q_i and all pairwise rational head differences but does not pin any initialized numerator, the exact compatibility lattice is
+
+    intersection_i (t_i + (1/q_i) Z) = W+(1/g) Z.
+
+This is an equality of literal real sets: any difference from W has q_i times that difference integral for all i, equivalent by Bézout to g times integral. For a fixed pair, let g_12=gcd(q_1,q_2) and write q_i=g_12 q_i' for i=1,2. Put K=lcm(q_1,q_2)(X_1-X_2) in Z. Then X_1=n_1/q_1 with n_1 ≡ K*(q_2')^-1 (mod q_1') if q_1'>1, and with the congruence vacuous otherwise. Thus the complete exact relative tail supplies X_1 up to the pair's shared shift, not the selected residue on that shift lattice. This does not state the actual numerator is unknowable; it identifies precisely what the relative interface leaves to the actual numerator.
+
+Require every translated rational still to be reduced with the original denominator. Writing X_i=a_i/q_i and translating by k/g adds (q_i/g)k to its numerator. Primes p not dividing g, or not having v_p(q_i)=v_p(g), are unaffected for that coordinate. Otherwise the unit requirement excludes at most one residue class k mod p, and it never excludes zero. For K_0=3 heads (or any fixed finite number with analogous survival), impose k=0 mod B where B is the product of primes <=K_0. Remaining primes p>K_0 exclude at most K_0 classes per prime. By CRT inclusion-exclusion for an open interval of integer-parameter length H_k, valid choices are at least
+
+    (H_k/B) prod_(p|g,p>K_0)(1-r_p/p) - prod_(p|g,p>K_0)(1+r_p),
+
+where r_p counts the distinct forbidden classes. Each term counts one residue class with error <=1, and imposing B leaves other p unrestricted. Both products cost exp(o(L)) since omega(g)=O(L/log L) by PNT and its prime support O(L). In particular every prescribed fixed open cut, or an open arc of width exp(-o(L)), contains many translated phases eventually. Choose an appropriate interval of k of length g times the width. One can discard k divisible by g without affecting existence. This preserves full q_i, not just membership in 1/q_i Z. Untouched prime powers also retain exact actual lifted residues because the rational edit is p-integral there.
+
+A coherent raw comparison is possible. Let n_0=min(u,v,m), and q_i^raw denote the original reduced denominators before output scaling (including the possible dyadic factor for P). For a raw seed difference d/g at n_0 use oriented differences 16^(n_i-n_0)d/g at each old cutoff, with n_i=u,v,m. The unoriented Ahat difference carries the opposite sign. At N all oriented differences are 16^(N-n_0)d/g; multiplying by 16^(N-n_0) is a permutation mod odd g, so each permitted k modulo g can be realized this way. Raw denominator units are also preserved: at odd p the congruence criterion is transported by the appropriate unit scaling, and the raw edit is 2-integral, so a pre-existing dyadic prime power is undisturbed. Each family evolves under its same exact forcing after its old entry, including the P family after grouping rows in pairs or at original signed-base rows with the correct parity. Its common output varies by the same pure homogeneous shift; its literal original tail remains unchanged. This comparison is NOT zero initialized and changes the actual selected numerators at common primes. Forcing before a changed entry is not asserted. Translated histories therefore do not satisfy all the original zero-entry identities for the same pi. They only satisfy the relaxed denominator-and-relative-tail interface. Nothing forces any such translated candidate to be the actual one.
+
+For example, at comparable cofinal anchors take any integer J=J(L)=o(L). Pick the phase of the changed W inside (1/5-c*16^-J,1/5+c*16^-J) for fixed 0<c<1/100. As 16^j/5 has fractional part1/5, every changed pure phase through j<=J is within c of1/5. For the changed A recurrence the actual tails tend to zero uniformly for n=N+j, so it avoids (1/3,2/3) throughout that finite window for sufficiently large N. Alternatively any specified admissible j<=J can be placed into a fixed middle subinterval of any prescribed (a,b) by choosing one preimage under times16^j at N with width >=constant*16^-J. The same tail margin then makes it a changed recurrence hit at N+j+1. For the original dyadic application u=m0, M=4m0, v=m0+O(log^2 m0), and m=15 floor(m0/15) (P cutoff). The original shift family is within J=O(log^2 m0); all geometry and margins can be retained in the comparison, while the actual old initialized numerator is not retained. No small-size raw edit at this large amplification is proved, and no statement is made at arbitrary shifts beyond the window. The direction and magnitude of a zero-initialized hit remain wholly open. This marks the failure of the denominator-and-three-exact-tails consumer, not a counterexample to V or to an estimate that uses the entire actual numerator.
+
+### Different next inquiry
+
+Do not add a fourth linear pi tail solely to shrink g. A nonlinear independent constraint can remove the exact rational-translation symmetry. Consider the existing true pi^2 period and the exact oriented rational head V for W^2=16^(2N)pi^2, at a separately selected cutoff with denominator Q_2 and exact remaining signed tail. An exact rational translate W+k/g cannot share its same quadratic tail/lattice unless k=0: Q_2(2W k/g+(k/g)^2) would be integral, contradicting irrationality for nonzero k. This fact alone does not give a hit. The next discriminating test is quantitative and different from the archived scalar upper/lower sqrt enclosure: for a rigorously bounded width eps of that *same* quadratic tail, examine whether the simultaneous necessary modular tests
+
+    dist(Q_2(2W*k/g+(k/g)^2),Z) <= Q_2*eps
+
+can exclude every compatible candidate in a prescribed missing-word block, retaining the exact initialized affine congruences and positive margins, without evaluating W to the very digits being sought. A tail interval of width eps permits the displayed bound on a difference of two members; if Q_2*eps>=1/2 this test is vacuous. The effect of the huge absolute integer part of W, and the running square-conductor and width, must not be dropped. Neither feasibility of that precision at the intended cost nor exclusion of the ACTUAL avoiding candidate is claimed. If the test merely isolates W without locating it, that is another mathematical failure, not a compiler task.
+
+Independent review identified a concrete first precision obstruction. At square
+cutoff t, the [reviewed quadratic period](m4-shared-residuals.md#quadratic-periods-and-equal-cutoff-enclosures)
+has F_t<0, |F_t|~1/(32t^2), and odd prefix denominator at least
+exp(8t+o(t)). Scaling to W^2 preserves that odd conductor. Any interval
+containing both the actual scaled tail and zero therefore has width
+ε>=16^(2N-t)|F_t|. Consequently, for t tending to infinity and N>=0,
+
+    log(Q_2 ε)>=(8-ln16+o(1))*t+2N*ln16-2ln t-O(1) -> +infinity.
+
+The necessary distance-to-integer inequality then excludes no candidate.
+This rules out that sign-to-zero enclosure, not every sharper quadratic
+predictor. A new interval would need Q_2 ε<1/2, initialized-data evaluation,
+and the full corrected rational conductor, including any new dyadic or other
+coefficient denominator. Only after that gate is met is word-conditioned
+exclusion worth testing. No such sharper interval or exclusion is supplied.
+
+### Reproduction
+
+Run python3 -u check.py in /tmp/pi-m4-pschill-coupling.5X3mduKT. The exact checker enumerates 60 independently regrouped coefficient slots, 128 Euler-row identities, 4032 finite normalized states, 2 rational period enclosure tests (including wrong plus45 exclusion), 1186 local prime-fold identities, 474 single-pole triple-survival checks, 1372 finite prime-power supports, and 10 changed-entry phase fixtures with actual denominators at five old anchors m=45,60,90,120,180. Both actual raw and scaled denominators and the exact paired differences are tested in the latter. The fixtures use rational enclosure arithmetic and print no digits of the actual phase. They do not check any asymptotic or an actual interval visit. The initial plus45 exploration is retained separately as a parser/transcription diagnostic and is not accepted as pi. No Lean or production files changed.
+
+### Alignment and local Lean bridge limits
+
+Aligned physical m=15L is a cofinal paper diagnostic class, not a dyadic power. No checked dyadic grid, h/v range, or tail-clearing proposition is applied at m itself. The comparison in the frozen report retains original dyadic indices only by using their existing quarter cutoff m0=2^(s-2) for A and the distinct aligned cutoff m=15 floor(m0/15) for the Pschill head. Their physical common output N=4m0 (and N+j when shifted) uses an explicit multiplier 16^(N-m) for the Pschill head and its entire signed tail. The negative consumer test uses that tail as an exact value, not a small approximation. No Pschill analytic tail approximation at amplified dyadic scale, new uniform kernel statement or Lean bridge is proved. The unit-sieve alternatives may meet the original geometry and phase margins but do not retain the original actual initialized numerators, and hence they are not counterexamples to the actual dyadic transfer or V.
+
+A positive broader route at the aligned anchor alone would still need an actual guarded hit in each interval cofinally, not just a sign of a compressed rational residue, a gcd asymptotic, or a compatible alternate translated phase. The absolute convergence and value of the distinct signed-base series are reconstructed at the paper level only.
+
+A separate parent paper-to-Lean-contract extraction checked the current
+Series/Orbit declarations against the source. The original checked
+hasSum_bbpCoeff has full type HasSum(fun j:Nat =>bbpCoeff j/(16:Real)^j)
+Real.pi. It is not a theorem about B. The prospective B contract is HasSum
+of the real zero-based terms B(k)/(-2^30)^k to Real.pi, with all21 signed
+dyadic coefficients and positive denominators retained. No such local Lean
+result is claimed. Its convergence has an elementary geometric majorant,
+since abs(B(k))<=sum abs(c_r)/3. A termwise integral route would use ratio
+-x^60/2^30 on[0,1], continuous polynomial numerator, constant summable
+majorant, measurability and integrability, and a separate evaluation of its
+distinct rational integral. The existing B1 source-review record is a dated
+baseline; original B1 and its convergence are already discharged. The
+classical logarithm/arctangent reconstruction above proves the new identity
+at paper level, not the corresponding Lean obligations. Both downstream
+interval margins and the original recurrence index+1 remain required.
+
+Parent independently downloaded the same source hash and visually inspected
+both rendered pages2 and9. Poppler was unavailable; the existing native
+PDFKit renderer provided PNGs without installing tooling. Both show negative
+c45, so no source typo is reported. Parent read the complete frozen report,
+checker and bridge addendum, reconstructed the compression and unit sieve,
+and replayed unchanged: exit0, empty stderr and byte-identical receipt.
+Finite fixtures do not prove any denominator asymptotic, tail identity or V.
+
+Immutable packet `/tmp/pi-m4-pschill-coupling.5X3mduKT/`:
+report3a4b53f8cb1ffc59c164e919fed9306d0927bf30fc57920ae2026eafc5dfc6ab,
+checker5a6daf1861fab940066726a33ec98cb6b69dcd52e99ac6710d1737bee2992482,
+receiptd545125be81290198c122b5af58a8ffedc0108870ceb77720b5711b86215c3b4,
+bridge3e3f5592409f9c3a5f720b5e50356b31d9dcb4eca5606e08f0d6409d681f6a49.
+Independent review found no defects. I1 summary scale/finite-phase wording
+clarified; Q1 initialized placement remains open, and the old quadratic
+sign-to-zero enclosure fails the first precision gate as shown above. No
+imported Lean library, source code or axiom; V/M4 remain incomplete.
