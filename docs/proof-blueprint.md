@@ -186,3 +186,11 @@ passed independent paper review and focused recheck. It gives actual forcing res
 and joint carry/residue fibre bounds, uniformly also for arbitrary bounded
 trial carries. It gives no ordinary word-count upper or matching source
 lower. No new Lean declaration or V/M4 acceptance.
+
+
+The [moving linear prediction screen](m4-shared-residuals.md#moving-linear-head-predictions-and-sparse-regular-matches)
+passed independent paper review and focused recheck. Sparse rational-target bounds give a
+word-sensitive FULL-match upper at the critical logarithmic length, with no
+actual initialized match lower. The quadratic forcing cancels; rounded
+comparison identities cannot supply that lower. No new Lean declaration or
+V/M4 acceptance.

@@ -9033,3 +9033,25 @@ nonidentity/count bound, not free labels or the unknown floor. No Lean/code
 change, pi digit census or V/M4 acceptance. Full hashes and limits in owner.
 Latest06:27:57Z79%,17 ofadditional25used8unused; original21 of60used39unused,
 same account/reset and unchangedcredits, guard72/ceiling71.
+
+
+### 2026-11-29 — Moving linear predictions and sparse matches
+
+[Owner](m4-shared-residuals.md#moving-linear-head-predictions-and-sparse-regular-matches).
+Paper packet passed independent review and focused recheck. Substituting the actual unrounded
+linear head produces rational targets of degree O(h), not fixed scalar
+labels. A sparse-lag argument, including resonances, reuses the existing
+finite-field pole classification to bound matches by O(p^(2/3)+sqrt(pD)).
+At h=floor(log_16(p)/6), omission with exponent s<1 gives a FULL raw-pair
+upper O_w(p^((2+s)/3)). The zero-carry scalar identity needs a separate full
+pair test; matching source supply remains wholly unproved. A tiny changed
+linear seed suppresses matches across finite prime windows without changing
+any quadratic root or tested word, but loses original linear initialization.
+No source-frequency conclusion follows from accurate real enclosures.
+
+Parent full-read/reconstruction and unchanged checker replay exit0, empty
+stderr, identical receipt; hashes in owner. No Lean/code change or pi-word
+census. Next test keeps individual signed gap/word margin in a congruence
+annulus and charges exact Fourier cost before invoking source cancellation.
+V/M4 remain incomplete. Latest06:44:06Z79%,17 ofadditional25used8unused;
+original21 of60used39unused, sameaccount/reset/credits, guard72/ceiling71.

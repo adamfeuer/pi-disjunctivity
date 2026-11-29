@@ -8490,3 +8490,75 @@ Cycle summary: one wording defect fixed, one improvement implemented, one
 open mathematical question retained with a concrete next test. Focused recheck
 completed with no remaining defects or new items. Only routine review-status
 updates follow the reviewed mathematical patch; no accepted theorem upgrade.
+
+
+## 2026-11-29 — Moving predictions and sparse regular matches
+
+Baseline7507cdf034111ade48d944e6fa08f421c3371783. Fresh independent
+Sol/Medium reviewer `/root/moving_prediction_mixed_review`, read-only under
+the current replacement procedure. Both full guides read/hash-verified:
+Lean798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c;
+strategyc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+Exact initial four-file scope
+`/tmp/pi-m4-moving-prediction-integration-wcw42dvc/scope.patch`,
+SHAe63c7fb85c285be2a8dab245a5b3bae992e006893fa91d37f78a7d3af1925b72;
+final focused scope `final-scope.patch` in that directory,
+SHA7e2edd4cdf3e2c8d97cdd4af534df3bd745e6c952ffa72830503b12c5b45d604.
+Owner/math, plan, blueprint and log; unrelated work and root's unreviewed
+side-screen excluded. No new Lean assertion or external source theorem.
+Author/checker/receipt hashes in owner. Parent full packet read and scalar,
+lag/nonidentity/sparse-pair reconstruction, unchanged replay exit0, empty
+stderr, identical receipt. Docs94 and diffcheck pass. Reviewer independently
+reconstructed paper arguments and relevant old pole count; inspected receipt
+and caller replay without executing checks. No fixture extrapolation,
+π-word census, ordinary word-count upper, match lower, V/M4 acceptance.
+
+Full initial return, typography normalized only:
+
+Independent paper review complete. The four-file patch supports the sparse rational-target bound O(p^(2/3)+sqrt(pD)), the omitted-word upper bound for full raw matches at the critical length, and the finite changed-seed obstruction. None supplies a match lower bound for the initialized source. Universal visitation and M4 remain open.
+
+Defects
+
+None. I reconstructed the scalar cancellation and zero-carry exception, checked the physical endpoints and regularity, and independently recovered the relevant four-class pole count from the residue recurrence. The lag argument handles resonance because a finite pole would generate p distinct poles, while a polynomial of degree below p invariant under a nonzero shift must be constant. The pair count and carry union then give the stated exponents. The CRT test properly keeps the literal quadratic roots fixed and changes the linear initialization.
+
+Nonblocking improvements
+
+I1 — Quantify the annulus control (docs/m4-shared-residuals.md:1320, docs/proof-plan.md:1452). Write x=sqrt(T_i) and delta=x-z. The exact kernel argument is delta+delta²/(2z). If either the exact or root kernel is nonzero, its support forces 0<delta<1, so both tests have at most the same single candidate z=floor(x). Lipschitz continuity gives an O_W(16^(−i)) difference. Replacing x by16^i*pi adds only O_W(16^(−i)i^(−2)), using the periodized root test. Both errors are exponentially small when summed over the physical windows. Record this in the owner and roadmap. The annulus can still help if its exact representation admits a new estimate, but it does not change the observable at the scale of a visitation lower bound. This comparison was checked on paper.
+
+I2 — Clarify what the perturbation isolates (docs/m4-shared-residuals.md:1316). Replace “exact initialization” in the concluding inference with “exact initialization or an equivalent global constraint.” For nonzero eta, the shifted head has limiting normalized period pi+eta, so it cannot retain the global decaying tail for the same pi. The countertest separates finite enclosures from a global source constraint. It does not require a future proof to use the seed explicitly.
+
+Open questions
+
+Q1 — No initialized full-match supply (docs/m4-shared-residuals.md:1308). For each fixed word W, this route needs a lower exceeding O_W(p^((2+s)/3)) along an unbounded prime sequence at the critical length. An initialized p^(1−o(1)) lower would suffice uniformly in the required sense. The recurrence, rounded scalar identities, and finite fixtures do not establish it. This blocks visitation by the match route, not acceptance of the paper upper bound.
+
+Q2 — No usable exact annulus estimate (docs/m4-shared-residuals.md:1320). The smallest discriminating test is one exact Fourier decomposition with its coefficient or completion cost charged, plus an identified initialized source estimate strong enough after that cost to leave a positive main term for a prescribed terminal residue. If the decomposition only returns the existing lacunary root moments, the annulus representation gives no new route to visitation. This is future work, not a defect in the patch.
+
+Coverage and limits. Reviewed baseline7507cdf034111ade48d944e6fa08f421c3371783 and the complete four-file patch SHA-256 e63c7fb85c285be2a8dab245a5b3bae992e006893fa91d37f78a7d3af1925b72. Substantive additions matched the working copies. Read AGENTS.md, the review procedure, and both guides in full, with verified hashes798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c and c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b. Read and hashed the frozen report, checker and receipt. I compared the parent replay to the frozen receipt and confirmed empty recorded stderr. Replay exit status, documentation validation and diff checks are caller evidence. I did not rerun the checker, run Lean, make edits, mutate Git, contact services or delegate. No Lean certification, asymptotic verification by fixtures, digit census, or M4 acceptance is claimed.
+
+Caller dispositions: no defects. I1 implemented in owner and roadmap: exact
+annulus/root comparison O_W(16^(−i)), globally Lipschitz periodization and
+exponentially small physical-window error. Any useful exact representation
+still needs a justified source bound after its full coefficient/completion
+cost. I2 implemented: exact initialization OR an equivalent global same-π
+constraint; nonzero η cannot keep the global same-π decaying tail. Both
+focused-rechecked. Q1 unresolved for V, not paper acceptance: missing actual
+full-match lower at critical length; rounded identities cannot supply it.
+Q2 unresolved next bounded test: exact signed-annulus Fourier decomposition
+and cost, then identify a surviving initialized-source estimate. Reject a
+rewrite that only returns the known root moments. No recommendation omitted.
+
+Full focused return, typography normalized only:
+
+Focused recheck complete. Both improvements are implemented correctly. No new or remaining defect was found in the paper checkpoint. The sparse-match results are unchanged, and visitation and M4 remain open.
+
+Defects: None.
+
+Nonblocking improvements: I1 resolved. The exact gap identity and support force a common candidate z=floor(sqrt(T_i)) whenever either kernel contributes. The pointwise O_W(16^(−i)) comparison, global Lipschitz bound for the periodized root test, and exponentially small summed error are valid. I2 resolved. The nonzero seed shift changes the normalized limit to pi+eta, so it cannot preserve the same-pi global decaying tail. No new improvements.
+
+Open questions: Q1 remains open. There is no critical-window full-match lower bound for the initialized source. Q2 remains open. The exact annulus still needs an independently justified source estimate that survives the Fourier or completion cost. The quantitative control proves neither lower bound. No new open questions.
+
+I compared the final four-file scope, SHA-2567e2edd4cdf3e2c8d97cdd4af534df3bd745e6c952ffa72830503b12c5b45d604, with the initial patch and live substantive additions at baseline7507cdf034111ade48d944e6fa08f421c3371783. Both guides previously read in full were verified unchanged by hash. I reapplied the Codex replacement procedure and checked the two arguments on paper. The documentation and whitespace passes are caller receipts. I did not run the checker, build Lean, edit files, or mutate Git.
+
+Cycle summary: no defects, two improvements implemented/focused-rechecked,
+two mathematical questions retained with exact next tests. Paper review
+complete with no remaining defects; no claim of visitation acceptance.

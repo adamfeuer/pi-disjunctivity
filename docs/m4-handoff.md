@@ -2,6 +2,49 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 06:51 UTC
+
+PublicHEAD7507cdf034111ade48d944e6fa08f421c3371783 pushed/verified06:37UTC.
+New moving-prediction paper result passed independent review and focused
+recheck and is being published. No author or reviewer active. Fresh
+Sol/Medium moving_prediction_mixed_review read both full guides. Exact
+four-file initialscopee63c7fb85c285be2a8dab245a5b3bae992e006893fa91d37f78a7d3af1925b72;
+finalscope7e2edd4cdf3e2c8d97cdd4af534df3bd745e6c952ffa72830503b12c5b45d604
+at `/tmp/pi-m4-moving-prediction-integration-wcw42dvc/`. No defects. I1
+annulus error quantified, I2 seed-or-global-constraint scope clarified;
+both focused-rechecked. Q1 actual match lower and Q2 usable exact annulus
+estimate remain open. Full returns and dispositions in existing review.
+
+Frozen `/tmp/pi-moving-linear.NIyp5Xpq/`, hashes in owner. Parent full
+read/reconstruction and unchanged replay exit0/empty stderr/identical.
+Sparse rational-target bound O(p^(2/3)+sqrt(pD)) uses existing reviewed pole
+classification and handles resonant lags. Moving raw linear predictions
+produce degreeO(h) targets; zero-carry scalar identity needs FULL pair.
+At h=floor(log_16(p)/6), omission with exponent s<1 gives full raw-match
+upperO_w(p^((2+s)/3)); no actual initialized matching lower. The quadratic
+forcing cancels. Shorter windows already have sublinear fullmatches without
+omission. Tiny changed linear seed suppresses finite-window matches while
+retaining all T,Z,words,shortrows and arbitrarily accurate finite enclosures;
+it loses exact initialization or equivalent global same-π decaying tail.
+
+Next exact test is direct signed-annulus Fourier cost. Annulus and periodized
+root observable differ by O_W(16^(−i)), with exponentially small summed error.
+A new representation must supply an independently justified source estimate
+after its full coefficient/completion cost, rather than only old lacunaryroot
+moments. Shared-square comparison cancels the word; no auxiliary principal
+unit lemma should be formalized without a nonautomatic consumer. Root side
+screen in integration dir is unreviewed/notaccepted/notused. V/M4 remain open.
+
+Docs94 and whitespace pass. No Lean/code changes, π-word census, new source
+theorem, dependency/pin change, PR or resource stop. Latest06:50:42.762271Z78%,
+same account cee2e59cde1858c5/prolite/reset2026-12-05T21:34:44Z,
+credits31793.4978140000 unchanged. Additional25 baseline96% at
+2026-11-28T23:45:37.194261Z:18used7unused. Original60baseline100% at
+2026-11-28T21:35:38.146768Z:22used38unused. Astra79→78 includes parent work;
+review/finalization stayed78. Guard72%, ceiling71%. Continue authorized work.
+Worker known-defaultSQLite attempts denied; fresh supervisor approved private
+meter was supplied throughout; no permission change or budget blocker.
+
 ## Live second-block continuation — 2026-11-29, 06:36 UTC
 
 PublicHEAD29cf6fc1c0f2684033402b09edb3c651192422ba; remote resynchronized

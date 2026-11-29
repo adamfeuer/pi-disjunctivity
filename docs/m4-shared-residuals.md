@@ -1247,3 +1247,93 @@ Cached HTML SHA-256:1104.3909v1
 2506.17684v1
 25d014e557df26ac71ccc483b38b6e0110b056494b8bfc0d117b99d621af4bf7.
 No new source theorem, proof axiom, dependency, or formalized source input.
+
+
+## Moving linear-head predictions and sparse regular matches
+
+Paper investigation at baseline7507cdf034111ade48d944e6fa08f421c3371783.
+Independent review and focused recheck complete. No Lean change, new analytic input or V/M4
+acceptance. The exact initialized linear source and quadratic root floors
+remain fixed in the match theorem; the finite countertest states its seed
+change explicitly.
+
+### Physical range and the two predictions
+
+Write S_j=16^j π−t_j, t_j>0 and O(j^-2), T_j=16^(2j)π²+f_j, f_j eventually positive and O(j^-2). These are the original exact linear and quadratic BBP heads in the project. Z_j=floor sqrt(T_j), P_j=floor(16^jπ), and eventually Z_j=P_j+ε_j for ε_j in {0,1}. Take a prime p sufficiently large and h=O(log p), h≥1, r=16^h. Put X_j=16j+7. Physical starts i satisfy X_(i+2h)/2<p≤X_i. The interval length is p/16+O(h+1), hence <p. Remove its possible upper endpoint p=8(i+2h)+5. All linear heads through i+2h are then p-integral: the largest possible denominator 8(i+2h)+6 is <2p, and only the excluded odd number above 8(i+2h)+3.5 can equal p. The remaining starts form an interval. All intervening quadratic short rows are p-integral, although individual T_j have a common pole. All field comparisons below use units for the normalized versus unnormalized differences.
+
+Put u=i, v=i+h, w=i+2h. Let a=S_v−rS_u, b=S_w−rS_v, D_0=T_v−r²T_u, D_1=T_w−r²T_v. For a triple of integers y_0,y_1,y_2, write d=y_1−r y_0, e=y_2−r y_1. The two Q's are successive differences of T_j−y_j² with multiplier r² (here y_j indexes the corresponding endpoint). The proposed raw H's are the analogous differences of E_j=T_j−S_j². In particular
+
+    H_0=D_0−2r a S_u−a²,   H_1=D_1−2r b(rS_u+a)−b².
+    Q_0=D_0−2r d y_0−d²,   Q_1=D_1−2r e y_1−e².
+
+The match event is Q_0=H_0 and Q_1=H_1 modulo p. A necessary condition is equality of the scalars with weights (−r e,d). The integer triple always has scalar F=dD_1−r eD_0−de(rd+e). Subtraction gives
+
+    dH_1−r eH_0−F = −2r²(db−ea) S_u + C,
+    C=−2r d a b−d b²+r e a²+de(rd+e).                         (1)
+
+There is no D on the right, and in fact each Q−H already cancels D. Only the actual choice y=Z can retain the quadratic source through the floor. In particular the earlier 56h upper for *fixed* scalars cannot be invoked after substituting this moving value.
+
+For fixed d,e in F_p not both zero, a(t) and b(t) use the two disjoint successive sets of h translated rows of the same coefficient A(t)=4/(8t+1)−2/(8t+4)−1/(8t+5)−1/(8t+6). Their 8h linear denominator factors are all distinct for p>16h+6, and all four residues and row multipliers are nonzero. Thus db−ea is not identically zero. With the product of the 8h factors as common denominator M, write a=U/M and b=W/M. The coefficient has at most 8h exceptional regular roots. Away from them, (1) requires S_i=R(i), where R=C/[2r²(db−ea)]. Its numerator after clearing is at most degree 16h, with denominator 2r²(dW−eU)M of degree at most 16h. This is a rational *target* for the true S_i. It does not represent S_i at every start.
+
+When d=e=0 the scalar comparison is always true. The full pair gives the stronger a(2rS_i+a)=0 and b(2r(rS_i+a)+b)=0. If a b≠0 then S_i=−a/(2r) and b=−ra. Therefore full zero-carry matches lie in the roots of a b(ra+b), numbering O(h). Each factor is a nonzero rational function, since ra+b is the 2h-row sum with distinct poles. This conclusion applies also to d,e merely zero modulo p.
+
+A separate rounded prediction uses an integer triple, for example floor S. Whenever its carry residues equal (d,e), its eliminated scalar equals F *regardless* of its entering seed. Actual equality of floors yields both full increments automatically. Such comparisons have already encoded the ordinary floor up to boundary corrections. Real closeness alone does not give a mod-p equality for the raw rational heads. For the fixed initialized T, replacing y by any other triple in both sides of a gap difference of type (T−y²)−(T'−y²) cancels the common square identically.
+
+### Sparse matches of any low-degree rational target
+
+Let J be a consecutive physical interval as above and let R in F_p(t) have numerator and denominator degrees ≤D, with 2D+4<p (p sufficiently large). Let m count indices in J where R is regular and S_i mod p equals R(i). Then, uniformly in R and J,
+
+    m = O(p^(2/3) + sqrt(p D)).                                (2)
+
+We use the *existing* project's rational conjugacy and pole count in docs/m4-transform-phases.md, section “Finite-field conjugacy and the split-prime constant.” It gives the unique rational solution to V(t+1)−16V(t)=A(t) and its denominator degree (5p+O(1))/8 for every residue class of p>5. Translating t by one gives the same count for A(t+1); adding a constant to the forcing changes the solution by a constant, preserving the poles. The previously reviewed consecutive interpolation bound in the same owner is not new here. For clarity its local argument gives N−1≤2D+4 for a rational target on N consecutive matching starts when the alternative global pole count exceeds D, and hence D≥(N−5)/2 in this range.
+
+For 1≤l<p let a_l(t)=sum_(j=1)^l 16^(l−j) A(t+j). The rational lag defect
+
+    J_l(t)=R(t+l)−16^lR(t)−a_l(t)
+
+cannot vanish identically. Indeed with sigma(t) the translation acting on functions by (sigma g)(t)=g(t+1), put B=(sigma−16)R−A(t+1). The telescoping identity (sigma−16)a_l=(sigma^l−16^l)A(t+1) and commutation show that an identically zero J_l would imply B(t+l)=16^l B(t). B has numerator and denominator degrees ≤2D+4<p. Any finite pole in the algebraic closure would generate p distinct poles under translation by l. Therefore B is a polynomial of degree <p. Comparison of leading coefficients gives B=0 if 16^l≠1. Otherwise B is constant, since the first difference of a nonconstant polynomial of degree k<p has leading coefficient k l times its leading coefficient. Then R solves the one-step equation with forcing A(t+1)+constant, which has more than D finite poles in its solution. This contradiction also covers resonant l with 16^l=1. It rules out a rational-function identity, without assuming that equality on F_p automatically implies one.
+
+At every pair of matches distance l, J_l(i)=0 because S_(i+l)=16^l S_i+a_l(i), and the intervening denominators are units. The cleared numerator has degree ≤2D+4l, hence at most that many distinct starts. Split J into at most K=ceil(p/L) consecutive blocks of length ≤L. If their match counts are n_j, there are at least (m²/K−m)/2 unordered within-block pairs by Cauchy. Each has positive lag <L, so there are at most sum_(1≤l<L)(2D+4l)=O(LD+L²). Solving the quadratic inequality gives m=O(p/L+sqrt(pD)+sqrt(pL)) for 1≤L≤p. Choose L comparable to p^(1/3). This proves (2) for arbitrary sparse subsets, with no distribution or complete-period visitation assumption.
+
+### Critical carry length and absent lower
+
+With D=16h for h=O(log p), (1) and (2) bound the scalar matches on a fixed (d,e)≠(0,0) by O(p^(2/3)) including exceptional roots. The same upper holds for the full pair. Use the separate O(h) bound on the zero fibre for the full pair only.
+
+Fix an ordinary word W of length k≥1. Suppose it never occurs past some initial index in the radix-16 expansion of π. Put s=log(16^k−1)/(k log 16)<1. The two successive length-h digit blocks of the P-triple form a length-2h word avoiding W, with at most O_W(r^(2s)) possibilities by partition into disjoint k-blocks and a shorter remainder. For the actual Z-triple, the three ε corrections allow at most eight images of each carry pair. For all sufficiently large p every tested digit lies past the threshold. At h=floor((log_16 p)/6), the number of starts with the *full raw pair* matching satisfies
+
+    O_W(p^((2+s)/3)).                                           (3)
+
+Restoring the single endpoint with undefined raw linear reduction would change a count by at most one only if some other convention defined it. Our match count simply omits it. At h=floor(θ log_16 p), 0<θ<1/6, even *arbitrary* integer triples with |d|,|e|≤Cr yield O_C(p^(2/3+2θ)+h)=o(p) full matches over starts when one may choose a triple at each start (equivalently, bound the union of starts for which any such triple matches). This unconditional upper uses O_C(r²) residue carry choices; there is no assumption on their entering seeds. At θ=1/2 the word-dependent carry cost is O_W(p^s), too high for a saving via (2) for long W.
+
+The first unsupported implication is that the exact initialized S and Z produce sufficiently many nonautomatic **full raw matches** on the *critical* physical windows. For example counts p^(1−o(1)) along unbounded primes would contradict (3) under each fixed omitted word and imply arbitrarily late occurrences. No such supply follows from the recurrence or real sandwich. The estimate at θ<1/6 even rules out a positive-proportion supply there. The all-zero scalar and coincident rounded-carry scalars cannot supply a usable lower. If all words occur arbitrarily late one may select a closed target cylinder strictly inside each (a,b), keep the positive margin and use tail decay for bbpRecurrence(n+1) at a sufficiently late orbit index n. There is no unconditional visit or V theorem here.
+
+### A finite compatible countertest preserving the literal quadratic roots
+
+Fix any finite family of sufficiently large p with their physical windows, keep every T, Z, actual carry and tested word fixed. For S'_j=S_j+16^j η all short row increments a,b stay fixed. At a given p and i with a≠0 mod p, the first full edge equality Q_0=H'_0 determines one possible η mod p because the coefficient of η is −2r a 16^i, a unit. If a=0 and b≠0, the second equality does likewise using −2r b 16^(i+h). Thus excluding at most one residue per start suppresses all these full matches. The number of physical starts is <p, so at least one residue survives. Remaining possible matches have a=b=0 and number O(h) irrespective of the true carry labels.
+
+Choose one surviving residue per p, use CRT on their product M, select a positive integer numerator u in the prescribed class, and let η=u/(1+M K) with arbitrarily large positive K. This realizes the selection simultaneously and keeps η as small as desired. On this finite set of endpoints and intervening indices one can preserve all floor S_j by choosing 16^jη smaller than the strictly positive distance to the next integer, including when S_j itself is integral. Taking also 16^jη<t_j preserves S'_j<16^jπ and every upper half of the sandwich at sufficiently large j. Any prescribed positive finite approximation tolerance can be retained. The signed perturbed lower-tail error lies between zero and the original O(j^-2) bound there. The quadratic data never changed.
+
+This perturbed model has S'_0=A(0)+η, unlike the source. It retains the short forcing identity globally, whereas its tail approximation is only a finite-window property. It does not settle the case η=0 or disprove an exceptional match law for that seed. It isolates exact initialization or an equivalent global constraint that such a law would have to exploit, even with accurate simultaneous real enclosures and all true words fixed. For nonzero η the limiting normalized period is π+η, so the perturbed head cannot keep the global decaying tail for the same π.
+
+### Different experiment
+
+A direct signed observable uses fixed B=16^k and terminal residue b. Sum W((T_i−z²)/(2z)) over positive z≡b mod B with a nonnegative smooth W compactly supported inside (ε,1−ε). At large i any nonzero term has z=floor sqrt(T_i) and its positive margin also gives z=P_i, since sqrt(T_i)−16^iπ tends to zero. It is important to keep the individual signed gap. Comparing two heads at the same z by subtracting the two gaps removes that information. A finite next test is to derive the Fourier cost of this congruence-restricted annulus *before* replacing T_i by (16^i π)², and check whether a genuine source-dependent quadratic cancellation survives on the physical intervals. The control is quantitative: write x=sqrt(T_i), δ=x−z. The exact argument equals δ+δ²/(2z). If either this kernel or W(δ) is nonzero, support forces 0<δ<1 and the only possible integer is z=floor(x). Their sums differ uniformly by O_W(1/x)=O_W(16^(−i)) by Lipschitz continuity. The periodized root test is globally Lipschitz even across integer crossings because W vanishes near its endpoints. Replacing x by16^iπ therefore adds only O_W(16^(−i)i^(−2)); both errors have exponentially small sums on the physical windows. Thus the annulus is the same word observable up to these errors, not a numerical gain. An exact representation would still need an independently justified estimate that survives its coefficient or completion cost. Positivity and this control supply no lower count. The experiment should be abandoned if the exact kernel only reproduces that old obstruction. No new source theorem is assumed.
+
+
+### Evidence and limits
+
+Frozen author `/tmp/pi-moving-linear.NIyp5Xpq/`: report SHA-256
+25ef702d1cf1edac491d20c27abb1727b7f495fd0929f904673e05dbea8134c7;
+checkere5c03536ecf897991290e03e57e1c66a6156813fc9bea6a47087f51db6b418c9;
+receiptd43eab3d4bd6f9644f88e5f28cc2178dbe573d9fb5c859cae7834ace8f3ad890.
+Parent full report/checker read, independent reconstruction of moving scalar,
+lag nonidentity and sparse-pair estimate, unchanged replay exit0/empty stderr/
+identical receipt. Saved at `/tmp/pi-m4-moving-linear-parent-replay.txt` and
+`/tmp/pi-m4-moving-linear-parent-stderr.txt`. Counts:13724 initialized edge
+pairs,54743 nondegenerate rational predictions,82344 same-carry seed tests,
+13780 zero-carry scalar/pair tests including repeats,48 sparse lag checks
+including3 resonant,79 simultaneous CRT suppression tests. Exact finite
+identities/obstructions only, not an asymptotic verification or pi-word census.
+The existing finite-field pole classification is reused rather than claimed
+new. Its source is the linked transform owner. No new Lean export, audit,
+dependency, pin or external source theorem.

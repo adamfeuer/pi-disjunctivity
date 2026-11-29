@@ -1439,6 +1439,24 @@ Q_i=D_i identity before seeking a match lower on the remaining cases. Substituti
 labels gives no new constraint. Principal pole digits cancel; the surveyed
 base-averaged Fermat-quotient theorems provide no missing transfer.
 
+The [moving linear prediction](m4-shared-residuals.md#moving-linear-head-predictions-and-sparse-regular-matches)
+passed independent paper review and focused recheck. A new sparse rational-target count
+O(p^(2/3)+sqrt(pD)) reuses the existing finite-field pole classification.
+At h=floor(log_16(p)/6), word omission with exponent s<1 bounds FULL raw
+linear/quadratic-gap matches by O_w(p^((2+s)/3)); the zero-carry scalar
+identity is removed by testing the pair. No matching lower is proved for
+the initialized seed. A changed tiny linear seed suppresses matches on any
+finite collection of windows while retaining all actual quadratic roots and
+finite real enclosures; it loses initialization or an equivalent global
+same-π tail constraint. At shorter lengths the full-pair count is already
+sublinear without omission. This is no ordinary word-count upper or V.
+Next test: a direct signed square annulus with terminal residue and interior
+margin. The annulus and periodized root test differ by O_W(16^(−i)),
+with exponentially small summed error on physical windows. Derive exact
+Fourier coefficients or completion costs and identify an independently
+estimable initialized-source term; reject the route if it merely reproduces
+the old lacunary root moments.
+
 ## 6. Assemble the proof of the original conjecture
 
 Once Step 5 succeeds, use Step 4 to obtain visits of the actual pi orbit.
