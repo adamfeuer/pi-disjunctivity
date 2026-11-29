@@ -2,6 +2,24 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 01:42 UTC
+
+Public baseline9d64eb156e5a0cf798f9afacd7c864ceb87c3c1f. New reviewed cofactor
+paper ready for publication: finite-scale nonzero entry edits defeat entry-uniform
+pair estimates; actual initialized upper count remains open. No active author.
+One independent Sol/Medium shifted_expansion_review is active on exact new Lean
+expansion/remainder code, root import and Test append. Full build7259jobs and
+Test pass exit0; five guarded axiom dependencies standard three only. Signed
+endpoint/bracket/grid and actual visits remain unproved in Lean; V/M4 open.
+
+Fresh01:41:27.668610Z meter91%,schema1/exit0/nonstale, sameaccountcee2e59cde1858c5/
+prolite/reset2026-12-05T21:34:44Z,credits31793.4978140000 unchanged.
+Additional25block baseline96% at2026-11-28T23:45:37.194261Z:5used20unused.
+Original60trial baseline100% at2026-11-28T21:35:38.146768Z:9used51unused.
+Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue within scope,
+including new bounded signed-endpoint investigation after pending review.
+Preserve unrelated changes and earlier handoff content. No PR authorized.
+
 ## Second block checkpoint — 2026-11-29, 01:14 UTC
 
 Shifted raw-moment prerequisite is kernel checked and independently reviewed:

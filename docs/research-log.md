@@ -8549,3 +8549,31 @@ baseline01:13:54.310762Z93%,same original account/prolite/window/credits.
 Additional25block96%:3used22unused; original100trial:7used53unused.
 Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue research
 within authorization after publishing this reviewed prerequisite.
+
+
+## 2026-11-29 — Cofactor means do not bound the initialized diagonal
+
+The [reviewed CRT appendix](m4-crt-phase.md#pure-prime-means-do-not-select-the-initialized-diagonal)
+proves a three-prime fiber upper mean but restoring the complementary numerator
+recovers the same actual phase. No actual upper count follows. For every large
+N an N-dependent, nonzero initial-entry perturbation preserves exact forcing,
+all window denominators and components outside Q, yet makes all cubic pairs
+succeed. Its entry varies with N; it is no fixed-entry asymptotic counterexample
+and says nothing decisive about the actual zero entry. The contemplated global
+pair upper bound would already imply binary density restrictions via collision
+entropy. These are paper-level diagnostics, not visits or a proof of V/M4.
+
+Exact parent replay at N8192 matched the immutable packet, without an actual
+word/pair census. Independent review no D; I1/I2 tracked derivation and entropy
+clarifications applied/rechecked, Q1 actual initialized control open. Full
+scope, hashes, caller evidence and returns are in the
+[review record](agy-reports/m4-continuation-review.md#initialized-diagonal-and-full-window-cofactor-obstruction--2026-11-29-utc).
+
+Astra4 interval01:13:54Z93%–01:31UTC92% charges1 account-wide point including
+supervisor. Latest01:41:27.668610Z meter91%,schema1/exit0/nonstale, sameaccount/
+prolite/reset2026-12-05T21:34:44Z/credits31793.4978140000. Additional25block
+baseline96%:5used20unused. Original60trial100%:9used51unused. Subsequent
+92→91 debit includes root proof/review work; no pure-model attribution.
+Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue authorized
+research. Separate full shifted-tail expansion code passes build/Test and is
+under independent review; this paper checkpoint excludes that pending scope.

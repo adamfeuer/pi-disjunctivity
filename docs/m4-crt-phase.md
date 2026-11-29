@@ -1405,3 +1405,118 @@ Independent review completed without defects. I1 event/nonzero moments and
 I2 denominator guarantee clarified/rechecked, with the true-count sandwich.
 Q1 actual upper count remains open. No Lean statement is claimed for this screen;
 separate shifted-moment formalization is in progress. V/M4 remain open.
+
+
+## Pure-prime means do not select the initialized diagonal
+
+This tests the actual cubic near-return upper bound, with the same N,D,K=N-D,
+l,H and Z as above. For p=1mod8 in(5N,6N), exactly one pole has entered
+by K and none reinjects by2N. Thus p*16^-K*S_K=4mod p. Write U=16^-K*S_K.
+Each test is Z=gU+B, g=16^n*(16^h-1), with B p-integral.
+
+A triple of these primes can have lcm of radix orders exceeding N. PNT
+supplies order N/log N primes. Those of order<=t=sqrt(N)/log N divide
+product_(j<=t)(16^j-1), so number O(t^2/log N). For a chosen p, integers
+q in this band with gcd(p-1,q-1)>N^0.1 number at most
+sum_(d|p-1,d>N^0.1)(O(N/d)+1)=N^(0.9+o(1)), by the divisor bound.
+Choose three remaining large-order primes with small pairwise gcds. Their
+order lcm is at least the product of orders divided by those three gcds,
+hence exceeds N. Each allowed lag h has a live prime not dividing g.
+
+For that triple set V_P=U-4*sum_(p in P)1/p. Varying its three nonzero
+prime coordinates uniformly, with V_P and B fixed, makes a live coordinate
+run over a translated p-grid. At most floor(4p/N)+1 entries can lie in the
+2/N integer band. Consequently the mean cubic count is O(H), and tuples
+above the hole-forced threshold occupy only O_w(N^(d-1)) of this fiber.
+This does not bound the distinguished actual tuple(4,4,4). Its restored
+Fourier factor at frequency f is EXACTLY
+
+    e(f*(g*V_P+B))*product_(p in P)e(4*f*g/p)=e(f*Z),
+
+independent of the triple. Averaging the actual tuple over triples does
+not give cancellation. No actual cofactor upper estimate was obtained.
+
+There is a stronger full-window obstruction. For every sufficiently large
+N put Q=product_(N<p<3.9N)p, so log Q=(2.9+o(1))*N>log(16)*N.
+The actual evaluated compression gives v_p(den(S_k))=1 for every p in
+this product and K<=k<=2N: p^2>16N+6,3.9N<4K eventually, and the
+[fixed-scale survival](m4-prime-compression.md#fixed-scale-survival-with-the-endpoint-cancellation-retained) applies uniformly. The anchor components outside Q
+have logarithmic mass3.1N+o(N). For
+
+    S'_k=S_k+16^(k-K)*J/Q,
+
+choose a new initial value S'_-1=16^(-K-1)*J/Q. EVERY forcing coefficient
+remains exactly A. For k>=K all principal parts outside Q agree, including
+all the pure-prime4 coordinates above. For p in Q, normalized p-primary
+residues change only at raw p-poles. Each of the four raw offsets has at
+most two such indices in(K,2N], so at most nine J-classes per p cause a
+cancellation ANYWHERE in the window. Explicitly b_(p,k)=p*16^(K-k)*S_k
+mod p, and its forbidden class is J=-(Q/p)*b_(p,k) mod p. Avoid all
+these classes to preserve every
+actual reduced denominator q_k throughout[K,2N]. For each fixed resulting
+seed the denominator exponent remains6 at infinity, since the future
+perturbation denominator divides the fixed Q. The weighted period is
+pi'=pi+16^-K*J/Q, still irrational. Zero initialization is changed.
+
+A positive shift0<J/Q<1/(100N^2) can make the entire block bad. Let E=2N,
+x=S_E/16^N and m=ceil(x+16^D/(400N^2)). Choose integer J in
+
+    abs(J-Q*(16^N*m-S_E)/16^(E-K)) < Q/(40N*16^(E-K)).
+
+The interval has exponential length exp((2.9-log16+o(1))*N). Its excluded
+integers are at most9*sum_(p|Q)(W/p+1)=O(W/log N+N/log N), so legal
+nonzero J exist. The center of J/Q lies in[1/(400N^2),1/(400N^2)+16^-D), with radius
+16^(-(N+D))/(40N), proving the stated positive small shift. Terminal
+S'_E is within1/(40N) of16^N*m; adding the actual tail and dividing by
+powers of16 shows every pure phase in[N,2N] is within1/(10N) of an
+integer, using T(E)<1/(15E^2). The cubic derivative bound
+abs(R_3'(k))<=(415/1024)/k^5 bounds the total pair error by
+1/(5N)+(415/1024)*16^D*H/K^5<2/N eventually. Hence
+EVERY admissible cubic pair succeeds, with total count asymptotic to NH.
+
+The seed varies with N; this supplies no fixed seed with infinitely many
+such blocks or permanent hole. It refutes only an entry-uniform finite-scale
+inference from the retained data. It does not refute a fixed-entry asymptotic
+bound whose threshold depends on that entry, and does not decide the actual
+zero entry. Exact four poles, irrationality and all window denominators do
+not select the required complementary numerator at a single finite scale.
+
+The contemplated global pair bound also has a quantitative strength cost.
+For the one-forbidden-hex-digit deficit d=log_16(15), if the actual C_3 is
+o(N^(2-d)/log^2 N) along a subsequence, equal-cylinder collision energy
+on the full H-block starts obeys (equal ordinary-word cylinders give
+true-phase returns at width1/N, hence successes by the prior sandwich)
+
+    sum_word u(word)^2 <= (2*C_3+2*N*l+M_0)/(M_0*H),
+    M_0=H*floor(N/H).
+
+Shannon entropy of the length L=ceil(log_16 N) words is therefore at
+least(d-o(1))*log N. Subadditivity and concavity over the4L binary
+positions, coding each hexadecimal digit by its four binary bits, imply
+binary entropy h(t)>=d*log2-o(1) for the same-window
+mean one-density t. Boundary errors are O((L+H)/N)=o(1). Thus every
+accumulation density on those windows lies in[b,1-b], where
+h(b)=log(15)/4, b approximately0.410424. This is a NECESSARY consequence
+of the proposed upper bound, not a proven balance statement for pi and
+not a digit census. Already a big-O bound at the same exponent gives this
+limiting entropy restriction; little-o is needed for the contemplated
+comparison against the hole lower bound. The route asks for more than a hit.
+
+Next possible question: a signed crossing of one fixed boundary across
+separated scales, with the same initialized entry. Restricted perturbation
+bands Q_N and Q_(4N) are coprime and odd; radix-compatible fractions
+J/Q_N and J'/Q_(4N) must be integral. The tiny nonzero models therefore
+cannot be pasted in that restricted family. This observation alone excludes
+no actual zero-entry survivor and supplies no crossing or visit. A new
+consumer would need a genuinely actual signed boundary estimate.
+
+Immutable Astra/Medium packet `/tmp/pi-m4-diagonal-cofactor.2UUTuQzs/`:
+report `55ab5cb31e73d524e4eba63570bf7aa388793b078b863a2f2a66ed2aa7b3a19b`,
+checker `b8ebcf42fd255c6839a80d3fd88a56bb0b512c1d6163d1a6356b8564aa7c90af`,
+receipt `acb6697a88fc199b805e1e5760d8bf1acc66659e93af3c349648c5f4fd4777a8`.
+Parent replay byte-identical at the fixed N8192:2399 moving-prime sections,
+190 pure primes, raw denominator/localization and terminal/cubic checks,
+without actual word or pair-success census. The asymptotic and entropy
+arguments remain paper-level. Independent review complete: no defects;
+I1/I2 derivation and entropy clarifications applied/rechecked. Q1 actual
+initialized-numerator control remains open and blocks V/M4.

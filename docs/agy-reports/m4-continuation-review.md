@@ -7553,3 +7553,43 @@ Focused follow-up, including the new blueprint row and owner status paragraph:
 > **Defects:** None. **New improvements:** None. **Open questions:** None blocking this prerequisite.
 >
 > Verified the new Test.lean hash and the three unchanged Lean source hashes. Applied the same two adversarial guides. Build and test results are caller receipts and were not rerun.
+
+
+## Initialized diagonal and full-window cofactor obstruction — 2026-11-29 UTC
+
+Independent Sol/Medium `/root/diagonal_cofactor_review` reviewed the exact
+CRT appendix at baseline9d64eb156e5a0cf798f9afacd7c864ceb87c3c1f,
+initial production patch362f2b163b14180b304e30532317aa55f6084ad849abd860c88990560a6bfffa,
+in `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-diagonal-integration-io8m4t8i/`.
+The immutable packet is `/tmp/pi-m4-diagonal-cofactor.2UUTuQzs/`:
+report55ab5cb31e73d524e4eba63570bf7aa388793b078b863a2f2a66ed2aa7b3a19b,
+checkerb8ebcf42fd255c6839a80d3fd88a56bb0b512c1d6163d1a6356b8564aa7c90af,
+receiptacb6697a88fc199b805e1e5760d8bf1acc66659e93af3c349648c5f4fd4777a8.
+Both full adversarial guides and replacement procedure were read. No unrelated
+work, pending Frobenius material or shifted-expansion Lean code was in scope.
+Parent replay exit0 byte-identical: N8192,2399 moving primes,190 pure primes,
+raw denominator/localization, terminal and cubic checks,27 restored characters.
+No actual word/pair-success census. These are caller receipts, not reviewer runs.
+
+No D. I1 tracked forbidden-class/terminal-error derivation and I2 entropy
+transfer/strength clarified and independently rechecked. Q1 initialized
+nonexceptionality remains open, blocking V/M4 but not this paper checkpoint.
+Full returned final review and focused return follow.
+
+> The checkpoint is mathematically sound at its stated scope. For every sufficiently large N, an N-dependent change of entry preserves the exact forcing, every reduced denominator in the window, and all prime components outside Q, while making every admissible cubic pair pass. This refutes an entry-uniform inference from those data. It does not decide the initialized count or establish an infinite counterexample. The three-prime fiber estimate and the conditional entropy consequence also check out.
+>
+> **Defects:** None.
+>
+> **I1:** Lines1441–1470: keep the forbidden-class formula, shift bounds, and terminal-to-pair error in tracked text: b=p16^(K-k)S_k mod p, J=-(Q/p)b, pair error1/(5N)+(415/1024)16^D H/K^5. Direct check; no new census.
+>
+> **I2:** Lines1480–1495: specify ordinary word-collision transfer via the prior width1/N sandwich and four-bit codes of consecutive hexadecimal digits. Big-O already gives the limiting density restriction; little-o is needed for the hole comparison.
+>
+> **Q1:** Lines1473–1478,1497–1503: the initialized numerator is not shown nonexceptional. A focused next test is a two-scale signed cut using exact gap forcing and the zero-entry numerator; coprime band nonpasting is insufficient. This blocks V, not the paper.
+>
+> Reviewed the exact append at baseline9d64eb156e5a0cf798f9afacd7c864ceb87c3c1f, hash matched, both guides and replacement/disposition procedure. Fixed-N8192 replay and prior validations are caller evidence; no execution and no Lean claim.
+
+Focused return:
+
+> I1 and I2 are resolved on read-only recheck. The tracked proof now gives the forbidden residue class, shift bounds, and total cubic error. It also explains the collision transfer, four-bit coding, and distinction between the big-O entropy consequence and the little-o hole comparison.
+>
+> No new defects, improvements, or questions. Q1 remains open and still blocks V/M4, not this checkpoint. I inspected the revised text only and did not execute the checker or any validation.
