@@ -2,6 +2,52 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 07:11 UTC
+
+PublicHEADa907bf8f5b626902f42040d47fcde643e5d4851e pushed06:52UTC and
+remote resynchronized/verified07:03UTC. New annulus paper result passed
+independent review and focused rechecks and is being published. No author or
+reviewer active. Fresh Sol/Medium annulus_shadow_mixed_review read both full
+guides. Initialscope110f72624eda808eb7f5f014438ad6fcbae0e8168247e7e1f699ce57943f4ed6;
+focusedee1c19870265ace19cb68ee1b1a0d2102a4d70c4637d7a875fce2026942d1920;
+finalv28a2dd4db9387541c9155993e673a24a9b99ed1656ba1fd497cdc92410a1cbaeb
+at `/tmp/pi-m4-annulus-integration-ne5syqpn/`. No defects. I1 strict margins
+and unrestricted converse clarified, I2 exact equality fixtures added in a
+new frozen extension, I3 control integerpart3 explicit, all rechecked. Q1
+actual signed source estimate and Q2 numerator placement remain open. Full
+returns and dispositions in existing continuation review. No Lean changes.
+
+Frozen `/tmp/pi-exact-annulus-source.5fYNpeOq/`, hashes in owner. Parent
+full read/reconstruction and unchanged exact replay exit0, empty stderr,
+identical. Strict-boundary extension `/tmp/pi-m4-annulus-strict-boundary-1x5gyaee/`
+adds±1/4,252predicatesvs180, all other counts unchanged, exit0/empty stderr.
+Fixtures do not prove stationary-phase asymptotics or actual words. Exact
+original2z annulus completion is alias-free atM16A², withΩ_(B,W)(sqrtA)
+absolute cost on a stationary h/A band after inner cancellation. Fullodd
+character hasperiodQ. All-h replacement T→A²π² costsO(f_i); no signed
+joint lower follows. Bare Poisson and this triangle strategy are suspended.
+A denominator-preserving altered-period comparison retains dyadic/leading
+prime data and fulloddperiod while omitting1, but loses initializedforcing,
+higherdata and the actual period; it is no counterexample toV.
+
+Next source test: q3^r→∞, Lq/3, i≥q, true S_(i+L)=N/D reduced. Can qN
+modulo3·16^L D lie within strictD/4 of16^L D or2·16^L D cofinally?
+This gives |q16^iπ−a|<(1/2)16^(−L),3∤a, and full permitted mesh3/q.
+The exact numerator placement remains wholly open. Big-O scale alone does
+not give the strict predicate; unrestricted converse usesradius16^(−L)/(8q)
+andtailqt<1/8. No prime-window anchors follow. Without extra physical
+restrictions the criterion is V-equivalent. CompleteD/odd complement matter.
+Next investigation must address actual placement, not re-prove the covering
+conversion or infer it from a3-adic unit or complete period. V/M4 remain open.
+
+Docs94 and whitespace pass. Latest07:08:49.212914Z78%, same account
+cee2e59cde1858c5/prolite/reset2026-12-05T21:34:44Z,
+credits31793.4978140000 unchanged. Additional25 baseline96% at
+2026-11-28T23:45:37.194261Z:18used7unused. Original60 baseline100% at
+2026-11-28T21:35:38.146768Z:22used38unused. Author/reviewmeasured78→78,
+not zero actual usage or pure attribution. Guard72%, ceiling71%. Continue
+research; no reset/purchase/credits, PR, π-word census or acceptance ofV.
+
 ## Live second-block continuation — 2026-11-29, 06:51 UTC
 
 PublicHEAD7507cdf034111ade48d944e6fa08f421c3371783 pushed/verified06:37UTC.

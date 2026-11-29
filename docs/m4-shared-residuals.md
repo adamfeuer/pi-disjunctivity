@@ -1337,3 +1337,78 @@ identities/obstructions only, not an asymptotic verification or pi-word census.
 The existing finite-field pole classification is reused rather than claimed
 new. Its source is the linked transform owner. No new Lean export, audit,
 dependency, pin or external source theorem.
+
+
+## Exact signed annulus, completion cost, and primitive shadows
+
+Paper investigation at baselinea907bf8f5b626902f42040d47fcde643e5d4851e.
+Independent review and focused rechecks complete. No Lean change or new outside source estimate.
+All universal asymptotics below are paper arguments, with no V/M4 acceptance.
+
+Take A=16^i, T=T_i=u_i/Q_i in lowest terms, X=√T, x=Aπ, and e(v)=exp(2πiv). The supplied actual-head results give T=x²+f_i with f_i positive eventually and O(i^-2), Q_i odd, log Q_i=32i+o(i). Fix k≥1, B=16^k and terminal residue b. Take W smooth, nonnegative, nonzero, compactly supported in (ε,1−ε), with ε>0. All large-index constants may depend on W and B. The detector is D_i(b)=Σ_{z>0, z=b (B)} W((T−z²)/(2z)).
+
+**The low-frequency control.** Positive kernel values imply z<X, and u=(T−z²)/(2z)=δ+δ²/(2z), δ=X−z. Thus 0<δ<1 and z=floor X. For large i, δ is bounded away from 0 and 1 whenever W(u)>0, and X−x=O(1/(Ai²)) then gives z=floor x as well. The smooth periodized W(X−z) test differs from D_i by O_W(1/A), since only this integer can contribute to either test (ignore bounded small indices). The change X→x costs O_W(1/(Ai²)), including at crossings.
+
+For F_T(z)=W((T−z²)/(2z)) on positive reals extended by zero, Fourier transform with negative sign and Poisson give the exact formula
+    D_i=(1/B)Σ_m e(mb/B) ∫ W(u)e(−(m/B)(√(T+u²)−u))(1−u/√(T+u²))du.
+Here z(u)=√(T+u²)−u is decreasing. The absolute Jacobian is the displayed positive factor. The integral differs from e(−mX/B)hatW(−m/B) by O_W((1+|m|/B)/A). All F_T are supported within a bounded distance of X and have uniformly bounded L1 derivatives of every fixed order (z≍A, derivatives of the argument are bounded there). Hence the omitted tail after |m|≤H is O_{B,W,K}((1+H)^(1−K)) for K>1. For a fixed positive margin one can take fixed H and then large i. Summing the physical-space O(1/A) errors over i≥i0 costs O(16^(−i0)). The quantitative approximation and finite-frequency visitation consumer are already in the project.
+
+**Small and alias-free quadratic periods.** Simply replacing the physical gap by its residue mod 8A loses the signed quotient. For A=16^n, n≥1, T=16A²+3A has floor root 4A. At z=4A+1, (T−z²)/(8A)=−5/8−1/(8A), but the normalized residue is 3/8−1/(8A) inside (0.30,0.45). Both z and 8A−z are inside (3A,5A), have equal squared residue, and can have different terminal words. This is a fixed-scale synthetic test, independent of π. It disproves the indicated free shell projection, not every short-modulus method with a further branch selector.
+
+There is also an *exact* alias-free completion for the original denominator 2z. Choose a real smooth cutoff χ supported in (3,13/4), equal to one on [25/8,19/6] (π is interior). It can be taken nonnegative. Multiplying the original detector by χ(z/A) preserves it eventually. Let M=16A². For large i and every point of the cutoff, |T−z²|<M−2z (e.g. T/A² in (9,11), z/A in (3,13/4)). No nonzero translate by M can enter the support of W((T−z²−ℓM)/(2z)). Periodization *as a function of the real gap*, not reduction of T modulo M as a rational residue, gives
+    D_i=Σ_{h∈Z} e(hT/M) C_h,
+    C_h=Σ_{z=b (B)} χ(z/A)(2z/M)hatW(2zh/M)e(−h z²/M).
+This holds also for nonintegral T. For each z the smooth periodic Fourier series converges absolutely. Uniformly |C_h|≤C_K(1+|h|/A)^(−K) by trivial summation over O(A) cutoff points; constants may depend on B. For any fixed σ>0 truncation at A^(1+σ) has tail O_K(A^(1+σ(1−K))). Frequencies large enough to see f_i with order-one phase (|h| comparable to M/f_i) are deep in the rapidly decreasing tail. Even retaining every h one has Σ_h |C_h| |e(hf_i/M)−1|=O(f_i), since Σ |h|(1+|h|/A)^(−K)=O(A²) for K>2. On physical intervals i≍p of O(p) indices the aggregate absolute replacement cost is O(1/p). This compares the two phases; it does not rule out using an arithmetic property of the exact rational to estimate their common observable.
+
+**An unavoidable absolute cost in this expansion.** Set t=h/A in the positive closed interval given by y*=8/(Bt)∈[25/8,19/6]. Its length is positive for each fixed B. Poisson in z on its residue class and rescaling z=Ay give
+    C_h=(1/(8B)) Σ_j e(jb/B) ∫ a_t(y)e(Aφ_j(y))dy,
+    a_t(y)=χ(y)y hatW(ty/8),    φ_j(y)=−t y²/16−j y/B.
+The derivatives of a_t are uniformly bounded to every fixed order. There is exactly one stationary dual index, j=−1. Indeed ty/8=(1/B)(y/y*) and y/y* lies between 1/2 and 3/2 throughout the cutoff. For all other j the derivative has size ≥c_B(1+|j|); integration by parts twice or more bounds their sum by O_{B,W}(A^(−2)). The stationary point y* lies where χ=1; 2z h/M=1/B there. In particular
+    |hatW(1/B)|≥cos(π/B)∫ W>0
+by rotating the phase arc for u∈(0,1) about its midpoint.
+
+The exact quadratic phase gives the single stationary integral
+    e(Aφ_{−1}(y*)−1/8) (8/(At))^(1/2) a_t(y*) + O_{B,W}(A^(−3/2)).
+For instance translate y−y*, Fourier invert the translated smooth amplitude and integrate the quadratic using a Gaussian convergence factor. The correction multiplier is e(4ξ²/(At)), differing from 1 by O(ξ²/(At)). The weighted L1 norm of the transformed amplitude is uniformly bounded, and the unmodulated Fresnel integral has the displayed constant. This proves the uniform error on the closed t-band. Thus |C_h|≍_{B,W}A^(−1/2) for every lattice h in this band for large i. There are Θ_B(A) such h. Even after cancellation inside each h, the termwise absolute sum of these h terms alone is Ω_{B,W}(√A) at the *actual* rational T. D_i itself is O_W(1). This is a lower bound on the triangle-inequality cost in this chosen alias-free completion, not a lower bound on the signed h-sum and not an impossibility theorem for other representations.
+
+The combined stationary phase including the source is hT/M+M/(4hB²), in addition to the fixed residue/Fresnel phases. Its derivative in real h vanishes at h_0=M/(2BX), inside the band eventually; the critical value is X/B. Curvature there has order 1/A. Accordingly this step also displays where the original root phase reenters. No second stationary-phase evaluation or new cancellation premise is needed to prove the absolute-cost lower bound. The conjugate sign in the low-frequency root formula depends on the harmonic selected; here j=−1 contributes e(−b/B) and the phase critical value has the matching positive sign.
+
+**Odd completion and first unsupported estimate.** Let R=(u_i Q_i^{-1} mod M) be an integer and s=(u_i−Q_iR)/M. Exactly e(hT/M)=e(hR/M)e(hs/Q_i). The second character has full period Q_i since Ms≡u_i mod Q_i. Its frequency is fixed jointly with R by the same numerator. Dropping this factor changes the problem. Even the square-root scale √Q_i=exp(16i+o(i)) exceeds the entire h-band length Θ_B(A)=exp(i log16+O_B(1)); there is no free complete-period estimate. CRT factorization retains the complementary character when only some primes are used. Primitivity, source-only complete averages over finite fields, and the size of a denominator do not estimate a signed sum with C_h, the dyadic phase and the physical index all fixed. The coefficients have exponentially large absolute cost compared with length O(p) of a window i≍p, and multiplying the displayed triangle bound by any fixed inverse polynomial in p cannot restore a bounded per-index estimate. This observation concerns the specific triangle strategy.
+
+A separating control reuses the earlier denominator-preserving lattice: choose an irrational α with integer part3, first fractional digit2 and all later hexadecimal digits2 or3. It lies inside the cutoff plateau, all its tails stay away from0 and1, and it omits1. Round (16^iα)²+f_i on the lattice T'_i=(u_i+M_0 rad(Q_i)j)/Q_i with M_0=256A². The step has logarithm(2log16−16)i+o(i)<0. The unchanged numerator class at each odd prime preserves exact Q_i and all leading pole digits; it also preserves the dyadic residue moduloM_0, hence moduloM. The rounded root floors equal floor(16^iα) eventually, so the B=16,b=1 detector vanishes. The complementary odd character still has full periodQ_i by primitivity. This retains neither the exact initialized forcing, its higher pole digits, nor the actual periodπ. It is a paper control against an inference from those marginal data, not a countermodel to the actual recurrence. A reopened Fourier route must use a lost exact source relation in a signed estimate at the required margin.
+
+For a precise sufficient estimate fix the positive mean c=hatW(0)/B and truncate the low-frequency sum at a fixed H with uniform omitted tail <c/8. On arbitrarily late allowed windows J, a real part of the normalized signed nonzero terms larger than −c/2, using e(−mX_i/B)hatW(−m/B)e(mb/B)/B, is enough. The aggregate approximation errors are <c/8 per start eventually. Equivalently one could seek a positive averaged lower directly in the complete joint (i,h)-sum; neither the actual initialization nor the above arithmetic controls provide such a lower here. Under complete omission of the interior word its detector vanishes, so genuine joint cancellation/placement is essential. Fixed-H and the sufficient positive constant are choices for this consumer; V does not demand positive density. Suspend bare Poisson and termwise completion. No finite sampling, complete period or asymptotic marginal supplied an unconditional word.
+
+**A different exact arithmetic question.** As a test of joint preperiod placement, choose q=3^r→∞, L=q/3. At a physical anchor i≥q with all shifts j=0,…,L−1 permitted, take the true linear BBP head S_{i+L}=N/D reduced with D>0 and positive tail t_n=16^nπ−S_n=O(n^(−2)). Ask whether cofinal such pairs have
+    qN mod (3·16^L D) within strict distance D/4 of 16^L D or 2·16^L D.
+This is an exact numerator-in-short-interval question modulo a *moving full denominator*, not a statement about a complete cycle at arbitrary seeds. It says |qS_{i+L}−16^L a|<1/4 for an integer a with 3∤a. Since q t_{i+L}=O(1/q), it would give |q16^iπ−a|<(1/2)16^(−L) for large q. The admissible shifts shadow 16^j a/q within 1/q. By the binomial formula v_3(16^(3^s)−1)=s+1 (induct by cubing a 1 mod 3 unit); 16 has order q/3 and these residues range through the whole coset a mod 3 modulo q. Its circle mesh is 3/q. For each desired interior target, a point in this mesh eventually has positive uniform room to both endpoints. Its allowed shift gives the ordinary orbit at n=i+j, and the decaying BBP error places bbpRecurrence(n+1) in the target for arbitrarily large anchors. If using physical prime windows, their permitted shifts must also include the full L positions, e.g. use p much larger than L with starts and endpoints in its physical interval. This criterion does not assume the natural BBP denominator is q. At the same scale, a successful primitive approximation directly at X_i would require shadowing precision O(16^(−L)/q) and root error amplified by 16^L; at i≥q that error is negligible. This big-O scale does not by itself give the strict D/4 predicate at the same anchor. Merely completing a q-cycle supplies none of the placement.
+
+For the unrestricted converse, fix q and use arbitrarily late ordinary-orbit visits to the interval about1/q of radius16^(−L)/(8q). Choose i≥q sufficiently late that q t_(i+L)<1/8. Lifting by the integer part gives a primitive a with |q16^iπ−a|<16^(−L)/8, hence |qS_(i+L)−16^L a|<1/4 strictly. This does not supply prime-window-restricted anchors. Thus without a physical restriction beyond cofinal unrestricted anchors the criterion is another sufficient-and-necessary test for visitation. No mixed-radix invariant closure or density theorem is invoked. The genuinely new question to screen is the signed rational numerator predicate above for this exact source. Reduction modulo just 3 or 16^L forgets D, the real quotient, or both. Even if a large gcd allows cancellation in this one modulus, its remaining odd cofactor must be charged. The old denominator lower bound for the corresponding quadratic residual |q²u_i−a²Q_i|≥1 at nonzero values is too small: the permitted upper is O(q A Q_i 16^(−L)), usually enormous at i≥q. No mechanism for the actual primitive approximation is offered. The positive criterion is a change of research question, not a successful source estimate.
+
+
+### Evidence and limits
+
+Frozen author `/tmp/pi-exact-annulus-source.5fYNpeOq/`: report SHA-256
+dd11e9e2018d18415a84dc7e0d26f00f5f583cd2a52f57df385a17cad4904b1f;
+checker04dca0a9cbc877c0c62fddc7a4d4b8319810aa1b3aa8a5b5d5686d6d4af4a081;
+receiptc53b50d0d5d73bde13a1283783f277f9e68ce80c85abf77db259e7e156d5f71e;
+SHA256SUMSaabbe806a57e5280722bb6e0c1a0c3bdd52ace4669e873fc7ee9af6e38ab8ad2.
+Parent read the complete packet and reconstructed the alias-free expansion,
+stationary constants/cost, all-frequency error, complementary character and
+primitive-shadow transfer. Unchanged replay exit0, empty stderr, identical
+receipt, saved `/tmp/pi-m4-exact-annulus-parent-replay.txt` and
+`/tmp/pi-m4-exact-annulus-parent-stderr.txt`. Exact fixtures:8712 shell
+exclusions,3 small-modulus aliases,8733 reflected shells,156 stationary
+geometry checks,2130 CRT splittings with1818 nontrivial odd factors,728
+primitive cycles,132860 permitted shifts,180 rational endpoint predicates.
+These check finite identities/inequalities, not stationary-phase asymptotics
+or actual π-word frequencies. No numeric extrapolation, new Lean export,
+source estimate, dependency/pin change or proof certification.
+
+Strict-boundary fixture extension after review, preserving the frozen author
+checker: `/tmp/pi-m4-annulus-strict-boundary-1x5gyaee/check.py`,
+SHAad6a58e84d7393b41453e54792e8c960e59a9c9ab478bce791db6e45be243722;
+receipt0d994f7b17acb454f8c0aaa687cdd34b1c3c8f8845a533398885539c82964d94.
+Added d=±1/4 to the exact rational predicate fixtures, with equality rejected
+for primitive a. Caller exit0, empty stderr;252 predicate fixtures instead
+of180, every other count unchanged. No asymptotic or π-word claim.

@@ -9055,3 +9055,25 @@ census. Next test keeps individual signed gap/word margin in a congruence
 annulus and charges exact Fourier cost before invoking source cancellation.
 V/M4 remain incomplete. Latest06:44:06Z79%,17 ofadditional25used8unused;
 original21 of60used39unused, sameaccount/reset/credits, guard72/ceiling71.
+
+
+### 2026-11-29 — Exact signed annulus and completion cost
+
+[Owner](m4-shared-residuals.md#exact-signed-annulus-completion-cost-and-primitive-shadows).
+Paper packet passed independent review and focused rechecks. The original signed kernel has an
+exact alias-free dyadic expansion, with Ω_(B,W)(sqrt(16^i)) absolute cost on
+a stationary frequency band after inner cancellation. The source's full
+odd complementary character cannot be dropped. All-h absolute replacement
+of T_i by16^(2i)π² costs O(f_i); no precision-based detector lower follows.
+Bare transforms and triangle bounds are suspended; the signed joint sum
+still needs an actual estimate. Small-modulus completion aliases are exact
+synthetic controls, not π counterexamples.
+
+Next test is the actual linear-head numerator predicate for a primitive
+3-power shadow and a full permitted mesh. The complete moving denominator
+and its odd complement remain; neither generic spacing nor a partial
+modulus gives actual placement. Without further anchor restrictions this
+criterion is V-equivalent, not progress by renaming. Parent full packet
+read/reconstruction and unchanged exact replay exit0, empty stderr, identical
+receipt; full hashes/limits in owner. No Lean change or actual digit census.
+V/M4 remain incomplete; no new source-dependent signed estimate is proved.

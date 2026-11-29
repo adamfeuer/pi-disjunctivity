@@ -8562,3 +8562,101 @@ I compared the final four-file scope, SHA-2567e2edd4cdf3e2c8d97cdd4af534df3bd745
 Cycle summary: no defects, two improvements implemented/focused-rechecked,
 two mathematical questions retained with exact next tests. Paper review
 complete with no remaining defects; no claim of visitation acceptance.
+
+
+## 2026-11-29 — Exact annulus completion and primitive shadows
+
+Baselinea907bf8f5b626902f42040d47fcde643e5d4851e. Fresh independent
+Sol/Medium reviewer `/root/annulus_shadow_mixed_review`, read-only under
+the current replacement procedure. Both full guides read/hash-verified:
+Lean798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c;
+strategyc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+Exact initial four-file scope `/tmp/pi-m4-annulus-integration-ne5syqpn/scope.patch`,
+SHA110f72624eda808eb7f5f014438ad6fcbae0e8168247e7e1f699ce57943f4ed6;
+focused `final-scope.patch` SHAee1c19870265ace19cb68ee1b1a0d2102a4d70c4637d7a875fce2026942d1920;
+final `final-scope-v2.patch` SHA8a2dd4db9387541c9155993e673a24a9b99ed1656ba1fd497cdc92410a1cbaeb.
+All in that integration directory. Scope owner/math, plan, blueprint and log;
+unrelated work excluded. Full frozen packet/hashes in owner. Caller read
+complete packet, reconstructed analytic and arithmetic contracts, unchanged
+exact replay exit0/empty stderr/identical receipt; docs94 and whitespace pass.
+No Lean changes or newly executed Lean checks. Finite fixtures do not prove
+stationary asymptotics or actual π words. Reviewer independently reconstructed
+paper arguments and inspected caller receipts without executing checks.
+
+Full initial return, typography normalized only:
+
+The read-only paper review is complete. The exact annulus expansion, its Omega_(B,W)(sqrt A) absolute cost, and the conditional primitive-shadow transfer are sound. The cost rules out the stated termwise triangle-bound strategy, not signed completion. Neither route supplies an initialized-source estimate or establishes V/M4.
+
+I independently recovered the decreasing-map Jacobian1-u/sqrt(T+u²) and the coefficient(2z/M)hatW(2zh/M) from periodizing the signed gap with its original denominator2z. On the closed h/A band, only j=-1 has a saddle on the cutoff. Its Fresnel factor is e(-1/8)sqrt(8/(At)), and Fourier inversion gives the uniform O_(B,W)(A^(-3/2)) remainder. The amplitude is bounded away from zero by the stated cosine bound. Thus Theta_B(A) frequencies each cost asymp_(B,W)A^(-1/2), unchanged by the unit source phase. The all-frequency replacement error is O(f_i) because sum_h |h||C_h|=O(A²) and M=16A². The signed second saddle returns phaseX/B, not a new source estimate.
+
+Defects
+
+None found in the scoped mathematical claims.
+
+Nonblocking improvements
+
+I1 — State the exact margins separately from the scale comparison. At docs/m4-shared-residuals.md:1382–1384, the root approximation at scale O(16^(-L)/q) gives a shadow with error O(1/q), but the big-O statement alone does not give the strict D/4 predicate at the same anchor. Replace “Equivalently” with “At the same scale,” and make the unrestricted converse explicit. For each fixed q, use V to hit the interval about1/q of radius16^(-L)/(8q) arbitrarily late, so that qt_(i+L)<1/8. Lifting by the integer part yields a primitive a and |qS_(i+L)-16^L a|<1/4. This is a documentation clarification within scope. It also makes clear that the converse does not supply prime-window-restricted anchors.
+
+I2 — Exercise equality in any future revision of the frozen checker. The current check.py rational endpoint fixtures straddle1/4 but never equal it, so replacing < by <= would pass those fixtures. Adding d=±1/4 for a primitive a, both expected false, would distinguish the predicates. Optional later fixture maintenance. No change or replay was performed.
+
+Open questions
+
+Q1 — What estimate uses the actual joint initialization? At docs/m4-shared-residuals.md:1376–1378, the first unsupported implication is from primitive odd phases and available marginal information to a positive signed detector average on arbitrarily late allowed windows. The existing denominator-preserving lattice at lines962ff gives a separating control. Choose an irrational alpha in the cutoff plateau whose hexadecimal digits are only2 and3, and round(16^i alpha)²+f_i on the lattice with numerator increments M rad(Q_i). The mesh is exponentially small, and rounding preserves the exact denominator, the dyadic residue, leading odd pole digits, and the full period of the complementary character. Yet for B=16,b=1, its detector is eventually zero. This is a paper control, not a model of the actual recurrence. Reopening the Fourier route requires a signed estimate using an exact source relation that the control loses, at a margin sufficient for the fixed-H consumer.
+
+Q2 — What places the actual numerator at a permitted anchor? At docs/m4-shared-residuals.md:1380–1384 and docs/proof-plan.md:1467–1473, the residue predicate is exactly the claimed inequality with3 not dividing a. The tail costs qt_(i+L)=O(1/q), and the order computation gives one full coset with mesh3/q in the permitted L shifts. Neither fact selects the initial numerator. The decisive missing evidence is an actual-source bound on the signed distance to one of the two centers for unbounded q, retaining the full reduced denominator and any physical-window restrictions. Without those extra restrictions, the criterion is V-equivalent. This blocks V, not acceptance of the route screen.
+
+I verified the exact four-file diff against its before-snapshots at baselinea907bf8f5b626902f42040d47fcde643e5d4851e, patch SHA-256110f72624eda808eb7f5f014438ad6fcbae0e8168247e7e1f699ce57943f4ed6. I read AGENTS.md, the replacement procedure, and both full guides. The guide hashes matched798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c and c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b. I read the full frozen report, checker and receipts, verified their hashes, and inspected the caller’s matching replay output and empty stderr. The replay exit and documentation checks are caller evidence. I ran no checker, build, Lean probe, usage query, or digit census. The finite fixtures do not verify the asymptotic or actual pi visitation.
+
+Caller dispositions: no defects. I1 implemented: scale comparison is not an
+exact predicate equivalence; strict converse has explicit1/8+1/8 margins
+and no prime-window conclusion. I2 implemented now in a NEW frozen checker
+extension, original preserved: added±1/4 equality cases,252 predicates with
+all other counts unchanged, caller exit0/empty stderr. Extension and receipt
+hashes in owner. Both focused-rechecked. Q1 remains open for V; its separating
+control was reconstructed and added explicitly, retaining exact denominator,
+dyadic class, leading prime units and full odd period while losing initialized
+forcing/higher data/sameπ period. Q2 remains open next arithmetic test, retaining
+complete movingD, permitted shifts and strict margins. No recommendation dropped.
+
+Full focused return, typography normalized only:
+
+Focused read-only recheck complete. I1 and I2 are resolved, and the Q1 separating control is sound. V/M4 remain open.
+
+Defects
+
+None found.
+
+Nonblocking improvements
+
+I1 resolved. The owner and plan distinguish the big-O shadowing scale from the strict predicate at the same anchor. In the unrestricted converse, the orbit interval contributes less than1/8 after rescaling, and qt_(i+L)<1/8 gives the strict1/4 bound. This does not provide prime-window anchors.
+
+I2 resolved. The original checker is unchanged. The extension adds only d=±1/4, where a primitive center gives4|residue-center|=D, so a nonstrict comparison would fail the fixture. The caller’s receipt reports252 predicates rather than180, with all other counts unchanged.
+
+I3 new. In docs/m4-shared-residuals.md:1378, specify that alpha has integer part3. The digit conditions alone bound only the fractional part. With that integer part,3+2/15<=alpha<=3+2/16+3/(16*15), strictly inside the cutoff plateau. This is a wording clarification, not a defect in the construction.
+
+Open questions
+
+Q1 remains open. The lattice control preserves Q_i, leading pole digits, and the dyadic phase because M divides M_0. The complementary character stays primitive, yet the chosen detector vanishes eventually. The control discards exact initialization and does not supply the missing signed estimate for the actual source.
+
+Q2 remains open. The strict predicate and its unrestricted converse are valid. No estimate places the actual numerator near either center for unbounded q with the required permitted shifts. No new open question arose.
+
+I compared the original and final four-file patches at baselinea907bf8f5b626902f42040d47fcde643e5d4851e, verified final patch SHA-256ee1c19870265ace19cb68ee1b1a0d2102a4d70c4637d7a875fce2026942d1920, and checked that the inserted text matched the worktree. The only diff-rendering discrepancy was an interchangeable blank context line in the plan. I applied the replacement procedure and both fully read guides, whose hashes were unchanged. I inspected the extension diff and matching receipt hashes and confirmed empty stderr. Replay exit status and documentation checks are caller evidence. I ran no checker, build, or probe.
+
+Caller disposition of new I3: implemented explicit integer part3 in the
+control and obtained final focused recheck. No new mathematical hypothesis.
+
+Full final return, typography normalized only:
+
+Final focused recheck complete. I3 is resolved. The control now explicitly chooses alpha with integer part3. The digit conditions then give3+2/15<=alpha<=3+2/16+3/(16*15), strictly inside the cutoff plateau.
+
+Defects: None found.
+
+Nonblocking improvements: I1 and I2 remain resolved. I3, the missing integer-part specification, is implemented. No new items.
+
+Open questions: Q1, a signed estimate for the actual initialized source, and Q2, actual numerator placement with the full denominator and permitted shifts, both remain open. No V/M4 acceptance.
+
+At baselinea907bf8f5b626902f42040d47fcde643e5d4851e, I verified v2 patch SHA-2568a2dd4db9387541c9155993e673a24a9b99ed1656ba1fd497cdc92410a1cbaeb and confirmed that the I3 wording is the only change from the previously reviewed patch and matches the worktree. The replacement procedure and both fully read guides carried forward at unchanged hashes. Documentation and diff checks are caller evidence. I ran no checker, build, or probe.
+
+Cycle summary: no defects, three improvements implemented/rechecked, two
+mathematical questions retained. The optional boundary maintenance was done
+within scope. No signed source estimate, target hit or V/M4 acceptance.

@@ -1457,6 +1457,24 @@ Fourier coefficients or completion costs and identify an independently
 estimable initialized-source term; reject the route if it merely reproduces
 the old lacunary root moments.
 
+The [exact annulus/completion screen](m4-shared-residuals.md#exact-signed-annulus-completion-cost-and-primitive-shadows)
+passed independent paper review and focused rechecks. An alias-free dyadic expansion of the
+original signed kernel has Ω_(B,W)(sqrt(16^i)) absolute cost after its inner
+quadratic cancellation; a signed joint estimate remains missing. The full
+odd complementary character has period Q_i. All-h replacement of the small
+quadratic tail costs O(f_i), so neither extra precision nor termwise bounds
+produce a word. Suspend bare Poisson and this triangle-inequality consumer.
+Next exact arithmetic test: q=3^r→∞, L=q/3, i≥q, S_(i+L)=N/D reduced;
+can qN modulo3·16^L D lie within strictD/4 of16^L D or2·16^L D cofinally?
+This primitive-shadow predicate would give a full permitted mesh3/q and
+arbitrarily late interior visits, but its actual placement is unproved.
+The scale O(16^(−L)/q) alone does not give the strict predicate. The explicit
+unrestricted converse uses an orbit interval of radius16^(−L)/(8q) and tail
+q t_(i+L)<1/8; it supplies no prime-window anchors. Absent extra physical
+restrictions the predicate is qualitatively equivalent to V.
+Charge the complete moving denominator and complement; reductions to only
+3 or16^L and generic rational-spacing bounds do not supply the condition.
+
 ## 6. Assemble the proof of the original conjecture
 
 Once Step 5 succeeds, use Step 4 to obtain visits of the actual pi orbit.

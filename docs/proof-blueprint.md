@@ -194,3 +194,11 @@ word-sensitive FULL-match upper at the critical logarithmic length, with no
 actual initialized match lower. The quadratic forcing cancels; rounded
 comparison identities cannot supply that lower. No new Lean declaration or
 V/M4 acceptance.
+
+
+The [exact signed-annulus screen](m4-shared-residuals.md#exact-signed-annulus-completion-cost-and-primitive-shadows)
+passed independent paper review and focused rechecks. Alias-free completion retains the
+full odd character and an exponentially growing absolute cost. No signed
+joint source estimate or detector lower is proved. The next primitive-shadow
+numerator predicate is sufficient with its stated margins and shifts, but
+actual placement remains open; no new Lean declaration or V/M4 acceptance.
