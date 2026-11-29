@@ -2,6 +2,45 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Reviewed initialized17 coherence checkpoint — 2026-11-29, 08:53 UTC
+
+Actual17-coherence paper cycle passed separate Sol/Medium review and focused
+rechecks. Baselined429fa51fc0e918a16dc8b911dddea93b40640a1, initial
+83c7f88d3e058ef7091cece0c1897729c16ebbd7d1d242b3391e5a81f8c01ad1;
+focusedfa627144bc3f3c365db6b5d2632a262dd8e2d882b9a712da9d6cd671166d8497;
+final18b91c08b232575e85e40d04c7cfef01ead2d95c0d2e8d0aef4ad4f07e9d289c,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-higher17-integration-lz9jpby5/`.
+Reviewercoherent17_phase_mixed_review readbothfullguides/fullfrozenpacket.
+Nodefects; I1actuallimsuplower/modeloptimality, I2literalnext-digitdifference,
+I3initializedmixedmodelvsπorbit allimplemented/rechecked. Q1actualcoherent
+modelcoverageandQ2actualsignedcomplementaryplacementremainopen. Fullreturns/
+dispositionsinreview. Earlierunrun208mod289I1nowproved/tested/separatelyreviewed.
+
+First-poleKν obeyssharp17dilationcongruence andcoherentcanonicaldigits.
+AtE_n least17power≥16^(3^n), primitiveliftsobeyB_(n+h)+3^hB_n≥E_n.
+Badscalesbelowanyfixedsubexponentialthresholdhavedensityzero; actuallimsup
+lower1/3isoptimalundercoherencealone, notanidentifiedactualexponent.
+Syntheticunitscanmatchafiniteactualjetandsharpdifferencebutstillhavecofinal
+sparsesmallscales. Aseparatesingle-scalemodelwithlargeB≥E/6andanyfixedjet
+misses(1/2,3/4)throughallLshifts; itdoesnotretainfullacross-scalecoherence.
+Noinferencefromomissionbyinitialized-kmodelstomanysmallB_n,andnoactual
+signedplacementwithotherprimes/allforwardkicks. V/M4remainincomplete.
+
+Frozen `/tmp/pi-higher17-uMWPA3/`, fullhashes/finitecounts/limitsinowner.
+Parentfull-read/reconstructionandunchangedreplayexit0/emptystderr/identical.
+Rootextension `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-largeB-counter-ls5fjo9b/`
+addsnext-digitdisagreementand4countermodelscales/allshiftsbound; exit0/empty,
+originalcountlinesunchanged. NonewLean/sourceidentification/actualπdigitcensus.
+Docs94/whitespacepass. Currentauthor/reviewerfinished; noactiveworkers.
+
+Fresh08:50:18.925523Z73%, sameaccountcee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z, nonstale/schema1/exit0, credits31793.4978140000 unchanged.
+Additional25baseline96% at2026-11-28T23:45:37.194261Z:23used2unused;
+original60baseline100% at2026-11-28T21:35:38.146768Z:27used33unused.
+Guard72%stopsnewresearch, ceiling71%reservedfinalization. Continuewithin
+allowance; preserveunrelatedprompt/config/pendingFrobenius. Publicationafter
+checks; verifyvolatileHEAD/remote beforeresuming.
+
 ## Reviewed sourced phase checkpoint — 2026-11-29, 08:39 UTC
 
 Mixed-modulus interval/source result passed separate Sol/Medium review.

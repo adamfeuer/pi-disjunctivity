@@ -9176,3 +9176,22 @@ question is higher-stratum control of actual balancedqk_i moduloE_i; even
 excluding that particular bounded-numerator model would not proveV. Fresh
 08:34:44Z73%,23additionalpointsused2unused, original27used33unused, sameaccount/
 reset/credits; guard72/ceiling71. No additional scope authorization inferred.
+
+
+### 2026-11-29 — Coherent17 numerator and cross-scale primitive separation
+
+[Owner](m4-shared-residuals.md#coherent-initialized-17-primary-residues-and-separation-of-small-primitive-numerators).
+Paper packet passed independent review and focused rechecks. Actual17-dilation proves the sharp
+normalized difference and secondunit208mod289; growing canonical residues
+are consistent. Primitive tags prevent consecutive small numerator models:
+B_(n+h)+3^hB_n≥E_n. Bad scales below any prescribed subexponential threshold
+have densityzero. Synthetic sharpness and cofinal-small models retain a
+prescribed finite actual jet and the normalized difference congruence, while
+replacing the initialized BBP row formula. No inference from an
+omitted word to smallB_n is justified; the actual signed complement and future
+kicks also remain. Parent full-read/reconstruction and unchanged replay
+exit0/empty stderr/identical, full hashes/counts/limits in owner. No actual
+πdigitcensus, newsource, assumed Diophantine exponent or Lean change; V/M4open.
+Earlier reviewI1's second-digit suggestion is addressed in this separate
+cycle, with its independent review now complete. Fresh08:44:19Z73%,23additionalpointsused2unused,
+original27used33unused, sameaccount/reset/credits; guard72/ceiling71.

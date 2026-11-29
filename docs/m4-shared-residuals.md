@@ -1861,3 +1861,74 @@ Cor2.12 is an unweighted interval estimate at fixedg16, not prime-weighted
 Theorem1.1 or a mixed-modulus theorem without the stated bridge. Source
 contract/application audit only; full proof not audited or ported to Lean.
 Separate independent paper/source review completed. No new Lean declaration or V/M4 acceptance.
+
+
+## Coherent initialized 17-primary residues and separation of small primitive numerators
+
+Paper result at d429fa51fc0e918a16dc8b911dddea93b40640a1. On the actual first-pole family, all canonical 17-primary numerators are truncations of one 17-adic unit. At word scales L_n=3^n this excludes a subexponential primitive numerator on a density-one set of scales, for each prescribed subexponential threshold. It does not establish a word hit.
+
+### Exact recurrence on first-pole anchors
+
+Let E=17^ν, ν≥1, i=(E−1)/8, and use the actual S_i=Σ_(j=0)^i 16^(i−j)Σ_r c_r/(8j+r), with (r,c_r)=(1,4),(4,−2),(5,−1),(6,−1). This gives S_0=47/15. Write K_ν=E S_i. The reviewed all-anchor denominator theorem gives the full 17-part E and the canonical k_ν=K_ν mod E. Congruences of these rationals are in the localization at 17.
+
+At the next pole i′=17i+2, consider the new terms whose denominators are multiples of 17. Division by 17 gives exactly the old denominators d≤E: residues r mod 8 are preserved and the cutoff divides down to floor((17E+5)/17)=E. Conversely d=8j+r maps to 17d in row j′=17j+2r. Only d=E+3,E+4,E+5 from the old last row are unpaired. Every new denominator prime to 17 has normalized numerator divisible by 17E, hence disappears modulo 17E.
+
+After normalizing by 17E in the new sum, the paired weight ratio is 16^(2(E−d)). For d=E it is 1. Otherwise e=v₁₇(d) gives 17^e|E−d, so (16²)^(E−d)≡1 mod 17^(e+1) by the binomial theorem or LTE at 16²=1+15·17. The factor E/d has valuation ν−e, giving congruent normalized terms modulo 17E. The three unpaired old terms total E[−2/(E+3)−1/(E+4)−1/(E+5)]≡2E mod 17E, using inverses 6,13,7 mod 17. Subtracting gives
+
+    K_(ν+1) − K_ν ≡ −2·17^ν mod 17^(ν+1).
+
+In particular v₁₇(K_(ν+1)−K_ν)=ν, and k_(ν+1)≡k_ν mod 17^ν. The unique inverse-limit unit K∞ has K∞≡K_ν−2·17^ν mod 17^(ν+1). Direct rational evaluation at i=2 gives K₁≡242 mod 289, hence K₂≡208 mod 289, and so k_ν≡208 mod 289 for every ν≥2. These are source-specific conclusions. No identification of K∞ as an algebraic value, logarithm, or value of known irrationality measure is used.
+
+### Quantitative obstruction for primitive balanced lifts
+
+At n≥0 put L_n=3^n, q_n=3L_n, E_n=17^(ν_n) the least 17-power ≥16^(L_n), and take the actual i_n=(E_n−1)/8. Define
+
+    B_n=min{|c| : c∈ℤ, c≡q_n k_(ν_n) mod E_n, 3∤c}.
+
+The congruence class has primitive representatives because 3∤E_n. These are exactly c=q_n k_(ν_n)+aE_n with 3∤a, as required for the mixed model. For h≥1 any two such representatives c_n,c_(n+h) satisfy E_n|c_(n+h)−3^h c_n by coherence and q_(n+h)=3^h q_n. This difference is nonzero modulo 3. Its absolute value is at least E_n. Minimizers therefore obey
+
+    B_(n+h)+3^h B_n ≥ E_n.
+
+For deterministic T_n≥1 with log T_n=o(L_n), the scales with B_n≤T_n have gaps tending to infinity if infinite: for each fixed H, uniformly for 1≤h≤H, T_(n+h)+3^h T_n<16^(L_n) eventually. Thus their upper natural density is zero. With h=1 the pair inequality forces B_n≥E_n/4 or B_(n+1)≥E_n/4, so limsup_n log B_n/(L_n log 16)≥1/3. These are lower bounds for primitive lifts only. A least unrestricted residue may be divisible by 3. The formerly available freely chosen bounded primitive counterphase cannot persist on consecutive large scales for this actual family.
+
+### Limits of the inference
+
+The exponent 1/3 is optimal under coherence alone. To match any prescribed finite actual unit jet modulo17^s while making the constructed unit literally different from the actual K∞, choose a lift u′ modulo17^(s+1) agreeing with that jet and disagreeing with the actual next digit. Start at n₀ with17^(s+1)|E_(n₀), and choose positive c_(n₀) congruent to q_(n₀)u′ modulo17^(s+1) and prime to3. Adding that modulus if needed gives the primitive tag; the unit jet ensures17∤c_(n₀). Recursively set c_(n+1)=3c_n+E_n. All representatives remain primitive 17-units, and c_n/q_n specify a compatible system modulo E_n. Its limit K* is a 17-adic unit. As E_(n+1)/E_n→∞, c_n/E_n→0 (the recursion for this ratio is (3c_n/E_n+1)E_n/E_(n+1), eventually a contraction tending to zero); consequently c_(n+1)/E_n→1. Eventually c_n<E_n/2 gives B_n=c_n for this model. Since 16^(L_n)≤E_n<17·16^(L_n), the normalized logarithms tend to 1/3.
+
+Small primitive lifts can also recur on a cofinal sparse subsequence for a changed unit. Use the same initial choice c and n₀. Given n_j, take n_(j+1)=n_j+ord_(E_(n_j))(3). Then q_(n_(j+1))≡q_(n_j) mod E_(n_j), so c/q_(n_j) modulo E_(n_j) defines a compatible unit K*. The fixed c is admissible at every selected scale. The phase c/(q_n E_n) stays within c/(16q_n) of zero throughout 0≤j<L_n after multiplication by 16^j on these scales. Both countermodels change the initialized BBP source. If the sharp normalized-rational recurrence is imposed too, use artificial rational values Ṽ_ν=(K* mod 17^(ν+1))+2·17^ν, taking least nonnegative residues. They have canonical truncations K* mod 17^ν and successive differences −2·17^ν modulo 17^(ν+1), without satisfying the BBP row formula.
+
+A single-scale large primitive numerator also need not give covering, even with any prescribed finite actual jet u moduloR=17^s. For E≥16^L with17^s|E choose an integer c within2R+1 of qE/5, with c≡qu modR and3∤c; rounding to the residue class and adding one R if needed gives this choice. Put k≡c q^(-1) modE canonically and a=(c−qk)/E. Then3∤a and k≡u modR. Since5∤q, every absolute lift of c moduloE is at least E/5−O(R), so B≥E/6 eventually. Yet all model points stay within(2R+1)/(16q) of1/5, because multiplication by16 fixes1/5 modulo1. They eventually miss(1/2,3/4) for the ENTIRE permitted L-shift block. These single-scale countermodels impose the finite jet but not the full across-scale coherence or initialized BBP drive. They refute a covering implication from B growth and fixed jets alone, not a source-specific implication using all the actual structure.
+
+Omission of a fixed target by a family of mixed models carrying the initialized k_n at all relevant scales has not been shown to force small primitive numerators B_n. This is the first unsupported implication in using the new bound to infer coverage. Even a covering theorem would require actual signed complementary placement at suitable arbitrarily large anchors: with C_i=S_i−k_ν/E_n and J_i=Σ_(h=1)^L16^(−h)A(i+h), the earlier sufficient condition is |q(C_i+J_i)−a|<1/(4·16^L), 3∤a. It retains all other prime components, all forward kicks and every permitted shift 0≤j<L. Its previously proved uniform covering range in log E is smaller than this exponential family. No actual complementary hit or model interval hit was obtained here. Actual recurrence indices remain i+j+1 for orbit indices i+j. V and M4 remain open.
+
+The companion checker uses three direct exact rational prefixes, modular row sums at four adjacent pole pairs, and six scales of the synthetic sharpness construction. Finite arithmetic only; no digit census, new Lean declaration, inferred closed form, or Diophantine exponent. A next question is whether one can control rational approximations to the actual shifted phases associated with other omitted-word configurations, beyond proximity to zero measured by B_n.
+
+### Caller reconstruction and frozen evidence
+
+Frozen `/tmp/pi-higher17-uMWPA3/`: reported96cfc72fc73565576a787447edd90c4ea7394d078f0683c32643eb914e9f3c;
+checker28aa2ad29389baa28f5fd98ab1d1f8320d6f3f73367fbe73f8194f8592b766d7;
+receipt1463ee97f2c1e79c4601f6008e5b813fa8a78831954250535c45a31b3da1e200;
+SHA256SUMS81df62ac8fcac3835ce178392bf0c9ecab70751445da652ff6635dc27032f641.
+Parent read the entire report/checker and reconstructed exact17-dilation,
+last companions/sharp valuation, inverse-limit consistency, primitive-tag
+separation, density-zero bad scales, sharp exponent and sparse cofinal-small
+changed-unit model. Unchanged replay exit0, empty stderr, byte-identical
+receipt, saved under
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-higher17-integration-lz9jpby5/`.
+Three direct rational prefixes, four adjacent modular pairs and six synthetic
+scales/15 pairs do not prove asymptotic separation or any word occurrence.
+No actual π digit census, source identification ofK∞ or Lean declaration.
+Separate independent review and focused rechecks completed. Earlier sourced-phase reviewI1's unrun
+208mod289 suggestion is proved/tested in this distinct cycle, with
+this cycle's independent review completed, without changing its earlier disposition.
+
+Parent frozen fixture extension
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-largeB-counter-ls5fjo9b/`:
+checker9a56e3f2455677e7691628f94d9b7d0a2b038d921eee7cbad799a2b2e6e4aed1;
+receiptf267f9d4edb67ae93fa3b8d74fd52c8afddb5f8a595306484f79e208176bedc2.
+Caller exit0/empty stderr, every original receipt line unchanged. Adds exact
+next-digit disagreement for the existing sharpness model (actualthirdjet786
+mod4913) and4 large-B, finite-jet fixed-point countermodels with every shift
+bounded by an exact integer inequality. No actual π digits or target hits.
+The original frozen packet remains unchanged; asymptotic construction is paper
+mathematics that passed this cycle's focused independent recheck.

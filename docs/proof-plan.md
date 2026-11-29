@@ -1622,3 +1622,16 @@ H=L²16^L clocks. A model matching the actual first-pole unit can still avoid
 the target at exponential conductor. Actual signed placement of the retained
 complement, other primes and all forward kicks remains open. V/M4 remain
 incomplete; no source proof audit, Lean port or actual π-word occurrence.
+
+
+The [coherent initialized17 residues](m4-shared-residuals.md#coherent-initialized-17-primary-residues-and-separation-of-small-primitive-numerators)
+passed independent paper review and focused rechecks. Exact17-dilation gives sharp difference
+K_(ν+1)−K_ν≡−2·17^ν mod17^(ν+1) and the second unit208mod289. Canonical
+numerators are coherent across all pole scales. At exponential word scales,
+primitive balanced lifts obeyB_(n+h)+3^hB_n≥E_n, excluding subexponential
+small numerators on a density-one set and giving a limsup lower bound of1/3,
+optimal under coherence alone.
+Changed coherent units show sparse cofinal-small scales can still occur,
+even matching any fixed actual jet and the sharp normalized difference law.
+No omission-to-small-numerator implication or actual complementary hit is
+proved. V/M4 remain incomplete; no Lean change or new source identification.

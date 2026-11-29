@@ -8999,3 +8999,96 @@ No substantive repair was needed, hence no focused code/math recheck.
 Whole cycle: no defects, one reasoned deferred follow-up, one open actual
 placement question. Source-contract/application review is not full source
 proof audit, kernel verification or a measured reviewer-quality gain.
+
+
+## Actual17 coherence and primitive separation — 2026-11-29 UTC
+
+Fresh GPT-6.2 Sol/Medium reviewer `/root/coherent17_phase_mixed_review` read
+both full guides at hashes798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c
+andc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b,
+under the replacement procedure. Baseline d429fa51fc0e918a16dc8b911dddea93b40640a1;
+initialfourfilepatch83c7f88d3e058ef7091cece0c1897729c16ebbd7d1d242b3391e5a81f8c01ad1;
+focusedfa627144bc3f3c365db6b5d2632a262dd8e2d882b9a712da9d6cd671166d8497;
+final18b91c08b232575e85e40d04c7cfef01ead2d95c0d2e8d0aef4ad4f07e9d289c,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-higher17-integration-lz9jpby5/`.
+Unrelated work excluded. Parent full-read/reconstruction/unchanged replay
+exit0/empty stderr/identical, fixture extension all earlier lines unchanged.
+Hashes/finite counts/limits in owner. Docs94/whitespace pass. NoLean change.
+
+Full initial return, typography normalized only:
+
+Verdict. The four-file patch supports the stated paper result. For the initialized first-pole BBP family, the normalized17-primary residues are coherent, the successive difference has exact valuationν, and the second truncation is208mod289. At the stated word clocks this excludes small primitive numerators on a density-one set for each fixed subexponential threshold. The1/3 limsup lower bound is optimal under coherence, but the actual BBP limsup is not identified. Neither model coverage nor actual visitation follows.
+
+Defects
+
+None found in the scoped mathematical argument or its separation from M4 acceptance.
+
+I independently reconstructed the denominator pairing d→17d, including its endpoint d=E and the three old unpaired terms. The paired weight exponent changes by2(E−d), whose divisibility gives the needed extra17-power after multiplication by E/d. The unpaired terms contribute+2E mod17E in the old sum, giving the negative sign in the difference. A hand check at i=2 gave K₁≡4+17(2−7+2)=242mod289, hence K₂≡208mod289. The later canonical residues stabilize each fixed truncation, so the inverse-limit unit and its sharp congruence follow without assigning that unit a source closed form.
+
+For the primitive bound, the minimum is over all integer lifts with3∤c, not the least unrestricted residue. For every n≥0 and h≥1,E_n|E_(n+h) and q_(n+h)=3^h q_n. The difference of the two selected lifts after scaling is a nonzero multiple of E_n because it is nonzero mod3. The density argument correctly fixes the threshold sequence, then fixes a finite gap bound H and uses L_(n+h)≤3^H L_n. The adjacent-scale bound gives exponent1/3 even if the large member of the pair is always the later one. In the sharpness model,c_n/E_n→0 and c_(n+1)/E_n→1, so the eventual minimum is exactly c_n. In the sparse model the multiplicative order gives compatible truncations on unbounded moduli, and the fixed lift stays near zero throughout the full shift window. The artificial integer lifts retain the sharp difference law but do not retain the BBP row formula.
+
+Nonblocking improvements
+
+I1 — Qualify sharpness in the summaries. docs/proof-plan.md:1631–1634 and docs/proof-blueprint.md:271–274 say “giving sharp limsup exponent1/3.” The owner at docs/m4-shared-residuals.md:1892–1898 proves a lower bound for the actual source and equality in an altered coherent model. Say “a limsup lower bound of1/3, optimal under coherence alone.” Likewise, at docs/research-log.md:9212–9213, name the preserved finite jet and normalized difference congruence rather than “exact losses of the initialized forcing.” The smallest check is textual comparison with the owner. No mathematical change is needed.
+
+I2 — Make “changed unit” literal if intended. docs/m4-shared-residuals.md:1896–1898 constructs models without the actual row formula. Those constructions do not need a proof that the resulting limit differs from the actual K∞. If “changed unit” is intended to assert literal inequality, choose n₀ with17^(s+1)|E_(n₀) and choose the initial lift to agree through17^s but disagree at the next digit. The smallest check is that the initial congruence, primitivity, and compatibility still hold. This is an unrun clarification, not a gap in the countermodel.
+
+Open questions
+
+Q1 — Omission to small numerator. docs/m4-shared-residuals.md:1900–1902 correctly identifies this as the first unsupported implication. As a discriminating model test, choose a primitive c near qE/15, respecting a prescribed finite jet. The phase then shadows the fixed point1/15 of multiplication by16 over allL shifts, but dist(q/15,ℤ)≥1/5 makes the least primitive lift large. This is a paper test proposal for the modeled implication, not evidence about the actual unit. A usable actual implication would need more source information than B_n alone.
+
+Q2 — Signed placement still has to occur at eligible arbitrarily late anchors. docs/m4-shared-residuals.md:1821–1827,1900 keeps the other prime components and allL forward kicks. The smallest exact placement test remains |qEP−zMD|<ED/4 for the actual reduced S_(i+L)=P/D, withz≡qk modE and3∤z. A finite hit would calibrate that test, not establish cofinality. If a later coverage result holds only on density-one scales, placement must be shown on compatible scales. The consumer still needs every eligible interval and every late threshold, with recurrence indexi+j+1. V and M4 remain open.
+
+Coverage and evidence limits
+
+I read AGENTS.md, the replacement and disposition procedure, both guides in full, the exact patch, the frozen report and checker, and the relevant prior placement and Lean consumer statements. Verified baselined429fa51fc0e918a16dc8b911dddea93b40640a1, scopeSHA-25683c7f88d3e058ef7091cece0c1897729c16ebbd7d1d242b3391e5a81f8c01ad1, Lean guide798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c, strategy guidec4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b, and the frozen file hashes. The saved caller replay is byte-identical to the receipt and its stderr file is empty. Exit zero and docs validation are caller evidence. The three rational prefixes, four adjacent modular pairs, and six synthetic scales with15 pairs are finite arithmetic checks. I ran no checker, build, Lean probe, or digit census and made no edits.
+
+Caller initial dispositions: I1 summaries qualify actual lower vs model
+optimality; I2 next-digit disagreement made literal and checked on fixture.
+Q1 single-scale model test executed with fixedpoint1/5 instead of1/15,
+preserving the finite jet and large primitive numerator, but not full across-
+scale/source coherence. Q1 actual global bridge and Q2 signed placement remain
+open. Focused review obtained for new model proof and all changes.
+
+Full focused return, typography normalized only:
+
+Focused verdict. The new single-scale countermodel is sound. It shows that a large primitive numerator and any fixed finite actual jet do not by themselves give coverage. It does not impose the actual across-scale coherence or the BBP row formula.
+
+Defects
+
+None found. Rounding within the progressionc≡qu modR, then addingR if3|c, gives the advertised error bound and primitive tag. Since5∤q, the centerqE/5 is at leastE/5 fromEℤ, so even the unrestricted minimum is at leastE/5−(2R+1), henceE/6 eventually. On the circle,16^j/5≡1/5mod1, and the error over every0≤j<L is at most(2R+1)/(16q). Thus the entire block misses(1/2,3/4) for all sufficiently large scales in the construction.
+
+Nonblocking improvements
+
+I1 — Mathematical distinction verified. The plan,blueprint,andlog now distinguish the actual limsup lower bound from optimality under coherence alone. The plan and blueprint still need “and giving a limsup lower bound” to avoid grammatically suggesting that the lower bound is excluded. A textual check suffices.
+
+I2 — Verified implemented. Choosingu′ with a different next digit, starting with17^(s+1)|E_(n₀), and arranging the primitive tag by adding a multiple of17^(s+1) preserves both models and forces literal inequality of their limit units with the actual one. The fixture’s synthetic initial residue is3676mod4913 by hand, distinct from the supplied actual786mod4913.
+
+I3 — Name the orbit at the open bridge. In docs/m4-shared-residuals.md under “Limits of the inference,” “an omitted word in the actual orbit” can be read as an omission byπ itself. If the intended next bridge is model coverage, say “an omitted word in the mixed model using the actual initialized numerators.” Signed placement transfers coverage toπ only afterward.
+
+Open questions
+
+Q1 remains open for the actual coherent family. The new paragraph resolves the single-scale model test only. An omission-to-small-numerator implication using the actual across-scale coherence and initialized BBP coefficients is still missing.
+Q2 remains open. No actual signed complementary placement at suitable arbitrarily late anchors was shown. The condition still retains all forward kicks and thei+j+1 recurrence index. V and M4 remain open.
+
+I verified focused patchSHA-256fa627144bc3f3c365db6b5d2632a262dd8e2d882b9a712da9d6cd671166d8497 and the two extension hashes, read the checker and receipt, and checked the new argument by hand under the same two guides. Exit zero is caller evidence. The four new fixtures bound all shifts through the maximum-shift inequality, with noπdigitcensus or actual hit. I ran no checker, build, or probe and made no edits.
+
+Caller focused dispositions: residual I1 grammar fixed, new I3 names the
+initialized-k mixed model before the later signed transfer. I2 remains
+implemented. Final textual recheck requested; no new mathematical premise.
+Earlier sourced-phase reviewI1's208mod289 proposal now proved/tested and
+independently reviewed in this separate cycle. Noactualhit orV/M4acceptance.
+
+Full final return, typography normalized only:
+
+Final recheck passed. I verified final patchSHA-25618b91c08b232575e85e40d04c7cfef01ead2d95c0d2e8d0aef4ad4f07e9d289c and confirmed that only the three stated wording changes differ from the focused patch.
+
+Defects: None found.
+Improvements: I1,I2,andI3 are resolved. The summaries correctly state a limsup lower bound optimal under coherence alone. The altered units differ at the next digit. The owner now identifies the omission as a property of the mixed models carrying the initialized numerators.
+Open questions: Q1 remains open for the actual coherent family. Q2 remains open for signed placement at arbitrarily late eligible anchors. Neither model coverage nor V/M4 is established.
+
+This was a read-only textual recheck under both previously verified guides. I ran no checker, build, or probe.
+
+Whole cycle: no defects; three improvements implemented/rechecked; a model
+question tested negatively at single scales, with actual coherent coverage
+and signed placement still open. No kernel theorem or V/M4acceptance.
