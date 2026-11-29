@@ -20,6 +20,8 @@ public import PiDisjunctivity.BBP.Tail
 public import PiDisjunctivity.BBP.TailAsymptotics
 public import PiDisjunctivity.BBP.ShiftedTailMoments
 public import PiDisjunctivity.BBP.ShiftedTailExpansion
+public import PiDisjunctivity.BBP.ShiftedTailSigns
+public import PiDisjunctivity.BBP.ShiftedTailShadow
 public import PiDisjunctivity.BBP.DyadicTailShadow
 public import PiDisjunctivity.BBP.RationalPrefix
 public import PiDisjunctivity.BBP.RationalEntry

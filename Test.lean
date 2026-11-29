@@ -2543,3 +2543,111 @@ example (K N D : ℕ) (hN : 0 < N) (hD : 2 * D ≤ N) :
 #print axioms PiDisjunctivity.BBPAsymptotics.shiftedTail_remainder_scaled_bound
 
 end ShiftedTailExpansionAudit
+
+
+namespace ShiftedTailSignsAudit
+open PiDisjunctivity PiDisjunctivity.BBPAsymptotics
+
+example : ∀ (K N r : ℕ), 0 < K → Even K → 0 < N →
+    shiftedTailRemainderTerm K N 1 r < 0 := @shiftedTailRemainderTerm_one_lt_zero
+
+example : ∀ (K N : ℕ), 0 < K → Even K → 0 < N →
+    shiftedTailRemainder K N 1 < 0 := @shiftedTailRemainder_one_lt_zero
+
+example : ∀ (K N D : ℕ), 2 ≤ K → K + 5 ≤ D → 2 * D ≤ N →
+    1 / (8 * (N : ℝ)) ^ (K + 1) ≤ shiftedTailRemainder K N D :=
+  @shiftedTailRemainder_lower
+
+-- Minimal negative order and anchor include the equality endpoint D=N.
+example : shiftedTailRemainderTerm 2 1 1 0 < 0 :=
+  shiftedTailRemainderTerm_one_lt_zero 2 1 0 (by decide) (by decide) (by decide)
+example : shiftedTailRemainder 2 1 1 < 0 :=
+  shiftedTailRemainder_one_lt_zero 2 1 (by decide) (by decide) (by decide)
+
+-- Both shift and half-anchor premises are equalities; odd order is also allowed.
+example : 1 / (8 * (14 : ℝ)) ^ 3 ≤ shiftedTailRemainder 2 14 7 :=
+  shiftedTailRemainder_lower 2 14 7 (by decide) (by decide) (by decide)
+example : 1 / (8 * (16 : ℝ)) ^ 4 ≤ shiftedTailRemainder 3 16 8 :=
+  shiftedTailRemainder_lower 3 16 8 (by decide) (by decide) (by decide)
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedTailRemainderTerm_one_lt_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedTailRemainderTerm_one_lt_zero
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedTailRemainder_one_lt_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedTailRemainder_one_lt_zero
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedTailRemainder_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedTailRemainder_lower
+
+end ShiftedTailSignsAudit
+
+namespace ShiftedTailShadowAudit
+open PiDisjunctivity PiDisjunctivity.BBPAsymptotics
+
+example : ∀ (s K D E : ℕ), (s + 3) * K ≤ 4 * E →
+    ∃ z : ℤ, (16 : ℝ) ^ E * shiftedTailCorrection K (2 ^ s) D = (z : ℝ) :=
+  @shiftedTailCorrection_dyadic_integer
+
+example : ∀ (s h v : ℕ), 512 ≤ s →
+    h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊ → v ≤ s / 16 →
+    |(16 : ℝ) ^ (h * (s + 3) + v + 1) * shiftedTailRemainder (4 * h) (2 ^ s) 1| ≤
+        (2 : ℝ) ^ (-(s : ℝ) / 8) ∧
+    |(16 : ℝ) ^ (h * (s + 3) + v + (s / 2 + 2)) *
+        shiftedTailRemainder (4 * h + 2) (2 ^ s) (s / 2 + 2)| ≤
+        (2 : ℝ) ^ (-(s : ℝ) / 4) := @shifted_endpoint_absolute_bounds
+
+example : ∀ (s h v : ℕ), 512 ≤ s → 1 ≤ h →
+    h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊ → v ≤ s / 16 →
+    ∃ (z₁ z₂ : ℤ) (ε₁ ε₂ : ℝ),
+      (16 : ℝ) ^ (h * (s + 3) + v + 1) * bbpTail (2 ^ s - 1) = (z₁ : ℝ) - ε₁ ∧
+      0 < ε₁ ∧ ε₁ ≤ (2 : ℝ) ^ (-(s : ℝ) / 8) ∧
+      (16 : ℝ) ^ (h * (s + 3) + v + (s / 2 + 2)) * bbpTail (2 ^ s - (s / 2 + 2)) =
+        (z₂ : ℝ) + ε₂ ∧ 0 < ε₂ ∧ ε₂ ≤ (2 : ℝ) ^ (-(s : ℝ) / 4) :=
+  @shifted_dyadic_endpoint_shadow
+
+-- Exact clearing boundary with the first shift-dependent correction retained.
+example : ∃ z : ℤ, (16 : ℝ) ^ 3 * shiftedTailCorrection 3 (2 ^ 1) 1 = (z : ℝ) :=
+  shiftedTailCorrection_dyadic_integer 1 3 1 3 (by decide)
+
+-- An odd dyadic exponent and maximal v consume the same endpoint theorem.
+example : ∃ (z₁ z₂ : ℤ) (ε₁ ε₂ : ℝ),
+    (16 : ℝ) ^ (1 * (513 + 3) + 32 + 1) * bbpTail (2 ^ 513 - 1) = (z₁ : ℝ) - ε₁ ∧
+    0 < ε₁ ∧ ε₁ ≤ (2 : ℝ) ^ (-(513 : ℝ) / 8) ∧
+    (16 : ℝ) ^ (1 * (513 + 3) + 32 + (513 / 2 + 2)) *
+        bbpTail (2 ^ 513 - (513 / 2 + 2)) = (z₂ : ℝ) + ε₂ ∧
+    0 < ε₂ ∧ ε₂ ≤ (2 : ℝ) ^ (-(513 : ℝ) / 4) :=
+  shifted_dyadic_endpoint_shadow 513 1 32 (by decide) (by decide)
+    (dyadic_shadow_h_one_admissible 513 (by decide)) (by decide)
+
+-- The complete endpoint consumer also exercises that odd-parity equality.
+example : ∃ (z₁ z₂ : ℤ) (ε₁ ε₂ : ℝ),
+    (16 : ℝ) ^ (1 * (513 + 3) + 0 + 1) * bbpTail (2 ^ 513 - 1) = (z₁ : ℝ) - ε₁ ∧
+    0 < ε₁ ∧ ε₁ ≤ (2 : ℝ) ^ (-(513 : ℝ) / 8) ∧
+    (16 : ℝ) ^ (1 * (513 + 3) + 0 + (513 / 2 + 2)) *
+        bbpTail (2 ^ 513 - (513 / 2 + 2)) = (z₂ : ℝ) + ε₂ ∧
+    0 < ε₂ ∧ ε₂ ≤ (2 : ℝ) ^ (-(513 : ℝ) / 4) :=
+  shifted_dyadic_endpoint_shadow 513 1 0 (by decide) (by decide)
+    (dyadic_shadow_h_one_admissible 513 (by decide)) (by decide)
+
+-- Odd s and v=0 make the large endpoint's clearing inequality exactly equal.
+example : ∃ z : ℤ, (16 : ℝ) ^ (1 * (513 + 3) + (513 / 2 + 2)) *
+    shiftedTailCorrection (4 * 1 + 2) (2 ^ 513) (513 / 2 + 2) = (z : ℝ) :=
+  shiftedTailCorrection_dyadic_integer 513 (4 * 1 + 2) (513 / 2 + 2)
+    (1 * (513 + 3) + (513 / 2 + 2)) (by decide)
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shifted_endpoint_absolute_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shifted_endpoint_absolute_bounds
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedTailCorrection_dyadic_integer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedTailCorrection_dyadic_integer
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shifted_dyadic_endpoint_shadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shifted_dyadic_endpoint_shadow
+
+end ShiftedTailShadowAudit

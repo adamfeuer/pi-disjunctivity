@@ -8604,3 +8604,35 @@ error decay, integral clearing, suffix assembly/grid and actual placement
 remain separate. No actual upper count or V/M4 conclusion. Continue the
 additional25point block from96%, latest verified91%:5used20unused; original
 100%trial9used51unused. Baselines/account/window/credits/reserve unchanged.
+
+
+## 2026-11-29 — Signed dyadic tail endpoints kernel checked
+
+[ShiftedTailSigns.lean](../PiDisjunctivity/BBP/ShiftedTailSigns.lean) proves
+negative shift-one remainder for positive even K and N>0. For K>=2,
+K+5<=D,2D<=N the actual shifted remainder is at least(8N)^(-(K+1));
+this positive bound also permits odd K. The proof retains exact finite
+prefix plus shifted infinite suffix, with genuine series convergence.
+
+[ShiftedTailShadow.lean](../PiDisjunctivity/BBP/ShiftedTailShadow.lean) proves
+generic dyadic integral clearing and both endpoint shadows for s>=512,
+every original admissible h>=1 and v. The first actual tail is integer minus
+a positive error<=2^(-s/8), the second integer plus a positive error<=2^(-s/4).
+Odd s is included. These explicit rates are coarser than the paper's
+2^(-s/2+o(s)), which is not claimed formalized. Finite suffix assembly,
+prefix bracket, joint grid and initialized placement remain downstream.
+
+Pinned full build7263jobs and Test exit0, six standard-three-axiom guards.
+Root checks include N=1 negative endpoint, equality in both positive-bound
+premises, odd K, odd s with maximal v and exact-clearing v=0. Independent
+review found no Lean defect. D1 positive-anchor premise in prose and I1
+odd-parity equality consumer were applied/rechecked. A failed literal-index
+fixture caused definitional normalization recursion depth, repaired by
+preserving symbolic natural indices; no mathematical premise or trust option
+changed. Full scope/returns in the
+[review record](agy-reports/m4-continuation-review.md#shifted-dyadic-endpoint-signs-and-decay--2026-11-29-utc).
+
+Latest verified01:53:11.365151Z91%, same account/prolite/window/credits.
+Additional25block96%:5used20unused; original100trial9used51unused.
+Reserveguard72%,ceiling71%. No reset/purchase/credit use. Continue with the
+exact finite suffix and actual older-prefix bracket consumer; V/M4 remain open.

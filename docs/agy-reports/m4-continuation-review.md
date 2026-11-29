@@ -7649,3 +7649,59 @@ Final wording recheck:
 > D1 resolved. The blueprint now distinguishes abs(R)<=B from abs(16^E R)<=16^E B for every natural E. The Fourier note explicitly retains0<N and2D<=N for both bounds and distinguishes them from the equality hypothesis D<=N. Both match the Lean statements.
 >
 > No remaining or new defects, improvements, or blocking questions in this wording recheck. I1 remains resolved. Q1 remains open for later M4 work. I inspected only the repaired wording against the unchanged Lean statements and review guides. No validation was run and no files were changed.
+
+
+## Shifted dyadic endpoint signs and decay — 2026-11-29 UTC
+
+Independent Sol/Medium `/root/shifted_sign_shadow_review` reviewed exact
+packet `/tmp/pi-m4-shifted-sign-shadow-review/scope.txt`,
+SHA256b7eee46e3d881fd29d5fc094b236318305e222e7e3b7fd9c53f5549c013c1214,
+baseline25a107fd454a3fe46d45e781db7d456fc1030a4e. Scope: new
+ShiftedTailSigns/ShiftedTailShadow, two root imports, Test append, and new
+blueprint row/owner status paragraph only. No unrelated work in scope.
+Signs source99f95fdc72bb3fc5f41a6f62b4d982118ddf1503bf3d165b4e104dc62656c166;
+Shadow sourcee8860875401a52e3a40ba3b479b40549063cf26e50b00675e09c6f24a168e6c7;
+root06ddbccadf424528d8b0ee5712853b02e3d15fe69334f832569be117bb500b26;
+initialTest8d49762bca3f672a18efeb86294782a1b087260c844b8c2e38c9797c0d211f5a.
+Full pinned build7263jobs and initialTest exit0; six guarded axioms standard3.
+Parent root probes exercise minimal negative anchor, positive equality bounds
+and odd order. Worker scratch/probe commands also passed. These are caller
+receipts, not reviewer execution. No new libraries/pins/trust shortcuts.
+
+D1 missing N>0 in status summaries fixed. I1 odd-s exact-clearing endpoint
+audit added, final caller Test and focused review passed. No Lean defect. No
+blocking Q; suffix/grid/placement remain distinct downstream obligations.
+Full returned initial review follows.
+
+> The Lean changes establish the scoped endpoint component for the actual BBP tail, including odd s, with the stated explicit error bounds. I found one documentation defect and no Lean defect. The paper’s sharper rate, suffix assembly, joint grid, initialized placement, and V remain outside this result.
+>
+> **Defects**
+>
+> D1 — Missing positive-anchor premise in both status summaries. docs/proof-blueprint.md:96 and docs/m4-fourier-windows.md:3276 state the shift-one sign without N>0, which ShiftedTailSigns.lean:43–44,63–64 requires. For K=2,N=0, the denominator of each actual remainder term contains the zero factor(8N)^K. Real division by zero in Lean is zero, so each term and the total remainder are zero, not negative. Add N>0 to both summaries and compare the revised wording with the exact type at Test.lean:2554–2555. No Lean change is required.
+>
+> **Nonblocking improvements**
+>
+> I1 — Exercise odd-parity clearing at equality. Test.lean:2615–2623 covers odd s and maximal v, and the generic audit separately covers exact clearing. An endpoint instantiation at s=513,h=1,v=0 would test both together. At the large endpoint the clearing slack is4v+2-2*(s mod2), so it is zero there, unlike the existing maximal-v test. If useful, retain the current test and add this direct root-level instantiation. Proposed, not run.
+>
+> **Open questions or missing evidence**
+>
+> None that block the scoped Lean claim. The older-prefix consumer is still an open downstream obligation, as the scoped documentation says.
+>
+> I traced the negative sign to strict monotonicity and genuine summability, and the parity-free positive bound to the exact split at D-1, where the head supplies at least30C/16 and the suffix costs at most C/2. The dyadic proof clears all finite correction denominators through k+1<=K, supplies the physical index bounds for both actual tails, and yields exponent bounds4v+2-s/2 and4v-s/2-2*(s mod2) before the advertised coarsening. No asymptotic-series convergence or placement hypothesis enters. The root exports, six exact-type and guarded-axiom audits, and concrete boundary calls were inspected.
+>
+> Read-only coverage was the two new modules, root imports, Test.lean append, and both scoped status additions against baseline25a107fd454a3fe46d45e781db7d456fc1030a4e and verified packet SHA256b7eee46e3d881fd29d5fc094b236318305e222e7e3b7fd9c53f5549c013c1214. I read the repository and replacement procedures and both full guides. Guide SHA256 values were798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c for the Lean guide and c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b for the strategy/tooling guide. The pinned build, Test exit, early root probes, and three-axiom results were caller-supplied evidence. I ran no builds or probes.
+
+Focused return:
+
+> Focused recheck complete. D1 is resolved, I1 is implemented, and no new defects or open questions were found.
+>
+> D1 resolved. Both status summaries now explicitly require N>0 for the shift-one negative remainder, matching the Lean theorem.
+>
+> I1 implemented. Test.lean:2625–2639 directly instantiates both endpoint conclusions at s=513,h=1,v=0, retains both signs and error bounds, and separately invokes integer clearing at equality. At the large endpoint E=774 and K=6, so4E=K(s+3)=3096. The maximal-v audit remains.
+>
+> I verified the final Test.lean hash and confirmed both proof modules and root imports match the original review scope. Both guide hashes were unchanged. Test and diff-check success were caller-supplied evidence. I ran no builds or probes.
+
+Final Test SHA256bdc17fa09111a9d0a4f094eae1fb82e39b5efa36fa66cfc6c3fb496810a1170f.
+The additional fixture first triggered definitional normalization of large
+natural powers at literal indices. Preserving the actual theorem's index
+expressions repaired it; no recursion/trust option change. Test exit0.

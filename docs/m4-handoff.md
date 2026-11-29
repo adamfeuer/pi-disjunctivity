@@ -2,6 +2,24 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 01:58 UTC
+
+Public25a107fd454a3fe46d45e781db7d456fc1030a4e pushed, remote equality verified.
+Signed shifted-tail endpoints and dyadic integral clearing/error decay now
+pass full build7263jobs, Test and independent review. Six exact axiom guards
+standard3. D1 positive-anchor prose premise and I1 odd-s equality endpoint
+audit applied/rechecked. Preparing this reviewed commit; no agent active.
+Next root scratch `/tmp/pi-m4-shifted-decay/Suffix.lean` has exact finite
+suffix identity and a first modular suffix consumer under compilation.
+It is not accepted yet. Joint grid and initialized-phase placement remain open;
+V/M4 incomplete. No PR authorized.
+
+Latest usable01:53:11.365151Z91%, accountcee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z,credits31793.4978140000 unchanged. Additional25block
+baseline96% at2026-11-28T23:45:37.194261Z:5used20unused. Original60trial
+baseline100% at2026-11-28T21:35:38.146768Z:9used51unused. Reserveguard72%,
+ceiling71%; no reset/purchase/credit use. Continue authorized research.
+
 ## Live second-block continuation — 2026-11-29, 01:46 UTC
 
 Cofactor paper pushed8dfc305e9fd240290d15f46dd87d52d1cbd6c16b, remote equality

@@ -3268,3 +3268,20 @@ implemented and independently rechecked.
 Signed endpoint estimates, admissible-scale decay, suffix assembly, joint grid
 and actual initialized placement remain separate paper-level/open obligations.
 V/M4 remain incomplete.
+
+
+The endpoint sign and decay prerequisites also have Lean implementations in
+[ShiftedTailSigns.lean](../PiDisjunctivity/BBP/ShiftedTailSigns.lean) and
+[ShiftedTailShadow.lean](../PiDisjunctivity/BBP/ShiftedTailShadow.lean).
+For N>0, shift one has negative remainder at positive even order. At K>=2,K+5<=D,
+2D<=N, the remainder is at least(8N)^(-(K+1)), without a parity hypothesis.
+For s>=512 and every original permitted h>=1 and v, both endpoint corrections
+clear integrally and the actual tails approach integers from opposite sides,
+with respective positive error bounds2^(-s/8) and2^(-s/4). The second endpoint
+uses D=floor(s/2)+2 and order4h+2; the first uses D=1 and order4h. Odd s is
+included. These explicit estimates are coarser than the paper asymptotic
+2^(-s/2+o(s)); the latter rate is not claimed kernel checked here. Full pinned
+build and root audits pass; independent review is complete. Its positive-anchor
+status premise and odd-parity equality audit were clarified and rechecked. The finite
+suffix identity/assembly, opposite-sided prefix bracket and moving grid
+remain separate. No initialized-phase selection or V/M4 proof is supplied.
