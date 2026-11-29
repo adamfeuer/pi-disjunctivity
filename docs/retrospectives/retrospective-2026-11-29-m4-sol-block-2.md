@@ -99,7 +99,81 @@ review, not a full audit of its published proof or a Lean port. Independent
 review agreement is not kernel checking or a controlled measure of review
 quality. Carbon remained disabled and unrelated pending work was preserved.
 
-## Assessment and next question
+## What went well
+
+- **We obtained information about the actual initialization.** The exact
+  17-primary denominator formula and growing numerator coherence constrain
+  the fixed BBP source. They are more specific than properties shared by every
+  starting value, although they still do not force a visit.
+- **Exact contracts and countermodels made failures informative.** Keeping the
+  complete complement, forward kicks, margins and permitted shifts exposed
+  missing implications. Several apparently useful shortcuts were rejected
+  with explicit examples rather than left as plausible assumptions.
+- **Verification caught consequential mistakes.** Kernel checks protected the
+  formalized support, and separate reviews caught the invalid parity-state
+  gain and narrower wording errors. Corrected results and withdrawn claims
+  remained distinguishable in the record.
+- **The operational safeguards held.** Reviewed work was published, unrelated
+  changes were preserved, and research stopped at the recorded budget guard.
+  No credit spend, dependency change or proof bypass was introduced.
+
+## What did not go well or was harder than expected
+
+The persistent difficulty was converting arithmetic restrictions into actual
+real positions. Stronger denominator facts, uniqueness results, residue grids
+and covering statements repeatedly left the same signed-placement premise
+open. The true suffix could cancel useful local forcing, and the strongest
+coherence result concerns exponential conductors outside the proved uniform
+covering range. These were substantial mathematical obstacles, not compiler
+problems or missing tactic names.
+
+In retrospect, we should have required a clearer account of how each extension
+would affect that missing premise before developing more supporting layers.
+Some extensions were sound and reusable, but correctness and generality did
+not establish their value on the critical path. This is a judgment about the
+research sequence, not a measured allocation of cost to individual routes.
+Earlier source-sensitivity tests, scale checks and rare-event calibration
+could have exposed some limitations sooner.
+
+The communication and records also need improvement. The retrospective first
+read too much like an outcome log and did not answer these process questions.
+Repeated conditional results and lengthy checkpoint histories made the main
+obstruction harder to see. I should have made the distinction between a useful
+arithmetic lead and a convincing proof route clearer in progress updates.
+
+## What we can improve
+
+1. **Start each cycle at the missing implication.** Write the proposed lemma,
+   its exact downstream use, and the hypotheses still needed to produce a hit.
+   State what a positive, negative or inconclusive result would change.
+2. **Run the cheapest separating tests early.** Check whether a candidate also
+   holds for avoiding or altered-seed models, whether its scales match the
+   consumer, and whether it retains the full signed complement. Calibrate a
+   proposed anchor family before building a proof around it.
+3. **Reassess auxiliary work explicitly.** At each checkpoint ask which open
+   obligation the result discharged. If it discharged none, record its narrower
+   diagnostic or reusable role and change the question when another extension
+   would leave the same obstruction untouched. That changes the investigation;
+   it does not end the authorized milestone merely because a route failed.
+4. **Tie formalization to a justified use.** Before adding another substantial
+   support layer, identify the consumer and check its interface through the
+   library root. Preserve worthwhile checked infrastructure, but do not use
+   theorem count, code volume or successful builds as a measure of visitation
+   progress. Formalize a complete argument when its prerequisites survive.
+5. **Make the live summary easier to assess.** Lead updates with the strongest
+   established result, the first unsupported step, and the next discriminating
+   test. Keep a short current checkpoint while preserving detailed evidence in
+   its owning log and review record. Track discharged obligations and useful
+   eliminations alongside allowance checkpoints. Treat this as a qualitative
+   assessment of the block, not a measurement of route or model efficiency.
+
+## General comments
+
+The block was more successful at diagnosing inadequate approaches than at
+closing the visitation gap. That has value, but the accumulation of supporting
+results must not be mistaken for convergence toward a proof. The next block
+should test the remaining connection directly rather than assume that further
+arithmetic refinement will eventually supply it.
 
 The growing initialized residue sequence is a more precise datum than the
 marginal denominator tests that failed earlier. It is a concrete research

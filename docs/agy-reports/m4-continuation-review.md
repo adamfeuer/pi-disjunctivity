@@ -9192,3 +9192,51 @@ consumerlimitandreceiptnecessary; noadditionalprooflayersorcleanupchange.
 GitdiffverifiednoLean/pinchangesafter29cf6fc, soitspriorbuild/Testreceipts
 remainattributedtothatcheckpoint, notanewrun. Finaldocs/newfile/indexscope
 andpublicationchecksfollowthisrecord.
+
+
+## Retrospective process reflection completion — 2026-11-29
+
+User-requested documentation maintenance; no proof research resumed and no
+historical budget accounting changed. Baseline d24bf6b54f616fda416addc74338b0aceffdd299.
+Only retrospective additions and its heading rename reviewed: initial patch
+8a935b6d8d365711e7461ea8aee063ffcdc1df2aaf258170af63d1b9ca8fdba5;
+focused9629c50075fe54ae733e3850af3987157161588c8fe42debe66f104ed8ec4e42,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-retro-completion-saqv80bm/`.
+Fresh GPT-6.2 Sol/Medium reviewer `/root/retrospective_process_completion_review`
+read both full guides at hashes798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c
+andc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b,
+under the current replacement procedure. Caller docs95/diffcheck pass;
+no Lean change or new build. Parent pre-review meter18:17:32Z was nonstale,
+schema1/exit0, same account/window,72%, credits unchanged; this maintenance
+snapshot does not replace the experiment's historical closeout readings.
+Unrelated dirty files and the editor swap file are excluded and preserved.
+
+Full review return:
+
+Review passed. The one-file edit adds the requested reflection on what worked, what was harder, and what to change. The recommendations are proposals for future work, not new stopping rules or authorization to resume research. The historical budget closeout and incomplete M4 status remain intact.
+
+Defects: None.
+
+Nonblocking improvements: I1 — In “Make the live summary easier to assess,” replace “Compare progress per allowance” with “Track discharged obligations and useful eliminations alongside allowance checkpoints.” The account-wide, rounded meter cannot attribute cost to individual routes. Reporting the two together preserves the useful signal without implying a controlled efficiency comparison.
+
+Open questions: None introduced by the edit. Initialized model coverage and cofinal signed placement on compatible scales remain open. Neither blocks acceptance of the retrospective.
+
+I read both adversarial guides and verified their hashes, verified the frozen patch hash, matched the baseline snapshot to HEAD and the patch changes to the working file, and checked the relevant owner, log, handoff, prior review, and persistence text. The documentation checks, live meter reading, and prior Lean checks are caller or historical evidence. I made no edits and ran no builds, probes, or service calls.
+
+Caller disposition: I1 adopted, with explicit qualitative block-level wording
+and no route/model-efficiency measurement. Focused recheck requested. No new
+acceptance-blocking question or mathematical result. M4 remains incomplete.
+
+Full focused return:
+
+Focused recheck passed. I1 is resolved. The fifth bullet now treats allowance checkpoints as context for a qualitative block assessment and expressly rules out measuring route or model efficiency.
+
+Defects: None. Nonblocking improvements: I1 implemented, none new. Open questions: None introduced. The existing mathematical obligations remain open.
+
+I verified that the focused patch reconstructs the exact working file, that only the fifth bullet differs from the initial reviewed patch, and that both guide hashes are unchanged. No builds, probes, or usage reads were run.
+
+Whole cycle: no defects; one nonblocking clarification implemented and
+rechecked; no new research or changed acceptance/budget rule. Post-change
+necessity check retained all four user-requested reflection sections and
+concrete recommendations. Docs95 and whitespace checks passed; no Lean tests
+needed for this prose-only edit. Final staged scope and publication follow.
