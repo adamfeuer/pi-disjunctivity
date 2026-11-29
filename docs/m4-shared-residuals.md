@@ -1412,3 +1412,129 @@ receipt0d994f7b17acb454f8c0aaa687cdd34b1c3c8f8845a533398885539c82964d94.
 Added d=±1/4 to the exact rational predicate fixtures, with equality rejected
 for primitive a. Caller exit0, empty stderr;252 predicate fixtures instead
 of180, every other count unchanged. No asymptotic or π-word claim.
+
+
+## Primitive BBP towers, signed reservoirs, and predecessor complexity
+
+Paper investigation at baseline1f6e85e90053ffe897a8bddc90bef114a9c4b35c.
+Independent review and focused rechecks complete. All actual source identities below retain the
+initialized linear head. Recoded/normal controls identify their changes. No
+new Lean assertion, primitive hit, ordinary word count or V/M4 acceptance.
+
+### Exact tower and dilation
+
+Write S_n=Σ_{k=0}^n16^(n−k)A(k)=16^nπ−t_n=N/D in lowest terms, with t_n>0 and O(n^-2). The four odd-denominator row triples (a,b,c) contributing c/(ak+b) are (8,1,4), (2,1,−1/2), (8,5,−1), (4,3,−1/2). The two half coefficients combine to −(3k+2)/((2k+1)(4k+3)). D is odd. The assessed ordinary forward head has log D=6n+o(n), and D divides the odd part of lcm(1,…,8n+6). See docs/m4-prime-compression.md, “The evaluated denominator exponent”.
+
+Set P=3^s, n=P−1, s≥1. The only odd multiple of 3P among these row denominators below 8P is 3P itself. It occurs exactly once, at 8k+1=3P when s is odd and at 4k+3=3P when s is even. The mod-8 classes and the bounds 2k+1<2P, 4k+3<4P give the assertion. Thus K_s=3P S_n is a 3-adic unit and K_s=1 mod3. For q=3^r,L=q/3 and i=n−L≥q, necessarily r≤s−1, leaving at least 9 in the reduced denominator of q S_n. The remaining prime-to-3 odd factor E=D/(3P) still has log E=6n+o(n). The experimental matched family below sets r=s−1, so n=9L−1, i=8L−1 and q=3L. No such localization follows from V.
+
+The unit genuinely varies at the next digit. To get K_s mod9, only d=ak+b with P|d contribute. In the above row order the four values d/P are (1,1,5,3) for even s and (3,1,7,1) for odd s. The respective contributions mod9 are (3,3,3,7) and (1,3,6,3), by reducing (3P)c16^(P−1−k)/d. Thus K_s is 7 or 4 mod9 respectively.
+
+For F_n=16^(-n)S_n there is an exact cancellation at every n≥0,
+
+    9 F_(9n+8)−F_n ∈ 3 Z_(3).
+
+Indeed denominator multiples of 9 in each enlarged row match d↦9d and k↦9k+8b/a bijectively. The offset 8b/a is 1,4,5,6 respectively. Nonmultiples have valuation at most 1 before division. The matched difference is c16^(-k)(16^(-(8/a)d)−1)/d and has valuation ≥1, since v3(16^m−1)=1+v3(m) for nonzero integral m, by cubing and removing a unit exponent. The same matching on K_(s+2)−K_s has exponent difference 8P−(8/a)d at corresponding terms. For e=v3(d)≤s, the matching difference has valuation ≥s+2 (also if the difference vanishes). At the unique d=3P, the exponent difference has valuation exactly s, giving valuation s+1 in that summand. New unmatched terms have valuation ≥s+2. Consequently v3(K_(s+2)−K_s)=s+1 exactly.
+
+Define B_n=(9·16^(−8n−8) S_(9n+8)−S_n)/8. Then B_n∈3 Z_(3) and B_n=16^nπ+t_n/8−(9/8)16^(−8n−8)t_(9n+8). This retains the original period and is an upper approximant eventually since t_n≥A(n+1)/16 and A(k)~15/(64k²). The odd denominator of B_n has log between 48n+o(n) and 60n+o(n). For the lower bound express the enlarged head term as 8B_n+S_n and use submultiplicativity of odd denominators, charging at most the factor 9. The product bound in the other direction gives the upper. S_n mod2=1+n mod2, from the combined odd rows; for even n, v2(B_n)=−32n−35. These costs describe this specific formula. B_n has its own possibly even denominator, and its primitive test differs from that at S_n by O(q/n²) in the unnormalized real comparison.
+
+### Cheap local recoding and its price if the dyadic class is retained
+
+For any n put H=3^v3(D), E=D/H, K=H S_n. Take a power of two b between (n+1)^4 and 2(n+1)^4 and choose the unique integer −3H<c≤0 with c≡−bK mod3H in the 3-local integers. Y_n=S_n+c/(bH) is in 3 Z_(3), differs from S_n by less than 3/b, and has exactly E as odd denominator. Its correction is p-integral at every odd p≠3, preserving the full polar class in Q/Z_(p). Its dyadic denominator divides b. Its kick differs from A(n) by the explicitly known correction at n minus 16 times the preceding correction, of order O(n^-4). It has the same actual limiting period. The original recurrence is recoverable by undoing the correction. Its exact kicks and dyadic class need not be those of S_n. The threshold of a strict test can shift by q·3/b. This construction does not require the enlarged head used by the dilation.
+
+Let M=16^L and require instead that Δ preserve the original dyadic class, v2(Δ)≥4L. Suppose it erases the 3-pole, retains all other odd polar classes except at a specified product R of whole prime powers of E, and introduces no denominator exponent above the corresponding original one. Then Δ∈(M/(H R))ℤ. At the matched tower H=9q, erasure makes Δ nonzero, so |Δ|<1/(8q) requires R>(8/9)M. Conversely set Δ=M j/(H R) with j≡−K R/M mod3H, which gives S_n+Δ∈3 Z_(3). The progression of allowed corrections has step 3M/R. To approximate the correction zero to <1/(8q), R>12qM suffices. To approximate a different real center, the same mesh applies about that center. This does not allow steering an arbitrary phase while simultaneously keeping the correction tiny. Denominators at released primes may drop. Each available prime power is ≤8n+6, and E has ample mass on this matched family. Thus taking whole prime powers up to this threshold costs log R=L log16+O(log n), matching the necessary leading weight for this specific recoding. In particular R=1 cannot do this. No necessity for an arbitrary visitation proof follows.
+
+### The signed contribution of a conductor of this size
+
+Take primes p=8k+1 or 8k+5 with i<k≤n at this matched tower. Each exceeds 4n+6 for large s, and occurs as a unique pole, with coefficient c_p=4 or −1. Any nonempty subset with product R has a first selected row k0. Put j0=k0−i. Its literal share of the normalized q S_n/16^L is
+
+    V_R=q Σ_{p|R} c_p 16^(i−k)/p.
+
+The first selected raw row has magnitude ≥1/(8k0+5), including when both primes occur. Every later raw selection has magnitude ≤4/(8k+1), and the relative geometric weight of all later rows is ≤1/15. Thus its sign is the first row's sign, and
+
+    (11/15) q 16^(−j0)/(8k0+5) ≤ |V_R| ≤ (64/15) q 16^(−j0)/(8k0+1).
+
+The established fixed-modulus PNT at modulus 4 suffices. These primes are exactly the 1 mod4 primes in the corresponding range up to bounded endpoint adjustments. The logarithmic mass in rows j,…,L is 4(L−j)+o(L) uniformly in j, by subtracting the two θ(x;4,1)=x/2+o(x) values at arguments comparable to n~9L. One whole boundary row costs O(log n). Taking descending primes until R exceeds 12qM gives j0=(1−(log16)/4+o(1))L. This explicit size of conductor can therefore be paid by late actual primes; their literal contribution is Θ(16^(-j0)), exponentially small on the circle yet exponentially larger than the shadow tolerance 16^(-L)/4. This leading exponent is also the latest possible first row for any selected product of at least this mass. Interpreting the individual terms modulo 1 without keeping the requisite rational lift can change the identified subset's polar character because of the normalization by 16^L. V_R here is specifically the original signed rational row sum.
+
+Moreover the total normalized suffix k0,…,n has absolute size O(q16^(-j0)/n²), by A(k)=O(k^-2). Hence the actual remaining terms in those same rows sum to −V_R+O(|V_R|/n). They cancel the reservoir to relative order 1/n. This is a signed estimate for genuine complementary source terms. It gives no estimate for the older head. Neither freely varying the selected polar coordinates nor deleting this actual term at the required precision is justified.
+
+### An actual suffix with dense values and a rational-approximation obstruction
+
+Let a=s−2, L=3^a, J=floor(log_16 L), h=J+3, m=i−h−1. Write the full number as W_s+U_s, with
+
+    W_s=q16^(h+1) S_m,
+    U_s=q Σ_{j=−L}^h 16^j A(i−j).
+
+For j<0 the total is O(1/L). For 0≤j≤h write the original four summands as c_b/(64L−d_b), with b=1,4,5,6, coefficients c_b=4,−2,−1,−1 and d_b=8(j+1)−b. The identities Σc_b=0 and Σc_b d_b=15 and expansion of 1/(64L−d_b) through its linear term give uniformly
+
+    q16^j A(i−j)=(45/4096)16^j/L+O(16^j(j+1)²/L²).
+
+Summing yields U_s=(3/256)16^h/L+O((log L)²/L)=V_s+O(s²/L), with V_s=48·16^J/L. Its expression 48·16^{−{a log_16 3}} has full accumulation interval [3,48], by irrationality of log_16 3 and density of the irrational rotation. Thus the actual suffix reaches every fixed open arc modulo 3 cofinally with an interior margin. This asserts neither density of the full sum nor shrinking-target visits.
+
+For this scale question only, use Yann Bugeaud, *B′*, arXiv:2209.00275v1, Theorems 1.1 (1.2) and 1.2, printed pp.2–3, https://arxiv.org/pdf/2209.00275v1 . The supplied renders show the read theorem statements. No external proof audit or Lean theorem is claimed. We use the real logarithms of positive rationals. For fixed positive rational t, put
+
+    Λ=J log16−a log3+log(48/t).
+
+For Λ≠0, Theorem 1.1 (1.2) with degree one, three fixed positive rational arguments and integer coefficients bounded by max(3,J,a) gives |Λ|≥c_t s^(−C_t). All heights are fixed in this assertion. If 48/t=1 one can also omit its zero logarithm. Equality Λ=0 means t=V_s whose reduced denominator is L/3 for a≥1, which is eventually impossible at fixed t. Near equality |V_s−t| is comparable to |Λ|; away from equality a fixed lower suffices. The error O(s²3^(-a)) is smaller than this power bound. Hence the same type of lower bound holds for |U_s−t| at all sufficiently large s. This includes a fixed rational target modulo 3, by taking its finitely many relevant positive lifts near [3,48].
+
+There is a uniform necessary condition on the old summand in any successful matched tower. Suppose the strict full primitive predicate holds, so |W_s+U_s−z|<16^(-L)/4 with 3∤z. Let x_s be W_s reduced in [0,3). If |x_s−u/v|≤C exp(−κs), for fixed κ>0,C>0 and positive integer v, then v≥exp(c_κ s) eventually, with the threshold also allowed to depend on C. Indeed after subtracting the same multiple of 3 from z, define t=z'−u/v; here z' is bounded because U_s is near [3,48] and x_s∈[0,3). Then t∈[2,49] eventually and |V_s−t|=O(s²/L+exp(−κs)+16^(-L)). For nonzero Λ as above, take fixed η∈(0,min(κ,log3,1)/2). Since t and V_s are bounded above and away from zero, |Λ|<exp(−ηB) for large s, with B=max(3,J,a)=a. Theorem 1.2 has three logarithms, field degree one, final coefficient 1 and fixed first two arguments 16,3; its implication gives B bounded by a constant depending only on the fixed data and η times h*(48/t). Here h*=max(1,h_Weil). Since the reduced denominator of t divides v and t∈[2,49], h*(48/t)≤log v+O(1). This proves the claim. If Λ=0, the reduced denominator L/3 of V_s divides v directly. A circular approximation to x_s can use a translated u/v without changing its denominator. The conclusion applies in particular to purported small rational predictors on a successful tower. It does not apply a fixed-target constant to the varying, large-height true old head. This lower bound supplies no full hit.
+
+### Short rows at the 3-adic place and a sparse-anchor control
+
+For P=3^s, h0=s+1 and 0≤e≤h0, the actual K(e)=3P S_(P−1+e) satisfies K(e)≡16^e K_s mod3^t, t=s+1−floor(log_3(8h0+5)), for all large s. Each added row has odd denominators aP+u with 0<u≤8h0+5<P, so v3(aP+u)=v3(u). Suppose a rational function U(e)/V(e) over Q with no sampled poles matches K(e) to this precision throughout. Normalize V(0)=1; let c bound max(0,−v3(V(e))) over samples. Then deg U+deg V+1+c≥t. To see this, let T be forward shift, m=deg U+1, k=deg V+1, N=m+k−1. If N>h0 the claim follows already. Otherwise U(e)≡K_s16^eV(e) mod3^(t−c). Expand 15^N=((T−1)−(T−16))^N on U at 0. Each term contains either (T−1)^m which kills U, or (T−16)^k which kills the congruent geometric polynomial. Only the known samples up to N enter. U(0) is a unit, so v3(15^N U(0))=N≥t−c. This bound allows the function to depend on s. It obstructs low-degree, small-loss fits of a specific local quantity and alone gives no restriction on real words.
+
+Ordinary disjunctivity, even normality, cannot select the exact tower endpoints. In any normal hexadecimal digit string overwrite the next s fractional digits after position 3^s−1 by zeros. There are O((log N)^2) edits up to position N, so every fixed block frequency is unchanged. At each tower endpoint q{16^nα}≤q16^(−s)=o(1) for every allowed q≤3^(s−1). This remains o(1) after subtracting q times any O(n^-2) tail. The nearest integer is then q floor(16^nα), divisible by 3, whereas 16^L z is prime to 3 for primitive z. This model changes the period and omits the initialized BBP forcing. It excludes a general inference to those anchors; it does not refute their availability for π.
+
+### First unsupported step and next test
+
+The measured suffix and the necessary predecessor denominator bound leave the actual residue of W_s at the permitted anchor unknown. A cofinal success at arbitrarily growing q with all the permitted shifts, interior room, and transfer at recurrence index n+1 remains necessary for the prior shadow-to-V route. The matched tower in this report is only a proposed sufficient subfamily. No new ordinary or prime-window visit follows.
+
+A different, weaker test on these towers is to ask whether, for a fixed κ>0, the actual centered predecessor x_s is within L^(−κ) of rationals of denominator exp(o(s)) at every sufficiently large s, or whether a cofinal set escapes all such rational approximations. More precisely, test cofinal escape of the union of arcs |x−u/v|≤L^(-κ), 1≤v≤exp(sqrt(s)). Equivalently the direct baseline is ||vW_s||>vL_s^(−κ) for EVERY integer1≤v≤exp(sqrt(s)), with ||·|| distance to the nearest integer; reducing W_s modulo3 changes no such norm. Theorem1.2 makes this necessary for matched successes, not sufficient. A pairwise certificate must allow different failed denominators v_s,v_t. Their product ℓ=v_s v_t obeys ||ℓ(W_s−W_t)||≤ℓ(L_s^(−κ)+L_t^(−κ)). Ruling out this inequality for every integer1≤ℓ≤exp(sqrt(s)+sqrt(t)) certifies escape at at least one endpoint. Both indices of cofinal certifying pairs must tend to infinity. This is a sufficient pair certificate for the direct screen, not a word or full-sum bound. To screen it arithmetically use the old rows k≤i with p=8k+1 or 8k+5 prime, p>4n+6 and k≤m. The established split-prime law c_p16^(i−k)≡4·16^i mod p is already in the prime compression work. The true rational share of W_s from such selected primes is therefore 4q16^i Σ 1/p modulo3: each summand difference is q times an integer and3 divides q. Its entire rational complement is still present. Test actual near-rational returns by small multipliers v on old-head differences at distinct towers, retaining both their signed residues and the matching remaining factors; a pure-prime mean or another complete period is insufficient. Establishing escape would pass only this weaker test. If the remaining factors cannot be controlled, the test is inconclusive. No claims here use an unreviewed Catalan result.
+
+
+### Evidence and source scope
+
+Frozen author `/tmp/pi-bbp-primitive-reservoir.GdsqPOtJ/`: report SHA-256
+adc039b0b823d56ac8656fd947e32aa84584c116f43da72094341f9afa5c43a8;
+checkerec68ef9936ea7d2743260cc7470e98851d3cdb42870cb8279234b799ef7e6b9a;
+receipt6e822c67c02d53743a4ebd9ebefa8ea3a3394dff78f7c4a41beace0c1aa6d6f0;
+SHA256SUMS8155b351f5f453b9cbec1eed2c48dc03f38374b00e219f61cd75b3341e410643.
+Parent read the full report/checker and reconstructed tower valuations, exact
+dilation, recoding grid/cost, signed reservoir estimates, suffix expansion,
+logarithm/height application, local annihilator and sparse-anchor control.
+Unchanged replay exit0, empty stderr, identical JSON, saved
+`/tmp/pi-m4-primitive-source-parent-replay.json` and
+`/tmp/pi-m4-primitive-source-parent-stderr.txt`. Counts:740 row/odd-head tests,
+81 each exact9filters and dyadic recodings,6 tower units,4 sharp differences,
+21 short-row samples,96 annihilator identities,15 signed reservoirs,5 mass
+crossings of16^L (not the sufficient12q16^L threshold),25 transition-row
+bounds,5 suffixes. Finite identities only; no
+PNT/logarithm/density/asymptotic proof or actual π-word search is supplied by
+them. Original linear denominator rate6n is distinct from quadratic32i.
+
+Parent fixture extension `/tmp/pi-m4-primitive-dyadic-boundary-1bl9b8nh/`:
+checker22b6d675cfbf974909046a266145db7e7b43ccbd700af64c867277cea679e5f6;
+receipt0b860ccce6329d7fe91234e9931ce70ac84d7ee28571a91f3c6df22dc049ac39.
+It makes the reported(n+1)^4≤b<2(n+1)^4 choice literal and adds81 size
+boundary checks; every original count is unchanged. Caller exit0/empty
+stderr; frozen original is preserved. Its prior recodings used a comparable
+max(1,n)^4 scale, sufficient for the algebraic checks but not this literal
+size assertion. No source theorem was modified.
+
+Bugeaud source PDF SHA65ed4118369064c8eb534dba8968d4b35c40f5f4c64bcb84106c1b03662da1db;
+definitions-page.png SHA9f1613c39d9f2531badc846fec54b943470d445869507d8c0719dda66fecb2c4;
+theorem-page.png SHA2eb4bdfd6c773d5511b602ae797b2790ea838a130921f1d49b26696dd8e9e01d.
+Parent visually inspected printed pp.2–3 and checked the primary HTML theorem
+statements. Degree1, positive real logarithms, nonzero form, fixed first two
+arguments and last coefficient1 are retained; the exact-zero case is separate.
+This is a source-contract/application audit, not a full proof audit or Lean
+formalization of Baker's theory. No dependency or pin change.
+
+After review, the second extension
+`/tmp/pi-m4-primitive-sufficient-mass-0bis_sab/` retains the81 dyadic size
+checks and adds5 literal crossings of the sufficient12q16^L threshold:
+checker SHAad32275be1ff55d954bc5c031a9c9d59762cae7846d2f4aead562610333f660d;
+receipt00c1338f8c1b402887dc24d84e76cab0cd80828f9cf89388884c8d9422cf743e.
+Caller exit0, empty stderr, every earlier count unchanged. These finite
+fixtures distinguish leading-mass and sufficient recoding thresholds; the
+asymptotic argument remains paper mathematics. Both prior frozen versions
+are preserved.

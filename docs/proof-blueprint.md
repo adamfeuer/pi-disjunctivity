@@ -202,3 +202,11 @@ full odd character and an exponentially growing absolute cost. No signed
 joint source estimate or detector lower is proved. The next primitive-shadow
 numerator predicate is sufficient with its stated margins and shifts, but
 actual placement remains open; no new Lean declaration or V/M4 acceptance.
+
+
+The [primitive-source screen](m4-shared-residuals.md#primitive-bbp-towers-signed-reservoirs-and-predecessor-complexity)
+passed independent paper review and focused rechecks. Its actual suffix is dense modulo3,
+but only before adding the unknown earlier head. Signed reservoir cancellation
+and a necessary predecessor-proxy height bound do not supply joint placement.
+A coarse old-head escape test is the next question. No new Lean declaration,
+ordinary word hit or V/M4 acceptance.

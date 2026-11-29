@@ -9077,3 +9077,27 @@ criterion is V-equivalent, not progress by renaming. Parent full packet
 read/reconstruction and unchanged exact replay exit0, empty stderr, identical
 receipt; full hashes/limits in owner. No Lean change or actual digit census.
 V/M4 remain incomplete; no new source-dependent signed estimate is proved.
+
+
+### 2026-11-29 — Primitive towers and actual signed reservoirs
+
+[Owner](m4-shared-residuals.md#primitive-bbp-towers-signed-reservoirs-and-predecessor-complexity).
+Paper packet passed independent review and focused rechecks. Exact initialized3-adic towers and9-dilation
+give a3-free upper approximation with large cost for that formula. Cheap
+local recoding has polynomial overhead but changes kicks/clock; retained
+dyadic and away-prime classes have an explicit conductor tradeoff. An actual
+late-prime reservoir pays the leading mass, but its signed share is larger
+than tolerance and is canceled by actual companion rows. No independence.
+
+An explicit signed suffix has full fixed-margin accumulation modulo3. The
+old same-index prefix remains. Bugeaud's fixed-degree logarithm bounds give
+only necessary rational-proxy height on successful towers, with exact-zero
+cases and moving target height charged. Source pp.2–3 visually/contract
+checked; no full proof audit/Lean port. The normal-number sparse-anchor
+control rejects an unsupported restriction of V. Next coarse test is actual
+predecessor escape from low-denominator rational arcs, with full complementary
+factors retained. Parent full-read/reconstruction and unchanged replay
+exit0/empty stderr/identical; dyadic size fixture extension also passed. No
+π-word census, positive full phase estimate or V/M4 acceptance. Full hashes
+and evidence limits in owner. Latest07:29:07Z76%,20 ofadditional25used5unused,
+original24 of60used36unused, sameaccount/reset/credits; guard72/ceiling71.

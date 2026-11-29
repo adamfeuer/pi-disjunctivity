@@ -1475,6 +1475,26 @@ restrictions the predicate is qualitatively equivalent to V.
 Charge the complete moving denominator and complement; reductions to only
 3 or16^L and generic rational-spacing bounds do not supply the condition.
 
+The [primitive-source screen](m4-shared-residuals.md#primitive-bbp-towers-signed-reservoirs-and-predecessor-complexity)
+passed independent paper review and focused rechecks. Actual3-adic tower/dilation identities
+and recoding costs do not place the full numerator. A conductor of the
+required leading size can be paid by late actual primes, but its signed
+share exceeds the primitive tolerance and is canceled by actual companion
+rows. A separate explicit suffix is dense modulo3 at fixed margins; its
+old prefix at the same s remains unknown. A targeted logarithm bound only
+gives a necessary lower on rational-proxy denominators on successful towers.
+No fixed-target constant may be applied to the moving full-height prefix.
+Next weaker test: for fixed κ>0, do cofinally many actual predecessor phases
+escape all L^(−κ) neighborhoods of rationals with1≤v≤exp(sqrt(s))? This
+is necessary for the matched shadow route, not sufficient. The direct
+baseline is ||vW_s||>vL_s^(−κ) for every integer v in the cap, with nearest-
+integer norm. Two failed endpoints may have different denominators, so a
+pair certificate must rule out the near-return inequality up to their
+PRODUCT cap exp(sqrt(s)+sqrt(t)); both pair indices must grow. Retain full
+complementary factors and the old-prime identity modulo3. Thin tower
+anchors are not supplied even by normality, and a pure-prime mean, local
+unit or complete period cannot replace actual numerator placement.
+
 ## 6. Assemble the proof of the original conjecture
 
 Once Step 5 succeeds, use Step 4 to obtain visits of the actual pi orbit.

@@ -8660,3 +8660,107 @@ At baselinea907bf8f5b626902f42040d47fcde643e5d4851e, I verified v2 patch SHA-256
 Cycle summary: no defects, three improvements implemented/rechecked, two
 mathematical questions retained. The optional boundary maintenance was done
 within scope. No signed source estimate, target hit or V/M4 acceptance.
+
+
+## 2026-11-29 — Primitive towers and signed complementary reservoirs
+
+Baseline1f6e85e90053ffe897a8bddc90bef114a9c4b35c. Fresh independent
+Sol/Medium reviewer `/root/primitive_reservoir_mixed_review`, read-only under
+the current replacement procedure. Both full guides read/hash-verified:
+Lean798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c;
+strategyc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+Exact initial four-file scope
+`/tmp/pi-m4-primitive-source-integration-oge31wb2/scope.patch`,
+SHA12b45bb32f2c94406ae23024764df5010b81db3a75098647059fcc50ff9f9668;
+focused `final-scope.patch` SHA73fb183c2385ece27915f0b7117dad4a1d0377d23b6a8d53c6d1cfb7199e4906;
+final `final-scope-v2.patch` SHA68437507d8ef84f1d58a945efe437ef741c27817f91b750a19dbd5ee9ace2102.
+All in that integration directory. Scope owner/math, plan, blueprint and log;
+unrelated pendingFrobenius/Catalan work excluded. No new Lean assertion.
+Frozen packet/source PDF/page images and full hashes in owner. Caller full
+read/reconstruction, primary pp2–3 visual/contract inspection, unchanged
+replay exit0/empty stderr/identical JSON. Source theorem proofs not audited
+or ported to Lean. Original checker quantitative bsize strengthened in a new
+immutable extension; review mass-threshold clarification prompted a second
+extension with5 sufficient-threshold fixtures. Full hashes/limits in owner.
+Docs94 and whitespace pass; a copied blank-space line was caught and removed
+before initial review. Finite fixtures do not verify asymptotics/PNT/Baker
+bounds/irrational rotation or π words. Reviewer inspected rather than ran
+checks, independently reconstructing paper mathematics and source contracts.
+
+Full initial return, typography normalized only:
+
+Verdict. The paper checkpoint is sound within its stated scope. The exact tower and recoding results, signed reservoir cancellation, and dense suffix are genuine results for the initialized BBP head. Bugeaud’s bounds give fixed-rational separation for that suffix and an exponential lower bound on proxy denominators conditional on a successful matched tower. Neither result places the full sum, so V and M4 remain open.
+
+Defects
+
+None found in the scoped mathematical, source-contract, or status claims.
+
+Nonblocking improvements
+
+I1 — Specify the exact predecessor screen and its pairwise variant. In docs/m4-shared-residuals.md:1491 and the corresponding proof-plan paragraph, the one-tower escape test is exactly ||vW_s||>vL_s^(-kappa) for every integer1<=v<=exp(sqrt(s)), where ||.|| is distance to the nearest integer. Reduction of W_s modulo3 does not affect this equivalence. If using a pair of towers, two failures can have different denominators v_s,v_t. Their product m=v_s v_t necessarily satisfies ||m(W_s-W_t)||<=m(L_s^(-kappa)+L_t^(-kappa)). Ruling out that inequality for all multipliers up to the product of the caps certifies escape at at least one endpoint. For cofinal escape, both indices of the certifying pairs must tend to infinity. State the direct test as the baseline and the pairwise test as a sufficient certificate. This is an exact derivation, not an executed experiment.
+
+I2 — Retain the stronger modulus in the old-prime identity. At docs/m4-shared-residuals.md:1491, the difference between a selected true summand and4q16^i/p is q times an integer by the cited pole congruence. Since3 divides q, the displayed subset identity holds modulo3, not just modulo1. Stating that preserves the primitive phase when the rational complement is retained. It does not supply a signed estimate for the complement.
+
+I3 — Name the threshold the existing mass fixtures test. At docs/m4-shared-residuals.md:1506, the five critical_mass_crossings fixtures cross16^L, not the sufficient recoding threshold12q16^L. The receipt is not incorrect and the asymptotic proof handles the larger threshold. Naming the tested threshold prevents conflation. A literal sufficient-threshold fixture would be optional and would remain finite.
+
+Open questions
+
+Q1 — The actual old phase, and then the joint placement. At docs/m4-shared-residuals.md:1487–1491, no cofinal escape over the specified low-denominator arcs is established. The smallest useful arithmetic result would be an exact direct or pairwise certificate from I1 along unbounded indices using the full signed complement. Eventual confinement would rule out cofinal success of this matched family. Cofinal escape would pass only the necessary screen. The next stronger obligation remains a cofinal strict hit of W_s+U_s near an integer prime to3 at the stated tolerance, with the prior shadow transfer’s permitted shifts. This blocks V, not acceptance of the paper checkpoint.
+
+Coverage and limits
+
+Read AGENTS.md, the current Codex replacement and disposition procedure, and both guides in full. Verified guide hashes798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c and c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b. Reviewed the four-file patch12b45bb32f2c94406ae23024764df5010b81db3a75098647059fcc50ff9f9668 at baseline1f6e85e90053ffe897a8bddc90bef114a9c4b35c, the frozen report and checker, both receipts, and the relevant prior linear denominator and primitive-shadow contracts. I did not use pending Catalan or Frobenius work.
+
+I reconstructed the tower valuations and dilation, recoding grid, signed reservoir bounds and cancellation, suffix expansion, local annihilator, and sparse-anchor control. I inspected both hashed Bugeaud page images directly. Theorem1.2 retains the nonzero-form hypothesis, degree one, fixed first two arguments, final coefficient one, fixed0<eta<1, and B=B_0=s-2 eventually. For t in the stated compact positive interval, h*(48/t)<=log v+O(1), while exact equality forces L/3 divides v. I did not audit the external theorem proofs.
+
+I verified the frozen checksums and compared the parent replay receipt with the frozen receipt. The checker runs, exit statuses, and repository validation remain caller evidence. I ran no checker, Lean build or probe, service, or mutation. The independent review is complete.
+
+Caller dispositions: no defects. I1 implemented owner/plan: direct norm
+screen, different failed denominators, product multiplier cap, both indices
+unbounded for cofinality. I2 implemented: old-prime share congruence modulo3
+with full signed complement retained. I3 implemented: original5 mass tests
+identified as16^L crossings; optional sufficient12q16^L tests added in a new
+frozen extension, exit0/empty stderr, five additional crossings and all prior
+counts unchanged. All focused-rechecked. Q1 unresolved: actual matched old-
+phase escape and then full strict primitive placement with permitted shifts.
+No marginal suffix density or fixed-target constant is substituted for it.
+
+Full focused return, typography normalized only:
+
+Focused recheck complete. I1–I3 are implemented correctly. No mathematical defect was found under the intended reading.
+
+Defects. None.
+
+Nonblocking improvements.
+
+I1 resolved. The owner and plan now state the exact direct test. If both endpoints fail, multiplying their possibly different denominators gives the stated pairwise near-return inequality. Excluding it through the product cap certifies escape at one endpoint. Letting both endpoints grow makes the certified escapes cofinal.
+
+I2 resolved. Each selected-prime difference is an integer multiple of q, so the identity holds modulo3. The full rational complement remains in the test.
+
+I3 resolved. The owner distinguishes the five original16^L crossings from the five new strict R>12q16^L crossings. The new checker verifies the one-prime overshoot bound and fails if the threshold is not reached. The receipt adds only the new count.
+
+I4 new, notation only. In the owner’s next-test paragraph, the pair product m shadows the earlier head cutoff m=i-h-1 used in k<=m. Rename the pair multiplier to ell and state1<=ell<=exp(sqrt(s)+sqrt(t)) explicitly to exclude zero.
+
+Open questions. Q1 remains unresolved. Cofinal escape of the actual old phase and the stronger joint primitive placement are both unproved. This does not block acceptance of the paper checkpoint.
+
+I compared the exact four-file patch hashes12b45bb32f2c94406ae23024764df5010b81db3a75098647059fcc50ff9f9668 and73fb183c2385ece27915f0b7117dad4a1d0377d23b6a8d53c6d1cfb7199e4906 at unchanged baseline1f6e85e90053ffe897a8bddc90bef114a9c4b35c. I applied the same replacement procedure and both full guides from the initial review, reverified their hashes, and inspected the new checker, receipt and empty stderr. The checker exit status and repository checks are caller evidence. I ran no checker, build, or mutation.
+
+Caller disposition of new I4: pair multiplier renamedell/ℓ, explicit positive
+range, old cutoffm unchanged. Final focused recheck obtained.
+
+Full final return, typography normalized only:
+
+Focused recheck complete. The final revision resolves I4 without changing the mathematical bound.
+
+Defects: None found.
+
+Improvements: I1–I4 are resolved. The pair multiplier is now ell, with explicit range1<=ell<=exp(sqrt(s)+sqrt(t)). The old-head cutoff m=i-h-1 is unambiguous. No new items.
+
+Open questions: Q1 remains open. Neither cofinal escape of the actual old phase nor joint primitive placement is established. This does not block the paper checkpoint.
+
+At baseline1f6e85e90053ffe897a8bddc90bef114a9c4b35c, I verified that patch68437507d8ef84f1d58a945efe437ef741c27817f91b750a19dbd5ee9ace2102 differs from the preceding reviewed patch only in the stated notation and quantifier. I applied the same replacement procedure and both previously read full guides, whose hashes are unchanged. Repository validation remains caller evidence. I ran no validation, build, or mutation.
+
+Cycle summary: no defects; four improvements implemented and rechecked,
+including optional fixture maintenance. One open mathematical question
+retained at its coarse and full placement levels. No positive full phase
+estimate, π-word occurrence or V/M4 acceptance.
