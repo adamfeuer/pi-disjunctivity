@@ -9137,3 +9137,22 @@ in owner. No π digit census, Lean changes or V/M4 acceptance. Next test is
 joint resolution/placement of the retained high-pole and prime-to17 phases,
 not another marginal density assertion. Latest08:14:44Z74%,22additional points
 used3unused, original26used34unused; sameaccount/reset/credits, guard72/ceiling71.
+
+
+### 2026-11-29 — Polynomial prime-power uncertainty
+
+[Owner](m4-shared-residuals.md#polynomial-17-primary-uncertainty-in-an-initialized-primitive-shadow).
+Paper packet passed independent review and focused recheck. Fixed-depth differencing kills a
+polynomial17-primary phase while enough3-conductor remains for exact zero
+complete correlations. Finite intervals and every shift retain their scopes.
+Full17-primary components at actual polynomial source clocks now fit even
+with period≥4L. Other primes and forward kicks remain; their signed primitive
+placement is unproved. A fixed finite prime support variant excludes3;
+exponential17 phases can spoil coverage. The metric rarity persists for each fixed sequence of deterministic
+subexponential-size anchor sets independent of the changed period; only E and
+the lift are chosen adaptively. No actual hit, external theorem application, Lean change or
+V/M4 acceptance. Parent full-read/reconstruction and unchanged replay exit0,
+empty stderr, identical; hashes/counts/finite limits in owner. Latest08:24:46Z
+74%,22additionalpointsused3unused, original26used34unused, sameaccount/reset/
+credits; guard72/ceiling71. Next source test remains the actual joint integer
+residual with fixed-lift congruence or an explicit union-lift argument.

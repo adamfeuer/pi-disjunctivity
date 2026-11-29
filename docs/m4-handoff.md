@@ -2,6 +2,44 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Reviewed polynomial phase checkpoint — 2026-11-29, 08:29 UTC
+
+The polynomial prime-power phase paper extension passed separate Sol/Medium
+review and focused recheck. Baselinebddab469e60e4fc5d1755aae4c51b1e0ab00b7f0;
+initialbc4d5ce17ad24b0095a9eac2e59640b7698ae1bb728d7c35e61849f09329fed8;
+finalfocused122d5c4e1ff8a3d816028e78de8214bc4aa7223c156d34694f71d9308bb48f66,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-primepower-phase-integration-_05jy09w/`.
+Reviewer polynomial_phase_mixed_review read both full guides and complete
+frozen packet. No defects; I1 predetermined metric anchors clarified in all
+summaries and rechecked. Q1 actual signed complementary placement remains
+open. Full returns/dispositions in continuation review. No Lean change.
+
+Repeated finite differences tolerate every17-power conductor E≤L^C for fixedC,
+and any fixed finite odd prime support excluding3. Full actual17 components
+at polynomial clocks qualify, even at period≥4L. Every other prime component
+and exact forward kick remains. The sufficient shadow-to-V transfer retains
+strict margins, fixed/union lift tags, all L shifts, unbounded anchors and
+indexn+1. No signed complementary primitive estimate or π hit is supplied.
+An exponential17 family can spoil covering; generic short-window rarity
+persists for predetermined subexponential-size anchor sets even with adaptive
+E/lift. No large-window full-primary elision follows, and V is unrestricted.
+
+Frozen `/tmp/pi-poly17-vj3Qus/`, hashes/counts/limits in owner. Parent full-read/
+reconstruction and unchanged replay exit0, empty stderr, identical. Docs94/
+whitespace pass. Exact next tests: for reducedS_(i+L)=P/D, fixedcanonicalk
+requires distance ofqEP−qkMD modulo3EMD to EMD or2EMD <ED/4; unionlifts
+usesqEP modulo3MD withcentersMD,2MD andsame strict tolerance. Neither is
+proved cofinally or tested here as an actualπhitcensus. No external exponential-
+sum theorem used for this accepted result. M4/V remain incomplete.
+
+Fresh08:28:06.204199Z74%, sameaccountcee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z, nonstale/schema1/exit0, credits31793.4978140000 unchanged.
+Additional25baseline96% at2026-11-28T23:45:37.194261Z:22used3unused;
+original60baseline100% at2026-11-28T21:35:38.146768Z:26used34unused.
+Guard72%, ceiling71%. Both author/reviewer completed at this checkpoint;
+continue within allowance, preserving unrelated prompt/config/pendingFrobenius.
+Publication follows required checks; verify current HEAD/remote before resuming.
+
 ## Reviewed short-period shadow checkpoint — 2026-11-29, 08:19 UTC
 
 The short-period consumer passed separate Sol/Medium review and focused

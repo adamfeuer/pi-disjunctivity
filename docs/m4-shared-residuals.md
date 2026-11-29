@@ -1707,3 +1707,69 @@ Unchanged parent replay exit0, empty stderr, byte-identical receipt, saved at
 `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-initialized-remainder-integration-g_euqlz5/parent-replay.txt`
 and `parent-stderr.txt`. Counts do not prove asymptotic equidistribution or
 actual retained-phase placements. Independent review and focused recheck completed. No Lean change.
+
+
+## Polynomial 17-primary uncertainty in an initialized primitive shadow
+
+Paper result relative to public baseline bddab469e60e4fc5d1755aae4c51b1e0ab00b7f0. For every fixed real C>0, put L=3^n, q=3L and let n tend to infinity. For all integers a,k and ν≥0 with 3∤a and E=17^ν≤L^C, the model points
+
+    16^j(a/q+k/E) mod 1,    0≤j<L,
+
+are equidistributed, uniformly in a,k,ν. Explicitly, the supremum of the absolute difference of their average of each fixed continuous circle function from its circle integral tends to zero. Consequently every fixed open interval of positive length is hit on the permitted shifts for every sufficiently large n, uniformly over these choices. The old period condition ord_E(16)=o(L) is unnecessary here. This is a result about a rational model and a conditional application to the fixed BBP recurrence.
+
+### Differencing without wrapping the time interval
+
+Fix a nonzero integer frequency m, and write e(x)=exp(2πix). Choose a fixed positive integer d>C. Set B=2·17^ceil(ν/d); hence B≤34L^(C/d) and 3∤B. Choose 0<γ<min(1−C/d,1/d) and K=floor(L^γ), eventually at least 2. In particular C=1 allows d=2. For any 1≤u<K, the factor 16^(Bu)−1 is divisible by 17^ceil(ν/d): 16²=1+15·17, and raising a unit 1 mod 17^h to the 17th power gains at least one power of 17. Thus the product U=∏(16^(Bu_i)−1) from any d such lags annihilates the denominator E. For p=3 we have the exact identity v₃(16^h−1)=1+v₃(h) for positive h: raising 16 to an exponent prime to 3 preserves its single factor of 3 after subtracting 1; successive cubings gain exactly one by binomial expansion. Therefore
+
+    v₃(maU) = v₃(m)+d+Σ v₃(u_i) ≤ v₃(m)+d+d log₃ K < n
+
+for all large n uniformly in the allowed parameters. The last inequality uses dγ<1.
+
+For clarity, let A_t be the supremum of the absolute mean over j=0,…,L−1 of
+e(m(a/q+k/E)16^(j+b) U_t), where b is any nonnegative integer, U_t is the product for t lags, and the empty product is 1. Take this supremum for fixed a,k,E and the above K,B. A multiplicative difference f(j+h) times the conjugate of f(j) multiplies the current coefficient in the exponent by 16^h−1.
+
+For any such level-t sequence f, replace its mean by the mean of K translates f(j+Bv), 0≤v<K. The absolute change is at most B(K−1)/L by counting at most 2Bv lost or gained terms and averaging. Cauchy–Schwarz in j bounds the modulus of the new mean by the square root of the mean squared modulus of the average of translates. Expand this square. Each of the K diagonals equals 1 before dividing by K². Each off-diagonal mean, up to conjugation, is exactly a level-(t+1) mean, with u the positive difference of two indices below K and its starting offset advanced by the smaller translate. It is bounded by A_(t+1). It follows that
+
+    A_t ≤ B(K−1)/L + (1/K + A_(t+1))^(1/2),    0≤t<d.
+
+At t=d the E term is integral, and the mean equals the complete sum of e(maU16^b x/q) over x≡1 mod 3 modulo q, divided by L. Indeed 16 has order L modulo q by the exact 3-valuation identity, and those L classes comprise its whole orbit. Writing x=1+3v for 0≤v<L gives a geometric series that vanishes because L∤maU16^b. This is the only step using a complete period, after the 17-phase has disappeared; all preceding means use the specified length L and retain the finite-interval boundary. Thus A_d=0, and backward application of the inequality a fixed d times gives A_0=o(1) since BK/L→0 and K→∞, uniformly in the model parameters. Trigonometric polynomial approximation gives the continuous-function assertion. A nonnegative continuous bump of positive integral supported strictly inside an interval gives the hit.
+
+The same argument handles a fixed finite set P of odd primes excluding 3. For E=∏p^νp≤L^C supported on P, replace B by the product over νp>0 of (p−1)p^(ceil(νp/d)−1), with empty product 1. Fermat's little theorem and successive p-th powering give p^ceil(νp/d) dividing 16^B−1. Now B≤(∏_{p∈P}(p−1)) E^(1/d), and v₃(B)≤Σ_{p∈P}v₃(p−1) is bounded independently of the exponents. The displayed 3-valuation gains only the additional constant d·v₃(B). All other steps apply. The constants depend on P and C. Inclusion of arbitrary 3-primary phases would permit E=q and k=−a, giving constant zero.
+
+### Actual initialized source and its clock
+
+Let A(k)=4/(8k+1)−2/(8k+4)−1/(8k+5)−1/(8k+6) and use S_0=A(0)=47/15, S_(i+1)=16S_i+A(i+1). Let D_i be the reduced positive denominator of S_i. Each row through i has denominator dividing lcm(1,…,8i+6), hence so does the integer-weighted sum S_i. Consequently its entire 17-primary conductor E_i=17^v₁₇(D_i) is ≤8i+6. In particular, if i≤L^A for any fixed A>0 then E_i≤L^(A+1) eventually. Write S_i=N/(E_i d₀) in lowest terms; choose 0≤k<E_i with kd₀≡N mod E_i (k=0 when E_i=1). The actual lift C_i=S_i−k/E_i has denominator prime to 17. This removes the full 17-primary component at the anchor, including higher valuations insofar as they actually occur in S_i. For unrestricted anchors the theorem applies to this full component only under a polynomial bound on its actual conductor. If only a smaller polynomial factor is elided, every remaining higher 17-part must be kept. All other prime components and all L forward kicks are retained in the single-prime construction.
+
+There are polynomial anchors with full 17-primary period longer than the entire shift interval. Take E to be the least power of 17 ≥34L and i=(E−1)/8, an integer since 17≡1 mod 8. Then 34L≤E<578L, i>q for large L. The term 4/(8i+1)=4/E is the first and only summand through i having 17-denominator valuation ν=log₁₇ E. Earlier original denominators are <E. At i the other denominators are E+3,E+4,E+5, all prime to 17. The unit coefficient at this first pole cannot cancel, so v₁₇(D_i)=ν. Since 16≡−1 mod 17, v₁₇(16²−1)=1, and raising to the 17th power gains exactly one by binomial expansion (raising to a 17-unit exponent preserves the valuation), ord_E(16)=2E/17≥4L. The canonical k is a 17-unit and hence its phase has this full period. These actual anchors meet the new conductor bound. Their signed placement is unproved.
+
+Put M=16^L and J_i=Σ_(h=1)^L 16^(−h)A(i+h), so S_i+J_i=S_(i+L)/M. Suppose on cofinally many scales there are anchors i→∞, all L shifts permitted, E=17^ν≤L^C for one fixed C, C_i=S_i−k/E, and 3∤a with
+
+    |q(C_i+J_i)−a| < 1/(4M).
+
+For t_n=16^nπ−S_n>0, t_n=O((n+1)^−2), the circle distance of 16^(i+j)π from the model at j<L is ≤(1/(4q)+t_(i+L))16^j/M. Subtracting t_(i+j) costs uniformly o(1). A fixed smaller interval strictly inside a requested interval, leaving positive margin, is eventually hit by the model, so bbpRecurrence(i+j+1)=fract S_(i+j) hits the requested interval at arbitrarily late i+j. This includes intervals with endpoint 0 or 1. For a fixed lift k the terminal test is |qE S_(i+L)−zM|<E/4 with 3∤z and z≡qk mod E, since z=Ea+qk. In the complementary coordinates |qE(C_i+J_i)−z′|<E/(4M), its numerator z′=Ea satisfies E|z′ and 3∤z′. For existence among all k the congruence modulo E drops by coprimality with q; the primitive tag remains. Neither signed test has been established for the actual recurrence. No anchor family is necessary for V.
+
+### Calibration and exponential boundary
+
+In the changed-period metric model x_i=16^iα−t_(i+L)/M with uniform α mod 1, the union-lift condition is |qE x_i−z|<E/(4M) for some 3∤z. Over powers of 17≤L^C these events are nested under divisibility by multiplying z and the inequality by 17. For the largest admissible E, qE x_i reduced modulo 3 is uniform because qE16^i/3 is a positive integer. For large L the two admissible neighborhoods modulo 3 are disjoint; their total normalized length is E/(3M). Thus even adaptive choice of the 17-power and lift yields measure ≤N_L L^C/(3M) over a deterministic collection of N_L anchors. If log(max(1,N_L))=o(L), the resulting bounds are summable along L=3^n. Almost every changed period has only finitely many such successes. This gives no assertion about π.
+
+There is an exponential counterexample even within the 17-powers. Fix 0<η≤1, take r=floor(ηL) and E the least 17-power ≥16^r. Choose aE≡1 mod q and k=(1−aE)/q. Then a is primitive and a/q+k/E=1/(qE). For j<r the model lies in [0,1/(16q)], so at least η+o(1) of its mass approaches 0. A continuous bump equal to 1 near 0 with integral <η disproves equidistribution. At η=1 every permitted shift misses (1/8,1/4). Here E<17·16^r. This counterfamily concerns arbitrary model numerators, while the actual source fixes its phase. In particular a bound i≤L²16^L gives only a potentially exponential bound 8i+6 on E_i. The polynomial theorem does not transfer full 17-elision to all such anchors. Neither rare-event calibration nor the exponential counterexample rules out an actual signed hit.
+
+The first unsupported implication for an M4 proof is a cofinal signed primitive placement of the complementary initialized head with every forward kick included. An explicit next test at the displayed first-pole anchors is the terminal congruence and strict integer inequality |qE P−zMD|<ED/4 for reduced S_(i+L)=P/D, preserving the fixed-lift residue z≡qk mod E (or stating an actual union-lift argument), 3∤z and the allowed shift window. No external exponential-sum theorem, source digit census or Lean changes were used. Exact finite fixtures test derivative phases, complete cancellation and its boundary, source valuations, congruences and model counterexamples. They do not establish the asymptotic proof or any cofinal actual hit. V remains open.
+
+### Caller reconstruction and frozen evidence
+
+Packet `/tmp/pi-poly17-vj3Qus/`: report0b5551368aee3abc5b7968f5b57971f728179976253ae129a614a89b24f9623f;
+checker022cf774d416e56bc8fd7714f3f06b714d401b4cdd750be7de8caa0624b6b222;
+receipt0589b91a3ae665b757b4a721e569873e708cf31f51f55af9e6087183ec276c93;
+SHA256SUMS944b9274530e4d5678bc154407aa69c44337d9b37cf1f4e19c3cfcf75d48feb1.
+Parent read the full report/checker and reconstructed the finite-interval
+supremum recurrence, annihilation/strict3valuation, finite-support variant,
+full incoming pole and conductor bound, fixed/union terminal congruences,
+metric nesting and exponential17 counterfamily. Unchanged parent replay
+exit0, empty stderr, byte-identical receipt, saved under
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-primepower-phase-integration-_05jy09w/`.
+Counts:57 annihilations,165 zero histograms,6 nonzero boundary cases,
+240 cube expansions,512 fixed-support annihilations,615 source reductions,
+3 incoming poles,72 signed coordinate tests,452 exponential boundary shifts.
+These finite fixtures do not prove the asymptotic result or test an actual
+π hit. Separate independent review and focused recheck completed; no Lean change.

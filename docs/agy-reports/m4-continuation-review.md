@@ -8894,3 +8894,58 @@ This was a read-only hash, diff, and mathematical recheck. No checker, build, or
 
 Whole cycle: no defects; one clarification implemented and rechecked; one
 open initialized joint-placement question. No actual hit or V/M4 acceptance.
+
+
+## Polynomial prime-power phase consumer — 2026-11-29 UTC
+
+Fresh GPT-6.2 Sol/Medium reviewer `/root/polynomial_phase_mixed_review` read
+both full guides at recorded hashes798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c
+andc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+Replacement procedure, baselinebddab469e60e4fc5d1755aae4c51b1e0ab00b7f0,
+exact four-file task diffbc4d5ce17ad24b0095a9eac2e59640b7698ae1bb728d7c35e61849f09329fed8;
+focused122d5c4e1ff8a3d816028e78de8214bc4aa7223c156d34694f71d9308bb48f66,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-primepower-phase-integration-_05jy09w/`.
+Unrelated work excluded. Frozen packet hashes/counts, parent full reconstruction
+and unchanged replay exit0/empty stderr/byte-identical in owner. Caller docs94
+and whitespace pass; paper-only change, no new Lean build or proof claim.
+
+Full initial return, typography normalized only:
+
+Verdict. The four-file patch establishes a sound paper-level uniform equidistribution result for the stated rational model with polynomially bounded17-primary conductor, and for conductors supported on a fixed finite set of odd primes excluding3. The BBP application is conditional. The source clock supplies admissible conductors, not the cofinal signed primitive placements needed for V/M4.
+
+I independently checked the finite-window proof. The average translation loss is at most B(K−1)/L, and every off-diagonal term is in the next-level supremum with the smaller translate absorbed into the starting offset. At depth d, the product kills the E-phase and the remaining coefficient has3-valuation strictly below n, so the complete orbit sum on1mod3 vanishes. The fixed-support variant adds only a bounded valuation cost. This argument is uniform in the model parameters and does not wrap the original interval. The exponential counterfamily has the advertised model-only scope.
+
+For the source application, the first-pole row has a unique denominator term of maximal17-valuation, so its full phase really has period at least4L. The exact forward split and checked tail bound give the required uniform margin at every j<L. The checked recurrence bridge uses indexi+j+1, and choosing a target subinterval with positive interior margin covers targets touching0 or1.
+
+Defects
+
+None found in the paper result or conditional transfer.
+
+Nonblocking improvements
+
+I1 — Preserve the metric quantifier in the summaries. docs/proof-plan.md:1609, docs/proof-blueprint.md:249, and docs/research-log.md:9175 compress the owner’s metric statement enough to obscure that the anchor sets are fixed independently of the changed period. The proof at docs/m4-shared-residuals.md:1753 permits adaptive choice of E and the lift, not adaptive choice of anchors from an unrestricted search. Retain “for each fixed sequence of deterministic subexponential-size anchor sets” in the summaries. No change to the owner argument is needed.
+
+Open questions and missing evidence
+
+Q1 — Actual signed placement remains open. docs/m4-shared-residuals.md:1749–1757. At the first-pole anchors, the next discriminating source test is an exact integer test with the canonical k, primitive tag, and strict tolerance all retained. For reduced S_(i+L)=P/D, reduce qEP−qkMD modulo3EMD. Its circular integer distance from either EMD or2EMD must satisfy4dist<ED. This is the fixed-lift test. The union-lift test instead reduces qEP modulo3MD, with centers MD,2MD and the same strict tolerance. A caller-run test can distinguish these at individual anchors, but only a cofinal argument would unblock V via this route. I did not run the test.
+
+Coverage and evidence. I reviewed the exact four-file patchbc4d5ce17ad24b0095a9eac2e59640b7698ae1bb728d7c35e61849f09329fed8 against baselinebddab469e60e4fc5d1755aae4c51b1e0ab00b7f0, read both adversarial guides in full at the supplied hashes, and read AGENTS.md, the replacement and disposition procedure, the full frozen report and checker, and the pertinent existing Lean interfaces. I independently checked the packet hashes and compared the saved caller replay with the frozen receipt. They are byte-identical and the saved stderr is empty. The successful execution is caller evidence. I ran no checker, Lean build, or probe. The finite receipts do not establish the asymptotic result or any actual placement, and this patch contains no new Lean proof or tooling adoption.
+
+Caller disposition I1: summaries now retain predetermined anchor sets
+independent of changed period, adaptive modulus/lift only. Q1 exact tests
+recorded here as an open mathematical obligation, not executed as an actual
+π-hit census. No cofinal placement follows. Focused recheck pending.
+
+Full focused return, typography normalized only:
+
+Focused recheck complete. The revised summaries preserve the owner’s metric quantifier without changing the paper result.
+
+Defects: None remaining or new.
+Improvements: I1 resolved in the plan, blueprint, and research log. All three now fix the deterministic anchor sets independently of the changed period. The log explicitly limits adaptive choice to E and the lift. No new improvements.
+Open questions: Q1 remains open. No actual signed placement was established or tested, so V/M4 remain incomplete. This does not block the paper result.
+
+I verified the focused patch hash122d5c4e1ff8a3d816028e78de8214bc4aa7223c156d34694f71d9308bb48f66 at the same baseline and compared it with the prior reviewed patch. Only the three summary passages changed. Both guide hashes remain unchanged. No checker, build, or source test was run.
+
+Whole cycle: no defects; one summary clarification implemented/rechecked;
+actual initialized joint-placement question retained. No actual hit, new
+kernel theorem or V/M4 acceptance. Review agreement is not a proof certificate.

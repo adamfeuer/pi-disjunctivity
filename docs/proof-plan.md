@@ -1597,3 +1597,16 @@ or actual complementary hit follows. PeriodL can fail. The remaining premise
 is cofinal signed primitive smallness for the exact complement, with strict
 error, all permitted shifts and recurrence indexn+1. V/M4 remain incomplete;
 no new Lean theorem or actual π word occurrence.
+
+
+The [polynomial prime-power phase extension](m4-shared-residuals.md#polynomial-17-primary-uncertainty-in-an-initialized-primitive-shadow)
+passed independent paper review and focused recheck. Repeated finite differencing tolerates
+any17-primary phase of conductor≤L^C for fixedC, and the same for conductors
+supported on a fixed finite set of odd primes excluding3. Full actual17 parts
+at polynomial anchors qualify, including source clocks with phase period≥4L.
+This strengthens the conditional shadow consumer beyondperiodoL, but supplies
+no signed primitive placement of its initialized complement and exact kicks.
+Adaptive polynomial17 elision still fails generically for each fixed sequence
+of deterministic subexponential-size anchor sets, independent of the changed
+period. Exponential17 phases can spoil covering, so no extension to full
+primary factors at H=L²16^L follows. V/M4 remain incomplete; no Lean change.
