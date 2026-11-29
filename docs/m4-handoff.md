@@ -2,6 +2,26 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 02:19 UTC
+
+Public7b983b716082664d44831a14002c65f1de071440 pushed, remote equality verified.
+Actual Taylor/Stirling/finite residue weights now pass full build7291jobs,
+Test and separate review. Six standard3 axiom guards; I1 row reference and
+I2 exact factorial-cutoff k=c=Q=2 consumer applied/rechecked. Preparing the
+reviewed publication of MomentTaylorWeights/root/Test/status. It proves no
+permutation/grid, canonical carry or phase placement. V/M4 incomplete.
+No active author/reviewer. Next bounded question: binary residue lifting and
+permutation from the actual finite weights, with all parity/cutoff bounds.
+Parent preliminary odd-power lemma in `/tmp/pi-m4-grid-lift/OddPowers.lean`
+compiles: odd x has x^(4*2^i)=1 mod16*2^i. It is not accepted/reviewed yet.
+
+Latest usable02:15:40.672384Z90%, accountcee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z,credits31793.4978140000 unchanged. Additional25block
+baseline96% at2026-11-28T23:45:37.194261Z:6used19unused. Original60trial
+baseline100% at2026-11-28T21:35:38.146768Z:10used50unused. Reserveguard72%,
+ceiling71%; no reset/purchase/credit use. Continue authorized research.
+No PR authorized. Preserve unrelated prompt/Frobenius/user edits.
+
 ## Live second-block continuation — 2026-11-29, 02:11 UTC
 
 Publica417ef58137ee2f29edea40de4c476536e896f65 pushed, remote equality verified.

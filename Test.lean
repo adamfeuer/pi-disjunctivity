@@ -2785,3 +2785,136 @@ example : ∃ z₁ z₂ : ℤ,
 #print axioms PiDisjunctivity.BBPAsymptotics.shifted_endpoint_absolute_bounds_refined
 
 end ShiftedSuffixAudit
+
+
+namespace MomentTaylorWeightsAudit
+open PiDisjunctivity PiDisjunctivity.BBPAsymptotics Polynomial Finset
+open scoped Polynomial PowerSeries
+
+example (k : ℕ) :
+    numeratorMomentShift k 0 = ((∑ i ∈ range (k+1),
+      (k.stirlingSecond i : ℤ) * i.factorial *
+        PowerSeries.coeff i numeratorMomentTaylorSeries : ℤ) : ℝ) :=
+  numeratorMoment_stirling k
+
+example (k c Q : ℕ) (D z : ℤ) (hc : Q ∣ c.factorial)
+    (hz : shiftedNumeratorMoment k D = (z : ℝ)) :
+    (z : ZMod Q) = ∑ a ∈ range c, (numeratorMomentWeight c a : ZMod Q) *
+      (8*(D : ZMod Q) - (a : ZMod Q))^k :=
+  shiftedNumeratorMoment_mod_factorial k c Q D z hc hz
+
+example (c a : ℕ) :
+    numeratorMomentWeight c a = ∑ i ∈ range c,
+      PowerSeries.coeff i numeratorMomentTaylorSeries * ((-1:ℤ)^(i-a) * (i.choose a : ℤ)) :=
+  numeratorMomentWeight_formula c a
+
+example (k c Q : ℕ) (D z : ℤ) (hk : Odd k)
+    (hc : Q ∣ c.factorial)
+    (hz : shiftedNumeratorMoment k D = (z : ℝ)) :
+    (z : ZMod Q) = -(∑ a ∈ range c, (numeratorMomentWeight c a : ZMod Q) *
+      ((a : ZMod Q) - 8*(D : ZMod Q))^k) :=
+  shiftedNumeratorMoment_mod_factorial_odd k c Q D z hk hc hz
+
+example (n : ℕ) :
+    PowerSeries.coeff n numeratorMomentTaylorSeries -
+      2 * (if 1 ≤ n then PowerSeries.coeff (n-1) numeratorMomentTaylorSeries else 0) -
+      2 * (if 3 ≤ n then PowerSeries.coeff (n-3) numeratorMomentTaylorSeries else 0) -
+      (if 4 ≤ n then PowerSeries.coeff (n-4) numeratorMomentTaylorSeries else 0) =
+    (Nat.choose 9 n : ℤ) - Nat.choose 10 n :=
+  numeratorMomentTaylor_recurrence n
+
+example (c : ℕ) (hc : 2 ∣ c.factorial) :
+    ∑ a ∈ (range c).filter Odd, (numeratorMomentWeight c a : ZMod 2) = 1 :=
+  numeratorMomentWeight_odd_sum c hc
+
+-- Public definition bodies can be consumed through the root.
+example : PowerSeries.coeff 0 numeratorMomentTaylorSeries = 0 := by
+  simp [numeratorMomentTaylorSeries, PowerSeries.coeff_zero_eq_constantCoeff_apply]
+example (a : ℕ) : numeratorMomentWeight 0 a = 0 := by simp [numeratorMomentWeight]
+
+-- The first signed Taylor coefficient and its factor-two successor are explicit.
+example : PowerSeries.coeff 1 numeratorMomentTaylorSeries = -1 := by
+  have h0 := numeratorMomentTaylor_recurrence 0
+  have h1 := numeratorMomentTaylor_recurrence 1
+  norm_num at h0 h1
+  linarith
+example : PowerSeries.coeff 2 numeratorMomentTaylorSeries = -11 := by
+  have h0 := numeratorMomentTaylor_recurrence 0
+  have h1 := numeratorMomentTaylor_recurrence 1
+  have h2 := numeratorMomentTaylor_recurrence 2
+  norm_num [Nat.choose] at h0 h1 h2
+  linarith
+
+-- A signed shift, actual quadratic moment and nontrivial modulus consume the bridge.
+example : ((-39 : ℤ) : ZMod 16) = ∑ a ∈ range 6,
+    (numeratorMomentWeight 6 a : ZMod 16) *
+      (8 * ((-1 : ℤ) : ZMod 16) - (a : ZMod 16)) ^ 2 := by
+  apply shiftedNumeratorMoment_mod_factorial 2 6 16 (-1) (-39) (by decide)
+  norm_num [shiftedNumeratorMoment_two]
+
+-- Odd order retains the exterior minus and works for every actual integer representative.
+example (z : ℤ) (hz : shiftedNumeratorMoment 7 (-3) = (z : ℝ)) :
+    (z : ZMod 16) = -(∑ a ∈ range 6, (numeratorMomentWeight 6 a : ZMod 16) *
+      ((a : ZMod 16) - 8 * ((-3 : ℤ) : ZMod 16)) ^ 7) :=
+  shiftedNumeratorMoment_mod_factorial_odd 7 6 16 (-3) z (by decide) (by decide) hz
+
+-- The all-order statement includes the constant-moment cancellation.
+example : (0 : ZMod 16) = ∑ a ∈ range 6, (numeratorMomentWeight 6 a : ZMod 16) *
+    (8 * ((-3 : ℤ) : ZMod 16) - (a : ZMod 16)) ^ 0 :=
+  shiftedNumeratorMoment_mod_factorial 0 6 16 (-3) 0 (by decide)
+    (by simpa using shiftedNumeratorMoment_zero (-3))
+
+-- Integrality supplies the representative; no extra arithmetic premise remains.
+example (k : ℕ) (D : ℤ) : ∃ z : ℤ, shiftedNumeratorMoment k D = (z : ℝ) ∧
+    (z : ZMod 16) = ∑ a ∈ range 6, (numeratorMomentWeight 6 a : ZMod 16) *
+      (8 * (D : ZMod 16) - (a : ZMod 16)) ^ k := by
+  obtain ⟨z,hz⟩ := shiftedNumeratorMoment_integer k D
+  exact ⟨z,hz,shiftedNumeratorMoment_mod_factorial k 6 16 D z (by decide) hz⟩
+
+-- Exact k=c cutoff: the known actual moment uses both explicit weights 1,-1.
+example : ((-39 : ℤ) : ZMod 2) = 1 := by
+  have h0 : PowerSeries.coeff 0 numeratorMomentTaylorSeries = 0 := by
+    simp [numeratorMomentTaylorSeries, PowerSeries.coeff_zero_eq_constantCoeff_apply]
+  have h1 : PowerSeries.coeff 1 numeratorMomentTaylorSeries = -1 := by
+    have he0 := numeratorMomentTaylor_recurrence 0
+    have he1 := numeratorMomentTaylor_recurrence 1
+    norm_num at he0 he1
+    linarith
+  have hw0 : numeratorMomentWeight 2 0 = 1 := by
+    rw [numeratorMomentWeight_formula]
+    norm_num [Finset.sum_range_succ, h0, h1]
+  have hw1 : numeratorMomentWeight 2 1 = -1 := by
+    rw [numeratorMomentWeight_formula]
+    norm_num [Finset.sum_range_succ, h0, h1]
+  have hcut := shiftedNumeratorMoment_mod_factorial 2 2 2 (-1) (-39) (by decide)
+    (by norm_num [shiftedNumeratorMoment_two])
+  have hright : (∑ a ∈ range 2, (numeratorMomentWeight 2 a : ZMod 2) *
+      (8 * ((-1 : ℤ) : ZMod 2) - (a : ZMod 2)) ^ 2) = 1 := by
+    norm_num [Finset.sum_range_succ, hw0, hw1]
+  exact hcut.trans hright
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.numeratorMoment_stirling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.numeratorMoment_stirling
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_mod_factorial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_mod_factorial
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.numeratorMomentWeight_formula' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.numeratorMomentWeight_formula
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_mod_factorial_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_mod_factorial_odd
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.numeratorMomentTaylor_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.numeratorMomentTaylor_recurrence
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.numeratorMomentWeight_odd_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.numeratorMomentWeight_odd_sum
+
+end MomentTaylorWeightsAudit

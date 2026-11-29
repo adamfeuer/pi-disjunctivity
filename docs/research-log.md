@@ -8672,3 +8672,36 @@ credits31793.4978140000. Additional25block96%:6used19unused; original100trial
 10used50unused. Reserveguard72%,ceiling71%; no reset/purchase/credit use.
 Continue with the exact finite-weight joint-grid prerequisite and actual
 placement question. V/M4 incomplete.
+
+
+## 2026-11-29 — Actual moments to integral finite weights kernel implementation
+
+[MomentTaylorWeights.lean](../PiDisjunctivity/BBP/MomentTaylorWeights.lean)
+proves the unconditional all-order finite Stirling transform for the actual
+raw moments, using integer coefficients of the explicit signed rational
+formal Taylor series. Triangular recurrence uniqueness identifies the actual
+real geometric moments with the polynomial model; they are not redefined.
+
+For every Q dividing c!, the same finite signed Pascal weights represent
+actual P_k(D) modulo Q for all k and signed D. An actual integer representative
+is supplied by checked integrality. Odd k has the exterior minus sign; the
+odd-index weights sum to1 mod2 when2 divides c!. All Taylor coefficients
+have the explicit integer recurrence. This formalizes the exact bridge used
+by the reviewed PB/JG argument, not its lifting, permutation, geometric grid,
+canonical initialized carry or target placement. V/M4 remain incomplete.
+
+Pinned full build7291jobs and Test exit0; six exact standard3 axiom guards.
+Root definition probes, low coefficients0,-1,-11, signed P2(-1)=-39 mod16,
+odd7>cutoff6, constant cancellation and an actual integer-witness consumer
+pass. Independent review no D/blocking Q. I1 row reference and I2 exact known
+moment at k=c=Q=2 were implemented and independently rechecked. The latter
+independently derives weights1,-1 and the RHS residue before consuming the
+actual bridge. Full review scope/returns are in the
+[review record](agy-reports/m4-continuation-review.md#actual-taylorstirling-finite-residue-bridge--2026-11-29-utc).
+
+Latest fresh02:15:40.672384Z90%, same original account/prolite/window/
+credits31793.4978140000. Additional25block96%:6used19unused; original100trial
+10used50unused. Reserveguard72%,ceiling71%; no reset/purchase/credit use.
+Next bounded proof question: exact binary residue lifting/permutation from
+these actual finite weights, retaining all cutoff and parity hypotheses.
+Actual phase-placement work remains open, distinct from this prerequisite.

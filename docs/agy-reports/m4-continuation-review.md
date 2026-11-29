@@ -7762,3 +7762,58 @@ Focused return:
 
 Final source eac91378518d3908cfe483a9c62fd0807d0458b8b2ce27812fa7f57001511a67;
 Test55c96cbf14db6f4ffbfbc4c80de8dcffbfb34b53031476a495c426a79f1a0a8e.
+
+
+## Actual Taylor/Stirling finite residue bridge — 2026-11-29 UTC
+
+Independent Sol/Medium `/root/actual_taylor_weights_review` assessed exact
+packet `/tmp/pi-m4-taylor-review/scope.txt`,
+SHA256df916f7b7e5ba3d619bea4c6ac4b23907ab3d1587e3adf64c602cb5d943bf581,
+baseline7b983b716082664d44831a14002c65f1de071440. Scope: new
+MomentTaylorWeights, root import/Test append, new blueprint row plus raw-row
+status and owner last section. All unrelated user/Frobenius work excluded.
+Sourcec67253ec4ac44b8781063d56e49ef0cc69bd5fade1723e8e0a36705c4483d375;
+root2fdb0b555e6f0a2cff8ebdab76a630e90e8a38c317421cbedcf75393ed300f1f;
+initialTestadfb99b9b8855a7d663cf148faf0780984d6c60b6a0fa1237c2557562274ec41.
+Astra author packet f6ff4d702dc624d887fc6da7a97de6c8541e578fe3449387046abd821faf2711
+and probe e6972ce01b93f9fbf860dfabf8389d4b4a1e9b358054d8e0bb5b8fc642dd1d4d
+remain immutable in `/private/tmp/momentbridge.5rXH3r7S/`. Parent integrated
+explicit exposed definitions/private helpers/public Mathlib types and signed
+Taylor/Pascal proofs. Worker and parent builds are separately stated evidence.
+
+Parent full pinned build7291jobs, Test and early root definition probes exit0;
+six new guarded axioms are propext,Classical.choice,Quot.sound only. Root
+consumers include signed negative shifts, actual P2(-1)=-39, odd order7,
+constant-moment cancellation and actual integer-representative existence.
+Initial audit failures were finite-choose normalization/cast elaboration,
+repaired without mathematical hypotheses or trust-option changes. No new
+external dependency or pin change. All reviewer checks were read-only.
+
+No D or blocking Q. I1 stale row reference corrected, I2 exact known-value
+factorial cutoff k=c=Q=2 added and Test exit0; focused review passed.
+No dyadic permutation, grid geometry, canonical placement or V/M4 result.
+Full initial review follows.
+
+> Verdict. The frozen diff establishes the actual BBP moment-to-residue bridge for every natural order and signed integer shift. The weights depend only on the cutoff, and the proof uses the actual geometric moments rather than defining them by the desired formula. This accepts the finite-weight bridge, not the dyadic permutation, initialized phase placement, or M4.
+>
+> The critical link is MomentTaylorWeights.lean:99–173. Matching Taylor coefficients through order k gives the polynomial model the same triangular recurrence as the actual geometric moment in TailAsymptotics.lean:295–325. The coefficient of the current moment is one, so strong induction identifies the two. At MomentTaylorWeights.lean:182–236, every omitted term carries an i! with i>=c, so Q|c! kills it. The shift then recombines to(8D-a)^k with the same weights for all k,D. The odd-order minus sign is correct, and the parity corollary retains2|c!. Modulus zero has an impossible premise, modulus one is valid, and existing integrality supplies the representative required by the residue theorem. I found no analytical convergence claim beyond the already checked geometric moments.
+>
+> Defects. None.
+>
+> Nonblocking improvements. I1 — Update a stale cross-reference. docs/proof-blueprint.md:94 still says the next row is the finite expansion. The inserted Taylor/Stirling row is now next, and the expansion is at line96. Name the expansion row directly. A prose inspection is sufficient.
+>
+> I2 — Add a concrete cutoff test when useful. The quadratic audit at Test.lean:2848–2853 uses k=2<c=6, so it does not exercise the cutoff in a case with a known actual integer value. Reuse D=-1,z=-39 with k=c=Q=2. Explicitly instantiate the bridge and independently reduce the right-hand side using the two weights1,-1 from u0=0,u1=-1. This is optional because the generic proof handles the cutoff and the existing odd-order audit already instantiates k>c. Proposed test not run.
+>
+> Open questions or missing evidence. None blocking this bridge. The first unsupported downstream step is the Lean dyadic lifting and permutation consuming the odd-order residue theorem. Even a checked permutation would not identify the canonical initialized carry or prove visitation.
+>
+> Coverage and evidence. Reviewed the exact packet at baseline7b983b716082664d44831a14002c65f1de071440, SHA256df916f7b7e5ba3d619bea4c6ac4b23907ab3d1587e3adf64c602cb5d943bf581. Independently verified the baseline, packet hash, and that the frozen new-file text matches the production file. Read AGENTS.md, the replacement/disposition procedure, and both guides in full. The Lean guide hash is798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c. The strategy/tooling guide hash is c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b. Inspected the root export, exact type consumers, and six guarded axiom audits. The successful pinned build, root probe, and Test.lean run are caller receipts, not reviewer executions. No builds, probes, edits, or Git mutations were performed during review.
+
+Focused return:
+
+> Both improvements are implemented. No new defects or acceptance-blocking questions.
+>
+> I1. docs/proof-blueprint.md:94 now names the shifted-tail finite expansion row directly.
+>
+> I2. Test.lean:2874–2894 explicitly applies the residue bridge at k=c=Q=2,D=-1,z=-39. It separately derives the two weights1,-1, reduces the finite sum to1 mod2, and joins the equalities with hcut.trans hright. The earlier signed, odd-order, and integrality tests remain intact.
+>
+> The revised Test.lean SHA256 matches0f45235f3d92ad50e53b6d3a7a0868fd44e0ec5f5bc606b52b28244f431b76b9. The production module and root export are unchanged from the first review. Both guide hashes are unchanged. Test session3911 and git diff --check passed per caller receipts. This follow-up was read-only and did not rerun them.

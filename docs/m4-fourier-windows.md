@@ -3307,3 +3307,36 @@ retained. The placement premise is not proved; this is a conditional
 consumer, not an actual visit. Full build/root audits and independent review
 are complete; domain wording and an odd-boundary consumer were clarified and
 rechecked. Joint-grid permutation/initialized phase selection and V remain open.
+
+
+### Kernel bridge from actual moments to finite Taylor weights
+
+[MomentTaylorWeights.lean](../PiDisjunctivity/BBP/MomentTaylorWeights.lean)
+now identifies every actual raw U_k with the finite Stirling transform
+sum_(i<=k)S(k,i)*i!*u_i. Here u_i are the integral formal Taylor coefficients
+of-y(1+y)^9/(1-2y-2y^3-y^4). The signed numerator/denominator identity is
+proved algebraically, and recurrence uniqueness connects it to the actual
+convergent real BBP moments. No real convergence of a Taylor or asymptotic
+series is assumed or claimed.
+
+For every natural Q dividing c!, the finite weights
+
+    w_a=sum_(i<c)u_i*(-1)^(i-a)*choose(i,a), 0<=a<c,
+
+are independent of k and signed integer D, with choose(i,a)=0 when i<a.
+For any integer z equal to the actual shifted P_k(D), the checked formula is
+
+    z=sum_(a<c)w_a*(8D-a)^k mod Q.
+
+The existing moment-integrality theorem supplies z. Odd k gives
+-sum w_a*(a-8D)^k. The actual first moment proves the odd-index weight
+sum equals1 mod2 whenever2 divides c!. All Taylor coefficients also satisfy
+the explicit integer recurrence from denominator1-2y-2y^3-y^4. Modulus zero
+has an impossible factorial-divisibility premise; modulus one is permitted.
+
+Full pinned build/root audits and independent review are complete. I1 stale
+row reference and I2 exact known-value factorial-cutoff audit were applied
+and rechecked. This closes the exact finite-weight bridge used in the
+paper PB/JG argument. The dyadic residue lifting/permutation,
+grid geometry, corrected-output consumer and actual canonical comparison
+remain separate obligations. No target placement or V/M4 proof follows.
