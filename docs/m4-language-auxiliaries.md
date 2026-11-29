@@ -1961,3 +1961,117 @@ No digit-word census, Lean change or eventual-law counterexample. Independent
 mathematical/transcription review completed with no defects. I1 cut-free
 decomposition clarification applied; Q1 actual late placement remains open.
 V/M4 remain open.
+
+
+## Quiet-return local digits still leave many real lifts
+
+This second Sol block tests whether actual complementary phases at prime
+returns can be placed using their initialized finite-field description.
+For p=8m+1, d=ord_p(16), B=16^d and n_j=m+jd, retain zero history and
+C_n=S_n-4*16^(n-m)/p on m<=n<4m. Let R_n be the zero-initialized rational
+recurrence with each individual p-divisible forcing summand omitted. Then
+R_n=C_n throughout that block. The canonical finite-part forcing from
+[the initialized finite-log identity](m4-transform-phases.md#a-finite-logarithm-identity-removes-c0)
+is exactly this regularized forcing modulo p, including at the poles.
+Its zero constant gives C_n=C_ff(n+1) mod p, extending the earlier pre-pole
+bridge to the actual cofactor. R_(p-1)=0 mod p gives the exact backward identity
+
+    C_n=16^(n-p+1)*R_(p-1)-sum_(i=n+1)^(p-1)16^(n-i)*A_p^reg(i).
+
+Only modulo p may the endpoint term be discarded. At a return the real
+phase is fract(C_(n_j)+4/p), but the phase-equivalent p-integral raw lift is
+
+    S_(n_j)-4/p=C_(n_j)+4*(B^j-1)/p.
+
+Modulo p^s its integer correction is
+4*sum_(k=1)^min(j,s) binom(j,k)*(B-1)^k/p. At p=73 the cofactor residues
+at9,18,27 are21,7,60, while raw-lift residues are21,46,65. The uncorrected
+endpoint R_72=15*73 mod73^2, so its mod-p reset cannot simply be promoted
+to mod-p^2. This does not challenge the corrected supercongruences in the
+[prime-square calculation](m4-prime-square-lift.md).
+
+There is a quantitative obstruction to consuming these local data alone.
+Put D=den(C_m), u=D*C_m and F=floor(S_m). Then den(S_m)=pD and
+log D=6m+o(m), using [the evaluated denominator exponent](m4-prime-compression.md#the-evaluated-denominator-exponent). Fix
+alpha>=0, sigma>=0, sigma+alpha*log16<6, and a uniform target width w>0.
+For any integer s>=0 with s*log p<=sigma*m, prescribe open arcs of width
+at least w at selected return times beginning at m and ending by m+alpha*m.
+Here arcs mean ordinary open intervals strictly inside(0,1); shrink any
+endpoint or wrapping target to such an interval first.
+For every fixed0<rho<6-sigma-alpha*log16 and sufficiently large eligible p,
+at least exp(rho*m) distinct nonactual comparison entries realize the
+whole prescribed vector, while retaining:
+
+- actual history through m-1, the fresh4/p and every other forcing value;
+- the exact entry denominator pD and integer floor F;
+- every quiet cofactor residue modulo p^s, and pS_n modulo p^(s+1).
+
+The sole change is a p-free rational edit delta to the other part of A(m).
+It can have exponential arithmetic height; the exact forcing and its
+polynomial coefficient-height restriction are lost at that index. No actual
+avoidance, unchanged-forcing comparison or simultaneous all-prime comparison
+is asserted. Later reduced denominators can differ.
+
+For the proof, consecutive selected phases obey fract(b*x+g), with
+b>=16^d>=p+1 and actual accumulated forcing g. Backward selection of an
+entire inverse interval inside each preceding target gives one allowed
+entry interval J of width at least w/(2*16^L), L the final lag. For an
+inverse of(r,v) inside(a,b_0), choose an integer in
+(b*a+g-r,b*b_0+g-v); its length exceeds1 once(p+1)*w-1>1.
+Successive multipliers telescope, so this works for a growing number of
+selected returns under the uniform width and lag bounds.
+
+Choose C'_m=u'/D with u'=u+p^s*k and gcd(u',D)=1. Requiring
+F+inf J<u'/D+4/p<F+sup J selects the actual entry floor, without assuming
+that the cofactor and entry have the same floor. Admissible integers k form
+a block of length at least D*|J|/p^s-1. In a block of W integers,
+inclusion-exclusion leaves at least W*phi(D)/D-2^omega(D) units because
+p^s is coprime to D. The bounds phi(D)/D>=2^-omega(D) and
+D>=(omega(D)+1)! imply omega(D)=O(m/log m). The unit loss is subexponential,
+whereas the block has lower exponential rate at least6-sigma-alpha*log16.
+Excluding k=0 leaves the stated count. The exact difference at n>=m is
+16^(n-m)*delta, delta=(u'-u)/D, proving all local agreements, including
+the regularized endpoint modulo p^s. For the first three returns take
+alpha=2 and sigma<6-2*log16. This permits precision s on the scale
+m/log p, rather than merely a fixed power of p.
+
+A small-real-edit variant programs only returns beginning at j>=H+1,
+H>=1 fixed. Insert at m a one-sided interval of width p^-H adjacent to
+the actual entry phase, on a side with room. Its first expansion is at
+least(16^d)^(H+1), so the same backward proof gives0<abs(delta)<p^-H.
+The forcing-height limitation remains.
+
+Return supply itself is unbounded: for each fixed h>=1 there are unbounded
+primes with8h dividing p-1 and d dividing(p-1)/(8h)=m/h. An elementary
+paper proof uses the number field generated by a primitive8h-th root zeta
+and beta with beta^(8h)=16. Choose an integral primitive element theta and
+its monic minimal polynomial f. Infinitely many primes divide nonzero
+integer values of f: otherwise, with Q their finite product and
+c=f(x_0)!=0, f(x_0+cQt)/c is an unbounded integer polynomial congruent1
+mod Q, a contradiction. Outside finitely many coefficient denominators,
+a root of f in F_p evaluates zeta,beta and the inverses of zeta^j-1,
+1<=j<8h, in F_p. Thus zeta retains exact order8h and
+16^((p-1)/(8h))=beta^(p-1)=1. Such anchors have at least2h+1 returns
+through lag2m. This supplies indices, not actual spacing or placement.
+
+Knowing the actual entry floor, p^s>=D suffices for uniqueness of its lift
+on the D-grid; the coarse real height gives the sufficient threshold
+p^s>=4D16^m without that floor. These are reconstruction bounds, not
+distribution estimates or necessary precision thresholds. The unresolved
+step is control of the integer lift selected by unchanged actual forcing.
+More returns or a finite-part identity alone do not supply it. The next
+test must constrain that lift, for example through a prescribed nearest
+branch or a simultaneous-prime canonical inequality.
+
+Immutable packet `/tmp/pi-m4-actual-return-lifts.XiSjbDp6/`: report hash
+`c5eccf14825e6297d687742cccf9630bd1e3bcf0781c487e4b908d20075fda03`,
+checker `ed70c58929cc43686a33e2fce33006b54e083855c443db029a7fa18f53e63377`,
+receipt `df655c4f55b213a886b5d12d7d6d8e735562a2d9d9b6d8ff9ff8b615edd6dabc`.
+Parent replay passed7368 exact assertions with byte-identical stdout, using
+the eight fixed primes and14 synthetic phase vectors. It checks identities
+and finite comparisons, not the asymptotic count or unbounded-prime proof.
+The six small-edit fixture vectors use the exact first-multiplier inequality,
+not the sufficient j>=H+1 regime: p113 uses H=5,j=2 and p193 H=8,j=1.
+Independent review completed without defects; I1 target-domain/source-link
+and I2 finite small-edit coverage clarifications applied and rechecked.
+Q1 actual late lift placement remains open. No Lean change or V/M4 acceptance.

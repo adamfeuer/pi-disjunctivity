@@ -8285,3 +8285,37 @@ indices from distribution of their exact complementary phases; test a
 weaker target-dependent placement claim or an exact branch constraint before
 assuming uniform covering. No known hit-producing argument was truncated by
 the allowance. Resume from the saved baseline/budget rather than resetting it.
+
+
+## 2026-11-28 — Second Sol block: quiet-return lifts and return supply
+
+User authorized up to another25 percentage points including review. New-block
+baseline23:45:37.194261Z is96%, original account/prolite/reset unchanged,
+credits31793.4978140000. Original100% trial baseline retained:4points
+charged,56unused. Latest23:58:57.085020Z remains96%, no measured additional
+drop. Retain at least1point for coarse-meter uncertainty and finalization.
+
+The [quiet-return calculation](m4-language-auxiliaries.md#quiet-return-local-digits-still-leave-many-real-lifts)
+extends the canonical finite-part relation to the actual post-pole cofactor,
+retains the return-dependent integer correction, and disproves only the naive
+uncorrected mod-p^2 reset at p73. It proves unbounded supply of primes with
+any fixed required return count through lag2m. It does not place those phases.
+A quantitative one-edit comparison programs arbitrary fixed-width return arcs
+while matching all quiet p^s data when sigma+alpha*log16<6, retaining actual
+history, entry denominator/floor and fresh4/p. It loses exactA at one index
+and its polynomial forcing-height budget. Thus neither a local identity nor
+return count supplies actual real placement. No actual avoiding model or V.
+
+Independent review found no defects. I1 domain/source-link and I2 exact finite
+small-edit coverage clarifications implemented/rechecked. Q1 actual integer
+lift placement remains open. [Full review](agy-reports/m4-continuation-review.md#quiet-return-local-lifts--2026-11-28-utc)
+retains scope, hashes, full returns and evidence limits. Parent replay7368
+assertions byte-identical; process38tests/docs94 pass. No Lean/pin change.
+
+Next bounded investigation follows the second recommended lead: prescribed
+nearest-entry prime erasures. Can its exact numerator choices force an early
+cut-floor split under a hypothetical global hole, or can their gcd losses
+be controlled? Flexible unit edits do not settle that rule. Parent preliminary
+checks use only the three existing clusters, not a new prime/digit census.
+Fresh Sol/Medium worker nearest_branch_discovery owns its scratch question.
+V/M4 remain incomplete; continuing within the additional25-point ceiling.

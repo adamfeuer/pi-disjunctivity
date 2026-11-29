@@ -7227,3 +7227,48 @@ Full focused correction/resource return:
 > **Defects:** None. **New improvements or questions:** None. Q1 remains open and nonblocking. V/M4 remain incomplete.
 >
 > I inspected the changed paragraphs and handoff read-only. Reviewed hashes were `a206f3f2…` for the owner document and `76223036…` for the retrospective. I did not rerun the meter, checker, or builds.
+
+
+## Quiet-return local lifts — 2026-11-28 UTC
+
+Fresh independent Sol/Medium reviewer `/root/return_lifts_review` assessed
+baseline41be5aeab8bc0c5862e47f77a61b6a1c21ca54aa, the exact production append
+in `/tmp/pi-m4-actual-return-lifts.XiSjbDp6/production.patch`, hash
+72a6ba75ce1b3bf1664e3f1f4c87bd4ae40d60fcf68d0c65936b2d12183ca100,
+and that directory's report/checker/receipt hashes recorded in the owner.
+The sole owner append is [quiet-return local digits](../m4-language-auxiliaries.md#quiet-return-local-digits-still-leave-many-real-lifts).
+Both full adversarial guides were read: Lean guide hash
+798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c,
+strategy/tooling guide hash
+c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+Parent unchanged-copy replay exited0,7368 assertions, byte-identical stdout.
+Process baseline38 tests and documentation94 tracked files passed with
+UV_CACHE_DIR=/tmp/pi-m4-sol2-uv-cache; default cache was denied, no permissions
+changed. No Lean change; pinned build/Test from first block remain applicable.
+
+Whole cycle: no D. I1 explicit interior-interval convention and direct
+reduced-denominator proof link implemented; I2 six small-edit fixture vectors
+identified as exact-multiplier cases rather than sufficient j>=H+1 cases.
+Both rechecked. Q1 actual lift placement remains unresolved and blocks V/M4,
+not acceptance of this diagnostic. Full returned review follows.
+
+> **Verdict.** The exact append establishes the paper-level quiet-return cofactor identities and a quantitative ambiguity result for one-edit comparisons, conditional on the existing reduced-denominator asymptotic. The elementary prime argument supplies arbitrarily late anchors with many return indices. It supplies no placement of the actual BBP orbit, and neither V nor M4 is closed.
+>
+> **Defects.** None. The synchronized integer correction has the stated binomial truncation because the omitted terms have valuation at least s. For the count, B>=p+1 makes the inverse-branch choice uniform in the targets and number of returns, and the total contraction depends only on the final lag. The floor condition selects the branch of S_m, not C_m. Inclusion–exclusion loses only subexponential factors on the p^s-spaced numerator grid and preserves the exact entry denominator. The narrow entry interval in the small-edit variant works because its width times the first multiplier is at least p^(-H)*B^(H+1). In the prime argument, after excluding finitely many primes, evaluation at a root of the primitive element’s minimal polynomial preserves the inverse identities for every zeta^j-1. This preserves exact order8h and gives d dividing m/h. These quantifiers give arbitrarily many returns at arbitrarily late anchors, not a rate of growth at all primes.
+>
+> **Nonblocking improvements.**
+>
+> - **I1 — Target domains, production lines1996–1999.** Carry over the packet’s explicit convention that the prescribed arcs are ordinary open intervals inside(0,1). An endpoint-touching or wrapping target should first be shrunk to such an interval. This makes the width budget used by the inverse-branch proof unambiguous.
+> - **I2 — Small-edit fixture coverage, production lines2036–2040 and2068–2070; check.py lines176–184.** The six small-edit vectors verify the exact inverse-branch test, but none instantiates the sufficient asymptotic hypothesis j>=H+1. The first labels are2 at H=5 and1 at H=8. Distinguish these finite cases in the evidence note. This is not a gap in the analytic proof and does not require a new fixture.
+>
+> **Open questions.**
+>
+> - **Q1 — Actual lift placement, production lines2055–2062 and packet report lines203–232.** The first unsupported implication is from the available local data or exact reconstruction to an archimedean inequality for the actual lift. The smallest useful next test is to take one initialized endpoint identity and ask what explicit carry inequality would put an actual return in a fixed interior subarc after an arbitrary threshold. A uniqueness statement or more comparison vectors would not settle that test. This blocks V/M4, not acceptance of this screen.
+>
+> **Coverage and limits.** Read AGENTS.md, the reviewer-replacement and disposition procedures, and both full adversarial guides. Confirmed baseline41be5aeab8bc0c5862e47f77a61b6a1c21ca54aa and the supplied hashes. Inspected the exact append, report, checker, receipt, dependency statements, and checked orbit-index bridge. The7,368 assertions, documentation/process checks, and diff check are caller evidence. I did not execute them, run Lean, or independently reprove the existing source results. No Lean change is in scope.
+
+Single focused correction recheck:
+
+> Focused recheck complete. I1 and I2 are resolved. The appendix now specifies ordinary open intervals strictly inside(0,1), tells readers to shrink endpoint-touching or wrapping targets first, and links directly to the reduced-denominator proof. It also correctly distinguishes the six exact small-edit fixtures from the sufficient j>=H+1 regime.
+>
+> No new defects, improvements, or questions. Q1, placement of the actual lift after arbitrary thresholds, remains open and blocks V/M4, not this screen. I inspected the revised appendix read-only and ran no checks or probes.

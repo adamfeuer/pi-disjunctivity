@@ -2,6 +2,45 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Second Sol checkpoint — 2026-11-28, 23:59 UTC
+
+The first second-block result has completed independent review: actual quiet
+cofactors follow the finite-part path, but the synchronized raw lift includes
+an integer correction. Unbounded primes supply arbitrarily many return
+indices through lag2m; their actual real placement remains open. Quantitative
+one-edit comparisons match quiet p^s data and exact entry floor/denominator
+while programming return arcs if sigma+alpha*log16<6. They lose exactA and
+its polynomial forcing-height bound at one index; no actual avoidance or V.
+See the owner/research-log and full return_lifts_review D/I/Q record. I1/I2
+clarifications applied/rechecked, no defects. Parent exact replay7368 checks
+matched;38process tests/docs94 passed. No Lean/dependency changes.
+
+Latest fresh meter23:58:57.085020Z: schema1/exit0/nonstale, same original
+account/prolite/reset,96% remaining,credits31793.4978140000 unchanged.
+Additional25-point block charges0 measured points from96%,25unused;
+original60-point trial charges4 from100%,56unused. Keep review reserve.
+One active fresh Sol/Medium worker nearest_branch_discovery investigates the
+prescribed nearest-entry rule; only scratch ownership, no production edits.
+Next discriminator is actual nearest-numerator gcd loss or an early split,
+not flexible unit-edit existence. V/M4 remain incomplete; continue research.
+
+## Second Sol block authorized — 2026-11-28, 23:45 UTC
+
+User authorized up to another25 percentage points, including reviews, following
+the three ranked leads: actual complementary return phases first, prescribed
+nearest-entry erasures second, Gaussian full-predictor placement third.
+Fresh baseline2026-11-28T23:45:37.194261Z: schema1,exit0,nonstale,
+same account fingerprint cee2e59cde1858c5/prolite/window reset
+2026-12-05T21:34:44Z,96% remaining,credits31793.4978140000 unchanged.
+Charge this additional block from96%; original trial baseline100% remains
+in force (4points already charged,56trial unused). New block ceiling25;
+retain at least1 measured point for uncertainty/review/finalization. No planned
+credit spend, reset or purchase. Sol/Standard/Medium confirmation persists.
+One worker or reviewer active at a time. Current HEAD41be5ae, index empty;
+unrelated dirty work preserved. First bounded endpoint: a precise actual-shift
+placement candidate, decisive exact counterexample or first unsupported step
+for complementary phases at prime-return times. V/M4 remain incomplete.
+
 ## First Sol block closeout — 2026-11-28, 23:31 UTC
 
 New research stopped at the23:27 conservative resource guard. All thirteen
