@@ -8112,3 +8112,98 @@ only, as explicitly allowed by the focused return.
 > I independently reconstructed the full-denominator gate, recurrence-defect clearing, Cramer height bound, Waldschmidt specialization and rational evaluation margin. I also checked the mixed principal and simple residues, the fixed-block root count before taking the large-block limit, the raw compressed positivity argument, and the real asymptotic. These support the stated16R+o(R) raw exponent,88n/3+o(n) mixed upper bound and56n/3 density lower bound, not an exact mixed exponent or circular placement.
 >
 > Coverage. Read the complete initial patch at baseline b936f6fa16dab51e59b02f44968d9b7a97097d20, SHA697a59e05005d2533394031544f634b76fb681078860118701e9414e4ab88458, and compared the focused final patch, SHAcecdeddaa8bc7644fd1526b8d51bf9ffd334bc4b4f7b50e8bde4084941a47eb3. Read AGENTS, the replacement procedure and both full guides, Lean adversarial798c3cc9…667c and strategy/toolingc4a04d75…d3b. Inspected the frozen reports, checker and receipts, the relevant Lean interfaces and prior paper reductions, and the supplied Beukers translation, JIS and Waldschmidt page renders. The original English Beukers facsimile was not inspected. Checker replay and docs validation are caller receipts. I ran no checker, build, or Lean probe and made no edits. The patch’s “focused recheck pending” marker can now be closed.
+
+
+## Actual quadratic word-scale comparison — 2026-11-29
+
+Fresh Sol/Medium `/root/actual_word_scale_review`, read-only replacement
+review at baseline39bf3a0d901e95e5a187d3b65a7fed83e02508a2. Initial exact
+four-file patch SHA49b83871bc95981d1414f06bbcc18719238f9dc445772fc8682863ee0c536a2b;
+focused final e1d3d0797ceedae3bf35f93c78634a08cf4456c6c55d9e3df8e3d3f3a14123c9.
+Scope: shared-residuals append, CRT pointer, blueprint and plan. Both full
+adversarial guides and their hashes confirmed below. Author Astra/Medium
+actual_word_mixed_phase_astra; immutable packet hashes in owner. Parent read
+full reports/checker, reconstructed mathematics, viewed primary source
+pages1–3 and replayed unchanged: exit0/empty stderr/identical receipt.
+Finite fixture/control limits recorded in owner; no actual digit census,
+new Lean theorem, joint upper bound or V claim. Docs94/diffcheck pass.
+
+Dispositions: no D items. I1 notation/pole wording implemented and focused
+verified. I2 frozen checker path/control-specific evidence implemented and
+focused verified. I3 optional paragraph relocation implemented verbatim into
+the actual comparison subsection; no mathematical change. Q1 unresolved for
+V, not this conditional note: cofinal no-wrap primes give literal root-block
+equalities but no upper estimate. Parent/reviewer factor-four comparison
+shows this total count is equivalent at the proposed scale to ordinary
+actual digit-block collision energy. Suspend source-only cancellation as a
+way to prove this count; the next question must supply actual selection input.
+No new independent arithmetic saving has been established. Full returns
+follow, with mathematical typography normalized; no content omitted.
+
+### Initial review
+
+> Verdict. The exact diff gives a valid paper-level conditional reduction for the actual initialized square-root prefixes. Failure of universal late visitation forces the stated total and near-shift collision lower bounds at every sufficiently large prime. The required cofinal-prime upper bound is unproved. The source-only estimates and CRT identity do not supply it, and V/M4 remain incomplete.
+>
+> I reconstructed the reduction as follows.
+>
+> - The guard from a closed hexadecimal cylinder strictly inside a permanent hole transfers eventual avoidance to the true digit tail. At H=floor(log_16 p), the disjoint h-chunks give at most C_w p^s actual blocks. The two endpoint errors Z−P∈{0,1} give at most four translates. Telescoping the reviewed physical row difference has the stated sign and normalization, so V−G=−4J_z modulo p. Cauchy–Schwarz gives the total collision energy ≫_w p^(2−s). Distinct shifted poles, a surviving r=1 coefficient, and degree at most 7H after clearing denominators give at most 7H|I| source-equal pairs, including the diagonal. This is negligible at both stated thresholds. On full blocks of length L, the summed bound is ≫_w pL/p^s, with 0<|n−m|<L after subtraction. Parseval uses the energy before subtraction, and removal of the zero frequency still leaves a joint sum ≫_w p^(1−s/2) at some nonzero frequency.
+> - Cochrane–Pinner applies at extension index one, with multiplicative input identically one, all finite poles simple and split, and polynomial part of degree zero or one. A surviving simple pole rules out additive degeneracy, including after linear completion twists. The complete bound and the interval Fourier L1 cost give O(H sqrt(p) log p) for the pure source scalar sum at the varying frequency. This is not an estimate for the root-block-weighted sum. Fixed-dimensional Haar convergence is used only at fixed dimension.
+> - For the wider CRT band, the p²-scaled rationals are p-integral and share their first digit. Subtracting the next digits gives 4Z_n mod p even at double poles. The CRT coefficient reconstructs tZ_n/Q on the circle, and PNT gives exponentially small real approximation error. If Z_n mod B=w, then fract(W_(n−h)) lies in the guarded cylinder enlarged by o(1)/B, since W_n−Z_n=fract(sqrt(T_(2n)))−(sqrt(T_(2n))−W_n). Thus the guard handles the floor crossing without identifying P_n with Z_n. The signed sum is a restatement of root-word exclusion with a small approximation error, not an independent proof of exclusion.
+> - The entropy argument controls the unknown initial state by a finite grid and sums the exponentials over all grid starts. At each fixed start the triangular forcing-to-states map preserves product Haar. After taking p→∞ at fixed grid and length, the order h→∞ then epsilon→0 yields the variational bound with cost log16. The null-set argument and clipping prove the density and entropy bound. The independent short-interval state construction does attain the entropy bound with product-Haar increments. It tests what the source law alone can imply, not the actual initialized selection.
+>
+> The prior cubic screen already has a word-compression lower bound on collision energy, with a different lag family and approximate real return test. The new result uses exact root-prefix residues at the logarithmic length and removes source-equal pairs. Neither establishes a saving over the required arithmetic count, and the documentation does not claim a proved improvement or novelty.
+>
+> Defects
+>
+> None that invalidate the conditional reduction or its stated scope.
+>
+> Nonblocking improvements
+>
+> I1 — docs/m4-shared-residuals.md:668,682,708. Avoid using H for both Shat_n and the critical length. In the CRT paragraph say “the two old heads collectively contain one p-pole, in the active head.” The current “every old head” wording can suggest each separately has a pole, contrary to the calculation above it. These are local wording repairs.
+>
+> I2 — docs/m4-shared-residuals.md:712,748–758. Point the bare check.py command to the frozen packet and distinguish fixture coverage by control. The one-step and multistep loops use P, zero, and 3·16^n. The CRT loop uses Z. The fixtures therefore do not separately replay old-band Z-telescoping, which is justified by the general-K paper identity. A more explicit evidence sentence is sufficient for this diff.
+>
+> Open questions / missing evidence
+>
+> Q1 — docs/m4-shared-residuals.md:700–702, docs/proof-plan.md:1327–1337. What initialized square-gap input can bound the actual near-shift count below p^(1+(1−s)/2) on a cofinal prime sequence? A focused first case is 2b<p<4b for b=16^H, a cofinal prime family by PNT. Since J_z∈[−b,b], congruence of two J_z values becomes literal equality there. This removes wrap without replacing the actual Z, but does not itself give a bound. Q1 does not block acceptance of the conditional paper note. It blocks claiming that this route proves V.
+>
+> Coverage and limits. Reviewer /root/actual_word_scale_review examined baseline39bf3a0d901e95e5a187d3b65a7fed83e02508a2 and exactly the four-file patch with SHA25649b83871bc95981d1414f06bbcc18719238f9dc445772fc8682863ee0c536a2b, excluding unrelated dirt. I read AGENTS.md, the replacement procedure, and both guides in full.
+>
+> - docs/code-reviews/lean-adversarial-review-prompt.md — 798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c
+> - docs/code-reviews/lean-proof-strategy-and-tooling-review.md — c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b
+>
+> I read the frozen reports, checker and receipts, verified their supplied hashes, and visually inspected printed source pages1–3. That verifies the source statement and its applicability, not the proof of Theorem1.1. I verified byte-identical receipt hashes with the parent replay artifact. Its exit status, empty stderr and docs checks are caller evidence. I did not rerun the checker or any build, edit files, or assess a new Lean declaration.
+
+### Energy follow-up
+
+> Focused verdict. The factor-four energy comparison is correct and sharpens the scope of the reduction. At each fixed word exponent s<1, the total joint little-o criterion is equivalent, along the same cofinal prime sequence, to the true ordinary block-energy criterion. It supplies no upper bound on either count.
+>
+> Let x_(j,r) count indices with J=j and J_z≡r mod p. Each row has at most four occupied columns because J_z=J+a−bc, with a,c∈{0,1}. Each column has at most four occupied rows because fixing (a,c) determines j mod p, and 0≤j<b≤p makes that residue injective. With S=sum_(j,r)x_(j,r)², the row and column energies both lie in [S,4S]. Hence E_P/4≤E_Z≤4E_P. Subtracting at most 7H|I| source-equal pairs gives E_P/4−7H|I|≤N_p≤4E_P. Since H|I|=O(p log p)=o(p^(2−s)), both directions of the little-o equivalence follow.
+>
+> The same calculation works block by block for the chosen disjoint L-blocks. Summing over those blocks still discards at most 7H|I| pairs in total, which is also o(p^(1+(1−s)/2)). This compares the two within-block energies, not the count over every pair with 0<|n−m|<L.
+>
+> Defects. None in the proposed supplement.
+>
+> Nonblocking improvements. No new items. The prior I1/I2 wording and fixture-coverage fixes remain appropriate.
+>
+> Open questions. Q1 remains open. No actual ordinary-block or root-block upper estimate follows from this equivalence. The supplement makes clear that the total cofactor count re-expresses the ordinary block-energy question up to constants and a negligible subtraction.
+>
+> This was a read-only mathematical follow-up to the same baseline and scoped review. Both guides were read in full in the initial review. No new checks were run, no files were edited, and no final wording or new Lean assertion was verified in this follow-up.
+
+### Final wording review
+
+> Final verdict. The final patch remains a valid paper-level conditional reduction for the actual initialized square-root prefixes. The energy supplement correctly shows that the total joint criterion is equivalent to ordinary digit-block collision energy at the proposed little-o scale. The within-block comparison does not claim to cover every close pair. The upper estimate remains unproved, and V/M4 remain incomplete.
+>
+> Defects. None remaining.
+>
+> Nonblocking improvements.
+>
+> I1 implemented and verified. Shat no longer collides with the critical length H, and the wider CRT discussion correctly places the sole old p-pole in the active head.
+>
+> I2 implemented and verified. The command points to the frozen checker. The note distinguishes the CRT checks using Z from the recurrence fixtures using P, zero, and 3·16^n.
+>
+> I3, optional placement. In docs/proof-plan.md, the final “For this comparison” paragraph appears after the implementation-order conclusion, away from its referent. Move it into the actual quadratic comparison subsection or give it an explicit cross-reference. This does not affect the mathematics or acceptance of the note.
+>
+> Open questions. Q1 remains unresolved. Restricting to cofinal primes 2b<p<4b removes wrap, but no actual square-gap or block-repetition upper bound follows. This blocks claiming V, not accepting the conditional reduction.
+>
+> Coverage. I verified baseline39bf3a0d901e95e5a187d3b65a7fed83e02508a2 and final patch SHA256e1d3d0797ceedae3bf35f93c78634a08cf4456c6c55d9e3df8e3d3f3a14123c9, then compared it with the original four-file patch. The initial full-guide, frozen-evidence, and primary-source review remains applicable. The docs and diff checks are caller evidence. I ran no checker or build and made no changes.

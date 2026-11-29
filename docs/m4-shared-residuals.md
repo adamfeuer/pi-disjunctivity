@@ -657,3 +657,137 @@ visitation or empirical phase distribution. Independent review identified D1
 Focused recheck completed with no remaining defects; V/M4 remain incomplete. The first missing implication is a genuinely
 word-conditioned exclusion of the ACTUAL zero edit, or a new absolute
 initialized phase estimate; relative edit rejection does not supply it.
+
+
+## Actual quadratic cofactor and the word-scale collision test
+
+Baseline 39bf3a0d901e95e5a187d3b65a7fed83e02508a2. Paper calculations, offered for review. V remains open. No production edit, git mutation, Lean check, review claim or acceptance. The branch and dirty tree were read only. All series below are exactly initialized. The prior cubic pair screen in docs/m4-crt-phase.md already bounds cylinder collision energy under a hypothetical arithmetic estimate. The additional comparison recorded here uses a quadratic-source cofactor, its exact finite-field row differences, and a power separation between its word-conditioned joint statistic and its source-only statistic.
+
+### Source and integer choices
+
+Use the rational rows A, Ahat and the genuinely squared-denominator row B from docs/m4-shared-residuals.md; S=S_n, Shat=Shat_n, U=S+Shat, T=T_(2n), C=T−(S−Shat)^2/4−U²/2. Write W_n=16^nπ, P_n=floor W_n and Z_n=floor sqrt(T). The digit d_(n+1)=P_(n+1)−16P_n is in {0,...,15}. M_n=floor S_n can differ from P_n and its forced carry can reach 16. We never identify the two integer parts.
+
+The prior signed quadratic-tail estimate gives 0<T−W_n²≤66/[15(16n+9)²]. Therefore 0<sqrt(T)−W_n≤66/[15(16n+9)²·2W_n]. It follows that e_n=Z_n−P_n∈{0,1} for large n, even at an integer crossing. Z_n is a square-root floor of an initialized rational; exactly Z_n=isqrt(floor T). The exact real identity C=aP_n+a fract(W_n)+b' has a=2E+U, b'=−E²−EU−3U²/4−F_(2n). Dividing back recovers W_n. Nothing about a target is gained by this division.
+
+For prime p>5 in (16n+7)/3<p≤8n put D_p^K(n)=p16^(−n)(C−K_n U) mod p for an integer sequence K. Eligibility of n below includes this inequality. With R_p(n)=p16^(−2n)C from the reviewed mixed-pole calculation this gives D_p^K(n)=16^n R_p(n)−4K_n, since p16^(−n)U≡4. The incoming prime occurs in A alone for p=1 mod4, Ahat alone for p=3 mod4. Use that row as active and the other as inactive. Define g_p(X)=−2(3A_active(X)+A_inactive(X)). The actual incomplete-endpoint difference, not a complete-block substitution, gives the congruence
+
+    D_p^K(n+1)−16D_p^K(n) = g_p(n+1)−4(K_(n+1)−16K_n).
+
+It holds when n,n+1 are eligible. Common normalization and signs matter. For K=P the last parenthesis equals d_(n+1). For K=Z it equals d_(n+1)+e_(n+1)−16e_n and is bounded but need not be a digit. Both D^P and D^Z are absolute centered residues; D^Z uses only rational table data and exact integer square root.
+
+### What an actual omitted word forces at critical length
+
+Suppose the V contract fails: for some open (a,c)⊂[0,1] the actual y_(n+1)=fract S_n avoids (a,c) at every sufficiently large n. Choose a hexadecimal word w of length h with its entire closed B-adic cylinder strictly inside (a,c), B=16^h. Its distance from both endpoints is positive. Since W_n−S_n>0 tends to zero, occurrence of w as the next h ordinary digits would put y_(n+1) in (a,c) for every sufficiently large starting index n. This includes targets bordering 0 or 1 by choice of the strict interior cylinder. Thus w is eventually absent from the ordinary digit tail. A finite omission at one window does not give this premise.
+
+Take an arbitrary sufficiently large prime p, H=floor(log_16 p), b=16^H≤p, and the consecutive interval I of n with n,n+H eligible. Its endpoints are ceil(p/8), floor((3p−8)/16)−H; |I|~p/16. Set
+
+    G(n)=sum_(j=1)^H 16^(H−j) g_p(n+j),
+    V(n)=D_p^Z(n+H)−bD_p^Z(n),
+    J(n)=P_(n+H)−bP_n,    Jz(n)=Z_(n+H)−bZ_n.
+
+Then V−G=−4Jz mod p exactly. At this H the control has ordinary size O(p), so it can survive on the macroscopic prime circle. The integers J are the actual H-digit blocks with leading zeros allowed. Partition each into disjoint h-chunks and a terminal remainder r. Under omission, at most 16^r(16^h−1)^floor(H/h)≤C_w p^s values occur, with s=log(16^h−1)/(h log16)<1. The integer Jz differs by one of 0,1,−b,1−b, so at most 4C_w p^s residues of V−G occur. Cauchy–Schwarz applied to their occupancies gives at least c_w p^(2−s) ordered pairs with equal V−G, including diagonal pairs in this first lower bound.
+
+In contrast G is a nonconstant rational function over F_p, with at most 7H simple finite poles and numerator after clearing denominators of degree ≤7H. For all sufficiently large p, 8H+7<p. The offsets 8j+r (1≤j≤H, 1≤r≤7) are distinct as integers and modulo p. In particular r=1 is a pole only of A, with coefficient 4, and its coefficient in g_p is either −8 or −24. Its geometric multiplier is a p-unit. This pole survives for every j and prevents G−c from being identically zero for every c. Physical n∈I avoids all intervening poles. Each value of G has at most 7H preimages on I. Therefore at most 7H|I| ordered pairs have G(n)=G(m).
+
+Subtracting those pairs proves that actual omission forces, for every sufficiently large prime, at least c'_w p^(2−s) ordered pairs satisfying
+
+    V(n)−V(m)=G(n)−G(m)≠0 in F_p.
+
+There is a closer-shift version. Partition I into full consecutive blocks of length L=floor(p^((1+s)/2)); discard only a final partial block. In each full block at least L²/(4C_w p^s) pairs have equal V−G. There are ≍p/L such blocks. Subtracting even the entire 7H|I| source-equal pairs leaves ≫_w p^(1+(1−s)/2) matches with 0<|n−m|<L. Constants and sufficiently-large thresholds may depend on w. This loss of a power is small for long words and really is present.
+
+Parseval gives a related signed test. With e_p(u)=exp(2πiu/p), p times the first collision energy equals sum_(t mod p) |sum_I e_p(tV(n)) conjugate(e_p(tG(n)))|². Removing t=0 costs |I|², negligible compared to p^(3−s) at fixed w. Some t_p≠0 therefore has absolute joint sum ≫_w p^(1−s/2), for EVERY sufficiently large prime. The pure source sum at the same potentially varying frequency satisfies O(H sqrt(p) log p), as proved in the physical-source and entropy section below. A common active class is held fixed for each p. This is an actual word-conditioned necessary correlation with a power gap relative to the source-only bound.
+
+The missing estimate is precise. For every candidate w, a cofinal sequence of primes on which the number of the displayed NONZERO-source-difference matches is o_w(p^(2−s)) would contradict eventual omission. Alternatively one may pursue the smaller closer-shift count with its own little-o threshold. A uniform p^(1+o(1)) total upper bound would suffice simultaneously for each fixed w. Such a uniform bound imposes local block complexity beyond mere visitation and need not follow from V. No bound on the joint statistic follows from the pure source's degree or exponential sum: subtracting G cancels the initialized cofactor seed and leaves exactly the modular quadratic-root block Jz. Altering a digit control to alternate 1,2 while retaining *the actual rational source*, its initial uncentered R and its entire recurrence produces Θ(p²) such matches, with the same source-only bounds. That control is not the canonical square root Z or the actual P. This algebraic separation cannot refute a theorem using that selection.
+
+A different next investigation is the shorter-shift pair bound for the actual integer square roots: retain Z_(n+H)−Z_(m+H)−b(Z_n−Z_m) divisible by p for 0<|m−n|<p^((1+s)/2), with G(n)≠G(m); test whether genuine initialized square-gap estimates yield a saving against p^(1+(1−s)/2). A bound on G(n)=G(m), or equidistribution of G alone, addresses the discarded pairs. Reapplying the reviewed zero-edit tests would not bound these pairs.
+
+### Comparison with ordinary digit-block collision energy
+
+Let E_P=sum_j #{n in I:J(n)=j}² and
+E_Z=sum_r #{n in I:Jz(n)≡r mod p}². Since J∈{0,...,b−1},
+Jz=J+a−b c for a,c∈{0,1}, and b≤p, each J value sends to at most
+four residues and each residue receives at most four J values. Partition
+counts by (J,a,c) and apply Cauchy–Schwarz on each side. This gives
+
+    E_P/4 ≤ E_Z ≤ 4E_P,
+    E_P/4−7H|I| ≤ N_p ≤ 4E_P.
+
+Here N_p is the displayed nonzero-source-difference count. It differs from
+E_Z by at most 7H|I|, since equality of V−G is equality of Jz residues.
+Thus at any fixed omitted-word exponent s<1 the proposed cofinal
+little-o bound for N_p is equivalent to the same little-o bound for E_P.
+The quadratic residue presentation has not supplied a saving over ordinary
+actual digit-block collision energy. The comparison also holds after summing
+energies within disjoint length-L blocks; this does not identify that sum
+with the count of all pairs at distance below L.
+
+Moreover Jz∈[−b,b]. At primes 2b<p<4b, a cofinal family by PNT,
+congruence of two Jz values is literal equality. This removes wrap but gives
+no estimate for actual root-prefix repetitions. The next test should first
+ask whether an initialized square-gap input improves this ordinary collision
+question; further source-only cancellation cannot do so.
+
+### Absolute phase scale without time differencing
+
+The old band alone has product of primes Q_old with log Q_old=(8/3+o(1))n. A single nearest-grid approximation t/Q_old to j/B (1≤j<B) has ordinary error at least 1/(BQ_old), as B is a power of two and Q_old odd. Multiplication by Z_n~16^nπ makes the raw error grow since 8/3<log16. This rules out that literal uniform real tolerance; it gives no impossibility of accidental circular cancellation.
+
+Take instead Q=product_(4n+4<p≤8n) p. The two old heads collectively contain one p-pole, in the active head, with no second multiple; p16^(−n)U≡4 remains true. The quadratic head sees only terms with p-valuation ≥−2, and the old squares share that lower bound. Put a=p²16^(−n) C and a'=p²16^(−n)(C−Z_n U), both p-integral. They have the same leading canonical digit r=[a]_p=[a']_p. Let u=[(a−r)/p]_p and v=[(a'−r)/p]_p. Then u−v≡4Z_n mod p even at primes where the original C has a double pole. This subtraction does not round a real quantity to a residue.
+
+PNT gives log Q=(4+o(1))n>log(16)n. For t nearest jQ/B, choose l_p≡t*(4Q/p)^(−1) mod p (the expression 4Q/p is the integer 4*(Q/p)). The complete product Π_p e_p(l_p(u−v)) equals e(t Z_n/Q), e(x)=exp(2πix). Its circular phase differs from jZ_n/B by ≤Z_n/(2Q), exponentially small at fixed B, uniformly in n. If the closed w-cylinder is strictly inside the omitted target, then Z_n mod B differs from w at every sufficiently large n: W_n−Z_n belongs to (−o(1),1], hence W_(n−h) would have phase in the cylinder enlarged by o(1)/B, and the recurrence error at n−h still tends to zero. Equivalently one can shrink the cylinder enough to accommodate the ±1 root-prefix difference directly. Consequently the sum over j=1,...,B−1 of real parts of e(−jw/B) times this product is −1+O(B Z_n/Q) at every sufficiently large n. This absolute necessary inequality depends only on rational source tables and their root floor; high-frequency individual factors cannot be discarded. The full product simplifies to the root word phase, so estimating its joint signed sum remains a genuine integer-square-root distribution question. Full conductor precision by itself supplies no estimate of that sum.
+
+See the physical-source and entropy section below for a strict local limitation even when one can prove a nonsingular cofactor marginal from the true incomplete endpoints. Run `python3 -u /tmp/pi-m4-absolute-cofactors.RiTc6CHd/check.py` for exact arithmetic comparisons; finite fixture outputs give no actual digit census or visitation evidence.
+
+## Physical source differences, absolute cofactor marginal, and the scale of a word
+
+This supplements the critical-length result above. Haar means normalized Lebesgue measure on the circle. The formulas apply to D^P and D^Z. They hold more generally for integer controls K with |K_(n+1)−16K_n| bounded by a constant independent of n and p. Thus these local laws survive even under prescribed controls omitting a word. The fully initialized canonical choice is distinct from such controls.
+
+### Primary finite-field input and interval cost
+
+[Cochrane and Pinner, Theorem 1.1, printed p.3](https://www.math.ksu.edu/~cochrane/research/stepmix.pdf). The author PDF is in this packet with SHA-256 b7f6a6318cb322f361ed66e815e2ebb753bee0054d148878505d6a0065a975de; author and parent visually read rendered pp.1–3. Source-statement use, not a proof audit. Their (1.5)–(1.7) and (1.11)–(1.13), pp.2–3, specialize as follows. For a prime field F_p, nontrivial additive character, multiplicative input g≡1, and nonconstant rational f with s simple finite F_p-poles and polynomial part of degree M=0 or 1 (M=0 by convention for a proper fraction), the complete sum away from the poles is at most (M+2s−1)sqrt(p) in absolute value. The source writes the sum as a negative sum of M+L−1 characteristic values of modulus 1 or sqrt(p), with L=2s here. The field-extension index is one. All finite pole orders are 1; M=0 or p∤M. A surviving simple pole also excludes f=h^p−h+c, since every pole of a nonconstant h^p−h has order divisible by p. This is a pure additive rational-function bound, not the polynomial-only inequality (1.3). No finite-field theorem is asserted proved in local Lean.
+
+Take h fixed and p>8h+7, p>5. For any nonzero frequency vector k=(k_1,...,k_h)∈F_p^h, f(x)=sum k_j g_p(x+j) has ≤7h finite poles, all simple. The denominators are disjoint across shifts; offset r=1 in any nonzero shift has the nonzero coefficient described in the main report. Thus f and every f(x)+t x for t∈F_p have a surviving simple pole. The polynomial part has degree at most 1. The complete source sum after any such twist is O(h sqrt(p)), uniform in frequencies including those depending on p. Complete using the function e_p(f) zero at poles; if some unused row poles are removed as well this costs only O(h) points. No pole occurs in the actual interval. With 1_I normalized by the ordinary unnormalized finite Fourier transform, its coefficient at t=0 is |I|; at t≠0 its absolute value is at most min(|I|, p/(2|t|_p)) by geometric summation and the chord bound, |t|_p=min([t]_p,p−[t]_p). The coefficient sum is O(p log p). Inversion divides by p. Hence the incomplete exponential sum on a consecutive physical interval costs O(h sqrt(p) log p).
+
+In the paper's critical test h=H=floor(log_16 p) and k_j=t 16^(H−j) mod p. For t≠0 all frequencies are nonzero, poles remain disjoint, the implicit constant in the O(h) pole count is absolute, and the scalar incomplete bound is still O(H sqrt(p) log p). This scalar bound at growing H does not give high-dimensional equidistribution at growing H. At FIXED h, applying the bound to every fixed nonzero integral k (nonzero mod p eventually) on a window of length ≫p yields convergence of all nonconstant Fourier moments to zero. Trigonometric approximation gives joint Haar distribution of ([g_p(n+1)]_p/p,...,[g_p(n+h)]_p/p). In this statement n ranges over the old-band interval with room for h successors, or any consecutive subinterval of length bounded below by a positive multiple of p. It is not evaluation at a prescribed n, nor a distribution across p for fixed n.
+
+### Absolute residue marginals cannot concentrate on a null set
+
+Let X_n=[D^K_p(n)]_p/p. Over the whole common old-band interval at each p, take any weak subsequential limit μ of its empirical marginal on the circle as p→∞. We claim that it has a density ρ satisfying
+
+    ∫ ρ log ρ dλ ≤ log16.
+
+Here λ denotes Haar; the bound does not assert uniformity. Fix a continuous real f on the circle, a small ε>0, and an integer h≥1, in that order. Over h steps X_(n+j) evolves by 16 times the previous circle point plus the physical g_p(n+j)/p in the canonical-residue sense, with a perturbation bounded by a constant/p at each step from the integer control increment. The total deviation from the unperturbed fractional trajectory with the same initial condition is ≤C16^h/p at fixed h. Choose a deterministic grid of at most 1+16^h/ε initial points, with a point within ε16^(−h) of every X_n. Forward distances on the circle expand by at most 16 per step. Thus the actual h states lie within ε+o_p(1) of one grid trajectory driven by the actual same source increments. This does not use independence between the source and X_n.
+
+Write F_h for sum f of the next h states. Exponentiate the upper estimate over the gapped actual trajectory and bound the maximum of the grid exponentials by their sum. At fixed grid starting point, each grid exponential is a continuous function of the h source increments; joint Haar yields its limiting average equal to (∫exp f dλ)^h. Indeed the map from h independent Haar increments to h successive states with this fixed start is triangular with unit diagonals, preserving product Haar. Jensen bounds exp(average F_h) by average exp(F_h). Dropping h endpoints changes individual state averages by o_p(1). With ω_f a modulus of continuity we obtain, along the weak subsequence,
+
+    ∫ f dμ ≤ ω_f(2ε) + h^(−1)log(1+16^h/ε) + log ∫exp f dλ.
+
+First p→∞ at fixed h,ε (as in the displayed bound), then h→∞, then ε→0. The result for every continuous real f is ∫f dμ≤log16+log∫exp f dλ. The same conclusion holds on any of the consecutive macroscopic subwindows above.
+
+Here is an elementary measure-theoretic justification of the claimed density inequality. For a compact Haar-null K and t>0 take an open neighborhood O with λ(O)<exp(−2t) and continuous f equal to t on K, zero outside O and between 0 and t. The inequality gives t μ(K)≤log16+log(1+exp(−t)). Let t→∞, then use inner regularity to obtain μ≪λ. Put ρ=dμ/dλ. By bounded continuous approximation in L¹(μ+λ) with common upper and lower bounds, the same variational inequality holds for bounded measurable f (exponential is Lipschitz on bounded real intervals). Use f=log(max(1/k,min(k,ρ))) and let k→∞. The integral of exp f tends to ∫ρ dλ=1, as the clipped values are dominated by 1+ρ for k≥1. The positive part of ρ f increases to the positive part of ρ logρ, and on ρ<1 its absolute value is ≤|ρ logρ|≤1/e. This proves the entropy inequality directly.
+
+The bound is sharp at the level of the source law. Let X_j be independent uniform points in [0,1/16). Set U_j=X_(j+1)−16X_j on the circle. Conditional on all X_(j+1),X_(j+2),..., the variable 16X_j is independent Haar, so U_j is uniform and independent of all later U's. Backward induction gives product Haar for each finite vector U. The marginal of X has density 16 on a single interval of length 1/16 and zero outside, giving relative entropy log16 and missing an open interval of length 15/16. This ideal process is not the source-selected BBP sequence. The construction screens attempts to infer uniform cofactor states, or visits to small arcs by those states, solely from the product Haar law of differences. In the true deterministic recurrence a finite tuple of arbitrary forcing increments also admits an initial state that stays in [0,1/16] throughout: prescribe a terminal state there and pull back each step by x={x'−u}/16. That start is not claimed to be the actual one.
+
+The centered literal rational and its canonical residue need different notions of magnitude. For K=P, C−P U=2E P+O(1/n), hence p16^(−n)(C−P U)=O(1/n) in the real embedding in these windows, since E=O(n^(−2)) and p≈n. The same estimate holds for Z by |Z−P|≤1 and U=O(1/n). Its canonical p-residue divided by p can have the nonsingular limits just proved: the modular inverse of its actual prime-to-p denominator is retained. Neither small real size nor an omitted actual word has been shown to force singular cofactor marginals. Fixed h washes out bounded integer increments, while H=floor(log_16 p) retains word-scale source/cofactor collisions as described in the main report.
+
+### Frozen evidence and acceptance boundary
+
+Packet `/tmp/pi-m4-absolute-cofactors.RiTc6CHd/`: report
+0413415552c8e37a8f727f027a0cbae14586e1739b0097ac64909505879b9866;
+source-and-entropy
+2cc3e8a202928037d1aefb908f33ea65bbbbdeb2158d817905b576835b6c9509;
+checker d144e8fe47c4bee1abd922cfcaa936f4c5d6cda73de87a6eec1130ac5c0aefd5;
+receipt 1374f88c4f1f5c6a669130289e4d741021edd3512d0035714c86b254cff85d5a.
+Parent read both reports and checker, reconstructed the argument, viewed
+source pages1–3, and replayed unchanged: exit0, empty stderr, identical
+receipt. Fixtures cover 243 initialized cutoff/prime pairs, 1890 absolute
+phase checks with Z, plus 453 one-step and 855 multistep congruences using
+P, zero, and 3·16^n controls. The latter do not separately replay old-band
+Z telescoping; its justification is the general-K paper identity. The three synthetic
+alternating-control examples preserve the rational source, but replace the
+canonical square-root selection. They are not actual π digit censuses.
+No Lean changes, source theorem formalization, joint upper bound, or V claim.
+Independent read-only review completed without defects. I1 notation/pole
+wording and I2 control-specific fixture limits were corrected and rechecked;
+Q1 actual root-block upper estimate remains open. The energy comparison was
+separately reconstructed by the reviewer. All claims in this section remain
+paper-level, with the full review in the existing continuation review record.

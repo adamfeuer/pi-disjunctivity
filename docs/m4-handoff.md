@@ -2,6 +2,38 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 05:00 UTC
+
+Public baseline39bf3a0d901e95e5a187d3b65a7fed83e02508a2. Actual quadratic
+word-scale comparison fully reviewed as PAPER conditional mathematics,
+preparing task-only publication. No active author/reviewer. No Lean changes.
+Parent full packet read/reconstruction/source page viewing/unchanged replay
+exit0, empty stderr, identical receipt. Docs94/diffcheck pass. Exact final
+review scope e1d3d0797ceedae3bf35f93c78634a08cf4456c6c55d9e3df8e3d3f3a14123c9;
+I1/I2 applied/rechecked, optional I3 paragraph relocation applied verbatim,
+no defects; Q1 actual root-block upper remains open. Full return/dispositions
+in existing continuation review. Source theorem remains paper input.
+
+Word omission forces ≫p^(2−s) matching NONZERO source differences at
+H=floor(log_16 p), with actual Z_n=floor(sqrt(T_(2n))), Z−P∈{0,1} retained.
+But the joint count is equivalent, within factor4 and O(p logp), to ordinary
+true π block collision energy. Thus no new arithmetic saving. Cofinal primes
+2·16^H<p<4·16^H remove wrap, leaving literal root-block repetitions. Source-
+only Weil/local entropy/CRT precision do not estimate this count. Suspend
+those as a solution to the count. Next changed investigation must supply
+actual initialized selection input, rather than re-express word energy or
+repeat zero-edit rejection. No V/M4 acceptance or M5 work. Preserve unrelated.
+
+Immutable `/tmp/pi-m4-absolute-cofactors.RiTc6CHd/`, hashes in owner/review;
+parent replay `/tmp/pi-m4-absolute-parent-replay.txt`. Fresh Sol/Medium review
+actual_word_scale_review read both full guides and primary pp1–3. Author
+Astra9 account interval84→83 includes parent; review/finalization stayed83.
+Latest05:00:10.584618Z83%, same accountcee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z,credits31793.4978140000 unchanged. Additional25block
+baseline96% at2026-11-28T23:45:37.194261Z:13used12unused. Original60trial
+baseline100% at2026-11-28T21:35:38.146768Z:17used43unused. Guard72%,
+ceiling71%; no reset/purchase/credit use. Continue authorized research.
+
 ## Live second-block continuation — 2026-11-29, 04:28 UTC
 
 Public b936f6fa16dab51e59b02f44968d9b7a97097d20, remote synchronized04:28UTC.

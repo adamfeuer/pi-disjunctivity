@@ -147,3 +147,18 @@ tested routes. Their historical stopping proposals are superseded by the current
 discovery does not require a new estimate before resuming. A checked countermodel of a
 different recurrence rejects a generic implication, not V. The tooling
 milestone is complete with its existing limits.
+
+
+The [actual quadratic word-scale comparison](m4-shared-residuals.md#actual-quadratic-cofactor-and-the-word-scale-collision-test)
+is an independently reviewed paper conditional criterion. For an omitted
+word with exponent s<1, actual square-root prefix blocks force ≫p^(2−s)
+matching nonzero source differences. A cofinal-prime little-o upper bound
+would contradict omission; no such bound is proved. The near-shift variant
+is the next investigation. Source-only Weil estimates, nonsingular marginal
+laws, and absolute CRT precision do not establish the required joint estimate.
+V/M4 remain incomplete; no new kernel assertion.
+
+For this comparison the total joint count differs by O(p log p) from the
+root-block collision energy, which is within a factor four of true π
+length-H block collision energy. No arithmetic saving has been obtained
+by this change of presentation. Cofinal primes 2·16^H<p<4·16^H remove wrap.

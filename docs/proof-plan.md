@@ -1313,6 +1313,34 @@ endpoint cofactor/canonical readout correlation is still missing. Independent
 review of these paper arguments is complete; do not infer a small circular
 remainder, target placement or V from the denominator saving.
 
+### Actual quadratic word-scale comparison — 2026-11-29
+
+The [quadratic cofactor calculation](m4-shared-residuals.md#actual-quadratic-cofactor-and-the-word-scale-collision-test)
+gives an independently reviewed paper conditional discriminator. Let
+P_n=floor(16^nπ), Z_n=floor(sqrt(T_(2n))), and H=floor(log_16 p).
+Z_n−P_n is 0 or 1 eventually; this correction is retained. On the common
+old-band interval I, the initialized cofactor jump V_p and rational source
+sum G_p satisfy V_p(n)−G_p(n)=−4(Z_(n+H)−16^H Z_n) modulo p.
+For an eventually omitted word w of length h, put
+s=log(16^h−1)/(h log16)<1. Let N_p count ordered pairs in I with
+V_p(n)−V_p(m)=G_p(n)−G_p(m)≠0. Omission forces N_p≫_w p^(2−s)
+for every sufficiently large prime. Proving N_p=o_w(p^(2−s)) on a cofinal
+prime sequence for each candidate word would settle the conditional test.
+This UPPER BOUND IS UNPROVED. The shorter-shift version has threshold
+p^(1+(1−s)/2) and shifts below p^((1+s)/2); it is the next question.
+A uniform p^(1+o(1)) total bound is stronger than needed and imposes local
+complexity beyond visitation. Windows here are broad physical prime windows,
+not a proved dyadic-index specialization. Source-only bounds control discarded
+source-equal pairs or different Fourier sums, not N_p. Absolute CRT products
+retain the square-root word phase after cancellation, so conductor precision
+alone cannot prove escape. No additional Lean declaration, analytic input
+formalization, actual pair upper estimate, or V/M4 acceptance is claimed.
+
+For this comparison the total joint count differs by O(p log p) from the
+root-block collision energy, which is within a factor four of true π
+length-H block collision energy. No arithmetic saving has been obtained
+by this change of presentation. Cofinal primes 2·16^H<p<4·16^H remove wrap.
+
 ## 6. Assemble the proof of the original conjecture
 
 Once Step 5 succeeds, use Step 4 to obtain visits of the actual pi orbit.

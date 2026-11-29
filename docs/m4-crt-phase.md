@@ -2047,3 +2047,18 @@ A finite bank rejects every nonzero rational edit of bounded height, but the
 zero edit passes even under hypothetical actual avoidance. The distinct
 mixed-square conductor saving and its nondecaying real remainder are in the
 same record. Neither result places the actual initialized phase.
+
+
+The [actual quadratic word-scale comparison](m4-shared-residuals.md#actual-quadratic-cofactor-and-the-word-scale-collision-test)
+now isolates a joint collision count for initialized rational square-root
+prefixes. Eventual omission forces a power excess of matching NONZERO source
+differences at H=floor(log_16 p). A cofinal-prime upper estimate would contradict
+omission, but remains unproved. Source-only Weil bounds and local marginal
+entropy do not supply it. The collision principle is already present in the
+prior cubic screen; this comparison identifies a different actual source,
+not a proved arithmetic saving. Paper argument independently reviewed; no joint upper bound.
+
+For this comparison the total joint count differs by O(p log p) from the
+root-block collision energy, which is within a factor four of true π
+length-H block collision energy. No arithmetic saving has been obtained
+by this change of presentation. Cofinal primes 2·16^H<p<4·16^H remove wrap.

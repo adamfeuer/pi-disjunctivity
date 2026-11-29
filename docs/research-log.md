@@ -8914,3 +8914,23 @@ baseline96%:11used14unused; original100%:15used45unused. Astra8 interval
 04:05:24Z86%→04:19:32Z85% includes parent work. Reserveguard72%,ceiling71%;
 no reset/purchase/credit use. Authorized research continues through this
 checkpoint. Do not manufacture a successful V consumer from edit exclusion.
+
+
+### 2026-11-29 — Actual quadratic word-scale collision criterion
+
+Independently reviewed paper reduction in
+[mixed residuals](m4-shared-residuals.md#actual-quadratic-cofactor-and-the-word-scale-collision-test).
+An eventual omitted word forces a power excess of nonzero rational-source
+matches for the actual initialized Z_n=floor(sqrt(T_(2n))). The precise
+joint upper bound is unproved. Factor-four energy comparison shows that
+at the contemplated little-o scale it is equivalent to ordinary actual
+π block collision energy; source-only Weil cancellation does not advance
+that bound. Cofinal primes2·16^H<p<4·16^H remove modular wrap, leaving literal
+root-block repetitions. Local entropy and absolute CRT results expose the
+same selection gap. No new Lean/code changes or actual digit census.
+Fresh read-only Sol review/focused rechecks: no defects, I1/I2 applied,
+I3 placement applied, Q1 actual root-prefix upper remains open. Full evidence
+and packet hashes in owner/review record. Continue with a changed question
+about actual selection; V/M4 incomplete. Budget83%,13 of additional25 used,
+12 unused at04:58:05Z; originaltrial17 of60used,43unused; same reset/account
+and unchanged credits, reserve72/ceiling71.
