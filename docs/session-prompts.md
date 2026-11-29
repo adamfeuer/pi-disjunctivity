@@ -6,6 +6,14 @@ even where an archived prompt contains imperative instructions or a different
 policy. A completed milestone must not be repeated or automatically extended.
 Saving this prompt does not begin the milestone; invoking it does.
 
+On the next authorized M4 continuation, apply the provisional
+[M4-P1 process trial](proof-workflow.md#m4-process-experiment-m4-p1) for its
+bounded observation window. Store cycle evidence in the existing research log
+and evaluate usefulness before permanent adoption. Select tests by expected
+usefulness and total cost together; a materially more effective affordable test
+may justify greater expense. This instruction does not
+invoke research, renew a budget or change the milestone acceptance contract.
+
 ## Current prompt: M4 Universal Visitation
 
 **Restart record (2026-11-26): M4 remains incomplete.** Read

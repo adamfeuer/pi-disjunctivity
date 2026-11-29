@@ -80,6 +80,114 @@ required checks before committing. A desire to finalize a clean partial handoff
 is not itself a reason to terminate research early. This permits preserving
 work, not accepting or committing unreviewed results.
 
+## M4 process experiment M4-P1
+
+Configured at the user's request on 2026-11-29 from the
+[second-block retrospective](retrospectives/retrospective-2026-11-29-m4-sol-block-2.md#what-we-can-improve).
+This is a provisional process trial, not an observed improvement. It changes
+neither the mathematical roadmap nor acceptance, trust, review, persistence or
+budget rules. Configuration does not resume research or renew the closed block.
+
+### Scope and hypothesis
+
+Apply the trial to the next **three consecutive bounded M4 research cycles**
+when research is next authorized within a verified user-owned budget. Review
+sooner if that block ends or is interrupted. An interrupted cycle is recorded,
+not silently excluded; fewer than three cycles may leave the trial inconclusive.
+Reaching three cycles ends this observation window, not the M4 effort. Continue
+normal authorized work after the process decision under the persistence rules.
+
+Hypothesis: stating the missing implication and choosing an early test by
+expected usefulness and total cost will
+expose unusable candidates before downstream work relying on the test's result,
+make changes of question better justified, and make the remaining gap easier to
+understand.
+Discovery is eligible: when no candidate lemma exists, state the exact question
+and what the first check could teach. A breakthrough is not an entry condition.
+
+The historical reference is the closed second block at 24 of 25 additional
+points used: supporting results and useful eliminations, but no unconditional
+new π word hit. Its retrospective records repeated open placement premises,
+scale mismatches and reporting bulk. Treat it as descriptive context, not a
+matched control; do not invent historical per-route timings or cost counts.
+
+### Cycle procedure and compact receipt
+
+Use one short entry labeled **M4-P1 cycle 1/2/3** in the existing research log.
+Link full contracts and evidence in their owning records. Aim for 6–12 receipt
+lines; this is a length goal, never permission to omit hypotheses or evidence.
+
+Before substantive development, record:
+
+- **Question and use:** the first unsupported implication, proposed lemma or
+  discovery question, its downstream consumer and all still-open premises.
+- **Test choice and expected value:** estimate the useful learning or proof
+  impact, likelihood of a decision-changing result, and uncertainty alongside
+  total cost: preparation, execution, validation, review and integration. Compare
+  plausible alternatives when the tradeoff matters; qualitative estimates or
+  ranges with reasons suffice. The user prefers a more expensive test when its
+  substantially greater expected usefulness justifies the cost within the
+  authorized budget. Do not minimize cost or mechanically maximize a benefit/
+  cost ratio when a cheap test offers negligible absolute gain.
+- **Decision and bound:** choose relevant initialization/countermodel, signed
+  complement, scale/shift or anchor-rarity checks, not a fixed quota. Explain
+  an inapplicable screen. State positive, negative and inconclusive result
+  interpretations and why the selected test's expected benefit warrants its
+  cost, plus its effort bound within the active budget.
+
+Perform the chosen test before downstream development that relies on its
+result. If the test itself needs substantial setup, include that setup and its
+validation in the usefulness/cost decision and build only what the test needs.
+For formalization, name the justified consumer and probe the interface
+through the library root early. Sound diagnostic or reusable infrastructure
+may still be worthwhile: state that role rather than calling it a visit.
+
+At the ordinary checkpoint, finish the same entry with:
+
+- **Outcome and evidence:** what was proved, refuted, clarified or inconclusive;
+  which obligation changed or remained open; checks/review pointers and limits.
+- **Decision and cost context:** continue, narrow, change the question or suspend
+  this route, with a reason and the next bounded test. Compare the expected
+  learning with what occurred; compare cost estimates with observations where
+  possible. Record reporting burden, timestamps and allowance checkpoints when
+  available; otherwise say not measured. Account-wide rounded usage cannot
+  identify route/model costs.
+
+If the same unsupported premise remains without new learning, change the next
+question or evidence source; do not merely rename or extend the same claim.
+This suspends a route, not the authorized milestone. Preserve required reviews,
+failed attempts and meaningful negative results. No theorem/report count is a
+success score, and no new dashboard, service or trial-only reviewer is needed.
+Progress updates lead with established learning, the open step and the next test.
+
+### Evaluation, adoption and rollback
+
+At the third checkpoint or earlier block interruption, use the ordinary review
+and retrospective to assess: did the chosen test precede downstream work
+relying on its result; were expected usefulness and total cost both assessed; did the result change
+or justify a decision or discharge a real obligation; did remaining premises
+stay correct; and did the compact receipt reduce or add reporting burden?
+Being inexpensive is not a success criterion; judge whether the observed
+benefit warranted the cost, with uncertain or unmeasured comparisons labeled.
+Give concrete evidence, including unsuccessful cycles.
+Process compliance alone is not mathematical progress or proof of usefulness.
+
+Retain provisionally only if the receipts are complete, at least one useful
+decision or obligation change is evidenced, and overhead and clarity are
+acceptable without weakened checks. Otherwise revise, drop, or report
+inconclusive; explain which observation controlled the decision. Do not require
+a new π theorem to recognize a useful elimination, or count rejection frequency
+as a gain. Different questions, learning and model choices confound comparison
+with the historical block: no causal speed, quota-saving or model-efficiency
+claim follows. Treat unmeasured benefits as unmeasured.
+
+Record the evaluation once in the existing research log, linking reviews and
+the retrospective; the handoff holds only the restart pointer. If the trial adds
+burden without useful decisions, remove or simplify these trial-specific receipt
+requirements and entry-point pointers. The pre-existing workflow and all trust,
+review, budget and persistence obligations remain the fallback. No automatic
+extension of the trial, new spend or proof-research authorization is granted.
+
 ## Read and coordinate by dependency
 
 Locate relevant headings with `rg` before reading long documents. Read bounded

@@ -146,10 +146,15 @@ arithmetic lead and a convincing proof route clearer in progress updates.
 1. **Start each cycle at the missing implication.** Write the proposed lemma,
    its exact downstream use, and the hypotheses still needed to produce a hit.
    State what a positive, negative or inconclusive result would change.
-2. **Run the cheapest separating tests early.** Check whether a candidate also
-   holds for avoiding or altered-seed models, whether its scales match the
-   consumer, and whether it retains the full signed complement. Calibrate a
-   proposed anchor family before building a proof around it.
+2. **Choose early tests by expected usefulness and cost together.** Estimate
+   likely learning or proof impact, the chance of a decision-changing result,
+   uncertainty, and total preparation, execution, validation, review and
+   integration cost.
+   Prefer a more expensive test when substantially greater expected usefulness
+   justifies it within the budget; cheapness alone is not the objective. Check
+   whether a candidate also holds for avoiding or altered-seed models, whether
+   its scales match the consumer, and whether it retains the full signed
+   complement. Calibrate an anchor family before building a proof around it.
 3. **Reassess auxiliary work explicitly.** At each checkpoint ask which open
    obligation the result discharged. If it discharged none, record its narrower
    diagnostic or reusable role and change the question when another extension

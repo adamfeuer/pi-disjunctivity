@@ -9235,3 +9235,22 @@ required. Gitdiff verified noLean/pinchangesafter29cf6fc. Latest09:05:14Z72%,
 additional24used1unused, original28used32unused, creditsunchanged. Resourceguard,
 not theorem completion, ended research. Finaldocs/newfile/indexscopechecks and
 pushverification follow. M4/V remainincomplete; no newresearchafter09:02guard.
+
+
+### 2026-11-29 — M4-P1 process experiment configured
+
+At the user's request, the [workflow](proof-workflow.md#m4-process-experiment-m4-p1)
+now defines a provisional three-cycle trial of the retrospective improvements:
+explicit missing implication/downstream use, early tests chosen by estimated
+usefulness and total cost, reassessment
+before more auxiliary layers, and a compact outcome/decision receipt here.
+The closed second block is descriptive baseline context, not a matched control.
+AGENTS/current prompt/handoff point to the protocol so fresh sessions inherit it.
+No prospective cycle or mathematical research has started; the prior resource
+guard and all theorem/trust/budget/persistence requirements remain. Evaluate
+useful decisions or discharged obligations alongside reporting burden, then
+retain, revise, drop or mark inconclusive without claiming causal efficiency.
+The user's clarification is explicit: a costlier test is preferred when its
+substantially greater expected usefulness warrants the expense within the
+budget. Record uncertainty and the selection rationale; cheapness alone is
+not a goal. No prospective benefit or measured gain is claimed at setup.

@@ -84,6 +84,21 @@ Save retrospectives in `docs/retrospectives/` using the filename pattern
 `retrospective-YYYY-MM-DD-<milestone>.md`, for example
 `retrospective-2026-11-25-b1.md`.
 
+### Selecting research tests
+
+User preference: estimate expected usefulness and total cost together, including
+uncertainty. Prefer a more expensive test when its substantially greater expected
+learning or proof impact justifies the cost within the authorized budget. Do not
+select a cheap test with negligible gain merely because it costs less.
+
+### M4 process experiment
+
+On the next authorized M4 continuation, apply the provisional
+[M4-P1 process trial](docs/proof-workflow.md#m4-process-experiment-m4-p1).
+Use its early separating tests and compact existing-log receipts, then evaluate
+at its bounded endpoint. This is durable project guidance, not renewed research
+or budget authorization; all mathematical acceptance and persistence rules remain.
+
 ### Persistence within an authorized milestone
 
 Treat research-cycle bounds as reassessment checkpoints, not permission to end

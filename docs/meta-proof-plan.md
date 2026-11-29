@@ -80,6 +80,12 @@ work without making unsupported priority or formalization claims.
 
 ## Review the plan at each bounded endpoint
 
+Test selection weighs estimated usefulness and total cost together, including
+uncertainty. The user prefers a materially more effective test when its extra
+cost is justified within the authorized budget. References to small or cheap
+checks below do not make low cost an independent objective or justify choosing
+negligible learning over a substantially more useful affordable test.
+
 1. **Choose the uncertainty that matters.** Work backward from the target and
    name the first unsupported implication on the proposed route. Identify what
    the next task's result would enable. Separate missing mathematics from

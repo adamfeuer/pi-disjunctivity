@@ -9240,3 +9240,91 @@ rechecked; no new research or changed acceptance/budget rule. Post-change
 necessity check retained all four user-requested reflection sections and
 concrete recommendations. Docs95 and whitespace checks passed; no Lean tests
 needed for this prose-only edit. Final staged scope and publication follow.
+
+
+## M4-P1 process experiment configuration — 2026-11-29
+
+User-authorized process maintenance; proof research and the closed block were
+not resumed. Separate Codex reviewer `/root/m4_process_trial_review` (inherited
+model) read the full strategy/tooling guide at
+c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b and the
+replacement/disposition procedure. No new mathematical argument required the
+proof guide. Baseline866588389f347805c96e2bb8b9d4acd7aa71861a. Initial5-file
+patch7319a2c00b0cef03f926d4de68394326736033c168753a4819f6ec07a01d299f.
+The user then clarified that expected usefulness and total cost must be weighed
+together, favoring a costlier materially more effective affordable test.
+Final7-file working patch91156e78169c7e7c1429522513a3ef0a9006b81091e4d1598339cdf163d742ee;
+HEAD selective patch1370c141c9431f5aa04a3eac92f129207a5ce47f93c3422cd8910019bc6bb2f9,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-process-trial-1ch1uqui/`.
+Before snapshots preserve pre-existing dirty work; the same owned transforms
+are applied to HEAD so the unrelated saved Sol prompt, usage instructions and
+handoff history are not published. No prospective cycle has run. Caller38
+existing unit tests, docs95 and whitespace pass. Meter18:31:02Z same account/
+window72%, credits unchanged; this setup snapshot does not rewrite historical
+experiment accounting. No Lean, toolchain or theorem-contract change.
+
+Full initial return, typography normalized only:
+
+Verdict: suitable to pilot. The five-file patch against baseline866588389f347805c96e2bb8b9d4acd7aa71861a operationalizes all five retrospective recommendations without resuming research, renewing allowance, changingV, or weakening acceptance. It establishes a prospective protocol, not evidence that the process works.
+
+Defects: None identified.
+
+Nonblocking improvements: I1 — Minor readability repair, current task. docs/proof-workflow.md:85,106,114–115 contains joined text:on2026-11-29,at24of25,cycle1/2/3,andfor6–12. Add ordinary spaces. This improves readability at negligible cost; it does not affect protocol meaning. Finding and repair confidence: high.
+
+Open questions or missing evidence: Q1 — Prospective usefulness remains unknown; nonblocking for setup. docs/proof-workflow.md:151–172. No cycle has run, so effectiveness, reporting burden, and clarity gains are unmeasured. At the next authorized observation window, assess all consecutive receipts, including unsuccessful or interrupted cycles, against the stated useful-decision and overhead criteria. If all cycles are inconclusive without useful learning, the existing inconclusive/revise/drop choices correctly prevent claiming demonstrated benefit. This is later trial evaluation, not a requirement to resume research now. Confidence in this evidence limit: high.
+
+Coverage supporting the verdict:
+Missing implication,consumer,openpremises,andpossibleresultinterpretations:lines120–126.
+Early initialization/countermodel,complement,scale,andanchorchecks:lines122–131.
+Auxiliary-work reassessment and changed questions without ending the milestone:lines135–145.
+Justified formalization consumer and early root-interface probe:lines128–131.
+Compact records,learning-firstupdates,usefuleliminations,andallowancecontext:lines114–116and135–147.
+Consecutive sampling,interruptionhandling,boundedevaluation,qualitativeadoptioncriteria,confounds,androllbackareexplicit. Threecyclesendtheobservationwindow,notauthorizedresearch. Countsalonecannotpasstheevaluation.
+The simplest alternative is the existing workflow/meta-plan. The patch adds a discoverable,boundedapplicationofexistingprinciplesratherthannewtoolingoraseparateledger. Its expected benefit is plausible but unmeasured;Q1 owns the pilot decision.
+
+Verification: independently read the exact patch and verifiedSHA-2567319a2c00b0cef03f926d4de68394326736033c168753a4819f6ec07a01d299f; readAGENTS.md,the complete review procedure,the complete strategy/tooling guide with verifiedSHA-256c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b,the dated retrospective,and relevant workflow/meta-plan sections. No substantive new mathematical argument was present,so the proof guide was not required. Unit-test,documentation-check,whitespace-check,andusage results remain caller receipts;I did not rerun them. No edits,Gitmutations,builds,probes,services,ordelegationwereperformed. Excludedpre-existingchangesandtheeventualstaged/committedscopewerenotcertifiedbythisreview.
+
+Caller disposition: I1 spacing fixed. Q1 remains future empirical evaluation,
+not an acceptance blocker or research authorization. User clarification was
+incorporated across instructions, protocol, meta-plan and retrospective before
+focused review; no cheapest-test or mechanical-ratio objective remains.
+
+Full utility/cost recheck return, typography normalized only:
+
+Focused recheck: suitable to pilot; the user’s utility-and-cost preference is correctly incorporated. I1 is resolved.
+
+Defects: None identified.
+
+Nonblocking improvements: I2 — Align the evaluation wording with the setup exception. docs/proof-workflow.md:165 asks whether the test preceded “substantial work,”whilelines137–139 explicitly allow substantial justified test setup. Change the evaluation question to whether the test preceded downstream work relying on its result. This avoids penalizing an expensive but justified experiment for its necessary setup. Current-task wording repair;high confidence,negligiblecost.
+
+Open questions or missing evidence: Q1 remains: prospective usefulness and reporting burden are unmeasured. The next authorized three-cycle window,includingunsuccessful/interruptedcycles,suppliestheevidence. This does not block accepting the configuration or authorize research now.
+
+The revised protocol weighs expected learning/proof impact,decision-changinglikelihood,uncertainty,andpreparation/execution/validation/review/integration costs together. It permits costlier justified tests,rejectscheapnessandmechanicalratiooptimizationasobjectives,permitsnecessarysetup,andcomparespredictedwithobservedoutcomeswithoutinventingmeasurements. StableAGENTS.md andmeta-planguidancepreservesthepreferenceoutsidetheprovisionaltrial. Budget,trust,persistence,andmathematicalacceptanceremainunchanged.
+
+I read both complete seven-file patches and verified their supplied hashes:
+Working-tree taskpatch:87fde7df4f9cd4597576d3b69247d0560a9e3c7b400d6f8976f834e75640fbbe.
+HEADselective-scopecandidate:ac7616c5b6a4411b3ca08d8d85b98fbf79289060b7dbf489ce658fa4ec7f2dab.
+Read-only text comparison found identical nonblank additions/deletions in every file;differencesarecontext/locationandblank-lineplacement. This supports task-transform equivalence,withoutcertifyinglaterstagingorcommits. The original strategy guide/procedure coverage remains applicable;the newmeta-planandretrospectiveeditsintroducenosubstantivemathematicalargument. Caller checks were not rerun. No files were changed,andnobuilds,probes,services,ordelegationwereused.
+
+Caller disposition I2: hypothesis and evaluation now refer to downstream work
+relying on the test result, allowing justified costly test preparation. All
+other authority and trial terms remain unchanged. Final recheck obtained.
+
+Full final return, typography normalized only:
+
+Final verdict: suitable to pilot; no acceptance-blocking findings.
+
+Defects:none.
+Improvements:I1andI2resolved. Hypothesis,executionrule,andevaluationnowconsistentlypermitjustifiedtestsetupwhilegatingdownstreamworkrelyingontheresult. No new improvement items.
+Openquestions:Q1remainsnonblockingforconfiguration:usefulnessandreportingburdenrequireprospectiveevidencefromthenextauthorizedobservationwindow. No research authorization follows.
+
+Verified final hashes91156e78169c7e7c1429522513a3ef0a9006b81091e4d1598339cdf163d742ee and1370c141c9431f5aa04a3eac92f129207a5ce47f93c3422cd8910019bc6bb2f9. Compared the final revision with the previously reviewed patch:onlythestatedtwowordingrepairschanged. Final working-tree andHEAD-scopepatcheshaveidenticalnonblankper-fileadditions/deletions.
+
+Prior full strategy-guide/procedure coverage and verification limits remain unchanged. No edits,builds,probes,services,ordelegationwereperformed;laterstaging,checks,andpublicationremainthecaller’sresponsibility.
+
+Whole cycle: no defects; two improvements implemented/rechecked; one open
+prospective usefulness question retained. Post-change necessity check retained
+one operational protocol, stable preference and entry-point pointers, with
+observations in the existing log; no new metrics system or benchmark worker.
+Acceptance is configuration only. Required final staged-scope/checks and normal
+push verification follow; process benefits remain unmeasured.

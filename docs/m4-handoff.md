@@ -2,6 +2,17 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Process trial configured — 2026-11-29
+
+The user authorized a process-improvement experiment following the completed
+retrospective. Apply [M4-P1](proof-workflow.md#m4-process-experiment-m4-p1) on
+the next authorized M4 continuation: three consecutive bounded cycles, or an
+earlier block interruption, with early tests chosen by expected usefulness and total cost, plus compact receipts
+in the existing research log. No prospective cycle has run. The workflow owns
+the protocol and evaluation; this is a restart pointer, not a new status ledger.
+Configuration does not resume research or alter the closed block's guard,
+remaining allowance, mathematical contracts or required reviews below.
+
 ## New-session checkpoint — second block closed at resource guard
 
 Publication receipt: research closeout `f77384444a923966fade7b67ac3a1d7d5c3e292f`
