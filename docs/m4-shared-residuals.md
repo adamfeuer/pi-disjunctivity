@@ -1932,3 +1932,51 @@ mod4913) and4 large-B, finite-jet fixed-point countermodels with every shift
 bounded by an exact integer inequality. No actual π digits or target hits.
 The original frozen packet remains unchanged; asymptotic construction is paper
 mathematics that passed this cycle's focused independent recheck.
+
+
+## The required shadow precision excludes sublinear anchors
+
+Paper calibration at baseline ff1c39ad04ea95405fbeac77e8c03bfc397aab6b. This is a necessary condition for the specified primitive-shadow route, not a restriction on arbitrary visits or on V itself. It gives no successful anchor and does not strengthen a covering theorem.
+
+### Source contract
+
+Zeilberger–Zudilin, The Irrationality Measure of Pi is at most 7.103205334137..., arXiv1912.06345v2 (8Jan2020), [pinned primary PDF](https://arxiv.org/pdf/1912.06345v2), printedp1. Parent visually read the definition and stated bound, already cited in the canonical-gap assessment. In particular μ(π)<8. The stated definition gives |π−p/Q|>Q^(−μ) for every integerp and every sufficiently large positive integerQ whenever μ exceeds the irrationality measure. We use μ=8 only for a coarse explicit corollary. This is a source-statement/application audit, not an audit of the full published proof or a Lean theorem.
+
+### Necessary anchor lower bound
+
+Let L→∞ through powers of3, q=3L, M=16^L. Let i≥0 be an integer anchor and E≥1 an integer modulus, both allowed to vary withL. Suppose the actual inclusive BBP head satisfies the relaxed union-lift predicate
+
+    |qE S_(i+L)/M−z|<E/(4M),   z∈ℤ.
+
+We do not need the primitive tag for this necessary condition. The original full shadow is the caseE=1. The actual identity is S_(i+L)/M=16^iπ−t_(i+L)/M, with t_n>0 and t_n=O((n+1)^(-2)). Since i≥0, q t_(i+L)=O(1/L) uniformly in i. With Q=qE16^i a positive integer, the displayed predicate gives, for all sufficiently largeL,
+
+    |π−z/Q| < (1/4+q t_(i+L))/(q16^i M) < 1/(q16^i M).
+
+Fix μ>1 such that all large-Q rational approximations satisfy |π−p/Q|>Q^(−μ). Because Q≥q→∞ the source lower bound applies, with no reduction assumption on z/Q. Comparing and taking logarithms gives
+
+    (μ−1)(i log16+log q)+μ log E > L log16.
+
+If log E=o(L), every successful family therefore has
+
+    liminf i/L ≥ 1/(μ−1).
+
+With the primary-source choice μ=8, this is at least1/7. The same proof works for a fixed larger tolerance factor: its logarithm contributes only O(1). It does not apply to an auxiliary early prefix cutoff m whose component is merely propagated to a later actual anchor i; the lower bound concerns that successful i.
+
+### What remains after a small elision
+
+Let S_(i+L)=P/D in lowest terms, D>0 odd. For any integerk, let d be the odd part of the reduced denominator of x=S_(i+L)/M−k/E. Since x+k/E=S_(i+L)/M and M is a power of2, D divides lcm(d,E), hence D≤dE. Thus log d≥log D−log E. This does not assume E divides D or that the subtraction removes a complete primary component.
+
+Use the [previously assessed actual denominator rate](m4-prime-compression.md#the-evaluated-denominator-exponent) log D=6(i+L)+o(i+L), a PNT-dependent paper input, not a Lean fact. For each δ>0 and all sufficiently large i+L, log d≥(6−δ)(i+L)−log E. On the successful families above, log E=o(L), so
+
+    liminf (log d)/L ≥ 6(1+1/(μ−1)).
+
+For μ=8 this is48/7. Thus removing a subexponential conductor does not leave only a polynomial-size odd denominator at the normalized terminal phase. This is a denominator lower bound, not an impossibility theorem for other arithmetic methods. Individual rational spacing does not supply the signed placement required by the consumer.
+
+No actual hit, finite π-digit test, new analytic estimate, Lean declaration or V/M4 acceptance follows. The proof uses the exact checked orbit/tail identities and two explicit paper inputs: the stated irrationality-exponent bound and the actual denominator asymptotic. The omitted-word/model-coverage bridge and cofinal signed placement remain open. The next source test must control the retained joint numerator rather than trying to obtain the required precision at o(L) anchors.
+
+Parent proof/source packet `/tmp/pi-m4-anchor-height-source-20261129/`,
+report hashf026ad1d091c2cc3acd981f27033cab51d07cca63297b3586b21c85bb1c9d6b5;
+PDF hashb922ee68a427ad5b74617bd2ac6b6a549824eb2d5a8c97eed0d34b2de984155f;
+page1 imagebf0395dc152d4c078c6324969d0a73b21f6e816ab8c5167d47f1b3cee8161894.
+No fixture or new build is claimed for this analytic paper argument. Independent
+review and focused recheck completed; exact source page and quantified hypotheses are retained.

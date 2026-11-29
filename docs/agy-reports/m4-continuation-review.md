@@ -9092,3 +9092,103 @@ This was a read-only textual recheck under both previously verified guides. I ra
 Whole cycle: no defects; three improvements implemented/rechecked; a model
 question tested negatively at single scales, with actual coherent coverage
 and signed placement still open. No kernel theorem or V/M4acceptance.
+
+
+## Second-block experiment retrospective — 2026-11-29 UTC
+
+Fresh GPT-6.2 Sol/Medium reviewer `/root/second_block_retrospective_review`
+completed separate read-only review and required focused correction check.
+Baselineff1c39ad04ea95405fbeac77e8c03bfc397aab6b. One new retrospective file;
+initialpatch8257041d3ec11672e85aa3e3bc7571bdf20714944f3c57e6f1ba5f0fc44075dc;
+focused3bde6bff83d6106f3621bf387edbab3799567ea95f4db497444ace93524d8b61,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-second-block-closeout-zyycla35/`.
+Both full guides read at hashes798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c
+andc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+No new mathematics or Lean change. Caller explicitly checked the new untracked
+Markdown links/anchors/whitespace before staging; full tracked docscheck follows.
+Unrelated work excluded. Review assesses faithful outcomes/accounting, not a
+fresh audit of all prior mathematics or builds.
+
+Full initial return, typography normalized only:
+
+Verdict: The retrospective accurately records an active checkpoint at23 of25 additional points used. It distinguishes kernel-checked support, conditional paper results, and finite evidence, and it does not claim an actual hit or M4 acceptance. One mathematical wording defect needs correction before publication.
+
+Defects
+
+D1 — Countermodel scope, lines62–63. “Match the actual first-pole unit” can imply agreement with the full canonical17-primary numerator or coherent unit. The construction in docs/m4-shared-residuals.md:1831 matches onlyk≡4mod17, one canonical digit. The source review explicitly makes that distinction. Replace the phrase with “match the actual first-pole numerator modulo17.” This is a current-scope wording fix, not a change to the countermodel.
+
+Nonblocking improvements
+
+I1 — Interface between the two open steps, lines95–102. State explicitly that the coherent first-pole family has exponential conductors outside the proved uniform covering range. The owner’s limits at lines1900–1902 make this separation explicit. Naming it here prevents a reader from assuming that signed placement alone is sufficient on those particular scales. A textual comparison with the owner suffices.
+
+Open questions
+
+Q1 — Initialized model coverage, lines95–100. The fixed-jet countermodel separates large primitive numerator from covering at individual scales. It does not settle whether an omitted target is compatible with actual growing coherence and the BBP row formula. The next useful screen is a fixed target with constraints imposed across actual scales, rather than another single-scale numerator bound. This is open for the route and does not block the retrospective.
+Q2 — Cofinal signed placement, lines101–102. Even with coverage on a specified scale family, the actual fixed-lift inequality must hold at compatible, arbitrarily late anchors with every forward kick retained. The smallest calibration is the exact nearest admissible lift at a specified eligible anchor. A finite success would not establish cofinality. This blocks the route toV andM4, not the checkpoint.
+
+Coverage: I readAGENTS.md,the replacement and disposition procedure,both full adversarial guides,the exact one-file patch,and the relevant owner,handoff,log,and continuation-review sections. Both guide hashes matched. I independently reproduced the proposed file’s patchSHA-2568257041d3ec11672e85aa3e3bc7571bdf20714944f3c57e6f1ba5f0fc44075dc and verified that localHEAD and the upstream tracking ref matched baselineff1c39ad04ea95405fbeac77e8c03bfc397aab6b. NoLean files changed after29cf6fc. I checked the budget arithmetic against the recorded baselines and corroborating checkpoint. The precise meter timestamp,live remote verification,7,301-job build,andTest.lean pass are caller or prior-review evidence,not independent reruns. I made no edits,ran no builds or probes,and made no service calls.
+
+Caller dispositions: D1 one-digit agreement stated explicitly, I1 exponential
+coherent family separated from currently proved covering range. Q1 actual
+modelcoverage and Q2 compatible cofinal signedplacement retained open.
+
+Full focused return, typography normalized only:
+
+Focused recheck passed. No defects remain in the retrospective.
+
+D1 resolved. The countermodel now claims agreement with one canonical digit modulo17,not with the full initialized unit.
+I1 implemented. The retrospective now states that the coherent exponential-conductor family lies outside the proved uniform covering range. It correctly requires both new model coverage and cofinal signed placement on compatible scales.
+Q1 andQ2 remain open. Neither initialized model coverage nor actual cofinal signed placement is established. This does not block the retrospective.
+
+I verified focused patchSHA-2563bde6bff83d6106f3621bf387edbab3799567ea95f4db497444ace93524d8b61 against the checkout and confirmed that only the two specified passages changed. Both previously read guides still match their hashes. This was a read-only textual recheck with no builds,probes,or service calls.
+
+Whole cycle: one wording defect corrected and rechecked, one improvement
+implemented/rechecked, two open research questions retained. Resourcecloseout
+metadata will be added only after a fresh reading reaches the saved guard.
+No full-block kernel rerun, new actual hit or V/M4acceptance is inferred.
+
+
+## Necessary anchor height and resource closeout — 2026-11-29 UTC
+
+Fresh GPT-6.2 Sol/Medium reviewer `/root/anchor_height_closeout_review`
+completed the required review of the already-written final calibration and
+factual resourceguard accounting. Newresearch had stopped at09:02:18Z72%.
+Baselineff1c39ad04ea95405fbeac77e8c03bfc397aab6b; exact5filepatch
+f87156e06e4913c32a2df3e71a1e05633033bf11ef46fdeee5a9588654c3b992;
+focused a3a6d60972e51fde36a753d40bb48644b052d89f0889316e99ac6dad1683b2c1,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-anchor-height-integration-ir1rp7vn/`.
+Bothfullguidesread/verified at798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c
+andc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+Primarysourcepage1andhashesverifiedvisually; nofullpublishedproofaudit.
+Caller docs94/diffcheck and explicitnewretrospectivechecks pass. NoLeanchange,
+newbuild, actualhitfixture or digitcensus. Unrelatedwork excluded.
+
+Full initial return, typography normalized only:
+
+Verdict. The five-file calibration and resource closeout pass read-only review. On every unbounded family of successful actual relaxed shadows with logE=o(L), the stated rational-approximation hypothesis forces liminf i/L≥1/(μ−1). The primary source supports μ=8, giving1/7. With the previously assessed actual denominator asymptotic, subtracting any k/E leaves a reduced odd denominator d with liminf(log d)/L≥48/7. This is a necessary condition for the shadow route. It supplies no hit, coverage gain, or restriction on unrestricted V or on an auxiliary prefix cutoff.
+
+Defects: None. Dividing the relaxed predicate byQ=qE16^i cancelsE in the error bound. The tail contributes qt_(i+L)=O(1/L) uniformly fori≥0, so the strict comparison holds eventually. Printedpage1 states the lower bound for all integersp,Q with sufficiently largeQ, with no coprimality assumption, and its positive epsilon allows the coarser exponent8. The logarithmic inequality has the stated coefficients. For the denominator step, the odd part of the denominator ofx+k/E divideslcm(d,E), and multiplying the original head by16^(−L) preserves its odd denominator. Using6−δ before taking the liminf avoids assumingi/L is bounded. The guard accounting also matches the supplied snapshot:24of25additionalpoints and28of60originaltrialpointsused. Neither ceiling is claimed exhausted.
+
+Nonblocking improvements: I1. In the retrospective, replace “anchors of linear size” with “anchors at least linear in the shift length.” In the research log, replace “liminf logarithmic cost≥48L/7” with the normalized statementliminf(log d)/L≥48/7. These summary-only repairs avoid implying an upper bound oni/L or an eventual pointwise inequality at the limiting constant. The owner,plan,andblueprint already state the normalized result correctly.
+
+Open questions: None blocking this calibration or closeout. The omitted-word/model-coverage implication and cofinal signed placement remain open and are not resolved by this review.
+
+I readAGENTS.md,the replacement and disposition procedure,and both full adversarial guides. I verified their hashes,the source-packet hashes,and the exact five-file patch hash against the saved before copies. LocalHEAD and the tracking ref matchedff1c39ad04ea95405fbeac77e8c03bfc397aab6b. I visually read the primary definition and bound on printedpage1 and traced the paper application to the surrounding shadow predicate and denominator result. I did not audit the full published proof,rerun earlier reviews,run a build or checker,query the meter,or verify remote publication. The docs-check result,meter freshness,and earlier review dispositions are caller evidence.
+
+CallerdispositionI1: anchors “atleastlinear” andnormalizedliminfstatement
+fixed. Requiredfocusedrecheck obtained; openmodelcoverage/signedplacement
+questions retained. No newmathematics startedafterresourceguard.
+
+Full focused return, typography normalized only:
+
+Focused read-only recheck complete. No defects or acceptance-blocking questions remain. I1 is implemented. The retrospective now states a lower bound on anchor growth without implying an upper bound,and the research log gives the normalizedliminf(log d)/L≥48/7.
+
+I verified that the five-file working diff matches the supplied focused patch and that only those two summary lines changed. Both guide hashes were unchanged. No builds,probes,metering,or publication checks were run. The calibration review is complete. M4 remains open.
+
+Wholecycle: nodefects; onesummaryclarificationimplemented/rechecked. Necessary
+anchor/heightcalibrationonly, nocoveringoractualhitgain/V/M4acceptance.
+Postcommitnecessityreview ofpapercycles foundeachretainedsourcehypothesis,
+consumerlimitandreceiptnecessary; noadditionalprooflayersorcleanupchange.
+GitdiffverifiednoLean/pinchangesafter29cf6fc, soitspriorbuild/Testreceipts
+remainattributedtothatcheckpoint, notanewrun. Finaldocs/newfile/indexscope
+andpublicationchecksfollowthisrecord.

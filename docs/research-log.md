@@ -9195,3 +9195,43 @@ exit0/empty stderr/identical, full hashes/counts/limits in owner. No actual
 Earlier reviewI1's second-digit suggestion is addressed in this separate
 cycle, with its independent review now complete. Fresh08:44:19Z73%,23additionalpointsused2unused,
 original27used33unused, sameaccount/reset/credits; guard72/ceiling71.
+
+
+### 2026-11-29 — Precision and necessary anchor height
+
+[Owner](m4-shared-residuals.md#the-required-shadow-precision-excludes-sublinear-anchors).
+Parent bounded calibration passed separate review and focused recheck. The exact tail gives a
+rational approximation at denominatorqE16^i. The assessed finite irrationality
+bound therefore excludes o(L) successful anchors when logE=o(L); μ=8 gives
+liminf i/L≥1/7. The actual terminal odd denominator asymptotic retains a
+normalized bound liminf(log d)/L≥48/7 after subtracting k/E. No theorem about arbitrary
+visits, auxiliary prefix clocks, model coverage or actual signed supply.
+Primary1912.06345v2 page1 visually read for definition/statedbound only, not
+full-proof audited or Leanported. Noactualπdigitfixture, newLean change or
+V/M4acceptance. This tests an early-head shortcut without weakening the goal.
+
+
+### 2026-11-29 — Second-block resource guard
+
+Fresh nonstale schema1/exit0 meter09:02:18.843587Z72%, sameaccountcee2e59cde1858c5/
+prolite/reset2026-12-05T21:34:44Z, credits31793.4978140000 unchanged. Additional25
+baseline96% at2026-11-28T23:45:37.194261Z:24used1unused atguard. Original60
+baseline100% at2026-11-28T21:35:38.146768Z:28used32unused. Stop NEWresearch;
+reserve throughceiling71% covers requiredlastcalibrationreview/finalization.
+The precision calibration was already written; its independent review remains
+required before acceptance. The retrospective passed its separate review and
+focused correction; closeout factual accounting added only after thisreading.
+No reset/purchase/credits, no V/M4acceptance, no actualπdigitcensus. This is a
+resource stop, not a mathematical acceptance or an external blocker. Preserve
+all unused authorization and the exact open modelcoverage/signedplacement
+questions for continuation. No furtherresearch begins inthisblock.
+
+
+Closeout completion09:05UTC: last anchor-height calibration passed separate
+review/focusedsummaryfix; retrospective passed separate review/focusedD1/I1
+corrections. No acceptance-blocking review remains. Postcommitnecessityreview
+retains the exact sourcehypotheses/consumerlimits/evidence; no cleanup patch
+required. Gitdiff verified noLean/pinchangesafter29cf6fc. Latest09:05:14Z72%,
+additional24used1unused, original28used32unused, creditsunchanged. Resourceguard,
+not theorem completion, ended research. Finaldocs/newfile/indexscopechecks and
+pushverification follow. M4/V remainincomplete; no newresearchafter09:02guard.

@@ -2,6 +2,65 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## New-session checkpoint — second block closed at resource guard
+
+**M4 and V remain incomplete. Research stopped at the saved budget guard.**
+No unconditional new π word occurrence or final visitation estimate was proved.
+All mathematics, the final calibration and the retrospective have completed
+required independent reviews and rechecks. No author or reviewer is active.
+
+The guard reading was2026-11-29T09:02:18.843587Z, with72% remaining; the latest
+09:05:14.256681Z reading still showed72%. Both were schema1, exit0, nonstale,
+same accountcee2e59cde1858c5/prolite/reset2026-12-05T21:34:44Z, with credits
+31793.4978140000 unchanged. Additional25-point baseline:96% at
+2026-11-28T23:45:37.194261Z, so24 used and1 unused at this snapshot. Original
+60-point baseline:100% at21:35:38.146768Z, so28 used and32 unused. Neither
+ceiling is claimed exhausted. The remaining point covers finalization and
+meter uncertainty; no new research began after the guard. Preserve baselines
+and unused allowance. No reset, purchase, credits, PR or force push.
+
+The [second-block retrospective](retrospectives/retrospective-2026-11-29-m4-sol-block-2.md)
+records the outcome and corrected review scopes. Earlier arithmetic through
+ff1c39ad04ea95405fbeac77e8c03bfc397aab6b was pushed and remote-verified at
+08:53:35UTC. This closeout adds the reviewed precision calibration and final
+records. Verify actual Git HEAD/remote; memory is not a publication store.
+
+The strongest new source information is growing coherence of the initialized
+first-pole17-primary numerators. Primitive lifts cannot remain tiny on a
+positive density of the specified scales. This does not prove coverage:
+sparse cofinal small scales remain possible under relaxed source data, and
+large numerators plus fixed jets can still miss a whole shift block. The
+single-scale countermodels omit full growing coherence and the actual drive.
+The coherent exponential-conductor family lies outside the currently proved
+uniform covering range, which reaches certain subexponential17 conductors.
+
+Two obligations remain: derive model coverage from the full actual coherence
+and row formula, beyond numerator size or fixed jets; and supply actual cofinal
+signed complementary placements on compatible eligible scales. Retain other
+prime components, every forward kick, strict interior margins, allL permitted
+shifts and recurrence indexn+1. No complete proof line has been identified as
+merely cut short by allowance. A bounded source screen did not identifyK∞ or
+a usable Diophantine bound; `/tmp/pi-m4-k17-identification-screen.txt` contains
+unadopted leads, not results.
+
+The final calibration only concerns successful relaxed shadows withlogE=o(L):
+assessedμ=8 forcesliminf i/L≥1/7, and the PNT-dependent actual denominator rate
+givesliminf(logd)/L≥48/7 for the terminal odd complement. This is not a bound
+on arbitrary visits or on auxiliary incoming-prefix cutoffs, and gives no hit.
+
+Final calibration review patchf87156e06e4913c32a2df3e71a1e05633033bf11ef46fdeee5a9588654c3b992;
+focuseda3a6d60972e51fde36a753d40bb48644b052d89f0889316e99ac6dad1683b2c1,
+in `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-anchor-height-integration-ir1rp7vn/`.
+Retrospective patch8257041d3ec11672e85aa3e3bc7571bdf20714944f3c57e6f1ba5f0fc44075dc;
+focused3bde6bff83d6106f3621bf387edbab3799567ea95f4db497444ace93524d8b61,
+in `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-second-block-closeout-zyycla35/`.
+Full D/I/Q returns and dispositions are in the continuation review. Source
+applications are paper-level, not full source-proof audits or Lean ports.
+No Lean or pin changes followed29cf6fc (Git verified); its build/Test receipts
+remain attributed there. Final docs, whitespace, new-file, staged-scope and
+push checks must pass. Preserve unrelated prompt, config, Obsidian and pending
+Frobenius work; stage only task-owned hunks.
+
 ## Reviewed initialized17 coherence checkpoint — 2026-11-29, 08:53 UTC
 
 Actual17-coherence paper cycle passed separate Sol/Medium review and focused

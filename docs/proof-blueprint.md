@@ -275,3 +275,14 @@ Changed coherent units show sparse cofinal-small scales can still occur,
 even matching any fixed actual jet and the sharp normalized difference law.
 No omission-to-small-numerator implication or actual complementary hit is
 proved. V/M4 remain incomplete; no Lean change or new source identification.
+
+
+The [anchor-height calibration](m4-shared-residuals.md#the-required-shadow-precision-excludes-sublinear-anchors)
+passed independent paper/source review and focused recheck. A relaxed actual primitive-shadow
+hit with logE=o(L) requires liminf i/L≥1/(μ−1) under the stated rational
+approximation lower bound; the assessed μ=8 choice gives1/7. The normalized
+terminal complement retains odd denominator with liminf logd/L≥48/7 using
+the existing actual denominator rate. This excludes small-head shortcuts at
+o(L) successful anchors, not arbitrary early visits or V. It does not constrain
+an auxiliary incoming prefix cutoff separately from its later anchor. No
+actual hit, covering gain or V/M4 acceptance follows.
