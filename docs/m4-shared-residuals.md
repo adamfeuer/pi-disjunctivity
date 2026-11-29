@@ -1160,3 +1160,90 @@ instantiate the exported theorems. No project axiom, unsafe shortcut or pin
 change. Independent mixed mathematical/Lean review and focused recheck completed without defects. I1 independent-guard scope and I2 uniform-error summary were clarified and rechecked; Q1 actual zero-class word selection remains open. Full returns and dispositions are in the existing continuation review. The source
 application remains paper-level and the actual selected zero class has no
 proved target word. V/M4 remain incomplete.
+
+
+## Two initialized quadratic edges and regular gap digits
+
+Paper investigation at baseline29cf6fc1c0f2684033402b09edb3c651192422ba.
+Independent review and focused recheck are complete. No Lean change or new analytic assumption.
+The statements below use the previously reviewed quadratic identity, tail
+asymptotic and ordinary PNT; they give no V/M4 acceptance.
+
+Let A_i=16^i, X_i=16i+7, T_i=sum_{k=0}^{2i}16^{2i-k} B(k)=A_i²π²+f_i with B(k)=sum_{s=1}^7 β_s/(8k+s)², β=(16,-16,-8,-16,-4,-4,2), f_i~1/(128i²)>0. Put Z_i=floor sqrt(T_i). Eventually Z_i differs from P_i=floor(A_iπ) by 0 or 1. For h≥1 put r=16^h and D_i=T_{i+h}−r²T_i; D_i is the 2h rows strictly after 2i with the original integer powers of 16. D_i=f_{i+h}−r² f_i<0 and |D_i|=O(r²/i²) uniformly for i large, all h≥1 (use e.g. factor-two one-sided comparison with 1/(128i²), r²≥256).
+
+### The concrete false two-window consumer
+
+Keep T_n, its numerator, all real and rational heads and all subsequent forcing literally fixed. Fix B=16^k with k≥1 and one integer b in [0,B). Keep the exact entering y_n=Z_n. At every i>n set y_i=Z_i+1 if Z_i=b modulo B, and y_i=Z_i otherwise. Then no trial endpoint i>n ends in b, on two adjacent windows of any lengths. Every trial satisfies |T_i−y_i²|<2y_i+1 (if raised, y_i²−T_i≤2y_i−1) and is within one of the correct root floor. Carries y_{i+h}−r y_i have absolute value O(r) uniformly from |y_i−A_iπ|≤2 eventually. Enlarging a bound for bounded carries is allowed here; coherent ordinary radix carries 0,...,r−1 are NOT proved. All principal pole digits of T_i−y_i² are identical to those of T_i−Z_i² at every pole, since an integer was subtracted; the same holds after dividing by A_i² at every odd prime. This includes the actual second normalized digit and its entire rational carry. Thus the unsigned gap bound, full principal data and bounded carries do not certify the terminal word of an arbitrary lift. The signed half-open real bound 0≤T_i−y_i²<2y_i+1 rejects EVERY raised lift. Under actual avoidance y=Z throughout the tested positions, and there is no contradiction. There is no change to the source even in the countertest. The arbitrary trial sequence is not an alternative literal floor or an alternative π expansion.
+
+At a raised position a fresh p in (X_i/2,X_i] has a unique double pole with p-adic unit coefficient. The first regular digit after subtracting the common normalized pole part changes by −A_i^{-2}(2Z_i+1) modulo p. Misses divide 2Z_i+1=O(16^i); their total log weight is ≤i log16+O(1). Thus at least (8−log16)i+o(i) log weight detects any specified raise that actually occurs. This is conditional on a raise, with no lower bound on the number of raises.
+
+### Actual coupled restriction
+
+Use any integers y_0,y_1,y_2 at j=i,i+h,i+2h, respectively. Write d=y_1−r y_0, e=y_2−r y_1, |d|,|e|≤C r with C fixed. The actual Z triple qualifies. Let G_j=T_j−y² at its corresponding index and Q_i=G_{i+h}−r²G_i, Q_{i+h}=G_{i+2h}−r²G_{i+h}. Then
+
+    Q_i = D_i−2r d y_0−d²
+    d Q_{i+h}−r e Q_i = F(i) = d D_{i+h}−r e D_i−de(rd+e).
+
+For all common fresh primes X_{i+2h}/2 < p ≤ X_i, each of the three normalized heads has EXACTLY the same sole singular summand H_p=16^{-k_p} β_s/p², s=p mod8, k_p=(p−s)/8. Its order is −2 as β_s is a signed power of two. Set L_j(p)=(A_j^{-2}G_j−H_p) mod p (p-integral). These are regular digits in the common exact subtraction convention; canonical digit representatives add the same p-dependent carry at all three endpoints. All three L equal iff Q_i=Q_{i+h}=0 modulo p, since modulation multiplies the successive normalized differences by the unit A_{j+h}². Thus equality requires p|num F(i), or p|num D_i when d=e=0. The Fermat-quotient part of H_p cancels identically in this test.
+
+For fixed h, F(i)≠0 eventually if (d,e)≠(0,0). Both nonzero and rd+e≠0 leave a nonzero integer limit for each possible pair as D→0. If rd+e=0 with d≠0 the combination is d(D_{i+h}+r²D_i)=d(T_{i+2h}−r^4T_i)≠0. If exactly one is zero the relevant single D is nonzero. The rational numerator has magnitude i^{O_h(1)} from the fixed rows, also true for D_i. Hence at every sufficiently large i at most O_h(1) common fresh primes have triple equality. Importantly this same theorem applies to any bounded-carry trial, independent of the sharp real gap, so no particular word is forbidden by it.
+
+### Two linearly growing windows at the unchanged source
+
+Take h=floor(i/100). If d≠0, exclusive primes X_{i+h}<s≤X_{i+2h} have total log weight 16h+o(i). Each occurs as a unique double pole in T_{i+2h} (endpoint ratio <2) and in D_{i+h}, while T_{i+h}, T_i and D_i are integral there. Since log|d|≤h log16+O(1), some such s does not divide d. Then F has an uncancelled double pole and is nonzero. For d=0,e≠0 use F=−reD_i, for both zero use D_i.
+
+The denominators of D_i,D_{i+h} divide the square of the LCM of [16i+8,16i+32h+7], of length L=32h; all 4h raw rows fit. Put N=16i+32h+7. For any prime power with maximal exponent a in that interval, put b=floor(log_p L). For b<j≤a the interval contains a multiple of p^j while floor(L/p^j)=0, so each contributes at least one to v_p(binomial(N,L)). The remaining Legendre terms are nonnegative. If a≤b the exponent is already supplied by lcm(1,...,L). Thus this interval LCM divides binomial(N,L) lcm(1,...,L). From binomial(N,L)≤(eN/L)^L and PNT, the log squared denominator is ≤2L[2+log(N/L)]+o(i). Also |F|=O_C(r^4) from its formula and the bound on D, and this bound applies to D alone. Thus the total log weight with all three regular digits equal is ≤log|nonzero numerator| ≤ [0.64(2+log51)+0.04log16]i+o(i)<3.91i+o(i). The available common fresh weight is 7.84i+o(i), so at least 3.93i+o(i) detects movement on one of the two adjacent edges, for EVERY sufficiently large i including any prescribed actual carry fibre that exists. No lower bound on a specified carried word. For a coherent countertest choose the same entering root y_0=Z_i and append a repeating digit c avoiding the specified nonempty word (choose c whose constant word differs from it). Use that same integer digit expansion for both windows: the motion bound holds with the original T throughout even here. This countertest loses the real unit gap at subsequent positions in general. It asserts no independent suffix guard. It is separate from the unsigned-gap, generally incoherent edit test.
+
+### Fixed prime and logarithmically long words
+
+For a fixed odd p sufficiently large let h=floor((log_16 p)/2), r=16^h, and use the physical starts with X_{i+2h}/2<p≤X_i. They form an interval shorter than p, i comparable to p, with all 4h intervening rows p-integral. For any fixed d,e modulo p, not both zero, and fixed scalar v modulo p, the number of those actual starts with those carries and d Q_{i+h}−r e Q_i=v mod p is ≤56h. Indeed the rational function F(t)−v over F_p uses distinct denominator factors 16t+8j+s, 1≤j≤4h, 1≤s≤7, because p>32h+7. Its common denominator is their squared product, degree 56h. If d≠0 the last row of the second block has a unique double pole with nonzero coefficient (take s=7). If d=0 and e≠0 use the last row of the first block. Hence its cleared numerator is nonzero, degree ≤56h. For d=e=0 modulo p use scalar Q_i=D_i instead; D_i(t)−v has a double pole and the same bound. These bounds also hold for arbitrary trial integer triples. In particular any occurring pair of residue carries with multiplicity M demands at least M/(56h) distinct such scalar tags, and any fixed joint pair of increments (Q_i,Q_{i+h}) occurs at most 56h times in that carry fibre.
+
+For a fixed actual omitted ordinary word w, of length k≥1, an ordinary block of length 2h after i has at most C_w 16^{2hs} possibilities with s=log_16(16^k−1)/k<1, by partition into disjoint length-k boxes. The two actual carried root blocks are the ordinary two with endpoint corrections δ_{i+h}−rδ_i and δ_{i+2h}−rδ_{i+h}, δ_j=Z_j−P_j in {0,1} eventually. At most 8 root pairs per ordinary pair. Thus any fixed increment pair, for example (0,0), occurs at O_w(p^s log p) physical starts under eventual omission. This is a joint intersection upper only. One possible extra premise for this specific consumer would be a cofinal supply of primes where the actual zero-pair count dominates p^s log p for that w. No argument supplies that premise and it is especially demanding: even without omission, at logarithmic h there is little all-prime supply. For i comparable to p, r≤sqrt(p)=O(sqrt i), both D are O(r²/i²). If d,e,rd+e nonzero, the ratio of the two nonconstant terms' combined absolute bound to |de(rd+e)| is ≤|D_{i+h}|+r|D_i|=o(1). The other cases reduce to a nonzero single forcing as above. Thus F (or D_i) is again nonzero, with log numerator O(h log i) even by the blunt product denominator. At fixed i only O(1) values of h(p) arise across the indicated comparable p; for actual y=Z the pair d,e is fixed for each such h. Hence all zero-pair primes at i have total log weight O((log i)^2). Summing at i comparable to P, the mean count per prime in [P,2P] is O((log P)^2) by PNT. This does not exclude unusual individual primes. A large count at a positive proportion of primes is unavailable even before imposing word avoidance.
+
+### Boundary and next question
+
+The unconditional forcing restriction is genuine even on linear windows but is valid for artificial avoiding carry paths. It does not select the rooted real floor. The trial edit demonstrates that the source's fixed-base principal digits cannot distinguish any pair of integer square subtractions, regardless of their distribution. The first new place seeing such changes is the regular digit, and exact source regular-label oscillation can all take place inside a single avoiding carry fibre. The lower count required for the displayed zero-pair consumer is wholly unsupported. No ordinary word-fibre upper follows.
+
+A different next test is a *moving* pair of comparison regular increments computed from an independent real enclosure (e.g. the original linear BBP head), with their exact values as functions of the shared physical t charged in the rational-function zero count. One needs both a source lower on matches AND a nonidentity/dimension bound after inserting those actual moving predictions. First split out comparisons with the same residue carries (d,e): their eliminated scalar is F(i) identically even with a different entering seed. On the zero-carry fibre Q_i=D_i is also an identity. A match lower must not count only these automatic cases. Substitution of the true unknown floor or freeing two arbitrary labels defeats that test. The normalized pole part cancels from every comparison above. No fixed-base Fermat quotient distribution would establish the missing coupling by itself.
+
+For a positive V transfer one needs arbitrarily late genuine word visits with room: for target (a,b) take a finite closed radix cylinder strictly inside it with positive distance from its endpoints to a,b, use the ordinary digits of frac(A_nπ) (terminal residue at n+k for a k-digit word) and then the established decaying BBP error to obtain bbpRecurrence(n+1) in (a,b) past every threshold N. If placing only a Z terminal residue instead, control the possible endpoint carry, e.g. a uniform ordinary fractional margin away from 1 at the terminal index. No such placement has been derived.
+
+
+### Fixed-base source-contract screen
+
+The actual second pole digit contains q_p(2) with p varying. Shparlinski,
+[*Fermat quotients: Exponential sums, value set and primitive roots*,
+arXiv1104.3909v1](https://arxiv.org/html/1104.3909v1), Section1.1, Theorem8
+and Corollary9, studies S_p(a;N), a sum over bases1≤u≤N. Its average over
+primes retains this base sum; the cancellation corollary requires growing
+N≥P^epsilon. Setting N=2 does not give fixed-base cancellation. Cobeli,
+Zaharescu and Zhang, [*Pattern formation Statistics on Fermat Quotients*,
+arXiv2506.17684v1](https://arxiv.org/html/2506.17684v1), Theorem1 averages
+b=1,...,p−1, and Theorem2 averages matrix positions for fixed geometric
+patterns. Neither supplies q_p(2) distribution across primes or the needed
+root-word correlation. This is a mismatch with these particular contracts,
+not an exhaustive literature claim. Only the relevant statements and context
+were inspected, not their full proofs. No fixed-base marginal law alone
+would justify a word-sensitive conditional estimate without a further bridge.
+
+### Evidence and limits
+
+Frozen author packet `/tmp/pi-regular-gap-pair.Zhi9xyYW/`: report SHA-256
+b06a9180036d2bc98cad9604ec3de59204c568cab04dbdddb47ef14280fcbbf3;
+checker04345574b8bfafa97eb268cdfc5b508a7162fa88df10efc119c3b8243be62547;
+receipt669166dd6f1e6a3b59e9679b93aa79948a3e5758fedf6e9845fd7a42ad23fdf7.
+Parent read the full report/checker, reconstructed the identities and unchanged
+replay exited0 with empty stderr and identical receipt, saved at
+`/tmp/pi-m4-regular-gap-parent-replay.txt` and
+`/tmp/pi-m4-regular-gap-parent-stderr.txt`. Fixtures:13 unsigned-gap tests,
+234 eliminations,5760 regular-label and raised-lift tests each,821 exclusive
+pole tests,3485 interval-LCM tests,5490 field-fibre entries. These are exact
+finite screens, not asymptotic verification or a pi digit-frequency census.
+The universal claims remain paper arguments.
+
+Root's source screen is `/tmp/pi-m4-fixed-base-source-8mrpr9kf/report.md`.
+Cached HTML SHA-256:1104.3909v1
+57876ececd2cf2261cea6edb2ab05229a90f99517e94bd63a7ad6807b0d86f83;
+2506.17684v1
+25d014e557df26ac71ccc483b38b6e0110b056494b8bfc0d117b99d621af4bf7.
+No new source theorem, proof axiom, dependency, or formalized source input.

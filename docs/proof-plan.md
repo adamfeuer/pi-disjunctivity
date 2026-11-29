@@ -1423,6 +1423,22 @@ this support. Next investigation must constrain the literal initialized zero
 class across guarded windows, rather than infer a hit from reconstruction.
 V/M4 and the full actual collision/complexity estimates remain open.
 
+The [two-edge regular-gap screen](m4-shared-residuals.md#two-initialized-quadratic-edges-and-regular-gap-digits)
+passed independent paper review and focused recheck. Exact forcing gives regular-digit
+motion across two linear windows and a≤56h bound per fixed residue carry
+pair and fixed rescaled increment pair (Q_i,Q_(i+h)) on logarithmic windows.
+Fixed unscaled label differences give moving Q targets; the zero pair is
+unaffected by this distinction. Both apply even to artificial bounded-carry paths avoiding a chosen
+word. Under omission, a fixed pair of regular increments has only
+O_w(p^s log p) matches; no source lower supplying enough matches is proved.
+The all-zero pair is already sparse on average without omission. Next test:
+compute moving comparison increments from an independent real enclosure,
+then charge their dependence on the same physical index before attempting
+a nonidentity count. Split out same-carry comparisons and the zero-carry
+Q_i=D_i identity before seeking a match lower on the remaining cases. Substituting the unknown true floor or leaving arbitrary
+labels gives no new constraint. Principal pole digits cancel; the surveyed
+base-averaged Fermat-quotient theorems provide no missing transfer.
+
 ## 6. Assemble the proof of the original conjecture
 
 Once Step 5 succeeds, use Step 4 to obtain visits of the actual pi orbit.

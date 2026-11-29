@@ -179,3 +179,10 @@ and growing dyadic data, but changes the exact source and period. Gap
 complexity can stay≤r+63 under that relaxed interface. Actual alphabet gains
 from the failed parity-state draft are withdrawn; r+1 remains the reviewed
 lower bound. No full collision estimate or new kernel theorem is asserted.
+
+
+The [two-edge regular-gap screen](m4-shared-residuals.md#two-initialized-quadratic-edges-and-regular-gap-digits)
+passed independent paper review and focused recheck. It gives actual forcing restrictions
+and joint carry/residue fibre bounds, uniformly also for arbitrary bounded
+trial carries. It gives no ordinary word-count upper or matching source
+lower. No new Lean declaration or V/M4 acceptance.

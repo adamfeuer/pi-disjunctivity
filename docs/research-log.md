@@ -9010,3 +9010,26 @@ full complexity/collision estimate, or V/M4 acceptance. Next test needs a
 word-sensitive constraint with a fixed incoming numerator across windows.
 Latest06:10:42Z80%,16 ofadditional25used9unused, original20 of60used40unused;
 same account/reset and credits, guard72/ceiling71. Continue authorized work.
+
+
+### 2026-11-29 — Actual two-edge forcing and regular gap digits
+
+[Owner](m4-shared-residuals.md#two-initialized-quadratic-edges-and-regular-gap-digits).
+Paper packet passed independent review and focused recheck. A fixed-source raised-lift test
+erases a selected suffix while preserving unsigned small gaps, bounded
+carries and all principal pole data; it loses the correct signed gap.
+Regular digits detect such edits. Exact short-row forcing imposes three-point
+regular-label motion even on linear windows, but this also holds for coherent
+artificial avoiding carries. A log-window rational-function bound gives≤56h
+starts per carry/scalar fibre and a conditional O_w(p^s log p) upper for a
+fixed increment pair under omission. The missing actual match supply remains
+open; the zero pair is already sparse on average without word restrictions.
+
+Parent full read/reconstruction and unchanged replay exit0, empty stderr,
+identical receipt. Two specific Fermat-quotient source contracts average
+bases and do not supply fixed q_p(2) or actual word correlation. Next test
+requires independently computed moving regular increments and a charged
+nonidentity/count bound, not free labels or the unknown floor. No Lean/code
+change, pi digit census or V/M4 acceptance. Full hashes and limits in owner.
+Latest06:27:57Z79%,17 ofadditional25used8unused; original21 of60used39unused,
+same account/reset and unchangedcredits, guard72/ceiling71.

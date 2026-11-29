@@ -8412,3 +8412,81 @@ returns follow with mathematical typography normalized.
 > Open questions. Q1 remains open and does not block this integration. No word-sensitive constraint excludes avoidance in the initialized zero class. The next test is two adjacent guarded windows with a fixed incoming numerator and one fixed word, looking for a premise that makes zero-class avoidance incompatible with the literal initialized floor. V/M4 remain incomplete.
 >
 > Coverage. Independently verified baselinea627d298c76163a6b799ab9fe122483219f3d106 and the exact eight-file patch SHA2564a7e0556fb648653e5f79fc365743332c370d2fbe5553861d3ee2ef11b5231be. The patch comparison showed only the two wording changes. Both full guides from the initial review were applied and their hashes reverified. The documentation and whitespace passes, full Lean build, and guarded Test.lean pass remain caller evidence. No checks were rerun in this read-only recheck.
+
+
+## 2026-11-29 — Two initialized edges and regular gap digits
+
+Baseline29cf6fc1c0f2684033402b09edb3c651192422ba. Fresh independent
+Sol/Medium reviewer `/root/regular_gap_pair_mixed_review`, read-only under
+the current Codex replacement procedure. Both full subject guides read and
+hash-verified: Lean798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c;
+strategyc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+Exact task-owned four-file initial scope
+`/tmp/pi-m4-regular-gap-integration-pp3c0rzi/scope.patch`,
+SHA355c2c4b7e387965e9c1ff0223839f17c2ed2d956313f82b1c7656ebaf6df1d1;
+final focused scope `final-scope.patch` in that directory,
+SHAe63ae0ca6c2261477e405078ec2dc41c8910ee898caff6d037cc88901d5d1789.
+Owner math/source screen plus roadmap/blueprint/log; unrelated dirty work
+excluded. No Lean change or new source theorem. Author/checker/receipt
+hashes and source HTML caches are in the owner.
+
+Caller full-read/math reconstruction and unchanged exact checker replay
+exit0, empty stderr, identical receipt. Docs94 and whitespace pass. One
+docs call omitted the existing permitted taskcache and defaultcache was
+denied; rerun with UV_CACHE_DIR=/tmp/pi-m4-sol2-uv-cache passed. No permission
+change. Prior public Lean checks are not a new verification of these paper
+claims. Reviewer inspected definitions, math, source-contract quantifiers
+and evidence, but ran no execution checks. Finite fixtures do not prove the
+asymptotics. No actual word count/hit or V/M4 acceptance.
+
+Full initial return below, with typography normalized only:
+
+The four-file patch supports a paper-level forcing restriction, with one local mathematical wording defect. The two linear windows force regular-label movement even for artificial avoiding carries. The logarithmic-window bound is at most 56h starts per fixed carry pair and rescaled increment pair. Neither result selects the actual floor or supplies a word visit. V/M4 remain open.
+
+Defects
+
+D1 — Incorrect pole coefficient description, docs/m4-shared-residuals.md:1178. The double pole is called “odd-coefficient,” but all seven beta_s are even. The coefficient is a p-adic unit for the odd prime p, which is the property the proof uses. Replace the phrase with “a unique double pole with p-adic unit coefficient.” The raised-lift detection bound is unaffected.
+
+Nonblocking improvements
+
+I1 — Make the fibre parameters explicit in docs/proof-plan.md:1428–1431. State that 56h is per fixed residue carry pair and fixed rescaled increment pair (Q_i,Q_(i+h)). A fixed pair of unscaled adjacent label differences does not in general give a fixed Q-pair, since the converting units A_(i+h)^2,A_(i+2h)^2 vary with the start. The all-zero pair is unchanged by rescaling. Naming the parameters avoids applying the fixed-scalar polynomial bound to a moving target.
+
+Open questions
+
+Q1 — Can moving comparisons supply a nontrivial match count? docs/m4-shared-residuals.md:1201,1207 and docs/proof-plan.md:1432–1436. A linear enclosure does not by itself give an independent constraint. If its predictions are the quadratic-gap increments of any comparison triple with the same carry residues (d,e), the eliminated scalar equals F(i) identically, even when the entering seeds differ. On the zero-carry fibre, Q_i=D_i survives identically as well. For later work, the smallest decisive test is to write the actual predicted pair as a function of the physical start, split out these same-carry cases, and identify both a nonidentity count and a match lower on the remaining cases. Without that split, a lower bound could count only identities. The current constant-zero route has no cofinal supply, and its unconditional O((log P)^2) dyadic mean rules out the required polynomial-scale count on a positive proportion of primes. This does not block the paper screen.
+
+I read AGENTS.md, the Codex replacement procedure, and both adversarial guides in full and verified the supplied guide and patch hashes. The scoped checkout diff against the saved before-files reproduced 355c2c4b…df1d1 at HEAD 29cf6fc1…22ba. I independently reconstructed the carry elimination, common-pole subtraction, exclusive-pole nonvanishing, interval-LCM estimate, fixed-prime degree bound, omission count, and zero-pair averaging. I checked the relevant cached source statements and confirmed the base-averaged versus fixed-base quantifier mismatch. This was not a full source-proof audit or literature search.
+
+I read the frozen checker and matched its receipt byte-for-byte to the caller replay, with empty captured stderr. Replay execution, docs validation, and git diff --check are caller evidence. I ran no checker, builds, probes, or external services and made no edits. The finite fixtures do not verify asymptotics, and no new Lean theorem or acceptance result is claimed.
+
+Caller dispositions: D1 implemented: odd-coefficient replaced by the exact
+p-adic-unit description; focused recheck resolved it. I1 implemented: roadmap
+fixes residue carries and rescaled Q pair; fixed unscaled differences are
+moving targets, zero unaffected. Q1 unresolved for V but not this paper
+screen; owner and roadmap explicitly split same-carry and zero-carry
+identities before a nonidentity/match-count test. Next bounded question is
+the actual index dependence of independently predicted regular increments;
+no lower may count only automatic identities. No advice was dropped.
+
+Full focused return, typography normalized only:
+
+The focused recheck found no remaining defects in the four-file paper patch. The revisions preserve the established bounds and do not claim a word visit or V/M4 progress beyond the paper result.
+
+Defects
+
+D1 resolved. docs/m4-shared-residuals.md:1178 now states the needed fact: the unique double pole has a p-adic unit coefficient. No new defects.
+
+Nonblocking improvements
+
+I1 implemented. docs/proof-plan.md:1428–1431 now fixes both the residue carry pair and the rescaled increment pair for the 56h bound. It correctly distinguishes moving targets from fixed unscaled differences and notes that the zero pair is unaffected. No new improvements.
+
+Open questions
+
+Q1 clarified, still open. docs/m4-shared-residuals.md:1207 and the roadmap now separate same-carry comparisons and the zero-carry identity before seeking a match lower. I verified that the automatic identity concerns the eliminated scalar and does not assert equality of the two raw increments. A nonidentity bound and a sufficient match lower on the remaining cases are still missing. No new questions.
+
+I reviewed final-scope.patch at SHA-256 e63ae0ca…d1789 against the initial patch at HEAD 29cf6fc1…22ba. The checkout comparison matched the substantive text, with only blank-line and hunk-context representation differences. I re-read both full guides and the current replacement procedure and verified both guide hashes. The repeated docs and whitespace validation are caller receipts. I ran no checker, build, or probe and made no edits.
+
+Cycle summary: one wording defect fixed, one improvement implemented, one
+open mathematical question retained with a concrete next test. Focused recheck
+completed with no remaining defects or new items. Only routine review-status
+updates follow the reviewed mathematical patch; no accepted theorem upgrade.

@@ -2,6 +2,48 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 06:36 UTC
+
+PublicHEAD29cf6fc1c0f2684033402b09edb3c651192422ba; remote resynchronized
+and verified06:30UTC. New reviewed paper result is being finalized for
+publication. No worker or reviewer active. Fresh Sol/Medium reviewer
+regular_gap_pair_mixed_review completed both full guides and focused recheck.
+Four-file initial scope355c2c4b7e387965e9c1ff0223839f17c2ed2d956313f82b1c7656ebaf6df1d1;
+final scopee63ae0ca6c2261477e405078ec2dc41c8910ee898caff6d037cc88901d5d1789
+at `/tmp/pi-m4-regular-gap-integration-pp3c0rzi/`. D1 pole-unit wording fixed,
+I1 fixed/rescaled fibre parameters clarified, Q1 same-carry and zero-carry
+identities split before the still-open match-count test. Full returns and
+all dispositions in the existing continuation review. No Lean changes.
+
+Frozen `/tmp/pi-regular-gap-pair.Zhi9xyYW/`, hashes in owner. Parent full
+read/math reconstruction and unchanged replay exit0/empty stderr/identical.
+Exact source forcing gives regular-label motion across two linear windows
+and≤56h fixed-prime carry/scalar fibres on logarithmic windows. This holds
+even for artificial avoiding trial carries; no ordinary word-count upper.
+Unsigned-gap trials erase suffixes but lose the correct signed gap. All
+principal pole data are blind to integer square edits; regular data detect
+them without supplying a hit. A proposed fixed zero-pair lower is unproved,
+and that pair is already sparse on average without word restrictions.
+Two surveyed base-averaged Fermat-quotient contracts supply no fixed-base
+transfer or word correlation. No exhaustive search or full source-proof audit.
+
+Next actual test needs moving predictions from an independent real enclosure
+and a charged shared-index nonidentity bound. Same-carry comparisons have the
+eliminated scalar F identically even with different entering seeds; zero
+carries also give Q=D identically. A match lower cannot count only these
+cases. Test the actual linear BBP head dependence before asserting a small
+rational-function degree. No ordinary word count, target hit, V/M4 acceptance,
+new Lean assertion, dependency/pin change or PR. Preserve unrelated work.
+
+Docs94 and whitespace pass. One docs command omitted the existing permitted
+taskcache and defaultcache was denied; approved UV_CACHE_DIR rerun passed.
+Latest06:36:15.130286Z79%, same account cee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z, credits31793.4978140000 unchanged. Additional25block
+baseline96%2026-11-28T23:45:37.194261Z:17used8unused. Original60trial
+baseline100%2026-11-28T21:35:38.146768Z:21used39unused. Astra author interval
+80→79 includes parent source/analysis; review/finalization stayed79.
+Guard72%, ceiling71%. Continue authorized work without reset/purchase/credits.
+
 ## Live second-block continuation — 2026-11-29, 06:16 UTC
 
 Public baseline a627d298c76163a6b799ab9fe122483219f3d106. The higher-digit
