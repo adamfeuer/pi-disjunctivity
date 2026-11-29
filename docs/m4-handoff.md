@@ -2,6 +2,28 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Second Sol checkpoint — 2026-11-29, 00:07 UTC
+
+Reviewed nearest-loss packing now controls alternative next slots: shared
+logarithmic losses are O(log^2 m) on a common close history, so selectable
+slots use the prescribed nearest points while retaining the leading raw
+shadow horizon. It does not control every externally fixed slot list.
+An early split on a prescribed path under a hypothetical cut gap needs
+linear cumulative earlier gcd loss. Exact old fixtures refute G=1/G<p,
+not asymptotic sublinear loss. Parent replay1663 checks matched. No defects;
+I1 common-history/span/envelope bounds clarified and final literal requested
+m-1<=b<end<=M checked by parent. Q1 same-error mass remains open. No Lean
+change; V/M4 remain incomplete. Full review in the existing review record.
+
+A permitted single Astra/Medium checkpoint began00:06UTC to test actual
+large-loss exception counts and an actual canonical-branch consumer. Worker
+actual_loss_rigidity_astra owns scratch only;20–30minute reassessment.
+Its fresh separate usage baseline00:06:44.539154Z is96%, same original
+account/prolite/reset/credits31793.4978140000. Additional25-point block
+baseline96% still has0measuredcharged/25unused; original100% trial has
+4charged/56unused. Account-wide debit cannot be assigned precisely to a
+model. Retain finalization reserve; no reset/purchase/credit spending.
+
 ## Second Sol checkpoint — 2026-11-28, 23:59 UTC
 
 The first second-block result has completed independent review: actual quiet

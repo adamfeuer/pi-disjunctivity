@@ -7272,3 +7272,50 @@ Single focused correction recheck:
 > Focused recheck complete. I1 and I2 are resolved. The appendix now specifies ordinary open intervals strictly inside(0,1), tells readers to shrink endpoint-touching or wrapping targets first, and links directly to the reduced-denominator proof. It also correctly distinguishes the six exact small-edit fixtures from the sufficient j>=H+1 regime.
 >
 > No new defects, improvements, or questions. Q1, placement of the actual lift after arbitrary thresholds, remains open and blocks V/M4, not this screen. I inspected the revised appendix read-only and ran no checks or probes.
+
+
+## Alternative nearest-loss packing — 2026-11-29 UTC
+
+Fresh independent Sol/Medium reviewer `/root/nearest_packing_review` read
+baselineffb21641269cc939f27d0e9d5268d05deb825bcf and exact append in
+`/tmp/pi-m4-nearest-loss-packing.H3DBdSHi/production.patch`, hash
+8fffb190f0bc9d92307f0dd698361f57f01062d09ece5eeea0ada3cc3564aa48,
+and the immutable report/checker/receipt hashes in the
+[owner](../m4-crt-phase.md#alternative-nearest-erasures-have-small-common-losses).
+It read both full adversarial guides with the hashes in the immediately
+preceding review. Parent replay exited0,1663 exact assertions, byte-identical
+stdout; diff check passed. Prior38process tests/docs94 passed; no Lean change.
+
+No D. I1 common-history initialization, full span and global envelope clarified.
+One focused recheck requested explicit m-1<=b<end<=M; parent implemented that
+literal bound and the equivalent immediate-before-first/last-candidate wording,
+matching the frozen report. This last literal clarification is parent-checked,
+not represented as a separate reviewer execution. Q1 actual same-error mass
+remains unresolved, blocks the proposed fixed-path consumer, not this result.
+The full initial and focused returns follow in plain mathematical notation.
+
+> **Verdict.** The scoped paper result is sound. For fixed r and c<6/log16, choosing a fixed k with the stated strict inequality lets one select r slots whose prescribed nearest edits have vanishing raw displacement through lag floor(c*m'). Cut-floor agreement at that scale remains conditional on the actual gap. The result does not control an externally fixed nearest-edit list or prove an actual visit.
+>
+> **Defects.** None.
+>
+> **Nonblocking improvements.**
+>
+> - **I1 — Make the uniformity hypotheses explicit in the production summary.** At docs/m4-crt-phase.md:1037–1069, “already-edited” means a history obtained from actual initialization by earlier grids inside the original O(log m) cluster, and the O(log m) bound must control L=end-b, not just the distances between candidate slots. The packet states both conditions. Briefly restate them and name the original envelope at its use. This is a documentation clarification, not a change to the result. The smallest check is to trace each ordinary step and grid denominator into that envelope.
+>
+> **Open questions.**
+>
+> - **Q1 — Same-error mass on a prescribed path.** At docs/m4-crt-phase.md:1100–1123, the first-edit congruence is valid because p is a unit modulo q and (Q/q)*(qU)=K in the localization. The principal-part residue alone does not bound the mass of primes satisfying this equation with the same centered e and their actual complements Q/q. For r=2, the smallest decisive mathematical test is to bound that mass below the chosen early-split threshold with a strict linear margin. A matching mass would leave a split possible but would not establish one. This remains open and does not block acceptance of the slot-selection result.
+>
+> **Coverage and evidence.** I confirmed baselineffb21641269cc939f27d0e9d5268d05deb825bcf and all six supplied hashes, read AGENTS.md, the replacement/disposition procedure, both adversarial guides in full, the packet, and the exact production append with its relevant background. I independently reconstructed the divisibility: the backward forcing sum is cleared by F, oddness removes the power of16, and hence E divides Q_i*F. Each scaled grid numerator is a multiple of its own G_i, while the difference cannot vanish because the later edit retains its fresh denominator prime. The resulting bound is independent of prior allowed choices. Applying packing to a fixed subset proves the sparsity threshold. The fixed-size PNT grouping, strict shadow exponent, and necessary split inequality all preserve the stated quantifier order. The final gcd loss does not enter the magnitude of its own edit.
+>
+> The1,663 assertions and byte-identical replay, prior test results, and clean diff check are caller evidence. I did not execute them or run builds or probes. This is a read-only paper review, not Lean verification or M4 acceptance.
+
+Focused progress return:
+
+> Focused recheck: edits specify initialized grid history, L and global envelope as requested. Tiny remaining I1 quantifier ambiguity: b before any candidate in the next group plus end-b=O(log m) technically lets actual b<m-1, while E dividing lcm(denS_(m-1),denA(m)..denA(M)) uses m-1<=b<=end<=M. The actual construction already has this. Add b immediately before the first candidate of the group, and end at the last candidate (as frozen report defines b), or explicitly delimit m-1<=b<end<=M. No defect in the scoped theorem, no new D/I/Q, prior Q1 unchanged.
+
+Focused final return:
+
+> **I1 is nearly resolved.** The revision states how the edited history starts, bounds the full span L=end-b, and names the global envelope. To make the envelope divisibility explicit, also require m-1<=b<end<=M, or take b immediately before the group’s first candidate and end at its last candidate. The selected construction already satisfies those bounds, so this does not change the result.
+>
+> No new defects, improvements, or open questions. Q1 remains open and does not block the slot-selection result. I inspected the production diff read-only under both previously read guides and ran no replay or build.

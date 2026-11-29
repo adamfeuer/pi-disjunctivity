@@ -1017,3 +1017,124 @@ not certified by those checks. Independent mathematical/transcription review
 completed: D1 reinjection-index wording corrected and rechecked; I1 span/
 threshold and I2 existential-choice clarifications applied. Q1 nearest-only
 case remains open. No Lean changes; V/M4 remain open.
+
+
+## Alternative nearest erasures have small common losses
+
+The prescribed nearest point need not have a unit numerator. At a fresh slot
+p=8n+1, let U=K/Q in lowest terms, Q=pD and D=den(U-4/p). The unique
+nearest D-grid entry is x/D, x=floor(K/p+1/2). Write
+
+    e=p*x-K, eta=e/Q, G=gcd(x,D).
+    0<2*abs(e)<p, den(x/D)=D/G.
+
+The reduced denominator of eta still contains p. Choosing the slot fixes
+this nearest point; choosing a different unit numerator is excluded here.
+For the three previously fixed initialized clusters, nearest-only sequential
+losses G are(9,1591),(117,1,3),(6123,5,23). Thus neither G=1 nor G<p holds
+pointwise. These finite examples do not refute log G=o(n) eventually.
+
+There is nevertheless a paper packing bound for alternative next slots.
+Start from one actual or already-edited common state W at b, immediately
+before the first candidate of the next group; end is its last candidate.
+Thus m-1<=b<end<=M in the original cluster. An already-edited history here starts from actual
+initialization and uses only earlier grid edits inside the original short
+cluster. Require end-b=O(log m), including the distance from this common
+state, not only the gaps between candidate slots. At every candidate n_i take only actual ordinary
+forcing from W to form hypothetical U_i; do not commit earlier alternatives.
+Let L=end-b and
+
+    F=product_(b<n<=end)den(A(n)),
+    E=lcm(den(W),den(A(n)) for b<n<=end).
+
+All denominators are odd and Q_i divides E. Solving the ordinary recurrence
+backward, and removing powers of16 by oddness, gives E dividing Q_i*F.
+Both G_i and G_j divide E. With d=n_j-n_i and
+H=U_j-16^d*U_i, F*H is integral, so gcd(G_i,G_j) divides the integer
+
+    F*(E*eta_j-16^d*E*eta_i)
+      =F*E*(x_j/D_j)-16^d*F*E*(x_i/D_i)-E*(F*H).
+
+It is nonzero: eta_j retains its fresh p_j, while eta_i has no p_j.
+Its absolute value is less than(8*end+1)*16^L*F^2. On a fixed
+O(log m) candidate window this proves log gcd(G_i,G_j)=O(log^2 m),
+uniformly in prior comparison choices. Re-base E on each current common
+history: the larger global envelope would not alone bound E/Q_i by F.
+
+For k alternatives, prime-by-prime valuation comparison gives
+
+    product_i G_i divides E*product_(i<j)gcd(G_i,G_j).
+
+Since E divides the original global envelope
+lcm(den(S_(m-1)),den(A(m)),...,den(A(M))), log E<=6m+o(m), using
+[the evaluated reduced-denominator exponent](m4-prime-compression.md#the-evaluated-denominator-exponent)
+and polynomial forcing height over O(log m) ordinary steps. The least-loss
+alternative therefore has log G<=(6/k)*m+o(m). More generally at most
+floor(6/epsilon) alternatives in any such common-history window can have
+log G>=epsilon*m, for fixed epsilon>0 and sufficiently late windows.
+This counts alternative next choices, not sequential losses on one path.
+
+Fix r>=2 and0<c<6/log16. Choose fixed k>=2 so
+6*(1-(r-1)/k)>c*log16. In any sufficiently late close cluster of rk primes,
+partition slots into r successive k-slot groups. In each group select the
+least-loss slot (earliest on ties), commit its prescribed nearest edit, and
+use ordinary actual forcing until the next group. If m is the first
+candidate and m' the first selected slot, denominator reversal gives
+
+    log D_i>=6m-sum_(j<i)log G_j+o(m)
+           >=6*(1-(i-1)/k)*m+o(m).
+
+The cost of the r selected primes and all ordinary denominator changes in
+the short window is O(log^2 m). Thus every local error is at most
+exp(-6*(1-(r-1)/k)*m+o(m)). The exact accumulated displacement is
+sum_(n_i<=n)16^(n-n_i)*eta_i. It tends uniformly to zero through
+m'+floor(c*m'). Under the hypothetical actual cut gap after T, for fixed
+a<tau<b and delta=min(tau-a,b-tau)>0, both cut floors and their16-weighted
+increments consequently agree through that horizon at sufficiently late
+clusters. Actual history before m' is identical. All selected primes are
+absent from comparison denominators before4m': they were absent before entry,
+are erased there, and cannot reinject or be created by later grid edits.
+This asserts neither actual avoidance nor comparison avoidance of(a,b).
+
+Arbitrarily late close clusters of this fixed size exist by the already-used
+fixed-progression PNT. In[X,2X], partition the class1mod8 primes into disjoint
+rk-tuples; the sum of diameters is at most X and their number is bounded
+below by a constant times X/log X. Some tuple has diameter O_(r,k)(log X).
+No fixed bounded-gap theorem, growing-cluster uniformity or prime hunt is used.
+
+The result selects slots. It does not settle first-eligible, every-prime or
+an externally prescribed list of nearest edits, an infinite path or reinjection.
+For a fixed prescribed r-slot close cluster, a cut-floor split by lag c*m
+under the hypothetical global gap requires the earlier losses to satisfy
+
+    sum_(j<r)log G_j >= (6-c*log16)*m+o(m).
+
+Indeed every local error before then is bounded by
+exp(-6m+sum_(j<r)log G_j+o(m)), while a split requires displacement at least
+delta. The last edit's own gcd loss cannot enlarge its own local error.
+This is a necessary condition, not a sufficient split or a target visit.
+
+At a first actual edit, for an odd prime q dividing D exactly once,
+
+    q divides G iff e+(Q/q)*(q*U mod q)=0 mod q.
+
+Here Q/q is a q-unit and q*U is q-integral. Local principal-part compression
+controls the latter residue but leaves the centered e and complementary
+factor Q/q coupled and uncontrolled. Primes q<=lambda*m can account for at
+most lambda*m+o(m) logarithmic loss by the ambient lcm/PNT bound, with higher
+powers costing O(sqrt(m)*log m). A useful next test must control the same-e
+relations on fixed-scale primes carrying positive linear logarithmic mass,
+or produce a different actual canonical-branch inequality. Neither packing
+nor individual residues supplies that estimate or actual late visits.
+
+Immutable packet `/tmp/pi-m4-nearest-loss-packing.H3DBdSHi/`: report
+`b6ebd729e6db63edf4003acf50d0c04a7740fbaf9ff76c21a9fd5b5246c6a8e7`,
+checker `5cd5de6a1c1eafb07e4a504aaec43c63161f5b58923efcdb8d90a7921c7aad53`,
+receipt `e33728e5d39b152b434d434bda3fc8a25d54470d5d2450e2eb09771eca1149e1`.
+Parent replay matched1663 exact assertions byte-for-byte on the three old
+clusters and two grouped selection fixtures, including nonunit overlaps.
+Finite cut margins are not eventual holes, and these computations do not
+prove the asymptotics. Independent review completed without defects. I1
+common-history/span/envelope hypotheses clarified; the focused recheck
+requested explicit m-1<=b<end<=M, now stated and checked by the parent.
+Q1 actual same-error mass remains open. No Lean change; V/M4 open.

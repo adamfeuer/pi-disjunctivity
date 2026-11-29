@@ -8319,3 +8319,37 @@ be controlled? Flexible unit edits do not settle that rule. Parent preliminary
 checks use only the three existing clusters, not a new prime/digit census.
 Fresh Sol/Medium worker nearest_branch_discovery owns its scratch question.
 V/M4 remain incomplete; continuing within the additional25-point ceiling.
+
+
+## 2026-11-29 — Prescribed nearest values with selected prime slots
+
+The second recommended lead gives a new paper control, not a target visit.
+[Common-history loss packing](m4-crt-phase.md#alternative-nearest-erasures-have-small-common-losses)
+bounds common gcd loss of alternative next nearest edits by exp(O(log^2 m))
+in a close cluster. Packing selects a small-loss slot in each fixed-size
+group. For fixed r and c<6/log16, sufficiently large fixed groups therefore
+supply r prescribed nearest edits with vanishing displacement through lag c*m.
+Cut-floor agreement uses the hypothetical actual gap; no actual hole is claimed.
+Slot selection remains free, unlike an externally fixed list or every-prime rule.
+For a fixed close path an early split needs earlier cumulative gcd loss at least
+(6-c*log16)*m+o(m). This necessary condition is not a hit or sufficient split.
+
+The three old actual fixtures disprove pointwise G=1 and G<p; asymptotic
+sublinear loss is unrefuted. Parent exact replay1663 assertions matched
+byte-for-byte. Independent review found no D; I1 history/span/envelope bounds
+clarified through one focused recheck plus the literal requested final bound,
+parent-checked. Q1 same centered-error mass with actual complementary factors
+remains open. Full scope/returns/dispositions in the
+[review record](agy-reports/m4-continuation-review.md#alternative-nearest-loss-packing--2026-11-29-utc).
+No Lean/dependency change or V/M4 acceptance.
+
+Next bounded question: can the common-history estimate on a longer span
+L=delta*m/log m bound the number of actual large-loss primes by O(log X)
+in[X,2X]? If so, does rare loss plus a permanent gap force any actual
+canonical-branch inequality, rather than another avoiding comparison?
+A single permitted Astra/Medium discovery checkpoint started00:06UTC,
+worker actual_loss_rigidity_astra,20–30minute reassessment. Its separate
+account-wide usage baseline is00:06:44.539154Z,96%,same original account/
+window/credits31793.4978140000. Original trial100%/4charged/56unused retained;
+additional25-point block96%/0measuredcharged/25unused at that snapshot.
+Do not attribute all concurrent debit precisely to one model or reset the budget.
