@@ -7817,3 +7817,51 @@ Focused return:
 > I2. Test.lean:2874–2894 explicitly applies the residue bridge at k=c=Q=2,D=-1,z=-39. It separately derives the two weights1,-1, reduces the finite sum to1 mod2, and joins the equalities with hcut.trans hright. The earlier signed, odd-order, and integrality tests remain intact.
 >
 > The revised Test.lean SHA256 matches0f45235f3d92ad50e53b6d3a7a0868fd44e0ec5f5bc606b52b28244f431b76b9. The production module and root export are unchanged from the first review. Both guide hashes are unchanged. Test session3911 and git diff --check passed per caller receipts. This follow-up was read-only and did not rerun them.
+
+
+## Actual moment dyadic residues and complete coverage — 2026-11-29 UTC
+
+Independent Sol/Medium `/root/actual_moment_grid_review` assessed exact
+packet `/tmp/pi-m4-residue-grid-review/scope.txt`,
+SHA2562ab7d3b7d04e24faefccbc64efa515c7cf7dbb7b8d558091ec60f01329491ee3,
+baseline958c4e5de8fa40b4b92f1080dfe6e7009d7c0709. Scope: new
+MomentDyadicResidues/MomentResidueGrid, root two imports/Test append,
+new blueprint row and owner last section. All unrelated work excluded.
+Worker source9c2917b7bdc3b59b4c8b7787d470f1ef6dad62263a121c73956906ab2e2d233d
+and probe33349666aeacb14b5327f02bed8f704e28c755deafc71b0ea618d042d6c1ee58
+in `/tmp/pi-m4-actual-moment-dyadic-worker/` are frozen; parent copied the
+source unchanged and added the binary/coset covering proof.
+Grid sourcee1d267e39fdeebec1d2bfff7d8d32eb514b01156f316c513698340ea58b77bd6;
+rootbd62637da0c71a219869b2497ca77826a7432b69906f67c9b84f67fa1129e76b;
+Testb2288990a26fb8951f74722a32ca01970384066cc8a145242265d1cff45ea0a3.
+Parent full pinned build7295jobs, Test and early root interface/boundary
+probe exit0. Three guards standard3. Negative signed stride and exact
+vanishing-order boundary i3,k7 plus both minimal-precision labels exercised.
+The worker's concrete probe first hit WHNF normalization timeout; four
+explicit small equalities repaired it, without trust or recursion options.
+Parent binary proof initially rewrote its parity hypothesis into itself;
+targeted rewriting repaired elaboration, not a mathematical assumption.
+
+No D. I1 common-output/slot-dependent amplification wording clarified,
+focused recheck passed. Q1 one-slot analytic composition, uniform error
+and canonical placement remain separate; no V/M4 conclusion. The exported
+grid states complete coverage in q slots, without a separate uniqueness
+contract. Full initial return follows.
+
+> Verdict. No blocking findings. The patch establishes that actual shifted BBP moments at odd orders k>=3 are7 mod8, proves the signed dyadic increment under i+4<=k, and uses it to cover every7 mod8 class modulo16^t in the specified2^(4t-3) slots. The exported grid theorem states coverage, not a separate uniqueness contract or a visitation result.
+>
+> Defects. None. In MomentDyadicResidues.lean:53–159, the two moments use the same finite Taylor weights at the same factorial cutoff. Even bases vanish modulo2^(i+4). For odd bases, the exponent step is periodic, the shift has square zero, and its linear coefficient is odd even for negative d. The actual odd-index weight sum then gives the half-modulus increment. The mod-eight proof at lines161–212 reduces to the actual value P3(0)=415. In MomentResidueGrid.lean:15–123, normalization divides an exact multiple of eight, and the two binary branches preserve or flip precisely the next bit. The slot formulas supply the required odd order and lower bound, and t>=1 makes4t-3+3=4t valid without truncated subtraction. The signed boundary audit and both minimum-precision labels explicitly instantiate the exported theorems.
+>
+> Nonblocking improvements. I1 — Clarify the common output in docs/m4-fourier-windows.md:3370–3371. Call E_ell=ell*d-t=j+D_ell the slot-dependent amplification exponent at the common output M+j. The formula is correct, but “common output exponent” could be read as requiring a single exponent for all slots. Check the wording against the preceding JG identity. This is documentation-only.
+>
+> Open questions. Q1 — Analytic consumer, later scope. The arithmetic coverage does not yet assemble the older-prefix grid. The smallest next check is a root-level composition of the finite tail expansion with one slot under d>=4t,1<=D_ell<=M/2, and E_ell=j+D_ell, showing that lower terms clear integrally, the final term has denominator16^t, and the remainder retains the scaled SE bound. This check was not run. Uniform error across the slots and the canonical carry remain separate. Restoring the matching tails gives the same phase in every slot, so arithmetic coverage cannot establish target placement or V/M4.
+>
+> Coverage and limits. I read AGENTS.md, the replacement/disposition procedure, and both full guides. The proof guide SHA256 was798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c and the strategy/tooling guide SHA256 was c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b. I verified packet SHA2562ab7d3b7d04e24faefccbc64efa515c7cf7dbb7b8d558091ec60f01329491ee3 against baseline958c4e5de8fa40b4b92f1080dfe6e7009d7c0709, compared both new modules byte-for-byte, inspected the scoped root, tests, and documentation, and ran a read-only whitespace check on the scoped tracked root, tests, and blueprint. The pinned build, Test.lean run, and early root probe are caller receipts, not independent runs. The three guards cover only the allowed standard axioms. I made no changes and ran no Lean builds or probes.
+
+Focused return:
+
+> I1 is resolved. The revised note correctly distinguishes the common output M+j from the slot-dependent amplification exponent E_ell=ell*d-t=j+D_ell, matching the preceding JG identity. The edit does not extend the arithmetic coverage claim to analytic placement or visitation.
+>
+> Defects: none. Further improvements: none. New questions: none. Q1 remains open and was outside this follow-up.
+>
+> This was a read-only prose check against the same baseline and both previously read guides, whose hashes were unchanged. I ran no Lean checks and made no changes.

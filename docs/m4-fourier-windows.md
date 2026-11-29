@@ -3340,3 +3340,36 @@ and rechecked. This closes the exact finite-weight bridge used in the
 paper PB/JG argument. The dyadic residue lifting/permutation,
 grid geometry, corrected-output consumer and actual canonical comparison
 remain separate obligations. No target placement or V/M4 proof follows.
+
+
+### Kernel coverage of the actual moment residue grid
+
+[MomentDyadicResidues.lean](../PiDisjunctivity/BBP/MomentDyadicResidues.lean)
+proves, for actual integer representatives, P_k(D)=7 mod8 at every odd
+k>=3 and signed D. For odd k>=i+4 and odd signed stride d it proves
+
+    P_(k+4*2^i)(D+d*2^i)=P_k(D)+8*2^i mod16*2^i.
+
+The uniform finite weights and their odd-index parity supply the actual
+coefficient input; odd powers are periodic and even bases vanish under the
+stated order bound. No arbitrary-moment assumption replaces the actual series.
+
+[MomentResidueGrid.lean](../PiDisjunctivity/BBP/MomentResidueGrid.lean)
+combines these congruences with binary lifting. For every t>=1, h,v>=0 and
+odd integer d, let q=2^(4t-3)=16^t/8. The q slots x=0,...,q-1, with
+
+    ell=h+t+1+x, D=(t+1+x)*d-v-t,
+
+cover every residue7mod8 modulo16^t by the actual P_(4ell-1)(D).
+The exported contract states coverage in exactly q specified slots. Signed
+strides and moment shifts are allowed; the paper's d=s+3 with even s is a
+special case of this arithmetic statement.
+
+Pinned full build/root audits and independent review are complete; the
+common-output wording was clarified and rechecked. This does not yet formalize the analytic older-prefix
+joint grid. That consumer still needs d>=4t,1<=D<=M/2, and the common
+output M+j with slot-dependent amplification exponent E=ell*d-t=j+D,
+integral clearing of all lower terms and a uniform
+scaled(SE) error. Complete older-prefix coverage would still not locate the
+canonical initialized carry: restoring each matching tail makes every sample
+the same actual phase. Target placement and V/M4 remain open.

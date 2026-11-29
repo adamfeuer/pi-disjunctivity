@@ -2918,3 +2918,65 @@ example : ((-39 : ℤ) : ZMod 2) = 1 := by
 #print axioms PiDisjunctivity.BBPAsymptotics.numeratorMomentWeight_odd_sum
 
 end MomentTaylorWeightsAudit
+
+
+namespace MomentResidueGridAudit
+open PiDisjunctivity PiDisjunctivity.BBPAsymptotics
+
+example : ∀ (i k : ℕ) (D d z z' : ℤ), Odd k → i + 4 ≤ k → Odd d →
+    shiftedNumeratorMoment k D = (z : ℝ) →
+    shiftedNumeratorMoment (k + 4 * 2 ^ i) (D + d * (2 : ℤ) ^ i) = (z' : ℝ) →
+    z' ≡ z + 8 * (2 : ℤ) ^ i [ZMOD 16 * (2 : ℤ) ^ i] :=
+  @shiftedNumeratorMoment_dyadic_lift
+
+example : ∀ (k : ℕ) (D z : ℤ), Odd k → 3 ≤ k →
+    shiftedNumeratorMoment k D = (z : ℝ) → z ≡ 7 [ZMOD 8] :=
+  @shiftedNumeratorMoment_mod_eight
+
+example : ∃ z z' : ℤ,
+    shiftedNumeratorMoment 7 (-2) = (z : ℝ) ∧ shiftedNumeratorMoment 39 (-26) = (z' : ℝ) ∧
+      z ≡ 7 [ZMOD 8] ∧ z' ≡ z + 64 [ZMOD 128] := by
+  obtain ⟨z, hz⟩ := shiftedNumeratorMoment_integer 7 (-2)
+  obtain ⟨z', hz'⟩ := shiftedNumeratorMoment_integer 39 (-26)
+  refine ⟨z, z', hz, hz', shiftedNumeratorMoment_mod_eight 7 (-2) z (by decide) (by decide) hz, ?_⟩
+  have h39 : 7 + 4 * 2 ^ 3 = (39 : ℕ) := by decide
+  have hD : -2 + (-3) * (2 : ℤ) ^ 3 = -26 := by decide
+  have hm : (16 : ℤ) * 2 ^ 3 = 128 := by decide
+  have hb : (8 : ℤ) * 2 ^ 3 = 64 := by decide
+  have hz'' : shiftedNumeratorMoment (7 + 4 * 2 ^ 3) (-2 + (-3) * (2 : ℤ) ^ 3) =
+      (z' : ℝ) := by rw [h39, hD, hz']
+  have h := shiftedNumeratorMoment_dyadic_lift 3 7 (-2) (-3) z z' (by decide) (by decide)
+    (by decide) hz hz''
+  simpa only [hm, hb] using h
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_dyadic_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_dyadic_lift
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_mod_eight
+
+example (t h v : ℕ) (d : ℤ) (ht : 1 ≤ t) (hd : Odd d) :
+    ∀ r : ℤ, r ≡ 7 [ZMOD 8] →
+      ∃ x < 2 ^ (4 * t - 3), ∃ z : ℤ,
+        shiftedNumeratorMoment (4 * (h + t + 1 + x) - 1)
+          (((t + 1 + x : ℕ) : ℤ) * d - v - t) = (z : ℝ) ∧
+        z ≡ r [ZMOD (16 : ℤ) ^ t] :=
+  shiftedNumeratorMoment_residue_grid t h v d ht hd
+
+-- Minimal precision, a negative odd stride and signed moment arguments retain both labels.
+example : ∃ x < 2, ∃ z : ℤ,
+    shiftedNumeratorMoment (4 * (0 + 1 + 1 + x) - 1)
+      (((1 + 1 + x : ℕ) : ℤ) * (-3) - 2 - 1) = (z : ℝ) ∧ z ≡ 7 [ZMOD 16] :=
+  shiftedNumeratorMoment_residue_grid 1 0 2 (-3) (by decide) (by decide) 7 (by decide)
+example : ∃ x < 2, ∃ z : ℤ,
+    shiftedNumeratorMoment (4 * (0 + 1 + 1 + x) - 1)
+      (((1 + 1 + x : ℕ) : ℤ) * (-3) - 2 - 1) = (z : ℝ) ∧ z ≡ 15 [ZMOD 16] :=
+  shiftedNumeratorMoment_residue_grid 1 0 2 (-3) (by decide) (by decide) 15 (by decide)
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_residue_grid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_residue_grid
+
+end MomentResidueGridAudit

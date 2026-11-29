@@ -8705,3 +8705,34 @@ credits31793.4978140000. Additional25block96%:6used19unused; original100trial
 Next bounded proof question: exact binary residue lifting/permutation from
 these actual finite weights, retaining all cutoff and parity hypotheses.
 Actual phase-placement work remains open, distinct from this prerequisite.
+
+
+## 2026-11-29 — Actual moment residue grid kernel implementation
+
+[MomentDyadicResidues.lean](../PiDisjunctivity/BBP/MomentDyadicResidues.lean)
+proves actual P_k(D)=7 mod8 at odd k>=3 and the exact half-modulus increment
+for odd k>=i+4 and odd signed stride d. It uses actual uniform finite weights,
+vanishing even bases, odd-power period and the actual odd-index weight sum.
+[MomentResidueGrid.lean](../PiDisjunctivity/BBP/MomentResidueGrid.lean) uses
+binary lifting on normalized(z-7)/8. At every t>=1 the q=2^(4t-3) specified
+slots cover all7mod8 classes modulo16^t, for every h,v>=0 and odd signed d.
+No separate uniqueness contract or initialized-phase selection is claimed.
+
+Pinned full build7295jobs, Test and early root interfaces/boundary probe
+exit0; three exact standard3 axiom guards. Tests explicitly consume the
+vanishing-order equality i3,k7 with negative D,d, and both t1 labels7/15
+under a negative odd stride. Separate review no D. I1 slot-dependent
+amplification wording clarified and independently rechecked. Full evidence in the
+[review record](agy-reports/m4-continuation-review.md#actual-moment-dyadic-residues-and-complete-coverage--2026-11-29-utc).
+
+Q1 next consumer is one actual common-output older-prefix slot, retaining
+4t<=d, half-anchor bound, exponent identities and explicit scaled(SE) error.
+Parent `/tmp/pi-m4-joint-prefix/Residual.lean` already compiles finite
+correction splitting, that one-slot prefix formula and exact collapse after
+restoring its matching tail; these are pending integration/review. Uniform
+error across slots and canonical actual placement remain separate. V/M4 open.
+
+Latest02:29:09.652648Z90%, same original account/prolite/reset/credits.
+Additional25block96%:6used19unused; original100trial10used50unused.
+Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue authorized
+research after this reviewed arithmetic checkpoint.
