@@ -162,3 +162,11 @@ For this comparison the total joint count differs by O(p log p) from the
 root-block collision energy, which is within a factor four of true π
 length-H block collision energy. No arithmetic saving has been obtained
 by this change of presentation. Cofinal primes 2·16^H<p<4·16^H remove wrap.
+
+
+The [initialized square-gap investigation](m4-shared-residuals.md#the-initialized-near-shift-square-gaps)
+adds paper reflection/isometry, tagged-subset and nonperiodicity results,
+with independent review complete. The full collision count and full recurring
+gap-byte complexity remain unproved; the latter has the same exponential
+rate as the ordinary digit language. Raw 2-adic congruences do not select
+the Archimedean square-root branch. No new Lean assertion or V/M4 acceptance.

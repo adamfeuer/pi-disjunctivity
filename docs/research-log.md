@@ -8934,3 +8934,29 @@ and packet hashes in owner/review record. Continue with a changed question
 about actual selection; V/M4 incomplete. Budget83%,13 of additional25 used,
 12 unused at04:58:05Z; originaltrial17 of60used,43unused; same reset/account
 and unchanged credits, reserve72/ceiling71.
+
+
+### 2026-11-29 — Quadratic reflected zero and selected square gaps
+
+[Owner](m4-shared-residuals.md#the-initialized-near-shift-square-gaps).
+Exact two-radical elimination proves noncoincidence but its exp64n denominator
+makes spacing useless at the word scale. The initialized squared row has a
+zero reflected 2-adic sum, proved by a convergent formal dilogarithm identity;
+T_(2n)/8 is an exact analytic isometry. On equal-root-block fibres actual gap
+labels separate with v₂difference=3+v₂lag. This bounds a tagged SUBSET only.
+Canonical gap bytes are nonperiodic; recurring complexity≥r+1, while full
+byte entropy is equivalent to ordinary π digit entropy and remains open.
+An exact prescribed-progression divisibility test would give words, but its
+late-success supply is unproved. n25 refutes only a weaker unqualified finite
+raw-square implication, not that progression or an eventual claim. Parent
+proved no fixed algebraic relation for the raw joint analytic graph; this
+structural statement uses noπirrationality and gives no word estimate.
+
+Parent full packet/replay/source-algebra reconstruction, exit0/empty stderr/
+identical receipt. Independent Sol review D1 scoped/focusedrechecked, I1/I2
+applied, Q1 actual jointselection retained. Full review/packet hashes in owner
+and existing review record. No Lean/code changes, full repetition upper,
+actual digit census orV/M4 acceptance. Next question must constrain canonical
+gap-label selection rather than assume continuous bytes or full entropy.
+At05:22:48Z82%,14 ofadditional25used11unused; original18 of60used42unused,
+sameaccount/reset and unchangedcredits, guard72/ceiling71.

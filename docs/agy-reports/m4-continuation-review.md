@@ -8207,3 +8207,68 @@ follow, with mathematical typography normalized; no content omitted.
 > Open questions. Q1 remains unresolved. Restricting to cofinal primes 2b<p<4b removes wrap, but no actual square-gap or block-repetition upper bound follows. This blocks claiming V, not accepting the conditional reduction.
 >
 > Coverage. I verified baseline39bf3a0d901e95e5a187d3b65a7fed83e02508a2 and final patch SHA256e1d3d0797ceedae3bf35f93c78634a08cf4456c6c55d9e3df8e3d3f3a14123c9, then compared it with the original four-file patch. The initial full-guide, frozen-evidence, and primary-source review remains applicable. The docs and diff checks are caller evidence. I ran no checker or build and made no changes.
+
+
+## Initialized quadratic reflection and canonical gaps — 2026-11-29
+
+Fresh independent Sol/Medium actual_square_gap_review completed initial and
+focused read-only review againstf3eb3b1932ded131f09d24714bb74e50bce34009.
+Initial exact fivefilepatch24485fd8c26b22ccad932c8de738e977a84862ff5cc1e0de5e958c834ad3a0eb;
+finale878bc4092b06a65526a0987fb134583a6e555b4f6f8466e247322f75028bcc0,
+under `/tmp/pi-m4-square-gap-integration/`. Scope shared-residuals append,
+two-adic/CRT links, plan, blueprint; unrelated dirty work excluded. Both full
+guides read, hashes below. Frozen authorpacket and parent supplement hashes
+in owner. Parent full report/checker reconstruction and unchanged replay
+exit0/empty stderr/identical receipt. Finite categories/control limits in
+owner; no actual repetition-count census or universal inference from fixtures.
+No Lean/code/dependency change. Docs94/diffcheck pass; a copied blank-space
+line was fixed before the initial frozen review scope. AuthorAstra10 interval
+83→82 includesparent; review chargedaccountwide, not a modelcomparison.
+
+D1 accepted/implemented/focusedverified: n25/mod256 refutes only an
+unqualified finite raw-square rule, not the wordguard progression or an
+eventual implication. No stronger counterexample claimed. I1 implemented/
+focusedverified: explicitB_j bounds and integer-crossing flagtest. I2
+implemented/focusedverified: A(r)≥r+1 baseline with finite graph proof.
+Q1 unresolved forV: canonical gap labels need a joint supply/constraint,
+not just a raw marginal isometry or a tagged-subset upper. Next inquiry
+retains real nearest-square selection and actual initialization. Byte full
+entropy is equivalent to ordinary digit entropy, not a weaker solved bridge.
+Parent extra fixedalgebraic-curve obstruction usesnoπirrationality and gives
+no word. Full returns follow with mathematical typography normalized.
+
+### Initial review
+
+> The frozen diff supports the paper-level quadratic reflection and exact initialized isometry, the tagged-subset bound, nonperiodicity of the selected gap byte, equality of the two recurring-language exponential rates, and the absence of a fixed algebraic relation on the raw joint graph. It does not bound total collisions, establish late high-divisibility successes, or complete V/M4. I found one scope overstatement in the raw-square discussion.
+>
+> Defects
+>
+> D1 — Finite counterexample presented too broadly. docs/m4-shared-residuals.md:852 and docs/proof-plan.md:1358–1360 can be read as asserting failure of the implication on the prescribed M=16^(2h+1) word-guard progression. The n=25 fixture refutes only the unqualified implication from compatible raw square to canonical realization modulo256. It does not test that guarded progression or any eventual claim. Keep the example, state precisely what it refutes, and say that the raw congruence has not been shown to supply the additional canonical gap condition on the prescribed progression. The parent has agreed to this repair. It was not in the frozen patch I reviewed. This does not affect the exact gap-divisibility equivalence or the other results.
+>
+> Nonblocking improvements
+>
+> I1 — Make the one-episode argument explicit. At docs/m4-shared-residuals.md:862, after the first flag at i, put B_j=16^jZ_i. For fixed r and sufficiently late i, B_j−1<W_(i+j)<B_j and W_(i+j)<X_(i+j)<B_j+1 for j≤r. The upper bound follows from X_(i+j)≤16^jX_i and 16^rη_i=o(1). Thus the flag is exactly whether X_(i+j)≥B_j, and once false stays false. This makes the endpoint and the polynomial flag-pattern bound directly checkable.
+>
+> I2 — State the linear baseline for the next complexity test. At docs/m4-shared-residuals.md:870, nonperiodicity already gives A(r)≥r+1 for the recurring language. If A(k+1)=A(k), each recurring k-word has exactly one recurring right extension. After discarding the finitely many occurrences of nonrecurring (k+1)-words, the sequence follows a deterministic finite graph and is eventually periodic. This makes “superlinear” a concrete next threshold without suggesting that it would prove V.
+>
+> Open questions
+>
+> Q1 — Actual selection remains the missing bridge. The tagged bound needs same-label collisions, but equal root blocks can have distinct gap labels. Nothing here forces sufficiently many matches at a useful tag precision, or supplies arbitrarily late gap divisibility on a prescribed word-guard progression. The smallest relevant next investigation is a quantitative bound for the canonical gap labels conditioned on actual equal root blocks, or a direct late-success argument for a prescribed progression. Neither the raw permutation nor the finite fixture evidence addresses that step. This is not acceptance-blocking for the narrower paper checkpoint.
+>
+> Coverage and limits
+>
+> I independently reconstructed the denominator loss with the full integer parts, including the q²/(vc)^4 lower bound. I checked the formal dilogarithm identity and convergence at valuation1/2, torsion-log vanishing, the exact reflected-tail split at every nonnegative index, and the divided-difference valuation giving the isometry. I checked the no-wrap tagged lag count, the 8M square-branch equivalence and word guard, the byte decoder and forced runs of15 after a negative increment, and both recurring-word inequalities with r fixed before taking late starts. I also checked the thirteen-row numerator-degree and pole-set argument, and the graph argument’s dominant monomial and descent by preservation of finite rational row rank over Q₂.
+>
+> This was a read-only review of baselinef3eb3b1932ded131f09d24714bb74e50bce34009 and the five-file patch with SHA25624485fd8c26b22ccad932c8de738e977a84862ff5cc1e0de5e958c834ad3a0eb. I read AGENTS.md, the replacement procedure, and both adversarial guides in full. The guides’ SHA256 values were798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c andc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b. I inspected the frozen report, checker, receipt, graph supplement, and matching parent replay digest. The replay and documentation checks are caller evidence. I ran no checker, build, probe, or external service. No new kernel declaration is in scope.
+
+### Focused recheck
+
+> Focused recheck complete. D1 is resolved, both improvements are implemented, and no new defects were found. The paper checkpoint is ready to close. V/M4 remains open.
+>
+> Defects. D1 resolved. The owner section and proof plan now limit the n=25 counterexample to the unqualified finite rule modulo256. The prescribed word-guard progression and any eventual implication are explicitly left unproved. The handoff uses the same scope.
+>
+> Nonblocking improvements. I1 implemented. The added bounds put the true floor at B_j−1 and make the flag exactly the test X_(i+j)≥B_j, including equality. The strict one-step inequality rules out a return after the flag drops. I2 implemented. The unique-extension argument correctly derives A(r)≥r+1 from nonperiodicity and distinguishes this linear baseline from the full exponential rate needed for V.
+>
+> Open questions. Q1 remains open without blocking this checkpoint. The tagged count does not bound full collisions, and the raw congruence does not supply arbitrarily late canonical gap-divisibility successes by any argument in the patch.
+>
+> I verified baselinef3eb3b1932ded131f09d24714bb74e50bce34009 and the revised five-file patch SHA256e878bc4092b06a65526a0987fb134583a6e555b4f6f8466e247322f75028bcc0, compared it against the prior reviewed patch, and applied both adversarial guides read in full during the initial review. The documentation and diff-check passes are caller evidence. I ran no validation, probe, or build, and no new Lean declaration is claimed.

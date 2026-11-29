@@ -1341,6 +1341,34 @@ root-block collision energy, which is within a factor four of true π
 length-H block collision energy. No arithmetic saving has been obtained
 by this change of presentation. Cofinal primes 2·16^H<p<4·16^H remove wrap.
 
+### Initialized quadratic reflection and square gaps — 2026-11-29
+
+The [square-gap investigation](m4-shared-residuals.md#the-initialized-near-shift-square-gaps)
+is independently reviewed paper mathematics. Two-radical elimination
+retains a denominator exp(64n+o(n)); its nonzero spacing is far below the
+word scale and gives no repetition-count saving. The actual squared row has
+zero reflected 2-adic sum and T_(2n)/8 is an exact analytic isometry of n.
+For a repeated literal root block, actual Q_i=T_(2i)−Z_i² labels satisfy
+v₂(Q_(n+H)−Q_(m+H))=3+v₂(n−m) in the no-wrap windows. This supplies an upper
+bound only after imposing a gap-label congruence. Total matching pairs may
+instead have separated labels; no supply of the tagged subset is established.
+The canonical Q mod256 sequence is nonperiodic, so assuming a continuous
+fixed-byte function of the index is now refuted. Its recurring word complexity
+has the same exponential rate as ordinary π digits; proving full rate would
+settle V but is an equivalent distribution question. No implication from the raw T congruence on
+a prescribed word-guard progression to the canonical root suffix has been
+established; the additional high-gap-divisibility condition remains unproved.
+The finite n=25 counterexample concerns only an unqualified mod256 rule,
+not that progression or an eventual claim.
+The common-index raw analytic graph has no fixed algebraic relation, without
+any use of π irrationality in that graph argument. Neither this structural
+fact nor the marginal isometry determines the Archimedean root branch.
+Gap-byte nonperiodicity already implies recurring complexity A(r)≥r+1;
+a superlinear lower bound would be new but would not prove V.
+Next test must obtain actual joint gap-label information, retaining real
+nearest-square selection, or identify a different selection mechanism.
+No new kernel declaration, full pair upper bound or V/M4 acceptance.
+
 ## 6. Assemble the proof of the original conjecture
 
 Once Step 5 succeeds, use Step 4 to obtain visits of the actual pi orbit.

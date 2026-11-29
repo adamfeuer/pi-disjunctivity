@@ -662,3 +662,16 @@ for both A and F. The theorem supplies no actual-phase distinction and no
 target hit. This representation route is suspended unless a different
 real-phase consumer justifies reopening it. The [review record](agy-reports/m4-continuation-review.md#restricted-affine-rational-centralizer--2026-11-28-utc)
 retains the exact scope, sources and evidence; V/M4 remains open.
+
+
+## Quadratic reflected zero and canonical square gaps
+
+The [initialized quadratic gap investigation](m4-shared-residuals.md#the-initialized-near-shift-square-gaps)
+extends reflection to the squared BBP row on paper. Its even-prefix map divided
+by8 is an exact analytic Z_2 isometry. Within a literal repeated-root-block
+class, actual gap labels modulo2b are distinct. This bounds only a tagged
+subset of collisions. The selected gap byte is nonperiodic, but full byte-word
+entropy is equivalent to the unresolved digit-language question. There is
+no continuous fixed-byte gap function of the index. The exact raw joint graph
+has no fixed algebraic relation; that does not supply real placement. These
+paper arguments passed independent review, with no additional Lean theorem.

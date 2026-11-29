@@ -2062,3 +2062,11 @@ For this comparison the total joint count differs by O(p log p) from the
 root-block collision energy, which is within a factor four of true π
 length-H block collision energy. No arithmetic saving has been obtained
 by this change of presentation. Cofinal primes 2·16^H<p<4·16^H remove wrap.
+
+
+The [initialized square-gap screen](m4-shared-residuals.md#the-initialized-near-shift-square-gaps)
+keeps full root integer parts in elimination. Exact nonzero rational gaps
+have conductor too large for the required word scale. A new quadratic
+reflected zero gives a tagged-subset upper bound, not a total collision
+upper. Gap-byte nonperiodicity is a weak actual-selection consequence;
+full exponential complexity remains equivalent to V. Paper review complete; actual joint selection remains open.

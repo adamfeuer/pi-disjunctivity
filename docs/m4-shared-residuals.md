@@ -791,3 +791,155 @@ wording and I2 control-specific fixture limits were corrected and rechecked;
 Q1 actual root-block upper estimate remains open. The energy comparison was
 separately reconstructed by the reviewer. All claims in this section remain
 paper-level, with the full review in the existing continuation review record.
+
+
+## The initialized near-shift square gaps
+
+Paper derivation against f3eb3b1932ded131f09d24714bb74e50bce34009. The eventual avoidance hypothesis and all windows, retained nonzero source differences, and word exponents are those of the actual quadratic comparison in the actual quadratic comparison above. No full repetition upper bound or unconditional V follows.
+
+### Two-radical elimination with the entire integer parts
+
+Write T(i)=T_(2i), X_i=sqrt(T(i)), Z_i=floor X_i, θ_i=X_i−Z_i, W_i=16^i π, η_i=X_i−W_i. The reviewed sign/tail gives 0<η_i≪16^(−i)/i². For b=16^H and Jz(i)=Z_(i+H)−bZ_i,
+
+    bθ_i=Jz(i)+θ_(i+H)+bη_i−η_(i+H).
+
+Hence Jz(n)=Jz(m), n<m, implies |θ_m−θ_n|≤1/b+O(η_n+η_m+(η_(n+H)+η_(m+H))/b). No identification of the two floors of X and W was made. Put d=m−n, a=16^d, k=Z_m−Z_n. Here k is the full integer of size comparable to 16^m. Since X_m=aX_n+η_m−aη_n, the corresponding one-radical difference |(a−1)X_n−k| is O(1/b+a16^(−n)/n²). The reviewed raw denominator has log q=32n+o(n), q=den T(n). The reduced denominator of (a−1)²T(n)−k² is exactly q/gcd(q,(a−1)²), with log 32n+o(n) uniformly at 1≤d<L=floor p^((1+s)/2), fixed s<1, n comparable to p. This rational is nonintegral. The squaring multiplier is of order 16^m. Its elementary rational-spacing bound after division by that multiplier is exp(−32n−m log16+o(n)), smaller even than the size scale a16^(−n)/n² of the source correction and far below 1/b. Translation back to π gives a rational approximant with unreduced denominator 16^n(a−1) and an error at most O(1/[b16^n(a−1)]); this precision against the displayed height is not an irrationality-measure contradiction. No bounds on reduced approximation height beyond what is proved here are needed.
+
+The exact two-radical elimination retains the actual short recurrence. Put D=T(m)−a²T(n), equal to the sum over 2n<j≤2m of 16^(2m−j)B(j). It is negative. Its reduced denominator v divides the product of the seven squared row denominators in all 2d rows, so log v=O(d log n)=o(n) uniformly on the stated windows. Its absolute real size is O(a²/n²) from the signed tail. Put c=a²−1, t=T(n)=u/q reduced. The product of the four signed factors (X_m−X_n−k)(X_m−X_n+k)(X_m+X_n−k)(X_m+X_n+k) is
+
+    R=(ct+D−k²)²−4k²t.
+
+Indeed the product also equals (T(m)−T(n)−k²)²−4k²T(n). The integer A=q²v²R satisfies A≡v²c²u² mod q. Hence gcd(A,q)≤v²c² and gcd(A,q²)≤(vc)^4, prime by prime. The denominator of v²R is at least q²/(vc)^4, and dividing by v² cannot decrease this denominator. Also den R≤q²v². It follows that log den R=64n+o(n) uniformly. R is nonintegral and in particular nonzero; this proves exact noncoincidence of the actual fractional roots at all such lags. The remaining three factors have sizes comparable respectively to 16^m,16^n,16^m, since X_m−X_n−k=θ_m−θ_n∈(−1,1) and a≥16. The resulting spacing bound is exp(−64n−(2m+n)log16+o(n)). Under literal block equality the allowed absolute numerator is as large in the bound as O(den R·16^(2m+n)/b). No estimate puts it below one or limits the number of such numerators. The short conductor of D does not remove the initial denominator of R. This answers the real elimination question without any transcendence or external approximation measure.
+
+### Reversed squared row has zero 2-adic sum
+
+Use the genuine B(k)=Σ_(r=1)^7 β_r/(8k+r)² with β=(16,−16,−8,−16,−4,−4,2). Every row at integral k, including negative k, has odd reduced denominator and belongs to 8 Z₂. In fact after simplifying even offsets 2,4,6 their terms are −4/(4k+1)², −1/(2k+1)², −1/(4k+3)². Odd squares are 1 modulo 8, and the resulting coefficients sum to 0 modulo 8.
+
+In K=Q₂(i) take i²=−1. For integers j≥0, 1≤r≤8, m=8j+r, set β_0=0, using β_(8−r). Direct expansion of (1±i)^r and (1±i)^8=16 gives
+
+    16^j β_(8−r)=(1+i)^m+(1−i)^m−2·1_(2 divides m) 2^(m/2).
+
+The r=8 term vanishes. Thus, regrouping convergent series,
+
+    Σ_(j≥0)16^j B(−1−j)=Li₂(1+i)+Li₂(1−i)−Li₂(2)/2=0.
+
+Here is the proof of the last equality entirely by formal series. Write Li₂(x)=Σ x^l/l² and log(1−x)=−Σ x^l/l. For y=x/(x−1), the identity
+
+    Li₂(x)+Li₂(y)=−log²(1−x)/2
+
+holds formally over Q. Indeed y'/y=1/[x(1−x)], log(1−y)=−log(1−x), and differentiation of the left side gives log(1−x)/(1−x), the derivative on the right; the constants vanish. Specialization when v₂(x)>0 is justified on every closed subdisk of radius less than one: y has the same valuation as x, the Taylor series of 1/(1−x) is convergent there, and the log/dilog coefficients have valuations bounded below by −2 log₂(l). At 1±i the valuation is 1/2 and at 2 it is 1. At x=1+i the transformed argument is 1−i; at x=2 it is 2. The factors 1−x are −i and −1 with orders 4 and 2. The convergent formal logarithm satisfies log(u^r)=r log u on u in 1 plus the maximal ideal (differentiate the formal identity). Both logs are zero. These equalities prove the reflection with explicit constants; no p-adic continuation or value at 1 is involved.
+
+### An exact selected-index isometry and the tagged pair bound
+
+For x∈Z₂ put F(x)=Σ_(j≥0)16^j B(2x−j). The odd unit denominators define all terms, with uniform convergence. In the jth row the term −1/(4x−2j+1)² has divided difference at x≠y of valuation exactly 3: the denominator slope is 4 and the sum of the two odd denominator values has valuation 1. Every other term has divided difference of valuation ≥4, since its denominator slope is divisible by 8 and the sum of the two odd denominators is even. Hence v₂(B(2x−j)−B(2y−j))=3+v₂(x−y). All terms beyond j=0 have the further factor 16. Consequently F/8 is an isometry into Z₂ and gives a permutation on every finite residue ring by injectivity and equal cardinality. The compatible inverse permutations also give surjectivity on Z₂. Splitting at j=2n and using the reversed zero gives F(n)=T(n) exactly in Q₂ for every n≥0, without a transient. In particular
+
+    v₂(T(n)−T(m))=3+v₂(n−m)  for n≠m.
+
+The preceding project isometry for S_n gives v₂(S_n−S_m)=v₂(n−m); these are exact simultaneous functions of the same index. Abstract isometries and large residue cycles can coexist with real avoidance as in the existing two-adic models record. The new reflection concerns the initialized squared row, not a classification of its Archimedean square floors.
+
+Define Q_i=T(i)−Z_i², an odd-denominator literal rational in [0,2Z_i+1). On the prime windows 2b<p<4b, for n<m in I set K=log₂ b, i=n+H, j=m+H. Their positive lag d satisfies d<p/16<b/4. Equal Jz implies Z_i≡Z_j mod b. Then v₂(Z_i²−Z_j²)≥K+1 (with v₂0=∞), since the sum of the roots is even. By the strict upper bound on d, 3+v₂(d)≤K. The valuations cannot cancel, giving the actual separation
+
+    v₂(Q_i−Q_j)=3+v₂(d).
+
+In each fixed root-word fibre the residues Q_i mod 2b are therefore distinct. At any 4≤k≤K+1, the subset of ordered off-diagonal equal-root pairs with Q_i≡Q_j mod 2^k in the length-L blocks has size ≤2|I| floor((L−1)/2^(k−3)), since the lag must be a positive multiple of 2^(k−3). At k=K+1 there are none. Restricting further to nonzero G differences preserves the upper. Such tagged pairs are only a subset of the requested ones. Under absence of w the bounded number O_w(p^s) of root words and |I| comparable to p force at least c_w p^(1−s) different gap residues modulo 2b somewhere on the window. The physical window allows this diversity; no upper bound on it is supplied.
+
+### Which real selection is still unknown?
+
+For any length-h word w take the length-ell word w, its nibblewise complement, then a final 4 (ell=2h+1); r is its integer, M=16^ell. Both r and −r mod M, and both minus 1, contain w, including leading zeroes as full suffix digits. Indeed high nibbles in −r are complemented since the low nibble is 4. Subtracting 1 in either case leaves all higher nibbles intact. Here r=4u with u odd. By the isometry there is a unique residue class of n mod M with T(n)≡r² mod 8M. On it,
+
+    Q_n≡0 mod 8M   iff   Z_n≡r or −r mod M.
+
+To see the forward direction write Z_n=4v with v odd by the square congruence. For M=2^t, v₂((v−u)(v+u))≥t−1 and one of these factors has valuation exactly 1 (allow the other to be zero). Hence one has valuation at least t−2. The reverse direction uses 8 | Z_n±r on the branch with M | Z_n∓r. The actual P_n differs from Z_n by 0 or −1 in the sense P_n=Z_n−e_n, e_n∈{0,1} eventually. Thus arbitrarily late successes of this divisibility test for every word would give arbitrarily late ordinary word occurrences, sufficient for V by an interior-cylinder choice and vanishing recurrence tail. Divisibility here is exactly the selected pair of suffixes on the prescribed progression. The raw quadratic congruence has not been shown to supply that additional canonical gap condition on the prescribed word-guard progression. A weaker, unqualified finite raw-square implication is false: at n=25 one has T(n)≡16 mod256 while Z_n≡0 mod32, so Q_n≡16 mod256 although the raw value is the square of 4 mod256. This example does not use the prescribed M=16^(2h+1) progression and refutes no eventual claim about it.
+
+There is already a small unconditional limit on regularity of these selected gaps. Their residue sequence Q_n mod256 is not eventually periodic, even with a period that is not a power of two. For all sufficiently large n the genuine B(2n+1),B(2n+2)<0 and X_n−W_n→0 imply
+
+    0<16X_n−X_(n+1)=16η_n−η_(n+1)=o(1).
+
+Thus c_(n+1)=Z_(n+1)−16Z_n belongs to {−1,0,...,15}. A pair of consecutive root-square bytes uniquely determines |c_(n+1)|. Indeed compare roots z,y=16z+c and z',y'=16z'+c' with matching bytes z²≡z'² and y²≡y'² modulo 256. The previous parities agree. If v₂(y)≥4 then both increments equal 0; if v₂(y)=3 then both increments equal 8 by reduction modulo16. If v₂(y)≤2, y' has the same valuation; one of v₂(y−y'), v₂(y+y') is at most 3, so the other is at least 5. Thus y'≡±y mod32. Subtracting 16z' gives c'≡±c mod32 since z,z' have the same parity. In the allowed range this determines |c|. Mod128 alone cannot give this universal two-square decoder (z=z'=0 and c=4,c'=12).
+
+If Q mod256 were eventually periodic, so would Z_n² mod256 be, because T(n) mod256 has period32. The decoder makes |c| eventually periodic. Any c_(n+1)=−1 places X_(n+1) strictly below the integer 16Z_n by at most 16X_n−X_(n+1)=o(1). For any fixed positive R, at every such sufficiently late event X_(n+1+j) lies strictly below 16^j·16Z_n by less than one for 0≤j≤R: propagate the deficit by multiplying by 16 and adding the positive o(1) one-step error. These floors give the next R consecutive increments all equal to 15. Infinitely many −1 events would force an entire period of |c| to be 15, contradicting its value 1 at those events. Thus only finitely many −1's occur, and c itself is eventually periodic. The recursion for Z_n and lim Z_n/16^n=π would represent π by an eventually periodic base-16 expansion, contradicting its irrationality. This proves the byte assertion. A continuous function from Z₂ to the finite byte ring factors through a fixed power of two by compactness. In particular no such function eventually represents the chosen Q_n byte. This is a weak actual-selection fact; the same proof works for other irrational periods with these signed root errors.
+
+For clarity in the one-episode claim, after the first flag e_i=1 put
+B_j=16^j Z_i. For every fixed r and sufficiently late i,
+B_j−1<W_(i+j)<B_j and W_(i+j)<X_(i+j)<B_j+1 for0≤j≤r.
+The upper bound uses X_(i+j)≤16^j X_i<B_j+16^r η_i and
+16^r η_i=o(1). Thus the flag at i+j is exactly whether X_(i+j)≥B_j.
+Once false it remains false, since X_(k+1)<16X_k. This includes the
+integer crossing and gives one consecutive run of ones on each fixed window.
+
+There is a concrete complexity cost for a length-r gap-byte string. Count only words occurring arbitrarily late, and fix r before taking late starts. On such a window the flags e_i=Z_i−P_i form at most one consecutive run of ones. From the first e_i=1, the distances of W_(i+j) below 16^j Z_i are positive and at most 16^r η_i=o(1) for j≤r; hence their true floors are 16^j Z_i−1. Once X_(i+j) falls below that integer boundary 16^j Z_i, it stays below the corresponding later boundaries by X_(k+1)<16X_k. The preceding flags were zero. Thus there are at most 1+r(r+1)/2 flag patterns. The true r+1 consecutive digits determine all r successive P_i mod256, and the raw T byte schedule has 32 possible starting classes. If D(r) and A(r) count the recurring words of length r of the ordinary digits and of the gap bytes respectively, this proves
+
+    A(r) ≤32[1+r(r+1)/2] D(r+1).
+
+Conversely r+1 gap bytes and one of 32 initial residue classes determine r successive |c| values. A negative c is possible only on exiting a flag-one run: if c_(i+1)=−1 then X_(i+1)<16Z_i, W_i<Z_i by W_(i+1)<X_(i+1), e_i=1, and the subsequent true and root floors agree for that step at sufficiently large i. There is therefore at most one minus sign to locate. The flag pattern at r+1 indices and sign location (r+1 choices including none) determine the digits by d_(i+1)=c_(i+1)−e_(i+1)+16e_i. The number of supplement choices is polynomial in r, giving
+
+    D(r) ≤32(r+1)[1+(r+1)(r+2)/2] A(r+1).
+
+Finite families of words permit counting recurring words in both bounds by discarding a finite initial part at each fixed length. The two languages thus have equal exponential growth rates (the logarithmic word counts are subadditive). Word omission implies A(r)≤O_w((r+1)² 16^((r+1)s)) by the established disjoint-chunk count. A full exponential rate log16 for these actual bytes would give V, and full digit language would give that rate. This identifies an equivalent complexity question, not a weaker independent hypothesis. The next arithmetic question is whether any superlinear quantitative lower on the recurring gap-byte word counts can be obtained from the doubly initialized 2-adic graph and the real nearest-square selection, beyond the nonperiodicity just proved. The full-rate conclusion and requisite high-divisibility distribution remain open. A tagged subset estimate or the raw T permutation does not bound the full original collision count.
+
+Nonperiodicity already gives the linear baseline A(r)≥r+1 for every r≥1.
+If A(k+1)=A(k), every recurring k-word has exactly one recurring right
+extension. Discard the finitely many occurrences of all nonrecurring
+(k+1)-words. The remaining sequence then follows a deterministic finite
+graph of k-words and is eventually periodic. Also A(1)≥2, since a single
+recurring symbol would make the sequence eventually constant. Strict growth
+therefore gives the stated baseline. The next proposed superlinear lower
+bound means a genuine improvement over this baseline, and would still be
+far below the full exponential rate required for V.
+
+An optional causal-source observation helps exclude one tempting interpretation. For the seven-pole rational row g_p of the prior cofactor report, thirteen consecutive exact values determine the index modulo p for sufficiently large p on pole-free windows. For fixed x,y the numerator of g_p(x+t)−g_p(y+t) with both seven-pole denominators cleared has degree ≤12 since the leading 1/t terms cancel. Thirteen distinct equalities make it identically zero. Translation by nonzero x−y cannot preserve the nonempty seven-element pole set when p>7. All seven residues survive for sufficiently large p in either row choice. Thus any actual initialized state on this interval can be viewed as a function of these past exact values. Such measurability gives no conditional independence of future source. This observation has no standalone word consumer.
+
+No production files, theorem libraries, external source inputs, or Lean checks. Exact fixture categories are in the receipt. Synthetic equal-suffix labels in the checker test arithmetic under its premise, not the count of canonical root repetitions. The one actual raw-square counterexample tests a specific implication. The universal statements rest on the paper proofs.
+
+### No fixed algebraic curve for the joint analytic graph
+
+The functions used here are analytic, in addition to the isometry statements.
+For the new F/8, expand each odd reciprocal-square denominator of
+B(2x−j)/8 at zero. The smallest slope is4. Its degree-d coefficient has
+valuation at least2d−3, uniformly in j; finitely many low coefficients are
+integral by the row cancellation and unit linear coefficient. The other
+slopes are divisible by8 or16. Summing with16^j preserves convergence and
+coefficient valuations tending to infinity, hence gives a restricted power
+series on Z_2. The original Acal analyticity is in the reflected-zero record.
+
+Use the accepted paper asymptotics in docs/m4-shared-residuals.md: W=16^n*pi, S_n=W−E_n, n²E_n→1/64, T_(2n)=W²−F_(2n), and F_(2n)=O(n^(−2)). Set U_n=T_(2n)−S_n². Then
+
+    S_n~pi*16^n,
+    U_n=2W E_n−E_n²−F_(2n),
+    U_n/S_n~1/(32n²).
+
+In particular S_n→+∞, r_n=U_n/S_n>0 eventually, r_n→0, and S_n^(-1)*r_n^(-A)→0 for every fixed A≥0.
+
+Let P∈Q[X,Y] be any fixed nonzero polynomial. Substitution Q(X,U)=P(X,X²+U) is an automorphism of the polynomial ring, so Q≠0. Write Q=sum c_(i,j) X^i U^j. Let D=max{i+j:c_(i,j)≠0}, and let j0 be the least j with c_(D−j,j)≠0. Then
+
+    P(S_n,T_(2n)) /
+      (S_n^D r_n^j0) → c_(D−j0,j0) ≠0.
+
+Indeed the degree-D part, after normalization, is its nonzero constant coefficient plus positive powers of r_n. Every lower-total-degree monomial contributes S_n^(i+j−D)*r_n^(j−j0), which tends to zero by exponential growth versus each fixed power of n. Thus P(S_n,T_(2n))≠0 for all sufficiently large n (threshold depends on P). This is stronger than merely infinitely many nonzero evaluations. It also works for fixed complex coefficients, but rational coefficients suffice for descent.
+
+Application to the common-index graph just established on paper: let Acal(x) be the established original analytic isometry with Acal(n)=S_n, and Qcal(x) the new quadratic analytic function with Qcal(n)=T_(2n). If a nonzero polynomial over Q_2 related Acal and Qcal identically on Z_2, its finitely many monomials would give a nonzero Q_2 vector in the kernel of the rational evaluation rows (S_n^i T_(2n)^j)_ij for all n≥0. Their Q-row span has a finite basis. Its rank remains the same over Q_2, so it would have a nonzero rational kernel vector as well. That vector would define a nonzero rational polynomial vanishing at ALL n, contradicting the preceding asymptotic. Hence no nonzero polynomial over Q_2 relates the two analytic functions identically. The no-polynomial-relation claim does not require analyticity of the inverse isometry. No separate assertion about that inverse is needed here.
+
+Limits: this excludes a fixed algebraic-curve description, not growing-degree polynomial approximations modulo powers of two, arbitrary analytic methods, or any finite-field estimate with independently checked hypotheses. It does not imply a word, bound root-block repetitions or control the canonical square-gap labels. Irrationality of pi is not used here: positive nonzero W with the same tail asymptotics already gives the argument. Therefore it is a structural limitation of one possible consumer, not independent evidence of pi visitation. No claim of a generic p-adic rational-point theorem or its applicability is made.
+
+### Frozen evidence and review boundary
+
+Author `/root/actual_root_gap_astra`, baseline
+f3eb3b1932ded131f09d24714bb74e50bce34009. Frozen
+`/tmp/pi-m4-actual-square-gap.1HtZ1UCq/`: report
+606f7a628521b2fad4afcc832bdc1b08810fac0b7d39eb1c53a186a838a7d561;
+checker b72fbb3e2bb0ab14568669a91a6cb1fec062b48f5f54cf5091b4eb479b3cba02;
+receipt 8a26228d05b8879ba20313ecb06890e66353d45994655c0e5cba1e0b653bbb1b.
+Parent read the full report/checker, reconstructed the derivations and replayed
+unchanged: exit0, empty stderr, identical receipt. Fixtures cover80 reversed
+coefficients,32 reflected truncations,8256 actual difference valuations,
+7 complete residue blocks,4 elimination identities,20 artificial equal-suffix
+gap fixtures,4352 byte decoder cases, and32 guarded sign/rounding examples.
+One actual counterexample at n=25 refutes a specific raw-square implication;
+no actual repetition-count or digit-frequency census was performed. Finite
+fixtures do not establish the infinite identities, asymptotics, complexity
+bounds or nonperiodicity. Parent algebraic-graph supplement frozen at
+`/tmp/pi-m4-quadratic-joint-graph-parent.md`,
+SHAd0e11e5ea2f983e6e8b099bade94273bb3cb740741640e0c9675c3d9350585b1.
+No Lean/code/library changes or external new analytic source input.
+Independent read-only review and focused recheck completed. D1 finite-counterexample scope corrected; I1 flag endpoints and I2 linear complexity baseline made explicit. Q1 actual selection remains open; full returns and dispositions are in the existing continuation review. Full collision upper,
+full gap-byte complexity, high-divisibility supply and V/M4 remain open.
