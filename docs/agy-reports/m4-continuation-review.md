@@ -8272,3 +8272,75 @@ no word. Full returns follow with mathematical typography normalized.
 > Open questions. Q1 remains open without blocking this checkpoint. The tagged count does not bound full collisions, and the raw congruence does not supply arbitrarily late canonical gap-divisibility successes by any argument in the patch.
 >
 > I verified baselinef3eb3b1932ded131f09d24714bb74e50bce34009 and the revised five-file patch SHA256e878bc4092b06a65526a0987fb134583a6e555b4f6f8466e247322f75028bcc0, compared it against the prior reviewed patch, and applied both adversarial guides read in full during the initial review. The documentation and diff-check passes are caller evidence. I ran no validation, probe, or build, and no new Lean declaration is claimed.
+
+
+## Finite-precision canonical gap comparison — 2026-11-29
+
+Fresh Sol/Medium actual_gap_model_review completed initial and focused
+read-only replacement review against3e260bc132c6f8291c33fa03a3da5063b7bdb3bd.
+Initial fivefile scope5deff6e2d04f52ff1a26b4a7de497ddef7eef7065d4661bd2e5bf9ff9b2a5bbd;
+finald7a982cade3955c8c2be31b8a137497d1cc0e9af776eb6f5baa10d0c51efe32a,
+under `/tmp/pi-m4-gap-model-integration/`. Owner shared-residuals append,
+two-adic/CRT pointers, plan and blueprint; unrelated changes excluded.
+Both full guides read, hashes in full return. Parent fully read corrected
+report/checker/retraction, reconstructed model and both parent supplements,
+and replayed unchanged: exit0, empty stderr, identical receipt. Source page6
+visually inspected; the source theorem is used only in an explicitly stronger
+hypothetical screen, not as a model input or an actual pi lower-complexity
+conclusion. Docs94/diffcheck pass. No Lean/code changes or digit census.
+
+Author failure preserved: all initial parity-state alphabet and phase claims
+were retracted before acceptance. The byte formula requires previous root
+mod8, not parity. An earlier user-facing draft r+3 update was corrected.
+An old checker also failed its block fixture because its initial prefix was
+incompatible. The corrected report/checker have distinct hashes and receipts;
+failed originals remain historical, not evidence. Corrected8-state counts
+are only finite candidate evidence, not an accepted alphabet gain. Existing
+reviewed two-square decoder and r+1 baseline are unaffected.
+
+No D items. I1 implemented/rechecked: sign and asymptotic scale are relative
+to the substituted period; exact tail is not retained. I2 implemented/
+rechecked: no-wrap band, sufficient small-support bound and restricted
+nested-tag conclusion. Q1 open: obtain an actual second-digit relation with
+a quantitative real consumer; the mesh threshold alone gives no word.
+Q2 deferred: a checked finite certificate tied to late normal paths would
+be needed before accepting the finite candidate. Revisit if it supports an
+actual escape lemma; constant-only gain does not justify new formal tooling.
+Pointer added to active plan. No unbounded actual complexity gain, full
+collision upper or V/M4 result. Full returns follow with typography normalized.
+
+### Initial review
+
+> Verdict. The frozen patch supports both paper screens. The altered rational has the actual quadratic denominators, every first normalized odd pole digit, growing dyadic agreement, and a canonical root with the stated signed error scale. Yet its gap bytes are aperiodic with recurring complexity at most r+63, and its gaps modulo128 have eventual exact period16. This separates those retained hypotheses from a superlinear lower bound. It does not preserve the exact initialized source or its real coupling to pi. On actual collisions, the nested dyadic tags are index congruences, and the missing-word bound pays the same modulus factor as the upper bound. Neither result improves the accepted actual r+1 lower bound, supplies a total collision estimate, or establishes V.
+>
+> Defects
+>
+> None found in the scoped paper claims.
+>
+> Nonblocking improvements
+>
+> I1 — Clarify the model interface, docs/m4-shared-residuals.md:971–983. Say “the eventual sign and asymptotic scale of the errors relative to the substituted period” instead of “real signed errors.” The lattice adds a rounding term, and the root error’s leading constant depends on alpha. This makes it explicit that the exact real tail is not retained, consistent with the distinction already made for forcing and analytic equality.
+>
+> I2 — State the exact scope and sufficient support bound, docs/m4-shared-residuals.md:1015–1033. Restate2b<p<4b. For fixed w, an upper bound o_w(p^(1−s)) on total labels along cofinal primes in those windows would contradict omission. Also replace “must use the canonical nearest-square selection” with “must add information about the actual selected floors beyond these nested index congruences.” The argument screens these estimates, not every independent way to establish the needed coincidence count.
+>
+> Open questions
+>
+> Q1 — Actual coupling, docs/m4-shared-residuals.md:981–985,1029–1033. The second-digit threshold is an obstruction to this particular small-mesh construction, not a word estimate. A next test would need a specific actual relation carrying the second normalized digits, their logarithmic prime weight, and a real consumer that gives a quantitative count or forces a guarded occurrence. This remains open and does not block acceptance of the screens.
+>
+> Q2 — Finite alphabet candidate, docs/m4-shared-residuals.md:956–958,1042–1047. The corrected state, phase alignment, and previous-symbol sieve are consistent on source inspection. The no-survivor counts remain caller-replayed finite evidence only. The parity-only alphabet and phase claims stay retracted. If the project later pursues acceptance, a checked finite certificate tied to the late normal-path lemma would separate verification of the enumeration from its use on the actual stream. No A(1)≥4 or A(r)≥r+3 claim is accepted here.
+>
+> Coverage and limits. I reviewed the exact five-file patch at baseline3e260bc132c6f8291c33fa03a3da5063b7bdb3bd, SHA2565deff6e2d04f52ff1a26b4a7de497ddef7eef7065d4661bd2e5bf9ff9b2a5bbd. I read both guides in full, the Lean adversarial guide at798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c and the strategy/tooling guide atc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b. I inspected the frozen packet, the caller replay receipt, both supplements, and the supplied image of Bugeaud–Kim Theorem3.1. The published Zeilberger–Zudilin bound is caller-supplied source evidence, not a proof audit or latest-bound claim.
+>
+> I independently traced the radical and second-digit costs, the signed-error and floor selection, the aligned-block coding and its word-count quantifiers, the even-adjacency and raw-clock arguments, and the tagged lower and upper counts. The model uses neither external approximation theorem. No checker, build, Lean probe, or service call was run by this reviewer.
+
+### Focused recheck
+
+> Focused recheck passed. The final patch resolves I1 and I2 without changing the mathematical claims.
+>
+> Defects: None remaining.
+>
+> Improvements: I1 implemented. The model now explicitly preserves the eventual sign and asymptotic error scale relative to alpha. It does not preserve the exact real tail, and the root-error leading constant depends on alpha. I2 implemented. The tag argument now states the no-wrap range2b<p<4b, gives the fixed-word sufficient support bound o_w(p^(1−s)) along cofinal primes, and limits the negative conclusion to what the nested index congruences alone can supply. Each change matches the reviewed reasoning. No new improvements.
+>
+> Open questions: Q1 remains unresolved. Actual higher-digit constraints and a guarded real consumer are not supplied. Q2 remains deferred. The corrected enumeration is candidate evidence only. No actual complexity lower bound beyondr+1, total collision upper, or V/M4 result is accepted.
+>
+> I compared the original reviewed patch with the final five-file patch against baseline3e260bc132c6f8291c33fa03a3da5063b7bdb3bd. The final patch SHA256 isd7a982cade3955c8c2be31b8a137497d1cc0e9af776eb6f5baa10d0c51efe32a. The full guides used remain the Lean adversarial guide at798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c and the strategy/tooling guide atc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b. The documentation and diff checks are caller receipts. I performed no edits, builds, probes, or checker runs.

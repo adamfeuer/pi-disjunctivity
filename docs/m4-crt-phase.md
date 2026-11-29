@@ -2070,3 +2070,11 @@ have conductor too large for the required word scale. A new quadratic
 reflected zero gives a tagged-subset upper bound, not a total collision
 upper. Gap-byte nonperiodicity is a weak actual-selection consequence;
 full exponential complexity remains equivalent to V. Paper review complete; actual joint selection remains open.
+
+
+The [costed gap comparison](m4-shared-residuals.md#canonical-gap-bytes-exact-adjacent-obstruction-and-finite-precision-comparison)
+shows that on collisions a dyadic gap tag is precisely an index congruence.
+Word compression pays the same modulus factor as the tagged upper; nested
+tags add no independent saving. A global altered-root comparison retains
+actual q and all leading raw quadratic prime digits, but loses exact forcing
+and higher residues. New paper arguments passed independent review; V stays open.

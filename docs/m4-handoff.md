@@ -2,6 +2,49 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 05:54 UTC
+
+Public baseline is3e260bc132c6f8291c33fa03a3da5063b7bdb3bd. The finite-
+precision gap comparison and tag-cost paper screen passed independent review
+and focused recheck; preparing task-only publication. No author or reviewer
+is active. No Lean/code changes. Parent corrected replay: exit0, empty stderr,
+identical receipt. Documentation94 and whitespace checks pass. Final review
+scope `/tmp/pi-m4-gap-model-integration/final-scope.patch`,
+SHAd7a982cade3955c8c2be31b8a137497d1cc0e9af776eb6f5baa10d0c51efe32a.
+I1 exact-tail wording and I2 no-wrap/support scope clarified and rechecked;
+no defects. Q1 actual source plus real consumer remains open. Q2 finite
+alphabet certificate is deferred, with its trigger in the proof plan.
+
+Frozen corrected packet `/tmp/pi-gap-complexity-sol.jBC3d5/`, hashes in owner
+and review. ALL failed parity-state alphabet/phase claims remain retracted;
+no r+3 or r+4 actual lower bound is accepted. Corrected8-state enumeration
+is only finite candidate evidence. The user-facing draft update was corrected.
+The accepted lower remainsr+1. A small exact obstruction excludes consecutive
+equal even gap residues modulo16. Raw clock: T2n≡8+184n+16n² modulo256.
+
+The altered rational model has actual quadratic q, all leading raw odd-prime
+units, growing dyadic precision and favorable canonical-root error scale
+relative to an irrational avoiding period. Its gap complexity is≤r+63 and
+its gap modulo128 has period16, while bytes are aperiodic. It loses exact
+forcing, next local digits, exact analytic graph and same-π real coupling.
+It retains only asymptotic sign/scale, not the exact real tail. On actual
+collisions, nested gap tags equal index congruences; the lower pays the same
+modulus factor as the upper. No total count saving follows. Extra second
+prime digits of weight>(16−8log2)n defeat only this steering mesh, not V.
+
+Next bounded question: derive the actual second-prime-digit relations and
+charge their conductor mass before testing a guarded real/root-word consumer.
+Do not treat unique value identification or a coarse precision gate as a hit.
+No full collision upper, unbounded actual complexity gain or V/M4 acceptance.
+No PR or M5. Preserve unrelated edits and all unproved hypotheses.
+
+Latest05:53:56.324434Z81%, same account cee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z, credits31793.4978140000 unchanged. Additional25block
+baseline96%2026-11-28T23:45:37.194261Z:15used10unused. Original60trial
+baseline100%2026-11-28T21:35:38.146768Z:19used41unused. Sol author interval
+82→81 includes parent; review/finalization stayed81. Guard72%, ceiling71%.
+Continue authorized research; no reset, purchase or credit use.
+
 ## Live second-block continuation — 2026-11-29, 05:25 UTC
 
 Public baselinef3eb3b1932ded131f09d24714bb74e50bce34009. Quadratic reflection/

@@ -1369,6 +1369,31 @@ Next test must obtain actual joint gap-label information, retaining real
 nearest-square selection, or identify a different selection mechanism.
 No new kernel declaration, full pair upper bound or V/M4 acceptance.
 
+### Finite-precision gap comparison — 2026-11-29
+
+The [gap-byte comparison and tag-cost screen](m4-shared-residuals.md#canonical-gap-bytes-exact-adjacent-obstruction-and-finite-precision-comparison)
+are independently reviewed paper arguments. The initial parity-state alphabet bounds
+were retracted; whether actual A(r)−r is unbounded remains OPEN.
+A corrected finite graph is an unaccepted candidate screen, not a proved bound.
+The exact surviving restriction excludes identical consecutive even gap
+residues modulo16. The raw clock is T2n≡8+184n+16n² modulo256.
+A quasi-Sturmian altered rational model has gap complexity≤r+63 and exact
+actual denominators, all leading raw quadratic odd-prime digits and growing
+dyadic agreement. Its modulus128 gap stream has period16; its bytes are
+aperiodic. Exact initialized forcing and same-π coupling are lost, so this
+is a comparison limitation rather than a counterexample to V.
+Current dyadic gap tags reduce exactly to index congruences on collisions;
+the missing-word lower pays the same tag cost. Source-only estimates and
+these nested tags therefore still give no total collision upper.
+Next quantitative question: can actual second-prime-digit constraints with
+logarithmic prime weight exceeding(16−8log2)n be used by a guarded real
+consumer? That threshold only defeats this particular steering mesh;
+additional constraints alone are neither a hit nor a complexity bound.
+The actual r+1 baseline, full collision bound and V/M4 status are unchanged.
+The finite alphabet certificate is deferred: revisit only if this finite
+classification becomes necessary support for an actual escape lemma, rather
+than building new formal tooling for a constant-only complexity improvement.
+
 ## 6. Assemble the proof of the original conjecture
 
 Once Step 5 succeeds, use Step 4 to obtain visits of the actual pi orbit.

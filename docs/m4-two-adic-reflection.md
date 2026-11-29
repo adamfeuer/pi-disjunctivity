@@ -675,3 +675,13 @@ entropy is equivalent to the unresolved digit-language question. There is
 no continuous fixed-byte gap function of the index. The exact raw joint graph
 has no fixed algebraic relation; that does not supply real placement. These
 paper arguments passed independent review, with no additional Lean theorem.
+
+
+The [gap-byte comparison](m4-shared-residuals.md#canonical-gap-bytes-exact-adjacent-obstruction-and-finite-precision-comparison)
+retains the actual quadratic denominators, every leading raw odd-prime digit,
+and growing dyadic precision while permitting an irrational avoiding period
+and gap complexity at most r+63. It loses exact initialized T, forcing,
+higher local digits and same-π real coupling. This screens consumers of the
+retained data, not V. The proposed alphabet improvement was retracted;
+the existing r+1 lower bound remains the accepted actual baseline.
+New model and tag-cost arguments passed independent review; actual selection remains open.

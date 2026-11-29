@@ -943,3 +943,127 @@ SHAd0e11e5ea2f983e6e8b099bade94273bb3cb740741640e0c9675c3d9350585b1.
 No Lean/code/library changes or external new analytic source input.
 Independent read-only review and focused recheck completed. D1 finite-counterexample scope corrected; I1 flag endpoints and I2 linear complexity baseline made explicit. Q1 actual selection remains open; full returns and dispositions are in the existing continuation review. Full collision upper,
 full gap-byte complexity, high-divisibility supply and V/M4 remain open.
+
+
+## Canonical gap bytes: exact adjacent obstruction and finite-precision comparison
+
+Baseline 3e260bc132c6f8291c33fa03a3da5063b7bdb3bd. No production edits, Lean claims, or actual pi digit computation. A(r) denotes the recurring complexity of the actual byte Q_n mod256. The question of unbounded A(r)-r is open.
+
+### Exact local obstruction and an unaccepted finite screen
+
+Put T(n)=T_(2n), Z_n=floor sqrt(T(n)), and Q_n=T(n)-Z_n^2. There cannot be identical consecutive **even** residues Q_(n-1) and Q_n modulo 16. Indeed T(n) belongs to 8Z_2, so an even Q residue is 0 or 4 modulo 8. If the equal residues are 0 mod8, both roots are multiples of 4 and both squares are 0 mod16. If they are 4 mod8, both roots have valuation 1 and squares 4 mod16. Either case would give T(n)-T(n-1)=0 mod16, contradicting its exact valuation 3. This shows, for instance, that an alphabet of two recurring even residues modulo16 would force that mod16 stream to alternate. It does not show an actual complexity lower beyond r+1 without extra input.
+
+The preliminary parity-state alphabet and phase claims are withdrawn. Byte square computation needs s=Z_(n-1) mod8, not parity: shifting the previous root by 2 shifts the next root by 32, changing its square by 64 times the next root mod256. This does not invalidate the accepted two-square decoder, which uses *both* measured square bytes and does not predict the second byte from previous parity.
+
+The corrected finite screen uses a 32-phase exact clock tau(n)=T(n) mod256 (period from the accepted isometry, evaluated by exact initialized recurrence). For a normal increment d in [0,15] the edge is (n mod32,s) to ((n+1) mod32,d mod8) with label tau(n)-(16s+d)^2 mod256. It is exact for normal integer-recursion paths. Each actual sufficiently late negative increment is followed by any fixed number of 15s, so arbitrarily late normal paths of every fixed length exist, using only the recurring alphabet after a finite prefix. Taking at least 287 normal steps permits reanchoring a 256-edge subpath at phase zero. For any proposed alphabet of size at most 3, the corrected checker found no path of 256 edges beginning at phase zero and with a compatible previous symbol. A graph with 256 vertices would need a cycle for such a path. The optional pair-cover rejection is safe: test independently each candidate pair of adjacent symbols against all preceding roots mod256, then against every next digit; a 32-phase path using the alphabet with its preceding symbol would supply such a pair in each phase. Counts (failed pair cover, passed pair cover but died, survived): size1 (96,0,0), size2 (4288,272,0), size3 (121408,21472,0). This is finite evidence not yet independently reviewed for a candidate fixed gain A(r)>=r+3, not a paper classification or Lean proof. The older files preserve the failed parity calculation, not evidence for its conclusions.
+
+### A quasi-Sturmian rational comparison, with actual quadratic denominator and first pole residues
+
+Let T(n)=u_n/q_n in lowest terms, q_n odd, and let R_n=rad(q_n). From the accepted log q_n=32n+o(n) and q_n dividing lcm(1,...,16n+7)^2, log R_n=16n+o(n): the possible contribution above exponent 2 is o(n) by the elementary prime-power bound and the PNT, so log q_n <= 2 log R_n+o(n), while log R_n <=16n+o(n). Put M_n=2^(8n+8). For any prescribed real target Y_n we may choose an integer j_n so that
+```
+T'_n=(u_n+M_n R_n j_n)/q_n,
+abs(T'_n-Y_n) <= M_n R_n/(2q_n).
+```
+The numerator is a unit at every prime dividing q_n, so the reduced denominator stays exactly q_n. The difference T'_n-T(n) is divisible by M_n in Z_2. For each odd p^v exactly dividing q_n, the unit p^v T'_n mod p equals p^v T(n) mod p. Thus every first normalized odd pole digit of the raw quadratic remains fixed. In a linear combination with unchanged S/H and an odd-prime unit coefficient multiplying T, this perturbation also preserves any cancellation of the p^(-2) term at v=2. This says nothing about the next prime digit. The real mesh is exp((8 log 2 - 16)n+o(n)), exponentially small.
+
+For an irrational slope rho in (0,1), let u_j^*=floor((j+1)rho)-floor(j rho), j>=0. It is not eventually periodic, since its frequency of ones is rho by telescoping. Its length-k word count is at most k+1, since the k cut points {-h rho}, 1<=h<=k, partition the intercept interval into k+1 half-open intervals on which the first k differences are constant. Define alpha with integer part 4 and fractional hexadecimal digits given by the 32-uniform coding D_0=32 fours and D_1=the same block with its second digit changed to C. Distinct aligned blocks and the nonperiodicity of u^* imply alpha irrational. Its tails lie between 4/15 and 12/15, so all its scaled real fractional parts are bounded away from both endpoints.
+
+Write f_n=T(n)-(16^n pi)^2, positive with f_n~1/(128n^2) by the actual quadratic tail. Choose Y_n=(16^n alpha)^2+f_n in the lattice above. Then T'_n=(16^n alpha)^2+f_n+exponentially small error. Thus X'_n=sqrt(T'_n) exceeds 16^n alpha by an asymptotic positive constant times 16^(-n)/n^2, and X'_(n+1)<16 X'_n eventually (the ratio of the errors tends to 1/16). The root floor is Z'_n=floor(16^n alpha) at all late n by endpoint separation. The exact quadratic period and forcing are not preserved. The growing 2-adic agreement must not be confused with an analytic replacement: if a continuous F' on Z_2 represented T'_n on the integers, comparing along n=m+2^k would give F'(m)=F(m) for the actual analytic F, contrary to the changed real period.
+
+Write d_n for the nth digit of alpha. Since d_n and the prior integer prefix are multiples of 4, (16Z'_(n-1)+d_n)^2=d_n^2 mod256 at late n, so the model gap bytes are tau(n)-d_n^2. All aligned 32-blocks start in the same clock phase. Consequently they are the two fixed distinct words E_0,E_1, where distinction at the changed digit follows from 4^2=16 and C^2=144. An eventual period p of the gaps would also be a period by 32p, giving period p on the aligned input bits, a contradiction. For each output start offset t=0,...,31, an r-word spans ceil((r+t)/32) input bits. Thus its recurring word count is at most
+```
+sum_(t=0)^31 (ceil((r+t)/32)+1) = r+63.
+```
+In addition Z'_n^2=16 mod128 throughout the late model, so its gap sequence mod128 is eventually periodic of exact period16 although its gap byte sequence is aperiodic. This is a global sharpness example for modulus 256 under the retained comparison hypotheses, not a claim about actual Q mod128.
+
+The construction retains exact denominator, raw clock, raw growing dyadic congruences, leading raw odd pole units, the eventual sign and asymptotic scale of the errors relative to the substituted period, and the canonical root of *the altered rational*. The lattice rounding term means the exact real tail is not retained; the root-error leading constant depends on alpha. It drops the initialized rational T(n) itself, its exact seven-pole forcing, next odd digits, exact analytic graph equality and same-pi relationship to the unchanged first-order sequence. It does not contradict a theorem using the missing exact joint information.
+
+### Quantitative boundary and next test
+
+If the same lattice also fixes the second normalized digit at a set of primes p with v_p(q_n)>=2 whose log product is w n+o(n), its mesh becomes exp((8 log 2-16+w)n+o(n)). Arbitrary real steering still follows under w<16-8 log 2 and no longer follows from this mesh at w>16-8 log 2 (~10.4548). Equality is unresolved by its exponent. Taking all second digits gives mesh M_n exp(o(n)); this eliminates the present small-mesh construction but proves neither any gap complexity nor any distribution. An appropriately changed next question is whether the exact joint initialized source produces second-normalized-digit constraints at sufficient log weight, with an explicit real consumer, rather than merely additional leading-pole or fixed-dyadic tests.
+
+A blunt stammering consumer also loses scale. Even assuming late root floors equal ordinary floors, two repeated gap words of length r+1 in the same clock phase only give matching r ordinary digits. At starts n<m this yields abs(pi-k/(16^m-16^n)) <= 16^(-r)/(16^m-16^n) for k=P_m-P_n. Pigeonhole on the phase tags of r+O(1) recurring factors gives a repeat in O(32r) starts *after an uncontrolled cutoff N_r*; hence no useful bound on exponent 1+r/m. Even if the ordinary digits themselves were quasi-Sturmian (not justified here), the Bugeaud–Kim 5/2 necessary exponent is not contradicted by the published Zeilberger–Zudilin upper 7.103205... . The [Bugeaud–Kim primary paper](https://irma.math.unistra.fr/~bugeaud/travaux/BugeaudKimFourier.pdf) gives the 5/2 statement precisely in Theorem 3.1, PDF page 6; [Zeilberger–Zudilin primary paper](https://arxiv.org/abs/1912.06345) gives the upper bound. No best-current-upper claim is needed.
+
+The corrected checker and receipt independently exercise the finite graph, 16 synthetic aligned blocks, 512 offset identities and 37 synthetic lattice fixtures preserving exact actual reduced q_n and every leading pole digit. Figures in the final lattice fixtures use a simple rational positive n^-2 term and the exact actual rational denominator/residue, not evaluation of pi or its root digits. The infinite comparison rests on the paper argument.
+
+### Exact polynomial for the raw byte clock
+
+Paper algebra supplement for independent review at baseline3e260bc132c6f8291c33fa03a3da5063b7bdb3bd. This concerns raw T_(2n), not the canonical gap byte or any digit occurrence.
+
+For the accepted squared row B(k)=sum_(r=1)^7 beta_r/(8k+r)^2, expand B(2x)/8 at0. Its degree-h coefficient is
+
+    c_h=sum_(r=1)^7 beta_r*(-1)^h*(h+1)*16^h/(8*r^(h+2)).
+
+The r=4 term has valuation2h−3+v₂(h+1); all other terms have at least this valuation. Thus for h≥3 every coefficient is divisible by32 (at h=3 the extra v₂(4)=2 matters). The expansion converges on Z₂, as previously established. Exact rational arithmetic gives
+
+    c_0=1513/1225 ≡1 mod32,
+    c_1=−62090449/1157625 ≡7 mod32,
+    c_2=19227793394/13505625 ≡2 mod32.
+
+Hence B(2x)/8≡1+7x+2x² modulo32 for every x∈Z₂. The proved row divided-difference valuation gives that x↦B(2x−1)/8 is an isometry of Z₂. Its value at0 is B(−1)/8=−1216/11025, divisible by2; therefore B(2x−1)/8≡x modulo2. In the reflected sum F(x)/8=sum_(j≥0)16^j B(2x−j)/8 all j≥2 terms vanish modulo32. Combining the first two terms and using the exact reflected zero,
+
+    T_(2n)/8 ≡1+23n+2n² mod32,
+    T_(2n) ≡8+184n+16n² mod256,
+    T_(2(n+1))−T_(2n) ≡200+32n mod256.
+
+This agrees with all32 residue classes independently computed from the literal rational recurrence. Those fixtures only check the finite algebra; the coefficient proof supplies the universal statement. No new source theorem, Lean declaration, canonical floor control, alphabet lower bound or V claim. In particular this does NOT justify computing a next root-square byte from the preceding root parity: (16z+c)^2 mod256 depends on z mod8 through32zc+c², not only on parity.
+
+### Cost of forcing a dyadic gap tag
+
+Paper argument for independent review, baseline3e260bc132c6f8291c33fa03a3da5063b7bdb3bd. Bounded question: does the new actual tagged-subset upper bound gain against the missing-word lower bound after charging the cost of forcing a tag?
+
+Retain the no-wrap prime window 2b<p<4b, H=floor(log_16p), b=16^H, K=log_2b, I of size comparable to p, L=floor(p^alpha), alpha=(1+s)/2 with fixed omitted-word exponent0<s<1. Write J(n)=Z_(n+H)−bZ_n and q(n)=Q_(n+H). On every distinct literal collision J(n)=J(m), the independently reviewed identity says
+
+    v_2(q(n)−q(m))=3+v_2(n−m).
+
+For4≤k≤K+1 put R=2^(k−3). Consequently, ON THIS COLLISION SET,
+
+    q(n)≡q(m) mod2^k  iff  n≡m modR.
+
+Thus the arithmetic tag upper counts a residue partition of the index. It does not express a new independent restriction on a pair already known to collide. Multiple such precision tags are nested: imposing all of them is just imposing the largest R, not multiplying their moduli.
+
+Under eventual omission the number of J values is at most C_w p^s. In each full length-L block, partition by J and n modR. There are at most C_w p^s R cells. Cauchy–Schwarz gives at least L²/(C_w p^s R) ordered pairs in the same cell, including diagonals. Sum over floor(|I|/L) full blocks, discard the final partial block, and subtract at most |I| diagonals and at most7H|I| source-equal pairs. The lower bound on tagged nonzero-source pairs is therefore
+
+    c_w p L/(p^s R) − O(p logp).
+
+The actual unconditional upper is at most2|I| floor((L−1)/R)=O(pL/R). If R=p^(t+o(1)) for any fixed0≤t<(1−s)/2, the lower has order p^(1+(1−s)/2−t+o(1)), whereas the upper is larger by the factor p^s. Both bounds pay the SAME factor R. At the highest precision R=b/4, R≫L eventually and the tagged upper is zero; the missing-word pigeonhole estimate supplies no off-diagonal pair there. In fact even a positive power lower needs R well below L/p^s, not just below L. There is no contradiction at any tag precision from these two estimates.
+
+This screens only the combination of the proved tag bound with word compression and this nested dyadic filtration. It does not rule out stronger actual estimates, a different coupling, or a new way to supply tag coincidences. Such a supply must add information about the actual selected floors beyond these nested index congruences; it cannot follow merely from treating the same index congruences as independent randomness. The byte nonperiodicity and the absence of a fixed algebraic raw graph supply no quantitative conditional collision saving here.
+
+A small-support hypothesis for the actual q labels would be sufficient but has no evidence: within each fixed J fibre, q mod2b is injective, so omission forces at least c_w p^(1−s) different labels somewhere in the window. For a fixed w, an upper o_w(p^(1−s)) on the total labels along cofinal primes in these no-wrap windows would contradict omission. This is only a sufficient hypothesis: no such small-support bound or actual label distribution is claimed, and no finite digit census is used.
+
+### Frozen evidence and acceptance boundary
+
+Frozen corrected Sol author packet `/tmp/pi-gap-complexity-sol.jBC3d5/`:
+report77b1b99352c2a66b8dc5c69d2ece69b9bd5808639ee940bfeca9683373a7ad8f;
+checkerd2c5505586d2df55fe18f1cd9c17bf232587ee0a1eb23daa847efa6c83e84e65;
+receipt46fb1918c079d606212bc0864027df884b35fddfe4207807a27343a20b3ad9cd;
+retraction4db1ed2ffd189e9069b4c97d0b196d54aa6e8d50555984d8b01bd30c6a2896c9.
+Parent read the full corrected report/checker/retraction and replayed unchanged:
+exit0, empty stderr, identical receipt. Failed parity-state files remain
+historical, with all their alphabet/phase conclusions explicitly withdrawn.
+No actual r+3 or r+4 complexity lower bound is accepted. The corrected
+8-state enumeration remains only finite candidate evidence, not a paper
+classification or kernel proof of an actual alphabet bound.
+
+Parent tag-cost supplement:
+`/tmp/pi-m4-gap-tag-cost-parent.md`,
+SHAa48e3923da623a4344f47b097b11cbcfb18d6af08a63a6949e97ccc582df8042.
+Parent byte-clock supplement:
+`/tmp/pi-m4-quadratic-byte-clock-parent.md`,
+SHA3d00cca5e490ffb40ca5ea3e51321eddc907569772e3e4ea1c04a0a0db8e7c3b.
+Parent reconstructed the coefficient and sieve-free lattice arguments.
+Bugeaud–Kim Theorem3.1 statement was read and PDF page6 visually inspected,
+local `/tmp/pi-m4-gap-complexity-sources/bugeaud-kim.pdf`,
+SHAdadbafc5e39d056c37e1bc3ff8412178c8551b780868064489f6ef1ed783c5e4.
+The primary Zeilberger–Zudilin v2 abstract/title supplies only the stated
+published upper bound; no claim to audit its proof or identify the latest
+bound. Neither external theorem is an input to the comparison model.
+Python urllib had a local certificate-chain failure; curl downloaded with
+normal verification. Existing native PDFKit rendered the page without an
+installation. No permission, trust-store or TLS setting was changed.
+
+Independent read-only review and focused recheck completed without defects. I1 exact-tail wording and I2 no-wrap/support scope were clarified and rechecked; Q1 actual joint consumer remains open, Q2 finite candidate certificate is deferred. The surviving exact local obstruction and model
+supply no stronger actual recurring complexity lower than the reviewed r+1.
+Full collision upper, actual high-divisibility supply and V/M4 remain open.
+No Lean/code/library changes or actual digit-frequency census.

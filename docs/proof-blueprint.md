@@ -170,3 +170,11 @@ with independent review complete. The full collision count and full recurring
 gap-byte complexity remain unproved; the latter has the same exponential
 rate as the ordinary digit language. Raw 2-adic congruences do not select
 the Archimedean square-root branch. No new Lean assertion or V/M4 acceptance.
+
+
+The [finite-precision gap comparison](m4-shared-residuals.md#canonical-gap-bytes-exact-adjacent-obstruction-and-finite-precision-comparison)
+passed independent paper review. It keeps actual quadratic q, leading prime digits
+and growing dyadic data, but changes the exact source and period. Gap
+complexity can stay≤r+63 under that relaxed interface. Actual alphabet gains
+from the failed parity-state draft are withdrawn; r+1 remains the reviewed
+lower bound. No full collision estimate or new kernel theorem is asserted.

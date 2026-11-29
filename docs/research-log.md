@@ -8960,3 +8960,27 @@ actual digit census orV/M4 acceptance. Next question must constrain canonical
 gap-label selection rather than assume continuous bytes or full entropy.
 At05:22:48Z82%,14 ofadditional25used11unused; original18 of60used42unused,
 sameaccount/reset and unchangedcredits, guard72/ceiling71.
+
+
+### 2026-11-29 — Finite-precision gap comparison and the cost of tags
+
+[Owner](m4-shared-residuals.md#canonical-gap-bytes-exact-adjacent-obstruction-and-finite-precision-comparison).
+A global altered rational retains exact actual quadratic q, all leading raw
+odd-prime units and growing dyadic precision, but changes exact forcing and
+same-pi coupling. Its canonical gap language can have complexity≤r+63,
+nonperiodic bytes and a period16 projection modulo128. Extra second digits
+at log-prime weight above(16−8log2)n defeat this small-mesh construction,
+not an actual word. Nested dyadic tags on actual collisions are index
+congruences: the missing-word lower and proved upper pay the same modulus
+factor. No total saving. Exact raw clock and even-adjacent mod16 restriction
+survive; no actual complexity improvement beyondr+1 is accepted.
+
+Initial parity-state alphabet/phase claims were retracted before acceptance
+and the user-facing draft bound corrected. Failed originals preserved;
+corrected8-state enumeration is an unaccepted finite screen. Parent corrected
+replay exit0/empty stderr/identical; independent review no defects, I1/I2
+clarified/rechecked, Q1 source plus real consumer open, Q2 finite certificate
+deferred with plan trigger. Full scope/hashes/returns in owner/review. No
+Lean/code changes or actual digit census. V/M4 remain incomplete.
+At05:48:26Z81%,15 ofadditional25used10unused; original19 of60used41unused,
+same account/reset and unchangedcredits. Continue within guard72/ceiling71.
