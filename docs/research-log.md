@@ -8736,3 +8736,40 @@ Latest02:29:09.652648Z90%, same original account/prolite/reset/credits.
 Additional25block96%:6used19unused; original100trial10used50unused.
 Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue authorized
 research after this reviewed arithmetic checkpoint.
+
+
+## 2026-11-29 — Actual common-output prefix grid kernel checked
+
+[JointGridBounds.lean](../PiDisjunctivity/BBP/JointGridBounds.lean) proves
+all slot geometry and the uniform actual error bound Q^-1*2^(-s/4), with
+s>=32 and original h/v/precision growth hypotheses. No evenness or maximal
+Q is needed for that estimate.
+[JointPrefixGrid.lean](../PiDisjunctivity/BBP/JointPrefixGrid.lean) adds even
+s for the actual odd stride, finite correction clearing, every7mod8 residue
+label and the initialized older-prefix identity at a COMMON output M+j.
+Amplification E is slot-dependent. Its exact matching-tail consumer restores
+every sample to the same true phase16^(M+j)*pi. All shifted moments, prefixes
+and remainders remain actual; no placement hypothesis enters the grid.
+
+Pinned full build7299jobs, Test and early root bounds probe exit0, six
+standard3 guards. Nonvacuous s2048,h1,v128,t1, physical low-order residual,
+D=N identity and exact restoration consumers pass. Independent review no D.
+I1 stale analytic-status/specific-endpoint wording clarified and rechecked;
+full scope and returns in the
+[review record](agy-reports/m4-continuation-review.md#actual-joint-prefix-grid-and-matching-tail-collapse--2026-11-29-utc).
+The error rate is coarser than the paper's sharper asymptotic, explicitly
+retained as such. No target hit or V/M4 conclusion.
+
+Arbitrary sampled-grid interval hits and placement of the SPECIFIC
+D=floor(s/2)+2 suffix endpoint are different contracts. Canonical carry and
+that endpoint's placement remain open. Next bounded mathematical research
+returns to the actual zero-entry numerator/carry problem, without treating
+further generic grid consequences as a new placement estimate. User's status
+question was answered candidly: foundations are checked; evidence for a
+proof of the missing actual placement remains weak. Existing Furstenberg/
+second-radix screens must not be repeated as fresh leads.
+
+Latest usable02:48:26.908234Z89%, same account/prolite/reset/credits.
+Additional25block96%:7used18unused; original100trial11used49unused.
+Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue authorized
+research after publishing this reviewed assembly. V/M4 incomplete.

@@ -7865,3 +7865,49 @@ Focused return:
 > Defects: none. Further improvements: none. New questions: none. Q1 remains open and was outside this follow-up.
 >
 > This was a read-only prose check against the same baseline and both previously read guides, whose hashes were unchanged. I ran no Lean checks and made no changes.
+
+
+## Actual joint-prefix grid and matching-tail collapse — 2026-11-29 UTC
+
+Independent Sol/Medium `/root/actual_joint_prefix_review` assessed exact
+packet `/tmp/pi-m4-joint-prefix-review/scope.txt`,
+SHA2566780b1b1165715397ac2deadb653f49bb9394cbdb08af4b3956ab331b8fd91d4,
+baselinea69a70863b1e2ddfbb1092602588daf26ac79a3f. Scope: new
+JointGridBounds/JointPrefixGrid, root imports/Test append, blueprint status
+updates/new row and owner last subsection. I1 focused status fix also
+updated the preceding arithmetic-status paragraph; no unrelated edits.
+Bounds immutable worker source92535c2e045c1145211d3f8bf50767c6501d31db063ff9732504534e1946cada;
+probe c19f6dfa8f4eb5e5728d1095db809392dff940839ed1b7b94b40d3f2ab34cffa
+in `/tmp/pi-joint-grid-error.lu368g6W/`, with pinned warningAsError receipts.
+Prefix source30901f30f1a1309996de5e426a9bf41493f1921a2ce0f2132709a0142e96e4b8;
+root93b03a37d6831ba9c7964d923fea0dfbbf8945b35b64ba77dcc733d0e609d26c;
+Test1ef63801cba33af08d42f785e335f3cb0a6cf12862551c421bce8df2bbf7a825.
+Parent full pinned build7299jobs, Test and early bounds root probe exit0,
+six new guarded standard3 axioms. Physical first nonzero residual, D=N
+exact endpoint/restoration, first/last grid slots, and a nonvacuous full
+grid at s2048,h1,v128,t1,label15 explicitly consume the exported contracts.
+
+Early production build caught a missing direct own-module import hidden
+by scratch's full-root import. The explicit ShiftedTailShadow import fixed
+it; no external dependency/pin change. A Real16^2 concrete-fixture mismatch
+was repaired by numeral normalization; no mathematical premise changed.
+All trust policies preserved. No D. I1 stale analytic-status/specific-endpoint
+wording implemented and independently rechecked. No blocking Q. Actual
+canonical carry and the specific suffix endpoint's placement remain open;
+arbitrary sampled-grid hits are a different contract. Full returns follow.
+
+> Verdict. The scoped Lean changes establish the actual common-output older-prefix grid at the stated admissible shifts and precision, including every7 mod8 label and the bound16^(-t)2^(-s/4). Restoring each matching tail gives the same16^(N+j)pi. This meets the grid checkpoint, not canonical placement or M4 visitation.
+>
+> Defects. None in the reviewed scope. JointGridBounds.lean:95–185 derives8q=16^t, eliminates truncated subtraction before using the exponent identities, and obtains K*log_2(s+2)<=11s/32. The scaled estimate at lines186–202 has exponent-s-2+11s/16<=-s/4. JointPrefixGrid.lean:18–43 clears exactly the first K-1 terms. Lines47–88 preserve the inclusive cutoff, the actual remainder, and the sign of the integer residue adjustment. Lines109–132 use evenness only for the odd stride, justify both signed casts, and use the same slot to choose the actual error and the prefix. The proof does not assume placement or replace an actual moment, prefix, or tail with a model.
+>
+> Nonblocking improvements. I1. Update the status wording in docs/m4-fourier-windows.md:3368–75,3403–07. The preceding arithmetic section says the analytic consumer “still needs” facts now supplied immediately below. Distinguish what the residue theorem supplies on its own from what the new analytic assembly checks. Also qualify “older-prefix target placement” as placement of the specific suffix endpoint used by shifted_prefix_interval_transfer(ShiftedSuffix.lean:246–252). The sampled grid and that endpoint are different: every grid slot has D>=2(s+3)-v-1>s/2+2. The paper section already distinguishes arbitrary grid-sample hits from recurrence visits. A read-back of the two adjacent paragraphs against these contracts is the smallest check.
+>
+> Open questions or missing evidence. None blocking this checkpoint. Canonical same-output carry selection and the specific suffix endpoint’s placement remain open. The identities here cannot decide them, since matching-tail restoration removes the grid and leaves only the common phase.
+>
+> Coverage and limits. Read-only review of baselinea69a70863b1e2ddfbb1092602588daf26ac79a3f and packet SHA2566780b1b1165715397ac2deadb653f49bb9394cbdb08af4b3956ab331b8fd91d4, with unrelated changes excluded. Applied AGENTS.md, the replacement and disposition procedure, and both full guides. Lean guide SHA256798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c, strategy guide c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b. Inspected the two modules and their hashes, root exports, full-contract examples, physical and nonvacuous boundaries, six guarded audits, scoped whitespace, and status claims. The pinned build and Test.lean exits, early root probe, and guarded axiom results are caller receipts. I did not run Lean, mutate files, or independently obtain elaborated declarations.
+
+Focused return:
+
+> I1 implemented and verified. The owner notes now distinguish the residue theorem from the analytic grid assembly. The owner notes and blueprint both distinguish arbitrary grid-sample hits from placement of the specific D=floor(s/2)+2 suffix endpoint required by shifted_prefix_interval_transfer.
+>
+> No new defects, improvements, or acceptance-blocking questions in the status-only diff. I checked the revised wording against the theorem and confirmed both Lean module hashes were unchanged. The passing whitespace check was a caller receipt. I ran no Lean checks and made no edits.

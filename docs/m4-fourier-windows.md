@@ -3366,10 +3366,45 @@ strides and moment shifts are allowed; the paper's d=s+3 with even s is a
 special case of this arithmetic statement.
 
 Pinned full build/root audits and independent review are complete; the
-common-output wording was clarified and rechecked. This does not yet formalize the analytic older-prefix
-joint grid. That consumer still needs d>=4t,1<=D<=M/2, and the common
-output M+j with slot-dependent amplification exponent E=ell*d-t=j+D,
-integral clearing of all lower terms and a uniform
-scaled(SE) error. Complete older-prefix coverage would still not locate the
+common-output wording was clarified and rechecked. The residue theorem alone
+supplies no analytic estimates. The assembly below adds d>=4t,1<=D<=M/2,
+the common output M+j with slot-dependent amplification E=ell*d-t=j+D,
+integral clearing of the lower terms and a uniform scaled(SE) error. Complete older-prefix coverage would still not locate the
 canonical initialized carry: restoring each matching tail makes every sample
 the same actual phase. Target placement and V/M4 remain open.
+
+
+### Kernel joint-prefix grid and matching-tail collapse
+
+[JointGridBounds.lean](../PiDisjunctivity/BBP/JointGridBounds.lean) and
+[JointPrefixGrid.lean](../PiDisjunctivity/BBP/JointPrefixGrid.lean) implement
+the actual common-output grid. Retain s>=32 even, all original admissible
+h>=1,v, and any t>=1 with Q=16^t<=s/(8*log_2(s+2)). Maximal Q is not
+needed. Put M=2^s,d=s+3,j=hd+v,q=2^(4t-3)=Q/8. For every integer
+r=7mod8 the checked theorem supplies x<q and integer z, with
+
+    ell=h+t+1+x, D=(ell-h)*d-v-t, E=ell*d-t=j+D,
+    16^E*S_(M-D)=16^(M+j)*pi-z-r/Q-epsilon,
+    abs(epsilon)<=Q^-1*2^(-s/4).
+
+The kernel proofs supply1<=D,2D<=M,4t<=d and all exponent identities.
+Finite correction splitting clears every lower term and retains the last
+actual moment divided by Q; no moment or initialized entry is replaced by
+a generic model. The error is the actual amplified remainder. The rate is
+coarser than the paper's Q^-1*2^((-3/8+o(1))*s), which is not claimed
+kernel checked; the displayed bound is already smaller than the grid mesh
+by the factor2^(-s/4)/8.
+
+The exact matching-tail consumer proves
+
+    16^E*(S_(M-D)+T_(M-D))=16^(M+j)*pi.
+
+Thus restoring the different matching tails makes every sample the same
+true phase. The grid gives different initialized cutoffs at one output,
+not actual recurrence visits. Canonical numerator/carry selection and placement
+of the specific D=floor(s/2)+2 suffix endpoint used by
+shifted_prefix_interval_transfer remain open. That endpoint differs from
+these sampled grid cutoffs; arbitrary grid-sample interval hits do not give
+its placement. Full build/root audits and independent review are complete;
+I1 analytic-status/specific-endpoint wording was clarified and rechecked.
+V/M4 remain incomplete.

@@ -2980,3 +2980,175 @@ example : ∃ x < 2, ∃ z : ℤ,
 #print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_residue_grid
 
 end MomentResidueGridAudit
+
+
+namespace JointPrefixGridAudit
+open PiDisjunctivity PiDisjunctivity.BBPAsymptotics
+
+example : ∀ (s h v t ell : ℕ), 32 ≤ s → 1 ≤ h →
+    h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊ →
+    v ≤ s / 16 → 1 ≤ t →
+    (16 : ℝ) ^ t ≤ (s : ℝ) / (8 * Real.logb 2 ((s : ℝ) + 2)) →
+    h + t + 1 ≤ ell → ell ≤ h + t + 2 ^ (4 * t - 3) →
+    let D := (ell - h) * (s + 3) - v - t
+    let E := ell * (s + 3) - t
+    1 ≤ D ∧ 2 * D ≤ 2 ^ s ∧ 4 * t ≤ s + 3 ∧
+      E = h * (s + 3) + v + D ∧ (s + 3) * (4 * ell) = 4 * (E + t) ∧
+      |(16 : ℝ) ^ E * shiftedTailRemainder (4 * ell) (2 ^ s) D| ≤
+        ((16 : ℝ) ^ t)⁻¹ * (2 : ℝ) ^ (-(s : ℝ) / 4) :=
+  @joint_grid_geometry_and_remainder_bound
+
+private theorem log_bound : Real.logb 2 (2050 : ℝ) ≤ 12 := by
+  apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ) < 2) (by norm_num)).mpr
+  norm_num
+
+private theorem log_pos : 0 < Real.logb 2 (2050 : ℝ) :=
+  Real.logb_pos (by norm_num) (by norm_num)
+
+private theorem h_bound : 1 ≤ ⌊(2048 : ℝ) / (16 * Real.logb 2 ((2048 : ℝ) + 2))⌋₊ := by
+  rw [show (2048 : ℝ) + 2 = 2050 by norm_num]
+  have hden : 0 < 16 * Real.logb 2 (2050 : ℝ) := mul_pos (by norm_num) log_pos
+  apply (Nat.le_floor_iff (div_nonneg (by norm_num) hden.le)).mpr
+  norm_num only [Nat.cast_one]
+  apply (le_div_iff₀ hden).mpr
+  linarith only [log_bound]
+
+private theorem precision_bound : (16 : ℝ) ^ (1 : ℕ) ≤
+    (2048 : ℝ) / (8 * Real.logb 2 ((2048 : ℝ) + 2)) := by
+  rw [show (2048 : ℝ) + 2 = 2050 by norm_num]
+  have hden : 0 < 8 * Real.logb 2 (2050 : ℝ) := mul_pos (by norm_num) log_pos
+  apply (le_div_iff₀ hden).mpr
+  norm_num only [pow_one]
+  linarith only [log_bound]
+
+-- First slot at t=1 and the upper endpoint of the v window.
+example : 1 ≤ 3973 ∧ 2 * 3973 ≤ (2 : ℕ) ^ 2048 ∧ 4 ≤ (2051 : ℕ) ∧
+    (6152 : ℕ) = 2051 + 128 + 3973 ∧ (2051 : ℕ) * 12 = 4 * (6152 + 1) ∧
+    |(16 : ℝ) ^ (6152 : ℕ) * shiftedTailRemainder 12 (2 ^ 2048) 3973| ≤
+      ((16 : ℝ) ^ (1 : ℕ))⁻¹ * (2 : ℝ) ^ (-(2048 : ℝ) / 4) :=
+  joint_grid_geometry_and_remainder_bound 2048 1 128 1 3
+    (by decide) (by decide) h_bound (by decide) (by decide) precision_bound
+    (by decide) (by decide)
+
+-- Last slot at the same anchor and with the same v.
+example :
+    |(16 : ℝ) ^ (8203 : ℕ) * shiftedTailRemainder 16 (2 ^ 2048) 6024| ≤
+      ((16 : ℝ) ^ (1 : ℕ))⁻¹ * (2 : ℝ) ^ (-(2048 : ℝ) / 4) :=
+  (joint_grid_geometry_and_remainder_bound 2048 1 128 1 4
+    (by decide) (by decide) h_bound (by decide) (by decide) precision_bound
+    (by decide) (by decide)).2.2.2.2.2
+
+/--
+info: 'PiDisjunctivity.BBPAsymptotics.joint_grid_geometry_and_remainder_bound'
+depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.joint_grid_geometry_and_remainder_bound
+
+example (s K D E t : ℕ) (hK : 0 < K)
+    (ht : 4 * t ≤ s + 3) (hscale : (s + 3) * K = 4 * (E + t)) :
+    ∃ z : ℤ, (16 : ℝ) ^ E * shiftedTailCorrection K (2 ^ s) D =
+      (z : ℝ) + shiftedNumeratorMoment (K - 1) (D : ℤ) / (16 : ℝ) ^ t :=
+  dyadic_correction_residual s K D E t hK ht hscale
+
+example (s K D E j t : ℕ) (hK : 0 < K)
+    (ht : 4 * t ≤ s + 3) (hscale : (s + 3) * K = 4 * (E + t))
+    (hD : D ≤ 2 ^ s) (hE : E = j + D) :
+    ∃ z : ℤ, (16 : ℝ) ^ E * bbpPartialSum (2 ^ s - D) =
+      (16 : ℝ) ^ (2 ^ s + j) * Real.pi - z -
+        shiftedNumeratorMoment (K - 1) (D : ℤ) / (16 : ℝ) ^ t -
+        (16 : ℝ) ^ E * shiftedTailRemainder K (2 ^ s) D :=
+  dyadic_shifted_prefix_residual s K D E j t hK ht hscale hD hE
+
+example (s K D E j t : ℕ) (hK : 0 < K)
+    (ht : 4 * t ≤ s + 3) (hscale : (s + 3) * K = 4 * (E + t))
+    (hD : D ≤ 2 ^ s) (hE : E = j + D) (m r : ℤ)
+    (hm : shiftedNumeratorMoment (K - 1) (D : ℤ) = (m : ℝ))
+    (hr : m ≡ r [ZMOD (16 : ℤ) ^ t]) :
+    ∃ z : ℤ, (16 : ℝ) ^ E * bbpPartialSum (2 ^ s - D) =
+      (16 : ℝ) ^ (2 ^ s + j) * Real.pi - z - (r : ℝ) / (16 : ℝ) ^ t -
+        (16 : ℝ) ^ E * shiftedTailRemainder K (2 ^ s) D :=
+  dyadic_shifted_prefix_residue s K D E j t hK ht hscale hD hE m r hm hr
+
+example (s D E j : ℕ) (hD : D ≤ 2 ^ s) (hE : E = j + D) :
+    (16 : ℝ) ^ E * bbpPartialSum (2 ^ s - D) + (16 : ℝ) ^ E * bbpTail (2 ^ s - D) =
+      (16 : ℝ) ^ (2 ^ s + j) * Real.pi :=
+  dyadic_shifted_prefix_restored s D E j hD hE
+
+example (s h v t : ℕ) (hs : 32 ≤ s) (hEven : Even s) (hh : 1 ≤ h)
+    (hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊)
+    (hv : v ≤ s / 16) (ht : 1 ≤ t)
+    (hprecision : (16 : ℝ) ^ t ≤ (s : ℝ) / (8 * Real.logb 2 ((s : ℝ) + 2))) :
+    let N := 2 ^ s
+    let d := s + 3
+    let j := h * d + v
+    ∀ r : ℤ, r ≡ 7 [ZMOD 8] →
+      ∃ x < 2 ^ (4 * t - 3), ∃ (z : ℤ) (ε : ℝ),
+        let ell := h + t + 1 + x
+        let D := (ell - h) * d - v - t
+        let E := ell * d - t
+        (16 : ℝ) ^ E * bbpPartialSum (N - D) =
+          (16 : ℝ) ^ (N + j) * Real.pi - z - (r : ℝ) / (16 : ℝ) ^ t - ε ∧
+        |ε| ≤ ((16 : ℝ) ^ t)⁻¹ * (2 : ℝ) ^ (-(s : ℝ) / 4) :=
+  joint_prefix_grid_shadow s h v t hs hEven hh hsize hv ht hprecision
+
+-- First nonzero residual term, with a physical anchor/cutoff identity.
+example : ∃ z : ℤ, (16 : ℝ) * bbpPartialSum 1 =
+    (256 : ℝ) * Real.pi - z - (1 : ℝ) / 16 -
+      (16 : ℝ) * shiftedTailRemainder 2 2 1 := by
+  have he := dyadic_shifted_prefix_residual 1 2 1 1 0 1
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+  norm_num only [shiftedNumeratorMoment_one, Nat.reducePow, Nat.reduceAdd,
+    Nat.reduceSub, Nat.cast_ofNat, pow_one] at he
+  exact he
+
+-- Exact identities allow D=N even though analytic error bounds use D<=N/2.
+example : ∃ z : ℤ, (256 : ℝ) * bbpPartialSum 0 =
+    (256 : ℝ) * Real.pi - z - (9 : ℝ) / 16 -
+      (256 : ℝ) * shiftedTailRemainder 3 2 2 := by
+  have he := dyadic_shifted_prefix_residual 1 3 2 2 0 1
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+  norm_num only [Nat.reducePow, Nat.reduceAdd, Nat.reduceSub, pow_one,
+    shiftedNumeratorMoment_two, Int.cast_natCast, Nat.cast_ofNat] at he
+  exact he
+
+example : (16 : ℝ) ^ 2 * bbpPartialSum 0 + (16 : ℝ) ^ 2 * bbpTail 0 =
+    (16 : ℝ) ^ (2 ^ 1 + 0) * Real.pi :=
+  dyadic_shifted_prefix_restored 1 2 2 0 (by decide) (by decide)
+
+-- A nonvacuous even anchor and maximal v consume the full common-output formula.
+example :
+    let N := 2 ^ 2048
+    let d := 2048 + 3
+    let j := 1 * d + 128
+      ∃ x < 2 ^ (4 * 1 - 3), ∃ (z : ℤ) (ε : ℝ),
+        let ell := 1 + 1 + 1 + x
+        let D := (ell - 1) * d - 128 - 1
+        let E := ell * d - 1
+        (16 : ℝ) ^ E * bbpPartialSum (N - D) =
+          (16 : ℝ) ^ (N + j) * Real.pi - z - (15 : ℝ) / (16 : ℝ) ^ 1 - ε ∧
+        |ε| ≤ ((16 : ℝ) ^ 1)⁻¹ * (2 : ℝ) ^ (-(2048 : ℝ) / 4) :=
+  joint_prefix_grid_shadow 2048 1 128 1 (by decide) (by decide) (by decide) h_bound
+    (by decide) (by decide) precision_bound 15 (by decide)
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.dyadic_correction_residual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.dyadic_correction_residual
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.dyadic_shifted_prefix_residual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.dyadic_shifted_prefix_residual
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.dyadic_shifted_prefix_residue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.dyadic_shifted_prefix_residue
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.dyadic_shifted_prefix_restored' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.dyadic_shifted_prefix_restored
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.joint_prefix_grid_shadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.joint_prefix_grid_shadow
+
+end JointPrefixGridAudit

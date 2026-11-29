@@ -22,6 +22,8 @@ public import PiDisjunctivity.BBP.ShiftedTailMoments
 public import PiDisjunctivity.BBP.MomentTaylorWeights
 public import PiDisjunctivity.BBP.MomentDyadicResidues
 public import PiDisjunctivity.BBP.MomentResidueGrid
+public import PiDisjunctivity.BBP.JointGridBounds
+public import PiDisjunctivity.BBP.JointPrefixGrid
 public import PiDisjunctivity.BBP.ShiftedTailExpansion
 public import PiDisjunctivity.BBP.ShiftedTailSigns
 public import PiDisjunctivity.BBP.ShiftedTailShadow
