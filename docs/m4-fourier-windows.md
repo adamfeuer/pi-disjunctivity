@@ -3285,3 +3285,25 @@ build and root audits pass; independent review is complete. Its positive-anchor
 status premise and odd-parity equality audit were clarified and rechecked. The finite
 suffix identity/assembly, opposite-sided prefix bracket and moving grid
 remain separate. No initialized-phase selection or V/M4 proof is supplied.
+
+
+The actual finite suffix and opposite-sided initialized-prefix bracket are
+now implemented in
+[ShiftedSuffix.lean](../PiDisjunctivity/BBP/ShiftedSuffix.lean), with a refined
+endpoint bound in
+[ShiftedTailShadow.lean](../PiDisjunctivity/BBP/ShiftedTailShadow.lean).
+For every s>=512 and original admissible h>=1,v, the actual B=floor(s/2)+1
+suffix is an integer plus0<eta<=2*2^(-s/8). The first endpoint's absolute
+error is at most2^(-s/4), the larger endpoint's at most2^(-s/3). These bounds
+retain odd s and do not claim the paper's sharper asymptotic rate.
+
+The older-prefix lift lies below the true phase by at least1/(8M), while
+the current frozen-prefix lift lies above it. The actual output S_(M+j)
+lies strictly between them. More precisely it is the older lift plus
+0<delta<2^(-s/3). Consequently an actual older-prefix fractional placement
+in(a,b-2^(-s/3)), with0<=a and b<=1, implies actual recurrence membership
+in(a,b) at index M+j+1. All shift constraints and the interior margin are
+retained. The placement premise is not proved; this is a conditional
+consumer, not an actual visit. Full build/root audits and independent review
+are complete; domain wording and an odd-boundary consumer were clarified and
+rechecked. Joint-grid permutation/initialized phase selection and V remain open.

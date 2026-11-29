@@ -7705,3 +7705,60 @@ Final Test SHA256bdc17fa09111a9d0a4f094eae1fb82e39b5efa36fa66cfc6c3fb496810a1170
 The additional fixture first triggered definitional normalization of large
 natural powers at literal indices. Preserving the actual theorem's index
 expressions repaired it; no recursion/trust option change. Test exit0.
+
+
+## Actual suffix and initialized prefix bracket — 2026-11-29 UTC
+
+Independent Sol/Medium `/root/actual_suffix_bracket_review` reviewed exact
+packet `/tmp/pi-m4-suffix-review/scope.txt`,
+SHA256a9004993da60e01e92af9ae059093c76b68c9b6e38d8b6ad52ef093ca865a116,
+baselinea417ef58137ee2f29edea40de4c476536e896f65. Scope: new ShiftedSuffix,
+refined private estimates/new public endpoint bound in ShiftedTailShadow,
+root import/Test append and routine blueprint/owner status hunks. No pending
+Taylor/Stirling packet, unrelated prompt edits or Frobenius work in scope.
+Original source4a421449343ddaa6f751f7e5444d21c2b664ad23defffcc762682c9aecc0649d;
+Shadowad286d341b850ce537816c3a317f2c803ee412c4ee10039fa0089e5ffa1d0488;
+root0c19289b40f522faad4a483cb01ed41b248a122a18edbe8b4d5d57b8c6e6e661;
+initialTest9b93096bc33602f55cda577950a76129a43a25be44312246d714e8ecc09b342c.
+Full pinned build7265jobs, Test exit0 and seven guarded standard3 axioms.
+Early root definition probes explicitly check two physical suffix terms and
+empty block; a one-coefficient endpoint consumer and target(0,1) conditional
+transfer audit retain the actual theorem hypotheses. Caller evidence only.
+
+No D. I1 total-definition/supported-identity domain clarification and I2
+concrete odd-s equality bracket consumer implemented, final Test exit0.
+Focused review passed. Q1 actual older-prefix placement remains open,
+blocking V/M4 but not this conditional component. Full initial return follows.
+
+> Verdict. The exact scoped change establishes the actual finite BBP suffix identity, its positive dyadic integer error, and the initialized prefix bracket under the original shift bounds for every s>=512, including odd s. The interval transfer uses the actual recurrence at N+j+1 and still requires older-prefix placement with the stated margin. It proves no target hit, joint-grid result, or V/M4 conclusion.
+>
+> Defects. None found.
+>
+> ShiftedSuffix.lean:16–89 removes one term from a convergent tail and telescopes over exactly N-1,...,N-B, excluding the anchor. The far tail is integer plus a positive error and the near tail is integer minus a positive error, so subtraction adds the errors.
+>
+> ShiftedTailShadow.lean:15–82,163–192 preserves the original private premise D<=s/2+2. With L=log_2(s+2), the polynomial exponent is bounded by s/4+s/9+2s/51+8<=5s/12, with slack5s/306-8>0. The endpoint exponents are at most2-s/3 and-s/3, respectively. The existing public statements are unchanged.
+>
+> ShiftedSuffix.lean:114–220 clears the older endpoint with exponent slack4v+2-2(s mod2)>=0, so the odd case is retained. Its positive error is at least1/(8N) and strictly exceeds the actual output tail, which is positive and bounded above by1/[64(N+j)^2]. The frozen lift has the opposite sign and uses bbpTail N, not the suffix's bbpTail(N-1). Thus the displacement is delta=epsilon_1-bbpTail(N+j), strictly between zero and the margin. Lines244–261 remove the integer lift without wraparound using the actual recurrence bridge.
+>
+> Nonblocking improvements. I1 — At ShiftedSuffix.lean:44–51, document that B<N is the supported endpoint-identity domain. The definition is total, so overlong blocks can repeat coefficient zero through natural subtraction, for example N=3,B=4. A docstring clarification is sufficient and does not require changing the API.
+>
+> I2 — Test.lean:2678–2691 already checks the general bracket type. An optional concrete root-level instantiation at s=513,h=1,v=0, using dyadic_shadow_h_one_admissible, would exercise the exact odd clearing boundary without supplied admissibility assumptions. This is an unrun regression suggestion, not a missing proof.
+>
+> Open questions. Q1 — The first unsupported implication remains supplying hentry at ShiftedSuffix.lean:247–250 for every target interval at cofinally many actual output indices. The next decisive result would supply that placement for the same admissible s,h,v, then explicitly consume shifted_prefix_interval_transfer. This is open M4 mathematics, not a blocker for accepting the scoped conditional result.
+>
+> Reviewed baselinea417ef58137ee2f29edea40de4c476536e896f65 and packet SHA256a9004993da60e01e92af9ae059093c76b68c9b6e38d8b6ad52ef093ca865a116, including the scoped documentation hunks. Read AGENTS.md, the replacement and disposition procedure, and both full guides. The guide SHA256 values were798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c for the Lean proof guide and c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b for the strategy/tooling guide. Independent checks were read-only source and diff inspection, hash verification, and the tracked Lean diff whitespace check. Build, root probes, and the seven guarded standard-axiom audits are caller receipts, not reviewer runs. Unrelated dirty work and the pending Taylor/Stirling packet were excluded.
+
+Focused return:
+
+> Focused follow-up complete. I1 and I2 are implemented. No new defects or acceptance blockers.
+>
+> I1. ShiftedSuffix.lean:44–48 documents the endpoint identity’s B<N domain and explains why the total definition can repeat coefficient zero outside it. The definition and proof are unchanged.
+>
+> I2. Test.lean:2747–2757 explicitly applies the full bracket theorem at s=513,h=1,v=0, where the clearing slack is zero. It proves admissibility via dyadic_shadow_h_one_admissible and retains both strict inequalities for the actual output. The original fixtures and guards are unchanged.
+>
+> Q1 remains open for M4. The new test exercises the bracket, not older-prefix placement or visitation.
+>
+> Both source hashes match the caller’s follow-up. I compared both revisions to the original packet under the same review guides and verified the tracked Lean diff whitespace check. The passing build and Test runs are caller receipts. No files were edited, and the Taylor/Stirling packet was excluded.
+
+Final source eac91378518d3908cfe483a9c62fd0807d0458b8b2ce27812fa7f57001511a67;
+Test55c96cbf14db6f4ffbfbc4c80de8dcffbfb34b53031476a495c426a79f1a0a8e.

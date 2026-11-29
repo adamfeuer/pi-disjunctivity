@@ -8636,3 +8636,39 @@ Latest verified01:53:11.365151Z91%, same account/prolite/window/credits.
 Additional25block96%:5used20unused; original100trial9used51unused.
 Reserveguard72%,ceiling71%. No reset/purchase/credit use. Continue with the
 exact finite suffix and actual older-prefix bracket consumer; V/M4 remain open.
+
+
+## 2026-11-29 — Actual suffix and initialized bracket kernel implementation
+
+[ShiftedSuffix.lean](../PiDisjunctivity/BBP/ShiftedSuffix.lean) proves the
+actual finite suffix identity, a positive dyadic modular suffix error, and
+an opposite-sided bracket of the actual output between integer lifts of the
+older and current frozen initialized prefixes. For s>=512 and every original
+permitted h>=1,v, the older-lift/output displacement is0<delta<2^(-s/3).
+The exact recurrence consumer at index2^s+j+1 retains actual older-prefix
+placement in(a,b-2^(-s/3)),0<=a,b<=1. That premise remains unproved.
+
+A refined logarithmic estimate log_2(s+2)<=s/51 and polynomial bound
+2^(5s/12) yield first/large endpoint absolute errors2^(-s/4),2^(-s/3).
+All prior public contracts remain unchanged; odd exponents and their exact
+clearing boundary are retained. The positive lower endpoint error>=1/(8M)
+strictly dominates the actual late output tail. No joint-grid permutation,
+canonical phase position, visit or V/M4 proof follows.
+
+Pinned full build7265jobs and Test exit0; seven new exact axiom guards
+standard3. Root probes check physical suffix coefficients, maximal supported
+block, empty block, one-coefficient identity, boundary target(0,1), and a
+concrete odd513,h1,v0 bracket without assumed admissibility. Independent
+review no D; I1 total-domain docstring and I2 concrete boundary consumer
+implemented and independently rechecked. Full scope and returns in the
+[review record](agy-reports/m4-continuation-review.md#actual-suffix-and-initialized-prefix-bracket--2026-11-29-utc).
+
+Astra5 actual_moment_taylor_bridge ran02:00:20Z91%–02:06:28Z90%, charging
+1account-wide point including parent work. It supplied frozen compiled
+Taylor/Stirling and all-order signed finite-residue weights, not a grid or
+phase-placement result. Parent production integration/independent review
+remain pending. Latest usable02:08:16.100747Z90%, same account/prolite/reset/
+credits31793.4978140000. Additional25block96%:6used19unused; original100trial
+10used50unused. Reserveguard72%,ceiling71%; no reset/purchase/credit use.
+Continue with the exact finite-weight joint-grid prerequisite and actual
+placement question. V/M4 incomplete.

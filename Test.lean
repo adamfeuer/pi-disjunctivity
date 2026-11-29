@@ -2651,3 +2651,137 @@ example : ∃ z : ℤ, (16 : ℝ) ^ (1 * (513 + 3) + (513 / 2 + 2)) *
 #print axioms PiDisjunctivity.BBPAsymptotics.shifted_dyadic_endpoint_shadow
 
 end ShiftedTailShadowAudit
+
+
+namespace ShiftedSuffixAudit
+open PiDisjunctivity PiDisjunctivity.BBPAsymptotics
+
+example (N B j : ℕ) (hB : B < N) :
+    bbpSuffixBlock N B j = (16 : ℝ) ^ (j + B + 1) * bbpTail (N - (B + 1)) -
+      (16 : ℝ) ^ (j + 1) * bbpTail (N - 1) :=
+  bbpSuffixBlock_eq_tail_difference N B j hB
+
+example (s h v : ℕ) (hs : 512 ≤ s) (hh : 1 ≤ h)
+    (hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊)
+    (hv : v ≤ s / 16) :
+    ∃ (z : ℤ) (η : ℝ), bbpSuffixBlock (2 ^ s) (s / 2 + 1) (h * (s + 3) + v) =
+      (z : ℝ) + η ∧ 0 < η ∧ η ≤ 2 * (2 : ℝ) ^ (-(s : ℝ) / 8) :=
+  dyadic_suffix_shadow s h v hs hh hsize hv
+
+example (s h v : ℕ) (hs : 512 ≤ s)
+    (hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊) :
+    1 / (8 * ((2 ^ s : ℕ) : ℝ)) ≤
+      (16 : ℝ) ^ (h * (s + 3) + v + (s / 2 + 2)) *
+        shiftedTailRemainder (4 * h + 2) (2 ^ s) (s / 2 + 2) :=
+  shifted_large_endpoint_lower s h v hs hsize
+
+example (s h v : ℕ) (hs : 512 ≤ s) (hh : 1 ≤ h)
+    (hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊) (hv : v ≤ s / 16) :
+    let N := 2 ^ s
+    let j := h * (s + 3) + v
+    let D := s / 2 + 2
+    let W := (16 : ℝ) ^ (N + j) * Real.pi
+    ∃ (z₁ z₂ : ℤ) (ε₁ ε₂ : ℝ),
+      (16 : ℝ) ^ (j + D) * bbpPartialSum (N - D) + z₁ = W - ε₁ ∧
+      (16 : ℝ) ^ j * bbpPartialSum N + z₂ = W + ε₂ ∧
+      1 / (8 * (N : ℝ)) ≤ ε₁ ∧ ε₁ ≤ (2 : ℝ) ^ (-(s : ℝ) / 3) ∧
+      0 < ε₂ ∧ ε₂ < (2 : ℝ) ^ (-(s : ℝ) / 4) ∧
+      (16 : ℝ) ^ (j + D) * bbpPartialSum (N - D) + z₁ < bbpPartialSum (N + j) ∧
+      bbpPartialSum (N + j) < (16 : ℝ) ^ j * bbpPartialSum N + z₂ :=
+  shifted_prefix_bracket s h v hs hh hsize hv
+
+example (s h v : ℕ) (hs : 512 ≤ s) (hh : 1 ≤ h)
+    (hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊) (hv : v ≤ s / 16) :
+    let N := 2 ^ s
+    let j := h * (s + 3) + v
+    let D := s / 2 + 2
+    ∃ (z : ℤ) (δ : ℝ), bbpPartialSum (N + j) =
+      (16 : ℝ) ^ (j + D) * bbpPartialSum (N - D) + z + δ ∧
+      0 < δ ∧ δ < (2 : ℝ) ^ (-(s : ℝ) / 3) :=
+  shifted_prefix_output_error s h v hs hh hsize hv
+
+example (s h v : ℕ) (hs : 512 ≤ s) (hh : 1 ≤ h)
+    (hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊) (hv : v ≤ s / 16)
+    (a b : ℝ) (ha : 0 ≤ a) (hb : b ≤ 1)
+    (hentry : Int.fract ((16 : ℝ) ^ (h * (s + 3) + v + (s / 2 + 2)) *
+      bbpPartialSum (2 ^ s - (s / 2 + 2))) ∈
+      Set.Ioo a (b - (2 : ℝ) ^ (-(s : ℝ) / 3))) :
+    bbpRecurrence (2 ^ s + (h * (s + 3) + v) + 1) ∈ Set.Ioo a b :=
+  shifted_prefix_interval_transfer s h v hs hh hsize hv a b ha hb hentry
+
+example (s h v : ℕ) (hs : 512 ≤ s)
+    (hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊)
+    (hv : v ≤ s / 16) :
+    |(16 : ℝ) ^ (h * (s + 3) + v + 1) * shiftedTailRemainder (4 * h) (2 ^ s) 1| ≤
+        (2 : ℝ) ^ (-(s : ℝ) / 4) ∧
+    |(16 : ℝ) ^ (h * (s + 3) + v + (s / 2 + 2)) *
+        shiftedTailRemainder (4 * h + 2) (2 ^ s) (s / 2 + 2)| ≤
+        (2 : ℝ) ^ (-(s : ℝ) / 3) :=
+  shifted_endpoint_absolute_bounds_refined s h v hs hsize hv
+
+-- The maximal legal suffix omits the anchor coefficient and coefficient zero.
+example : bbpSuffixBlock 3 2 1 = (16 : ℝ) ^ 2 * bbpCoeff 2 +
+    (16 : ℝ) ^ 3 * bbpCoeff 1 := by
+  norm_num [bbpSuffixBlock, Finset.sum_range_succ]
+
+example (N j : ℕ) : bbpSuffixBlock N 0 j = 0 := by simp [bbpSuffixBlock]
+
+-- A one-coefficient identity consumes the endpoint theorem rather than a vacuous sum.
+example (N j : ℕ) (hN : 2 ≤ N) :
+    (16 : ℝ) ^ (j + 1) * bbpCoeff (N - 1) =
+      (16 : ℝ) ^ (j + 2) * bbpTail (N - 2) -
+        (16 : ℝ) ^ (j + 1) * bbpTail (N - 1) := by
+  have h := bbpSuffixBlock_eq_tail_difference N 1 j (by omega)
+  simpa only [bbpSuffixBlock, Finset.sum_range_succ, Finset.range_zero,
+    Finset.sum_empty, zero_add, Nat.add_zero, Nat.zero_add, Nat.add_assoc] using h
+
+-- The actual entry placement is retained even when the target touches both endpoints.
+example (s h v : ℕ) (hs : 512 ≤ s) (hh : 1 ≤ h)
+    (hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊) (hv : v ≤ s / 16)
+    (hentry : Int.fract ((16 : ℝ) ^ (h * (s + 3) + v + (s / 2 + 2)) *
+      bbpPartialSum (2 ^ s - (s / 2 + 2))) ∈
+      Set.Ioo 0 (1 - (2 : ℝ) ^ (-(s : ℝ) / 3))) :
+    bbpRecurrence (2 ^ s + (h * (s + 3) + v) + 1) ∈ Set.Ioo (0 : ℝ) 1 :=
+  shifted_prefix_interval_transfer s h v hs hh hsize hv 0 1 (by norm_num) (by norm_num) hentry
+
+-- A concrete odd exponent consumes the bracket at its exact-clearing v=0 boundary.
+example : ∃ z₁ z₂ : ℤ,
+    (16 : ℝ) ^ (1 * (513 + 3) + 0 + (513 / 2 + 2)) *
+        bbpPartialSum (2 ^ 513 - (513 / 2 + 2)) + z₁ <
+      bbpPartialSum (2 ^ 513 + (1 * (513 + 3) + 0)) ∧
+    bbpPartialSum (2 ^ 513 + (1 * (513 + 3) + 0)) <
+      (16 : ℝ) ^ (1 * (513 + 3) + 0) * bbpPartialSum (2 ^ 513) + z₂ := by
+  obtain ⟨z₁,z₂,ε₁,ε₂,_,_,_,_,_,_,hl,hr⟩ :=
+    shifted_prefix_bracket 513 1 0 (by decide) (by decide)
+      (dyadic_shadow_h_one_admissible 513 (by decide)) (by decide)
+  exact ⟨z₁,z₂,hl,hr⟩
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.bbpSuffixBlock_eq_tail_difference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.bbpSuffixBlock_eq_tail_difference
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.dyadic_suffix_shadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.dyadic_suffix_shadow
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shifted_large_endpoint_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shifted_large_endpoint_lower
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shifted_prefix_bracket' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shifted_prefix_bracket
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shifted_prefix_output_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shifted_prefix_output_error
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shifted_prefix_interval_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shifted_prefix_interval_transfer
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shifted_endpoint_absolute_bounds_refined' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shifted_endpoint_absolute_bounds_refined
+
+end ShiftedSuffixAudit

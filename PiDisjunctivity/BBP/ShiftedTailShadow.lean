@@ -12,8 +12,8 @@ import Mathlib.Tactic
 /-! Shifted-tail integer cancellation and explicit endpoint errors at dyadic anchors. -/
 public section
 namespace PiDisjunctivity.BBPAsymptotics
-private theorem logb_le_s_div_32 (s : ℕ) (hs : 512 ≤ s) :
-    Real.logb 2 ((s : ℝ) + 2) ≤ (s : ℝ) / 32 := by
+private theorem logb_le_s_div_51 (s : ℕ) (hs : 512 ≤ s) :
+    Real.logb 2 ((s : ℝ) + 2) ≤ (s : ℝ) / 51 := by
   have hsR : (512 : ℝ) ≤ s := by exact_mod_cast hs
   have hlog2 : 0 < Real.log (2 : ℝ) := Real.log_pos (by norm_num)
   have hhalf : (1 / 2 : ℝ) ≤ Real.log 2 := by
@@ -54,15 +54,15 @@ private theorem admissible_product (s h : ℕ) (hs : 32 ≤ s)
 private theorem shifted_poly_bound (s h D K : ℕ) (hs : 512 ≤ s)
     (hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊)
     (hD : (D : ℝ) ≤ (s : ℝ) / 2 + 2) (hK : K ≤ 4 * h + 2) :
-    (8 * ((D : ℝ) + K + 2)) ^ K ≤ (2 : ℝ) ^ ((s : ℝ) / 2) := by
+    (8 * ((D : ℝ) + K + 2)) ^ K ≤ (2 : ℝ) ^ (5 * (s : ℝ) / 12) := by
   have hsR : (512 : ℝ) ≤ s := by exact_mod_cast hs
-  have hL8 : 8 ≤ Real.logb 2 ((s : ℝ) + 2) := by
+  have hL9 : 9 ≤ Real.logb 2 ((s : ℝ) + 2) := by
     apply (Real.le_logb_iff_rpow_le (by norm_num : (1 : ℝ) < 2) (by positivity)).mpr
     norm_num
     linarith
   have hp := admissible_product s h (by omega) hsize
-  have hh : (h : ℝ) * 128 ≤ s := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hL8) (Nat.cast_nonneg (α := ℝ) h)]
+  have hh : (h : ℝ) * 144 ≤ s := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hL9) (Nat.cast_nonneg (α := ℝ) h)]
   have hKR : (K : ℝ) ≤ 4 * h + 2 := by exact_mod_cast hK
   have harg : 8 * ((D : ℝ) + K + 2) ≤ 16 * ((s : ℝ) + 2) := by
     linarith
@@ -74,10 +74,10 @@ private theorem shifted_poly_bound (s h D K : ℕ) (hs : 512 ≤ s)
     rw [show (16 : ℝ) = 2 ^ (4 : ℕ) by norm_num, Real.logb_pow] at h
     norm_num at h
     exact h
-  have hlpow : Real.logb 2 ((8 * ((D : ℝ) + K + 2)) ^ K) ≤ (s : ℝ) / 2 := by
+  have hlpow : Real.logb 2 ((8 * ((D : ℝ) + K + 2)) ^ K) ≤ 5 * (s : ℝ) / 12 := by
     rw [Real.logb_pow]
     have h := mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg K)
-    have hl32 := logb_le_s_div_32 s hs
+    have hl51 := logb_le_s_div_51 s hs
     nlinarith [mul_le_mul_of_nonneg_right hKR (show 0 ≤ 4 + Real.logb 2 ((s : ℝ) + 2) by linarith)]
   exact (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ) < 2) (by positivity)).mp hlpow
 
@@ -100,21 +100,21 @@ private theorem shifted_dyadic_bound (s h D K E : ℕ) (hs : 512 ≤ s)
     (hD : (D : ℝ) ≤ (s : ℝ) / 2 + 2) (hK : K ≤ 4 * h + 2)
     (hhalf : 2 * D ≤ 2 ^ s) :
     |(16 : ℝ) ^ E * shiftedTailRemainder K (2 ^ s) D| ≤
-      (2 : ℝ) ^ (1 + 4 * (E : ℝ) - ((s : ℝ) + 3) * ((K : ℝ) + 1) + (s : ℝ) / 2) := by
+      (2 : ℝ) ^ (1 + 4 * (E : ℝ) - ((s : ℝ) + 3) * ((K : ℝ) + 1) + 5 * (s : ℝ) / 12) := by
   have hb := shiftedTail_remainder_scaled_bound K (2 ^ s) D E (by positivity) hhalf
   have hp := shifted_poly_bound s h D K hs hsize hD hK
   calc
     _ ≤ 2 * (16 : ℝ) ^ E * (8 * ((D : ℝ) + K + 2)) ^ K /
         (8 * ((2 ^ s : ℕ) : ℝ)) ^ (K + 1) := hb
-    _ ≤ 2 * (16 : ℝ) ^ E * (2 : ℝ) ^ ((s : ℝ) / 2) /
+    _ ≤ 2 * (16 : ℝ) ^ E * (2 : ℝ) ^ (5 * (s : ℝ) / 12) /
         (8 * ((2 ^ s : ℕ) : ℝ)) ^ (K + 1) := by
       exact div_le_div_of_nonneg_right
         (mul_le_mul_of_nonneg_left hp (by positivity)) (by positivity)
     _ = _ := by
-      rw [show 2 * (16 : ℝ) ^ E * (2 : ℝ) ^ ((s : ℝ) / 2) /
+      rw [show 2 * (16 : ℝ) ^ E * (2 : ℝ) ^ (5 * (s : ℝ) / 12) /
           (8 * ((2 ^ s : ℕ) : ℝ)) ^ (K + 1) =
           2 * ((16 : ℝ) ^ E / (8 * ((2 ^ s : ℕ) : ℝ)) ^ (K + 1)) *
-            (2 : ℝ) ^ ((s : ℝ) / 2) by ring]
+            (2 : ℝ) ^ (5 * (s : ℝ) / 12) by ring]
       rw [dyadic_amplification]
       conv_lhs => arg 1; arg 1; rw [← Real.rpow_one (2 : ℝ)]
       rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
@@ -136,6 +136,38 @@ theorem shifted_endpoint_absolute_bounds (s h v : ℕ) (hs : 512 ≤ s)
     |(16 : ℝ) ^ (h * (s + 3) + v + (s / 2 + 2)) *
         shiftedTailRemainder (4 * h + 2) (2 ^ s) (s / 2 + 2)| ≤
         (2 : ℝ) ^ (-(s : ℝ) / 4) := by
+  have hsR : (512 : ℝ) ≤ s := by exact_mod_cast hs
+  have hvN : v * 16 ≤ s := (Nat.le_div_iff_mul_le (by decide : 0 < 16)).mp hv
+  have hvR : (v : ℝ) * 16 ≤ s := by exact_mod_cast hvN
+  have hpow := linear_le_two_pow s (by omega)
+  have hfloorN : s / 2 * 2 ≤ s := Nat.div_mul_le_self s 2
+  have hfloorR : (s / 2 : ℕ) ≤ (s : ℝ) / 2 := by
+    have hc : (s / 2 : ℕ) * (2 : ℝ) ≤ s := by exact_mod_cast hfloorN
+    linarith
+  constructor
+  · have hb := shifted_dyadic_bound s h 1 (4 * h) (h * (s + 3) + v + 1) hs hsize
+      (by norm_num; linarith) (by omega) (by omega)
+    apply hb.trans
+    apply Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)
+    push_cast
+    nlinarith
+  · have hb := shifted_dyadic_bound s h (s / 2 + 2) (4 * h + 2)
+      (h * (s + 3) + v + (s / 2 + 2)) hs hsize
+      (by push_cast; linarith) (by omega) (by omega)
+    apply hb.trans
+    apply Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)
+    push_cast
+    nlinarith
+
+/-- Refined endpoint decay retains the original one-third exponent interior margin. -/
+theorem shifted_endpoint_absolute_bounds_refined (s h v : ℕ) (hs : 512 ≤ s)
+    (hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊)
+    (hv : v ≤ s / 16) :
+    |(16 : ℝ) ^ (h * (s + 3) + v + 1) * shiftedTailRemainder (4 * h) (2 ^ s) 1| ≤
+        (2 : ℝ) ^ (-(s : ℝ) / 4) ∧
+    |(16 : ℝ) ^ (h * (s + 3) + v + (s / 2 + 2)) *
+        shiftedTailRemainder (4 * h + 2) (2 ^ s) (s / 2 + 2)| ≤
+        (2 : ℝ) ^ (-(s : ℝ) / 3) := by
   have hsR : (512 : ℝ) ≤ s := by exact_mod_cast hs
   have hvN : v * 16 ≤ s := (Nat.le_div_iff_mul_le (by decide : 0 < 16)).mp hv
   have hvR : (v : ℝ) * 16 ≤ s := by exact_mod_cast hvN
