@@ -3234,6 +3234,13 @@ A next actual-arithmetic test must bound those paired numerator signs
 across unbounded anchors and admissible j, not infer output density from
 the uniform uncorrected grid. No such estimate has been proved.
 
+The shifted raw-moment prerequisite now has a Lean implementation in
+[ShiftedTailMoments.lean](../PiDisjunctivity/BBP/ShiftedTailMoments.lean):
+all signed integer shifts have the actual convergent geometric series,
+finite binomial formula and integral value; initial moments are0,1,16D-23.
+Build, root audits and independent review are complete. This does not
+formalize(SE), its remainder/sign bounds, the bracket or the moving grid.
+
 Immutable Astra/Medium packet `/tmp/pi-m4-suffix-moments.mhstAjiJ/`: report
 `f21c1392337816b574777c4704fbb56aa741d35c30bd9f1e771c9d82be8dbc1c`,
 checker `7abdd2140ef54f16c4081a1e3c12db42fbcfc1fb1d1351f378e9750d97309da8`,

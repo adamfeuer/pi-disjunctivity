@@ -18,6 +18,7 @@ public import PiDisjunctivity.BBP.Series
 public import PiDisjunctivity.BBP.Orbit
 public import PiDisjunctivity.BBP.Tail
 public import PiDisjunctivity.BBP.TailAsymptotics
+public import PiDisjunctivity.BBP.ShiftedTailMoments
 public import PiDisjunctivity.BBP.DyadicTailShadow
 public import PiDisjunctivity.BBP.RationalPrefix
 public import PiDisjunctivity.BBP.RationalEntry

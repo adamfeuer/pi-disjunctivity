@@ -8516,3 +8516,36 @@ a fresh independent Lean review is active and acceptance/publication remain
 pending for that exact separate code scope. This paper cycle publishes only
 its reviewed Markdown. The full suffix bracket/grid and pair-count theorem
 remain paper-level; no actual placement premise is discharged. V/M4 incomplete.
+
+
+## 2026-11-29 — Shifted raw-moment prerequisite kernel checked
+
+The [new module](../PiDisjunctivity/BBP/ShiftedTailMoments.lean) formalizes the
+surviving raw-moment ingredient of the actual suffix argument. For every
+k:Nat and D:Int, the exact actual four-pole geometric series converges,
+equals its finite binomial translation and has an integer value. The first
+moments are0,1,16D-23. A public existing-moment HasSum interface supports
+the translation. No shifted-tail remainder, signed bracket, moving grid,
+pair-count upper estimate or actual visitation is claimed formalized.
+
+Pinned full lake build7257jobs and lake env lean Test.lean exit0; early root
+probes explicitly instantiate the new theorem and expanded raw source form,
+including D=-1 giving-39 and odd order giving1. All eight new exact axiom
+guards retain propext,Classical.choice,Quot.sound only. No pin/dependency
+change, sorry/admit/custom axiom or native evaluation bypass. Compilation
+repairs were local rewriting, finite-sum unfolding and function eta-expansion;
+no mathematical hypothesis was introduced or weakened.
+
+Fresh independent review found no D or blocking Q. I1 odd-order expanded
+audit applied, Test rerun and focused review passed. Full code scope/receipt/
+returns in the [review record](agy-reports/m4-continuation-review.md#shifted-raw-moments-kernel-implementation--2026-11-29-utc).
+Blueprint and owner distinguish this checked prerequisite from paper-level
+suffix estimates. V/M4 remain incomplete.
+
+One fresh Astra/Medium actual_pair_bound_astra started01:13UTC,20–30minute
+checkpoint on the first missing actual fixed-order pair upper inequality;
+it must not add a new hierarchy instead of attempting an estimate. Fresh
+baseline01:13:54.310762Z93%,same original account/prolite/window/credits.
+Additional25block96%:3used22unused; original100trial:7used53unused.
+Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue research
+within authorization after publishing this reviewed prerequisite.

@@ -215,6 +215,11 @@ private theorem summable_numeratorTerm (k a : ℕ) : Summable (numeratorTerm k a
   simp only [numeratorTerm, bbpMomentNumerator, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
   ring
 
+/-- The actual raw numerator moments are sums of their defining geometric terms. -/
+theorem hasSum_numeratorMomentShift (k a : ℕ) :
+    HasSum (numeratorTerm k a) (numeratorMomentShift k a) :=
+  (summable_numeratorTerm k a).hasSum
+
 private theorem actual_moment_convolution (k : ℕ) :
     4 * numeratorMomentShift k 0 - 4 * numeratorMomentShift k 1 +
       2 * numeratorMomentShift k 3 - numeratorMomentShift k 4 = (9 : ℝ) ^ k - (10 : ℝ) ^ k := by

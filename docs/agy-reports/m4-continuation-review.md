@@ -7505,3 +7505,51 @@ Focused return:
 > The new count comparison is valid on the same output and lag windows. Distance to the integers is1-Lipschitz, and the uniform error is eventually at most1/N for each fixed order. Thus the true-phase count at width1/N is at most C_r(N), which is at most the true-phase count at width3/N. The compact Cauchy–Schwarz count also has the stated order because d<1.
 >
 > No new defects, improvements, or questions. Q1 remains open. The comparison does not supply an actual upper bound or independent samples. It does not block this paper checkpoint, and V/M4 remain open. No checker, build, or probe was run.
+
+
+## Shifted raw moments: kernel implementation — 2026-11-29 UTC
+
+Fresh independent Sol/Medium `/root/shifted_moments_lean_review` assessed
+baseline3e7ce317bc7c20fc1b3529bcfe9453d8d8dc5f78 and the four-file code
+patch in
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-shifted-moment-review-2klrz_9q/code.patch`,
+hash c04270a306a4310b4f80e72f95c09b8fc5b8e9159f32ed5efe1d7d208d0b4f58.
+Its manifest records root export, TailAsymptotics helper, new ShiftedTailMoments
+and Test hashes. Both full adversarial guides were read, with unchanged
+hashes from the preceding reviews. No unrelated staged/user changes in scope.
+
+Caller evidence: pinned Lean4.37.0-rc1; full lake build7257jobs exit0;
+lake env lean Test.lean exit0 including all eight new exact standard-axiom
+guards; root probe verifies all-integer shifts, raw expanded HasSum and
+D=-1 coefficient -39. The only permitted dependencies printed were
+propext,Classical.choice,Quot.sound. No new dependency/pin or trust shortcut.
+Early compiler failures were controlled rewriting/finite-sum/eta-expansion
+repairs, not missing mathematics; all final probes passed.
+
+No D. I1 odd-order expanded source audit implemented, Test rerun exit0,
+and independently rechecked in the single focused follow-up. No blocking Q.
+The downstream shifted-tail finite expansion, explicit remainder/sign and
+grid bounds remain paper-level, and actual placement remains open. This
+prerequisite is accepted; V/M4 are not. Full returned review follows.
+
+> **Verdict:** The four-file patch proves the intended shifted raw-moment prerequisite for every natural order k and every signed integer D, with no additional mathematical hypotheses. It does not prove the finite shifted-tail expansion, its remainder estimate, the signed bracket, the grid, or universal visitation.
+>
+> ShiftedTailMoments.lean:16–22 uses8r+(9,12,13,14)=8(r+1)+(1,4,5,6), the actual weights4,-2,-1,-1, and the factor16^(-r-1). The power is(8D-u)^k, with D cast directly from Z. The pointwise binomial identity therefore contributes(-1)^i on the unshifted moment of order i. The HasSum proof combines only finitely many existing summable series, and the integrality witness is the corresponding finite sum in Z. Independently, the weighted constant, linear, and quadratic pole sums give raw moments0,-1,-23. Translation gives0,1,16D-23, including-39 at D=-1.
+>
+> **Defects:** None.
+>
+> **Nonblocking improvements:** **I1** — Test.lean:2412–2423 checks the expanded four-pole HasSum at order two. An unconditional reversal of the power base is invisible in this particular fixture because the order is even. Add an expanded first-order fixture or generalize the expanded HasSum audit over k to make the direct source-form check sensitive to odd-order sign. This is optional current-scope hardening, not a correctness gap in the already-reviewed binomial proof. Proposed check is unrun.
+>
+> **Open questions or missing evidence:** None that block this prerequisite. The first downstream step not established by this patch is the finite expansion of the actual bbpTail(M-D) with an explicit remainder, corresponding to(SE) in docs/m4-fourier-windows.md:3128–3136.
+>
+> **Coverage and limits:** Read AGENTS.md, the replacement and disposition procedure, and both adversarial guides in full, with guide hashes matching the request. Verified the exact patch hash, all four manifest file hashes, and scoped comparison with baseline3e7ce317. Inspected the root export, the existing raw-moment dependencies, both toolchain pins, and the eight guarded axiom audits. Build, audit, and root-probe success are caller receipts. I performed no builds, probes, edits, Git mutations, or service calls.
+
+Focused follow-up, including the new blueprint row and owner status paragraph:
+
+> **I1 resolved.** Test.lean:2425–2437 consumes the exported first-order HasSum theorem and checks its summand against the explicit four-pole expression. Reversing the power base changes the first-order numerator from15 to-15, so this fixture catches the sign error that the even-order fixture cannot.
+>
+> The new blueprint row and Fourier paragraph accurately record the convergent, integral shifted moments and their binomial formula for every natural order and signed integer shift. They do not claim the shifted-tail expansion, remainder estimate, bracket, grid, or universal visitation. The review status can now be marked complete.
+>
+> **Defects:** None. **New improvements:** None. **Open questions:** None blocking this prerequisite.
+>
+> Verified the new Test.lean hash and the three unchanged Lean source hashes. Applied the same two adversarial guides. Build and test results are caller receipts and were not rerun.

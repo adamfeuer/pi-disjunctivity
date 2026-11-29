@@ -2380,3 +2380,92 @@ example
   simpa only [zero_add] using hvisit
 
 end DyadicComparisonAudit
+
+
+namespace ShiftedTailMomentsAudit
+open PiDisjunctivity.BBPAsymptotics
+
+-- The exported finite translation retains signed shifts and the actual raw moments.
+example : ∀ (k : ℕ) (D : ℤ), shiftedNumeratorMoment k D =
+    ∑ i ∈ Finset.range (k + 1), (Nat.choose k i : ℝ) *
+      (8 * (D : ℝ)) ^ (k - i) * (-1 : ℝ) ^ i * numeratorMomentShift i 0 :=
+  @shiftedNumeratorMoment_eq_binomial
+
+example : ∀ (k : ℕ) (D : ℤ), ∃ z : ℤ, shiftedNumeratorMoment k D = (z : ℝ) :=
+  @shiftedNumeratorMoment_integer
+
+example : ∀ (k : ℕ) (D : ℤ),
+    HasSum (shiftedNumeratorTerm k D) (shiftedNumeratorMoment k D) :=
+  @hasSum_shiftedNumeratorMoment
+
+-- This boundary consumes summability rather than simplifying a constant series away.
+example (D : ℤ) : HasSum (shiftedNumeratorTerm 0 D) (0 : ℝ) := by
+  simpa only [shiftedNumeratorMoment_zero] using hasSum_shiftedNumeratorMoment 0 D
+
+-- Negative shifts and the offset-dependent second coefficient exercise the new contract.
+example : HasSum (shiftedNumeratorTerm 2 (-1)) (-39 : ℝ) := by
+  have h := hasSum_shiftedNumeratorMoment 2 (-1)
+  rw [shiftedNumeratorMoment_two] at h
+  norm_num at h
+  exact h
+
+example (D : ℤ) : HasSum
+    (fun r : ℕ => (4 * (8 * (D : ℝ) - (8 * (r : ℝ) + 9)) ^ 2 -
+      2 * (8 * (D : ℝ) - (8 * (r : ℝ) + 12)) ^ 2 -
+      (8 * (D : ℝ) - (8 * (r : ℝ) + 13)) ^ 2 -
+      (8 * (D : ℝ) - (8 * (r : ℝ) + 14)) ^ 2) / (16 : ℝ) ^ (r + 1))
+    (16 * (D : ℝ) - 23) := by
+  have h := hasSum_shiftedNumeratorMoment 2 D
+  rw [shiftedNumeratorMoment_two] at h
+  convert h using 1
+  funext r
+  simp only [shiftedNumeratorTerm, bbpMomentNumerator, Nat.cast_add,
+    Nat.cast_mul, Nat.cast_ofNat]
+
+-- Odd order makes reversal of the translated power base visible in the source-form audit.
+example (D : ℤ) : HasSum
+    (fun r : ℕ => (4 * (8 * (D : ℝ) - (8 * (r : ℝ) + 9)) -
+      2 * (8 * (D : ℝ) - (8 * (r : ℝ) + 12)) -
+      (8 * (D : ℝ) - (8 * (r : ℝ) + 13)) -
+      (8 * (D : ℝ) - (8 * (r : ℝ) + 14))) / (16 : ℝ) ^ (r + 1))
+    (1 : ℝ) := by
+  have h := hasSum_shiftedNumeratorMoment 1 D
+  rw [shiftedNumeratorMoment_one] at h
+  convert h using 1
+  funext r
+  simp only [shiftedNumeratorTerm, bbpMomentNumerator, Nat.cast_add,
+    Nat.cast_mul, Nat.cast_ofNat, pow_one]
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.hasSum_numeratorMomentShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.hasSum_numeratorMomentShift
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorTerm_binomial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorTerm_binomial
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_eq_binomial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_eq_binomial
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_integer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_integer
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.hasSum_shiftedNumeratorMoment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.hasSum_shiftedNumeratorMoment
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_zero
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_one
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_two
+
+end ShiftedTailMomentsAudit

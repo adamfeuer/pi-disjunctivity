@@ -2,6 +2,25 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Second block checkpoint — 2026-11-29, 01:14 UTC
+
+Shifted raw-moment prerequisite is kernel checked and independently reviewed:
+all k:Nat,D:Int have the actual convergent four-pole geometric series, finite
+binomial formula and integral value, with moments0,1,16D-23. Root export,
+expanded source-form and negative-shift audits pass. The odd-order fixture
+was added/rechecked from review I1. No defects or blocking questions.
+Pinned full build7257jobs and Test exit0, standard three axioms only;
+no pin/dependency/trust changes. Full shifted-tail expansion/remainder,
+signed suffix/grid and pair-count bounds remain paper-level. V/M4 incomplete.
+
+Sole fresh Astra/Medium actual_pair_bound_astra started01:13UTC on one
+actual fixed-order near-return upper inequality,20–30minute checkpoint.
+Its fresh interval baseline01:13:54.310762Z is93%,same original account/
+prolite/reset2026-12-05T21:34:44Z,credits31793.4978140000 unchanged.
+Additional25block baseline96%:3used22unused; original60trial100%:7used53unused.
+Reserveguard72%,ceiling71%; preserve the original baselines across chats.
+No reset/purchase/credit spending. Continue after this reviewed internal result.
+
 ## Second block checkpoint — 2026-11-29, 01:09 UTC
 
 Reviewed signed rational near-return tests quantify a necessary consequence
