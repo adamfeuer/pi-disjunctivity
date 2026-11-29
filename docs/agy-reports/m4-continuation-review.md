@@ -8949,3 +8949,53 @@ I verified the focused patch hash122d5c4e1ff8a3d816028e78de8214bc4aa7223c156d346
 Whole cycle: no defects; one summary clarification implemented/rechecked;
 actual initialized joint-placement question retained. No actual hit, new
 kernel theorem or V/M4 acceptance. Review agreement is not a proof certificate.
+
+
+## Sourced mixed interval and all-anchor17 denominator — 2026-11-29 UTC
+
+Fresh GPT-6.2 Sol/Medium reviewer `/root/sourced_phase_mixed_review` completed
+separate read-only mixed/source review under the replacement procedure.
+Both full guides at hashes798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c
+andc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+Baseline7f3e9c8dfa75fc09e90c1da192b931940f14f8ee, exactfourfilepatch
+58b876616f07b81ce573be030bed116b0fcb031497f88288dc81488816d4fa17,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-subexponential-phase-integration-i9ekm2y0/`.
+Task-owned scope only. Caller full-read/reconstruction and unchanged replay
+exit0/empty stderr/identical; docs94/whitespace pass. Source/fixture hashes,
+visual pages and evidence limits in owner. No Lean change or newbuild.
+
+Full return, typography normalized only:
+
+Verdict: No blocking defect found in the four-file paper patch. The fixed-base source estimate supports uniform interval hitting for the stated reduced17-conductor range. The exact17-part of the initialized denominator is also established at every anchor. Neither result supplies the signed complementary placement needed for V or M4.
+
+Defects
+
+None found.
+
+Nonblocking improvements
+
+I1 — Make the next residue test concrete (docs/m4-shared-residuals.md:1833). At the first-pole anchor i=(17^ν−1)/8 withν≥2, the next digit should give k_i≡208mod289. The top summand contributes4. The next stratum contributes17 times the T=16 residue12, since its cutoff is floor((17^ν+5)/17^(ν−1))=17 and i is even. Lower strata vanish. This is an unrun hand derivation, not evidence of placement. A later exact check can compare that congruence with the rational prefix on feasible first-pole anchors, then use the residue to reject bounded model numerators on individual scales. It cannot by itself reject the model on all scales.
+
+Open questions
+
+Q1 — Actual cofinal signed placement remains open (docs/m4-shared-residuals.md:1823–1833). The missing object is a cofinal family of actual anchors withi→∞, all shifts allowed, conductor in range, and a witness to the strict terminal inequality with both z≡qk_i modE_i and3∤z. The smallest useful next test is to compute the nearest admissiblez in that fixed congruence class for a specified actual anchor and compare the exact integer residual to E_iD₁/4. This would test the full signed condition at that anchor, not prove cofinality. Q1 blocks V/M4, not acceptance of this paper checkpoint.
+
+Independent review coverage
+
+Visually read the supplied images of printedpp1904–05,1907,1919–20. Corollary2.12 uses the notation and hypotheses inherited from(2.2) and Proposition2.7, with its own wider length bound. Herep=17,g=16,τ=2,G=1,andA=1. After the two differences,E′=17^γ>L eventually, soγ>16, the coefficient is a unit, and the length is exactlyL. Absorbing the offset into that coefficient, including by modular inversion at offset zero, keeps the base fixed at16.
+
+Reconstructed the finite-interval inequality with boundary cost B(K−1)/L at each differencing step. The two3-adic gains killq, while the17-adic conductor loses at most17^(v₁₇(m)+2)K² for each fixed nonzero frequency. The large-conductor bound is therefore uniform over the offset, lags and input phases. The baseline polynomial result covers the remaining reduced conductors, retaining3∤a.
+
+Recomputed the16 top-stratum residues by hand. The row bounds and parity argument also apply atν=0,whereP=1. The exact formula supports the explicit superpolynomial anchor family and shows why the full conductor at exponential-size anchors can lie outside the proved range. Checked the fixed-lift terminal rearrangement and the i+j+1 recurrence index against RationalEntry.lean. The prescribed-unit countermodel matches one digit of the actual lift, not the actual lift. The nested metric bound is valid for deterministic anchor sets in the changed-period model and says nothing about the fixed periodπ.
+
+ReviewedAGENTS.md,the replacement and disposition procedure,and both guides in full. Verified the two guide hashes,the source PDF and image hashes,the four-file patch hash58b876616f07b81ce573be030bed116b0fcb031497f88288dc81488816d4fa17,and baseline7f3e9c8dfa75fc09e90c1da192b931940f14f8ee. Read the frozen report,checker and receipt. Independently confirmed the saved caller replay matches the frozen receipt byte for byte and that saved stderr is empty. The exit status and executed fixture counts are caller evidence. I ran no checker,build,Lean probe,or digit census. This was a source-contract and application review,not an audit of the full published proof or a Lean verification of the new mathematics.
+
+Caller dispositions: I1 deferred to a separate bounded higher-stratum
+investigation, not added as an accepted new lemma or run as a π-hit census
+in this checkpoint. The current source bound and exact denominator require
+no second-digit premise; the review explicitly marks it nonblocking and
+unrun. Q1 retained open; no cofinal signed estimate or V/M4 acceptance.
+No substantive repair was needed, hence no focused code/math recheck.
+Whole cycle: no defects, one reasoned deferred follow-up, one open actual
+placement question. Source-contract/application review is not full source
+proof audit, kernel verification or a measured reviewer-quality gain.

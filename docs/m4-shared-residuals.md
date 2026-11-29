@@ -1773,3 +1773,91 @@ Counts:57 annihilations,165 zero histograms,6 nonzero boundary cases,
 3 incoming poles,72 signed coordinate tests,452 exponential boundary shifts.
 These finite fixtures do not prove the asymptotic result or test an actual
 π hit. Separate independent review and focused recheck completed; no Lean change.
+
+
+## A uniform mixed-modulus interval estimate and the exact 17-part of the initialized denominator
+
+Paper mathematics at baseline 7f3e9c8dfa75fc09e90c1da192b931940f14f8ee. Let L=3^n, q=3L and n→∞. Fix ε>0. For all integers a,k and 17-powers E≥1 with 3∤a and log E≤(log L)^(3/2−ε), the average of any fixed continuous circle function on
+
+    16^j(a/q+k/E) mod 1,       0≤j<L,
+
+converges uniformly in a,k,E to its circle integral. The range extends every fixed polynomial bound when 0<ε<1/2. Only the reduced denominator of k/E needs to satisfy the bound. Every fixed open interval of positive length is therefore hit at a permitted shift for all sufficiently large scales.
+
+### Assessed source contract
+
+Kerr, Mérai and Shparlinski, *On digits of Mersenne numbers*, Rev. Mat. Iberoam. 38 (2022), 1901–1925. [Publisher PDF](https://ems.press/content/serial-article-files/39096), DOI 10.4171/RMI/1316. Personally inspected pp. 1904–05, 1907, 1919–20. Corollary 2.12 and its referenced notation specialize as follows. Fix p=17, g=16, A=1, ord_p(g)=2 and G=v_p(g²−1)=1. For γ>16 an integer, integer z prime to 17, integers K₀≥0 and 1≤N≤17^γ, write ρ=log N/log(17^γ). The absolute sum of exp(2πi z16^r/17^γ) for K₀<r≤K₀+N is bounded by a constant times N^(1−cρ²)log N+17^8 N^(1−c), with fixed c>0. The exponent constant depends on A, the implied constant may depend on p,A. This is the finite unweighted interval corollary. Inspected PDF SHA-256 2b21d7f63e84123f6556aa54430c263038c6fa654c2750804594ccd57593762f. This extraction does not audit the full source proof or produce a Lean theorem.
+
+### Mixed sums
+
+Reduce k/E to k₀/F in lowest terms, taking F=1 if k=0. For F≤L² use the reviewed polynomial theorem (C=2) in the baseline's “Polynomial 17-primary uncertainty in an initialized primitive shadow.” Its hypothesis 3∤a remains essential. Otherwise F>L². Fix a nonzero Fourier frequency m∈ℤ. Put B=3^ceil((n+1)/2) and K=floor(log L), eventually K≥2. Then BK/L→0. For t=0,1,2 let U_t be the product of t factors 16^(Bu)−1 with 1≤u<K, with U_0=1. Let D_t be the supremum over these lags and b≥0 integral of the modulus of the mean for j=0,…,L−1 of
+
+    exp(2πi m (a/q+k₀/F) 16^(j+b) U_t).
+
+The whole-interval translate inequality is D_t≤B(K−1)/L+sqrt(1/K+D_(t+1)) for t<2. Indeed averaging over shifts Bv, 0≤v<K, costs at most the average of 2Bv/L. Cauchy–Schwarz in j and expansion of the translated square give K diagonal terms. Each off-diagonal is a derivative with positive lag B|v−w|, offset b+B min(v,w), up to conjugation. All derivative means still have length L.
+
+For h=Bu, elementary lifting of the exponent gives v₃(16^h−1)=1+v₃(h). Thus q|U₂. Since B is odd and prime to 17, v₁₇(16^h−1)=0 for u odd, and =1+v₁₇(u) for u even, by lifting 16²=1+15·17. Therefore 17^v₁₇(U₂)≤17² K². Set d=gcd(F,|mk₀U₂|), E′=F/d. We have
+
+    L < L²/(17^(v₁₇(m)+2) K²) < E′ ≤ F
+
+eventually, uniformly in every lag and input for this fixed m. In particular E′=17^γ with γ>16 eventually. The 3-part of the phase is now integral. Set z≡(mk₀U₂/d)16^(b−1) mod E′, using the modular inverse of 16 when b=0. Then z is a unit and the remaining exponents equal z16^(j+1)/E′ modulo integers. Apply the source with K₀=0, N=L, A=1, g=16. The stride B affects the coefficient only. All constants are uniform. Writing X=log L gives
+
+    D₂ ≪ X exp(−c X³/(log F)²) + 17^8 exp(−c X)
+       ≤ X exp(−c X^(2ε)) + 17^8 exp(−c X) → 0.
+
+This bound uses E′≤F and natural logarithms. The two translate inequalities imply D₀→0. Uniform approximation by trigonometric polynomials proves the continuous-function assertion, and a nonnegative bump with positive integral supported inside a requested interval proves the hit. These are pointwise-in-test-function limits with uniformity over phases, including k of high 17-valuation. No uniformity in arbitrary Fourier frequencies is assumed.
+
+### Exact source denominator on every anchor
+
+Let S_i=Σ_(j=0)^i 16^(i−j) A(j) for A(j)=Σ_(r=1,4,5,6) c_r/(8j+r), where (c₁,c₄,c₅,c₆)=(4,−2,−1,−1). Thus S₀=47/15 and the next row is always included. If D_i is the reduced positive denominator of S_i, its full 17-primary part is exactly
+
+    E_i = 17^v₁₇(D_i) = P,     P=17^floor(log₁₇(8i+6)).
+
+To prove it, write P=17^ν and T=floor((8i+6)/P), so 1≤T≤16. All denominators have 17-valuation at most ν. Work modulo 17 in rationals with denominator a 17-unit. In P S_i all terms whose denominator has valuation less than ν vanish. The others have denominator tP with 1≤t≤T, t mod 8=r in {1,4,5,6}, and j=(tP−r)/8. This is exactly the row range 0≤j≤i since the next row starts at 8i+9. Because P≡1 mod 16, j≡(t−r)/8 mod 2. Hence (−1)^i P S_i mod 17 is the sum of (−1)^((t−r)/8) c_r/t over those t. Its 16 successive partial values in order T=1,…,16 are
+
+    4, 4, 4, 12, 5, 2, 2, 2, 11, 11, 11, 14, 1, 12, 12, 12.
+
+No top-stratum cancellation occurs. This proves the exact denominator and gives the actual canonical numerator modulo 17 when ν≥1. In particular E_i≤8i+6<17E_i. Thus the consumer's log-conductor hypothesis covers all anchors with log(8i+6)≤(log L)^(3/2−ε), and its exact full-component condition differs from this sufficient condition by less than log 17 in the logarithm. For example, choose E the least 17-power at least exp((log L)^(5/4)), and i=(E−1)/8. This actual family has E_i=E, grows faster than every power of L, and satisfies the bound for ε=1/8 eventually. At i on the order of L²16^L the actual full conductor has log E_i on the order of L.
+
+### Signed placement and remaining obstruction
+
+Take S_i=N/(E_i d₀) in lowest terms, k d₀≡N mod E_i and C_i=S_i−k/E_i, using k=0 for E_i=1. This elides the full 17-component at the anchor. Every other prime component and every forward kick remain. With M=16^L and J_i=Σ_(h=1)^L 16^(−h)A(i+h), the sufficient source condition at cofinally many scales and anchors i→∞, with all L shifts permitted and E_i in the proved range, is
+
+    |q(C_i+J_i)−a|<1/(4M),       a∈ℤ, 3∤a.
+
+Indeed S_i+J_i=S_(i+L)/M. For reduced S_(i+L)=P₁/D₁ its fixed-lift terminal test is |qE_i P₁−zMD₁|<E_i D₁/4, z≡qk mod E_i and 3∤z. Here z=E_i a+qk. If the test holds, the distance on the circle of 16^(i+j)π from the model at 0≤j<L is bounded by (1/(4q)+t_(i+L))16^j/M, where t_n=16^nπ−S_n→0. Subtract t_(i+j) to recover the initialized prefix and use the model hit in a smaller interval with positive margin. The resulting index is bbpRecurrence(i+j+1) for orbit exponent i+j. This works for every open subinterval of [0,1] and every late threshold if the cofinal signed hypothesis is supplied. The checked local interface is PiDisjunctivity.bbpRecurrence_hitsOpenIntervals_late_iff_pi in PiDisjunctivity/BBP/RationalEntry.lean. Neither it nor the source inequality supplies that signed premise. The first unsupported implication for V is actual cofinal complementary placement.
+
+The metric calibration extends directly. In the changed-period model x_i=16^iα−t_(i+L)/M with uniform α modulo one, the relaxed event is |qE x_i−z|<E/(4M) for some 3∤z. The event is nested along powers of 17 by multiplication. At the largest allowed E it has measure E/(3M) for large L, since qE x_i modulo 3 is uniform and the two admissible neighborhoods are disjoint. A deterministic collection of N_L anchors with log(max(1,N_L))=o(L) therefore has summable success bounds along L=3^n, even allowing adaptive lifts and conductors in this range. This concerns almost every changed period.
+
+At exponential conductors the known countermodel even survives the actual first-pole numerator modulo 17. Choose E the least 17-power ≥16^L and i=(E−1)/8, where the actual canonical numerator is 4 modulo 17. Choose 1≤c≤34 with c≡4q mod 17 and 3∤c (one of two consecutive representatives works). Solve aE≡c mod q and k=(c−aE)/q. Then 3∤a, k≡4 mod 17, and the model at every permitted shift is positive and at most 34/(16q)<1/8 eventually. This construction prescribes one canonical digit only. More generally the baseline counterfamily at E≈16^(ηL), 0<η≤1, disproves uniform equidistribution by concentrating η+o(1) mass near 0. Neither family determines the specific initialized phase.
+
+A discriminating next test at first-pole anchors is to bound the least absolute integer representative of qk_i modulo E_i compatible with 3∤a in qk_i+aE_i. The actual k_i modulo 17^s can be computed from just the tP terms whose denominator valuation is at least ν−s+1, with P here equal to 17^(ν−s+1) for that truncation. Can the higher strata rule out the bounded-numerator exponential countermodel for this actual family? This tests a necessary feature of that particular obstruction. Even its exclusion would leave the signed complement condition open.
+
+No Lean files or production records were changed. The companion checker tests exact derivatives, the offset conversion, the residue table, initialized denominators and a prescribed-tag counterfamily. Its fixtures do not certify the asymptotic estimate, the literature theorem, the signed condition, or V.
+
+### Caller reconstruction and primary-source evidence
+
+Frozen `/tmp/pi-subexp17-QSAmK2/`: report8060182fdb75e52027538511602b96090d1df990d586cf3a57996d23d25c43f6;
+checkercf07e325f3a70d0e85f31a4194b5428d01f057284d92c1e64fe1e761fee062d9;
+receiptb715c3811d97c883f8cbcdb59951037bbaccd5d23542d4366573dc94e3a19bb5;
+SHA256SUMS08d5e13bc69c55f856c8cb3ea302d08231e4f3aeca692196345796b4ab66b928.
+Parent read the entire report/checker, reconstructed the effective-conductor
+split, two-difference bridge, fixed source hypotheses/offset conversion,
+exact all-anchor top-stratum table, actual conductor window, fixed terminal
+congruence, metric calibration and prescribed-unit countermodel. Unchanged
+replay exit0/empty stderr/identical receipt in
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-subexponential-phase-integration-i9ekm2y0/`.
+Finite counts:641 initialized denominator/residue anchors,486 derivative
+fixtures at three times each,64 prescribed-unit countermodels. These do not
+verify the source theorem, asymptotic estimate or cofinal actual placement.
+
+Parent visually inspected printed1904–05,1907,1919–20 of the publisherPDF.
+PDFSHA2b21d7f63e84123f6556aa54430c263038c6fa654c2750804594ccd57593762f;
+1905image44e1dab5134cea3660d60ea3844d5b529ceb2f41bc4496eb7c7a88a0cc7f4af7;
+1919image0a0b0133257deb08803c0897650702274e95a36a592e6d7711b50a3a273fe29c;
+1920imagef4e8074871e26600711ea4608cc6d43eeafb5952e6c7563fab454b7c353d55e6;
+1904image8c9aa1d994a31f96b695712cbd7b5f9ccc3a2ae6a74bd0ccdb1384473e301145;
+1907imagec37e46043b7228c72480ce81709ee4e22a6fa4344c0cb23620b47216b157e285.
+Cor2.12 is an unweighted interval estimate at fixedg16, not prime-weighted
+Theorem1.1 or a mixed-modulus theorem without the stated bridge. Source
+contract/application audit only; full proof not audited or ported to Lean.
+Separate independent paper/source review completed. No new Lean declaration or V/M4 acceptance.

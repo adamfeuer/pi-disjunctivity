@@ -1610,3 +1610,15 @@ Adaptive polynomial17 elision still fails generically for each fixed sequence
 of deterministic subexponential-size anchor sets, independent of the changed
 period. Exponential17 phases can spoil covering, so no extension to full
 primary factors at H=L²16^L follows. V/M4 remain incomplete; no Lean change.
+
+
+The [mixed-modulus interval extension](m4-shared-residuals.md#a-uniform-mixed-modulus-interval-estimate-and-the-exact-17-part-of-the-initialized-denominator)
+passed independent paper/source review. A fixed two-difference bridge applies
+Kerr–Mérai–Shparlinski Cor2.12 to reduced17 conductors with
+logE≤(logL)^(3/2−ε). All source parameters and unit/interval hypotheses remain.
+The actual full17 denominator is exactly the greatest17-power≤8i+6 at EVERY
+anchor. This covers explicit superpolynomial source clocks but not exponential
+H=L²16^L clocks. A model matching the actual first-pole unit can still avoid
+the target at exponential conductor. Actual signed placement of the retained
+complement, other primes and all forward kicks remains open. V/M4 remain
+incomplete; no source proof audit, Lean port or actual π-word occurrence.

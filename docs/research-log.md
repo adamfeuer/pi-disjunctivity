@@ -9156,3 +9156,23 @@ empty stderr, identical; hashes/counts/finite limits in owner. Latest08:24:46Z
 74%,22additionalpointsused3unused, original26used34unused, sameaccount/reset/
 credits; guard72/ceiling71. Next source test remains the actual joint integer
 residual with fixed-lift congruence or an explicit union-lift argument.
+
+
+### 2026-11-29 — Sourced mixed interval and exact17 denominator
+
+[Owner](m4-shared-residuals.md#a-uniform-mixed-modulus-interval-estimate-and-the-exact-17-part-of-the-initialized-denominator).
+Paper packet passed independent paper/source review. Effective-conductor splitting and
+two finite differences apply the primary unweighted interval bound with
+fixed17/base16, unit coefficient, γ>16 and lengthL≤E′; no moving base or
+prime-weighted substitution. Source pages1904–05,1907,1919–20 visually/contract
+checked, not full-proof audited/Leanported. Exact top-stratum residues prove
+the full17 denominator formula at all initialized anchors. The longer source
+window remains subexponential inL and doesn't supply a complementary primitive
+hit; exponential clocks really have larger full17 parts, and a model retaining
+the first-pole unit still avoids. Parent full packet read/reconstruction and
+unchanged replay exit0/empty stderr/identical; hashes/counts/limits in owner.
+No actualπdigitcensus, newLean change or V/M4acceptance. Next discriminating
+question is higher-stratum control of actual balancedqk_i moduloE_i; even
+excluding that particular bounded-numerator model would not proveV. Fresh
+08:34:44Z73%,23additionalpointsused2unused, original27used33unused, sameaccount/
+reset/credits; guard72/ceiling71. No additional scope authorization inferred.

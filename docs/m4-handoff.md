@@ -2,6 +2,45 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Reviewed sourced phase checkpoint — 2026-11-29, 08:39 UTC
+
+Mixed-modulus interval/source result passed separate Sol/Medium review.
+Baseline7f3e9c8dfa75fc09e90c1da192b931940f14f8ee, exactfourfilepatch
+58b876616f07b81ce573be030bed116b0fcb031497f88288dc81488816d4fa17,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-subexponential-phase-integration-i9ekm2y0/`.
+Reviewer sourced_phase_mixed_review read both full guides, complete frozen
+packet and visually checked applicable primary pages. No defects; I1 proposed
+second17digit208mod289 is explicitly unrun and deferred to a separate
+higher-stratum cycle, not assumed by accepted math. Q1 actual cofinal signed
+complementary placement remains open. Full return/dispositions in review.
+No substantive repair required; no focused recheck. No Lean change.
+
+Two fixed finite differences apply Kerr–Mérai–Shparlinski Cor2.12 withunit
+coefficient, γ>16,N=L≤E′, fixed17/base16/A1. Uniformmodelcovering allows
+log(reducedE)≤(logL)^(3/2−ε), beyondanyfixedpolynomialwhenε<1/2. Actual
+full17 denominator is EXACTLY greatest17power≤8i+6 at EVERYanchor, from the
+nonzero16-entry top-stratum table. Explicit superpolynomial clocks qualify;
+H=L²16^L full17conductors really lie beyondrange. An exponentialmodelwith
+correctfirst-poleunit4mod17 stillavoids, butisnottheactualfullsourcephase.
+Otherprimes/allforwardkicks andsignedprimitiveplacementremain. V/M4incomplete.
+
+Frozen `/tmp/pi-subexp17-QSAmK2/`, hashes/counts/limits in owner. Parent
+full-read/reconstruction, unchanged exact replay exit0/empty stderr/identical.
+SourcePDFSHA2b21d7f63e84123f6556aa54430c263038c6fa654c2750804594ccd57593762f,
+visual1904–05,1907,1919–20, local `/tmp/pi-m4-kms-source-20261129/`.
+Contract/application audit only, not full sourceproofaudit/Leanport. Docs94/
+whitespacepass. Noactualdigitcensus orπwordhit. Nextauthor maytestthe proposed
+second/higherpole strata andbalancedqk_i moduloE_i, retainingactualsourceclock,
+canonicalnumeratorandcofinalcondition; excludingonecountermodelisnotV.
+
+Fresh08:38:36.598309Z73%, sameaccountcee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z, nonstale/schema1/exit0, credits31793.4978140000 unchanged.
+Additional25baseline96% at2026-11-28T23:45:37.194261Z:23used2unused;
+original60baseline100% at2026-11-28T21:35:38.146768Z:27used33unused.
+Guard72%, ceiling71%. Author/reviewer completed atthischeckpoint; continue
+withinremainingallowance, preserveunrelatedprompt/config/pendingFrobenius.
+Publicationfollowsrequiredchecks; verifyvolatileHEAD/remote beforeresuming.
+
 ## Reviewed polynomial phase checkpoint — 2026-11-29, 08:29 UTC
 
 The polynomial prime-power phase paper extension passed separate Sol/Medium
