@@ -7319,3 +7319,48 @@ Focused final return:
 > **I1 is nearly resolved.** The revision states how the edited history starts, bounds the full span L=end-b, and names the global envelope. To make the envelope divisibility explicit, also require m-1<=b<end<=M, or take b immediately before the group’s first candidate and end at its last candidate. The selected construction already satisfies those bounds, so this does not change the result.
 >
 > No new defects, improvements, or open questions. Q1 remains open and does not block the slot-selection result. I inspected the production diff read-only under both previously read guides and ran no replay or build.
+
+
+## Actual rarity and Gaussian phase freedom — 2026-11-29 UTC
+
+Discovery worker `/root/actual_loss_rigidity_astra`, Astra/Medium, delivered
+immutable `/tmp/pi-m4-actual-loss-rigidity.10lavGFF/`; owner records all three
+packet hashes. Independent fresh Sol/Medium reviewer `/root/actual_rarity_phase_review`
+assessed baseline daf0e6f92e85f35a846b9505ad195311eaeb2bbb and exact append
+`production.patch`, hash
+f97efdd50085563941b6135609d6e0b03c5fa8c3bb9f0e7aeac300dc24537280,
+to [actual rarity and finite phase freedom](../m4-crt-phase.md#actual-large-nearest-losses-are-rare-but-do-not-select-a-real-phase).
+Both full adversarial guides were read; hashes remain the same as the
+preceding two reviews. Parent replay553 assertions exited0, byte-identical.
+Docs94 and diff checks passed. No Lean change; small fixtures do not
+instantiate asymptotic dyadic transfer or independently evaluate quadrature.
+
+Whole cycle no D. I1 implemented: the owner now proves rarity using only
+ambient lcm/Chebyshev with absolute C_0, removing need for the sharper
+PNT-dependent actual denominator asymptotic. Prime supply in the separate
+steering construction still uses fixed-progression PNT. I2 exact signed
+shadow identity, fixed-target endpoint margins and uniformity over chosen
+admissible j, and single-prime lower ratio clarified. Both rechecked.
+Q1 actual-scale polynomial-height joint steering is unresolved and becomes
+the next bounded test; it does not block this checkpoint. Full returns follow.
+
+> **Verdict.** No blocking defect. The append establishes O_epsilon(1) heavy actual first-nearest losses per dyadic shell and two possible outcomes for a single edited finite window. The edit preserves the reduced denominators, centered errors and protected losses as claimed. Neither result selects the actual phase or advances V to acceptance.
+>
+> **Defects.** None. The interval-lcm divisibility follows level by level from the binomial valuation. The overlap is nonzero because the later fresh prime survives in its nearest error and cannot divide an earlier error denominator. The quiet band contains just the first pole through the window, and Euler’s criterion gives the stated principal coefficient in both residue classes. Outside P, each shift of x_n is divisible by the full corresponding prime power of D_n. At primes in P, the forbidden classes remove exactly those primes from the new gcd. The CRT interval count pays for every forbidden-class selection and still has a main term dominating its error. Finally, the homogeneous edit cancels out of both signed comparisons. The index is2N+j+1, and the recurrence comparison uses only admissible j.
+>
+> **Nonblocking improvements.**
+>
+> - **I1 — docs/m4-crt-phase.md:1168–1179.** Clarify that the displayed coefficient12 uses the existing PNT-dependent denominator asymptotic, but rarity itself does not need PNT. The same Chebyshev bound gives log Q_b<=log lcm(1,...,8b+6)=O(X). Replace12 by an absolute constant and choose k*epsilon above it. This is a paper check and does not change the result.
+> - **I2 — docs/m4-crt-phase.md:1231–1259.** State the exact perturbed shadow identity from the report and quantify the hit for each fixed0<=a<b<=1, uniformly over the chosen admissible j=j(N) once N is large enough. A middle-third predictor arc leaves a fixed margin even when a=0 or b=1. For the single-prime variant, say the main/error ratio is at least of order log N, since the proof only bounds the forbidden-list size above. These clarifications require no new computation.
+>
+> **Open questions.**
+>
+> - **Q1 — docs/m4-crt-phase.md:1268–1272.** Actual-scale, polynomial-height steering remains unproved and does not block this checkpoint. The smallest next test is a lower bound for the joint count with abs(a)<=C*P/N^2, the same forbidden residues, and the actual multiplier16^N mod P landing in the admissible avoiding set. A positive count would strengthen the comparison obstruction. A negative result would not supply an actual hit.
+>
+> I matched the supplied hashes and inspected the exact append at daf0e6f92e85f35a846b9505ad195311eaeb2bbb, both full adversarial guides, the replacement/disposition procedure, the packet, and the relevant Gaussian and Lean interfaces. I did not run the checker, builds or probes. The553-assertion replay and other passing checks are caller receipts. The checker uses true S_(2N) with the signed bound, not independent quadrature, and its s=5,J=2 fixtures do not instantiate the admissible transfer or any asymptotic claim.
+
+Single focused follow-up:
+
+> I1 and I2 are resolved. The rarity proof now uses only the elementary ambient-lcm bound and Chebyshev’s estimate. The phase argument states the exact signed shadow identity for admissible shifts, gives a uniform fixed-target margin including endpoints, and correctly bounds the single-prime sieve ratio from below.
+>
+> No new defects, improvements, or questions. Q1 remains open and nonblocking for this checkpoint. Read-only recheck of the revised paragraphs only.

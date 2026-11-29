@@ -1138,3 +1138,159 @@ prove the asymptotics. Independent review completed without defects. I1
 common-history/span/envelope hypotheses clarified; the focused recheck
 requested explicit m-1<=b<end<=M, now stated and checked by the parent.
 Q1 actual same-error mass remains open. No Lean change; V/M4 open.
+
+
+## Actual large nearest losses are rare, but do not select a real phase
+
+At every actual fresh slot p=8n+1, consider the first hypothetical nearest
+erasure, with Q_n=pD_n, x_n=round(Q_n*S_n/p), centered e_n=p*x_n-Q_n*S_n,
+eta_n=e_n/Q_n and G_n=gcd(x_n,D_n). No edit is executed on this actual
+history. For every fixed epsilon>0, at most O_epsilon(1) slots n in[X,2X]
+have log G_n>=epsilon*n. Consequently at most O_epsilon(log X) such slots
+occur up to X. These bounds permit infinitely many exceptions; they do not
+assert pointwise log G_n=o(n) or control consecutive losses of an edited path.
+
+Here is the strengthened paper proof. On(b,end] in[X-1,2X], L=end-b,
+replace the earlier product by F=lcm_(b<t<=end)den(A(t)), and set
+E=lcm(Q_b,F). The same odd-denominator reversal gives Q_i dividing E and
+E dividing Q_i*F. For two fresh slots, the nonzero integer
+F*E*(eta_j-16^(j-i)*eta_i) is divisible by gcd(G_i,G_j) and has absolute
+value less than(8end+1)*16^L*F^2. F need not be odd.
+
+Let v=8end+6 and h=8L+6. Every raw forcing denominator belongs to the
+integer interval[v-h+1,v], so F divides its lcm. That interval lcm divides
+binom(v,h)*lcm(1,...,h): at a prime ell, counts of multiples at each level
+ell^j<=h are at least floor(h/ell^j); for levels above h through the
+maximal interval valuation there is a multiple at every level. Hence
+
+    log F<=h*log(e*v/h)+O(h).
+
+This uses the elementary binomial estimate and the Chebyshev lcm bound.
+The elementary ambient-lcm bound Q_b dividing lcm(1,...,8b+6) gives
+log E<=C_0*X+log F for an absolute constant C_0. This uses only the
+Chebyshev bound, not the sharper PNT-dependent evaluated-denominator
+asymptotic. If k slots were heavy, packing would imply
+
+    k*epsilon*X <=C_0*X+log F
+      +binom(k,2)*(log(8end+1)+L*log16+2*log F).
+
+Choose fixed k with k*epsilon>C_0, then choose fixed delta>0 small enough
+and L<=delta*X. The additional coefficient is O_k(delta*log(e/delta))
+and contradicts that strict inequality for large X. Cover the shell by
+O(1/delta) intervals. No prime-count estimate is needed for rarity itself;
+the fixed-progression PNT supplies many actual good slots if desired.
+
+### Nearly complete numerator data still admit different finite windows
+
+This tests the proposed use of rare loss in the Gaussian placement consumer.
+Take N=2^s large, J=(s+1)^2 and end=2N+J, covering all admissible later
+shifts in the checked dyadic transfer. Fix r and epsilon with r*epsilon<1,
+and protect any r actual fresh slots N<n_i<=end having log G_(n_i)<epsilon*n_i.
+There are enough such slots by rarity and the fixed-progression PNT.
+
+The quiet band of primes q=1mod4 with4N+2J+3<q<8N has logarithmic mass
+2N+o(N). Each has exactly one original pole by N and none through end:
+the next possible allowed multiple is4q>8end+6. Every Q_n for N<=n<=end
+contains q exactly once. Its actual principal part is
+q*S_N=4*16^N mod q, for both q=1mod8 and q=5mod8, by the supplemental
+law for2 and the single pole's coefficient. All subsequent principal parts
+propagate homogeneously over this quiet window.
+
+Remove band primes dividing any protected G_(n_i), costing at most
+r*epsilon*(2N+J) logarithmic mass. Select any k=ceil((log N)^2) of the
+remaining primes and let P be their product. Then log P=O(log^3 N).
+One forcing edit at N, by a/P, gives
+
+    S'_n=S_n+16^(n-N)*a/P, N<=n<=end.
+
+History through N-1 and all later forcing remain actual. Choose the unique
+integer lift of each a mod P with the actual entry floor. This gives only
+abs(a/P)<1, not the actual O(N^-2) forcing scale. At each q dividing P,
+exclude its one class killing the q-principal part. This preserves every
+Q'_n=Q_n in the window and, outside P, every full prime-power principal
+component. In particular full numerators agree modulo Q_n/P.
+
+At every fresh slot N<n<=end, p>8N and P divides D_n, so
+
+    D'_n=D_n, e'_n=e_n, eta'_n=eta_n,
+    x'_n=x_n+(D_n/P)*16^(n-N)*a.
+
+At each moving q, also exclude every class that would make any x'_n zero
+mod q. There are u_q<=1+#fresh slots=O(N/log N) distinct forbidden classes
+including the denominator constraint. Since v_q(D_n)=1, the coefficients
+are units. Every remaining lift therefore satisfies simultaneously
+
+    G'_n=G_n/gcd(G_n,P) at EVERY fresh slot in the window,
+    G'_(n_i)=G_(n_i) at EVERY protected slot,
+    0<=log G_n-log G'_n<=O(log^3 N) uniformly.
+
+These slots are alternative first edits from the common perturbed history,
+not a path of sequential nearest edits. Nearly all numerator information
+and the entire centered-error profile agree, not only the denominator size.
+
+Use the [reviewed Gaussian predictor](m4-fourier-windows.md#growing-gaussian-order-gives-a-one-sided-forward-predictor)
+F_N=16^N*(S_N+R_N(N))-R_N(2N). The predictor for this comparison is
+F'_N=F_N+16^N*a/P. Its signed error relative to S'_(2N), after any
+shift0<=j<=J, is identical to the original error, with bound B_j=o(1)
+uniformly. Future forcing is unchanged, so the same admissible dyadic
+shadow error also applies at the true later recurrence indices. Explicitly,
+for admissible j,
+
+    S'_(2N+j)=16^j*S'_(2N)+z_j-zeta_j, z_j integral,
+    0<zeta_j<dyadicShadowError(s+1).
+
+The homogeneous edit cancels from this identity.
+
+Any prescribed arc of width w=c0*16^-J for fixed c0>0 can contain
+fract(F'_N). To see this, y=16^N*a mod P permutes residue classes and
+preserves each forbidden-list size. Shrink to a non-wrapping subarc if
+needed. Inclusion-exclusion/CRT count y in the resulting interval as
+
+    w*P*product_(q|P)(1-u_q/q) + error,
+    abs(error)<=2*product_(q|P)(1+u_q).
+
+The main/error ratio without the2 is at least w*(c*log N)^k and tends
+to infinity, since k=ceil((log N)^2) and J=O(log^2 N). Excluding a=0
+still leaves many lifts. Place the base predictor in
+(1/5,1/5+16^-J/100). All its shifted fractional parts through J then
+lie in(1/5,21/100), since16/5=3+1/5. The signed Gaussian error and the
+admissible shadow error tend to zero, giving comparison avoidance of
+(1/3,2/3) at EVERY admissible recurrence index2N+j+1. No claim is made
+for actual recurrence phases at arbitrary nonadmissible j. Alternatively
+for each fixed target0<=a<b<=1, place one specified admissible shifted
+predictor inside the middle third of(a,b). The two errors vanish uniformly
+for j<=J, so the comparison hits(a,b) at2N+j+1 for all sufficiently large
+N, uniformly over the chosen admissible j=j(N). The fixed middle margin
+also covers a=0 and b=1.
+
+These are different edited histories, not competing actual trajectories.
+They do not preserve exactA at N, polynomial forcing height in the full-window
+construction, or an infinite common avoiding history across anchors. For
+just one j with fixed target width, the same sieve works with a single
+moving prime: its main/error ratio is at least of order log N. That edit has
+polynomial height but may still have order-one amplitude. Rational finite
+edits preserve unrestricted radix-orbit density and are no counterexample
+to V. The all-window statement only diagnoses the proposed finite consumer.
+
+Under a hypothetical actual permanent hole with interior cut tau and gap
+delta, the actual shifted predictor must stay at circle distance at least
+delta-B_j-dyadicShadowError(s+1) from tau at admissible j. Rarity of G does
+not contradict that exclusion or supply a sign towards tau. The actual branch
+still corresponds to a=0. Next bounded test: impose an actual-scale
+abs(a/P)<=C/N^2 and polynomial forcing height while treating the whole
+sparse admissible set. The present one-dimensional sieve does not control
+both that small interval in a and its multiplied real-phase condition.
+Any resulting rigidity would still need a positive actual-placement argument.
+
+Immutable Astra/Medium packet `/tmp/pi-m4-actual-loss-rigidity.10lavGFF/`:
+report `d45a9ee5350f43a8dcd92302cb677602c78b96a44b91a061ee12ec7c1e7bf703`,
+checker `e9bcb8abc1ac2cfdbc7b228ec69968d736c95b11a6495217e96749a7ea3878eb`,
+receipt `91469e4a07a97b2dc744ce4b27b7317974a3c90c41ca740254fdca4d05d6ce60`.
+Parent replay553 exact assertions byte-identical: three interval-lcm spans
+and two single-edit fixtures at N32,J2, ten fresh slots each. The checker
+uses true S_(2N) plus the signed Gaussian bound, not independent evaluation
+of the quadrature. Its small parameters do not instantiate the asymptotic
+admissible transfer, prime supply or rarity theorem. Independent review
+completed without defects. I1 elementary rarity proof and I2 exact transfer/
+fixed-target uniformity clarifications applied and rechecked; Q1 actual-scale
+polynomial-height steering remains open. No Lean change; V/M4 remain open.

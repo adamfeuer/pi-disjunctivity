@@ -8353,3 +8353,46 @@ account-wide usage baseline is00:06:44.539154Z,96%,same original account/
 window/credits31793.4978140000. Original trial100%/4charged/56unused retained;
 additional25-point block96%/0measuredcharged/25unused at that snapshot.
 Do not attribute all concurrent debit precisely to one model or reset the budget.
+
+
+## 2026-11-29 — Actual rare losses and finite Gaussian phase freedom
+
+The Astra checkpoint delivered an actual arithmetic strengthening:
+[at most O_epsilon(1) actual first-nearest losses](m4-crt-phase.md#actual-large-nearest-losses-are-rare-but-do-not-select-a-real-phase)
+per dyadic shell exceed epsilon*n in logarithmic size. The interval-lcm
+packing proof, simplified in review, uses only Chebyshev and ambient
+denominators. It permits infinitely many exceptional slots and says nothing
+about sequential losses of an edited path. No actual hole is assumed.
+
+The combined consumer still fails to select an actual real phase. One finite
+edit with log P=O(log^3 N) preserves every Q,e,eta and full numerators modulo
+Q/P throughout the dyadic window. It retains fixed marked low G exactly and
+only decreases the others by at most O(log^3 N). Yet it can miss(1/3,2/3)
+at every admissible selected time, or hit a fixed target at one chosen time.
+The signed Gaussian and shadow errors retain their actual bounds and n+1
+offset. These distinct comparisons lose exact forcing at one index, use
+quasipolynomial height and allow amplitude up to1; they are not infinite
+avoiders. A single-j variant has polynomial height but not small amplitude.
+
+Parent replay553 exact assertions matched; fixtures use true S_(2N) and do
+not independently evaluate quadrature or instantiate asymptotic admissibility.
+Independent review: no D; I1 elementary rarity proof and I2 transfer/target
+uniformity/ratio clarifications applied and rechecked. Q1 actual-scale plus
+polynomial-height steering remains open. Full evidence/dispositions in the
+[review record](agy-reports/m4-continuation-review.md#actual-rarity-and-gaussian-phase-freedom--2026-11-29-utc).
+No Lean/dependency change; V/M4 remain incomplete.
+
+Astra/Medium discovery interval00:06:44.539154Z–00:15:22.051219Z changed
+account-wide meter96% to95%,same original account/plan/window/credits.
+Charge1point to this overlapping interval including supervisor work, not a
+pure per-model charge. Post-review00:22:07.822793Z remains95%.
+Additional25-point block baseline96%:1charged/24unused. Original trial
+baseline100%:5charged/55unused. No credit spend/reset/purchase.
+
+Next changed test: move the forcing edit from M/2 to L=M-H, H=O(log^2 M),
+near the later dyadic anchor M. Count the joint actual-scale interval
+abs(a/P)<=C/M^2 and target multiplier16^H with quiet-prime CRT exclusions;
+check whether quasipolynomial steering persists. Then distinguish polynomial
+height via the full sparse admissible set, without claiming a generic
+measure bound controls the actual phase. Fresh Sol/Medium worker
+forcing_scale_window_discovery owns that scratch investigation.

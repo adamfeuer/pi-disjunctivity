@@ -2,6 +2,33 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Second block checkpoint — 2026-11-29, 00:22 UTC
+
+The Astra discovery checkpoint is independently reviewed. Actual first-nearest
+losses exceeding epsilon*n logarithmically occur only O_epsilon(1) times per
+dyadic shell; the simplified proof uses ambient lcm/Chebyshev, not PNT.
+It permits infinitely many exceptions. Combined finite comparisons retain
+all Q/e/eta and nearly all numerator components while changing the Gaussian
+selected window; exactA, polynomial height and forcing-scale size were not
+all retained. This is no actual hit or infinite avoiding model. Parent553
+checks matched; no defects; I1 elementary rarity and I2 signed transfer/
+fixed-target uniformity applied/rechecked. Q1 actual-scale polynomial-height
+joint steering remains open. No Lean changes; V/M4 remain incomplete.
+
+Astra/Medium overlap00:06:44Z96%–00:15:22Z95% charges1 account-wide point
+including supervisor work. Fresh00:22:07.822793Z remains95%, same original
+account/prolite/reset2026-12-05T21:34:44Z,credits31793.4978140000 unchanged.
+Additional25-point block baseline96%:1charged/24unused. Original60-point
+trial baseline100%:5charged/55unused. New-research reserve guard72%; ceiling
+boundary71%. No reset, purchase or spending-credit use. Keep these baselines.
+
+One fresh Sol/Medium worker forcing_scale_window_discovery tests a late edit
+near the later dyadic anchor, enforcing O(M^-2) magnitude while steering the
+whole sparse admissible set. Its proof/fixtures are pending; do not accept
+progress messages as results. Then compare quasipolynomial height with a
+properly quantified generic polynomial-height steering claim. Continue within
+the authorized block; a generic measure bound would not decide actual phases.
+
 ## Second Sol checkpoint — 2026-11-29, 00:07 UTC
 
 Reviewed nearest-loss packing now controls alternative next slots: shared
