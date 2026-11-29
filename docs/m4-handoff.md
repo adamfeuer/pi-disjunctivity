@@ -2,6 +2,29 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Second block checkpoint — 2026-11-29, 00:34 UTC
+
+The forcing-scale result is independently reviewed. Near-anchor one-edit
+comparisons preserve positive O(M^-2) size and state/nearest data, steering
+the full sparse window with log-height upper bound O(s^2/log s). A generic
+all-phase lower bound matches order, not an actual BBP height lower bound.
+Bounded integer changes on the natural raw poles are stable instead. The
+actual aligned suffix is integer plus positive o(1), while an adjacent
+actual single term has quarter resonance; block cancellation remains open.
+Parent1072 checks matched, no defects; I1 height guarantee and I2 termwise
+scope clarified/rechecked. Optional primitive witness construction declined
+as unnecessary. No Lean change; V/M4 incomplete. Full evidence in review/log.
+
+Sole active worker actual_suffix_aggregate_astra started00:34UTC, one allowed
+Astra/Medium20–30minute checkpoint. It tests actual adjacent suffix aggregation
+and any joint older-prefix consumer, preserving initialization. Do not accept
+progress messages. Its separate fresh interval baseline00:34:25.073628Z is95%,
+same account/prolite/reset2026-12-05T21:34:44Z,credits31793.4978140000.
+Additional25-point block from96%:1charged/24unused. Original60-point trial
+from100%:5charged/55unused. Prior Astra-overlap already charged1point
+including supervisor; no pure model accounting. Reserve guard72%,ceiling71%.
+No reset/purchase/credit spend. Continue within the authorized block.
+
 ## Second block checkpoint — 2026-11-29, 00:22 UTC
 
 The Astra discovery checkpoint is independently reviewed. Actual first-nearest

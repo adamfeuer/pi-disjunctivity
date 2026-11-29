@@ -7364,3 +7364,50 @@ Single focused follow-up:
 > I1 and I2 are resolved. The rarity proof now uses only the elementary ambient-lcm bound and Chebyshev’s estimate. The phase argument states the exact signed shadow identity for admissible shifts, gives a uniform fixed-target margin including endpoints, and correctly bounds the single-prime sieve ratio from below.
 >
 > No new defects, improvements, or questions. Q1 remains open and nonblocking for this checkpoint. Read-only recheck of the revised paragraphs only.
+
+
+## Forcing-scale steering and raw-pole boundary — 2026-11-29 UTC
+
+Fresh independent Sol/Medium reviewer `/root/forcing_scale_raw_review` assessed
+baseline0b9548eb02d55fc311de49ea063651faa49a3729, immutable packet
+`/tmp/pi-m4-forcing-scale.HnXLAXqN/` hashes recorded in the owner, and exact
+production append `production.patch`, hash
+42df0a6189ed0d74af874e94beaaf2ef7029da7f8a2fae0cbf0f053308bdea68,
+to [forcing-scale steering and raw poles](../m4-fourier-windows.md#forcing-sized-steering-has-a-height-cost-and-a-raw-pole-boundary).
+Both full adversarial guides read, unchanged hashes as preceding reviews.
+Parent replay1072 assertions exit0, byte-identical; diff check passed.
+Process38tests/docs94 baseline pass, no Lean changes. Large modular fixtures
+compute no huge prefix; small fixtures are not asymptotic admissible transfers
+and do not independently evaluate Gaussian quadrature.
+
+No D. I1 upper-bound wording implemented/rechecked. Its alternative a=0modq
+exclusion to force a deliberately large-denominator witness was declined as
+unnecessary: the result needs an upper height bound and makes no actual-phase
+polynomial-height impossibility claim. Reconsider only if that separate lower
+witness claim is needed. I2 termwise-resonance qualifier implemented/rechecked.
+Q1 actual adjacent aggregate plus older-prefix consumer remains unresolved;
+next worker investigates it. Full returned review and focused follow-up follow.
+
+> Verdict: The scoped paper argument supports forcing-sized finite-window steering, a matching-order generic height obstruction, and the aligned raw-pole estimates. It does not place the actual prefix or establish V/M4.
+>
+> **Defects:** None in the scoped mathematical claims.
+>
+> **Nonblocking improvements**
+>
+> - **I1 — Height wording, docs/m4-fourier-windows.md:3022–23.** Replace loses polynomial height with does not guarantee polynomial height. The argument bounds the height from above, and an unspecified surviving numerator can share factors with P. The generic lower bound cannot fill this gap for the actual phase. To obtain a deliberately superpolynomial witness instead, exclude a=0 mod q for each selected q. This adds one forbidden class per prime without changing the count’s asymptotics. Since the original forcing denominator is coprime to P, the reduced edited denominator then contains P. This is an untested paper repair, not a required change to the core result.
+> - **I2 — Resonance scope, docs/m4-fourier-windows.md:3095.** Say blanket termwise nearby-suffix smallness. A single positive quarter resonance rules out uniform single-term negligibility, not cancellation in a block. The following sentence already preserves that distinction.
+>
+> **Open questions**
+>
+> - **Q1 — Actual aggregate and prefix, docs/m4-fourier-windows.md:3098–3104.** Sum the explicit dyadic numerators over a specified adjacent block modulo2^max(w), retaining the old-prefix term and the signed residual. This can test whether the quarter persists in that block, but even persistence does not place the initialized phase. The moving-site limiting affine map is conjugate to x->16x and cannot supply that placement on its own. Open for V/M4, nonblocking for this checkpoint.
+>
+> I independently checked the exact append and packet hashes against baseline0b9548eb02d55fc311de49ea063651faa49a3729, read both full adversarial guides and the repository’s replacement-review and disposition rules, and reconstructed the quiet-band and fresh-at-L arguments, the signed CRT preimage count, the Gaussian/shadow transfer at recurrence index M+j+1, the digit-cylinder bound, and the modular and dyadic residue identities. I inspected the checker and receipt but did not run them. The caller’s1,072 assertions cover finite diagnostics only. The small edits are not asymptotically admissible fixtures, the large fixtures evaluate no BBP prefix, and neither independently checks quadrature or the PNT input.
+
+Single focused follow-up:
+
+> Focused follow-up complete on the two supplied replacement sentences.
+>
+> - **I1 resolved.** The revised text states a height upper bound without claiming a polynomial-height guarantee or a superpolynomial lower bound for an actual-phase witness. No new residue exclusion is needed.
+> - **I2 resolved.** Termwise limits the quarter-resonance conclusion to single-term negligibility and leaves block cancellation open.
+>
+> No new defects, improvements, or questions. Q1 remains open for V/M4 and nonblocking for this checkpoint. I reviewed only the supplied replacement text and ran no commands or checks.

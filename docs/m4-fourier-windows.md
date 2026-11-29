@@ -2980,3 +2980,139 @@ not the finite fixtures, support the valuation/resultant claims. Formatting
 cleanup and independent mathematical/transcription review are complete.
 No defects found; I1 local-screening simplification deferred, Q1 uniform
 non-clearing and Q2 actual placement remain open. No Lean changes, V/M4 open.
+
+
+### Forcing-sized steering has a height cost and a raw-pole boundary
+
+This tests the preceding Gaussian consumer against restrictions closer to the
+actual forcing. Put M=2^s, hmax=floor(s/(16*log_2(s+2))), vmax=floor(s/16),
+T_s={h*(s+3)+v:1<=h<=hmax,0<=v<=vmax}, J=max T_s. For large s both
+J and m_s=|T_s| are Theta(s^2/log s). Fix C>0, c=min(C/2,1/100), choose
+fixed d>=2 with c*16^d>=2, and set H=ceil(s/2)+d, L=M-H, B=16^H.
+Then B*c/M^2>=2. One edit A(L)+a/P can keep the actual entry floor and
+0<abs(a/P)<=c/M^2, preserving actual history through L-1 and every later
+forcing term. It also preserves positivity: A(L)>=15/(8L+6)^2>c/M^2.
+
+Use quiet primes q=1mod4 with2(M+J)+3<q<8L. Their total logarithmic
+mass is3M+o(M) by long-interval fixed-progression PNT. Each has one pole
+before L and none through M+J. Protect any fixed r existing fresh slots
+in[L,M+J] with log G_n<epsilon*n and r*epsilon<3, by omitting primes
+dividing those G. Earlier slots are unchanged automatically; no fresh prime
+in this polylogarithmic window is asserted to exist. Choose
+k=ceil(8*(J+H)/s) remaining primes, P their product. Then log P=O(s^2/log s).
+At each q exclude the class canceling its principal part and every class
+making a fresh nearest numerator zero, at most H+J+2 classes. The
+[quiet-prime argument](m4-crt-phase.md#actual-large-nearest-losses-are-rare-but-do-not-select-a-real-phase)
+then preserves every Q_n,D_n,e_n,eta_n in the window and gives exactly
+G'_n=G_n/gcd(G_n,P), including G'_n=G_n at protected slots. Full
+numerators agree modulo Q_n/P. These are alternative nearest values on
+one path, not sequential edits. At a fresh slot exactly L the same argument
+holds because each q<8L<p, hence p does not divide P.
+
+For any base phase theta choose the side of[0,c/M^2] or[-c/M^2,0]
+that keeps the actual entry floor. Its image under theta+B*delta has
+length at least2. One whole inverse component of any arc of width
+w=c0*16^-J fits, leaving an integer-a interval of length at least wP/(2B).
+CRT inclusion-exclusion counts it by its length times
+product_(q|P)(1-u_q/q), with absolute error at most2*product_(q|P)(1+u_q).
+The density is1-o(1); the base2 logarithm of the length is at least
+k*s-4*(J+H)+O(1)>=4*(J+H)+O(1), whereas log(error)=O(s).
+Thus many nonzero edits survive. This treats the actual-scale interval
+and the multiplied target jointly, without an incomplete-sum assumption.
+The edited forcing has log rational height O(s^2/log s), preserves
+O(L^-2) size and positivity. It changes exactA and has the stated height
+upper bound, rather than a polynomial-height guarantee.
+
+The same-order-L rule gives the rational predictor
+
+    F_(L,M)=16^H*(S_L+R_L(L))-R_L(M),
+    0<16^j*(S_M-F_(L,M))<16^(H+j)*D_L^err, 0<=j<=J.
+
+Its error is uniformly o(1), and unchanged by adding B*a/P to the predictor.
+For j in T_s the actual shadow also transports exactly:
+S'_(M+j)=16^j*S'_M+z_j-zeta_j, z_j integral and
+0<zeta_j<dyadicShadowError(s). A predictor arc
+(1/5,1/5+16^-J/100) therefore makes the comparison miss(1/3,2/3) at
+EVERY selected recurrence index M+j+1. For each fixed0<=a<b<=1 and
+any chosen admissible j, an inverse middle-third arc gives a comparison
+hit there, uniformly once s is large. These are different finite comparisons,
+not actual visits or one common infinite avoiding history. For one early
+shift j<=K*s (notably j=s+3), a fixed number k'>2+4K of quiet primes
+suffices. That variant has polynomial height AND actual-scale amplitude,
+but controls only that one chosen time.
+
+There is a matching-order GENERIC height obstruction for whole-window
+steering, not a lower bound for the actual phase. Even allowing arbitrary
+offsets of magnitude<=1/32, avoiding(1/3,2/3) at all j in T_s requires
+excluding digits6,7,8,9 at all m_s distinct marked hexadecimal positions:
+[6/16,10/16) stays strictly inside the target under those offsets. For
+any fixed rational delta, the necessary set of base phases has Lebesgue
+measure(3/4)^m_s. Since B is integer, at most floor(X_s)*(floor(X_s)+1)/2
+rational classes have denominator<=X_s. Their union has measure at most
+
+    min(1, floor(X_s)*(floor(X_s)+1)/2*(3/4)^m_s).
+
+It tends to zero if log X_s=o(m_s), including every polynomial cap M^D.
+Thus a guarantee for EVERY base phase requires log denominator Omega(m_s)
+in the worst case. The construction matches order, not constants; the actual
+F_(L,M) is not placed by a measure bound. Capping the edited forcing height
+rather than the edit denominator changes its logarithm only by O(log M),
+because A(L) has polynomial height. No actual polynomial-height impossibility
+or actual hit follows.
+
+A stricter natural-pole restriction gives stability. For bounded INTEGER
+b_c on c in{1,4,5,6}, take delta=sum b_c/(8L+c). For j=h(s+3)+v,
+put r=4H-2(s+3)+4v. Then0<=r<=s/4+O_C(1) and
+
+    16^(H+j)=2^r*(8H-c)^(4h+2) mod(8L+c).
+
+The positive representative is at most2^(s/2+o(s)), so such edits change
+every selected phase by O(M^(-1/2+o(1))) on the circle. If sum b_c=0,
+they also have actual-scale magnitude O(M^-2). Integers are essential for
+discarding the integer quotients; large CRT coefficients and arbitrary
+polynomial-height denominators are not covered. The steering primes above
+divide none of the four original denominators at L.
+
+Actual nearby forcing terms have a signed version. For
+H_0=ceil(s/2)+2<=H<=H_0+floor(s/16), the representatives are at most
+2^(3s/4+o(s)), and the combination with coefficients4,-2,-1,-1 is
+positive because (8H-c)^(4h+2)/(8(M-H)+c) strictly decreases with c.
+Uniformly in j in T_s,
+
+    sum_H 16^(H+j)*A(M-H)=integer+epsilon_(s,j),
+    0<epsilon_(s,j)=O(s*M^(-1/4+o(1)))=o(1).
+
+Only this explicitly aligned block can be dropped at fixed margin; the
+older initialized prefix and all other forcing remain exact and uncontrolled.
+For ALL1<=H<=K*s with fixed K there is instead a dyadic decomposition.
+Let e=ceil(4*(H+j)/(s+3)), w=e*(s+3)-4*(H+j), x_c=8H-c. Then
+
+    16^(H+j)/(8(M-H)+c)
+      =x_c^(e-1)/2^w+x_c^e/(2^w*(8(M-H)+c)) mod1.
+
+The actual weighted sum of residuals is positive O(M^(-3/4+o(1))).
+The dyadic part need not vanish: for even s and H=s/2+1-v, e=4h+2,
+w=2, and the weighted numerator is1mod4. The actual single-term phase is
+therefore1/4+positive o(1). This refutes blanket termwise nearby-suffix smallness,
+not possible cancellation among multiple actual terms.
+
+Next actual-arithmetic test: aggregate those explicit dyadic parts over an
+adjacent O(s) block and check persistence or cancellation of the quarter,
+retaining the older prefix. A residue calculation alone is not a consumer:
+along the moving resonant site H(v)=s/2+1-v the amplification H(v)+j(v)
+is constant, so the partial prefixes follow an affine radix update with
+input1/4+o(1). Its limit is conjugate to multiplication by16 and does not
+force a target. Any aggregate must still constrain the actual initial phase.
+
+Immutable packet `/tmp/pi-m4-forcing-scale.HnXLAXqN/`: report
+`3014bbbaa49887fd663f71b37466df0af2508b8e79d6097e2323884a408293a2`,
+checker `4568bebb78c543cde7968964fd3672251dbb3d2a47792f26a3bebc0540caf650`,
+receipt `a8396aeace2a770db48801d774d5ade3b8451a702898094a299ab76f9460f558`.
+Parent replay1072 exact assertions matched byte-for-byte: three small late
+edits, eight aligned modular fixtures, eight quarter-resonance fixtures and
+one generic digit cylinder. Large modular fixtures evaluate no BBP prefixes;
+small edits use true S_M and the signed bound, not independent quadrature.
+They do not instantiate asymptotic admissibility or prove PNT/the paper
+bounds. Independent review completed without defects. I1 height-upper-bound
+and I2 termwise-resonance scope clarified and rechecked. Q1 actual aggregate
+and old-prefix consumer remain open. No Lean change; V/M4 remain open.

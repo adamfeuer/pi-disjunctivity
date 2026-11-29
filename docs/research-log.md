@@ -8396,3 +8396,46 @@ check whether quasipolynomial steering persists. Then distinguish polynomial
 height via the full sparse admissible set, without claiming a generic
 measure bound controls the actual phase. Fresh Sol/Medium worker
 forcing_scale_window_discovery owns that scratch investigation.
+
+
+## 2026-11-29 — Forcing-scale steering and actual raw-pole resonance
+
+The [late-edit argument](m4-fourier-windows.md#forcing-sized-steering-has-a-height-cost-and-a-raw-pole-boundary)
+now retains positive O(M^-2) forcing magnitude, all state denominators and
+centered errors, and the exact quiet-prime gcd-ratio profile. It can steer
+all admissible phases with log height O(s^2/log s), s=log2 M. This is a
+height upper bound, not a claim that every witness is superpolynomial.
+A polynomial-height actual-scale edit can steer one early selected time.
+The generic all-phase lower bound matches the whole-window order only;
+its measure estimate says nothing about the actual BBP phase.
+
+A different natural-support condition is rigid: bounded INTEGER edits on the
+four raw denominators at L=M-ceil(s/2)-d affect selected phases by o(1).
+For actual A, an aligned O(s) block is integer plus a small positive residue.
+Adjacent sites have an explicit dyadic part plus small positive residue;
+one actual term contributes1/4+o(1). This refutes blanket termwise suffix
+excision, not block cancellation or unknown old-prefix placements. The exact
+recurrence offset remains M+j+1, and true phase conclusions use admissible j.
+
+Parent replay1072 exact assertions matched: small comparisons and large modular
+identities, no huge prefix/digit census. Independent review found no D.
+I1 height guarantee and I2 termwise qualifier applied/rechecked; optional
+primitive-edit lower-witness repair declined as unnecessary. Q1 adjacent
+aggregate/old-prefix consumer remains open. Full scope/returns in the
+[review record](agy-reports/m4-continuation-review.md#forcing-scale-steering-and-raw-pole-boundary--2026-11-29-utc).
+No Lean/dependency changes; V/M4 remain incomplete.
+
+Next actual-arithmetic question is the aggregate dyadic residue on a specified
+adjacent O(s) suffix. Parent preliminary fixed modular tests suggest quarter
+cancellation for H=1..s/2+1 at the first shift, not a surviving isolated quarter.
+These observations are unreviewed hints, not accepted results. Fresh Astra/Medium
+worker actual_suffix_aggregate_astra started00:34UTC for a20–30minute
+checkpoint, retaining the exact older prefix and seeking a joint consumer.
+A fixed suffix contribution is homogeneous in16^j and does not force a hit
+for an arbitrary prefix; the moving quarter map is likewise affine-conjugate.
+
+Fresh00:34:25.073628Z meter95%,schema1/exit0/nonstale, same original
+account/prolite/window/credits31793.4978140000. This new Astra-overlap
+baseline is95%; previous Astra interval already charged1account-wide point.
+Additional25block baseline96%:1charged/24unused; original100trial:
+5charged/55unused. Reserve guard72%,ceiling71%; no credit use/reset/purchase.
