@@ -1294,3 +1294,114 @@ admissible transfer, prime supply or rarity theorem. Independent review
 completed without defects. I1 elementary rarity proof and I2 exact transfer/
 fixed-target uniformity clarifications applied and rechecked; Q1 actual-scale
 polynomial-height steering remains open. No Lean change; V/M4 remain open.
+
+
+## Actual tail coefficients define a signed near-return hierarchy
+
+This switches from a grid at one output to pairs of different outputs.
+For fixed integer r>=2 let P_j(k)=sum_(i=2)^j a_i/k^i be the actual tail
+polynomial, P_1=0, with a_2=1/64,a_3=-23/512,a_4=415/4096. The
+positive Stieltjes representation gives R_r=T-P_r with derivative
+O_r(k^(-r-2)). Explicitly a_r=(-1)^(r-2)*(r-1)*integral u^(r-2)dmu,
+which is nonzero since the actual positive measure has mass at u>0.
+Taylor's remainder for the derivative kernel, integrated
+against the actual finite moments, justifies this fixed-order estimate.
+
+For large integer N put D=floor(log_16 N^r), k=n-D,
+l=ceil((log N)^2), H=floor(N/(log N)^2). Use N<=n<n+h<2N and l<=h<=H.
+All logarithms in l,H are natural. Define the actual initialized rationals
+
+    Y_r(n)=16^D*(S_(n-D)+P_(r-1)(n-D)),
+    c_r(n,h)=16^D*a_r*(k^-r-(k+h)^-r),
+    Z_r(n,h)=Y_r(n+h)-Y_r(n)-c_r(n,h).
+
+Count a pair in C_r(N) when dist(Z_r(n,h),Z integers)<=2/N.
+The center c_r has sign a_r and magnitude comparable to h/N, uniformly,
+so it is larger than the tolerance and tends to zero. The exact relation is
+
+    Z_r(n,h)=16^(n+h)*pi-16^n*pi
+      -16^D*(R_r(k+h)-R_r(k)).
+
+Its last term is O_r(h/N^2)=o_r(1/N). On the same windows, the true-phase
+return count at width1/N is eventually at most C_r(N), which is at most
+the true-phase return count at width3/N. This is not an independent
+source of output samples. Subtracting two pointwise error
+bounds would lose this derivative gain. Orders are fixed before N, and
+thresholds may depend on r; the tests do not give independent output samples.
+
+A permanent actual hole forces many successes. Choose a closed radix
+cylinder strictly inside the hole, of word length w. The vanishing tail
+transfers avoidance to all sufficiently late pure phases. Their length-L
+cylinders, L=ceil(log_16 N), number at most C_w*N^d where
+
+    d=log(16^w-1)/(w*log16)<1.
+
+In each full H-block of outputs, pigeonhole/Cauchy--Schwarz gives at least
+(H^2/(C_w*N^d)-H)/2 equal-cylinder pairs. Such phases differ by at most
+1/N. In particular the lower count
+floor(N/H)*(H^2/(C_w*N^d)-H)/2-N*l has the asserted order because d<1.
+Summing full blocks and removing h<l leaves
+
+    C_r(N)>=c_w*N^(2-d)/(log N)^2
+
+for every fixed r eventually. The same close-output pairs work for any
+specified finite list of r. To rule out a particular hole it would suffice
+to beat this bound by little-o on arbitrarily late blocks at one fixed
+order. A subsequential N^(1+o(1)) bound is stronger and sufficient for all
+holes, but neither upper bound is proved or necessary for V.
+
+Actual arithmetic gives exact nonintegrality, not this count. Expansion yields
+
+    Z_r/16^D=(16^h-1)*S_k+sum_(i=1)^h16^(h-i)*A(k+i)
+      +P_r(k+h)-P_r(k).
+
+The local and polynomial terms have combined denominator at most
+exp(O_r((h+1)*log N)). Multiplication by16^h-1 can lose at most its
+absolute value from a reduced denominator. Applying these bounds in both
+directions to [the actual reduced-denominator exponent](m4-prime-compression.md#the-evaluated-denominator-exponent)
+gives log den(Z_r)=6k+o_r(N) uniformly over the stated lags. Thus exact
+integer coincidences eventually do not occur, with no hole assumed.
+For nonintegral Z_r the denominator guarantees distance at least
+1/den(Z_r)=exp(-6k+o_r(N)), far smaller than1/N. It does not show that
+any pair attains that distance, or bound the number of small canonical
+numerators.
+
+The A-tuned hierarchy distinguishes every different fixed rational forcing
+B=O(n^-2) with rational weighted period, at some fixed order: choose the
+first Laurent mismatch B-A=b*n^-r+O(n^-r-1). The tail mismatch starts
+(b/15)*k^-r and has the corresponding derivative. Its test defect has
+constant sign b and magnitude comparable to h/N, which exceeds2/N and
+vanishes. Rational orbit differences are either integral or a fixed positive
+distance from integers, so eventually C_r^B(N)=0 for every allowed pair.
+This excludes neither other irrational periods nor varying B_N. Applying
+B's own tail polynomial instead would restore its own phases.
+
+A finite-order repair is explicit. The old positive CM avoiding F has tail
+jets(1/64,-7/128,157/1024), thirteen poles, rational period32/21 and
+denominator exponent8. Put
+
+    U(n)=5/((8n+1)*(8n+2)*(8n+4)),
+    G(n)=F(n)+16U(n)-U(n+1).
+
+The same thirteen simple poles remain. G is positive completely monotone,
+and S_n^G=S_n^F+16^(n+1)*U(0)-U(n+1), with16U(0)=10.
+Thus the true rational orbit phases agree exactly; both forced recurrences
+have a permanent hole and denominator exponent8. G's tail jets are
+(1/64,-23/512,473/4096): it repairs cubic order but its quartic differs
+from A by29/2048. Consequently C_3^G(N) is asymptotic to NH/3 while
+C_4^G(N)=0 eventually. Neither model preserves A's four poles, exponent6
+or irrational period. This tests the fixed-order criterion, not an actual
+initialized pair upper bound. The full hierarchy's specificity supplies no
+such estimate: it is still a question about canonical numerators near zero.
+
+Immutable Astra/Medium packet `/tmp/pi-m4-cubic-collisions.0uNjGdRb/`:
+report `46c7d6d261d34d3ae74f4f645b40fbb6e289b989042e3bbe0c64321d00509c44`,
+checker `fe29bc8d639108c1d5e9fb9c6debcbc9f7d17de989759c7530c2f2d446a858eb`,
+receipt `d113738f90b11377c494297dc02259515d75d09e6560c54d77dd7b7ef5822f36`.
+Parent replay matched byte-for-byte: three jets, five rational-gauge inputs
+and120 rigorous lagged-tail enclosures, with no actual initialized phase
+or pi word census. These tests do not prove the asymptotic claims.
+Independent review completed without defects. I1 event/nonzero moments and
+I2 denominator guarantee clarified/rechecked, with the true-count sandwich.
+Q1 actual upper count remains open. No Lean statement is claimed for this screen;
+separate shifted-moment formalization is in progress. V/M4 remain open.

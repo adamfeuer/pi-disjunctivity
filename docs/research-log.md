@@ -8478,3 +8478,41 @@ hole. Fresh Astra/Medium worker canonical_sign_discovery_astra started00:49UTC,
 a20–30minute checkpoint, baseline94%. It must not merely rename BBP digit
 extraction or extend unweighted grids; initialization, all thresholds/intervals
 and n+1 remain fixed. Discovering a new mechanism is authorized research.
+
+
+## 2026-11-29 — Actual signed near-return count and its missing upper bound
+
+The [fixed-order rational pair hierarchy](m4-crt-phase.md#actual-tail-coefficients-define-a-signed-near-return-hierarchy)
+uses actual initialized amplified prefixes at consecutive output times, with
+an A-specific signed tail center. A permanent actual hole forces at least
+c_w*N^(2-d)/(log N)^2 successes at each fixed order, d<1. The derivative
+remainder gain controls the same pairs across any finite order list. A reduced
+denominator exp(6k+o(N)) excludes exact integral coincidences, but guarantees
+only a tiny lower separation and no upper count. The test is sandwiched by
+true-phase return counts at1/N and3/N, so it does not add independent samples.
+
+Every different fixed rational-period rational forcing fails the A-tuned test
+at its first Laurent mismatch. Explicit positive CM G=F+16U-U(.+1), using
+F's same thirteen poles and rational phase, repairs cubic order but fails
+quartic. It retains denominator exponent8, not actual6; it is no countermodel
+to all actual inputs. No actual pair upper estimate or V visit was obtained.
+
+Parent exact replay matched jets/gauge cases and120 rigorous tail enclosures,
+without actual prefix/word census. Independent review no D; I1 all-order
+nonvanishing/event and I2 denominator guarantee applied/rechecked, with the
+true-count sandwich. Q1 actual centered-numerator upper count remains open.
+Full scope/returns in the
+[review record](agy-reports/m4-continuation-review.md#signed-near-return-hierarchy--2026-11-29-utc).
+
+Astra3 interval00:49:35Z94%–01:03:51Z93% charges1account-wide point including
+supervisor work. Fresh01:09:07.121037Z remains93%,sameaccount/prolite/reset/
+credits31793.4978140000. Additional25block baseline96%:3used22unused;
+original100trial:7used53unused. Reserveguard72%,ceiling71%; no credit/reset use.
+
+Separate parent formalization now implements the surviving shifted raw-moment
+integrality/HasSum/binomial ingredient, including negative integer shifts and
+coefficients0,1,16D-23. Full pinned lake build and Test audit have passed;
+a fresh independent Lean review is active and acceptance/publication remain
+pending for that exact separate code scope. This paper cycle publishes only
+its reviewed Markdown. The full suffix bracket/grid and pair-count theorem
+remain paper-level; no actual placement premise is discharged. V/M4 incomplete.

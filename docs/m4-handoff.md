@@ -2,6 +2,31 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Second block checkpoint — 2026-11-29, 01:09 UTC
+
+Reviewed signed rational near-return tests quantify a necessary consequence
+of actual permanent avoidance: c_w*N^(2-d)/(log N)^2 close signed pairs at
+each fixed order. Actual denominators exclude exact coincidences, not near
+ones; the missing numerator upper count is explicit. The test is sandwiched
+by true-phase return counts at1/N and3/N, not independent samples. A positive
+CM rational-period repair passes cubic and fails quartic, losing actual6
+exponent/four poles. No actual upper estimate or visit. Exact120tail-enclosure
+replay matched; no defects; I1/I2 applied/rechecked, Q1 remains open.
+
+Separate shifted-moment Lean implementation is under fresh independent review:
+TailAsymptotics public HasSum helper, new ShiftedTailMoments, root export,
+Test guards. Pinned full build7257jobs and Test passed; root expanded-offset
+and negative-shift probes passed; only standard three axioms. Code review
+is NOT yet accepted, and this paper publication excludes it. The signed
+suffix bracket/grid and pair-count estimates remain paper-level. V/M4 open.
+
+Fresh01:09:07.121037Z meter93%,schema1/exit0/nonstale, same original account/
+prolite/reset2026-12-05T21:34:44Z,credits31793.4978140000. Additional25block
+from96%:3used22unused. Original60trialfrom100%:7used53unused. Astra3
+previous94%to93% interval charged1account-wide point including supervisor.
+Reserveguard72%,ceiling71%; no reset/purchase/spending-credit use. Continue
+within authorized scope after the pending Lean review; no further permission needed.
+
 ## Second block checkpoint — 2026-11-29, 00:49 UTC
 
 The actual suffix result is independently reviewed: collective quarter

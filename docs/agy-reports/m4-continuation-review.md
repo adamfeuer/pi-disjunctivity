@@ -7453,3 +7453,55 @@ Single focused follow-up:
 > I1 resolved. The only change to the reviewed hunk makes the clearing and lifting hypotheses explicit. They hold eventually for both fixed t and the growing Q: the smallest cutoff is(t+1)*d-v-t>0, the largest is polynomial in s and hence below M/2, and t=O(log s) gives d>=4t. Even s makes d odd.
 >
 > No new D/I/Q items. Q1 remains open and blocks V/M4, not this paper result. This was a read-only text comparison and mathematical recheck. No builds, probes, or checker runs.
+
+
+## Signed near-return hierarchy — 2026-11-29 UTC
+
+Astra/Medium worker canonical_sign_discovery_astra supplied immutable
+`/tmp/pi-m4-cubic-collisions.0uNjGdRb/`, with hashes in the owner.
+Fresh independent Sol/Medium `/root/signed_pair_review` assessed baseline
+3e7ce317bc7c20fc1b3529bcfe9453d8d8dc5f78 and exact appendix
+`production.patch`, hash
+bb4d816c4997fc5ab8a5fed8384ba246eca3513bd2740bebe40f9c1dace234d5,
+to [signed near-return hierarchy](../m4-crt-phase.md#actual-tail-coefficients-define-a-signed-near-return-hierarchy).
+Both full adversarial guides read, hashes unchanged as preceding reviews.
+Parent replay exit0, byte-identical: jets/gauge cases and120 rigorous tail
+enclosures, no pi digits or initialized-phase census. Diff check passed.
+Separate pending shifted-moment Lean code was expressly excluded from this
+paper review. The paper does not claim kernel-checked pair-count results.
+
+No D. I1 counted event/all-order nonzero moments and I2 guaranteed lower
+separation, not an attained distance, implemented/rechecked. The immediate
+1/N-to-3/N true-count sandwich and compact Cauchy count were also rechecked.
+Q1 actual small-canonical-numerator upper count remains unresolved and blocks
+use for V, not this diagnostic. Different fixed orders use the same output
+pairs and supply no independent averaging. Full returned reviews follow.
+
+Initial progress:
+
+> Paper review: no blocking defects found. I1(current scope, nonblocking) at m4-crt-phase1302–1318,1334–1340: production excerpt omits explicit nonvanishing of all a_r used for uniform comparability and does not name Z_r as distance operand. State moment formula a_r=(-1)^(r-2)*(r-1)*integral u^(r-2)dmu with positive mass at u>0(known representation), and dist(Z_r,Z integers)<=2/N. A compact count identity floor(N/H)*(H^2/K-H)/2-Nl much larger than_w N^(2-d)/(ln N)^2 follows since d<1; optional clarification. Q1 actual pair upper bound open, nonblocking paper and blocking use to prove V. Full review follows.
+
+Final:
+
+> **Verdict.** No blocking defects in the signed near-return paper argument at baseline3e7ce317. A permanent hole forces the stated lower bound at every fixed order. The denominator calculation excludes exact coincidences, and the rational-period models verify the intended discrimination and its limits. None of these results supplies an actual pair-count upper bound or proves V/M4.
+>
+> **Defects.** None.
+>
+> **Improvements.**
+>
+> - **I1 — Make the counted event and the all-order sign explicit.** At docs/m4-crt-phase.md:1302–1318, write dist(Z_r(n,h),Z integers)<=2/N and include a_r=(-1)^(r-2)*(r-1)*integral u^(r-2)dmu. The existing measure has mass1/64, support in[9/8,infinity), and finite moments, so this justifies the nonzero center at every fixed order, not only the three tested orders. Nonblocking. A focused reread of the definition and the two mean-value estimates suffices.
+> - **I2 — Describe the denominator separation as a guarantee, not a measured distance.** At docs/m4-crt-phase.md:1355–1358, state that a nonintegral Z_r has distance at least1/den(Z_r)=exp(-6k+o_r(N)). The denominator alone does not establish that any pair reaches that scale. Nonblocking. The reduced-fraction inequality verifies the wording directly.
+>
+> **Open questions.**
+>
+> - **Q1 — Actual upper count.** At docs/m4-crt-phase.md:1340–1344,1383–1386, the missing result is a bound on how often the actual centered numerator nu satisfies N*abs(nu)<=2q, with q=den(Z_r), in the stated output and lag windows. A decisive next check would be one fixed-order, unbounded-block estimate beating the lower bound for one specified word length. As a diagnostic, the uniform derivative error sandwiches the rational test between true-phase return counts at widths1/N and3/N; different orders do not provide independent samples. Open and blocking any use of this route to prove V, but not acceptance of the paper checkpoint.
+>
+> **Coverage.** I read AGENTS.md, the replacement and disposition procedure, both full adversarial guides, and the four exact packet files, and independently matched the supplied hashes. The checks were read-only. On the mathematics, the pair-count subtraction costs at most Nl, negligible against NH/N^d since d<1. For fixed r, the derivative bound is uniform because k>=N/2 eventually and H=o(N). The denominator comparison works in both directions with logarithmic loss O_r(h log N+log N)=o(N). For the models, a fixed rational period has a fixed nonzero gap away from integral differences, while the first mismatch supplies a signed drift larger than2/N and tending to zero. The gauge is positive completely monotone because each signed derivative of U is positive and decreasing. Its endpoint term preserves exponent8, and order3 modulo21 gives the cubic count NH/3 asymptotically. I inspected the checker and receipt but did not execute them. The byte-identical replay and diff check are caller evidence, and the separate Lean changes were excluded.
+
+Focused return:
+
+> Focused read-only recheck complete. I1 and I2 are resolved. The revised section gives the moment formula and nonvanishing for every fixed order, explicitly counts the distance of Z_r to the integers, and correctly states1/den(Z_r) as a lower bound without claiming it is attained.
+>
+> The new count comparison is valid on the same output and lag windows. Distance to the integers is1-Lipschitz, and the uniform error is eventually at most1/N for each fixed order. Thus the true-phase count at width1/N is at most C_r(N), which is at most the true-phase count at width3/N. The compact Cauchy–Schwarz count also has the stated order because d<1.
+>
+> No new defects, improvements, or questions. Q1 remains open. The comparison does not supply an actual upper bound or independent samples. It does not block this paper checkpoint, and V/M4 remain open. No checker, build, or probe was run.
