@@ -1779,3 +1779,116 @@ as the first missing implication; it is not independent review. Independent
 review found no defects; I1 explicit label representatives/quantifiers and
 I2 actual denominator source/status were clarified. Q1 actual target-band
 placement and cofinal exceptional triggers remain open. V/M4 remain incomplete.
+
+
+## Ordinary physical kicks and four actual dyadic-anchor pole lifts
+
+Paper mathematics at aa51f6fa55aa28bd7be19cc871f430d8f3be6599, using the reviewed signed quarter-anchor estimates. No Lean declaration, empirical word census, new source theorem or proof of V. The geometric high-cutoff polynomial is the M-term expansion about 8M used in those estimates. Nothing here changes the initialized S_{−1}=0 or A(i)=Σ_c γ_c/(8i+c), (c,γ)=(1,4),(4,−2),(5,−1),(6,−1).
+
+Take sufficiently large even s, M=2^s=4m, d=s+3, 1≤h≤H=floor(s/(16log₂(s+2))), 0≤v≤V₀=floor(s/16), j=hd+v, t≥1, Q=16^t≤s/(8log₂(s+2)), h+t+1≤ell≤h+t+Q/8, D=(ell−h)d−v−t, E=ell d−t, n=M−D. Hold h,ell,t fixed during k physical shifts, with 1≤k≤V₀−v. Thus all intermediate shifts stay admissible, D decreases by one per step, E is fixed, D≫1, D,E=O(s²). Write q=den(S_m), p_j=16^(3m+j)num(S_m), log q=(6+o(1))m. Set W=16^(M+j)π, Y=16^E S_n. The reviewed estimates give W=p_j/q+16^(3m+j)C_m−η and Y=p_j/q+H_v−Δ_v, H_v=16^(3m+j)C_m−16^E B_D, κ_v=floor(qH_v), θ_v=fract(qH_v), with 0<qη,qΔ_v<1 eventually. Both are literal lifts. The modular grid readout remains Y=W−F/Q−ε mod1, F=7+8l, 0≤l<Q/8, 0<ε≤2^(−s/4)/Q. Y itself is not the common output.
+
+### The ordinary kick has an exact integer part
+
+Set T_i=16^iπ−S_i. The convergent tail giving B_D has summands 16^(−r−1)γ_c/(8M) times Σ_{l=0}^{M−1}((8D−8(r+1)−c)/(8M))^l. Reindexing r after multiplication by 16 cancels every row except r=0 against B_{D−1}. Thus for z_c=(8D−8−c)/(8M),
+
+    16B_D−B_{D−1}=Σ_c γ_c/(8M) Σ_{l<M}z_c^l,
+    A(n+1)−(16B_D−B_{D−1})=Σ_c γ_c z_c^M/((8M)(1−z_c))>0.
+
+All z_c are in (0,1). The increasing function z^M/(1−z) is largest at c=1 and the absolute other weights total 4. The signed defect is ≤const·(Cs²/M)^M/M uniformly. The first identity involves the M-term high-cutoff expansion, not the degree-116m old filter.
+
+For G=Σ_{i=1}^k16^(k−i)A(n+i), b=16^E(16^k B_D−B_{D−k}), a weighted positive sum of these defects gives
+
+    0<δ=q(16^E G−b)<1/den(G),
+    q(Δ_{v+k}−16^kΔ_v)=−δ,
+    floor(q b)=ceil(q16^E G)−1.                       (1)
+
+Indeed log δ≤−4ms ln2+O(m log s), including q=exp((6+o(1))m), 16^(E+k)=exp(O(s²)) and k≤s/16. The positive integer den(G)≤(8M+6)^(4k)=exp(O(s²)), by a common-product denominator. The least distance of nonintegral q16^EG to its preceding integer is at least 1/den(G). If it is integral the strict signed defect places qb just below it. The common old-filter η cancels exactly since η_{v+k}=16^kη_v.
+
+Consequently
+
+    κ_{v+k}−16^kκ_v = ceil(q16^E G)−1+c_*,
+    c_* = floor(16^k θ_v + fract(qb)) ∈ {0,…,16^k}.   (2)
+
+This computes the coarse integer kick also for ordinary θ_v, not just rare small θ_v. Neither side of (2) is generally a radix-16 word of π.
+
+### One absent word does not constrain the endpoint carry through the guarded cut test
+
+For a fixed forbidden word with value w and length L≥1 put τ_−=(w+1/4)/16^L and τ_+=(w+3/4)/16^L and g=1/(4·16^L). If this word is absent at every sufficiently late pure orbit index, then W' =16^k W lies outside its interval. Thus W'−τ_± both have distance ≥g to Z and have equal floors. If reasoning from an actual missing recurrence interval, first take the closed word cylinder strictly inside the hole, beyond the threshold where the positive T_i→0 is less than its interior margin. This supplies eventual pure-word absence. In the reverse visit direction retain a fixed positive margin from the original target endpoints before subtracting T_{M+j+k}; the recurrence index is M+j+k+1. None of these absences is asserted.
+
+At the fixed actual start put P=p_j+κ_v. Define the finite interval of readouts using (1),
+
+    U(c)=(16^k P+ceil(q16^E G)−1+c)/q+16^E B_{D−k},   0≤c≤16^k integral.
+
+The exact common-output identity is W'=U(c_*)+(θ_{v+k}−qη_{v+k})/q. Therefore |U(c)−W'|≤(16^k+1)/q<g eventually for EVERY c in that interval. Under the absent word BOTH guarded floors floor(U(c)−τ_±) thus equal the same actual cut floor for EVERY c simultaneously. The test detects no exclusion among the ordinary endpoint integers even when P, the actual rational suffix G and all physical restrictions are fixed. This is a statement about what this readout can distinguish. It does not realize varying BBP histories, vary P, assert that all c are attainable, or rule out additional arithmetic consequences of avoidance. The first unsupported implication is that this guarded hole observation rules out the actual c_* from (2) or forces a canonical placement of the particular initialized R=(p_j+κ_v) mod q. θ alone cannot account for unknown macroscopic placement. This is an exact-identity obstruction with an explicit uniform error bound, not a proof that all possible local methods fail.
+
+### Four actual pole lifts freeze with one signed displacement on a cofinal subsequence
+
+Take s=2^r with r=2^u, u≥1 tending to infinity. Write x=4(3m+j)=3·2^s+4j, N=2^s. Here 2r|s, hence 2^s equals 1 modulo s+1 and s−1: use 2^r=s≡−1 modulo s+1 and ≡1 modulo s−1. Even parity implies 2^s≡s+2 mod 2(s+1) and ≡s mod 2(s−1). Also 2^s≡0 mod s. In the exact initialized split S_m=16² S_{m−2}+16A(m−1)+A(m), four pole contributions after multiplying by 2^x have the following explicit signed representatives modulo one:
+
+    (index, c)     original after amplification         signed representative
+    (m,1)          4·2^x/(2N+1)                        −2^(5+8h+4v)/(2N+1)
+    (m,4)         −2^(x−1)/(N/2+1)                     +2^(2+16h+4v)/(N/2+1)
+    (m−1,4)       −2^(x+3)/(N/2−1)                     −2^(6+16h+4v)/(N/2−1)
+    (m−1,6)       −2^(x+3)/(N−1)                       −2^(3+12h+4v)/(N−1).
+
+For the first two reduce x modulo 2(s+1) and x−1 modulo 2(s−1), obtaining respectively (s+1)+(3+8h+4v) and (s−1)+(2+16h+4v). For the last two reduce x+3 modulo s−1 and s, obtaining respectively 6+16h+4v and 3+12h+4v. Every displayed small exponent is <s−1 eventually because 16h+4v≤s/log₂(s+2)+s/4. For all earlier rows m−i, i≥0, the offsets |8i−c| are a power of two only at these four positions: check i=0 then note 8i−c>0 for i≥1 and reduce mod8. This exhausts only this specific class of denominators 8m±2^b; it makes no classification of all possible simplifications.
+
+Let J₄ be the sum of the four signed representatives, A₀=2^(16h+4v−s). Then
+
+    −300 A₀ < J₄ < −120 A₀ < 0,
+
+so the signed displacement tends uniformly to zero. Indeed the positive second summand is <8A₀ while the negative third has size >128A₀, and the other two are negative. For the lower bound the first, third, fourth negative summands have sizes <16A₀, ≤256A₀, ≤16A₀ respectively for large s. The first two alone have a positive sum since their positive/negative size ratio exceeds 2^(8h−3) (h≥1). There is no assumption on primes or on the period of a full predictor. The displacement is a statement on the raw rational summands; there is no assertion of a factorization or denominator loss in S_m.
+
+Explicitly, with
+
+    U = 16² S_{m−2} + 16(4/(8m−7)−1/(8m−3))
+                      −1/(8m+5)−1/(8m+6),
+
+one has W = 2^x(U+C_m)+J₄−η mod1. Subtract F/Q+ε for Y. Thus even the common W output retains the actual S_{m−2}, all four nonbinary-offset pole terms and the amplified old filter. Conditioning on a missing word merely makes this tiny omitted displacement harmless at guarded interior cuts. The earlier CRT principal-part description cannot delete those remaining terms or identify their real representative. The project denominator estimate concerns the full actual S_m; no estimate for den(U) has been imported. No canonical sign or target hit follows at arbitrarily large scales.
+
+### A next arithmetic test smaller than visitation
+
+For the unremoved c=6 pole at m let d₆=2^s+3, ρ_s=3^(3·2^(s−r)) mod d₆, K=2^12·3^4. Its exact residue is
+
+    −2^(12h+4v−1)·3^(4h)ρ_s/d₆ mod1.
+
+Indeed x−1=s(3·2^(s−r)+4h)+(12h+4v−1), the first multiplier of s is even, and 2^s≡−3 mod d₆. Let u_s be the centered integer representative of −2^11·3^4ρ_s mod d₆. Over the entire admissible h,v rectangle the scalar phase is K^(h−1)16^v u_s/d₆ mod1. On any cofinal subsequence, uniform collapse of this single pole to zero in circular distance is equivalent to
+
+    K^(H−1)16^V₀ |u_s|/d₆ → 0.                        (3)
+
+Sufficiency is immediate. For necessity choose centered fractional representatives; once their sup norm is <1/(K+1) and <1/17, discrepancies between K (respectively 16) times one representative and the neighboring one are integers of absolute value <1, hence zero. The largest absolute displacement then occurs at the upper-right corner. Test this specific centered modular power, or find a joint coupling with the other three poles and S_{m−2}. Neither direction of its numerical behavior is known here. Even success of (3) freezes only one more summand. No cofinal placement inference.
+
+### Reproduction and limits
+
+Run python3 -u check.py with working directory
+`/tmp/pi-m4-ordinary-kick.SfQFuRXZ/`. The finite check uses the actual initialized denominator for M=16 and 64, independent infinite-moment recurrence evaluated exactly to finite order, literal four-pole coefficients and multiple short gaps. Of the miniature checks 27 satisfy the stated separation hypothesis and obey (1). At s=16,256 it checks the binary lifts and c6 fold against literal modular exponentiation (8 miniature shifts, not admissible grid evidence). At admissible s=65536 it checks all four endpoints of the rectangular h,v bounds at t=1,2, reducing exponents using 2^b=±1 modulo the original denominators. These are exponent/lift checks, not computations of the giant old prefix or a full modular orbit. No empirical claim about (3). The original child report records no compiler invocation, production changes
+or independent review; the subsequent independent review is recorded below.
+
+Immutable Astra/Medium packet `/tmp/pi-m4-ordinary-kick.SfQFuRXZ/`:
+report d2ee0e0fe8fe7a85f92f686c0afb3fbbe9b0a49c8e73eb0c803c56d262fcc2d7,
+checker4f2e6e125fa4b5a02aa6ad7cdc5e78a2377f414372c9c22dd787f6592691d1e8,
+receipt5366756885b633dea99a571dedca0f29aef8ddc70436876364513381c36d6f7b.
+Parent read the full report/checker, reconstructed the identities and replayed
+unchanged: exit0, empty stderr and byte-identical receipt. The27 small floor
+fixtures meet their explicit separation hypothesis. The admissible65536
+fixtures exercise algebraic exponent reductions, not giant initialized sums.
+No finite evidence for the least-residue limit, the asymptotics or V is claimed.
+Independent review found no defects; I1 explicit packet working directory
+and original child evidence status clarified. Q1 the single-pole collapse
+limit and Q2 full initialized target placement remain open. No new Lean
+theorem. V/M4 remain incomplete.
+
+### Bounded neighboring-source scan
+
+Parent bounded prior-work scan, 2026-11-29. Search terms combined BBP,
+Fermat/Mersenne denominators, powers of two, rational approximation and
+normality. Inspected the primary author post Robert Smith, “A faster
+algorithm for extracting hexadecimal digits of π” (November24, updated26):
+https://www.stylewarning.com/posts/faster-digit-extraction/ . Its Euler-series
+regrouping shares modular powers across odd denominators and prime powers;
+the final readout still takes the fractional part of a sum of local residues
+and a tail. It supplies computational sharing, not an estimate placing the
+actual canonical phase in a target. No implementation, benchmark replay,
+originality claim or V inference follows from this scan. Existing project
+principal-part compression remains the mathematical baseline. This limited
+search found no applicable visitation theorem for the new cofinal pole test.

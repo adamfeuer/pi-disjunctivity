@@ -7961,3 +7961,50 @@ Focused follow-up returned in full:
 Review complete; both I items accepted/applied/rechecked, Q1 retained open.
 The owner opening subsequently says “No new Lean declaration” to distinguish
 this published paper edit from Lean code. No mathematical change.
+
+
+## Ordinary kick and cofinal four-pole lifts — 2026-11-29 UTC
+
+Fresh independent Sol/Medium reviewer `/root/actual_ordinary_pole_review`,
+read-only replacement procedure, baseline
+f9e92a722e9390a10c215d4867547597b8963718. Task-only three-document patch
+`/tmp/pi-m4-ordinary-integration/scope.patch`, SHA256
+61606f15155408845d06a38c50354ddb1562624ae51d6f33cf72c63777ff9ae2;
+owner CRT append, blueprint reference/status and proof-plan update. No
+unrelated edits in scope. Both FULL adversarial guides read and hashes checked:
+Lean798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c;
+strategyc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+
+Author Astra/Medium `/root/actual_ordinary_carry_astra` frozen packet
+`/tmp/pi-m4-ordinary-kick.SfQFuRXZ/`, hashes in owner. Parent read all
+report/checker, reconstructed and replayed unchanged: childexit0, empty
+stderr, byte-identical receipt.27 explicit separating floor fixtures,8 small
+folds and admissible65536 corner reductions at t1,2. These do not prove the
+asymptotic claims, single-pole limit or V. No new Lean/dependency/axiom claim.
+Parent's neighboring-source scan is limited context, no theorem imported.
+
+D: none. I1 packet working directory and original child no-review status
+clarified; focused recheck requested. Q1 single-pole limit and Q2 full actual
+initialized target placement retained open. This accepts the paper checkpoint
+only. Full returned review follows with formula typography normalized.
+
+> **Verdict.** The exact patch supports the signed coarse-kick formula, the conditional result that the guarded cut test excludes no candidate endpoint carry at a fixed actual start, and the uniform vanishing of four signed pole lifts on the stated cofinal subsequence. The c=6 collapse criterion is an exact equivalence, but its limit and the target placement of the full initialized phase remain unproved. This is a paper checkpoint, not acceptance of V or M4.
+>
+> **Defects — none found.** Reindexing the finite-polynomial tail leaves precisely the n+1 row. Its remainder is strictly positive because the positive weight equals the total absolute negative weight and occurs at the largest argument. Iteration gives Δ_(v+k)−16^kΔ_v=−δ/q. The error is smaller than the rational predecessor gap uniformly, and the integral case gives the preceding integer, as required by (1). For the guarded cuts, the entire endpoint family lies within (16^k+1)/q of the same actual output. This proves indistinguishability by those floors, not attainability of every candidate or a general prohibition on avoidance arguments. The four exponent reductions give the stated signs and bounds, and the split retains the initialized head, all four remaining raw poles, and the old filter. For (3), uniformly small centered representatives force the neighboring integer discrepancies to vanish, so there is no wrap and the corner gives the exact maximum.
+>
+> **I1 — Reproduction wording, current documentation.** At docs/m4-crt-phase.md:1863, identify the packet as the working directory for python3 -u check.py. Attribute “no independent review” explicitly to the original child report when recording this review. The checker is in the packet, not beside the repository document.
+>
+> **Q1 — Single-pole collapse, open.** The centered modular-power ratio in (3) still needs a cofinal bound or a nonvanishing obstruction. A small corner residue modulo one alone is insufficient because it does not exclude intervening wraps. This question does not block the paper checkpoint.
+>
+> **Q2 — Full initialized placement, open and blocking V.** Even a proof of (3) leaves the initialized S_(m−2), the other poles, and the amplified filter. The missing bridge is a cofinal target-band estimate for the full phase, or another argument giving the fixed recurrence visits to every open interval beyond every threshold. For this route the transfer must keep an interior margin for the tail and the recurrence index M+j+k+1.
+>
+> **Evidence limits.** Read the exact three-document patch at baseline f9e92a722e9390a10c215d4867547597b8963718, AGENTS.md, the replacement and disposition procedure, both full adversarial guides, and the relevant quarter-anchor, shifted-tail, orbit and V interfaces. Verified the supplied patch, both guide, and all three author-packet SHA-256 values. The parent replay file hashes identically to receipt.txt. Inspected the checker and receipt without executing it. The 27 separating floor fixtures, eight miniature folds and admissible corner fixtures are finite arithmetic checks, not evidence for the asymptotic limits or visitation. No builds, probes, edits, external source verification, or new Lean claims.
+
+Focused follow-up returned in full:
+
+> I1 is implemented and verified. The reproduction note names the packet working directory containing check.py and clearly distinguishes the original child report from the completed independent review.
+>
+> The final patch hash matches the supplied value. The focused comparison found no mathematical changes or new defects. Q1 (single-pole collapse) and Q2 (full initialized target placement) remain open, and V/M4 remain incomplete. The follow-up was read-only. Documentation and whitespace checks are caller-supplied evidence.
+
+I1 accepted/applied/rechecked; no defects; both Q items remain explicit.
+Review complete. No kernel-checking or originality claim.

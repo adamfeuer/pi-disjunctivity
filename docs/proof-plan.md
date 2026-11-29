@@ -1266,10 +1266,16 @@ pure-dyadic filter predicts each later common-output prefix below the spacing
 arithmetic bounds ambiguous columns by Q/8, uniformly over the original h
 shifts; this is not a count of signs or visits. Independent review found no defects;
 no new Lean implementation or V conclusion is claimed from this investigation.
-The next arithmetic question concerns the ACTUAL p_j plus the high dyadic
-carry integers in the nonexceptional comparisons, with every target margin
-and cofinal-scale requirement retained. The new exceptional-column bound and
-more accurate approximation do not provide those target-band placements.
+The ACTUAL p_j plus the high dyadic carry still needs cofinal placement in
+every interior target band. A subsequent [ordinary-kick and cofinal-pole test](m4-crt-phase.md#ordinary-physical-kicks-and-four-actual-dyadic-anchor-pole-lifts)
+determines the coarse forcing integer, but every candidate endpoint integer
+passes the guarded missing-word test at the same actual starting state.
+Four raw pole lifts have a signed vanishing sum on a cofinal subsequence;
+the remaining initialized head is retained. Its first nonbinary pole gives
+an explicit centered modular-power test. Independent review found no defects
+in this paper test; neither target placement nor even that single-pole
+collapse is proved. Do not replace the open placement with more relative
+brackets or a full-period argument.
 
 ## 6. Assemble the proof of the original conjecture
 

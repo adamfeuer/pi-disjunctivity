@@ -8801,3 +8801,36 @@ Fresh03:24:52Z87% on same account/window/reset/credits: additional25block
 baseline96% gives9used16unused; original100baseline gives13used47unused.
 Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue authorized
 research through this checkpoint, with M4 incomplete.
+
+
+## 2026-11-29 — Ordinary kicks do not make the guarded hole test selective
+
+The [new exact paper test](m4-crt-phase.md#ordinary-physical-kicks-and-four-actual-dyadic-anchor-pole-lifts)
+reindexes the M-term geometric correction: each physical Taylor defect is
+positive, and its short weighted sum after the actual old-denominator scaling
+is superexponentially small. It determines the coarse integer forcing kick,
+including the integral case. The actual endpoint integer still remains.
+At the SAME actual initialized starting state, EVERY candidate endpoint
+integer passes the guarded absent-word cut test, within(16^k+1)/q of the
+same common output. This suspends that specific consumer, not local
+arithmetic generally, and asserts no attainability of varied candidates.
+
+A different exact opening: on cofinal s=2^r,r=2^u, exactly four raw binary-
+offset pole lifts of the actual quarter-head sum to a negative displacement
+between−300 and−120 times2^(16h+4v−s), uniformly vanishing. Actual
+S_(m−2), four remaining poles and filtered tail are all retained. One remaining
+c6 pole yields an explicit centered modular-power collapse criterion; its
+limit is unknown and success alone would still leave full target placement.
+Relative bracket refinements without that placement are deferred.
+
+Parent full packet read/reconstruction and unchanged exact replay exit0,
+empty stderr, byte-identical receipt.27 small separating floor cases,8 small
+folds and four admissible65536 rectangle-corner reductions at t1,2. These
+are not asymptotic or phase-distribution evidence. Separate review found
+no defects; I1 reproduction/evidence wording clarified, Q1/Q2 retained.
+Full returns/scope/hashes in the existing review record. No Lean changes.
+Latest03:39:27Z87%, same account/window/reset/credits, additional25block
+baseline96% gives9used16unused; original100baseline13used47unused.
+Astra7 launch87→end87 whole points, not zero usage. Reserve72%,ceiling71%;
+no reset/purchase/credit use. V/M4 remain incomplete; continue authorized
+investigation of an actual global phase or the precise residual test.
