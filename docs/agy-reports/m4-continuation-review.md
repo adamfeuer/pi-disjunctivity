@@ -7411,3 +7411,45 @@ Single focused follow-up:
 > - **I2 resolved.** Termwise limits the quarter-resonance conclusion to single-term negligibility and leaves block cancellation open.
 >
 > No new defects, improvements, or questions. Q1 remains open for V/M4 and nonblocking for this checkpoint. I reviewed only the supplied replacement text and ran no commands or checks.
+
+
+## Actual suffix signs and common-output prefix grid — 2026-11-29 UTC
+
+Discovery worker actual_suffix_aggregate_astra, Astra/Medium, supplied the
+immutable `/tmp/pi-m4-suffix-moments.mhstAjiJ/` report/checker/receipt with
+hashes in the owner. Fresh independent Sol/Medium reviewer
+`/root/suffix_grid_review` assessed baseline8a5d4bbbfc74be063193c38b83b8ce791851a550
+and exact owner append `production.patch`, hash
+afa57bbd716f90e18d3493601e1f3fd6c75888f7a456b08e75f19649a2238e4d,
+to [actual suffix/grid](../m4-fourier-windows.md#actual-suffix-cancellation-and-joint-grids-of-older-prefixes).
+Both full guides read, unchanged hashes as preceding reviews. Parent exact
+replay1308 assertions exited0, stdout byte-identical. No initialized prefix
+or pi-digit census; large tests use modular coefficients. Prior38process/docs94
+checks passed; no Lean change. New results are reviewed paper mathematics.
+
+No D. I1 explicit t>=1,d>=4t,1<=D_ell<=M/2 and odd d implemented/rechecked,
+with eventual validity for fixed t and chosen growing Q. Q1 actual canonical
+comparison signs are unresolved; no grid or finite fixture supplies them.
+It blocks V/M4, not this scoped result. Full returns follow.
+
+Initial progress return:
+
+> Initial review complete. D: none. I1 nonblocking (docs/m4-fourier-windows.md ~3184–3209): state t>=1,d>=4t,1<=D_ell<=M/2 and d odd where integral clearing/lifting are invoked; explicitly note fixed t and the chosen growing Q ensure them eventually. Q1 (~3222–3232) only blocks V/M4: an A-specific estimate must put the positive canonical comparison into index arcs whose delta_s enlargement (and subsequent T_(M+j) displacement) stays inside the target, for some admissible j along unbounded anchors. A finite numerator census or repeat coefficient-grid checker cannot establish this. Independently read exact hunk and verified hashes of patch, report, checker, receipt and both complete guides; read AGENTS and procedure replacement/dispositions and traced Lean inputs by read-only source inspection. Analytically confirmed signs, integer clearing, uniform half/boundary/superlinear/growing exponents, mod-256 P_7(1)=159 via handwritten triangular recurrence, dyadic lifting, Fourier restoration and cyclic +1 lift. No replay/build/probe. Caller’s1308-assertion evidence has no actual initialized prefix or pi-digit census; new statements remain paper-level. Focused follow-up available.
+
+Final return:
+
+> The signed half-block cancellation, opposite-sided bracket, and growing grid at a common output are sound as paper arguments. The grid is not a set of recurrence visits. Restoring each matching tail makes every corrected phase identical, so the unweighted Fourier cancellation does not transfer.
+>
+> **Defects:** None found.
+>
+> **I1 — Nonblocking, docs/m4-fourier-windows.md lines3184–3209.** State t>=1,d>=4t,1<=D_ell<=M/2, and odd d where clearing and lifting are used. Fixed t and the proposed growing Q both satisfy these conditions eventually. This makes the compressed argument directly checkable against the endpoint bound.
+>
+> **Q1 — Open, lines3222–3232.** An actual-prefix estimate must locate the unique positive canonical comparison in an arc that stays inside a prescribed target after grid error and the late-tail displacement, for some admissible j along unbounded anchors. This blocks V/M4, not the scoped paper results. More coefficient-grid fixtures cannot discharge it.
+>
+> I read both full adversarial guides and the replacement and disposition procedure, verified the exact hunk and packet hashes, and independently checked the mathematics and Lean input statements by read-only inspection. I did not run builds, probes, or the checker. The caller’s1,308 assertions are finite fixture evidence and sample no initialized prefix phases or pi digits.
+
+Single focused follow-up:
+
+> I1 resolved. The only change to the reviewed hunk makes the clearing and lifting hypotheses explicit. They hold eventually for both fixed t and the growing Q: the smallest cutoff is(t+1)*d-v-t>0, the largest is polynomial in s and hence below M/2, and t=O(log s) gives d>=4t. Even s makes d odd.
+>
+> No new D/I/Q items. Q1 remains open and blocks V/M4, not this paper result. This was a read-only text comparison and mathematical recheck. No builds, probes, or checker runs.

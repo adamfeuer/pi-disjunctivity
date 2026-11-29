@@ -3116,3 +3116,133 @@ They do not instantiate asymptotic admissibility or prove PNT/the paper
 bounds. Independent review completed without defects. I1 height-upper-bound
 and I2 termwise-resonance scope clarified and rechecked. Q1 actual aggregate
 and old-prefix consumer remain open. No Lean change; V/M4 remain open.
+
+
+### Actual suffix cancellation and joint grids of older prefixes
+
+Keep M=2^s, d=s+3, X=8M, and admissible j=hd+v from the preceding
+section. Let T_m be the actual positive tail, S_m+T_m=16^m*pi. The
+checked integer raw moments are
+U_k=sum_(r,c)16^(-r-1)*gamma_c*(8(r+1)+c)^k. For0<=D<=M/2 put
+P_k(D)=sum_(r,c)16^(-r-1)*gamma_c*(8D-8(r+1)-c)^k, also integral by
+binomial translation. Finite geometric division gives, for n>=1,
+
+    T_(M-D)=sum_(k=0)^(n-1)P_k(D)/X^(k+1)+R_n(D),
+    abs(16^E*R_n(D))
+      <=2*2^(4E-(n+1)*d)*[8*(D+n+2)]^n.                 (SE)
+
+Indeed X-x>=X/2 for x=8D-8(r+1)-c, and summing the absolute geometric
+weights with (D+r+2)^n<=(D+n+2)^n*exp(r) proves this bound. This is
+finite expansion, not a claim of convergence of an asymptotic series.
+
+The actual suffix excluding A(M) has the exact endpoint identity
+
+    C_B(j)=sum_(H=1)^B16^(H+j)*A(M-H)
+          =16^(j+B+1)*T_(M-B-1)-16^(j+1)*T_(M-1).
+
+The full initialized phase retains
+16^j*S_M=16^(j+B+1)*S_(M-B-1)+C_B(j)+16^j*A(M).
+For even s take B=s/2+1, D=B+1. At the first endpoint use n=4h+2,
+E=j+D; then4E=nd+2+4v. At the other use n=4h,E=j+1;
+4E=nd+4+4v. All polynomial terms clear integrally, and (SE) bounds
+both scaled errors by2^(-s/2+o(s)), uniformly over admissible h,v.
+
+There is also a sign. R_(4h)(1)<0 since u^(4h)/(X+u) increases for
+u>0 and the actual weights put the positive coefficient at the smallest
+u. At D=s/2+2, terms r<=D-2 have positive combined remainders.
+The r=0 contribution in X^n*R_n(D) is at least
+5*n*(8D-14)^(n-1)/(16X); the possibly negative tail is at most
+16*16^(-D)*[8(n+2)]^n/X. As n/D tends uniformly to zero, the latter
+is negligible. Thus X^n*R_n(D)>=1/X eventually, and
+
+    C_B(j)=integer+eta, 0<eta<=2^(-s/2+o(s)).
+
+The isolated quarter cancels collectively in this actual adjacent block.
+The dyadic part alone can approach the integer from the other side; it
+must not be confused with this full signed raw sum.
+
+This gives an opposite-sided actual bracket. Write W=16^(M+j)*pi and
+Y=16^(j+D)*S_(M-D). Up to integer translations,
+Y=W-epsilon_D with1/X<=epsilon_D<=2^(-s/2+o(s)), while
+S_(M+j)=W-T_(M+j) and0<T_(M+j)<=1/(64M^2). The checked current
+frozen phase is W+epsilon_M,0<epsilon_M<2^(-s/4), after translation.
+Hence the actual output lies strictly between the two initialized prefix
+lifts. For0<=a<b<=1, sufficiently large even s and admissible j,
+fract(Y) in(a,b-2^(-s/3)) suffices for bbpRecurrence(M+j+1) in(a,b).
+That placement premise remains unproved.
+
+Other blocks need not vanish. For B=s, D=s+1 use n=4h+4. At v=0,1
+the final uncleared term is P_(n-1)(D)/2^(8-4v); for v>=2 all terms
+clear, with o(1) remainder. If h=1 and32 divides s, the residues at
+v=0,1 are159/256 and15/16, using P_7(1)=159mod256 and D=1mod32.
+A specified superlinear aligned block also vanishes: for fixed
+0<beta<1/32 choose D=d*floor(beta*s^2/(d*log_2 s)), B=D-1.
+Then(SE) gives an older-endpoint error at most
+2^((-1/4+8beta+o(1))*s), still uniform. These excisions retain the actual
+older prefix and do not estimate its real position.
+
+There is a joint initialized-prefix grid at a COMMON output, distinct
+from the prior tail grid at different times. Take t>=1, Q=16^t, q=Q/8,
+and require d>=4t and1<=D_ell<=M/2 in the construction below. Even s
+makes d odd, as needed for lifting. Fixed t and the stated growing Q
+both meet these conditions for all sufficiently large even s. Choose
+ell=h+t+1,...,h+t+q and set
+
+    D_ell=(ell-h)*d-v-t, E_ell=j+D_ell=ell*d-t,
+    F_ell=P_(4ell-1)(D_ell) mod Q.
+
+For large even s,(SE) and integral clearing give the actual identity
+
+    16^E_ell*S_(M-D_ell)=W-F_ell/Q-epsilon_ell mod1,
+    epsilon_ell=16^E_ell*R_(4ell)(D_ell).               (JG)
+
+The residues F_ell are exactly all7mod8. To prove this, use the finite
+Taylor/Stirling weights w_a from the previously reviewed PB argument:
+P_k(D)=-sum_a w_a*(a-8D)^k mod Q for odd k. Even bases vanish for
+ell>=t+1, and odd weights have odd sum since U_1=-1. With b=2^i
+and16b dividing Q, the odd-base exponent change contributes0mod16b;
+changing D by db contributes8bmod16b, higher powers vanish. Therefore
+F_(ell+b)-F_ell=8bmod16b. Binary lifting and the known7mod8 residue
+prove a permutation of the q labels. No independence assumption is used.
+
+The grid may grow: take the largest16-power Q<=s/(8*log_2(s+2)).
+Then q tends to infinity, D_ell<=(1/64+o(1))*s^2/log_2 s,
+4ell<=(5/16+o(1))*s/log_2 s, and(SE) gives uniformly
+
+    abs(epsilon_ell)<=delta_s=Q^-1*2^((-3/8+o(1))*s)=o(1/q).
+
+At EVERY admissible output of every sufficiently large even s these
+actual amplified older-prefix samples have maximum circular gap at most
+1/q+2delta_s=O(log s/s). Thus they hit every fixed open interval.
+They are different initialized cutoffs amplified to the SAME output time,
+not actual recurrence visits. For any fixed nonzero integer m the unweighted
+Fourier mean is at most2*pi*abs(m)*delta_s eventually. Restoring each
+matching tail makes EVERY sample exactly W and that mean exactly e(mW),
+of modulus1. The late actual prefix further subtracts the same T_(M+j).
+This is an exact failure of carrying the unweighted cancellation to the
+corrected output average.
+
+A canonical carry remains. Order cutoffs by F_ell=7+8k and write their
+actual residues y_k=u_k/q_k in[0,1). The cyclic differences are congruent
+to -1/q+epsilon_k-epsilon_(k+1). These chosen negative lifts sum to-1;
+the actual real differences sum to0. Exactly one cyclic step is therefore
+upwards. Its position locates W to O(log s/s), within delta_s of the
+corresponding oriented grid arc. The exact sign test is
+u_(k+1)*q_k>u_k*q_(k+1). This retains the initialized canonical branch;
+the residue permutation or signed prefix bracket does not locate it.
+A next actual-arithmetic test must bound those paired numerator signs
+across unbounded anchors and admissible j, not infer output density from
+the uniform uncorrected grid. No such estimate has been proved.
+
+Immutable Astra/Medium packet `/tmp/pi-m4-suffix-moments.mhstAjiJ/`: report
+`f21c1392337816b574777c4704fbb56aa741d35c30bd9f1e771c9d82be8dbc1c`,
+checker `7abdd2140ef54f16c4081a1e3c12db42fbcfc1fb1d1351f378e9750d97309da8`,
+receipt `5f78ba6dcbc8e0da70c937a82d63e8b36b94ffb5318b4bd352b1bf28d6e556f6`.
+Parent replay1308 exact assertions matched: eight signed half-blocks,
+twelve boundary cases and five exact grids with610 labels (two growing).
+The checks sample no pi digits or initialized prefix phases; they do not
+prove asymptotic statements. New arguments are paper-level, relying on
+checked integer-moment/dyadic results and the reviewed PB representation.
+Independent review completed without defects. I1 fixed/growing grid
+hypotheses made explicit and rechecked. Q1 actual canonical comparison
+remains open. No Lean change; V/M4 remain open.

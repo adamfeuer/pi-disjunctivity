@@ -8439,3 +8439,42 @@ account/prolite/window/credits31793.4978140000. This new Astra-overlap
 baseline is95%; previous Astra interval already charged1account-wide point.
 Additional25block baseline96%:1charged/24unused; original100trial:
 5charged/55unused. Reserve guard72%,ceiling71%; no credit use/reset/purchase.
+
+
+## 2026-11-29 — Signed actual suffix and common-output older-prefix grid
+
+[Actual suffix endpoint moments](m4-fourier-windows.md#actual-suffix-cancellation-and-joint-grids-of-older-prefixes)
+show the half-logarithmic adjacent block cancels its isolated quarter, leaving
+integer plus strictly positive o(1). An actual older initialized prefix lies
+below the output in a common lift and the checked frozen current prefix lies
+above, giving an additional conditional right-margin transfer. Other blocks
+retain159/256 or15/16 at boundary offsets; specified longer aligned suffixes
+also vanish. These are actual arithmetic, not phase resampling.
+
+A moving family of actual amplified older-prefix samples at each common
+admissible output has maximum gap O(log s/s), via a shifted7mod8 coefficient
+permutation with growing q. Their unweighted fixed-frequency mean tends to0,
+but restoring each matching tail gives exactly the SAME output and a mean
+of modulus1. No actual recurrence hit follows. The unique upward canonical
+comparison among these ordered actual residues locates the output; no estimate
+selects that comparison's label or target arc. This is the explicit gap,
+not an unresolved integer-moment or grid computation.
+
+Parent replay1308 assertions matched byte-for-byte, no prefix/digit census.
+Independent review no D; I1 fixed/growing grid hypotheses applied/rechecked.
+Q1 actual paired-numerator signs remain open, blocking V/M4. Full scope,
+evidence and returned reviews in the
+[review record](agy-reports/m4-continuation-review.md#actual-suffix-signs-and-common-output-prefix-grid--2026-11-29-utc).
+No Lean/dependency change or M4 acceptance.
+
+Astra2 overlap00:34:25.073628Z95% to00:46:55.510882Z94% charges1point
+account-wide including supervisor, not pure model usage. Fresh00:49:35.174063Z
+remains94%,sameaccount/prolite/reset/credits31793.4978140000. Additional25
+block96%:2used23unused; original100trial:6used54unused. No credit/reset use.
+
+Next changed question: an A-specific signed inequality for actual paired
+canonical numerators or a new necessary consequence of a permanent actual
+hole. Fresh Astra/Medium worker canonical_sign_discovery_astra started00:49UTC,
+a20–30minute checkpoint, baseline94%. It must not merely rename BBP digit
+extraction or extend unweighted grids; initialization, all thresholds/intervals
+and n+1 remain fixed. Discovering a new mechanism is authorized research.

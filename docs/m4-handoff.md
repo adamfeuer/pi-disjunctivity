@@ -2,6 +2,31 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Second block checkpoint — 2026-11-29, 00:49 UTC
+
+The actual suffix result is independently reviewed: collective quarter
+cancellation with positive small residual, opposite-sided initialized-prefix
+bracket, boundary residues, and growing common-output older-prefix grids.
+Those samples hit intervals, but restoring their matching tails sends them
+ALL to one actual output. Unweighted cancellation does not transfer. The
+unique upward comparison of paired canonical rational numerators locates
+that output; no actual sign estimate or V is proved. Parent1308 checks
+matched, no defects; I1 explicit fixed/growing-grid conditions rechecked.
+Q1 signed canonical comparison remains open. No Lean/dependency changes.
+
+Sole fresh Astra/Medium worker canonical_sign_discovery_astra started00:49,
+20–30minute checkpoint to seek an actual A-specific signed inequality or a
+new consequence of permanent avoidance, avoiding renamed grid/digit extraction.
+Its fresh separate baseline00:49:35.174063Z is94%,schema1/exit0/nonstale,
+same original account/prolite/reset2026-12-05T21:34:44Z,credits31793.4978140000.
+Additional25block96%:2used/23unused; original60trial100%:6used/54unused.
+Astra2 previous overlap95% to94% charged1account-wide point including root.
+Reserve guard72%,ceiling71%; preserve all baselines. No reset/credit purchase/use.
+
+Continue authorized research after internal checkpoints. Exact V still requires
+all intervals and arbitrarily late actual recurrence visits at n+1; corrected
+prefix averages or reviewed obstructions do not discharge it. V/M4 incomplete.
+
 ## Second block checkpoint — 2026-11-29, 00:34 UTC
 
 The forcing-scale result is independently reviewed. Near-anchor one-edit
