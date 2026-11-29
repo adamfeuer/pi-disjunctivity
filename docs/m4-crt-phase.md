@@ -2038,3 +2038,12 @@ Independent review found no defects. I1 summary scale/finite-phase wording
 clarified; Q1 initialized placement remains open, and the old quadratic
 sign-to-zero enclosure fails the first precision gate as shown above. No
 imported Lean library, source code or axiom; V/M4 remain incomplete.
+
+
+The subsequent [Apéry precision and mixed-pole investigation](m4-shared-residuals.md#an-apéry-precision-test-for-rational-edits-of-the-initialized-orbit)
+crosses the quadratic precision gate with full reduced denominators and
+certified initialized evaluation, at independently reviewed paper level.
+A finite bank rejects every nonzero rational edit of bounded height, but the
+zero edit passes even under hypothetical actual avoidance. The distinct
+mixed-square conductor saving and its nondecaying real remainder are in the
+same record. Neither result places the actual initialized phase.

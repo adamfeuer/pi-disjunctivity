@@ -8064,3 +8064,51 @@ Focused follow-up returned in full:
 I1 accepted/applied/rechecked. Q1 precision substep partially resolved only
 for the sign-to-zero interval; full initialized placement retained open.
 Review complete. No acceptance of V/M4.
+
+
+## Apéry precision bank and actual mixed-square poles — 2026-11-29 UTC
+
+Fresh independent Sol/Medium `/root/actual_beukers_mixed_review` completed
+read-only replacement review against b936f6fa16dab51e59b02f44968d9b7a97097d20.
+Initial exact four-document patch `/tmp/pi-m4-beukers-integration/scope.patch`,
+SHA697a59e05005d2533394031544f634b76fb681078860118701e9414e4ab88458;
+focused final SHAcecdeddaa8bc7644fd1526b8d51bf9ffd334bc4b4f7b50e8bde4084941a47eb3.
+Owner shared-residuals append, CRT downstream link, blueprint and proofplan;
+unrelated dirty work excluded. Both full guides read: Lean
+798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c,
+strategyc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+
+Author fresh Astra/Medium `/root/actual_quadratic_precision_astra`. Frozen
+core/mixed/checker/receipt and all source hashes in owner/packet. Parent
+read every report/checker, independently reconstructed finite-bank heights,
+Wald application, exact mixed residues and aggregate/density bounds. Unchanged
+checker replay exit0, empty stderr, byte-identical receipt:13 integral
+coefficient identities,481 Wronskians,59 modified-entry certificates
+(32 avoiding,27 hitting),104 old-pole and284 fresh-pole checks,512 raw
+compressed states,344 prime folds and actual exception n19,p113. None
+certifies asymptotics or actual visitation. Parent visually checked source
+renders; Beukers available facsimile is a Russian translation, not original
+English. Source-contract/PDF skills provide mapping/evidence, not review or
+kernel certification. No new Lean declaration, dependency or axiom.
+
+D1 accepted/fixed/rechecked: H-sign does not affect p² cancellation, since
+C changes by SH of pole order<=1; it does affect real leading cancellation
+and the stated p1 residue. I1 accepted/applied/rechecked: changed reconstructed
+W+h is not a changed value of pi. Q1 actual zero entry/word-conditioned
+placement retained; universal rational-entry equivalence is not preservation
+of a specific cylinder or of this quadratic tail. Density statements do not
+select dyadic anchors. Full returned consolidated review follows, with
+mathematical typography normalized. Closing the pending marker is status
+only, as explicitly allowed by the focused return.
+
+> Verdict. The corrected four-file patch supports the paper-level Apéry precision and finite-bank claims and the mixed-square conductor bounds. No defects remain after focused recheck. It does not establish an actual initialized visit, and V/M4 remains incomplete.
+>
+> D1 — Fixed. The original patch overstated the dependence of double-pole cancellation on the sign of H. Negating H changes C by SH, which has pole order at most one in the band because only one head can be singular. The corrected text properly distinguishes this invariance from the sign-sensitive real cancellation and simple-pole formula.
+>
+> I1 — Implemented. The revised wording distinguishes the actual zero-initialized heads from artificial translates. Adding h preserves the oriented head differences and individual tails but changes the reconstructed common value from W to W+h, not the constant pi.
+>
+> Q1 — Open, blocks V only. Every nonzero rational edit of bounded height is rejected, but the actual zero edit passes every test, including under hypothetical avoidance. The checked rational-entry equivalence concerns universal late visitation, not preservation of a specified avoided cylinder or compatibility with the same quadratic tail. The mixed-pole density bound cannot select a sparse dyadic anchor either. The next decisive evidence would be a word-conditioned contradiction for the actual entry or an absolute guarded hit meeting the checked transfer’s same-anchor, shift and margin premises.
+>
+> I independently reconstructed the full-denominator gate, recurrence-defect clearing, Cramer height bound, Waldschmidt specialization and rational evaluation margin. I also checked the mixed principal and simple residues, the fixed-block root count before taking the large-block limit, the raw compressed positivity argument, and the real asymptotic. These support the stated16R+o(R) raw exponent,88n/3+o(n) mixed upper bound and56n/3 density lower bound, not an exact mixed exponent or circular placement.
+>
+> Coverage. Read the complete initial patch at baseline b936f6fa16dab51e59b02f44968d9b7a97097d20, SHA697a59e05005d2533394031544f634b76fb681078860118701e9414e4ab88458, and compared the focused final patch, SHAcecdeddaa8bc7644fd1526b8d51bf9ffd334bc4b4f7b50e8bde4084941a47eb3. Read AGENTS, the replacement procedure and both full guides, Lean adversarial798c3cc9…667c and strategy/toolingc4a04d75…d3b. Inspected the frozen reports, checker and receipts, the relevant Lean interfaces and prior paper reductions, and the supplied Beukers translation, JIS and Waldschmidt page renders. The original English Beukers facsimile was not inspected. Checker replay and docs validation are caller receipts. I ran no checker, build, or Lean probe and made no edits. The patch’s “focused recheck pending” marker can now be closed.

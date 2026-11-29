@@ -2,6 +2,49 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 04:28 UTC
+
+Public b936f6fa16dab51e59b02f44968d9b7a97097d20, remote synchronized04:28UTC.
+Apéry precision-bank and actual mixed-square paper work fully reviewed;
+D1 H-sign scope corrected/rechecked, I1 reconstructed-period wording clarified,
+Q1 actual zero-entry word placement retained. Parent full reports/checker
+read/reconstruction and unchanged replay exit0, empty stderr, identical.
+Source renders independently viewed, including Beukers translation (not an
+English facsimile) and Wald definition/corollary. No Lean/code changes.
+Docs94/whitespace pass. Preparing reviewed task-only publication; no active
+worker/reviewer. Preserve unrelated edits. This is not M4 acceptance.
+
+Owner is now docs/m4-shared-residuals.md last two sections; CRT links forward.
+Full conductor Apéry predictor crosses Q*width<1/2. A finite bank rejects
+every nonzero rational k/g edit by order<=C(1+N+log max(2,g,abs k)), C
+absolute but numerically unspecified, with actual initialized rational
+certification and all integer/error terms charged. ZERO edit passes even
+under hypothetical avoidance. Do not infer a word or same-quadratic-tail
+preservation from universal rational-entry visitation equivalence.
+Actual mixed C=T2n−(S−H)^2/4−(S+H)^2/2 cancels a band of double poles;
+remaining residue8q_p(2)−6sigma−2tau keeps actual incomplete endpoints.
+Raw quadratic logden16R, mixed upper88n/3, lower16n pointwise and56n/3 in
+lower-density sense; no exact mixed exponent/dyadic-density conclusion.
+C~16^n*pi/(16n), so not a small real remainder or proved circular return.
+
+Next bounded question must use ACTUAL zero-entry/word-conditioned absolute
+readout (e.g. mixed incomplete-endpoint correlation), not another relative
+edit rejection or uniqueness proof. No such implication has been supplied.
+V/M4 incomplete. Source inputs Beukers/PNT/Wald remain paper-level; pinned
+Mathlib search found irrational_pi and root hasSum_zeta_two, no located
+pi-transcendence theorem. No custom axioms/source proof imports authorized.
+
+Frozen `/tmp/pi-m4-beukers-shifts.kf0vJIcw/`, hashes in owner/review record;
+final reviewed scope `/tmp/pi-m4-beukers-integration/final-scope.patch`,
+SHAcecdeddaa8bc7644fd1526b8d51bf9ffd334bc4b4f7b50e8bde4084941a47eb3.
+Latest04:28:01.410063Z84%, same accountcee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z,credits31793.4978140000 unchanged. Additional25block
+baseline96% at2026-11-28T23:45:37.194261Z:12used13unused. Original60trial
+baseline100% at2026-11-28T21:35:38.146768Z:16used44unused. Astra8 author
+86→85 includes parent; review/finalization85→84 also account-wide.
+Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue authorized
+work. No PR authorized. A reviewed checkpoint is not a stopping endpoint.
+
 ## Live second-block continuation — 2026-11-29, 04:04 UTC
 
 Public f7357912e15c1bb67bb46e06038bda107948840e synchronized03:58:16UTC.

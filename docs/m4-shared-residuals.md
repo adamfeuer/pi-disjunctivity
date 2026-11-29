@@ -491,3 +491,169 @@ actual coefficients, full height, tail combination, derivative and selected
 root to a separation from Z+C_w. None of the three tests supplies that step.
 All statements here remain paper mathematics; the continuation review owns
 the exact artifacts, caller checks and separate criticism.
+
+
+## An Apéry precision test for rational edits of the initialized orbit
+
+Paper work at b936f6fa16dab51e59b02f44968d9b7a97097d20. No Lean declaration or acceptance. The goal is still: for every real 0≤a<b≤1 and every natural threshold N0, some n≥N0 has a<bbpRecurrence(n+1)<b for the original zero initialization. The approximation-order index below is independent of this orbit index.
+
+### Source contract
+
+Beukers, *A note on the irrationality of ζ(2) and ζ(3)* (1979), journal pp.268–270, Lemma 1 and Theorem 1, equations (4),(5), [DOI](https://doi.org/10.1112/blms/11.3.268). The [Zudilin-hosted Russian translation](https://www.math.ru.nl/~wzudilin/zw/Beukers79.pdf), PDF pp.1–3, preserves those equation numbers. Visually checked all three translated pages. The journal bibliographic record and publicly parsed English reproduction identify the original. The saved Beukers PDF is a translation, not an English journal facsimile. Jain–Tzermias, *Beukers' integrals and Apéry's recurrences* (2005), [journal PDF](https://cs.uwaterloo.ca/journals/JIS/VOL8/Tzermias/tzermias5.pdf), pp.1–4 (recurrence, initial conditions, Theorem 1.1 and signed integral). We write A for their b and B for their a. Waldschmidt, *Transcendence measures for exponentials and logarithms* (1978), [author-hosted PDF](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/JAustralMS25-1978-445-465.pdf), printed pp.445,452, definition and Corollary 3.2, both visually checked.
+
+For natural r, set d_r=lcm(1,...,r), d_0=1, z=ζ(2)=π²/6. Both rational sequences solve, for r≥1,
+
+    (r+1)² u_(r+1) = (11r²+11r+3)u_r+r²u_(r−1).
+    (A_0,A_1)=(1,3); (B_0,B_1)=(0,5).
+
+With P_r(x)=(1/r!)(d/dx)^r[x^r(1−x)^r],
+the integral of (1−y)^r P_r(x)/(1−xy) on the unit square equals A_r z−B_r. After r integrations by parts it equals (−1)^r times the positive integral of ψ(x,y)^r/(1−xy), where ψ=xy(1−x)(1−y)/(1−xy). Values at the exceptional corner may be assigned arbitrarily for integration. The integrable majorant 1/(1−xy) has integral z, by its nonnegative geometric series. The source gives max ψ=γ=((√5−1)/2)^5 ≈0.09016994. Positivity in the interior and strict inequality to its maximum off the maximizing set give 0<(−1)^r(A_r z−B_r)≤z γ^r, strict upper bound for r>0. For example, fix xy=t²: (1−x)(1−y)≤(1−t)²; maximize t²(1−t)/(1+t) on the diagonal. Differentiation gives t²+t−1=0. Truncation away from the singular corner, integrability/domination or nonnegative summation, and vanishing boundary terms in partial integration must be justified in a formal port. A convergence claim alone does not implement this proof.
+
+Expanding the original numerator, coefficients of x^i y^j are (−1)^(i+j) binom(r,i) binom(r+i,i) binom(r,j). The diagonal monomial integral is z−Σ_(k=1)^i 1/k²; an off-diagonal integral equals (H_i−H_j)/(i−j), H_i=Σ_(k=1)^i 1/k. Therefore A_r=Σ_i binom(r,i)^2 binom(r+i,i) is a positive integer and d_r² B_r an integer. This explains the stronger integrality used here; the JIS theorem initially represents both source coefficients as rationals. The PNT gives log d_r=r+o(r), in particular d_r≤3^r for sufficiently large r.
+
+### Rational predictor and full conductor
+
+Fix N≥0, T=16^N, W=Tπ. The rational center C_r=6T²B_r/A_r has actual full reduced denominator Q_r. Let D_r=d_r² A_r. Since D_r C_r is integral, Q_r divides D_r; this includes all dyadic factors. The signed integral enclosure of width 6T² z γ^r/A_r has cleared cost ≤6T² z d_r² γ^r, tending to zero when N→∞ and r≥cN with fixed c>2 log16/(log(1/γ)−2)=13.65608... (and for fixed N as r→∞). A fully rational interval useful in the tests is between C_r and C_(r+1). By the recurrence its signed Wronskian is
+
+    A_r B_(r+1)−A_(r+1)B_r=5(−1)^r/(r+1)².
+
+The initial determinant is 5 and each next determinant is the previous one times −r²/(r+1)². Signed errors place W² strictly between the centers. Their exact distance is
+
+    ε_r=30 T²/[(r+1)² A_r A_(r+1)].
+
+The error W²−C_r belongs to an interval of width ε_r incident to zero, with side (−1)^r. The rational endpoint difference is used as a *width* of this tail interval. It is not an additional center denominator: the exact lattice being tested is the one at C_r with its full reduced denominator Q_r. If a chosen center were moved, its denominator would have to be recomputed.
+
+The recurrence and positivity give A_r≤12^r, A_(r+1)≥[11r/(r+1)] A_r for r≥1, hence A_(r+1)≥3·11^r/(r+1). All B_r/A_r lie between 0 and 5/3 (successive ratios are weighted averages of the previous two). Therefore D_r ε_r≤10T² d_r²/[(r+1)11^r]. This entirely rational width crosses Q_r ε_r<1/2 eventually whenever r≥16N and N→∞, and as r→∞ at fixed N. This uses PNT for d_r=e^(r+o(r)); using only the coarser 3^r would require a larger multiple of N. The coefficient bit lengths and the reduced center bit length are O(r+N), independent of the large uniform rejection constant below.
+
+### Consecutive modular tests reject every bounded-height nonzero edit
+
+Let h=k/g with integers g≥1,k≠0, retaining the *literal* rational edit, including its integer part. No reducedness assumption on k/g is needed. If both W² and (W+h)² share the quadratic lattice plus the same tail interval, then for x=(W+h)²−W²=2Wh+h²,
+
+    ||Q_r x|| ≤ Q_r ε_r ,
+
+where the left side denotes distance to Z. This test lets the shifted quadratic numerator be any integer over Q_r. Fix K=max(2,g,|k|), Y=1+N+log K. There exists an absolute C such that some 0≤r≤C Y has
+
+    ||Q_r x|| > 2 Q_r ε_r.
+
+Different h can require different r. The collection of tests through this bound rejects every nonzero rational edit of the stated height, including any subset chosen by unit constraints and a guarded finite-word condition. The factor two allows certification using rational error in the initialized evaluator. No numerically explicit value or practically small constant C is asserted.
+
+**Proof.** Suppose the weaker inequalities ||Q_i x||≤2Q_i ε_i hold for i=s,...,L. Multiply each nearest integer by D_i/Q_i. This gives an integer t_i with |D_i x−t_i|≤2D_i ε_i, preserving the implication in the correct direction even if the product integer is no longer nearest. Write r_i=t_i/d_i². Then
+
+    |A_i x−r_i|≤2A_i ε_i≤20 T² 11^(−i).
+
+For s<i<L, d_(i+1)² times the Apéry recurrence defect of r at i is an integer (nested d_i). Because A_i x solves the recurrence, the integer's magnitude is bounded by 25740 (i+1)² T² (9/11)^i once d_(i+1)≤3^(i+1). Indeed the sum of absolute coefficients is ≤13(i+1)² and each error is ≤20 T² 11^(1−i). Choose s bounded by an absolute constant times 1+N, sufficiently large that the bound is <1 at every i≥s and the lcm bound holds. Every interior defect is then zero. Consequently r_i=c A_i+e B_i throughout [s,L] for rational c,e, solved from the first two rows. Their determinant is 5(−1)^s/(s+1)². Both denominators divide F=5d_(s+1)^4. This conservative common multiple clears the products in Cramer's rule. From |x|≤8TK+K², A_i≤12^i, |B_i|≤2A_i, and |r_i|≤A_i |x|+20T²11^(−i), we obtain
+
+    log max(16,F,|c|,|e|) = O(Y).
+
+Here constants are absolute; only indices s,s+1 enter this height bound. At the far endpoint L, the bound for r_L and the adjacent signed enclosure for B_L/A_L give
+
+    |x−c−e z| ≤ 20T²11^(−L)/A_L + |e| ε_L/(6T²)
+                ≤ exp(O(Y)) 11^(−L).
+
+Form the integer polynomial P(X)=6g² F[2T(k/g)X+(k/g)²−c−e X²/6]. Its linear coefficient 12gFkT is nonzero. Degree ≤2, and log max(16,height P)=O(Y). Waldschmidt's degree-2 specialization gives log |P(π)|≥−2^41(log max(16,height P)+2 log2)(1+log2). The endpoint upper bound, including factor 6g²F, is exp(O(Y)−L log11). A sufficiently large absolute multiple L of Y makes this upper bound strictly less than the source lower bound. This contradicts simultaneous survival and proves the finite-index statement. This is an existence bound with an unspecified starting threshold for the lcm estimate. In the qualitative version no quantitative measure is necessary: eventual exact recurrence would imply x=c+ez in the limit, contrary to transcendence of π for h≠0. Applying the qualitative argument after any fixed starting index yields infinitely many rejecting tests. A general real x passing all sufficiently late tests must lie in Q+Qz; we have not proved a converse for all rational coefficients.
+
+For actual evaluation, let L_R=16^(N−R) S_R, R≥N, from the original zero entry, including its integer part. From the reviewed positive linear tail, 0<W−L_R<δ_R=16^(N−R)/[(8R+9)(8R+10)]. At xhat=2L_R h+h² the strict *rational* certificate is
+
+    ||Q_r xhat||−2Q_r |h|δ_R > Q_r ε_r.
+
+A rejecting index with slack two is certifiable when 4|h|δ_R<ε_r: one evaluation error transfers from W to its rational center and the second pays for certification. Since ε_r≥30T²/[(r+1)²12^(2r+1)], R=O(1+N+r+log K) suffices. The initialized prefix is rational, including all partial numerators, denominator factors and entire integer part. This evaluation does not replace W by its fractional part. The certificate uses no assumption about digits of π. It also does not permit a coarse quarter-scale approximation without charging the amplified error. The arithmetic length of any such individual input or test is O(N+r+log K) bits (prefix denominator bounded by the lcm through 8R+8 and possible rescaling by 16^(R−N)); enumerating all k may require exponentially many individual tests. A coherent raw edit multiplied by 16^(N−n0) may have an additional integer part; use that actual lifted k, never identify edits modulo 1 in the square test.
+
+### Finite word-conditioned test and first missing implication
+
+At N=15,30 use the three physically aligned initialized heads S_N, −Shat_N, P_(2N/15) from the reviewed Pschill construction. All old cutoffs are N here, so no raw-vs-output integer lift is lost. Set g equal to the actual gcd of the three full denominators. For each of two prescribed interior centers, enumerate integer k in a fixed radius-100 neighborhood of the displacement placing the changed output near that center. Retain k≠0 only if each actual head plus k/g has exactly its former reduced denominator and the full initialized rational W enclosure puts its altered phase strictly inside the requested guarded interval. Inspect the altered recurrence by its literal changed-entry value fract(S_(N+j)+16^j k/g). The target is the open cylinder (1/2,9/16) for digit 8. With center 1/5, all four altered indices N+j+1, j=0..3, lie in (9/50,11/50). With center 17/32 the altered recurrence at N+1 lies inside the target by margin >1/100. Exact finite results:
+
+| N | approximation order | bits(g,Q_r,D_r) | linear cutoff for modular certificate | avoiding edits rejected | hitting edits rejected |
+|---|---:|---|---:|---:|---:|
+| 15 | 240 | 69,1485,1513 | 397 | 26 | 23 |
+| 30 | 480 | 128,3009,3050 | 793 | 6 | 4 |
+
+Each strict modular certificate has net margin >10^(−6), after charging both the signed quadratic interval and the full linear uncertainty. Also independently checked both signed square endpoints against a finer *rational initialized* enclosure. The fixtures use the actual numerator to construct artificial edits; they do not test or print the initialized orbit's target membership. Adding h to the three oriented heads preserves their pairwise differences and exact individual tails, but changes the head numerators and reconstructed common value from W to W+h. The unchanged pi and its zero-initialized heads are not alternative solutions. These two aligned diagnostic cutoffs are not dyadic transfer anchors. No recurrence hits for the original entry, cofinal dyadic guards or census of π digits follow.
+
+The zero edit has x=0 and passes *every* necessary test, independently of every word and of hypothetical avoidance by the initialized recurrence. Thus the arithmetic discriminator rejects altered hitting entries as well as altered avoiding entries. An implication from actual avoidance to a nonzero rational displacement required to pass these same tests has no proof. No aspect of the word condition established here forces such a displacement, or rules out the surviving zero entry. This remains the first unsupported step toward V.
+
+### Bridge and evidence limits
+
+The local Orbit.lean theorems pow_mul_pi_eq_bbpPartialSum_add_bbpTail and bbpRecurrence_succ_eq_fract_bbpPartialSum give respectively the inclusive initialized enclosures' starting identity and original recurrence output n+1; the upper bound on E used above is paper mathematics in m4-shared-residuals.md. The checked B1 original series is not the Beukers identity. Pinned Mathlib source has the root theorem hasSum_zeta_two for the zero-based real reciprocal-square series, whose n=0 term is zero by Lean's division convention. Relating that series to z=Σ_(k≥1)1/k² requires reindexing. No existing local theorem proving the Apéry recurrence, its signed integral normalization, the degree-two π lower bound, or these modular conclusions is claimed. The supervisor's declaration search located irrational_pi, but the transcendence-measure argument requires more. Any formal attempt would have to prove its analytic and arithmetic inputs within the existing Mathlib-only trust boundary; no external proof code, axiom, compiler run or Lean edit is supplied. No M5 assembly.
+
+The separate mixed-poles.md records the actual initialized p² arithmetic, its first uncancelled pole, density estimate and remaining obstruction. These are supervisor/worker paper reconstructions; neither that document nor this one replaces independent review.
+
+Run python3 -u check.py in this packet. Only Python standard-library integer/rational arithmetic is needed. It checks 13 monomial integral coefficient expansions, 481 exact signed determinants, two initialized finite enclosures, 59 changed-entry certificates (32 avoiding, 27 hitting), and local residues. No actual phase membership is reported. An initial finite-fixture run exited 1 after the modular certificates: its new mixed test mistakenly called the unsquared-denominator helper for T. The retained initial stderr and receipt show the assertion failure; a direct squared-denominator sum repaired it. The accepted checker was run twice with exit 0, matching receipts and empty stderr. The fixture counts are examples only. The finite rejection theorem, average conductor bounds and open V status are paper arguments, not certified by those runs.
+
+## Mixed squares and the actual quadratic conductor
+
+Different arithmetic test at the same baseline; paper reconstruction, reviewed source inputs as in docs/m4-{shared-residuals,prime-compression,prime-square-lift}. The result addresses both valuations and the real size. Forcing before the cutoff is exactly initialized.
+
+At natural n let W=16^nπ, S=S_n, H=Shat_n with its original negative period, T=T_(2n) the quadratic prefix. Define
+
+    C = T−(S−H)²/4−(S+H)²/2 = T−3(S²+H²)/4−SH/2.
+
+The quadratic expression subtracted from T has the same leading real squared period as T, so that leading term cancels in C. It cancels the old double poles in (16n+7)/3<p≤8n, where p is prime, say p>5. The real leading-period cancellation and the displayed simple-pole formula retain the original sign of H. The old double-pole cancellation itself is unchanged on negating H: the resulting change in C is SH, with pole order at most one in this band. Throughout, congruences of rationals require p-integral input.
+
+In the indicated band the quadratic table sees p and 2p and no other multiple. Each of these denominators occurs at one row. The old tables see p only (never 2p), and only S for p=1 mod4 or only H for p=3 mod4. Put χ=(2/p), s=2^(−(p−1)/2). For r=p mod8 in {1,3,5,7}, the active linear coefficients times 2^((r−1)/2) are 4,−4,−4,4, i.e. 4χ. Thus the pole part of the normalized active head is a/p with a=4χs≡4 mod p. Write its p-integral remainder as σ, and the normalized inactive head as τ, both normalized by 16^(−n). For the normalized T the coefficient of 1/p² is 16χs−4s²: the four odd coefficients times 2^((r−1)/2) are 16,−16,−16,16, and the even (2p) row contributes −4s² in both classes. The other T terms are p-integral. Consequently the principal coefficient of 16^(−2n)p²T is 12 modulo p whereas that of 16^(−2n)p²(S²+H²) is 16 and that of the normalized p²SH is zero. The mixed coefficient in C removes the entire p^(−2) pole.
+
+Let q_p(2)=(2^(p−1)−1)/p. At the next order the p-integral normalized residual has actual residue
+
+    R_p(n)=p16^(−2n)C ≡ 8 q_p(2)−6σ−2τ  (mod p).
+
+Indeed the remaining top-row quantity before dividing by p is 16s(χ−s). From s²≡1−p q_p(2) mod p² and s≡χ mod p one gets s≡χ(1−p q_p(2)/2) mod p². The linear cross term then contributes −a(3σ+τ)/2. Thus a simple pole survives exactly when R_p(n)≠0 mod p. This involves the complete initialized regular parts, including the incomplete endpoint. None of those contributions is interchangeable with complete residue-block identities; the prior exact endpoint-lift boundary in docs/m4-prime-square-lift.md applies. In particular independence or distribution of Fermat quotients is not a premise or an outcome.
+
+There is a coarse but unconditional aggregate result. As M tends to infinity, the total missing log weight
+
+    Σ_(M≤n≤2M) Σ_((16n+7)/3<p≤8n, R_p(n)=0) log p = o(M²).
+
+Fix an integer H0≥1 first. For a fixed eligible p the n in this interval form a consecutive interval of length O(p), and p is comparable to M. For 1≤h≤H0 and both n,n+h in that interval, the pole part a/p stays fixed in the normalized old head. Taking differences of the actual initialized sums gives
+
+    R_p(n+h)−R_p(n)
+      = −2·16^(−n) Σ_(j=1)^h 16^(−j)[3A_active(n+j)+A_inactive(n+j)]  (mod p).
+
+Here A_active is the rational forcing row function (A or Ahat according to p mod4), not the Apéry integer. The denominator of every intervening row is a p-unit in the band; the only possible singular row is the already included p below the first increment. For fixed h and choice of active class the sum in brackets with weights is a rational function f_h(n) over Q. Its rational numerator has degree O(h) upon multiplying all shifted row denominators. That numerator is nonzero: the leading 1/n coefficient of A is zero, that of Ahat is −15/16, and the coefficient of Ahat is either 1 or 3 times the positive sum of the geometric weights. Hence only finitely many primes can annihilate the entire polynomial for any h≤H0 and either class. All such exceptions disappear in the limit M→∞ at fixed H0. A nonzero polynomial over F_p then has O(h) roots; the physical n interval is shorter than p (also O(p) suffices). Each ordered zero pair at distance h gives a root. Across h≤H0 there are O(H0²) such close pairs. Partition the interval into blocks of at most H0 consecutive integers; at most one zero per block need not be paired with another zero, and every extra zero accounts for a close pair. Thus #zeros ≤O(p/H0+1+H0²), uniformly for eligible p sufficiently large for that fixed H0. PNT gives Σ_(p≈M) log p=O(M). The total weight is therefore O(M²/H0)+O((1+H0²)M), with an absolute coefficient in the leading term. First M→∞ then H0→∞ yields the assertion.
+
+For fixed η>0, all but o(M) of the n in [M,2M] have missing log weight ≤ηn, by Markov's inequality. PNT gives total old-band log weight (8/3)n+o(n). Fresh primes 8n+7<p≤16n+1 always have v_p(C)=−2: both old heads are p-integral and T has only d=p at an odd row, a p-unit coefficient (normalized principal residue 16). Thus log den(C)≥16n+o(n) at every large n. More strongly, for every η>0,
+
+    #{M≤n≤2M : log den(C_n)<(56/3−η)n}=o(M).
+
+This is a lower bound in density, not a uniform statement at dyadic anchors, nor an asymptotic for the full reduced conductor. The finite check at n=19, p=113 has C p-integral despite an old active pole and a quadratic double pole. Thus the simple pole does not survive at every old prime. The other 104 old-band pairs in the fixed fixtures n=15,30,45,60,90 all retain theirs. The density estimate uses the rational row-difference proof, independently of these counts.
+
+The real remainder does not decay. With E=W−S, F=F_(2n)=W²−T, and V0=S+H, the exact value is
+
+    C = W(2E+V0)−E²−E V0−3V0²/4−F.
+
+The established V0~1/(16n), E~1/(64n²), F=O(1/n²) imply C~16^nπ/(16n). Retaining its full integer part matters. It cannot simply serve as a small real or circular square residual. There is no useful word-conditioned sign or target separation of C. A different next inquiry is whether retaining the actual incomplete endpoint in the simple-pole identity supplies a mixed CRT phase correlation for the literal residual W(2E+V0), after removing its full integer part with a certified margin, under the hypothesis of an avoided block. A density-one collection of nonzero residues gives no such correlation, especially at the specified dyadic indices. Uniform primitive reductions that ignore the normalized regular parts are already blocked by n=19, p=113. No new source, kernel assertion or target hit is implied by this inquiry.
+
+### Raw quadratic cost and strict aggregate denominator saving
+
+A further parent-suggested comparison evaluates the complete baseline. With the seven actual quadratic coefficients β_r=(16,−16,−8,−16,−4,−4,2) at 1≤r≤7 and zero at residue zero, put b_r=2^floor(r/2) β_r. The list is (16,−32,−16,−64,−16,−32,16). For odd p with p²>8R+7, p≤8R+7, the normalized p²16^(−R) T_R mod p equals
+
+    Σ_(a=1)^floor((8R+7)/p) χ_2(p)^a b_(ap mod8)/[a²2^floor(a/2)].
+
+Indeed d=ap, j=(ap−r)/8; use 16^(−j)=2^(−a(p−1)/2) 2^((r−a)/2), and Fermat/Euler for p-integral terms, setting the unsupported residue zero to zero. All other physical rows vanish modulo p after multiplication by p². The first cofactor equals +16, and the second, if present, is −4. For a≥3 the absolute tail has bound (64/9)Σ_(a≥3)2^(-floor(a/2))=32/3, so *every* real compressed initial sum is ≥4/3. The positivity refers to real rational sums; their canonical residues need not be positive or nonzero uniformly in the cutoff. For fixed integer H and R/(H+1)<p≤8R+7, p²>8R+7 eventually and the number of cofactors is bounded by 8(H+1)+O(1). Thus only finitely many nonzero rational sums occur at fixed H. Their finitely many prime numerator/denominator exceptions disappear as R grows. All these primes then have v_p(T_R)=−2. PNT first with H fixed, then H→∞, gives log den(T_R)≥16R+o(R) in the liminf sense. The denominator divides d_(8R+7)^2, and no dyadic denominator remains (the even offsets 2,4,6 are cleared by their respective numerator factors 16,16,4). Therefore log den(T_R)=16R+o(R). At quadratic cutoff R the uncorrected sign-to-zero enclosure of the original probe thus has at least the earlier vacuity exponent with 16 in place of 8. Scaling leaves its odd denominator unchanged.
+
+For C_n the full denominator divides 16 d_(16n+7)^2 by construction: the coefficient denominators of S,H are cleared by 2d_(16n+7), those of T by its square up to that constant, and the outer quadratic coefficients cost at most 4. Every old-band prime contributes at most one power to den(C_n), while it occurs twice in d_(16n+7)^2 once n is large. Deducting their entire log weight yields log den(C_n)≤(32−8/3)n+o(n)=(88/3)n+o(n), uniformly, strictly smaller on this exponential scale than log den(T_(2n))=32n+o(n). This does not determine the exact asymptotic exponent of C_n. Its remaining fresh poles, the density lower bound and the exponentially large literal real residual still preclude reading this saving as an actual interval placement.
+
+### Frozen evidence and review status
+
+Immutable packet `/tmp/pi-m4-beukers-shifts.kf0vJIcw/`:
+core15d6c604b019ad93764002f370120fd1dafdf479b7d73a6f0e1e8c8c26df64d5,
+mixedc6a6aa580ff835e10e62ad77b5c37be72728850862ef363367a8a1c2515aa011,
+checkeredba5b22bce5c771874a82e84c53a8d26c9d2bca78da4a50005afbef0e501b75,
+receipt3669878b73590d8d2876635ee594d8262ea66ae216ee7c106e194f5315f20481.
+Parent read both complete reports and checker, reconstructed the finite-bank
+height proof, exact mixed residues, density quantifiers and raw conductor
+comparison, and replayed unchanged: exit0, empty stderr, identical receipt.
+Parent also visually inspected Beukers translation pages1–3, JIS pages1,2,4
+and Waldschmidt definition/corollary pages445/452. These are source checks,
+not Lean proofs. The ambiguous child phrase about C's leading squared period
+is clarified here: the subtracted quadratic expression shares T's leading
+term; C itself grows as16^n*pi/(16n), not as16^(2n)*pi².
+
+The separate source-contract extraction retained domains, signed integrals,
+absolute convergence/endpoint obligations, source-symbol swap, divisions,
+indexing and unavailable formal inputs. No kernel implementation is claimed
+for these new paper arguments. The fixed-loop and shifted-entry fixtures
+check identities and strict rational certificates only, not any unbounded
+visitation or empirical phase distribution. Independent review identified D1
+(overstated H-sign dependence of double-pole cancellation) and I1
+(changed-entry versus unchanged pi wording); both are corrected here.
+Focused recheck completed with no remaining defects; V/M4 remain incomplete. The first missing implication is a genuinely
+word-conditioned exclusion of the ACTUAL zero edit, or a new absolute
+initialized phase estimate; relative edit rejection does not supply it.

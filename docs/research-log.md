@@ -8872,3 +8872,45 @@ Latest04:00:45.893138Z86%, sameaccount/reset/credits; additional25 baseline96
 now10used15unused, original100 now14used46unused. Sol discovery interval
 87→86 includes parent work. Reserveguard72%,ceiling71%; no credit/reset/
 purchase use. No new Lean theorem. V/M4 incomplete; authorized work continues.
+
+
+## 2026-11-29 — Nonlinear precision separates edits, not the actual word
+
+[Apéry precision and mixed-square paper results](m4-shared-residuals.md#an-apéry-precision-test-for-rational-edits-of-the-initialized-orbit)
+change the quadratic test's status. The full reduced rational conductor and
+adjacent-center width do satisfy Q*width<1/2 at a linear approximation order.
+For every nonzero rational edit h=k/g of W=16^N*pi, some modular test at
+order<=C(1+N+log max(2,g,abs k)) rejects it, with C absolute but numerically
+unspecified. Nearest-integer residuals yield an exact Apéry recurrence;
+rational Cramer heights and the degree2 Waldschmidt measure give a strict
+contradiction. Actual initialized rational evaluation pays its full linear
+uncertainty and entire integer part. These source inputs remain paper-level;
+no corresponding kernel transcendence/Beukers/PNT result is claimed.
+
+The actual zero edit passes even under hypothetical word avoidance. Exact
+fixtures reject modified hitting entries as well as modified avoiding entries.
+Thus relative identification, exact curve uniqueness and rational-entry
+visitation equivalence give no chosen cylinder hit. This is the first
+unsupported implication, not a compiler issue. The next research must
+condition an ABSOLUTE actual phase estimate on a missing word or produce a
+same-anchor guarded hit, rather than more relative edit rejection.
+
+A separate actual mixed square cancels old p² poles and exposes the genuine
+simple residue8q_p(2)−6sigma−2tau, with full incomplete endpoint retained.
+Fixed-H root packing proves weighted cancellations o(M²), giving a density
+lower conductor bound56n/3. The raw quadratic denominator has exact log16R;
+the mixed one has uniform upper88n/3 versus raw32n and lower16n. Its literal
+real residual grows as16^n*pi/(16n); density gives no sparse-dyadic placement.
+An actual n19,p113 exception rules out universal simple-pole persistence.
+
+Independent review D1 sign-scope overclaim corrected/rechecked, I1 reconstructed
+period wording clarified, Q1 actual placement retained open. Parent unchanged
+replay exit0, empty stderr, identical receipt; full scope/source hashes and
+all limits in existing review record. Initial mixed-fixture unsquared helper
+exit1 is archived; squared repair then passed twice in child and parent.
+No source error, new Lean/dependency/axiom, actual phase census or V/M4 claim.
+Latest04:22:49.164500Z85%, same account/window/reset/credits. Additional25
+baseline96%:11used14unused; original100%:15used45unused. Astra8 interval
+04:05:24Z86%→04:19:32Z85% includes parent work. Reserveguard72%,ceiling71%;
+no reset/purchase/credit use. Authorized research continues through this
+checkpoint. Do not manufacture a successful V consumer from edit exclusion.

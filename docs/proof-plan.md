@@ -1297,9 +1297,21 @@ constraint; uniqueness under exact rational translations is insufficient.
 Its precision, conductor and actual missing-word exclusion would need to be
 tested against the [earlier scalar pi-squared screen](m4-shared-residuals.md#quadratic-periods-and-equal-cutoff-enclosures),
 without retaining an unknown W as though it were an available numeric bound.
-The old quadratic sign-to-zero enclosure fails Q_2 ε<1/2 asymptotically;
-a sharper enclosure must charge its full corrected rational conductor. No
-such exclusion, new Lean theorem or V claim is supplied here.
+The old quadratic sign-to-zero enclosure fails Q_2 ε<1/2 asymptotically.
+A subsequent [Apéry precision bank](m4-shared-residuals.md#an-apéry-precision-test-for-rational-edits-of-the-initialized-orbit)
+charges the full reduced conductor and actual initialized evaluation error,
+and does cross that gate at paper level. A finite bank rejects nonzero
+rational edits with an absolute unspecified index constant; the zero edit
+still passes independently of word avoidance. No word-conditioned exclusion
+of that actual entry, new Lean theorem or V claim is supplied.
+
+The same investigation's actual mixed square cancels old double poles and
+strictly reduces the full conductor upper exponent from32n to88n/3, while
+its real remainder grows as16^n*pi/(16n). Its remaining-simple-pole density
+estimate gives no pointwise guarantee at dyadic anchors. Exact incomplete
+endpoint cofactor/canonical readout correlation is still missing. Independent
+review of these paper arguments is complete; do not infer a small circular
+remainder, target placement or V from the denominator saving.
 
 ## 6. Assemble the proof of the original conjecture
 
