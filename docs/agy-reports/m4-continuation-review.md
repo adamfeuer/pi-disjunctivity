@@ -8841,3 +8841,56 @@ Whole cycle: no defects; four improvements implemented and rechecked. Q1
 joint initialized remainder placement and Q2 isolated matched escape retained.
 No actual hit, new Lean theorem or V/M4 acceptance. Separate review agreement
 is not a kernel certificate or measured model-quality gain.
+
+
+## Short-period shadow and initialized source review — 2026-11-29 UTC
+
+Fresh GPT-6.2 Sol/Medium reviewer `/root/short_phase_mixed_review` completed
+separate read-only review and focused recheck, with both full guides at the
+same recorded hashes798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c
+andc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+Exact four-file scope excludes unrelated work. Baselinec15a81d, initial
+scopea09e886b7e159ca792b8836ccadfc5cba7a436b1b603dee205a80cd0e0be8808,
+parent metric extension7ae0d7d3b89703afbc0987c442a92a610ba2d99732ec832b14a42423e0c48718,
+final focused92b72d806c87d56829f7196df01e08847d1a0ba508e842ec563a5330f3609e15,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-initialized-remainder-integration-g_euqlz5/`.
+Frozen hashes/parent replay and finite limits in owner. Caller docs94,
+whitespace and exact unchanged replay pass. No Lean change or new build.
+
+Full initial return, typography normalized only:
+
+Verdict. The updated four-file patch establishes a sound paper reduction. A primitive q=3L shadow tolerates arbitrary additive phases of period r=o(L) over the full L-shift block. Cofinal, arbitrarily late strict placements of the actual initialized BBP complement would therefore imply V. The patch proves no such placement. Both17-primary constructions and the adaptive short-window metric obstruction check out within their stated scope.
+
+Defects. None found.
+
+Nonblocking improvements
+
+I1 — Separate the fixed complement from the union over lifts. At docs/m4-shared-residuals.md:1693, the proposed test writes the scaled residual against z for the chosen C_i, then mentions only3∤z. For a fixed C_i, the scaled test also needs z=Ea, hence E|z. For the union over lifts with3∤E, the primitive tag alone suffices in the full-phase test at line1671. For example, a fixed q(C_i+J_i)=1/E with E=17 gives zero scaled residual at the primitive z=1, but it fails the fixed-representative test at large M. The union can choose a different lift. The earlier equivalence is correct, so this is a clarification for the next investigation. State both tests explicitly and describe the strict1/(4M) bound as sufficient for this route.
+
+Open questions
+
+Q1 — Can the initialized complement meet the joint signed condition cofinally? At docs/m4-shared-residuals.md:1693, neither sparse17-primary exceptions nor the metric result constrains the sign and placement of the actual retained phase. For a candidate anchor family, the smallest discriminating follow-up is to reduce S_(i+L)=P/D and derive what controls the joint integer residual qEP−zMD inside the strict bound ED/4, with3∤z for the union test. Individual finite successes would be fixtures. V needs a cofinal bound with anchors tending to infinity and all shifts permitted. This blocks V and M4 acceptance, not recording the conditional reduction.
+
+Review evidence and limits
+
+I independently reconstructed the geometric character sum over1+3ℤ modulo q. The off-diagonal correlations vanish when L∤m(16^((k−h)r)−1), the finite-interval translation loss is at most2Kr/L even for r∤L, and the L² bound is K^(-1/2). With the chosen K, the fixed-frequency bound is uniform in the primitive numerator and the additive phase. The interior bump and the vanishing circular error give one common shift for the model and the actual recurrence, including targets touching0 or1. I traced the inclusive prefix and indexi+j+1 through BBP/Orbit.lean and the existing late/open interface in BBP/RationalEntry.lean.
+
+I also checked the signed Bézout lift equivalence for3∤E, the four literal17-root classes and preservation of each retained higher pole, the unique full incoming pole at(17^ν−1)/8, and the period-L counterexample. The logarithmic bound on the removed modulus gives no leading conductor saving. For the metric extension, the necessary untagged event has Haar mass E/(2M) under the fixed tail shift, including moduli divisible by3. The divisor-weight bound and geometric sum give O(N_s R_s16^(R_s−L)), which is summable. Borel–Cantelli needs no independence, and the result says nothing about whether π is exceptional.
+
+Scope was baselinec15a81de9f48e9038a05732677a7e2ed78c286b6, the original scope.patch(a09e886b7e159ca792b8836ccadfc5cba7a436b1b603dee205a80cd0e0be8808), and the superseding metric-extension.patch(7ae0d7d3b89703afbc0987c442a92a610ba2d99732ec832b14a42423e0c48718). I read AGENTS.md, the replacement and disposition procedures, both full adversarial guides with matching requested hashes, and the frozen report, checker and receipt. I independently compared the caller’s saved stdout with the frozen receipt and confirmed the saved stderr was empty. Exit zero and documentation validation are caller evidence. I ran no checker, build, Lean probe, external service, or mutation. The checker covers finite exact fixtures only. There is no kernel check of the new paper arguments, actual hit, source estimate, or V/M4 acceptance.
+
+Caller disposition: I1 fixed by distinguishing fixed E-divisiblez from the
+union over lifts and marking strict thresholds sufficient. Q1 retained open.
+
+Full focused return, typography normalized only:
+
+Focused recheck complete. I1 is implemented and resolved. I verified the requested patch hash and confirmed that only the next-test paragraph changed from the reviewed metric extension. The fixed-C_i test now requires z=Ea and3∤a. The union test for E=17^ν drops E|z, and translating by qE(S_i−C_i)∈qℤ preserves the primitive tag. The revision also states that the strict thresholds are sufficient, not necessary for V.
+
+Defects: None found.
+Improvements: I1 resolved. No new items.
+Open questions: Q1 remains unresolved. Cofinal signed primitive placement for the actual initialized complement is still needed for this route to V. It does not block recording the paper reduction.
+
+This was a read-only hash, diff, and mathematical recheck. No checker, build, or probe was run.
+
+Whole cycle: no defects; one clarification implemented and rechecked; one
+open initialized joint-placement question. No actual hit or V/M4 acceptance.

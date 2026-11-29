@@ -9120,3 +9120,20 @@ full primitive supply or V/M4 acceptance. Next question: source-specific joint
 control of the Euclidean correction and literal dyadic suffix. Fresh07:59:26Z
 75%,21 ofadditional25used4unused, original25 of60used35unused; same account,
 reset and credits. Guard72/ceiling71. Remote resynchronized at08:00UTC.
+
+
+### 2026-11-29 — Unknown short-period phase in a primitive shadow
+
+[Owner](m4-shared-residuals.md#short-period-uncertainty-in-an-initialized-primitive-shadow).
+Paper packet passed independent review and focused recheck. Complete primitive-orbit correlations
+and finite shift averaging tolerate arbitrary r-periodic phases for r=o(L).
+Actual rowwise17-primary elision and an early full17-power example fit this
+consumer, keeping signed complements, higher poles and all future kicks.
+The erased modulus has subword logarithmic size; the remaining initialized
+complement has no proved cofinal primitive placement. A coprime periodL
+model fails, without saying anything against V. Parent full-read/reconstruction
+and unchanged replay exit0/empty stderr/identical; full hashes/counts/limits
+in owner. No π digit census, Lean changes or V/M4 acceptance. Next test is
+joint resolution/placement of the retained high-pole and prime-to17 phases,
+not another marginal density assertion. Latest08:14:44Z74%,22additional points
+used3unused, original26used34unused; sameaccount/reset/credits, guard72/ceiling71.

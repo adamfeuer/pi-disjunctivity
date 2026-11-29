@@ -224,3 +224,16 @@ congruence. Next test is joint control of that remainder and the dyadic suffix.
 The isolated matched-anchor escape remains open, and the earlier Bugeaud
 necessity is not transferred to the enlarged scale. No new Lean declaration,
 actual primitive supply or V/M4 acceptance.
+
+
+The [short-period shadow consumer](m4-shared-residuals.md#short-period-uncertainty-in-an-initialized-primitive-shadow)
+passed independent paper review and focused recheck. A primitive q=3L shadow tolerates any
+unknown r-periodic additive phase when r=o(L), uniformly over the permitted
+L shifts, even if r does not divide L. The initialized source admits literal
+17-primary elisions, with every other prime component and future kick retained.
+A growing full incoming17 factor can also be removed, but later higher poles
+remain. The discarded modulus has logE=o(L); no leading conductor reduction
+or actual complementary hit follows. PeriodL can fail. The remaining premise
+is cofinal signed primitive smallness for the exact complement, with strict
+error, all permitted shifts and recurrence indexn+1. V/M4 remain incomplete;
+no new Lean theorem or actual π word occurrence.

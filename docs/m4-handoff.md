@@ -2,6 +2,44 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Reviewed short-period shadow checkpoint — 2026-11-29, 08:19 UTC
+
+The short-period consumer passed separate Sol/Medium review and focused
+recheck. Baselinec15a81de9f48e9038a05732677a7e2ed78c286b6; initial
+scopea09e886b7e159ca792b8836ccadfc5cba7a436b1b603dee205a80cd0e0be8808;
+parent metric extension7ae0d7d3b89703afbc0987c442a92a610ba2d99732ec832b14a42423e0c48718;
+final focused92b72d806c87d56829f7196df01e08847d1a0ba508e842ec563a5330f3609e15,
+at `/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-initialized-remainder-integration-g_euqlz5/`.
+Reviewer short_phase_mixed_review read both full guides and entire frozen
+packet; no defects. I1 fixed/union-lift divisibility and sufficiency clarified,
+rechecked. Q1 cofinal signed initialized complement placement remains open.
+Full returns/dispositions in existing continuation review. No Lean change.
+
+A primitive q=3L shadow tolerates arbitrary additive r-periodic phase when
+r=oL, uniformly for the full L permitted shifts, even when r does not divideL.
+Actual17-primary row elisions and an early growing full17-power component
+fit the consumer. Every other prime component, later higher poles and forward
+kick remain; logE=oL supplies no leading conductor reduction or actual hit.
+An orderL coprime phase can spoil covering. Even adaptive choice among ALL
+moduli of period≤R_s=oL cannot rescue subexponential-size anchor sets for
+almost every period: total success probability≤C N_s R_s16^(R_s−L), summable.
+No assertion about whether π is exceptional; no window is imposed on V.
+
+Frozen `/tmp/pi-shortphase-fGk6h2/`, hashes/counts/finite limits in owner.
+Parent full-read/reconstruction and unchanged replay exit0/empty stderr/
+identical. Docs94/diffcheck pass. No actual digit census, new external source,
+π word occurrence or V/M4 acceptance. Next possible discriminating test:
+control actual reduced S_(i+L)=P/D in |qEP−zMD|<ED/4 with3∤z for unionlifts,
+or find a different source estimate; finite fixtures are not a cofinal bound.
+Both author/reviewer completed at this checkpoint. No research stop implied.
+
+Fresh08:17:52.840057Z74%, sameaccountcee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z, nonstale/schema1/exit0, credits31793.4978140000 unchanged.
+Additional25 baseline96% at2026-11-28T23:45:37.194261Z:22used3unused;
+original60 baseline100% at2026-11-28T21:35:38.146768Z:26used34unused.
+Guard72%, ceiling71%. Preserve unrelated prompt/config/pendingFrobenius.
+Publication follows required checks; verify volatile HEAD/remote before resuming.
+
 ## Reviewed consecutive-anchor checkpoint — 2026-11-29, 08:05 UTC
 
 The consecutive-anchor/terminal-quotient paper cycle passed independent

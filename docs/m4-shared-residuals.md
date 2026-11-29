@@ -1640,3 +1640,70 @@ has L N/D=LB−1/3. Its integer quotient moduloB is B−1 (all Fs), while
 L N D^(-1) moduloB is (B−1)/3 (all5s). The remainder is2L; subtracting
 its dyadic image restores the quotient. This is exact algebra for a synthetic
 head, not a counterexample to the initialized BBP source.
+
+
+## Short-period uncertainty in an initialized primitive shadow
+
+Paper argument at public baseline c15a81de9f48e9038a05732677a7e2ed78c286b6. The starting terminal formula Z=(LN−ρ)/D with ρ the least nonnegative remainder retains the actual Euclidean representative. Knowing LN modulo a selection of factors of D just fixes the corresponding congruences of ρ. Even if most of log D is paid for, the missing step in that approach is still the signed placement of the completed real phase. This report uses a different consumer. It tests a quotient of the exact initialized head by certain rational shifts over the permitted forward orbit. No conclusion about the specific terminal aligned all-5 test follows.
+
+### Primitive shadows tolerate a varying periodic phase
+
+Let L=3^(s−2) tend to infinity, q=3L, M=16^L. For each s let a be ANY integer prime to 3 and let b_j be ANY real phase modulo 1 periodic in j with positive integer period r=o(L). These choices can all depend on s. Then the points
+
+    a16^j/q + b_j (mod 1),  0≤j<L,
+
+have asymptotically uniform averages against each fixed continuous function on the circle, uniformly in the phases and primitive a at the given L,r. In particular every fixed open subinterval of positive length eventually contains a point in its interior, with any fixed smaller interior subinterval available. This concerns a rational model on exactly L consecutive permitted shifts.
+
+Write e(x)=exp(2πix), fix any nonzero integer m and put f(j)=e(ma16^j/q), b(j)=e(m b_j). The powers 16^j exhaust the classes 1 mod 3 modulo q for 0≤j<L, since v_3(16^t−1)=1+v_3(t) for t≥1 (binomial expansion for t prime to 3, then cubing raises the valuation by exactly one). Thus f is L-periodic. For 0≤h<k<K the mean over j mod L of f(j+hr) conjugate(f(j+kr)) vanishes whenever L does not divide m(16^((k−h)r)−1). Indeed this is the complete additive character sum over the classes 1 mod 3, times a unit in the coefficient from a and 16^hr. It vanishes if 0<(k−h)r<L/(3·3^v_3(m)), by the valuation identity. Here the absolute value of m is used when taking its valuation.
+
+Replacing the mean of b(j)f(j) by the mean of b(j) times the average of f(j+hr), 0≤h<K, costs at most 2Kr/L by translating the finite interval and using b(j+hr)=b(j). This boundary loss matters when r does not divide L. Cauchy–Schwarz and the orthogonality above bound the new mean in modulus by K^(-1/2). Taking K=floor((L/r)^(2/3)) gives O_m((r/L)^(1/3)) eventually, since Kr/L→0. Approximating a continuous function uniformly by trigonometric polynomials gives the claimed averages, or one may minorize an interior interval by a nonnegative continuous bump of positive integral. No correlation estimate for π is used.
+
+### Application to the actual rational BBP input
+
+Use the actual initialization S_0=47/15=A(0) and S_(n+1)=16S_n+A(n+1), with the four-factor A in the owner record. Let t_n=16^nπ−S_n>0 with t_n=O((n+1)^−2). At any anchor i≥0 set
+
+    J_i=Σ_(h=1)^L 16^(−h) A(i+h),   S_i+J_i=M^(−1)S_(i+L).
+
+Take a rational representative C_i such that S_i−C_i modulo 1 belongs to (1/E)ℤ/ℤ, with odd positive E and 16^r=1 mod E for some r=o(L) (E=1 is allowed). C_i and E may vary with the anchor and scale. A sufficient estimate is the existence on cofinally many scales of i→∞ and a primitive a such that
+
+    |q(C_i+J_i)−a|<1/(4M).
+
+All L shifts at those anchors must be allowed. Integer changes of C_i are harmless under the corresponding change of a by a multiple of q. One can either specify a representative or ask for existence among all the rational-shift lifts, retaining the actual complementary phase. For E coprime to 3, the existence-among-lifts test is exactly |qE(S_i+J_i)−z|<E/(4M) for some 3∤z: z=Ea+qk with integer k, and Bezout gives that representation since gcd(q,E)=1. In particular the broader criterion still needs a small signed error with the primitive tag. No such estimate is established here.
+
+Write S_i−C_i=k/E for an integer k, including all integer lifts. At j<L the actual pure orbit 16^(i+j)π differs modulo 1 from a16^j/q +16^j k/E by circular distance at most
+
+    (1/(4q)+t_(i+L))16^j/M.
+
+This follows before shifting from 16^iπ=S_i+J_i+t_(i+L)/M. The added phase has period dividing r. Given 0≤u<v≤1 and late threshold N, take a subinterval with positive margin inside (u,v), and take a sufficiently late successful scale with i≥N. The model hits that interior by the preceding lemma, the displayed error tends uniformly to zero, and subtracting t_(i+j) also costs o(1) uniformly. The result is bbpRecurrence(i+j+1)=fract(S_(i+j)) in (u,v), including targets touching 0 or 1. This implication does not restrict V to these anchors, require the H window, or prove a cofinal primitive supply. The checked B4/P3 premises concerning late/open visits retain their scopes.
+
+### Which pieces of the initialized source may actually be removed?
+
+For a reduced rational x=N/(17^e d) with 17∤d choose the canonical b in [0,17^e) with b≡Nd^(−1) mod 17^e (b=0 when e=0). Then x−b/17^e has denominator prime to 17 and carries the exact complementary real lift. Fix ν≥1 and E=17^ν. For each actual A(k) use this decomposition. Retain the whole complementary lift. In its 17 component retain zero if e≤ν, and otherwise retain (b mod 17^(e−ν))/17^e. The deleted part lies in (1/E)ℤ in both cases. Taking the same weighted sum over 0≤k≤i as for the actual S_i defines one explicit C_i with E(S_i−C_i) an integer. All subsequent kicks in J_i are retained literally. Multiplying the retained congruence by integer powers of 16 and summing introduces no uncontrolled nonperiodic phase.
+
+The reduced denominator of A(k) divides (2k+1)(4k+3)(8k+1)(8k+5). These four linear factors have distinct roots 8,12,2,10 modulo 17, respectively. Consequently e>ν can occur only in their four distinct root classes modulo 17^(ν+1), one lift for each invertible slope. At most 4(floor(i/17^(ν+1))+1) indices through i require any retained 17 correction. This is a sparsification solely of the 17 part of the input over all earlier rows, valid also when i is on the enlarged H scale. Higher 17-poles keep their unit numerator modulo 17^(e−ν) and therefore their full denominator 17^e; every other prime component remains. This provides no uniform total-conductor saving. The upper bound alone makes no claim of global cancellation or hit placement.
+
+A growing full incoming prime power can also genuinely occur. For large L use ν=floor((log_17 L)/2), E=17^ν, m_0=(E−1)/8. The first term 4/(8m_0+1)=4/E is the only original row summand through m_0 with denominator divisible by E after reduction: the earlier largest reduced odd factors are below E, the other odd factor at that row is E+4, and 2m_0+1,4m_0+3 are below E. The even powers of two in the original denominators do not affect v_17. Hence v_17(S_(m_0))=−ν. Its canonical full incoming 17-component is b/E with gcd(b,E)=1. The order of 16 mod E is 2·17^(ν−1), since 16≡−1 mod17 and 16²−1=15·17 (binomial expansion, then taking seventeenth powers). Thus this period is O(√L)=o(L). At any i≥m_0 one may remove just the full 17-component of S_(m_0), scaled by 16^(i−m_0), and retain its complete complement and all later kicks. This distinct construction removes the full component at m_0 only. Higher 17 poles that enter later remain. Neither construction supplies the signed bound on the resulting initialized complement.
+
+### A boundary and the next test
+
+A period of length L itself can invalidate the proposed uniform consumer, even for a single rational phase with denominator coprime to q. Set E=(16^L−1)/q, an integer prime to 3 by the valuation formula. Choose a with aE≡1 mod q and k=(1−aE)/q. Exactly a/q+k/E=1/(16^L−1). Its first L iterates lie at most 16^(L−1)/(16^L−1)<1/8, so they miss (1/8,1/4). For sufficiently large L the order of 16 mod E equals L: it divides the power of three L, but a proper divisor would be at most L/3 and E>16^(L/3)−1. This is a model boundary, not an altered BBP orbit or an example against V. It does not classify every intermediate period ratio. Any discarded modulus from the short-period argument divides 16^r−1, so log E≤r log16=o(L); the erased conductor cannot pay a positive leading multiple of L or of H=L²16^L. Whether its prime support is extensive is a different issue.
+
+The short-period enlargement does not by itself fix the short-window metric obstruction. More precisely let R_s=o(L), and let A_s be any deterministic finite anchor set of cardinality N_s with log(max(1,N_s))=o(L). For a uniform changed period α, put x_i=16^i α−t_(i+L)/M. Even allow the modulus E and lift to be chosen after observing α, among ALL E with 16^r≡1 modE for some1≤r≤R_s. A lifted shadow necessarily gives ||qE x_i||<E/(4M), after multiplying byE and dropping the primitive restriction. Since qE16^i is an integer and the tail shift is deterministic, this has measure E/(2M), eventually with E<M. Also Σ_(E|n) E=n Σ_(d|n)1/d≤n(1+log n). Summing over all r≤R_s and their divisors E|16^r−1, then over A_s, bounds the full success event by C N_s R_s16^(R_s−L). Its sum over s converges. Thus almost every period has only finitely many successes in such anchor sets, even with adaptive selection among all these short-period moduli/lifts. No independence across s is used. This is a metric calibration, not a statement about π, and gives no converse from V. Larger anchor sets or a genuinely initialized estimate remain necessary for this proposed route; no specified window is imposed on V.
+
+The genuinely missing estimate is primitive smallness for the retained initialized complement plus the exact forward kicks, possibly allowing all of the above lifts. A discriminating next test is to use E=17^ν and compute the resolution needed jointly for the remaining high-pole numerators and prime-to-17 part at candidate anchors. For a FIXED chosen C_i the displayed sufficient bound is |qE(C_i+J_i)−Ea|<E/(4M), 3∤a; in terms of z=Ea it retains E|z. If all rational-shift lifts are allowed instead, the union test is |qE(C_i+J_i)−z|<E/(4M), 3∤z, with no E-divisibility restriction. Indeed qE(S_i−C_i) is an integer multiple of q, so translating z by it leaves the primitive tag unchanged. A cofinal joint estimate at unbounded anchors with all L shifts would reach this consumer. These strict thresholds are sufficient, not asserted necessary for V or every possible transfer. Source sparseness of the 17 component, unchanged local signed-phase identities, or ordinary π word counts do not give that bound. V remains open. No Lean changes, digit census or new external theorem application. The checker tests finite exact identities and synthetic boundaries; asymptotic estimates and transfer are paper arguments that passed separate independent review and focused recheck.
+
+Finite replay uses no decimal or hexadecimal digits of π. It verifies 2,340 complete additive correlations via integer cyclotomic remainders, including 804 short-lag orthogonalities, 15,614 literal row projection/class checks, 300 accumulated projections, 874 forward splits, 39 incoming propagation checks, 363 model points in the period-L counterexample, 126 signed primitive-margin fixtures and 756 synthetic error identities. These are finite fixtures, not estimates on the sign or frequency of the actual retained phase.
+
+### Caller reconstruction and frozen evidence
+
+Packet `/tmp/pi-shortphase-fGk6h2/`: report15ac8fabb19a3f6ada82fa05da1095982e6046ea9f5d87150305a3b80e534b25;
+checkerd4bd133026d6f5cc99cfeb8f26822eee14fba7a5350bf408867b3df9d5de240b;
+receipt304428645357100355e4c9b7b54bd87c51064cba54250ecb95b29a9eb6bebe76;
+SHA256SUMS888600f5f34507867db05d2afefe7c770dd40b8ede80a1cb85f747c9485ad902.
+Parent read the entire report/checker and reconstructed complete correlations,
+nondividing-period boundary losses, model-to-actual margins, union of lifts,
+17-primary projection/classes, incoming full pole and period-L counterexample.
+Unchanged parent replay exit0, empty stderr, byte-identical receipt, saved at
+`/var/folders/8b/r9w5pnjx1gn916hsffq3dqg00000gn/T/pi-m4-initialized-remainder-integration-g_euqlz5/parent-replay.txt`
+and `parent-stderr.txt`. Counts do not prove asymptotic equidistribution or
+actual retained-phase placements. Independent review and focused recheck completed. No Lean change.
