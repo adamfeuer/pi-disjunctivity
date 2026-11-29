@@ -2469,3 +2469,77 @@ example (D : ℤ) : HasSum
 #print axioms PiDisjunctivity.BBPAsymptotics.shiftedNumeratorMoment_two
 
 end ShiftedTailMomentsAudit
+
+
+namespace ShiftedTailExpansionAudit
+open PiDisjunctivity PiDisjunctivity.BBPAsymptotics
+
+example : ∀ (K N D : ℕ), 0 < N → D ≤ N →
+    bbpTail (N - D) = shiftedTailCorrection K N D + shiftedTailRemainder K N D :=
+  @shiftedTail_expansion
+
+example : ∀ (K N D : ℕ), 0 < N → D ≤ N →
+    HasSum (shiftedTailRemainderTerm K N D) (shiftedTailRemainder K N D) :=
+  @hasSum_shiftedTailRemainder
+
+example : ∀ (K N D : ℕ), 0 < N → 2 * D ≤ N →
+    |shiftedTailRemainder K N D| ≤
+      2 * (8 * ((D : ℝ) + K + 2)) ^ K / (8 * (N : ℝ)) ^ (K + 1) :=
+  @shiftedTail_remainder_bound
+
+example : ∀ (K N D E : ℕ), 0 < N → 2 * D ≤ N →
+    |(16 : ℝ) ^ E * shiftedTailRemainder K N D| ≤
+      2 * (16 : ℝ) ^ E * (8 * ((D : ℝ) + K + 2)) ^ K /
+        (8 * (N : ℝ)) ^ (K + 1) :=
+  @shiftedTail_remainder_scaled_bound
+
+-- The equality allows the endpoint D=N; the error bound has the stronger half-anchor premise.
+example : bbpTail 0 = shiftedTailCorrection 3 2 2 + shiftedTailRemainder 3 2 2 :=
+  shiftedTail_expansion 3 2 2 (by decide) (by decide)
+
+-- Zero order still consumes the exact tail-expansion theorem.
+example (N D : ℕ) (hN : 0 < N) (hD : D ≤ N) :
+    shiftedTailRemainder 0 N D = bbpTail (N - D) := by
+  have h := shiftedTail_expansion 0 N D hN hD
+  simpa only [shiftedTailCorrection, Finset.range_zero, Finset.sum_empty, zero_add] using h.symm
+
+-- Explicit original coefficient index and low-order raw numerator check the physical shift.
+example : bbpCoeff 2 / (16 : ℝ) =
+    (15 : ℝ) / 4096 + shiftedTailRemainderTerm 2 2 1 0 := by
+  have h := shiftedTail_term_expansion 2 2 1 0 (by decide) (by decide)
+  norm_num [Finset.sum_range_succ, shiftedNumeratorTerm, bbpMomentNumerator] at h
+  exact h
+
+-- The first shift-dependent moment is consumed in an actual tail equality.
+example : bbpTail 1 = (9 : ℝ) / 4096 + shiftedTailRemainder 3 2 1 := by
+  have h := shiftedTail_expansion 3 2 1 (by decide) (by decide)
+  norm_num [shiftedTailCorrection, Finset.sum_range_succ,
+    shiftedNumeratorMoment_zero, shiftedNumeratorMoment_one,
+    shiftedNumeratorMoment_two] at h
+  exact h
+
+example (K N D : ℕ) (hN : 0 < N) (hD : 2 * D ≤ N) :
+    HasSum (shiftedTailRemainderTerm K N D) (shiftedTailRemainder K N D) :=
+  hasSum_shiftedTailRemainder K N D hN (by omega)
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedTail_term_expansion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedTail_term_expansion
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedTail_expansion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedTail_expansion
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.hasSum_shiftedTailRemainder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.hasSum_shiftedTailRemainder
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedTail_remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedTail_remainder_bound
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.shiftedTail_remainder_scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.shiftedTail_remainder_scaled_bound
+
+end ShiftedTailExpansionAudit

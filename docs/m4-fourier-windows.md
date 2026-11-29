@@ -3239,7 +3239,7 @@ The shifted raw-moment prerequisite now has a Lean implementation in
 all signed integer shifts have the actual convergent geometric series,
 finite binomial formula and integral value; initial moments are0,1,16D-23.
 Build, root audits and independent review are complete. This does not
-formalize(SE), its remainder/sign bounds, the bracket or the moving grid.
+by itself formalize(SE), its remainder/sign bounds, the bracket or the moving grid.
 
 Immutable Astra/Medium packet `/tmp/pi-m4-suffix-moments.mhstAjiJ/`: report
 `f21c1392337816b574777c4704fbb56aa741d35c30bd9f1e771c9d82be8dbc1c`,
@@ -3253,3 +3253,18 @@ checked integer-moment/dyadic results and the reviewed PB representation.
 Independent review completed without defects. I1 fixed/growing grid
 hypotheses made explicit and rechecked. Q1 actual canonical comparison
 remains open. No Lean change; V/M4 remain open.
+
+
+The generic finite expansion(SE) and absolute remainder bound now have a
+kernel-checked implementation in
+[ShiftedTailExpansion.lean](../PiDisjunctivity/BBP/ShiftedTailExpansion.lean).
+The remainder is the convergent actual four-pole series, not defined as a
+difference. Equality requires0<N,D<=N; the absolute/scaled bounds require
+0<N,2D<=N and retain every K,E parameter. This includes K=0 and equality at
+D=N. Root audits check a physical coefficient index and an order-three
+shift-dependent tail correction. Full build/Test passed. Independent review
+found no Lean defects; its order-three audit and amplification wording were
+implemented and independently rechecked.
+Signed endpoint estimates, admissible-scale decay, suffix assembly, joint grid
+and actual initialized placement remain separate paper-level/open obligations.
+V/M4 remain incomplete.

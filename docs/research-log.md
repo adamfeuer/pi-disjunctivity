@@ -8577,3 +8577,30 @@ baseline96%:5used20unused. Original60trial100%:9used51unused. Subsequent
 Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue authorized
 research. Separate full shifted-tail expansion code passes build/Test and is
 under independent review; this paper checkpoint excludes that pending scope.
+
+
+## 2026-11-29 — Exact shifted-tail expansion kernel checked
+
+[ShiftedTailExpansion.lean](../PiDisjunctivity/BBP/ShiftedTailExpansion.lean)
+proves actual finite reciprocal division, HasSum of the explicitly defined
+four-pole remainder, and the full finite tail equality for0<N,D<=N, all
+natural orders including zero. For0<N,2D<=N it proves the uniform absolute
+bound2[8(D+K+2)]^K/(8N)^(K+1), and the correctly amplified bound for every
+natural E. This formalizes generic(SE), not a convergent asymptotic series.
+
+Pinned full lake build7259jobs and Test exit0; root audits instantiate D=N,
+K=0, an explicit physical coefficient index, and a shift-dependent order-three
+correction. Five new axiom guards retain only propext,Classical.choice,
+Quot.sound. Compiler repairs were algebraic rewriting/series eta-expansion;
+no unproved mathematical hypothesis or trust exception was introduced.
+Independent review found no Lean defect. I1 stronger order-three consumer
+added/rechecked; D1 status wording now states the amplification factor
+explicitly and was rechecked. Full scope and returns in the
+[review record](agy-reports/m4-continuation-review.md#shifted-tail-expansion-and-absolute-remainder--2026-11-29-utc).
+
+Next bounded question is the signed endpoint remainder, beginning with the
+negative D=1 endpoint and positive large-shift endpoint. Admissible-scale
+error decay, integral clearing, suffix assembly/grid and actual placement
+remain separate. No actual upper count or V/M4 conclusion. Continue the
+additional25point block from96%, latest verified91%:5used20unused; original
+100%trial9used51unused. Baselines/account/window/credits/reserve unchanged.

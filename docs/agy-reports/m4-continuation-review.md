@@ -7593,3 +7593,59 @@ Focused return:
 > I1 and I2 are resolved on read-only recheck. The tracked proof now gives the forbidden residue class, shift bounds, and total cubic error. It also explains the collision transfer, four-bit coding, and distinction between the big-O entropy consequence and the little-o hole comparison.
 >
 > No new defects, improvements, or questions. Q1 remains open and still blocks V/M4, not this checkpoint. I inspected the revised text only and did not execute the checker or any validation.
+
+
+## Shifted-tail expansion and absolute remainder — 2026-11-29 UTC
+
+Independent Sol/Medium `/root/shifted_expansion_review` assessed exact
+three-file code scope at baseline9d64eb156e5a0cf798f9afacd7c864ceb87c3c1f:
+`/tmp/pi-m4-shifted-expansion-review/scope.txt`,
+SHA256f0bfb3890215876f238fdaf388eb8a934da03a097af9c0b1b3ee993ef4301644.
+New ShiftedTailExpansion source4dda43c59611a3e30a50b1a2e7b7d5dd62291c7122f3260a613314ae8d88cb5b;
+root38abd448f893b7fdd219440b10ac23758f6065a93ac7439a551c741107faa974;
+initialTesta31030d02ba16dffbe81edc1ccb4e8eb7421502024f18970a890a1730079dbbd.
+Follow-up Test942f96fab82a91c085e18de62201dc8efccab2b4e4b0b2aafbbdd47126f6dbd4.
+Routine new blueprint row/owner status paragraph were included in follow-up;
+all unrelated work and pending Frobenius material excluded. Full build7259jobs,
+Test and root physical-index/boundary probes exit0. Five guarded axioms are
+propext,Classical.choice,Quot.sound only. Reviewer evidence was read-only.
+
+I1 shift-dependent order-three audit applied and independently rechecked.
+D1 documentation amplification ambiguity fixed to state abs(R)<=B and
+abs(16^E*R)<=16^E*B; final wording recheck passed. Q1 signed endpoints,
+admissible-scale decay and suffix consumers remain separate future work.
+No visitation conclusion. Full returns follow.
+
+Initial review:
+
+> **Verdict.** No defects found in the scoped expansion. The code proves exact finite division of the actual BBP tail and convergence of its explicit four-pole remainder for0<N,D<=N. Under the stronger2D<=N, it proves the stated absolute bound and its16^E-scaled form. This matches the generic estimate(SE) in docs/m4-fourier-windows.md:3128–3136, not the subsequent signed endpoint, grid, or visitation claims.
+>
+> At ShiftedTailExpansion.lean:44–73, coefficient index N-D+r+1 gives offsets8r+9,8r+12,8r+13,8r+14 and weights4,-2,-1,-1. With X=8N and x=8D-a, the denominator is X-x=8(N-D)+a>0, including at D=N. The K=0 finite sum is empty and the remainder retains the entire tail. The summed equality uses convergence of both series, not a bare tsum identity(:79–97,:234–236). For the bound, X-x>=X/2, the absolute weights sum to8, and the outer16^(-r-1) cancels the factor2*8. The remaining geometric series sums to16/13<2(:130–247).
+>
+> **Defects.** None.
+>
+> **Nonblocking improvements.** I1 — Downstream root fixture(Test.lean:2496–2511). The existing tests check D=N,K=0, and a physical coefficient index at K=2. The K=2 correction only reaches degree one, whose moment is independent of D. A small consumer test could instantiate shiftedTail_expansion3 2 1 and specialize the correction to9/4096, obtaining bbpTail1=9/4096+shiftedTailRemainder3 2 1. This exercises the first shift-dependent moment and normalization through the root. The value follows from0/16+1/16^2-7/16^3. Suggested fixture, not run.
+>
+> **Open questions or missing evidence.** None blocking this checkpoint. Q1 — Later endpoint application(docs/m4-fourier-windows.md:3140–3150). The theorem supplies an upper bound, not decay for an arbitrary choice of K,E,D,N, and it does not retain a sign. The smallest next consumer is to instantiate both paper endpoint bounds with the actual order and amplification, prove the chosen scales make the bounds shrink, and keep sign and suffix assembly separate. This is outside the reviewed patch.
+>
+> **Evidence and limits.** I independently verified baseline9d64eb156e5a0cf798f9afacd7c864ceb87c3c1f, scope SHA256f0bfb3890215876f238fdaf388eb8a934da03a097af9c0b1b3ee993ef4301644, and exact correspondence of the reviewed new file, root import, and Test.lean append. I inspected the existing source definitions, reviewed the statements and proof dependencies, and ran the read-only diff whitespace check on the two tracked files. I saw no proof bypass, pin change, or external Lean dependency. lake build exit0(7259jobs), lake env lean Test.lean exit0, the root probe, and the five guarded axiom outputs were caller evidence. I did not run Lean or edit files.
+>
+> Read in full, with SHA256: AGENTS.md ddf33a295ac81de2a5890d41b0361f506f0d9a78413b6146e91b5740b5d0df49; docs/gemini-review.md fc8444a0233d2684f49d40e50686e9af0584968c8bc717e8df5cbe5bea6cdffb; docs/code-reviews/lean-adversarial-review-prompt.md798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c; docs/code-reviews/lean-proof-strategy-and-tooling-review.md c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+
+Focused follow-up:
+
+> **Verdict.** I1 is resolved. The new fixture consumes shiftedTail_expansion3 2 1 through the library root and checks the first shift-dependent moment. The updated status notes preserve the open M4 obligations, but the blueprint needs one clarification about amplification.
+>
+> **Defects.** D1, low severity, documentation only. docs/proof-blueprint.md:95 gives the unscaled bound B and says “including forward amplification.” That can be read as abs(16^E R)<=B, whereas the theorem gives abs(16^E R)<=16^E B. At N=1,D=0,K=0, the remainder is the positive bbpTail1, so no bound independent of E works. State the two inequalities separately, retaining0<N and2D<=N. No Lean defect.
+>
+> **Improvements.** I1 implemented and rechecked at Test.lean:2513–2518. The fixture obtains9/4096 from0/16+1/16^2-7/16^3 and leaves the remainder visible. No new improvements.
+>
+> **Questions.** Q1 remains open for later M4 work and does not block this checkpoint. No new questions. The Fourier note accurately separates the generic expansion from signed endpoints, admissible-scale decay, suffix assembly, grid, and actual visits.
+>
+> **Coverage.** I reread both unchanged adversarial guides, checked the fixture and Test SHA256942f96fab82a91c085e18de62201dc8efccab2b4e4b0b2aafbbdd47126f6dbd4, confirmed the Lean source matches the original scope, and compared only the two documentation deltas from their supplied before copies. The intervening HEAD commit8dfc305 did not affect those files. lake env lean Test.lean exit0, session29643, was caller evidence. I ran no validation and made no changes.
+
+Final wording recheck:
+
+> D1 resolved. The blueprint now distinguishes abs(R)<=B from abs(16^E R)<=16^E B for every natural E. The Fourier note explicitly retains0<N and2D<=N for both bounds and distinguishes them from the equality hypothesis D<=N. Both match the Lean statements.
+>
+> No remaining or new defects, improvements, or blocking questions in this wording recheck. I1 remains resolved. Q1 remains open for later M4 work. I inspected only the repaired wording against the unchanged Lean statements and review guides. No validation was run and no files were changed.
