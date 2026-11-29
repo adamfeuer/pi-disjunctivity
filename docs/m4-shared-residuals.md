@@ -1538,3 +1538,105 @@ Caller exit0, empty stderr, every earlier count unchanged. These finite
 fixtures distinguish leading-mass and sufficient recoding thresholds; the
 asymptotic argument remains paper mathematics. Both prior frozen versions
 are preserved.
+
+
+## Consecutive-anchor escape and the initialized terminal quotient
+
+Paper result at public baseline 6d8f8968c5552f432ada794ef78b56f06d32b91d. Scope is the original linear BBP head and Step 5 V. No Lean change, external source estimate, actual digit census or M4 acceptance. The matched-anchor hypothesis and the predecessor necessity involving Bugeaud in the preceding owner report retain their original scopes.
+
+### Broad predecessor escape for all seeds
+
+Let s grow through integers, L=3^(s−2), q=3L, M=16^L, V=floor(exp(sqrt(s))), ε=L^(−κ) for a fixed κ>0. Take h=floor(log_16 L)+3, d=h+1. Allow integer anchors 4L≤i≤12L. Write S_(n+1)=16 S_n+A(n+1), initially for an arbitrary real S_0. The actual seed is 47/15. The source coefficient is
+
+    A(x)=(120x²+151x+47)/[(2x+1)(4x+3)(8x+1)(8x+5)].
+
+For any depth d with 1≤d≤i put W_i=q16^d S_(i−d), U_i=q Σ_(j=−L)^(d−1) 16^j A(i−j). The exact sum is F_i=W_i+U_i=q M^(−1) S_(i+L). The word precursor in question is escape of the closed arcs about ALL rationals of denominator at most V, equivalently ||v W_i||>v ε for every 1≤v≤V. All lifts by integers are allowed. Reducing modulo 3 leaves this test unchanged.
+
+For the proposed elementary prime-edge test set k=i−d+1. Exactly K_i=W_(i+1)−16W_i=q16^d A(k), of denominator dividing (2k+1)(4k+3)(8k+1)(8k+5)≤C L^4. A prime p=8k+1 or 8k+5, for large L and these k, is a pole of valuation −1. In the actual four rows its coefficient is 4 or −1, the other large denominator differs by 4, and the smaller denominators are below p. Neither q nor 16 is divisible by p. If both endpoints have close rational lifts r,r' with denominators ≤V, then r'−16r−K_i is nonzero (p>V eventually) with denominator at most C L^4 V², but has absolute value ≤17ε. This is contradictory eventually when κ>4 since V²=L^o(1). The assessed fixed-modulus PNT gives order L/log L qualifying rows in the interval, counting at most two primes per row. This is a statement about edges in a growing interval, with no control of an exact isolated matched endpoint.
+
+In fact every real seed has only O_κ(L/log L) nonescaping anchors, for EVERY fixed κ>0. This uniform estimate does not require primes. For a lag r≥1 define
+
+    B_r(i)=W_(i+r)−16^r W_i=Σ_(z=0)^(r−1)16^(r−1−z)K_(i+z).
+
+Direct rational expansion gives A(x)=15/(64x²)+O(x^-3) and A'(x)=−15/(32x³)+O(x^-4). Differentiation here is justified by the rational function's convergent Laurent expansion near infinity. Since q16^d is comparable to L², uniformly on the indicated indices enlarged by O(log L), B_r(i) is positive, bounded by C16^r, and B_r(i)−B_r(i+1) is between c16^r/L and C16^r/L. This uses one application of the mean value theorem to each kick and the geometric sum, with absolute constants valid for 1≤r≤C_0 log L.
+
+Two bad endpoints at distance r imply |B_r(i)−w|≤(16^r+1)ε for a rational lift w of denominator ≤V². Its magnitude is O(16^r), so there are O(16^r V^4) possible w. Monotonicity and spacing bound the number of i for each w by O(1+Lε). Choose R=floor(c_κ log_16 L) with 0<c_κ<min(κ,1). The total number of near pairs of these lags is at most C16^R V^4(1+Lε)≤L^(c_κ+max(1−κ,0)+o(1)). Sort bad indices. Consecutive gaps larger than R number at most 8L/R. Every shorter gap appears in the near-pair count. Adding one proves the stated bound. This says nothing about the prescribed i=8L−1 across s.
+
+### The joint arithmetic and the seed
+
+At the same two endpoints exactly
+
+    F_(i+1)−16 F_i=Kfull_i=q M^(−1) A(i+L+1),
+    U_(i+1)−16 U_i=−K_i+Kfull_i.
+
+On the linear window Kfull_i is positive, O(1/(M L)). At even i the terminal row index i+L+1 is even, making the reduced row numerator and denominator odd and the exact 2-adic valuation of Kfull_i equal to −4L. In general its denominator divides M times the odd row product. A retained large terminal prime and two proxy denominators ≤V therefore give only the elementary guaranteed lower 1/(C M L^4 V²), below the O(1/M) tolerance. Indeed choose an altered rational initial shift δ=(a−F_i)/(q16^i) for any fixed primitive integer a, starting from the true rational head. Then the two full values are a and 16a+Kfull_i. Both satisfy the strict primitive 1/(4M) inequality eventually, at that chosen edge. This finite fit can depend on the edge. Subtracting the observed suffix cancels the entire large local forcing used in the predecessor proof.
+
+For an actual-kicks, changed-seed separation choose α from the uncountable set with integer part 3, first hex digit 2, remaining digits 2 or 3, outside ℚ and π+ℚ. Set S'_0=47/15+α−π. Then S'_n=16^nα−t_n with exactly the same t_n=16^nπ−S_n>0, O(n^-2), and the same increments for n≥1. This loses the rational initialized head and period π. Every fractional orbit point of α is between 2/15 and 1/5. Its changed recurrence eventually avoids (1/16,1/8), while the universal broad escape estimate holds for it. There is no counterexample to V here.
+
+There is also a precise rational-seed distinction. For j=0,2,3,4 the seeds 47/15+j/5 all have reduced denominator 15. Their heads differ from the true head by j16^n/5, with unchanged positive tails relative to π+j/5. At odd p≠5 the entire polar class of that difference vanishes in ℚ/ℤ_(p). At 2 it vanishes modulo 16^n. At n=P−1, P=3^s, the normalized 3P S_n changes by a multiple of 3^(s+1) in ℤ_(3). Their four F_i differ by j q16^i/5 modulo 1, mutually separated by at least 1/5. At most one can hit at the SAME anchor. This does not exclude cofinal hits at different anchors. For any fixed rational shift δ the exact eventual invisible subgroup of shifts (q16^i δ∈3ℤ for all sufficiently large s, i≥4L) is ℤ[1/6]. Powers of 2 and 3 are absorbed, and every other denominator prime survives. Retaining every prime-to-6 polar class of the rational head is equivalent to restricting such fixed perturbations to this subgroup.
+
+In fact fixed fifths need not be disambiguated for an appropriate consumer. For q=3L and 3∤a the L residues 16^j a modulo 5q, 0≤j<L, all equal a mod 15. They are distinct already modulo q because 16 has order L there, so they exhaust that coset, of mesh 3/q. This includes 5|a. A strict hit |5F_i−a|<1/(4M) for the actual head gives a shadow by the orbit of a/(5q), with error at j<L bounded by (1/(20q)+t_(i+L))16^j/M. The full shifts must be permitted, i must grow, and an interior subinterval must leave positive distance from the original endpoints. The mesh and tail bound then transfer a required late visit at n=i+j to bbpRecurrence(n+1). A finite-union success at ordinary tolerance in a shifted j/5 model only implies |5F_i−a|<5/(4M) with 3∤a. This constant ALSO transfers with error (1/(4q)+t_(i+L))16^j/M. No hits are supplied by the enlargement.
+
+### Which anchor scale to test
+
+For uniform period α mod 1 with changed seed 47/15+α−π, F_i=q16^iα−q t_(i+L)/M is uniform modulo 3 because q16^i is an integer multiple of 3. Exact single-anchor mass of the strict primitive 1/(4M) test is 1/(3M), independent of i. The sum over s of O(L/M) for all 4L≤i≤12L converges. Thus almost every seed has only finitely many successes in these windows, by the union bound and the first Borel–Cantelli lemma. The same holds for a fixed finite union of rational seed shifts. In particular the cofinal linear-window requirement is a null condition among periods, whereas normality holds almost everywhere. Normality therefore does not imply that requirement; no reverse implication is asserted. There is no use of independence across s, and no metric assertion decides π.
+
+A different test takes H=L² M, all permitted anchors H≤i≤2H−L and all shifts up to L−1. For uniform α let β=(q/3)α mod 1, also uniform. Set b=L+2. The b-digit cylinder containing 1/3 has width 16^(-b). If it occurs at i then |q16^iα−(3u+1)|≤3·16^(-b) for some integer u. Subtracting q t_(i+L)/M retains the strict primitive margin for large s. Disjoint b-digit blocks in [H,2H] are independent at fixed s (all finite base-16 prefixes have their equal Lebesgue lengths). There are floor(H/b) such blocks, all with full allowed shifts. Hence the miss probability is at most exp(−floor(H/b)16^(-b))≤exp(−cL). The sum over s is finite. Almost every period succeeds for every sufficiently large s on this enlarged scale. This is a scale calibration, neither a sharp threshold nor a result about π.
+
+At the enlarged scale the old matched Bugeaud-based necessity is inapplicable. For depths d=O(L), i∈[H,2H], expansion of the actual row uniformly gives
+
+    U_i=q(16^d−M^(-1))/(64i²) · (1+O((d+L+1)/i)).
+
+Indeed A(i−j)=15/(64 i²)(1+O((d+L+1)/i)) on the whole summation range and all geometric weights are positive. At the old d=h+1 the size is O(L²/H²)=o(M^-1). A full primitive hit forces this predecessor within (1/4+o(1))/M of denominator ONE. It fails every old polynomial-scale escape test eventually. More generally d=L leaves U_i=O(1/(M L³)). At d=L+3 log_16 L+O(1) (integer rounding understood) it becomes comparable to 1/M, identifying the drop budget for a literal uncorrected suffix. With m=i−L and the actual reduced S_m=N_m/D_m, a sufficient new strict predicate is
+
+    |q M N_m−a D_m| < D_m/(8M),    3∤a.
+
+This keeps the full moving odd denominator. Satisfying it on cofinally many enlarged windows would imply the previous primitive transfer for q, with all allowed shifts, arbitrary late thresholds and interior room. The previously analyzed linear-denominator exponent 6m and quadratic exponent 32m concern different rational heads. Neither supplies this predicate.
+
+### An initialized terminal quotient experiment in principle
+
+There is a single-terminal-integer formulation of a sufficient enlarged-window test. Put T=2H, write S_T=N/D in lowest terms, D odd, and take the least nonnegative ρ=(L N mod D). The actual Z=floor(L S_T) then satisfies
+
+    Z ≡ (L N−ρ) D^(-1) mod 16^H.
+
+The term L N D^(-1) mod 16^H can be computed from the last H literal kicks alone since 16^H S_(T−H) vanishes modulo 16^H as an odd-denominator rational. The correction ρ D^(-1) uses the least *real* Euclidean remainder and cannot simply be discarded. Choosing one of the preceding nonzero fifth shifts at n=0 preserves the first dyadic term for arbitrarily large T while changing the normalized real remainder.
+
+Among the low H digits of Z, take floor(H/b) disjoint aligned slots of length b=L+2, from the least significant end. A slot equal to floor(16^b/3) (all 5s) is enough. Its preceding position is i=T−(j+1)b for j=0,…,floor(H/b)−1. Thus H≤i≤T−b and |3 Z/16^(T−i)−(3u+1)|≤3·16^(-b) with the proper integer lift u. Since L16^Tπ=Z+ρ/D+L t_T, the true |q16^iπ−(3u+1)| is at most 3(2+L t_T)16^(-b). Subtract q t_(i+L)/M to obtain a strict bound <1/(4M) eventually. All L shifts of this anchor are allowed. The bad set of residues modulo 16^H that miss that one aligned word in every slot has exact cardinality 16^H(1−16^(-b))^floor(H/b)≤16^H exp(−cL). This cardinality concerns all residues. No averaging over residues is licensed at the actual initialized numerator. At this SAME anchor the terminal slot gives M|F_i−(3u+1)|≤6/256+o(1), while the depth-L suffix has M|U_i|=O(L^(−3)). Their sum is eventually below1/8. Thus the slot also implies the displayed moving-denominator predicate for a=3u+1 at that anchor. The enlarged-window tests remain sufficient conditions only, not a restriction on V; no converse from V is claimed.
+
+The known reduced denominator places a stringent limit on a real approximation to the remainder. Write g=gcd(L,D), D'=D/g, r=ρ/g. Then 0≤r<D', gcd(r,D')=1 and r/D'=ρ/D. At T=2H the [previously assessed linear denominator rate](m4-prime-compression.md#the-evaluated-denominator-exponent), a PNT-dependent paper input rather than a Lean theorem, gives log D'=12H+o(H) since g≤L. Put B=16^H. For ANY residue x mod B and any real subinterval I of [0,D'), elementary inclusion–exclusion gives
+
+    #{r∈I : r≡x mod B, gcd(r,D')=1} = |I| φ(D')/(B D') + O(2^ω(D')).
+
+For each squarefree divisor e of D', gcd(e,B)=1. The conditions r≡x mod B and e|r select one class mod Be with interval count |I|/(Be)+O(1). Also ω(D')=o(H), since the product of k distinct primes is ≥k! and log D'=O(H). Therefore φ(D')≥D'/2^ω(D')=exp(12H+o(H)). Even a normalized Archimedean interval of width exp(−(12−log16−η)H), for ANY fixed 0<η<12−log16, together with this exact gcd leaves EVERY r mod B possible for large H. The main term grows at least exp(ηH+o(H)), while the discrepancy is exp(o(H)). Since g D^(-1) is a unit modulo B, translating by any fixed dyadic term leaves every possible low-digit output. This is a bound on the information furnished by the size, gcd and interval of the remainder. It does not vary r after imposing r≡(L/g)N mod D', which fixes the actual value. For a single synthetic terminal head one can even keep D and N mod B. Given a candidate r choose N'≡r (L/g)^(-1) mod D', N'≡N mod B. If 3|D but 3∤D', also impose N'≡1 mod3. CRT gives gcd(N',D)=1 and the prescribed r=g^(-1)(L N' mod D). This control does not preserve the exact initialized BBP drive, the actual real head, or the original period.
+
+The first unsupported source estimate is that the single correlated residue (L N−ρ)D^(-1) escapes that explicit exceptional set on cofinally many of these windows, or that the less restrictive moving-denominator primitive predicate holds there by another argument. A next discriminating arithmetic test is to examine how much the initialized remainder ρ mod 16^H can be constrained jointly with the suffix term L N D^(-1). A bound that treats it as a free or uniformly distributed phase cannot test this membership. Terminal cutoffs from overlapping words do not provide independent samples of the initialized source. This changes both the scale and the relevant arithmetic datum. It does not infer that a compact-window test fails for π or that the larger-window sufficient condition follows from V. Matched escape, actual primitive supply and unconditional V remain open.
+
+### Evidence boundary
+
+The companion checker uses rational arithmetic at finite test indices for the exact kick and pair identities, altered seeds, 5q orbit cosets, short suffix drop, toy comb cardinalities, implanted synthetic terminal words, incomplete unit-class counts and synthetic terminal CRT lifts. It does not search π words or test an actual primitive hit. The asymptotic counting, metric arguments and transfer above are paper arguments. No external theorem was newly sourced. Fixed-modulus PNT and the original BBP tail facts are used only within their previously assessed scope. This author's same-session criticism used pi-argument-critic and the checked recurrence offset. Separate independent review and focused rechecks are recorded in the continuation review.
+
+### Caller reconstruction and evidence
+
+Frozen packet `/tmp/pi-coarse-joint-B1bsvk/`: report SHA-256
+23a73b62e6eef661d2475451fdb2a473c41ce701c6cb11975ee00babf7f236b5;
+checker94b1b1f63dbf282e01d200e5889ccef2bd0208c22fc968618e428170565107f6;
+receipt0a82a95a50cb00bfeea5dfda245e0a33712ff586f7e6b879658b53cec4c86559;
+SHA256SUMSaed304b6e2a0e66e624b1c7cc32c2419c8cb9573b91b09d6b448f50d7f92550e.
+Parent read the full report/checker and reconstructed monotone lag packing,
+full-suffix cancellation, changed-seed limits, fifth-orbit transfer, metric
+scale comparison, suffix drop, terminal quotient and unit-class count.
+Unchanged replay exit0, empty stderr, byte-identical receipt, saved in
+`/tmp/pi-m4-coarse-source-integration-w42ktz_z/parent-replay.txt` and
+`parent-stderr.txt`. The receipt has960 each row/split/kick/pairfit checks,
+2880 each lag and monotonicity checks,476 prime poles,480 dyadic valuations,
+24 orbit cosets,36 each implanted terminal-word/quotient/margin checks,
+2720 incomplete unit-class counts and976 synthetic CRT lifts. These finite
+fixtures do not prove the asymptotic estimates or test actual π hits.
+Separate independent review and focused rechecks completed; no new Lean declaration or V acceptance.
+
+A simple synthetic control also makes the Euclidean correction indispensable.
+For B=16^H, D=3L, N=3LB−1, with L a power of3, the positive reduced head
+has L N/D=LB−1/3. Its integer quotient moduloB is B−1 (all Fs), while
+L N D^(-1) moduloB is (B−1)/3 (all5s). The remainder is2L; subtracting
+its dyadic image restores the quotient. This is exact algebra for a synthetic
+head, not a counterexample to the initialized BBP source.

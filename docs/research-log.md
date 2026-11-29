@@ -9101,3 +9101,22 @@ exit0/empty stderr/identical; dyadic size fixture extension also passed. No
 π-word census, positive full phase estimate or V/M4 acceptance. Full hashes
 and evidence limits in owner. Latest07:29:07Z76%,20 ofadditional25used5unused,
 original24 of60used36unused, sameaccount/reset/credits; guard72/ceiling71.
+
+
+### 2026-11-29 — Consecutive anchors and initialized terminal quotient
+
+[Owner](m4-shared-residuals.md#consecutive-anchor-escape-and-the-initialized-terminal-quotient).
+Paper packet passed independent review and focused rechecks. The broad predecessor screen is
+generic for all seeds, while the true suffix cancels its kick. Almost every
+period misses all but finitely many proposed linear-window primitive tests;
+a longer H=L²16^L window has almost-everywhere successes by disjoint cylinders.
+Neither metric statement decides π. A sufficient single-terminal integer
+quotient test retains the exact least real remainder. Its denominator/gcd
+and exponentially small Archimedean interval do not determine its low digits;
+the exact congruence with the actual numerator cannot be dropped. Parent full
+read/reconstruction and unchanged replay exit0, empty stderr, identical;
+hashes/limits in owner. No actual π-word census, Lean change, matched escape,
+full primitive supply or V/M4 acceptance. Next question: source-specific joint
+control of the Euclidean correction and literal dyadic suffix. Fresh07:59:26Z
+75%,21 ofadditional25used4unused, original25 of60used35unused; same account,
+reset and credits. Guard72/ceiling71. Remote resynchronized at08:00UTC.

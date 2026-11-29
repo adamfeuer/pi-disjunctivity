@@ -1570,3 +1570,17 @@ transfer still needs V. B3 acceptance is recorded in its handoff. Step 5 researc
 was authorized by the invoked M4 prompt; its bounded outcome is incomplete.
 Completing more infrastructure is not evidence that the open visitation problem
 is solved. Use the M4 handoff before proposing a new research cycle.
+
+
+The [consecutive-anchor and terminal-quotient screen](m4-shared-residuals.md#consecutive-anchor-escape-and-the-initialized-terminal-quotient)
+passed independent paper review and focused rechecks. Broad coarse escape holds at all but
+Oκ(L/log L) linear-window anchors for every real seed; the actual suffix
+cancels its forcing. The primitive linear-window requirement fails for almost
+every period. Enlarged windows H=L²16^L are metrically calibrated, but give
+no actual π estimate. A sufficient aligned-word test on floor(L S_(2H))
+retains its exact Euclidean remainder; size/gcd/very narrow real bounds still
+leave every low-digit class available without the initialized numerator
+congruence. Next test is joint control of that remainder and the dyadic suffix.
+The isolated matched-anchor escape remains open, and the earlier Bugeaud
+necessity is not transferred to the enlarged scale. No new Lean declaration,
+actual primitive supply or V/M4 acceptance.

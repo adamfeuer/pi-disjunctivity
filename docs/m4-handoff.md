@@ -2,6 +2,47 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Reviewed consecutive-anchor checkpoint — 2026-11-29, 08:05 UTC
+
+The consecutive-anchor/terminal-quotient paper cycle passed independent
+Sol/Medium review and focused rechecks. Mathematical baseline6d8f896;
+initial7c61ce416612875ab422cd9852df4bfe08c478b124e3174d541f9c91b918807f,
+focusedb8cdf291584949e6ead1a002081d0baabd4a4e9a372b1ff8bbecec8afa474535,
+finalf32d5d43e9a86abc69f07c40bef65e3e64dcd6d1e19b194998e59f5a6717e6e2,
+at `/tmp/pi-m4-coarse-source-integration-w42ktz_z/`. Reviewer
+coarse_quotient_mixed_review read both full guides, entire frozen packet,
+checked independent mathematics and caller replay identity. No defects;
+I1 metric wording, I2 same-anchor margins, I3 rate-source attribution,
+I4 no-converse wording all fixed/rechecked. Q1 actual joint remainder
+placement and Q2 prescribed matched escape remain open. Full returns and
+dispositions in existing continuation review. No Lean change.
+
+Broad coarse escape holds for every real seed at all but Oκ(L/log L)
+linear-window anchors; the suffix cancels this forcing in the full target.
+Almost every period misses cofinal hits at those short windows. H=L²16^L
+is an almost-everywhere calibration, a sufficient test only, with no claimed
+converse from V. The initialized integer quotient retains the exact least
+real remainder. Size/gcd/exponentially small real bounds alone leave every
+low-digit class available without the actual numerator congruence.
+No actual primitive supply, matched escape, ordinary word hit or V/M4 acceptance.
+Next discriminating question: constrain the initialized correction conditional
+on the literal suffix strongly enough to exclude the translated exceptional
+set, or find a different source-dependent route without prescribed windows.
+
+Frozen `/tmp/pi-coarse-joint-B1bsvk/`, hashes/finite limits in owner. Parent
+full read/reconstruction, unchanged replay exit0/empty stderr/identical;
+16 exact synthetic correction controls also passed. Docs94 and diffcheck
+pass. Paper asymptotics/metric proofs are not Lean declarations. Preserve
+unrelated prompt/config/pendingFrobenius; no PR or dependency changes.
+
+Fresh08:03:31.521468Z75%, same accountcee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z, nonstale/schema1/exit0, credits31793.4978140000 unchanged.
+Additional25 baseline96% at2026-11-28T23:45:37.194261Z:21used4unused.
+Original60 baseline100% at2026-11-28T21:35:38.146768Z:25used35unused.
+Guard72%, ceiling71%. Continue within the authorized allowance. No active
+author or reviewer at this checkpoint; review completed. Publication follows
+required checks; verify volatile branch/remote before resuming.
+
 ## Live second-block continuation — 2026-11-29, 07:45 UTC
 
 PublicHEAD1f6e85e90053ffe897a8bddc90bef114a9c4b35c pushed07:12UTC and

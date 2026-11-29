@@ -8764,3 +8764,80 @@ Cycle summary: no defects; four improvements implemented and rechecked,
 including optional fixture maintenance. One open mathematical question
 retained at its coarse and full placement levels. No positive full phase
 estimate, π-word occurrence or V/M4 acceptance.
+
+
+## Consecutive-anchor and terminal-quotient paper review — 2026-11-29 UTC
+
+Reviewer `/root/coarse_quotient_mixed_review`, fresh GPT-6.2 Sol/Medium,
+completed a separate read-only review under the current replacement procedure.
+Baseline6d8f8968c5552f432ada794ef78b56f06d32b91d. Exact four-file additions
+owner/plan/blueprint/log: initial patch
+7c61ce416612875ab422cd9852df4bfe08c478b124e3174d541f9c91b918807f,
+focusedb8cdf291584949e6ead1a002081d0baabd4a4e9a372b1ff8bbecec8afa474535,
+at `/tmp/pi-m4-coarse-source-integration-w42ktz_z/`. Unrelated work excluded.
+Both full guides read and hashes verified: Lean guide798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c;
+strategy guidec4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b.
+Frozen packet/parent unchanged replay receipts and limitations are in owner.
+Caller docs94/diffcheck passed. No Lean changes, builds or kernel claims.
+
+Full initial return, typography normalized only:
+
+Verdict. No blocking mathematical defect found in the frozen four-file paper patch. It establishes uniform broad predecessor escape, exact cancellation of the forcing by the suffix, and a sufficient enlarged-window quotient test. It also shows that even exponentially precise real remainder bounds can leave every low-digit class possible when the initialized numerator congruence is dropped. None of this supplies an actual π hit, matched-anchor escape, or Step 5 V/M4 acceptance.
+
+Defects. None confirmed.
+
+Nonblocking improvements
+
+I1 — docs/m4-shared-residuals.md:1582. Replace “much stronger than ordinary normality” with “a null condition among periods, whereas normality holds almost everywhere.” The measure comparison proves normality cannot imply cofinal linear-window hits. It does not establish the reverse implication. This is a wording change and needs no computational check.
+
+I2 — docs/m4-shared-residuals.md:1604–1612. Make the comparison between the two sufficient enlarged-window tests explicit. The terminal slot gives M|F_i−(3u+1)|≤6/256+o(1). At the same anchor, the depth-L suffix costs M|U_i|=O(L^-3). Their sum is eventually below1/8, so the slot implies the moving-denominator predicate with the same i and a=3u+1. This follows on paper from the displayed bounds and needs no new run.
+
+I3 — docs/m4-shared-residuals.md:1606. Link “the established linear rate” directly to docs/m4-prime-compression.md#the-evaluated-denominator-exponent. This identifies the previously assessed, PNT-dependent paper input used in the exponential interval estimate and avoids implying that the rate was newly proved or checked in Lean.
+
+Open questions
+
+Q1 — docs/m4-shared-residuals.md:1612. The initialized residue is still unplaced. A discriminating next result would constrain the actual correction ρD^(-1) conditional on the literal suffix residue A=LND^(-1), enough to rule out the translated bad set A−E_s on cofinally many windows. A restriction on the correction that still permits all intersections with A−E_s does not by itself prove a hit. The moving-denominator predicate is a valid alternative target. This blocks positive visitation, not acceptance of the limited paper screen.
+
+Q2 — docs/m4-shared-residuals.md:1563,1586. The broad estimate cannot show escape at i=8L−1. Even a single bad anchor per window is consistent with the uniform upper bound, and the enlarged-window result does not recover the old matched-scale necessity. A source-specific estimate at that prescribed endpoint remains necessary for that route.
+
+Coverage and evidence. Reviewed baseline6d8f8968c5552f432ada794ef78b56f06d32b91d and exact patch SHA-2567c61ce416612875ab422cd9852df4bfe08c478b124e3174d541f9c91b918807f. Read AGENTS.md, the replacement procedure, both required guides in full at their supplied hashes, the four-file patch, the complete frozen report and checker, the receipts, and the relevant recurrence and denominator statements. Verified the packet hashes and byte identity of the saved caller replay, whose saved stderr is empty. I did not run the checker, any build or probe, or a digit search.
+
+Independently reconstructed the prime-pole and parity checks, the O(16^rV^4) rational counting and O(1+Lε) spacing bound, the exact suffix cancellation, the changed-seed limitations, the fifth-orbit mesh and recurrence offset, both metric arguments, the suffix-drop scale, and both end slots and their transfer margins. For the remainder estimate, the main term dominates the uniform inclusion–exclusion error in every residue class at the stated interval width. The CRT lift correctly handles the only possible prime lost from D to D', namely3. The separate all-F versus all-5 control also checks by direct algebra. These are paper checks and synthetic controls, not evidence that the actual initialized residue avoids the exceptional set.
+
+Caller dispositions: I1 measure comparison clarified without asserting reverse
+implication; I2 same-anchor terminal-to-moving bound and sufficient-only
+warning added; I3 direct source link/PNT-dependent paper attribution added.
+Q1 actual correlated remainder placement and Q2 matched endpoint escape remain
+open. Focused recheck pending; no V/M4 acceptance.
+
+Full focused return, typography normalized only:
+
+Focused recheck complete. No new mathematical defect. I1–I3 are resolved.
+
+I1: The revised wording correctly says cofinal linear-window hits form a null condition while normality holds almost everywhere. It claims no reverse implication.
+I2: The same-anchor implication is valid. The terminal slot gives M|F_i−a|≤6/256+o(1), and removing the depth-L suffix adds O(L^-3). The total is eventually below1/8. The enlarged-window tests are sufficient routes to V, not new requirements for V.
+I3: The linked section gives the actual reduced denominator rate6T+o(T) at paper level using PNT. Substituting T=2H and dividing by g≤L yields12H+o(H) as stated.
+
+New nonblocking improvement I4. At docs/m4-shared-residuals.md:1604, use “no converse from V is claimed” instead of “not … a consequence of V.” The latter could be read as asserting that the converse has been disproved, while the section only establishes sufficiency.
+
+Still open: Q1, source-specific placement of the actual initialized residue, and Q2, escape at the prescribed matched anchor. No new questions or acceptance claims.
+
+Verified the focused patch hash, confirmed that only the three owner paragraphs changed from the first frozen patch, and verified that both previously read guides are unchanged. No checker, probe, build, or digit search was run.
+
+Caller disposition I4: exact suggested wording applied.
+
+Full final return, typography normalized only:
+
+Defects: None found in the final recheck.
+
+Improvements: I1–I4 are resolved. The final wording makes clear that the enlarged-window tests are sufficient routes to V, not requirements for V, and that no converse is claimed.
+
+Questions: Q1 and Q2 remain open. The actual initialized residue has not been placed outside the exceptional set, and escape at the prescribed matched anchor has not been established. V/M4 remains unproved.
+
+Verified the final patch SHA-256 and confirmed that only the intended sentence changed from the focused patch. No checker, build, or probe was run.
+
+Final mathematical patchf32d5d43e9a86abc69f07c40bef65e3e64dcd6d1e19b194998e59f5a6717e6e2.
+Whole cycle: no defects; four improvements implemented and rechecked. Q1
+joint initialized remainder placement and Q2 isolated matched escape retained.
+No actual hit, new Lean theorem or V/M4 acceptance. Separate review agreement
+is not a kernel certificate or measured model-quality gain.
