@@ -2,6 +2,55 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 06:16 UTC
+
+Public baseline a627d298c76163a6b799ab9fe122483219f3d106. The higher-digit
+paper argument and generic Lean locking core passed independent mixed review
+and focused recheck. Preparing task-only publication; no active author or
+reviewer. Final8-file scope `/tmp/pi-m4-second-consumer-integration/final-scope.patch`,
+SHA4a7e0556fb648653e5f79fc365743332c370d2fbe5553861d3ee2ef11b5231be.
+I1 independent-guard scope and I2 uniformly O(1) error summary clarified and
+rechecked, no defects. Q1 word-sensitive initialized zero-class selection
+remains open. Full returned reviews and dispositions are in the existing
+continuation review. Preserve unrelated work; no PR.
+
+New RationalLock.lean exports THREE generic arithmetic theorems, with root
+import, full-type and boundary instantiations, and3 standard-axiom guards.
+Positive allowed denominators, divisibility, strict adjacent spacing bounds,
+coprime endcaps and magnitude bound remain explicit premises. Early root
+probe passed; full lake build7301jobs and lake env lean Test.lean passed.
+No custom axiom, unsafe shortcut, dependency or pin change. Only the finite
+arithmetic core is formalized: actual BBP pole/PNT/root-carry applications
+remain independently reviewed paper mathematics. Docs94 and diffcheck pass;
+new-file staged whitespace inspection is part of the publication gate.
+
+Frozen `/tmp/pi-second-digit-consumer.JIvBAQua/`, hashes in owner/review.
+Parent full read/reconstruction and unchanged replay: exit0, empty stderr,
+identical receipt. Exact second pole digits include Fermat quotient and
+rational carry, with no distribution assumption. Two pole bands lock a
+common-period comparison with uniformly bounded squared error. Five pole
+bands and full small-prime saturation lock positive bounded-carry roots;
+coprime endcaps at O(n²) reconstruct actual heads on a long chain. A changed
+incoming quadratic seed can nevertheless spell any prescribed coherent root
+block on linear windows eta<(8/3)/log16−1/2, with selected digits and forcing
+inside the window, and the same signed tail relative to its chosen period.
+These periods may vary between windows; no fixed-entry V counterexample,
+independent suffix guard, or linear rational-entry transfer is claimed.
+Actual zero shift still passes under hypothetical avoidance. No target hit.
+
+Next bounded test is a word-sensitive constraint across two adjacent guarded
+windows with a FIXED incoming numerator and one fixed target word. Fixing a
+head and exact forcing already identifies its future; do not present another
+uniqueness argument as an escape estimate. Identify the extra premise that
+would make actual zero-class avoidance impossible. V/M4 remain incomplete.
+
+Latest06:15:46.593453Z80%, same account cee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z, credits31793.4978140000 unchanged. Additional25block
+baseline96%2026-11-28T23:45:37.194261Z:16used9unused. Original60trial
+baseline100%2026-11-28T21:35:38.146768Z:20used40unused. Astra author interval
+81→80 includes parent Lean work; review/finalization stayed80. Guard72%,
+ceiling71%. Continue authorized research; no reset/purchase/credit use.
+
 ## Live second-block continuation — 2026-11-29, 05:54 UTC
 
 Public baseline is3e260bc132c6f8291c33fa03a3da5063b7bdb3bd. The finite-

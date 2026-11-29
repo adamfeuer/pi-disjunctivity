@@ -1067,3 +1067,96 @@ Independent read-only review and focused recheck completed without defects. I1 e
 supply no stronger actual recurring complexity lower than the reviewed r+1.
 Full collision upper, actual high-divisibility supply and V/M4 remain open.
 No Lean/code/library changes or actual digit-frequency census.
+
+
+## Second pole digits, guarded positive square roots, and window coherence
+
+Paper derivation at baseline a627d298c76163a6b799ab9fe122483219f3d106, with the elementary finite rational locking core now implemented separately in Lean. The actual quadratic source application and asymptotics remain paper mathematics; no new dependency. All logarithms are natural. The established quadratic normalization is A_i=16^i, X_i=16i+7, T_i=sum_{k=0}^{2i}16^{2i-k} B(k)=A_i²π²+f_i, f_i>0 eventually, f_i~1/(128i²). Here B(k)=sum_{r=1}^7 β_r/(8k+r)² with β=(16,-16,-8,-16,-4,-4,2). Write T_i=u_i/q_i reduced with q_i odd. The accepted inputs are q_i|lcm(1,...,X_i)², log q_i=32i+o(i), log rad q_i=16i+o(i), and the previously proved nonzero bounded-cofactor leading terms for all sufficiently large primes at any fixed cofactor cutoff. We use the PNT as in that analysis. No new outside analytic estimate.
+
+### Actual second digit
+
+Let p be odd, p²>X=X_i, p≤X, l=floor(X/p). Include all multipliers a=1,...,l, assigning zero to 8|a. For r=ap mod 8 nonzero, k=(ap-r)/8 lies in [0,2i]. Every supported denominator divisible by p occurs once in this list. Every other term in p² A_i^{-2} T_i vanishes modulo p². Define b=(0,16,-32,-16,-64,-16,-32,16) periodically modulo 8, c_a=b_a/(a² 2^floor(a/2)), C_l=sum c_a, H_l=sum a c_a. Let χ(p)=(2/p) and q_p(2)=(2^{p-1}-1)/p. In Z localized at p,
+
+    p² A_i^{-2} T_i ≡ C_l - (p/2)q_p(2) H_l  (mod p²).
+
+Indeed the singular summand is β_r 2^{(r-ap)/2}/a², equivalently b_r 2^{-floor(a/2)}(2^{-(p-1)/2})^a/a² since r≡a mod 2. For odd a the table gives b_r=16χ(ap) (the mod-8 character); for even a the table is constant on odd-unit multiples of each residue. Thus χ(p)^a b_r=b_a. The p-unit t=χ(p)2^{-(p-1)/2} reduces to 1 by Euler and has t²=(1+p q_p(2))^{-1}; hence t≡1-p q_p(2)/2 mod p². This proves the identity including the sign. The actual canonical second digit is obtained by reducing the whole rational expression modulo p² and taking the quotient by p after subtracting the representative modulo p; the rational C_l itself may carry. No distribution of Fermat quotients is used. The first five c's are 16,-4,-8/9,-1,-4/25. Their initial H_l are 16,8,16/3,4/3,8/15. Each first-five C_l>0, so at fixed l≤5 eventually v_p(q_i)=2; each H_l is also a unit for large p. The correction determines q_p(2) mod p in these bands. The five-band formula does not require p to have a particular class mod 8.
+
+For fixed L≥1 take X_i/(L+1)<p≤X_i. Eventually p²>X_i and v_p(q_i)=2 throughout (for larger fixed L use the reviewed positivity argument). The sum of log p is [16−16/(L+1)]i+o(i). The two-pole mass is 32i/3 and the five-pole mass is 40i/3. Four poles cost 64i/5. Define d_L=16/(L+1), c=log16. Against a mesh that matches all first digits and the growing dyadic class below, the step in T has exponent 2c−d_L. Two poles cross the signed square-error scale, four still lie below whole root-cell width exp(ci), and five cross it. A coarse step does not prove permitted suffixes absent or present.
+
+### Lattice and fixed-gap denominator bounds
+
+Set M_i=256 A_i². For alterations with denominator exactly q_i, matching (i) T_i mod M_i in Z_2, (ii) p^{v_p(q_i)}T_i mod p for every p|q_i, (iii) that normalized unit mod p² at the specified band, gives the exact lattice
+
+    T'_i = T_i + M_i v_i,    v_i ∈ (1/D_i) Z,
+    D_i = q_i/(rad(q_i) product_band p).
+
+Here matching the published p² A_i^{-2}T_i mod p² is equivalent because A_i is a p-unit and v_p(q_i)=2. For finitely small i one should use only band primes with v_p(q_i)≥2 dividing q_i; the assertions are eventual. Congruences follow after multiplication by q_i and CRT; numerator primitivity at p|q_i is preserved. An optional additional condition matches the FULL normalized unit mod p^{v_p(q_i)} at every p≤sqrt X_i dividing q_i (equivalent to integral T'_i−T_i there). This removes those primes entirely from D_i and costs O(sqrt X_i log X_i)=o(i) more log precision, since v_p(q_i)log p≤2log X_i. Both constructions preserve dyadic precision; higher p digits at small p are a separate optional hypothesis.
+
+All primes of D_i are ≤X_i/(L+1). Exponents above one contribute O(sqrt X_i log X_i), because v_p(q_i)≤2 outside p≤sqrt X_i. For any fixed h≥1, log lcm(D_i,D_{i+h}) ≤ d_L i+o_h(i) by bounding their union with the primes through X_{i+h}/(L+1) and applying the same prime-power bound. The log of each D_i is d_L i+o(i), from the indicated conductor and band masses. These estimates hold with or without the extra saturation. Using the product in place of the lcm loses the two-pole conclusion.
+
+### Elementary finite rational locking lemma
+
+For consecutive members of a finite chain let v_i∈D_i^{-1} Z, D_i≥1. If for each edge i,j,
+
+    |v_j−v_i| < 1/lcm(D_i,D_j),
+
+then all values equal a constant v, with reduced denominator dividing the gcd of every D_i on the chain. Indeed multiplying each difference by the lcm gives an integer of absolute value below 1. If two endpoint denominators are coprime and |v|<1 somewhere, every v_i=0. The numerical finite-chain core is kernel checked in [RationalLock.lean](../PiDisjunctivity/RationalLock.lean): positive allowed denominators D, divisibility of each rational denominator into D, strict adjacent absolute-difference times allowed-LCM bound below1, and, for zero reconstruction, coprime endpoint grids and initial absolute value below1. The three exported theorems are rat_eq_of_den_dvd_of_abs_sub_mul_lcm_lt_one, rat_finite_chain_eq_of_den_dvd and rat_finite_chain_eq_zero_of_den_dvd. They assert only generic rational arithmetic. The actual second-digit, PNT, growth and carry premises in this paper application are not formalized by those exports.
+
+On a fixed progression of spacing h, suppose T'_i has one common positive period α with T'_i=A_i²α²+O(i^{-2}). Then v_i=(α²−π²)/256+O(i^{-2} A_i^{-2}). For L=2, d_2=16/3<2c, so on all sufficiently large progression edges the preceding strict inequality holds. The shift (α²−π²)/256 is rational and equality eventually makes the squared tail identical, not merely comparable. An O(1) squared error suffices as well. Without the extra saturation or further input this does not rule out a rational shift.
+
+At L=5 one can instead consume the actual scale of root words. Require 3A_i≤sqrt(T'_i)≤5A_i (full positive lift) and |Z'_{i+h}−16^h Z'_i|≤C_h with Z'_i=floor sqrt(T'_i). This includes candidate floors within a fixed error of the prefixes of any one real expansion in the interior of that coarse range. Restoring the two fractional parts gives |sqrt(T'_{i+h})−16^h sqrt(T'_i)|≤C_h+16^h+1. Divide by A_{i+h}, take difference of squares with both normalized roots ≤5, and subtract the corresponding normalized actual squares π²+f_i/A_i² to get |v_{i+h}−v_i|=O_h(A_i^{-1}) (constant depends on the specified C_h). Since d_5=8/3<c, all sufficiently large such edges lock. This uses the integer part and handles either floor crossing. No comparison to a modular square root is involved.
+
+With complete small-prime saturation start at sufficiently large n on the progression and end at m on it with sqrt X_m≥X_n/(L+1). All primes in D_n are absent from D_m. A terminal m=O_h(n²) suffices. Apply the exact lemma: the normalized coarse range at n gives |v_n|<1 from 9≤T'_n/A_n²≤25 and the analogous eventual actual bounds. Thus T'_i=T_i identically on the finite coherent chain at L=5. The analogous saturation also forces the two-pole common-period shift to be zero under the same coarse bound. The literal giant interval [3A_i,5A_i] contains both the actual period and the previous 4/C altered period in its interior; no prior identification of α with π is assumed. This excludes the previous permanently altered root model once all additional hypotheses are imposed. There is no inference that an avoided word invalidates the initialized chain. Lack of overlap of the strict exponents d_L>c for *nearest-point* root-cell steering versus d_L<c for locking does not settle root-suffix steering; the following construction addresses that distinction.
+
+### One actual-congruence window can still spell an arbitrary prescribed block
+
+Use L=5 with the optional small-prime saturation included. Fix 0≤η<d_5/c−1/2 (about 0.4618), take m=n+H with H=floor(ηn) or more generally H/n→η, and G=gcd(D_i : n≤i≤m). Then log G=d_5 n+o(n). Upper bound by D_n. For lower bound fix K sufficiently large; all primes X_m/(K+1)<p≤X_n/6 appear with v_p(q_i)=2 for every i on the window. Indeed l≤K uniformly, l≥6 at the left endpoint (including equality), and all the finitely many exceptions in the bounded-cofactor unit argument eventually disappear. They are outside the second-digit band for every i, and exceed sqrt X_m eventually. Thus they divide each D_i. PNT gives liminf n^{-1}log G≥16/6−16(1+η)/(K+1); let K tend to infinity after taking n large. This proof is uniform for each fixed η,K and uses no conditional random-prime input.
+
+On this interval make a single shift
+
+    T'_i = T_i + 256 A_i² j/G,      α=positive sqrt(π²+256j/G).
+
+This keeps the reduced q_i, all specified local digits, the exact initialized forcing differences T'_{i+1}−256T'_i=T_{i+1}−256T_i, and the entire signed actual tail f_i relative to α. It can enter the window with a changed seed; it does not keep the original initial value throughout its history. For any prescribed H+1 hexadecimal digits, including leading zeroes, there is a j making those the successive terminal digits of floor(A_i α), i=n,...,m, and the same digits of floor sqrt(T'_i). One can require α→any prescribed γ in (3,5) as n→∞, even γ=π. The period α and shift j/G may change between windows.
+
+Here are details that ensure either endpoint of a real cell is correctly charged. Write A=A_m, B=16^{H+1}, Δ=256A²/G. For real j put f(j)=sqrt(A²π²+Δj), on its positive domain. We have B/A→0, A/(GB)→∞ (exponent c−d_5>0 after division by n), and sqrt(AB)/G→0 (exponent c(1/2+η)−d_5<0). Pick a positive multiple k of B nearest Δ/(2γ A). Then y*=Δ/(2k)=(γ+o(1))A; j*=(y*²−A²π²)/Δ has f'(j*)=k. The literal tangent identity is
+
+    f(j)−k j = y*−k j* − (f(j)−y*)²/(2y*).
+
+To the right of j*, let f(j) increase from y* to y*+4 sqrt(y* B). The tangent residual decreases by 8B. For integer samples in that interval including the two nearest outside endpoints, consecutive f values differ by O(Δ/A)=O(A/G). Their residuals therefore differ by O(sqrt(AB)/G+A/G²)=o(1), from the exact square difference; endpoints incur the same bound. This interval is inside the domain and f(j)/A→γ uniformly because B/A→0. The decreasing integer-sampled residual thus reaches some translate of (b+1/3,b+2/3) modulo B for any 0≤b<B. Since kj is divisible by B this gives full floor f(j) mod B=b with fractional margin ≥1/3. At earlier indices i=m-s the corresponding fractional part of A_i α is between 16^{-s}/3 and 1−16^{-s}/3 from radix division of the terminal integer and fractional part. Uniformly for i≥n, sqrt(T'_i)−A_i α= f_i/(sqrt(T'_i)+A_i α)=O(16^{-n}/n²)=o(16^{-H}) since η<1. Thus every literal root floor equals floor(A_i α) and they give the specified block, even for long final runs of 0 or F. Taking all 4s, or a constant nibble avoiding any requested fixed nonempty word inside the block, gives a guarded omission fixture. The window may be anchored at indices of any fixed arithmetic progression, since the construction holds for all sufficiently large n. This does not impose an independent phase or suffix predicate for the altered period at that index; simultaneous arbitrary-word and independent-guard realization is not proved. One must not infer global avoidance or any actual success at a permitted shift. The finite calculation uses sqrt(T'_m) itself in place of A_m α; their difference is exponentially smaller than the terminal interior margin.
+
+### Status and next test
+
+The two- and five-cofactor second digits give concrete real rigidity, and five bands with small-prime saturation can reconstruct the initialized positive floors from sufficiently long bounded-carry chains in [3,5]. Even with actual-window forcing and exact same signed tails relative to its single chosen period, a window of relative length η<0.4618 can support any prescribed root block after changing the entering seed. Thus a guard must use stronger information or relate windows; increasing local precision past the width of a root cell does not certify even one fixed suffix. The identity shift is still consistent if the actual π orbit omits a word. Neither reconstruction nor the artificial suffix realizes a positive target for the exact initial seed. No V, M4, empirical frequency, or kernel claim.
+
+A changed question is to impose the *fixed incoming numerator* on the surviving window classes, rather than count all rational shifts: compare adjacent guarded windows and test whether an exact incoming-seed congruence or boundary estimate can rule out the zero class when the chosen word is absent across both. The shared normalized denominator loses all factors once the small-prime endcap is reached, while the zero class survives every such sieve; a useful estimate must act on the literal selected floor of that class. A separate quantitative finite problem between these regimes is whether the initialized-pole comparison still admits a completely prescribed root block at relative lengths η≥d_5/c−1/2 (the elementary tangent sweep no longer gives the spacing margin); when η>d_5/c, there are only O(G) shifts in the fixed coarse neighborhood, fewer than the 16^{H+1} candidate blocks. Neither finite question assumes that V follows.
+
+Checker is standard-library exact integer/rational arithmetic. It independently sums B, compares the p² identity and Fermat correction, checks a finite LCM chain and coprime endcaps, and constructs synthetic positive rational heads with four prescribed suffixes and coherent roots. It does not inspect actual digit frequencies or infer the asymptotic results from fixtures.
+
+### Evidence, kernel boundary and review status
+
+Author frozen packet `/tmp/pi-second-digit-consumer.JIvBAQua/`: report
+1dd94a44256483887139bff3fcea235ba76b30901e67f61cf066d26e84d22f15;
+checker007c4d2fd382d1b0bdc45c3f27afdc5c667b36a84aec7ee9c6d89fd6444ce4ac;
+receipt4a478b90f27aaeb94ea4fd0dfbd270fa6185a70c7899a89d6038f8f5a847d0dc.
+Parent read the full packet, reconstructed the prime-square formula, locking
+bounds and tangent construction, and replayed unchanged: exit0, empty stderr,
+identical receipt. Fixtures:2270 actual prime-square identities,134 adjacent
+finite LCM bounds, a coprime endcap pair and4 altered coherent windows with
+prescribed0000,4444,ffff,01f4. These are source identities and synthetic
+changed-entry windows, not an actual digit-frequency or repetition census.
+The finite LCM checks do not assert an eventual threshold for the analytic
+carry estimates. The universal claims are the paper arguments above.
+
+Parent implemented only the generic arithmetic core. An early root-import
+probe checked full exported signatures and boundary instantiations before
+extending [Test.lean](../Test.lean). The final full build passed7301 jobs;
+Test.lean passed with three new exact-output standard-axiom guards. A local
+cast/absolute-value rewrite needed a denominator-specific sign proof; a test
+normalizer left Odd3 open and was replaced with kernel decide for the concrete
+coprime2,3 fact. Neither was a mathematical failure or a proof bypass.
+Strict spacing at product1, a nonzero constant chain, zero-length and
+length-two zero reconstruction, and the magnitude-one boundary explicitly
+instantiate the exported theorems. No project axiom, unsafe shortcut or pin
+change. Independent mixed mathematical/Lean review and focused recheck completed without defects. I1 independent-guard scope and I2 uniform-error summary were clarified and rechecked; Q1 actual zero-class word selection remains open. Full returns and dispositions are in the existing continuation review. The source
+application remains paper-level and the actual selected zero class has no
+proved target word. V/M4 remain incomplete.

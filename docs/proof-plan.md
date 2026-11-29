@@ -1394,6 +1394,35 @@ The finite alphabet certificate is deferred: revisit only if this finite
 classification becomes necessary support for an actual escape lemma, rather
 than building new formal tooling for a constant-only complexity improvement.
 
+### Second-prime-digit coherence and rational locking — 2026-11-29
+
+The [higher local digit calculation](m4-shared-residuals.md#second-pole-digits-guarded-positive-square-roots-and-window-coherence)
+gives the exact p² normalized pole sum, including the Fermat quotient and
+rational carry. No distribution of Fermat quotients is assumed. Two pole
+bands have log mass32n/3; five have40n/3. With full small-prime saturation,
+remaining denominators have adjacent LCM exponent16/(L+1). Two poles lock
+a common-period comparison with uniformly O(1) squared error on a fixed-gap
+progression; five lock coarse positive roots
+with bounded carries. Coprime endcaps on a chain ending at O(n²) force the
+shift to zero. This reconstructs actual heads, but the zero class remains
+compatible with hypothetical avoidance. The actual application is paper-only,
+with independent review complete. Changed incoming seeds preserve selected local
+digits, forcing within a window and the exact signed tail relative to their
+chosen period, while realizing arbitrary prescribed root blocks for relative
+length eta< (8/3)/log16−1/2. Periods may change between windows; these are not
+fixed-entry counterexamples to V or rational-entry transfers for linear π.
+
+The generic finite arithmetic core is kernel checked in
+[RationalLock.lean](../PiDisjunctivity/RationalLock.lean), with independent review complete.
+Its public statements retain positive allowed denominators, rational-denominator
+divisibility and the strict adjacent spacing bounds; zero reconstruction also
+requires coprime endpoint grids and magnitude below1. Root exports, full-type
+and boundary checks, and three standard-axiom guards are inTest.lean.
+No BBP pole, PNT, root-floor or actual visitation estimate is formalized by
+this support. Next investigation must constrain the literal initialized zero
+class across guarded windows, rather than infer a hit from reconstruction.
+V/M4 and the full actual collision/complexity estimates remain open.
+
 ## 6. Assemble the proof of the original conjecture
 
 Once Step 5 succeeds, use Step 4 to obtain visits of the actual pi orbit.

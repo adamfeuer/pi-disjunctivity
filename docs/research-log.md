@@ -8984,3 +8984,29 @@ deferred with plan trigger. Full scope/hashes/returns in owner/review. No
 Lean/code changes or actual digit census. V/M4 remain incomplete.
 At05:48:26Z81%,15 ofadditional25used10unused; original19 of60used41unused,
 same account/reset and unchangedcredits. Continue within guard72/ceiling71.
+
+
+### 2026-11-29 — Higher pole digits and a kernel-checked finite locking core
+
+[Owner](m4-shared-residuals.md#second-pole-digits-guarded-positive-square-roots-and-window-coherence).
+Exact normalized p² residue includes the rational carry and Fermat quotient;
+no quotient distribution assumption. Two pole bands lock common-period
+comparisons with uniform O(1) squared error; five lock bounded-carry positive
+roots. Small-prime saturation and coprime endcaps reconstruct actual heads
+on long chains. A changed incoming quadratic seed still realizes arbitrary
+prescribed root blocks on the stated shorter linear windows, retaining its
+selected local data and actual forcing inside the window. It does not retain
+zero initialization or establish a target for the actual zero class.
+
+Parent implemented three generic finite rational locking theorems in
+[RationalLock.lean](../PiDisjunctivity/RationalLock.lean), root exports and
+full-type/boundary/standard-axiom guards. Early root probe passed, full build
+7301jobs and Test passed. Actual BBP pole/PNT/root premises remain paper-only.
+Parent unchanged checker replay exit0/empty stderr/identical. Independent
+mixed review no defects, I1 independent guard and I2 uniform-error scope
+clarified/rechecked, Q1 actual zero-class selection retained. Full returns,
+packet hashes and caller evidence in owner/review. No actual word census,
+full complexity/collision estimate, or V/M4 acceptance. Next test needs a
+word-sensitive constraint with a fixed incoming numerator across windows.
+Latest06:10:42Z80%,16 ofadditional25used9unused, original20 of60used40unused;
+same account/reset and credits, guard72/ceiling71. Continue authorized work.

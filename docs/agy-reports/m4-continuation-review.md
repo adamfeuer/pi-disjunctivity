@@ -8344,3 +8344,71 @@ collision upper or V/M4 result. Full returns follow with typography normalized.
 > Open questions: Q1 remains unresolved. Actual higher-digit constraints and a guarded real consumer are not supplied. Q2 remains deferred. The corrected enumeration is candidate evidence only. No actual complexity lower bound beyondr+1, total collision upper, or V/M4 result is accepted.
 >
 > I compared the original reviewed patch with the final five-file patch against baseline3e260bc132c6f8291c33fa03a3da5063b7bdb3bd. The final patch SHA256 isd7a982cade3955c8c2be31b8a137497d1cc0e9af776eb6f5baa10d0c51efe32a. The full guides used remain the Lean adversarial guide at798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c and the strategy/tooling guide atc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b. The documentation and diff checks are caller receipts. I performed no edits, builds, probes, or checker runs.
+
+
+## Second-prime-digit coherence and finite rational locking — 2026-11-29
+
+Fresh independent Sol/Medium second_consumer_lock_mixed_review completed
+read-only initial and focused review at baselinea627d298c76163a6b799ab9fe122483219f3d106.
+Eight-file initialscope9b7f97946855acec625ca7bfd3749f8c362e245a915201f8e1f72988ed1f88b1;
+final4a7e0556fb648653e5f79fc365743332c370d2fbe5553861d3ee2ef11b5231be,
+under `/tmp/pi-m4-second-consumer-integration/`. New RationalLock.lean,
+root import, Test appendix, owner and four documentation pointers; unrelated
+work excluded. Both full guides read and hashes verified below. Author
+actual_second_digit_consumer_astra supplied the paper packet; parent supplied
+the generic Lean core, full-root probe and required checks. Parent fully read
+and reconstructed the packet and replayed unchanged: exit0, empty stderr,
+identical receipt. Frozen report/checker/receipt hashes are in owner.
+
+Generic arithmetic support only: three public theorems retain positive
+allowed grids, denominator divisibility and strict edge bounds; zero recovery
+also retains coprime endcaps and magnitude<1. Early root full-type/boundary
+probe passed before Test extension. Full build7301jobs and Test passed with
+three standard-axiom guards, docs94 and diffcheck passed. The Test normalizer
+issue Odd3 was solved by ordinary kernel decide, not native_decide. No new
+axiom, dependency, unsafe proof or pin change. Source/PNT/carry applications
+remain paper results, not claims discharged by the generic Lean assumptions.
+
+No D items. I1 accepted/implemented/focusedverified: fixed-index progression
+is not an independent altered-period phase/suffix guard. I2 implemented/
+focusedverified: common-period squared-error comparison is uniformly O(1)
+on the progression. Q1 remains open for V: a word-sensitive constraint on
+the literal initialized zero class is missing. Next test is two adjacent
+guarded windows, fixed incoming numerator, one fixed target word, and a
+premise incompatible with zero-class avoidance. Reconstructing the actual
+heads alone cannot supply that premise. All scope limits retained. Full
+returns follow with mathematical typography normalized.
+
+### Initial review
+
+> Verdict. The paper argument establishes conditional rigidity for the quadratic heads: two second-digit bands lock a common-period comparison with bounded squared error, and five bands lock bounded-carry positive roots on a fixed-gap progression. Full small-prime saturation and coprime endcaps force the locked shift to zero. The short-window construction independently shows that, after changing the incoming seed, the same local data and in-window forcing can support any prescribed root word in the stated length range. The Lean exports prove only the finite rational arithmetic. No initialized target hit or V follows.
+>
+> Defects. None found.
+>
+> - The second-digit identity has the correct sign. The pole summands reduce to c_a t^a with t=χ(p)2^(-(p−1)/2)≡1 mod p. Squaring gives t≡1−p q_p(2)/2 mod p². The proof uses the whole rational C_l before extracting the canonical digit, so it does not drop its carry. The inherited bounded-cofactor positivity applies uniformly after fixing the cutoff. The congruences preserve numerator primitivity, and small-prime saturation changes the logarithmic denominator by o(i).
+> - The adjacent LCM estimate bounds the union of prime supports, not the product of grids. The strict comparisons16/3<2log16 and8/3<log16 therefore give the two locking regimes. The endcap excludes every prime in the initial grid, and the coarse positive range gives the required |v_n|<1. In Lean, RationalLock.lean:36–95 follows exactly that arithmetic structure: difference-denominator divisibility, strict spacing, induction through all finite edges, and an integer common value of magnitude below one. It handles N=0 without pretending there is an edge.
+> - For the window lower bound, fixing K first gives one set of primes present in every remaining grid, then PNT and K→∞ give the asserted gcd exponent. In the tangent sweep the integer residual traverses8B+o(1) with o(1) steps, uniformly in the target residue. The terminal fractional margin survives division by16^s and exceeds the root-tail perturbation throughout the window, including the0 andF boundary words.
+>
+> Nonblocking improvements.
+>
+> I1 — State the guard scope explicitly in docs/m4-shared-residuals.md:1125. Anchoring the window at an index of a fixed progression is justified, but the sweep does not prove an independent phase or suffix predicate for the altered period at that index. Add that distinction in the existing sentence so the result is not reused as simultaneous arbitrary-word and independent-guard realization. This is a current-scope wording clarification with no new computation needed.
+>
+> I2 — Carry the error hypothesis into the roadmap summary in docs/proof-plan.md:1403–1405. “Any common-period squared-error comparison” should say “a common-period comparison with uniformly O(1) squared error on the progression.” The detailed proof already has this condition. Stating it at the summary prevents the locking result from being read as covering an arbitrary growing error. Current-scope wording only.
+>
+> Open questions or missing evidence.
+>
+> Q1 — Actual zero-class selection remains open at docs/m4-shared-residuals.md:1129–1131 and the V contract in docs/proof-plan.md:568–572. The zero shift preserves all initialized congruences and forcing under hypothetical avoidance. The missing step is a word-sensitive constraint on the literal initialized floor or on its bridge to the actual pi orbit, not another denominator sieve. The smallest next test is to write such a constraint for two adjacent guarded windows with a fixed incoming numerator and one fixed target word, and identify the premise that makes the zero class incompatible with avoidance. This does not block the scoped rigidity result. It does block V/M4.
+>
+> Coverage and evidence. Read-only review of the exact eight-file patch againsta627d298c76163a6b799ab9fe122483219f3d106, patch SHA2569b7f97946855acec625ca7bfd3749f8c362e245a915201f8e1f72988ed1f88b1. Read AGENTS.md, the replacement-review procedure, and both full guides: lean-adversarial-review-prompt.md at798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c for contracts, proofs and audits, and lean-proof-strategy-and-tooling-review.md atc4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b for route leverage, fixture limits and the remaining obligation. Independently matched the frozen packet hashes and the author and parent replay outputs, and inspected the checker, root probe, full-type and boundary instantiations, and all three exact-output axiom guards. The root probe, full build, Test.lean, whitespace and documentation checks are caller evidence, not independently rerun. The2270 pole identities,134 finite LCM bounds, coprime endcaps and four changed-entry windows corroborate particular cases only. Neither they nor the guarded Lean audits certify the paper application or an actual digit census.
+
+### Focused recheck
+
+> Focused recheck passed. Both wording changes preserve the reviewed claims. The Lean code and audits are unchanged.
+>
+> Defects. None found.
+>
+> Nonblocking improvements. I1 and I2 are implemented. docs/m4-shared-residuals.md now distinguishes anchoring a window on a fixed arithmetic progression from satisfying an independent phase or suffix predicate for the altered period. docs/proof-plan.md now states the uniform O(1) squared-error hypothesis on a fixed-gap progression.
+>
+> Open questions. Q1 remains open and does not block this integration. No word-sensitive constraint excludes avoidance in the initialized zero class. The next test is two adjacent guarded windows with a fixed incoming numerator and one fixed word, looking for a premise that makes zero-class avoidance incompatible with the literal initialized floor. V/M4 remain incomplete.
+>
+> Coverage. Independently verified baselinea627d298c76163a6b799ab9fe122483219f3d106 and the exact eight-file patch SHA2564a7e0556fb648653e5f79fc365743332c370d2fbe5553861d3ee2ef11b5231be. The patch comparison showed only the two wording changes. Both full guides from the initial review were applied and their hashes reverified. The documentation and whitespace passes, full Lean build, and guarded Test.lean pass remain caller evidence. No checks were rerun in this read-only recheck.

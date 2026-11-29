@@ -685,3 +685,12 @@ higher local digits and same-π real coupling. This screens consumers of the
 retained data, not V. The proposed alphabet improvement was retracted;
 the existing r+1 lower bound remains the accepted actual baseline.
 New model and tag-cost arguments passed independent review; actual selection remains open.
+
+
+The [second-prime-digit and coherence investigation](m4-shared-residuals.md#second-pole-digits-guarded-positive-square-roots-and-window-coherence)
+uses explicit Fermat-quotient corrections without a distribution assumption.
+Five pole bands plus small-prime saturation reconstruct actual heads on long
+bounded-carry chains. A changed incoming seed can still spell arbitrary root
+blocks on the shorter windows specified there. The elementary rational
+locking core is kernel checked and independently reviewed; its source
+application is independently reviewed paper mathematics. Reconstruction is not visitation of the selected zero class.

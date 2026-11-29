@@ -3152,3 +3152,72 @@ example :
 #print axioms PiDisjunctivity.BBPAsymptotics.joint_prefix_grid_shadow
 
 end JointPrefixGridAudit
+
+
+namespace RationalLockAudit
+
+open PiDisjunctivity
+
+example : ∀ {q r : ℚ} {a b : ℕ}, q.den ∣ a → r.den ∣ b → 0 < a → 0 < b →
+    |q - r| * (a.lcm b : ℚ) < 1 → q = r :=
+  @rat_eq_of_den_dvd_of_abs_sub_mul_lcm_lt_one
+
+example : ∀ (q : ℕ → ℚ) (D : ℕ → ℕ) (N : ℕ),
+    (∀ i ≤ N, 0 < D i) → (∀ i ≤ N, (q i).den ∣ D i) →
+    (∀ i < N, |q (i + 1) - q i| * ((D (i + 1)).lcm (D i) : ℚ) < 1) →
+    ∀ i ≤ N, q i = q 0 := rat_finite_chain_eq_of_den_dvd
+
+example : ∀ (q : ℕ → ℚ) (D : ℕ → ℕ) (N : ℕ),
+    (∀ i ≤ N, 0 < D i) → (∀ i ≤ N, (q i).den ∣ D i) →
+    (∀ i < N, |q (i + 1) - q i| * ((D (i + 1)).lcm (D i) : ℚ) < 1) →
+    (D 0).Coprime (D N) → |q 0| < 1 → ∀ i ≤ N, q i = 0 :=
+  rat_finite_chain_eq_zero_of_den_dvd
+
+-- The boundary product equals one, so the strict hypothesis cannot hold.
+example (h : |(1 / 2 : ℚ) - 0| * ((2 : ℕ).lcm 1 : ℚ) < 1) : False := by
+  have he := rat_eq_of_den_dvd_of_abs_sub_mul_lcm_lt_one
+    (q := (1 / 2 : ℚ)) (r := 0) (a := 2) (b := 1)
+    (by norm_num) (by norm_num) (by decide) (by decide) h
+  norm_num at he
+
+-- A nonzero chain can lock without having coprime endpoint grids.
+example : (fun _ : ℕ => (1 / 6 : ℚ)) 3 = (fun _ : ℕ => (1 / 6 : ℚ)) 0 :=
+  rat_finite_chain_eq_of_den_dvd (fun _ => (1 / 6 : ℚ)) (fun _ => 6) 3
+    (by intros; norm_num) (by intros; norm_num) (by intros; norm_num) 3 le_rfl
+
+-- The zero-length reconstruction still uses the endpoint and value conditions.
+example : (fun _ : ℕ => (0 : ℚ)) 0 = 0 :=
+  rat_finite_chain_eq_zero_of_den_dvd (fun _ => (0 : ℚ)) (fun _ => 1) 0
+    (by intros; norm_num) (by intros; norm_num) (by intro i hi; omega)
+    (by decide) (by norm_num) 0 le_rfl
+
+-- A length-two chain with distinct coprime endpoint grids.
+example : (fun _ : ℕ => (0 : ℚ)) 2 = 0 := by
+  let D : ℕ → ℕ := fun i => if i = 0 then 2 else if i = 2 then 3 else 6
+  have hD : ∀ i ≤ 2, 0 < D i := by
+    intro i _
+    dsimp only [D]
+    split_ifs <;> norm_num
+  exact rat_finite_chain_eq_zero_of_den_dvd (fun _ => (0 : ℚ)) D 2 hD
+    (by intros; norm_num) (by intros; norm_num)
+    (by change Nat.Coprime 2 3; decide)
+    (by norm_num) 2 le_rfl
+
+-- At magnitude one the zero-reconstruction conclusion is unavailable.
+example (h : |(1 : ℚ)| < 1) : False := by
+  have he := rat_finite_chain_eq_zero_of_den_dvd (fun _ => (1 : ℚ)) (fun _ => 1) 0
+    (by intros; norm_num) (by intros; norm_num) (by intro i hi; omega)
+    (by decide) h 0 le_rfl
+  norm_num at he
+
+/-- info: 'PiDisjunctivity.rat_eq_of_den_dvd_of_abs_sub_mul_lcm_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.rat_eq_of_den_dvd_of_abs_sub_mul_lcm_lt_one
+/-- info: 'PiDisjunctivity.rat_finite_chain_eq_of_den_dvd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.rat_finite_chain_eq_of_den_dvd
+/-- info: 'PiDisjunctivity.rat_finite_chain_eq_zero_of_den_dvd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.rat_finite_chain_eq_zero_of_den_dvd
+
+end RationalLockAudit

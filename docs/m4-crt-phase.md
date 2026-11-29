@@ -2078,3 +2078,12 @@ Word compression pays the same modulus factor as the tagged upper; nested
 tags add no independent saving. A global altered-root comparison retains
 actual q and all leading raw quadratic prime digits, but loses exact forcing
 and higher residues. New paper arguments passed independent review; V stays open.
+
+
+The [second-prime-digit coherence test](m4-shared-residuals.md#second-pole-digits-guarded-positive-square-roots-and-window-coherence)
+provides a real consumer stronger than a single-scale mesh estimate: small
+consecutive LCMs lock the normalized rational shift, and coprime endcaps
+make it zero. The generic arithmetic is kernel checked. The actual pole
+bounds and guarded-root application remain independently reviewed paper arguments.
+Changed incoming seeds still realize arbitrary prescribed short-window root
+words; no target word for the initialized seed follows.
