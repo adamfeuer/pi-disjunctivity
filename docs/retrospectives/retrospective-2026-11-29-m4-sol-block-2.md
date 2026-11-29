@@ -153,3 +153,12 @@ account/window and unchanged credits: 24 additional-block points used and 1
 unused; 28 original-trial points used and 32 unused. Review and closeout checks
 fit within the reserve at that snapshot. Final push verification is recorded
 in the handoff and final response, rather than assumed from this document.
+
+
+Final publication: research closeout `f77384444a923966fade7b67ac3a1d7d5c3e292f`
+was pushed and its remote hash verified at2026-11-29T09:08:24UTC. The final
+09:08:20.974232Z meter still showed72%:24 of25 additional points used,1 unused;
+28 of60 trial points used,32 unused. Credits were unchanged. Documentation
+checks covered95 tracked Markdown files; whitespace and staged task scope
+passed. No research restarted after the guard. This publication receipt adds
+no mathematical claim or new validation run.

@@ -4,6 +4,14 @@
 
 ## New-session checkpoint — second block closed at resource guard
 
+Publication receipt: research closeout `f77384444a923966fade7b67ac3a1d7d5c3e292f`
+was pushed and remote-verified at2026-11-29T09:08:24UTC. Final meter
+09:08:20.974232Z still72%, same account/window and unchanged credits:
+24 additional points used,1 unused;28 original-trial points used,32 unused.
+Docs95, working/staged whitespace and exact7-file staged-scope reconstruction
+passed; the index was empty after commit. This follow-up records publication
+metadata only. All required reviews are complete; no active workers or new research.
+
 **M4 and V remain incomplete. Research stopped at the saved budget guard.**
 No unconditional new π word occurrence or final visitation estimate was proved.
 All mathematics, the final calibration and the retrospective have completed
