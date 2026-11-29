@@ -8773,3 +8773,31 @@ Latest usable02:48:26.908234Z89%, same account/prolite/reset/credits.
 Additional25block96%:7used18unused; original100trial11used49unused.
 Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue authorized
 research after publishing this reviewed assembly. V/M4 incomplete.
+
+
+## 2026-11-29 — Actual old-lattice sign classifier, not sign placement
+
+The [quarter-anchor paper result](m4-crt-phase.md#signed-quarter-anchor-prediction-on-the-actual-old-numerator-lattice)
+uses the actual zero-initialized S_m at M=2^s=4m, s even. An explicit dyadic
+filter gives a signed error below1/den(S_m), with the large exact dyadic
+predictor denominator retained. Outside R=0, actual canonical comparisons
+are decided by the initialized numerator plus high dyadic carries. Exact
+short BBP gaps imply at mostQ/8 exceptional v-columns for fixed(s,t), over
+all original h. This bounds ambiguous classifications, not either sign.
+
+Independent review found no defects; explicit residue representatives/scale
+quantifiers and the actual reduced-denominator paper/PNT reference clarified.
+Finite exact checker replay exited0 and matched the frozen receipt; the
+miniature m1 sign differs from the eventual sign, explicitly retained. Full
+scope, hashes, limits and D/I/Q in the existing review record. No new Lean
+claim or V/M4 conclusion. First missing implication is cofinal placement of
+actual p_j plus high dyadic carry in each required interior target band;
+even cofinal existence of the exceptional near-zero trigger is unproved.
+
+Next bounded investigation must address ordinary nonexceptional high-bit
+carry transitions under one missing word. Tiny-theta divisibility, the old
+lattice denominator and rare-column exclusion do not provide sign frequency.
+Fresh03:24:52Z87% on same account/window/reset/credits: additional25block
+baseline96% gives9used16unused; original100baseline gives13used47unused.
+Reserveguard72%,ceiling71%; no reset/purchase/credit use. Continue authorized
+research through this checkpoint, with M4 incomplete.

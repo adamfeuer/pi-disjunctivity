@@ -2,6 +2,38 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Live second-block continuation — 2026-11-29, 03:26 UTC
+
+Public aa51f6fa55aa28bd7be19cc871f430d8f3be6599, remote verified03:25UTC.
+Quarter-anchor paper classifier has completed independent read-only review:
+no defects, I1 representatives/quantifiers and I2 actual denominator source
+applied/rechecked. Frozen report/checker/receipt and full returns are in
+owner CRT note and existing review record. Parent replay exit0, byte-identical;
+finite checks do not verify asymptotics. Preparing task-only documentation
+publication; no production Lean changes. Preserve all unrelated edits.
+
+Actual S_m at M=2^s=4m, s even, plus signed dyadic correction predicts the
+later lift below the old lattice spacing. Exact short gaps bound ambiguous
+v-columns byQ/8 for fixed(s,t), across all original h. This does NOT count
+the signs of nonexceptional comparisons. Actual p_j plus high dyadic carry
+still needs cofinal target-band placement; even exceptional-trigger existence
+at unbounded scales is unproved. V/M4 incomplete. No full-period shortcut:
+predictor dyadic denominator/preperiod is large and explicitly retained.
+Next bounded investigation: ordinary nonexceptional carry transitions under
+one missing word, retaining actual zero entry, original shifts and margins;
+tiny-theta divisibility and rare-column exclusion alone do not force a sign.
+User status answered cautiously, and authorized work continues. Sole active
+Astra/Medium actual_ordinary_carry_astra started03:26:42Z87%, fresh20–30min
+checkpoint on that changed question; no reviewer active.
+
+Latest usable03:26:42.997665Z87%, same accountcee2e59cde1858c5/prolite/reset
+2026-12-05T21:34:44Z,credits31793.4978140000 unchanged. Additional25block
+baseline96% at2026-11-28T23:45:37.194261Z:9used16unused. Original60trial
+baseline100% at2026-11-28T21:35:38.146768Z:13used47unused. Astra6 interval
+02:53:55Z89%→03:16:56Z88%, one account-wide point including parent work;
+review/finalization since then88→87. Reserveguard72%,ceiling71%; no reset,
+purchase or credit use. No PR authorized. Continue until a real endpoint.
+
 ## Live second-block continuation — 2026-11-29, 02:52 UTC
 
 Publica69a70863b1e2ddfbb1092602588daf26ac79a3f synchronized02:47. Actual

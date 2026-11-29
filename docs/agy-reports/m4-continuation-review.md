@@ -7911,3 +7911,53 @@ Focused return:
 > I1 implemented and verified. The owner notes now distinguish the residue theorem from the analytic grid assembly. The owner notes and blueprint both distinguish arbitrary grid-sample hits from placement of the specific D=floor(s/2)+2 suffix endpoint required by shifted_prefix_interval_transfer.
 >
 > No new defects, improvements, or acceptance-blocking questions in the status-only diff. I checked the revised wording against the theorem and confirmed both Lean module hashes were unchanged. The passing whitespace check was a caller receipt. I ran no Lean checks and made no edits.
+
+
+## Actual quarter-anchor comparison classifier — 2026-11-29 UTC
+
+Independent replacement reviewer `/root/actual_quarter_classifier_review`,
+fresh Sol/Medium, completed the read-only review. Baseline
+ aa51f6fa55aa28bd7be19cc871f430d8f3be6599; exact task-only scope
+`/tmp/pi-m4-carry-integration/production.patch`, SHA256
+fdf4c3907a345a19757eee73c5dc4b7995f753f19b1bff837240ead0f06c3cec.
+Scope: owner CRT paper append, new blueprint row and proof-plan subsection;
+all unrelated edits excluded. Both full adversarial guides and the argument-
+critic skill were read; hashes are in the complete return below.
+
+Author Astra/Medium `/root/actual_canonical_carry_astra` produced frozen
+`/tmp/pi-m4-actual-carry.tQowADqd/` report/checker/receipt with hashes recorded
+in the owner note. Parent replay exited0, empty stderr, byte-identical receipt:
+928 actual raw moments, four miniature filters (including the opposite m1
+side) and18 admissible short gaps. These finite checks do not establish the
+asymptotics; neither does the separate positive-grid prototype. No new Lean
+claim, dependency or axiom. Parent argument-critic pass separately retained
+the missing actual high-bit placement implication; it is not independent review.
+
+D: none. I1 explicit representatives/slot bijection, fixed(s,t) quantifier and
+unambiguous even-s scale applied. I2 actual reduced-denominator paper/PNT
+source linked at equation4. Focused wording recheck requested. Q1 retained:
+actual target-band placement and even cofinal exceptional triggers unproved;
+no V/M4 acceptance. Full returned review follows (formula typography normalized).
+
+> **Verdict.** No correctness defect found in the scoped paper result. For all sufficiently large even s, uniformly over the original h,v,t,ell, the signed dyadic correction predicts the actual older-prefix lift below 1/q_m. For each fixed (s,t), at most Q/8 shift columns can contain an exceptional residue anywhere across h. This classifies comparisons where both residues are nonzero. It establishes neither sign distribution nor V/M4.
+>
+> **D — Defects.** None found. The selected negative row dominates the upper tail with strict exponent slack, and the order-M high-cutoff error is smaller than the old signed error. Moment parity gives the exact dyadic denominator, and oddness of q_m preserves the full product denominator. Circular separation gives an ordinary comparison only after excluding R=0, as done in the paper. For the column count, aligning to J=max(j_1,j_2) cancels the common prefix and leaves a nonintegral odd-denominator rational with distance at least exp(-O(s^2)), contradicting exp((-6+o(1))m). The conditional visit uses the actual amplified remainder lower bound, subtracts the tail at the new index, and keeps the +1 recurrence offset and the v+t restriction.
+>
+> **I — Nonblocking improvements.**
+>
+> - **I1.** In docs/m4-crt-phase.md:1535–1543,1638–1666, specify F=7+8k with 0<=k<q and state that the q slots biject these labels for each fixed (s,h,v,t). The checked residue surjection between equal-size sets supplies this, and the explicit representative is what the ordinary fractional-part inequality uses. State the exceptional-column bound for fixed (s,t). In docs/proof-blueprint.md:103, replace “even dyadic M” with “M=2^s=4m with s even.” The primary derivation already retains that hypothesis.
+> - **I2.** In docs/m4-crt-phase.md:1543, link directly to equation (4) of m4-prime-compression.md. The comparison uses its reviewed paper/PNT result for the actual reduced denominator, not a kernel-checked asymptotic or a coefficient-clearing bound.
+>
+> **Q — Open.** **Q1.** The first unsupported implication is from these sign certificates to cofinal placement of the actual initialized numerator plus the high dyadic carry. For the arbitrary-target consumer, the exact missing premise is that every fixed 0<=a<b<=1 admits unbounded even s with admissible shifts for which R_W/q_m lies in the displayed interior band. For the near-zero consumer, even cofinal existence of an admissible R=0 trigger with v+t<=floor(s/16) is unproved. The short-gap exclusion, denominator factorization, and small-theta divisibility test do not supply either existential. A cofinal placement estimate for the actual residues, not a finite census, is the missing evidence.
+>
+> **Coverage.** Read AGENTS.md, the replacement/disposition procedure, the scoped patch at baseline aa51f6fa55aa28bd7be19cc871f430d8f3be6599 with SHA-256 fdf4c3907a345a19757eee73c5dc4b7995f753f19b1bff837240ead0f06c3cec, the relevant V contract and Lean source interfaces, and the frozen report, checker, and receipt. Read both guides and the critic skill in full. Their SHA-256 hashes are 798c3cc974c5296453f510ea9264aa8b5d17c813c8dc217a430de9b68b7d667c, c4a04d75a297c6ec361d31ab11e465e3c3e74a6c89eb590bddb03d95c243ad3b, and 46029c5cccbac5ed4a852b939a69ae333306dfc65d8e3b61e358ad8d92d3ea71, respectively. Independently checked hash and receipt identity by read-only inspection. No checker, build, or Lean probe was run by the reviewer. The caller’s finite replay and positivity prototype do not verify the paper asymptotics.
+
+Focused follow-up returned in full:
+
+> Focused follow-up complete. I1 and I2 are implemented and verified. The revised text specifies the canonical label range and slot bijection, fixes (s,t) for the column count, and states the even-s requirement explicitly. It also links to the actual reduced-denominator asymptotic and identifies it as a paper/PNT result, not a kernel-checked estimate.
+>
+> No new issue found in the wording changes. Q1 remains open, so V/M4 remain incomplete. I verified the final patch hash and inspected the changes read-only. The whitespace check was run by the caller.
+
+Review complete; both I items accepted/applied/rechecked, Q1 retained open.
+The owner opening subsequently says “No new Lean declaration” to distinguish
+this published paper edit from Lean code. No mathematical change.

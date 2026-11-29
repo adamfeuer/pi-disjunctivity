@@ -1257,6 +1257,20 @@ retains both resources with a rational constant and misses all selected times
 in a fixed target. Additional actual-BBP input is therefore necessary.
 The log owns the formalization cycle and independent research.
 
+### Quarter-anchor comparison classifier — 2026-11-29
+
+A new [paper investigation](m4-crt-phase.md#signed-quarter-anchor-prediction-on-the-actual-old-numerator-lattice)
+retains the actual zero-initialized quarter-prefix S_m at M=4m. A signed
+pure-dyadic filter predicts each later common-output prefix below the spacing
+1/den(S_m), with the full dyadic numerator cost retained. Exact short-gap BBP
+arithmetic bounds ambiguous columns by Q/8, uniformly over the original h
+shifts; this is not a count of signs or visits. Independent review found no defects;
+no new Lean implementation or V conclusion is claimed from this investigation.
+The next arithmetic question concerns the ACTUAL p_j plus the high dyadic
+carry integers in the nonexceptional comparisons, with every target margin
+and cofinal-scale requirement retained. The new exceptional-column bound and
+more accurate approximation do not provide those target-band placements.
+
 ## 6. Assemble the proof of the original conjecture
 
 Once Step 5 succeeds, use Step 4 to obtain visits of the actual pi orbit.

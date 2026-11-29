@@ -1520,3 +1520,262 @@ without actual word or pair-success census. The asymptotic and entropy
 arguments remain paper-level. Independent review complete: no defects;
 I1/I2 derivation and entropy clarifications applied/rechecked. Q1 actual
 initialized-numerator control remains open and blocks V/M4.
+
+
+## Signed quarter-anchor prediction on the actual old numerator lattice
+
+Paper research, public baseline aa51f6fa55aa28bd7be19cc871f430d8f3be6599.
+No new Lean declaration. No target hit or sign orientation is asserted
+at arbitrarily large scales. The bounded question was whether the actual old
+numerator could settle the canonical ordering, first at labels 7 and 15.
+
+### Actual parameters
+
+Use the four BBP weights (1,4),(4,-2),(5,-1),(6,-1), their exact rational A,
+S_(-1)=0, S_k=16 S_(k-1)+A(k), and T_k=16^k pi-S_k. Write s even tending to
+infinity, M=2^s=4m, d=s+3, 1<=h<=floor(s/(16 log_2(s+2))),
+0<=v<=floor(s/16), j=hd+v, t>=1, Q=16^t<=s/(8 log_2(s+2)), q=Q/8.
+For h+t+1<=ell<=h+t+q put D=(ell-h)d-v-t, E=ell*d-t=j+D,
+n=M-D, Y=16^E S_n, W=16^(M+j) pi. The checked grid gives D>=1, 2D<=M
+and Y=W-F/Q-epsilon mod 1, with F=7+8k, 0<=k<q, and
+|epsilon|<=2^(-s/4)/Q. For each fixed (s,h,v,t), the q slots biject
+these q labels: the checked residue surjection is between equal-size sets.
+Every j,D,E is O(s^2), uniformly. Write q_m=den(S_m), positive odd, and
+p_j=16^(3m+j)num(S_m), using the actual zero-initialized fraction in lowest
+terms. The reviewed four-pole denominator exponent is log q_m=(6+o(1))m, by
+[equation (4) of the actual denominator analysis](m4-prime-compression.md#the-evaluated-denominator-exponent).
+This is a reviewed paper/PNT asymptotic, not a kernel-checked estimate.
+
+### Exact dyadic filter and signed error
+
+Put x=(r+1+c/8)/m for r>=0 and pole c. In the exact tail the summand is
+gamma_c*16^(-r-1)/(8m(1+x)). Define
+
+    F_m(x)=x^(6m)*((15-x)/16)^(110m),   G_m(x)=(1-F_m(x))/(1+x).
+
+F_m(-1)=1, so G_m is a polynomial. Replace 1/(1+x) by G_m(x) in the
+actual tail to get C_m. For U_k=sum_(r,c) gamma_c 16^(-r-1)(8(r+1)+c)^k,
+the checked integral raw moments, this is the explicit finite dyadic
+
+    C_m=(1/(8m))*sum_(0<=k<116m) [x^k]G_m * U_k/(8m)^k.
+
+This polynomial filter is different from a single natural truncation. For a
+direct simpler attempt, recentering alone with F=((15-x)/16)^(144m)
+has a positive low-r residual of order (15/16)^(144m)/m, insufficient
+after amplification to reach 1/q_m. Its r=0 positive contribution has
+this order, the other terms below x=15 are positive, and the x>=15
+negative region has rate at most -15 ln16 +144(log(144/(16 ln16))-1)
+< -15 per m by the elementary gamma integral bound below. Thus the
+extra factor x^(6m) addresses the actual low-r failure.
+
+Let lambda=ln16 and g(x)=-lambda*x+6 ln x+110 ln(|15-x|/16);
+values at x=0,15 are understood by limits. The exponential envelope for an
+individual term is exp(m g(x)) up to a bounded pole-dependent factor. Uniformly
+on x>=0 the envelope with lambda'=8/3 in place of lambda is <=exp(-127m/8):
+on (0,15), use ln(15/16)<=-1/16 and ln(1-x/15)<=-x/15, then maximize
+6 ln x-10x at x=3/5, where ln(3/5)<-1/2. On x>15 use ln x<=ln60+x/60-1.
+The remaining maximum is
+
+    6(ln60-1)-15a+110(ln(110/(16a))-1),  a=77/30,
+
+less than -19.5. The discarded lambda-lambda'>0 leaves a summable geometric
+factor in r. Hence |T_m-C_m|=O(exp(-127m/8)/m).
+
+The actual sign follows from the full four coefficients. For x<=3/4 the
+log derivative of F_m(x)/(1+x) is m(6/x-110/(15-x))-1/(1+x)>0 eventually.
+The three negative weights occur farther right than the positive weight and
+their absolute weights sum to 4. Each r having all four x<=3/4 thus contributes
+negatively to T_m-C_m. At r=floor(3m/5), the derivative of log(F_m/(1+x)) is
+>=m throughout these four arguments eventually, so the c=4 and c=1 comparison
+alone gives a negative contribution with magnitude >=constant*exp(m*g(3/5))/m.
+A row straddling x=3/4 has x>=3/4-O(1/m). In [3/4-o(1),15] the exponent g
+is decreasing (strict concavity and negative derivative at 3/4), giving a
+total O(poly(m)*exp((g(3/4)+o(1))*m)); x>15 has the -19.5 envelope above.
+Since -16.32<g(3/5)<-16.31 and g(3/4)<-16.54, the negatives dominate.
+In particular, uniformly in original j and eventually,
+
+    exp(-8.02m) < 16^(3m+j)*(C_m-T_m) < exp(-7.5m).
+
+The lower comparison uses g(3/5)+3 ln16>-8.02, the upper uses
+-127/8+3 ln16<-7.5. Rational log enclosures check all constants.
+
+For the high cutoff n=M-D use the ordinary checked finite raw expansion
+centered at 8M, through K=M terms, calling its dyadic sum B_D. The absolute
+remainder after amplification is bounded by
+
+    const*16^(E+D+2)*M! / ((M-D)*M^M*lambda^(M+1)).
+
+Indeed |8D-8(r+1)-c|/(8M)<=(D+r+2)/M, and the actual denominator is
+>=8(M-D). Bound each weighted (D+r+2)^M by integrating t^M exp(-lambda*t)
+over [D+r+2,D+r+3] after multiplying by 16^(D+2). Stirling (or elementary
+factorial upper bound) gives exp((-4(1+ln lambda)+o(1))m)<exp(-8.06m).
+All shifts in this error stay uniform. Put H_ell=16^(3m+j)C_m-16^E B_D. The
+actual common output and actual initialized prefix now satisfy
+
+    W=p_j/q_m+16^(3m+j)*C_m-eta,     exp(-8.02m)<eta<exp(-7.5m),
+    Y=p_j/q_m+H_ell-Delta_ell,        exp(-8.05m)<Delta_ell<exp(-7.4m).
+
+The second line subtracts the actual high-cutoff tail, not just its residue.
+In particular q_m*Delta_ell tends uniformly to zero exponentially.
+
+### Actual denominator, canonical signs and exceptional columns
+
+The leading integer coefficient of 16^(110m)G_m is -1, while all its
+coefficients are integral. Every positive-order U_k is odd (use the checked
+finite Taylor weights for modulus 2 and cutoff 2, weights 1,-1, at D=0).
+Thus C_m has *exact* denominator 16^(110m)*(8m)^(116m). After amplification
+its dyadic denominator exponent is b=440m+116m*(s+1)-4(3m+j). The denominator
+of 16^E B_D divides (8M)^M and is strictly smaller in dyadic exponent.
+Thus H_ell has exact denominator 2^b, and p_j/q_m+H_ell has exact denominator
+2^b q_m. There is no cancellation between the actual old numerator and the
+dyadic correction at the reduced-denominator level. The high bits may cancel.
+This exact exponent does not forbid shorter rounded approximations.
+
+Set kappa_ell=floor(q_m H_ell), theta_ell=fract(q_m H_ell) and
+R_ell=(p_j+kappa_ell) mod q_m in {0,...,q_m-1}. With e_ell=q_m Delta_ell=o(1),
+
+    q_m Y = p_j+kappa_ell + theta_ell-e_ell,  -e_ell<=theta_ell-e_ell<1.
+
+If R_ell is nonzero there is no wrap and |q_m fract(Y)-R_ell|<=1.
+If R_ell=0, dist(Y,Z)<=1/q_m; wrap occurs precisely when theta_ell<e_ell.
+The possible actual wrap thus requires *both* the old numerator congruence
+and the small dyadic fractional residue, not an arbitrary entry. The fractions
+at different labels have circular separation >=1/q-2*2^(-s/4)/Q, much larger
+than 2/q_m. Therefore whenever both R values are nonzero the sign of their
+ordinary integer comparison is EXACTLY the sign of the actual canonical
+fraction comparison (equivalently the reduced cross-numerator comparison).
+Indeed |R_i-R_j|>=q_m*(1/q-2*2^(-s/4)/Q)-2>2 eventually, while the
+residual difference in q_m-scaled canonical values has absolute value at
+most2. It cannot reverse this integer order. In particular this holds for
+the label 7 to label 15 comparison at t=1.
+
+There are few exceptional *columns of original shifts*. Fix (s,t), then
+fix a=ell-h.
+The physical cutoff n=M-a*d+v+t depends on v and a, but not h. Suppose
+two different v values yielded R=0 for this same a at any respective h.
+At J=max(j1,j2) multiply their two lifts by 16^(J-j_i). The difference has
+distance to an integer <=2*16^O(s^2)/q_m=exp((-6+o(1))m).
+With n_hi>n_lo the physical cutoff gap k is v_hi-v_lo<=s/16 and the
+difference, up to sign, is exactly 16^(M+J-n_hi)*B with
+
+    B=sum_(i=1)^k 16^(k-i) A(n_lo+i).
+
+Here 0<B<1 eventually. Indeed A(l)>0 and A(l)<=15/(8l+1)^2 by the three
+positive reciprocal differences; 16^k<=M^(1/4) and n_lo>=M/2. Each actual
+A has odd reduced denominator since its two even poles combine to
+-(3l+2)/((2l+1)(4l+3)). Thus den(B) is odd, >1 and <=(8M+6)^(4k).
+The radix multiplier preserves this denominator. Its distance to an integer
+is at least exp(-O(s^2)), a contradiction. Hence for each a AT MOST ONE v
+has R=0 anywhere across h. At t=1 at most two v columns are exceptional. At
+growing Q at most q=Q/8<=s/(64 log_2(s+2)) such columns occur; all labels
+and all h are simultaneously unexceptional on the rest. This uses the exact
+four-pole source. It bounds failures of the comparison certificate, not the
+number or location of positive comparisons. It does not use randomness or
+infer frequency of either orientation. The short-gap argument cancels a
+common starting state, so its exclusion alone does not distinguish zero
+initialization. The p_j/q_m used in all classifications is specifically the
+actual initialized fraction. An exact intervening rational BBP sum could
+also classify each instance at finite cost; the extra result here is the
+explicit pure-dyadic signed approximation below the actual old lattice
+spacing, with this uniform count of exceptional shift columns.
+
+An exceptional R also gives a conditional actual visit for every permitted t. The signed
+shifted-tail lower estimate justified below,
+with (8M)^(4ell)=16^(E+t), gives epsilon>=1/(8MQ); the upper is
+2^(-s/4)/Q. Hence W mod 1 is strictly above F/Q by at least
+1/(8MQ)-1/q_m and at most 2^(-s/4)/Q+1/q_m. The actual fractional part of S_(M+j)
+subtracts at most 1/(64(M+j)^2) and remains above F/Q (Q=O(s)).
+After t more radix steps, the pure output lies between 1/(8M)-Q/q_m
+and 2^(-s/4)+Q/q_m above an integer. The actual recurrence index
+M+j+t+1 is strictly inside (0,2^(-s/4)+Q/q_m) for large s after the
+positive tail subtraction. To retain the selected-shift restriction at this
+later index require v+t<=floor(s/16). In particular t=1 gives M+j+2.
+Existence of even one exceptional column at unbounded scales is unproved.
+For a fixed target 0<=a<b<=1, define R_W=(p_j+floor(q_m*16^(3m+j)C_m))
+mod q_m. If R_W/q_m lies in
+(a+1/q_m+1/(64(M+j)^2), b-1/q_m), then the actual recurrence at M+j+1
+lies in (a,b). This keeps the interior margin and every original shift
+constraint; that premise is also unproved.
+
+### First missing implication and next test
+
+Outside the exceptional columns the old numerator p_j plus the dyadic high
+bits kappa_ell really decides the sign. We have no inequality forcing those
+particular integers to any side across unbounded s for a specified target.
+The denominator factorization excludes exact low-bit cancellation only.
+The kappa values change with j. Treating the comparison as an orbit of one
+fixed q_m-rational would discard the high-bit carries in those changes.
+The uncorrected joint-grid permutation and the new exceptional-column count
+do not address the distribution of the nonexceptional comparisons.
+
+One next pi-specific test is to work with those high-bit carries under a
+single physical step, not merely count exceptional columns. At fixed a,h
+put kappa_v=floor(q_m H_(h+a)(v)), theta_v=fract(q_m H_(h+a)(v)), E fixed.
+Subtract Y(v+1)=16Y(v)+16^E A(n+1) in the two signed estimates to obtain
+
+    kappa_(v+1)-16*kappa_v
+      =q_m*16^E A(n+1) +16 theta_v-theta_(v+1)
+         +q_m(Delta_(v+1)-16 Delta_v).
+
+The left is integral, the endpoint term lies between -1 and 16 and the last
+term tends to zero exponentially. If two consecutive theta values are within
+exp(-c*m) of zero with fixed c>0, the polynomial coefficient denominator
+forces den(A(n+1)) | q_m. Test the actual gcd/prime-pole recurrences of the
+quarter-prefix q_m against these specific nearby denominators, together with
+the fixed p_j congruence, to bound actual sequences of value/sign transitions.
+The implication only detects very small theta. An estimate for the ordinary
+(non-small) theta transitions under one specified missing word remains a
+genuinely different requirement. No implication to V follows at present.
+
+The actual short-gap argument has kernel prerequisites in RationalPrefix.lean
+(positive rational coefficient, denominator dividing its odd four-factor
+common denominator, and the exact initialized rational partial sum). No
+whole filtered estimate or comparison-sparsity theorem is claimed formalized.
+
+The exact checker uses m=1,2,4,8 as miniature filters, not admissible
+joint-grid size evidence. It checks rational polynomial/denominator identities,
+finite enclosures against exact BBP initial and tail sums, and rational log
+bounds. The signed old residual reverses at m=1, explicitly excluding a
+uniform all-m interpretation. No actual pi digits, canonical sign census or
+frequency evidence were collected. Eighteen additional actual short-gap
+checks at admissible s=2048,4096,65536 cover t=1,2. They instantiate the
+exact intervening rational suffix, verifying nonintegrality and denominator
+survival under alignment without computing giant initialized prefixes.
+No compiler invocation and no new axiom.
+
+Reproduction command from the packet directory: python3 -u check.py.
+Final process exit code 0, stdout in receipt.txt. The initial attempt to
+assert the eventual side already at m=1 exited 1. The final checker records
+the actual finite signs and the proof above retains its eventual quantifier.
+
+
+### Signed grid lower bound used by the conditional consumer
+
+For a=ell-h>=t+1>=2, the checked geometry removes natural subtraction.
+Write K=4ell. The original log bound gives16h<=s, and16v<=s, hence
+
+    D-K=a(s-2)+(a-t)-v-4h
+       >=2s-3-v-4h >=27s/16-3 >=5,  s>=32.
+
+Apply the kernel-checked shiftedTailRemainder_lower with2D<=M. Since
+(8M)^K=16^(E+t), its amplified lower bound is
+
+    16^E*R_K(M,D)>=16^E/(8M)^(K+1)=1/(8MQ).
+
+This is the paper derivation used above; the temporary positive-grid Lean
+prototype checked its premises and strict positivity, not the whole filtered
+classifier. No new visitation premise is hidden in this sign estimate.
+
+Immutable Astra/Medium packet `/tmp/pi-m4-actual-carry.tQowADqd/`:
+report d704e980156194761001c4a041f0c3a8230f923871a5a61aab8817af46775b97,
+checker58e3155fe96e3b4ffcc138bddf2de177430ff0c9ad81ea7ad83b95f88683e81c,
+receipt46d2cb0c38df51cbcd3492f5b6e1f90b1ac196b0a7bba2b693b690716c259f6e.
+Parent replay exited0 with empty stderr and byte-identical receipt:928 actual
+raw moments, four miniature filtered examples and18 short exact BBP gaps at
+admissible anchors, without a phase or digit census. The miniature m=1 side
+is opposite to the eventual side, as retained in the proof and receipt.
+Same-session argument-critic pass identified actual high-bit sign placement
+as the first missing implication; it is not independent review. Independent
+review found no defects; I1 explicit label representatives/quantifiers and
+I2 actual denominator source/status were clarified. Q1 actual target-band
+placement and cofinal exceptional triggers remain open. V/M4 remain incomplete.
