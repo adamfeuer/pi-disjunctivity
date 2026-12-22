@@ -14,7 +14,81 @@ usefulness and total cost together; a materially more effective affordable test
 may justify greater expense. This instruction does not
 invoke research, renew a budget or change the milestone acceptance contract.
 
-## Current prompt: M4 Universal Visitation
+## Current prompt: M4 Sol budget experiment
+
+When invoked, run a budgeted M4 research experiment on the current plan.
+Select GPT-6.2 Sol at Standard speed and Medium reasoning for the first block.
+Use the project-local [ai-usage skill](../.agents/skills/ai-usage/SKILL.md) and
+start with a fresh reading. Record the model, account, weekly reset timestamp,
+remaining allowance, credit balance, and time in the existing M4 handoff.
+Start after the user-redeemed or scheduled refill appears in the tracker, or
+resume from the saved baseline if the experiment is already underway. Saving
+this prompt does not invoke it.
+
+### Mathematical question
+
+Inspect the branch, HEAD, index, and working tree. Preserve unrelated work.
+Read [the M4 handoff](m4-handoff.md), the latest relevant entries in the
+[research log](research-log.md), and [the V contract](proof-plan.md#5-prove-the-missing-universal-visitation-theorem).
+The goal remains arbitrarily late visits of the fixed initialized BBP
+recurrence to every open interval in `[0,1]`, using recurrence index `n+1`
+for orbit index `n`.
+
+Start with the [checked dyadic transfer](../PiDisjunctivity/BBP/DyadicComparison.lean)
+and the [avoiding comparison model](m4-fourier-windows.md#both-resources-alone-do-not-supply-selected-target-hits).
+Ask which exact property of the initialized rational prefix could distinguish
+its positions at the permitted shifts from those of that model. Retain the
+shift constraints, the interior margin, and the requirement of arbitrarily
+large anchors if proposing a route to V. Complete-period coverage alone
+does not give a visit at a permitted shift. Return a precise candidate lemma
+with its hypotheses, a counterexample, or the first unsupported implication.
+Use exact local computations to screen candidates. Finite results do not
+discharge the universal claim.
+
+### Budget and supervisor workflow
+
+- Use up to **5 percentage points** of the weekly allowance for the first Sol
+  block and up to **60 percentage points** for M4 in the trial window, including
+  workers and required review. Leave capacity for other work. Plan for zero
+  spending-credit use. Take a reading before each block, before delegation,
+  and after the first narrow task. Keep enough allowance and block budget for
+  work already in flight. Pause new work if the budget is reached, the credit
+  balance falls, a reset changes the comparison, or usage cannot be verified.
+  Do not redeem resets, purchase credits, or change plans as part of the trial.
+- Keep one supervisor and use at most one active worker or reviewer at a time.
+  For a changed mathematical question, give a fresh worker the exact claim,
+  relevant file locations, and the key failed approach or countermodel. Start
+  it without inheriting the supervisor's transcript. Ask for a compact result
+  with decisive evidence. Keep the first block on Sol. If a later block has a
+  specific obstacle worth escalating to Astra, use a 20–30 minute checkpoint
+  and report that usage separately within the same budget.
+- At each checkpoint, save the result, its evidence, and the next test in the
+  existing [research log](research-log.md) or [handoff](m4-handoff.md). Record
+  the remaining trial budget against the original account/window baseline.
+  Keep it when restarting under a new chat ID. Account for other usage
+  conservatively if the account-wide drop cannot be split. If a reset happens
+  mid-trial, report the periods separately. Use the trial to assess progress
+  per allowance spent and whether a concrete line of attack was cut short by
+  the allowance, before considering an upgrade.
+
+### Verification and stopping point
+
+Apply [the proof workflow](proof-workflow.md) and the [current independent
+Codex review procedure](gemini-review.md#current-user-directed-reviewer-replacement).
+Use the required review before accepting new mathematics or a changed proof.
+Formalize a surviving argument only when its prerequisites are justified, and
+use the existing Lean verification and audit gates for any Lean changes. Work
+through successive bounded questions within the remaining trial budget. At
+the end of the trial window, a resource stop, or M4 acceptance, save the next
+test and report the measured usage and outcome. Leave V and M4 incomplete
+unless the full unconditional contract passes its checks. M5 is outside this
+experiment.
+
+## Old prompts - do not use
+
+<a id="current-prompt-m4-universal-visitation"></a>
+
+### Archived prompt: M4 Universal Visitation
 
 **Restart record (2026-11-26): M4 remains incomplete.** Read
 [the M4 handoff](m4-handoff.md) and [argument assessment](m4-visitation-obstruction.md)
@@ -28,7 +102,7 @@ No unconditional V theorem, V audit or M5 assembly exists from that invocation.
 
 Work in `/Users/adam/personal/proj/pi-disjunctivity/pi-disjunctivity`.
 
-### Authorization and endpoint
+#### Authorization and endpoint
 
 Invoking this prompt authorizes the entire **M4 Universal Visitation milestone**
 ([Step 5, obligation V](proof-plan.md#5-prove-the-missing-universal-visitation-theorem)):
@@ -72,7 +146,7 @@ Do not install tools, change dependencies/pins/permissions, contact people,
 use new paid services, rewrite Git history or open a PR without separate
 authorization. Regular pushes are authorized by the standing cadence above.
 
-### 1. Verify the checkout and establish the contract
+#### 1. Verify the checkout and establish the contract
 
 Inspect the actual branch, HEAD, index and working tree first. Preserve unrelated
 configuration, Obsidian, retrospective, notes and paper changes. Use a prepared
@@ -108,7 +182,7 @@ Do not replace the fixed sequence by a generic sequence assumed to visit, prove
 only one visit, or restrict the interval/threshold quantifiers. The theorem
 must have no unproved visitation, density, normality, dichotomy or other premise.
 
-### 2. Find and challenge the mathematical argument
+#### 2. Find and challenge the mathematical argument
 
 Work backward from V and record the first unsupported implication. Start by
 assessing the proof plan's two proposed mechanisms: exclude permanent avoidance
@@ -137,7 +211,7 @@ step or retain it explicitly as open; compiling peripheral lemmas cannot close
 that gap. Read-only Carbon reviews of mathematical sketches use both adversarial
 guides under the Gemini procedure; the caller performs any requested checks.
 
-### 3. Monitor progress and recover from stuckness
+#### 3. Monitor progress and recover from stuckness
 
 Use the [meta-plan](meta-proof-plan.md#recognizing-stuckness) throughout, not only
 at the end. State a finite effort bound and evidence sought for each research
@@ -176,7 +250,7 @@ production edits and checks integration. Use the installed tools/skills within
 the workflow's compatibility rules, with native feedback for project files and
 shell Lean for `/tmp` probes; retain the working fallback.
 
-### 4. Formalize, audit and review the complete result
+#### 4. Formalize, audit and review the complete result
 
 Once an argument survives criticism, implement only needed supporting lemmas
 and the unconditional V theorem, using a suitable BBP module. Probe definitions
@@ -211,7 +285,7 @@ silence alone. A prior request to self-review documentation preparation does
 not waive these M4 reviews. Stop acceptance on any required failure or incomplete
 review; substantive fixes need focused follow-up and affected checks.
 
-### 5. Accept M4 or preserve an interrupted continuation
+#### 5. Accept M4 or preserve an interrupted continuation
 
 Mark V/M4 complete only after the exact unconditional theorem, its dependencies,
 integration checks and reviews pass. Keep Hπ/T/final-conjecture export status
@@ -244,8 +318,6 @@ hypotheses, review/check limitations, commit IDs and publication state. Print
 the handoff in terminal-readable form at acceptance or an actual interruption.
 Stop at accepted M4 before M5 or unrelated work; otherwise continue M4 whenever
 the persistence protocol permits work.
-
-## Old prompts - do not use
 
 <a id="current-prompt-b3-stopping-point"></a>
 

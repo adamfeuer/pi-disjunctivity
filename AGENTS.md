@@ -99,6 +99,14 @@ Use its early separating tests and compact existing-log receipts, then evaluate
 at its bounded endpoint. This is durable project guidance, not renewed research
 or budget authorization; all mathematical acceptance and persistence rules remain.
 
+### Supervisor usage monitoring
+
+For a budgeted Codex proof session, use the project-local [ai-usage skill](.agents/skills/ai-usage/SKILL.md)
+before starting work, before delegation, and at checkpoints. The active
+session prompt or user instructions own the budget. Preserve the baseline and
+unused budget in the existing handoff across fresh chats. An unavailable or
+exhausted budget calls for a checkpoint with the next test recorded.
+
 ### Persistence within an authorized milestone
 
 Treat research-cycle bounds as reassessment checkpoints, not permission to end

@@ -1,8 +1,8 @@
 # Proof-attempt session prompt entry point
 
-Use only <!-- current-prompt --> [Current prompt: M4 Universal Visitation](session-prompts.md#current-prompt-m4-universal-visitation).
-Invoking it authorizes the full Step 5/obligation V research milestone through
-proof, audits, reviews and local acceptance. Saving it does not start research.
+Use only <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](session-prompts.md#current-prompt-m4-sol-budget-experiment).
+Invoking it starts a measured Sol trial on the Step 5/obligation V problem,
+within the allowance limits in the prompt. Saving it does not start research.
 M4 remains open; a documented obstruction is not completion.
 Read [the M4 handoff](m4-handoff.md) for the initial attempt's evidence, and the
 current [persistence protocol](meta-proof-plan.md#persistence-and-stopping-conditions)

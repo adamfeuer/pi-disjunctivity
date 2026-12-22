@@ -31,7 +31,7 @@ and hypotheses, and the [research log](docs/research-log.md) for dated evidence
 and handoffs. The [formulation review](docs/formulation-review.md) and
 [follow-up](docs/review-follow-up.md) record the semantic review of the problem.
 
-Next session: <!-- current-prompt --> [Current prompt: M4 Universal Visitation](docs/session-prompts.md#current-prompt-m4-universal-visitation)
+Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](docs/session-prompts.md#current-prompt-m4-sol-budget-experiment)
 defines the next research milestone. Invoking it authorizes M4; saving it does
 not begin research. The [M4 handoff](docs/m4-handoff.md) records an incomplete
 bounded research attempt and subsequent persistence correction. B3 is accepted;

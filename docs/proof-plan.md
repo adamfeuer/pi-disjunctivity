@@ -10,7 +10,7 @@ and unproved hypotheses; dated validation and publication evidence live in the
 [workflow](proof-workflow.md) for execution and the [meta-plan](meta-proof-plan.md)
 for how evidence should change this plan and the proving process.
 
-Next session: <!-- current-prompt --> [Current prompt: M4 Universal Visitation](session-prompts.md#current-prompt-m4-universal-visitation)
+Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](session-prompts.md#current-prompt-m4-sol-budget-experiment)
 defines the full Step 5 research and acceptance scope, authorized when invoked.
 Saving it starts no research. B1–B3 and the [tooling milestone](b2-improvements-handoff.md)
 are complete; [the B3 handoff](b3-handoff.md) records acceptance/publication.
