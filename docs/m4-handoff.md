@@ -40,14 +40,25 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   sums $\sum_{r=1}^s \alpha_{b, c_r}$ with pairwise multiplicatively independent
   $c_r$ and all $S$-smooth BBP constants $\theta_{\mathrm{smooth}}(b; S)$, plus
   the exact 5-regime squarefree/$L=O(1)$ cliff blocking transfer to $\pi$).
-- **Prioritized active research frontier (Cycles 6+):**
+- **Completed Priority 2 — $G$-function/period vs. $2$-Mahler separation (Cycle 6):**
+  [m4-mahler-separation.md](m4-mahler-separation.md)
+  (Track 2A: exact $2$-adic five-logarithm closed form and transcendence for
+  $H(16) \in \mathbb{Z}_2^\times$, geometric identity $H_\infty(1/16) = -16 B(-1) = 0$,
+  countermodel collapse at $z=16$ and $z \to 1^-$ via $K_{\mathrm{TM}}, K_g, K_{\mathrm{osc}}$,
+  and operator non-commutation barrier $\theta \circ \sigma_2 = 2\,\sigma_2 \circ \theta$
+  plus $\sigma(H) = e^6 \gg 16$; Track 2B: 0 carry discrepancies over $n < 594$,
+  generic Hankel/Padé growth vs. $2$-automatic collapse, $\mathbb{F}_p$-certified
+  non-$2$-Mahlerity through $r = 10$ at $M = 600$, and $2$-kernel size
+  $|\mathrm{ker}_2(b)| \ge 254$ on $\pi$'s $0$-indexed fractional binary bits:
+  $\ge 254$ LSB-first states, $\ge 8$ MSB-first states).
+- **Prioritized active research frontier (Cycles 7+):**
   See [§6.3](m4-non-shadow-obstructions.md#63-dark-horse-non-bbp-domain-audit--prioritized-directions-for-cycles-5):
-  (1) Priority 1 complete (standalone multi-prime theorem proved; dense-prime
-  transfer gate failed); (2) **Priority 2 active next (Cycle 6):** separating
-  $\pi$ from $16$-automatic / $2$-Mahler numbers ($G$-function/period vs.
-  Mahler value separation); (3) Priority 3: rational-orbit non-autonomous
-  rigidity; (4) Priority 4: standalone Lean formalization fallback (now also
-  including Cycle 5's elementary Theorems A & B).
+  (1) Priority 1 complete; (2) Priority 2 closed; (3) **Priority 3 active next
+  (Cycle 7):** non-autonomous perturbed-shift rigidity restricted to rational
+  orbits $y_n \in \mathbb{Q}$ (testing strictly positive polynomial-denominator
+  avoiding forcings $c_n \asymp 1/n^2$ and fresh creative ideation beyond
+  Priorities 1–3); (4) Priority 4: standalone Lean formalization fallback
+  (Cycle 2's 17-adic $K_\infty$, Cycle 5's Theorems A & B, Cycle 6's $H(16)$).
 
 ## Process trial configured — 2026-11-29
 

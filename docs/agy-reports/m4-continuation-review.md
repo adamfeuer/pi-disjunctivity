@@ -9628,3 +9628,67 @@ and improvements were repaired before focused recheck:
   hand-checking the strict slope-dominance proof, the direct $d=2$ remainder
   bound, $\delta = \frac{9\theta}{10s}$, and `git diff --stat 47e1546` (4 doc
   files, zero Lean changes) with 0 defects remaining; ready to commit.
+
+
+## M4-P1 Cycle 6 review — 2026-12-23
+
+Independent read-only adversarial subagent (`M4-P1 Cycle 6 Adversarial Reviewer`,
+fresh context reading both full adversarial guides, `docs/gemini-review.md`,
+`docs/m4-mahler-separation.md`, `docs/research-log.md`, `docs/m4-handoff.md`,
+`docs/m4-generating-functions.md`, `docs/m4-two-adic-models.md`,
+`docs/m4-two-adic-reflection.md`, and
+`/tmp/pi-m4-p1-cycle6-20261223/{checker.py,receipt.txt}` plus
+`verify_track2a.py`, independently verifying `git diff` against `9a295f9` and
+bibliographic references via web search) audited Cycle 6 (doc-only, zero Lean
+changes).
+
+Verdict: **conditional pass — core mathematics (Prop. 1.1 $H(16)$ closed form,
+prime splitting, $H_\infty(1/16) = -16 B(-1) = 0$, §1.2–§2 countermodels and
+radial decoupling, §3 carry-digit identity, Hankel, and $\mathbb{F}_p$-rank
+exclusion) and the strategic closure of Priority 2 are sound, with 3 bounded
+defects (D1–D3), 4 nonblocking improvements (I1–I4), and 4 open questions
+(Q1–Q4).** All 3 defects and all 4 improvements were repaired before focused
+recheck:
+
+- **D1 (repaired — Medium-High):** $|\mathrm{ker}_2(b)| \ge 254$ implies
+  $\ge 254$ states only for an **LSB-first** $2$-DFAO on $\pi$'s $0$-indexed
+  fractional binary bits, and only $\ge \lceil\log_2 254\rceil = 8$ states for
+  an **MSB-first** $2$-DFAO (refuted by an explicit 11-state MSB-first
+  counterexample with $|\mathrm{ker}_2| \ge 256$). Rephrased across
+  `m4-mahler-separation.md`, `research-log.md`, `m4-handoff.md`, and
+  `checker.py`.
+- **D2 (repaired — Medium):** Replaced the miscited complex monograph
+  Waldschmidt (2000) and uninspected Russian Kaufman (1971) citation with the
+  **$p$-adic Analytic Subgroup Theorem** (Fuchs–Pham, *p-Adic Numbers
+  Ultrametric Anal. Appl.* 7 (2015), 143–156, `arXiv:1502.00768`; *Glas. Mat.*
+  51 (2016), `arXiv:1412.1248`) on $\mathbb{G}_a \times \mathbb{G}_m^5$, with
+  explicit $N = 4$ power-scaling placing all five $\alpha_j^4$ inside
+  $v_2(\alpha_j^4 - 1) > 1$ ($\min_j = 5/2$).
+- **D3 (repaired — Medium):** Made `/tmp/pi-m4-p1-cycle6-20261223/`
+  self-contained by moving `verify_track2a.py` inside the frozen directory
+  (referenced via `Path(__file__).with_name("verify_track2a.py")`), echoing
+  full Track 2A witness output into `receipt.txt`, adding explicit `assert`s in
+  `verify_track2a.py` on LLL degrees 1–5 non-survival, empirical $c_1$,
+  `K_osc` strict interval containment, and `log_lcm_per_n` / $\sigma(H)$,
+  rerunning (`exit 0`), and updating all three SHA-256 digests (`checker.py`
+  `e31765de...`, `verify_track2a.py` `c2cd130a...`, `receipt.txt` `2d4521b3...`).
+- **I1–I4 (all implemented):** Specified the inhomogeneous BBP ODE
+  $L_{\mathrm{BBP}} f(z) = R(z)$ for uniqueness of $H_\infty(z)$ (I1); labeled
+  `K_osc`'s `y_vals` as the leading term $\frac{1}{15}(1-z)K_{\mathrm{osc}}(z)$
+  and noted $Y^*(z)$ is a $2$-adic formal series rather than real-bounded (I2);
+  added explicit Machin guard-margin `assert` and aligned the `[2B-1]` comment
+  in `checker.py` (I3); cited Adamczewski–Dreyfus–Hardouin (*J. Amer. Math.
+  Soc.* 34 (2021), 475–503) for full differential hypertranscendence of
+  non-rational Mahler power series (I4).
+- **Q1–Q4 (dispositions):** Q1 (external scratch `verify_track2a.py` hash)
+  resolved by D3; Q2 (Kaufman 1971 Russian text) resolved by D2's switch to
+  Fuchs–Pham (2015/2016); Q3 (review link target) resolved by this section;
+  Q4 (`V`, `PiHexadecimalDisjunctivity`, non-$16$-automaticity open) retained.
+- **Focused recheck (complete — PASS, 0 defects):** `M4-P1 Cycle 6 Adversarial
+  Reviewer` independently verified all three repairs (D1–D3), all four
+  improvements (I1–I4), Q1–Q3 resolution, all three SHA-256 digests in the
+  self-contained `/tmp/pi-m4-p1-cycle6-20261223/` packet, the five $N=4$
+  $2$-adic valuations ($v_2(\alpha_j^4 - 1) \ge 5/2 > 1$), the Fuchs–Pham
+  $\mathbb{G}_a \times \mathbb{G}_m^5$ splitting argument, Machin guard
+  enclosure, and `git diff --stat 9a295f9` (4 doc files, zero Lean changes)
+  with 0 defects remaining; ready for validation and commit.
