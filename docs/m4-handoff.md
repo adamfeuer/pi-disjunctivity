@@ -29,12 +29,25 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   sub-critical avoiding countermodel for $\log(16/15)$, expected-count
   rational-approximation Cantor-proximity no-go theorem $\mu(\pi) \le 7.1032 \ll 42.96$,
   and dark-horse domain audit).
-- **Prioritized active research frontier (Cycles 5+):**
+- **Completed Priority 1 — Multi-prime BBP dynamics & smooth-BBP normality (Cycle 5):**
+  [m4-multiprime-bbp-dynamics.md](m4-multiprime-bbp-dynamics.md)
+  (Track 1A: exact Fermat-collapse recurrence splitting
+  $S_{>4n+3}(n) \equiv 16^n \alpha_{\mathrm{top}} + O(1/n) \pmod 1$,
+  backward-control anti-phase-locking obstruction `|C(-1,-1)|=1.0000` refuting
+  single-shell isolation, and additive real-part QR Gauss-sum bias; Track 1B:
+  refutation of odd-prime backward zero identities; Track 1C: elementary
+  **Theorems A & B** proving unconditional $b$-normality for all finite Stoneham
+  sums $\sum_{r=1}^s \alpha_{b, c_r}$ with pairwise multiplicatively independent
+  $c_r$ and all $S$-smooth BBP constants $\theta_{\mathrm{smooth}}(b; S)$, plus
+  the exact 5-regime squarefree/$L=O(1)$ cliff blocking transfer to $\pi$).
+- **Prioritized active research frontier (Cycles 6+):**
   See [§6.3](m4-non-shadow-obstructions.md#63-dark-horse-non-bbp-domain-audit--prioritized-directions-for-cycles-5):
-  (1) Multi-prime BBP prime-compression coupling & 2-prime/sparse-prime
-  Stoneham Hot-Spot extension (next active cycle); (2) $G$-function/period vs.
-  $2$-Mahler separation ("$\pi$ is not $16$-automatic"); (3) rational-orbit
-  non-autonomous rigidity; (4) standalone Lean formalization fallback.
+  (1) Priority 1 complete (standalone multi-prime theorem proved; dense-prime
+  transfer gate failed); (2) **Priority 2 active next (Cycle 6):** separating
+  $\pi$ from $16$-automatic / $2$-Mahler numbers ($G$-function/period vs.
+  Mahler value separation); (3) Priority 3: rational-orbit non-autonomous
+  rigidity; (4) Priority 4: standalone Lean formalization fallback (now also
+  including Cycle 5's elementary Theorems A & B).
 
 ## Process trial configured — 2026-11-29
 

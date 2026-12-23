@@ -9568,3 +9568,63 @@ improvements were repaired before focused recheck:
   $|c_n| < 16/L_{n-1}$, $y_n^{\mathrm{fake}} \in [1/15, 2/15)$ for $n \ge 5$,
   and confirmed `git diff --stat fa204d2` (4 doc files, zero Lean changes) with
   0 remaining defects; ready for validation and commit.
+
+
+## M4-P1 Cycle 5 review — 2026-12-23
+
+Independent read-only adversarial subagent (`M4-P1 Cycle 5 Adversarial Reviewer`,
+fresh context reading both full adversarial guides, `docs/gemini-review.md`,
+`docs/m4-multiprime-bbp-dynamics.md`, `docs/research-log.md`,
+`docs/m4-handoff.md`, `docs/m4-prime-compression.md`, and
+`/tmp/pi-m4-p1-cycle5-20261223/{checker.py,receipt.txt}`, plus independently
+verifying SHA-256 digests and `git status`/`git diff` against `47e1546`) audited
+Cycle 5 (doc-only, zero Lean changes).
+
+Verdict: **partial mathematical pass — Prop. 1.1, Track 1A/1B obstructions,
+Theorem A statement, Theorem B(1), and pairwise-multiplicatively-independent
+Theorem B(2) stand unconditionally, with 4 localized defects (D1–D4), 3
+nonblocking improvements (I1–I3), and 2 open questions (Q1–Q2).** All 4 defects
+and improvements were repaired before focused recheck:
+
+- **D1 (repaired — High):** The Multiplicative-Equivalence-Class Non-Cancellation
+  proof for arbitrary dependent $c_r$ in Theorem B(2) was refuted by explicit
+  counterexamples ($\alpha_{2,15} + 14\alpha_{2,225}$ collapsing $v_5(M_j)=0$
+  identically on $[15^{2k}, 15^{2k+1})$, and $(4, 16, 8)$ with $b=3, p=2$).
+  Restricted Theorem B(2) (across `m4-multiprime-bbp-dynamics.md`,
+  `research-log.md`, and `m4-handoff.md`) to **pairwise multiplicatively
+  independent** integers $c_1, \dots, c_s \ge 2$ coprime to $b$ (fixing the
+  slope biconditional to $p \mid c_r, p \mid c_{r'}$, where strict slope
+  dominance gives $t=1$ and zero cancellation), while preserving the general
+  dependent composite-$g$ question explicitly as open (Q1).
+- **D2 (repaired — Medium):** Replaced the broken $R < M^\delta$ trivial bound
+  in Theorem A Step 4 (which failed for $\delta \in (5/6, 1]$) with the direct
+  $d=2$ bound on any remainder block $1 \le R < M$:
+  $\ll_{b,S,\sigma} R^{1+\varepsilon}(M^{-1/3} + M^{1/3}/R + M/R^2)^{1/2} \le 3 M^{5/6+\varepsilon} < 3 L M^{-1/6+\varepsilon} \le 3 L M^{-\sigma}$
+  (with $\varepsilon = \frac{1}{2}(\frac{1}{6}-\sigma) > 0$, noting $\sigma < \sigma_{\max}(\delta) \le 1/6$ and shifted coprime numerators $a b^{jM}$).
+- **D3 (repaired — Medium-Low):** Added $\sigma$-dependence to Theorem A's
+  implied constant ($\ll_{b,S,\delta,\sigma}$).
+- **D4 (repaired — Low):** Replaced the false literal inequality
+  $t_0 P \cdot Z^{1+\varepsilon} \le L^{1+\varepsilon}$ with
+  $\frac{L}{2 t_0 P} \le Z_w \le \frac{3 L}{2 t_0 P} \implies t_0 P \cdot Z_w^{1+\varepsilon} \le (\frac{3}{2})^{1+\varepsilon} L^{1+\varepsilon}$.
+- **I1 (implemented):** Set $\delta = \frac{9\theta}{10s}$ in Theorem B so
+  $\theta = 3/4, s = 2$ gives $\delta = 27/80 > 1/3$ and genuinely uses cubic
+  Weyl differencing $d = 3$.
+- **I2 (implemented):** Clarified §1.2.2 as the expected real-part ($\cos$)
+  full-$\mathrm{QR}_p$ bias inherited by $-\mathrm{QR}_p^{(4)}$ by evenness of
+  $\cos$, and distinguished non-frozen $N=1500$ scratch diagnostics from the
+  frozen packet.
+- **I3 (implemented):** Added $A(k) \in \mathbb{Z}_{(2)}$ note, even $n \ge 2$
+  eligibility for $p = 4n+5$, $P \le M^{1/(d+1)}$ directly, $Q_d(w)$ notation,
+  $n_0^s \le N^s$, $y \to \infty$ for $\Theta_2(y) \to \frac{1}{2}\log 3$, and
+  mod-1 congruence phrasing in `m4-handoff.md`. (Frozen `checker.py` docstring
+  `m=1..80` left unchanged to preserve verified SHA-256.)
+- **Q1–Q2 (retained):** General multiplicatively dependent composite-$g$ case
+  of Theorem B(2) remains open (Q1); larger scratch runs ($N=1500$, $m\le 150$,
+  $N=100{,}000$) remain clearly distinguished from the frozen packet (Q2).
+- **Focused recheck (complete — PASS, 0 defects):** `M4-P1 Cycle 5 Adversarial
+  Reviewer` verified all four repairs (D1–D4) and all three improvements
+  (I1–I3) across `docs/m4-multiprime-bbp-dynamics.md` (310 lines),
+  `docs/research-log.md`, `docs/m4-handoff.md`, and `m4-continuation-review.md`,
+  hand-checking the strict slope-dominance proof, the direct $d=2$ remainder
+  bound, $\delta = \frac{9\theta}{10s}$, and `git diff --stat 47e1546` (4 doc
+  files, zero Lean changes) with 0 defects remaining; ready to commit.
