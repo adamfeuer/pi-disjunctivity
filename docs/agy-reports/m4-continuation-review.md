@@ -9385,3 +9385,48 @@ Focused follow-up recheck verdict: **clean pass, 0 remaining defects.** All four
 defects (D1–D4) and implemented improvements (I1, I2, I4) verified resolved with
 no new defects; Q1–Q3 properly retained; reviewer inspected
 `/tmp/pi-m4-p1-cycle1-20261222/receipt.txt` verbatim (without executing Python).
+
+
+## M4-P1 Cycle 2 review — 2026-12-22
+
+Independent read-only subagent review (`M4-P1 Cycle 2 Adversarial Reviewer`,
+fresh context) read both full adversarial guides
+(`docs/code-reviews/lean-proof-strategy-and-tooling-review.md`,
+`docs/code-reviews/lean-adversarial-review-prompt.md`), the M4-P1 protocol
+(`docs/proof-workflow.md`), the new section of `docs/m4-shared-residuals.md`,
+the Cycle 2 receipt in `docs/research-log.md`, and `/tmp/pi-m4-p1-cycle2-20261222/`
+(`checker.py`, `receipt.txt`, and SHA-256 verification via `shasum -a 256`).
+Scope: paper proofs and M4-P1 compliance against baseline `4423888`; no Lean changes.
+
+Verdict: **clean pass — 0 defects found**, 6 minor nonblocking improvements
+(I1–I6), and 3 open questions (Q1–Q3):
+
+- **Defects:** None.
+- **I1 (implemented):** Added explicit integrality justification
+  $f_s(x)-f_s(y)\in\mathbb{Z}_{17}$ for all $s\ge 1$ supporting
+  $v_{17}(A_1(m+1)-A_1(m))\ge 2m$, and updated radius phrasing to
+  `radius >= 17^{-1/16} > 1/17`.
+- **I2 (implemented):** Changed 2D LLL wording from "shortest vector" to
+  "reduced vector" with the explicit factor-2 conversion
+  $\|b_1\|_\infty\le\|b_1\|_2\le\sqrt{2}\,\lambda_1\le 2\max(|p|,|q|)$, giving
+  $\max(|p|,|q|)\ge 1.57\times 10^{24}>10^{24}$.
+- **I3 (implemented):** Tightened the irrationality-measure exponent to
+  $B_n\ge E_n^{1/(\mu+o(1))}$, cross-referenced $B_n$, and noted Minkowski's
+  universal lower bound $\mu_{17}(K_\infty)\ge 2$ for every irrational
+  $K_\infty\in\mathbb{Z}_{17}$.
+- **I4 (implemented):** Clarified "subtracting (eliding) the single fixed
+  canonical lift $k_n/E_n$ restores the $1/E_n$ factor."
+- **I5 (implemented):** Added the explicit `inconclusive` branch to the Cycle 2
+  `docs/research-log.md` receipt and replaced informal "Theorem 1B"/"Theorem 2"
+  labels with explicit links to Cycle 1's subsections.
+- **I6 (deferred/no-op):** Frozen `checker.py` docstring discrepancies (`M=4`,
+  `a=1..16`) do not affect `docs/m4-shared-residuals.md` or `receipt.txt`, which
+  accurately report what actually ran.
+- **Q1 (acknowledged):** Reviewer independently verified SHA-256 hashes,
+  hand-checked $\nu=1$, the $O(M^3)$ invariant, and Minkowski bounds, without
+  executing `checker.py`.
+- **Q2 (open):** Irrationality/transcendence of $K_\infty$ remains open (not
+  needed to suspend the first-pole route given Obligation 2's fixed-lift rarity).
+- **Q3 (action for Cycle 3):** Exact non-shadow Cycle 3 pre-test (missing
+  implication and positive/negative/inconclusive branches) will be recorded
+  before starting Cycle 3.
