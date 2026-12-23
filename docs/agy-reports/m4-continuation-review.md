@@ -9430,3 +9430,90 @@ Verdict: **clean pass — 0 defects found**, 6 minor nonblocking improvements
 - **Q3 (action for Cycle 3):** Exact non-shadow Cycle 3 pre-test (missing
   implication and positive/negative/inconclusive branches) will be recorded
   before starting Cycle 3.
+
+
+## M4-P1 Cycle 3 review — 2026-12-22
+
+Independent read-only subagent review (`M4-P1 Cycle 2 Adversarial Reviewer`,
+reading both full adversarial guides
+`docs/code-reviews/lean-proof-strategy-and-tooling-review.md` and
+`docs/code-reviews/lean-adversarial-review-prompt.md`, plus
+`docs/proof-workflow.md`, `docs/m4-non-shadow-obstructions.md`,
+`docs/research-log.md`, `docs/m4-handoff.md`, `docs/proof-plan.md`,
+`PiDisjunctivity/BBP/Orbit.lean`, `docs/m4-prime-compression.md`, and
+`/tmp/pi-m4-p1-cycle3-20261222/{checker.py,receipt.txt}`) audited Cycle 3 and
+the M4-P1 three-cycle process evaluation against baseline `41fac8b` (no Lean
+changes).
+
+Initial verdict: core conclusions substantially sound, with **5 localized
+defects (D1–D5)**, 6 nonblocking improvements (I1–I6), and 2 open questions
+(Q1–Q2). All 5 defects and applicable improvements were repaired before
+focused follow-up recheck:
+
+- **D1 (repaired):** Replaced the invalid 2D torus shift $Z_0 = i(\xi - \pi)/4$
+  in `docs/m4-non-shadow-obstructions.md` §3.3 (echoed in `research-log.md` and
+  `m4-handoff.md`) with a valid 2D Gaussian-base avoiding seed shift
+  $Z_0 = (\zeta_{\mathrm{G}} - S)/(1+2i) \pmod{\mathbb{Z}[i]}$ (explicitly
+  noting $r_n = -2/n$ for odd $n$ and $0$ for even $n$, and explaining why a
+  purely imaginary shift rotates and mixes real/imaginary parts).
+- **D2 (repaired):** Fixed the inverted inequality direction in §2.2 by citing
+  the reviewed actual reduced odd denominator asymptotic
+  $\log D_{n+1} = 6n + o(n)$ ([m4-prime-compression.md](../m4-prime-compression.md),
+  plus the elementary single-pole lower bound $\ge (\frac{10}{3}-o(1))n$) and
+  the reviewed exact $2$-adic reflected-zero isometry
+  $v_2(16^n S_n) = v_2(n+1)$ ([m4-two-adic-reflection.md](../m4-two-adic-reflection.md)),
+  giving $\log Q_n = (\log 16 + 6)n + o(n)$ and $-\log|\pi - S_n|/\log Q_n = \frac{\log 16}{\log 16 + 6} + o(1) \approx 0.31605 \ll 1$.
+- **D3 (repaired):** Corrected Theorem 4.2(4) so Bellard's base-$-1024$ and
+  other power-of-$2$ BBP formulas use matched seeds $\alpha_j = \{(\xi - \pi)/b_j\}$
+  (tracking $\{b_j^n \xi - R_j(n)\}$ inside the proper closed nowhere-dense set
+  $\bigcup_{s=0}^3 (\pm 2^s K_w) \bmod 1$ up to $R_j(n)\to 0$) and yield a
+  null-BBP step-by-step difference only after re-indexing to a common base $2^R$.
+- **D4 (repaired):** Removed the internal contradiction in §5 and
+  `m4-handoff.md` by separating "$\pi$ is not Sturmian" (which *would* follow
+  from a purely Front 1 Diophantine bound $\mu(\pi) < 2.50994$ via
+  Bugeaud–Kim 2019) from $\mu=2$-surviving milestones ("$\pi$ is not
+  $16$-automatic" via $\xi_{\mathrm{TM}}$ and "$\ge 3$ hex digits i.o." via
+  KLW 2004 on a 2-digit OSC Cantor set), and phrasing the unbricked frontier as
+  a disjunction: *either* rational-seed + joint multi-prime BBP interaction,
+  *or* a non-BBP global period/functional identity.
+- **D5 (repaired):** Corrected bibliographic citations to Wu (*Ann. of Math.*
+  189 (2019), 707–751) and Host (*Israel J. Math.* 91 (1995), 419–428).
+- **I1 (implemented):** Clarified $\times 16$-invariance of $F$ on
+  $\mathbb{T} = \mathbb{R}/\mathbb{Z}$ (identifying $0 \sim 1$).
+- **I2 (implemented):** Added Veronese pushforward citation for KLW (2004)
+  $w_d(x)=d$, full Waldschmidt (1978) citation, Mosquera–Shmerkin (2018), and
+  Baker–Banaji (*Math. Ann.* 392 (2025), 209–261).
+- **I3 (implemented):** Narrowed real base-5 tail blowup range to
+  $n < k < 2n - O(\log n)$ (exponential contraction beginning for $k > 2n$).
+- **I4 (implemented):** Clarified "closed, nowhere-dense measure-0 translates"
+  in the $y_0 \in \mathbb{Q}$ justification.
+- **I5 (deferred/no-op):** Frozen `checker.py` docstring wording (`n=0..60`,
+  `D_n vs L_n`) does not affect `receipt.txt` or the owning document.
+- **I6 (implemented):** Added explicit `proof-workflow.md` line 188 disclaimer
+  ("no automatic extension of the trial, new spend, or research authorization is
+  granted") to the M4-P1 evaluation, trimmed `m4-handoff.md` to a concise
+  restart pointer, and scheduled focused follow-up recheck before committing.
+- **Q1 (addressed in recheck):** Initial reviewer's `shasum -a 256` / `git log`
+  command timed out on permission prompt; verified in focused recheck below.
+- **Q2 (implemented):** Cited Chow–Varjú–Yu strictly as `arXiv:2402.18395`.
+- **Focused recheck (complete — conditional pass resolved):** Independent
+  read-only subagent (`M4-P1 Cycle 3 Focused Recheck Reviewer`, fresh context)
+  verified all five original repairs (D1–D5), improvements I1–I6, Q2, and the
+  M4-P1 three-cycle process evaluation, independently executed `shasum -a 256`
+  (exact match on both `/tmp/pi-m4-p1-cycle3-20261222/{checker.py,receipt.txt}`
+  digests) and `git log`/`git diff` (resolving Q1), and audited all 14 external
+  bibliographic citations. Recheck flagged 3 one-line fixes and 1 optional
+  wording improvement, all immediately applied before commit:
+  - **Recheck D1 (fixed):** Narrowed the parenthetical single-pole lower bound
+    in §2.2 to $p \in ((8n+5)/3, 8n+5]$ ($p \equiv 1,5 \pmod 8$) and
+    $p \in ((8n+5)/3, 4n+3]$ ($p \equiv 3,7 \pmod 8$), giving
+    $\ge (\frac{10}{3} - o(1))n$ (excluding two-pole primes $p \in (2n, 8n/3]$
+    such as $n=8, p=19$ and $n=9, p=23$).
+  - **Recheck D2 (fixed):** Corrected Mosquera–Shmerkin (2018) citation to
+    *Ann. Acad. Sci. Fenn. Math.* 43 (2018), 823–834.
+  - **Recheck D3 (fixed):** Corrected Barak Weiss (2001) citation to
+    *Proc. R. Soc. Lond. Ser. A* 457 (2001), 949–952.
+  - **Recheck I1 (implemented):** Replaced "canonical Gaussian base-$(1+2i)$
+    digit system" with "symmetric Gaussian base-$(1+2i)$ digit set
+    $\{0, \pm 1, \pm i\}$" to avoid Kátai–Szabó CNS terminology ambiguity.
+  - **Open questions:** None remaining; ready for validation and commit.
