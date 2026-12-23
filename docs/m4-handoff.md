@@ -2,6 +2,45 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## M4-P1 status and Cycle 3 direction — 2026-12-22
+
+**M4 and V remain open (0% of a proof of `PiHexadecimalDisjunctivity`).**
+Steps 1–4 remain 100% complete and kernel-checked in Lean (`Test.lean` passes),
+while Step 5 (`V`) has no viable proof path yet.
+
+Two of the three [M4-P1](proof-workflow.md#m4-process-experiment-m4-p1) trial
+cycles are complete, independently reviewed, committed, and pushed
+([Cycle 1](research-log.md#2026-12-22--m4-p1-cycle-1), `4423888`;
+[Cycle 2](research-log.md#2026-12-22--m4-p1-cycle-2), `bbd3451`). Their
+progress is diagnostic and route-pruning rather than a proof of `V`:
+
+- **Suspended route:** The **17-primary first-pole exponential-shadow line** is
+  suspended. Cycle 1 proved coherence alone fails equidistribution on every
+  large scale; Cycle 2 derived the exact 17-adic Morita Lambert–polygamma
+  identity for $K_\infty$, ruled out rationals up to height $10^{24}$ (noting
+  even optimal $\mu_{17}(K_\infty)\ge 2$ cannot close the gap), and proved
+  fixed-lift Borel–Cantelli rarity $\frac{1}{3\cdot 16^{3^n}}$ on first-pole
+  anchors.
+- **Recurring BBP-shadow wall:** Every BBP-shadow approach tested across
+  Blocks 1–2 and Cycles 1–2 hits the same barrier—turning local modular or
+  $p$-adic structure of BBP partial sums into *actual real-line visits* of
+  $\pi$ requires an exponential-precision signed complementary placement that
+  appears at least as hard as `V` itself.
+- **Cycle 3 direction (planned, not started):** Do **not** refine BBP shadows
+  again. The drafted [M4-P1 Cycle 3 plan](research-log.md#2026-12-22--m4-p1-cycle-3-plan-draft)
+  pivots outside the shadow framework to test whether any genuinely non-shadow
+  mechanism (Diophantine/complexity bounds on missing-word subshifts,
+  multi-base Furstenberg/Shmerkin/Wu dimension intersection, or untested
+  non-autonomous BBP dynamics) has a real lever against proper
+  $\times 16$-invariant compact limit sets beyond $\mu(\pi)<7.1032$.
+- **Post-Cycle-3 decision gate:** Completing Cycle 3 concludes the 3-cycle
+  M4-P1 trial and triggers both the M4-P1 process evaluation and a
+  project-level decision among (1) continuing on a surviving non-shadow
+  paradigm, (2) formalizing standalone publishable results already proved at
+  paper level (e.g. the exact 17-adic $K_\infty$ identity or Cycle 1's
+  rational-shadow/rational-unit theorems), or (3) pausing M4 with a complete
+  obstruction map. Saving this plan does not start Cycle 3 research.
+
 ## Process trial configured — 2026-11-29
 
 The user authorized a process-improvement experiment following the completed
