@@ -2,7 +2,7 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
-## M4-P1 status and post-trial restart pointer — 2026-12-22
+## M4-P1 status and post-trial restart pointer — 2026-12-23
 
 **M4 and V remain open (0% of a proof of `PiHexadecimalDisjunctivity`).**
 Steps 1–4 remain 100% complete and kernel-checked in Lean (`Test.lean` passes),
@@ -18,24 +18,23 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   [m4-shared-residuals.md](m4-shared-residuals.md#across-scale-17-adic-coherence-rational-shadows-rational-units-and-all-scales-equidistribution-failure)
   and
   [exact 17-adic $K_\infty$ identity](m4-shared-residuals.md#exact-17-adic-identity-for-k_infty-and-fixed-lift-rarity-on-first-pole-anchors).
-- **Closed standalone non-shadow routes (Cycle 3):**
+- **Closed standalone non-shadow & rational-proximity routes (Cycles 3–4):**
   [m4-non-shadow-obstructions.md](m4-non-shadow-obstructions.md)
-  (Diophantine/transcendence/complexity bounds on $K_w \subset X_w$ plus exact
-  reduced denominator $\log Q_n = (\log 16 + 6)n + o(n)$ via
-  [m4-prime-compression.md](m4-prime-compression.md) and
-  [m4-two-adic-reflection.md](m4-two-adic-reflection.md); multi-base
-  Furstenberg–Shmerkin–Wu, nonlinear pushforwards, and Gaussian norm-5 /
-  Eisenstein norm-13 BBP formulas; exact-forcing altered-seed countermodel
-  $y_n^{(\alpha)}$ with zero wrap-around, simultaneous multi-BBP collapse, and
-  Stoneham plateau-to-period collision).
-- **Sole remaining unbricked frontier (next creative restart pointer):** Any
-  future breakthrough on `V` (or on $\mu=2$-surviving milestones such as "$\pi$
-  is not $16$-automatic" or "$\pi$ uses $\ge 3$ hex digits i.o."; note
-  "$\pi$ is not Sturmian" would already follow from $\mu(\pi) < 2.50994$) must
-  live in *either* (1) a BBP-recurrence mechanism combining exact seed
-  rationality $y_n^{(0)} \in \mathbb{Q}$ with joint multi-prime interaction
-  across all odd primes $p \le 8n+5$, *or* (2) a non-BBP global period or
-  functional identity distinguishing $\pi$ from every $\xi \in 3 + K_w$.
+  (Cycle 3: Diophantine/transcendence/complexity bounds on $K_w \subset X_w$,
+  multi-base Furstenberg–Shmerkin–Wu, nonlinear pushforwards, Gaussian norm-5 /
+  Eisenstein norm-13 BBP formulas, exact-forcing altered-seed countermodel
+  $y_n^{(\alpha)}$, and Stoneham plateau-to-period collision; Cycle 4 §6:
+  BBP denominator-to-base phase transition $\rho_{\mathrm{BBP}} = \lambda/\log|b|$
+  with super-critical $2$-adic saturation for $\pi$ and rational-seed
+  sub-critical avoiding countermodel for $\log(16/15)$, expected-count
+  rational-approximation Cantor-proximity no-go theorem $\mu(\pi) \le 7.1032 \ll 42.96$,
+  and dark-horse domain audit).
+- **Prioritized active research frontier (Cycles 5+):**
+  See [§6.3](m4-non-shadow-obstructions.md#63-dark-horse-non-bbp-domain-audit--prioritized-directions-for-cycles-5):
+  (1) Multi-prime BBP prime-compression coupling & 2-prime/sparse-prime
+  Stoneham Hot-Spot extension (next active cycle); (2) $G$-function/period vs.
+  $2$-Mahler separation ("$\pi$ is not $16$-automatic"); (3) rational-orbit
+  non-autonomous rigidity; (4) standalone Lean formalization fallback.
 
 ## Process trial configured — 2026-11-29
 

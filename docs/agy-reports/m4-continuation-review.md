@@ -9517,3 +9517,54 @@ focused follow-up recheck:
     digit system" with "symmetric Gaussian base-$(1+2i)$ digit set
     $\{0, \pm 1, \pm i\}$" to avoid Kátai–Szabó CNS terminology ambiguity.
   - **Open questions:** None remaining; ready for validation and commit.
+
+
+## M4-P1 Cycle 4 review — 2026-12-23
+
+Independent read-only adversarial subagent (`M4-P1 Cycle 4 Adversarial Reviewer`,
+fresh context reading both full adversarial guides, `docs/gemini-review.md`,
+`docs/m4-non-shadow-obstructions.md` §6, `docs/research-log.md`,
+`docs/m4-handoff.md`, `docs/m4-prime-compression.md`, and
+`/tmp/pi-m4-p1-cycle4-20261222/{checker.py,receipt.txt}`, plus independently
+verifying SHA-256 digests and `git status`/`git diff` against `fa204d2`) audited
+Cycle 4 (doc-only, zero Lean changes).
+
+Verdict: **conditional pass — core Cycle 4 mathematics and negative conclusions
+are sound, with 4 localized defects (D1–D4), 3 nonblocking improvements
+(I1–I3), and 3 open questions (Q1–Q3).** All 4 defects and applicable
+improvements were repaired before focused recheck:
+
+- **D1 (repaired):** Qualified §6.2 heading, Proposition 6.2 title,
+  `research-log.md`, and `m4-handoff.md` to **expected-count (measure)
+  rational-proximity no-go theorem** (explicitly distinguishing expected/shift-averaged
+  count from an all-$q$ arithmetic lower bound).
+- **D2 (repaired):** Replaced unqualified `\tau = 2` for continued-fraction
+  convergents of $\pi$ with `\tau_n > 2` and `\limsup \tau_n = \mu(\pi) \le 7.103205`
+  (conjectured value $2$).
+- **D3 (repaired):** Replaced false `=` with `\ge \lfloor D_{n+1}/16^n\rfloor =`
+  in Proposition 6.1(1) for general $L \le n$.
+- **D4 (repaired):** Disambiguated $K_{16,\mathcal{D}}$ (allowed digit set) vs.
+  $K_{16}^{\neq d_w}$ / $K_{16}^{\neq F}$ (omitted digit) across §6.1–6.3.
+- **I1 (implemented):** Updated $\rho_{\mathrm{BBP}} = \lambda/\log|b|$ for
+  alternating/negative bases, clarified $D_{n+1}$ vs. $D_n$, $\tilde{u}_n$, and
+  $n \ge N_0 \ge 2$ zero wrap-around, tightened Prop 6.1(3) to $y_n^{\mathrm{fake}} \in [1/15, 2/15)$
+  and $|c_n| < 16/L_{n-1}$ (noting the countermodel drops slow positive forcing
+  $c_k = 1/k$ as well as polynomial denominators), fixed rounding directions
+  ($> 750.13$, $\ge q_n^{0.83465}$), clarified $426880\sqrt{10005}/\pi$ and
+  probability-normalized discrete $\ell^1$ sum $= 2$, fixed dummy variable $\zeta$
+  in §6.3, and updated `m4-handoff.md` heading date to `2026-12-23`.
+- **I2 (deferred/no-op):** Frozen `checker.py` already has tail error $< 10^{-31}$
+  at $N_{\mathrm{prec}}=80$; explicit carry-margin enclosure will be added on
+  future checkers.
+- **I3 (implemented):** Added explicit transfer/stopping gate for Priority 1C
+  and calibrated Priority 2 scope in §6.3.
+- **Q1–Q3 (retained):** All-$q$ arithmetic lower bound (Q1, decoupled by D1),
+  Bellard exact reduced-denominator lower bound (Q2, explicitly caveated), and
+  possible extra $\gcd(a_n, b_n)$ in Zeilberger–Zudilin linear forms (Q3, never
+  exceeding $\mu(\pi) \le 7.103205$).
+- **Focused recheck (complete — PASS, 0 defects):** `M4-P1 Cycle 4 Adversarial
+  Reviewer` verified all four repairs (D1–D4) and improvements (I1, I3),
+  hand-checked $\theta_{16} = 0.108\dots_{16}$ ($N_0 \ge 2$),
+  $|c_n| < 16/L_{n-1}$, $y_n^{\mathrm{fake}} \in [1/15, 2/15)$ for $n \ge 5$,
+  and confirmed `git diff --stat fa204d2` (4 doc files, zero Lean changes) with
+  0 remaining defects; ready for validation and commit.

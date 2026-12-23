@@ -423,3 +423,188 @@ leaves it open) must live inside the **sole remaining unbricked frontier**:
 No known technique in current number theory or ergodic theory currently
 operates in that regime for any non-lacunary irrational BBP constant (including
 $\log 2$ and $\pi$).
+
+---
+
+## 6. Cycle 4: BBP denominator-to-base phase transition, universal rational-approximation no-go theorem, and dark-horse audit
+
+Research record for [M4-P1 cycle 4](research-log.md#2026-12-23--m4-p1-cycle-4).
+Frozen verification packet:
+`/tmp/pi-m4-p1-cycle4-20261222/checker.py`
+(SHA-256 `09945dd1d4bfece58f3fdf61155f9fef7ed2ca74264c89f7332952453d867655`) and
+`/tmp/pi-m4-p1-cycle4-20261222/receipt.txt`
+(SHA-256 `7abea41c2458058e70b7e1ed206d7755510e84d4e575218de2e7a40fa54ecb0f`,
+exit 0).
+
+### 6.1 BBP denominator-to-base phase transition $\rho_{\mathrm{BBP}}(\theta, b) = \lambda / \log |b|$
+
+For a BBP-type series $\theta = \sum_{k=0}^\infty A(k) b^{-k}$ ($|b| \ge 2$) with
+weighted partial sums $Y_n = \sum_{k=0}^n b^{n-k} A(k) = M_n + u_n / D_n$
+($M_n = \lfloor Y_n \rfloor$, $0 \le u_n < D_n$; for classic $\pi$ BBP in §4 we
+index the reduced odd denominator of $Y_n$ as $D_{n+1}$ to match
+$y_{n+1} = \{Y_n\}$) and lcm-growth rate $\log L_n \sim \lambda n$ (where
+$D_n \mid L_n$, resp. $D_{n+1} \mid L_{n+1}$), define the
+**denominator-to-base ratio**
+$$\rho_{\mathrm{BBP}}(\theta, b) := \frac{\lambda}{\log |b|}.$$
+
+Exact values (`checker.py` section `[1]`):
+- **Super-critical ($\rho > 1$):** classic base-$16$ BBP for $\pi$ has
+  $\lambda = 6$, $\rho = 6 / \log 16 \approx 2.164043$ (with exact reduced
+  denominator $\log D_{n+1} = 6n + o(n)$ by
+  [m4-prime-compression.md](m4-prime-compression.md)); Bellard's base-$-1024$
+  formula for $\pi$ has lcm growth $\lambda_{\mathrm{lcm}} = 10$,
+  $\rho_{\mathrm{lcm}} = 10 / \log 1024 = 1 / \log 2 \approx 1.442695$ (an
+  exact reduced-denominator lower bound matching $\lambda_{\mathrm{lcm}}$ for
+  Bellard has not been proved here); $\log 2 = \sum_{k=1}^\infty k^{-1} 2^{-k}$
+  has $\lambda = 1$, $\rho = 1 / \log 2 \approx 1.442695$.
+- **Sub-critical ($\rho < 1$):** $\theta_{16} := \log(16/15) = \sum_{k=1}^\infty k^{-1} 16^{-k}$
+  has $\lambda = 1$, $\rho = 1 / \log 16 \approx 0.360674$; $\arctan(1/4)$ in
+  alternating base $b = -16$ has $\lambda = 2$, $\rho = 2 / \log 16 \approx 0.721348$;
+  $\arctan(1/5)$ in alternating base $b = -25$ has $\lambda = 2$,
+  $\rho = 2 / \log 25 \approx 0.621335$.
+
+**Proposition 6.1 (Super-critical $2$-adic saturation for $\pi$ vs. sub-critical sparse-set congruence for $\log(16/15)$, paper proof + exact check):**
+1. **Super-critical saturation for $\pi$:** Because $\log D_{n+1} = 6n + o(n) > n \log 16$,
+   for every sufficiently large $n$ (and any $L \le n$), even for a **single
+   fixed** $L$-digit suffix $\widetilde{M} \in \{0, \dots, 15\}^L$, the set
+   $\{D_{n+1} \widetilde{M} + u \bmod 16^L : 0 \le u < D_{n+1}\}$ covers
+   **every** residue class in $\mathbb{Z}/16^L\mathbb{Z}$ at least
+   $\lfloor D_{n+1} / 16^L \rfloor \ge \lfloor D_{n+1} / 16^n \rfloor = \exp((6 - \log 16 + o(1))n) \approx e^{3.227 n}$
+   times. Hence $2$-adic congruences modulo $16^L$ impose zero sparsity on the
+   digit block $\widetilde{M}_n$ of $\pi$.
+2. **Sub-critical sparse-set congruence for $\theta_{16} = \log(16/15)$:** Let
+   $L_n := \operatorname{lcm}(1, \dots, n)$ (so $\log L_n = \psi(n) = (1+o(1))n$
+   by PNT), $P_n := L_n \sum_{k=1}^n 16^{n-k}/k \in \mathbb{Z}$, and write
+   $\tilde{u}_n := L_n \{Y_n\} \in \mathbb{Z} \cap [0, L_n)$. Suppose
+   $\theta_{16}$ eventually uses only digits in an allowed subset
+   $\mathcal{D} \subset \{1, \dots, 14\}$ for all positions $k > N_0$ (since
+   $\theta_{16} = 0.108\dots_{16}$ has $d_2(\theta_{16}) = 0$, necessarily
+   $N_0 \ge 2$). Because
+   $0 < R_{\log}(n) = \sum_{j=1}^\infty (n+j)^{-1} 16^{-j} < \frac{1}{15(n+1)} \le \frac{1}{45} < \frac{1}{15} \le \{16^n \theta_{16}\}$
+   for all $n \ge N_0$, zero wrap-around occurs at every $n \ge N_0$, giving
+   $M_n = \lfloor Y_n \rfloor = 16^{n-N_0} M_{N_0} + \widetilde{M}_n$ with
+   $\widetilde{M}_n \in \mathcal{D}^L$ ($L := n - N_0$). Since $L_n / k \in \mathbb{Z}$
+   for all $1 \le k \le n$, every term $k \le N_0$ vanishes modulo $16^L$, giving
+   $$P_n \equiv \sum_{j=0}^{L-1} \frac{L_n}{n - j} 16^j \equiv L_n \widetilde{M}_n + \tilde{u}_n \pmod{16^L}, \qquad \widetilde{M}_n \in \mathcal{D}^L,\quad 0 \le \tilde{u}_n < L_n.$$
+   Thus $P_n \bmod 16^L$ must lie in
+   $\mathcal{A}_{n,L}(\mathcal{D}) := \{L_n \widetilde{M} + \tilde{u} \bmod 16^L : \widetilde{M} \in \mathcal{D}^L,\; 0 \le \tilde{u} < L_n\}$,
+   whose density satisfies
+   $$\frac{|\mathcal{A}_{n,L}(\mathcal{D})|}{16^L} \le \left(\frac{16}{|\mathcal{D}|}\right)^{N_0} \left(\frac{|\mathcal{D}| e^{1+o(1)}}{16}\right)^n = 16^{-\bigl(1 - \dim_H(K_{16,\mathcal{D}}) - \rho_{\mathrm{BBP}} - o(1)\bigr) n} \to 0$$
+   exponentially whenever $|\mathcal{D}| < 16/e \approx 5.886$ (i.e. $|\mathcal{D}| \le 5$),
+   where $K_{16,\mathcal{D}}$ denotes the Cantor set of base-16 numbers with
+   **allowed** digit set $\mathcal{D}$.
+   (`checker.py` section `[2]` verifies the $N_0 = 0, L = n$ check with $0$ hits
+   out of $2^n$ for $\mathcal{D} = \{1, 2\}$ at $n = 10, 14, 18$.)
+3. **Sub-critical rational-seed avoiding countermodel:** Even in the sub-critical
+   regime $\rho < 1$, sparsity of $\mathcal{A}_{n,L}(\mathcal{D})$ does not by
+   itself rule out avoidance for a rational-seed orbit with denominator dividing
+   $L_n$. Taking the explicit Thue–Morse number
+   $\xi_{12} := \sum_{k=1}^\infty (1 + t_{k-1}) 16^{-k} \in K_{16,\{1,2\}}$
+   (transcendental with $\mu(\xi_{12}) = 2$ by Bugeaud 2011), set
+   $Y_0^{\mathrm{fake}} := 0$, $M_n := \lfloor 16^n \xi_{12} \rfloor$,
+   $\tilde{u}_n := \lfloor L_n \{16^n \xi_{12}\} \rfloor \in [0, L_n)$, and
+   $Y_n^{\mathrm{fake}} := M_n + \tilde{u}_n / L_n$. Writing
+   $e_n := 16^n \xi_{12} - Y_n^{\mathrm{fake}} \in (0, 1/L_n)$ for $n \ge 1$
+   (strictly positive since $\xi_{12}$ is irrational), the forcing
+   $c_n := Y_n^{\mathrm{fake}} - 16 Y_{n-1}^{\mathrm{fake}} = 16 e_{n-1} - e_n$
+   satisfies $\sum_{k=1}^\infty c_k 16^{-k} = \xi_{12}$,
+   $|c_n| < 16 / L_{n-1} = O(e^{-(1-o(1))n}) \to 0$ for $n \ge 2$,
+   $y_0^{\mathrm{fake}} = 0$, $D_n^{\mathrm{fake}} \mid L_n$,
+   $y_n^{\mathrm{fake}} = \tilde{u}_n / L_n \in [1/15 - 1/L_n, 2/15)$ (in fact
+   $[1/15, 2/15)$ for all $n \ge 5$ since $15 \mid L_n$, avoiding $> 93\%$ of
+   $[0, 1)$), and
+   $P_n^{\mathrm{fake}} = L_n Y_n^{\mathrm{fake}} \bmod 16^L \in \mathcal{A}_{n,L}(\{1,2\})$
+   for all $n > N_0$ (verified in `checker.py` section `[2]` for $n = 1 \dots 40$).
+   What this countermodel drops is both the **polynomial denominator**
+   $\operatorname{den}(c_k) = k$ and the specific slow-decaying positive forcing
+   $c_k = 1/k$ (its $c_k$ decays exponentially and can change sign).
+
+### 6.2 Expected-count rational-approximation Cantor-proximity no-go theorem for $\pi$
+
+**Proposition 6.2 (No measure/expected-count rational-proximity exclusion of $\pi \in 3 + X_w$, paper proof + exact check):**
+Let $w \in \{0, \dots, 15\}^m$ ($m \ge 1$) be any forbidden hexadecimal word,
+choose a digit $d_w$ occurring in $w$, and let
+$K_{16}^{\neq d_w} := K_{16, \{0,\dots,15\}\setminus\{d_w\}} \subset X_w$ be the
+single-omitted-digit Cantor set of dimension
+$s_1 := \dim_H(K_{16}^{\neq d_w}) = \log_{16}(15) \approx 0.97672265$. For any
+sequence of rational approximations $p_n / q_n \to \pi$ (whether from BBP,
+Bellard, Padé, Beukers, Salikhov, Zeilberger–Zudilin, or continued fractions)
+with $|\pi - p_n / q_n| = q_n^{-\tau_n}$, Zeilberger–Zudilin (2020)
+($\mu(\pi) \le 7.103205334137$) enforces
+$\limsup_{n \to \infty} \tau_n \le \mu(\pi) \le 7.103205334137$.
+At level $M_n := \lceil \tau_n \log_{16} q_n \rceil$ (scale
+$16^{-M_n} \le q_n^{-\tau_n}$), the missing-digit covering
+$(K_{16}^{\neq d_w})^{(M_n)} \subset N_{16^{-M_n}}(X_w)$ has Lebesgue measure
+$(15/16)^{M_n}$, so the Lebesgue-measure expected count (equivalently,
+shift-averaged count over $\alpha \in [0, 1)$) of rationals $p / q_n$
+($0 \le p < q_n$) falling in $(K_{16}^{\neq d_w})^{(M_n)}$ satisfies
+$$q_n \cdot \left(\frac{15}{16}\right)^{M_n} \ge \frac{15}{16}\, q_n^{1 - \tau_n(1 - s_1)} \ge q_n^{0.83465}$$
+for all sufficiently large $n$ (since $1 - 7.103206(1 - s_1) \approx 0.834656 > 0.83465$).
+Driving this expected count below $1$ would require
+$$\tau_n > \tau_{\mathrm{crit}}(K_{16}^{\neq d_w}) := \frac{1}{1 - s_1} = \frac{\log 16}{\log(16/15)} \approx 42.960215$$
+(and $\approx 705.61$ for length-2 forbidden word `01`, $\approx 750.14$, i.e.
+$> 750.13$, for `00`), which is strictly impossible for any rational
+approximation sequence to $\pi$. For comparison (`checker.py` section `[3]`):
+- Raw BBP partial sums: $\tau \approx 0.31605$;
+- Chudnovsky partial sums (for the quadratic multiple $426880\sqrt{10005}/\pi$
+  of $1/\pi$, with denominators dividing $640320^{3n}$ and error
+  $\asymp 53360^{-3n}$): $\tau_{\mathrm{Chud}} = \log(53360)/\log(640320) \approx 0.81414 < 1$;
+- Zeilberger–Zudilin linear forms:
+  $\tau_{\mathrm{ZZ}} = 1 + 1/(\mu_{\mathrm{ZZ}} - 1) \approx 1.16385$;
+- Continued-fraction convergents: $\tau_n > 2$ for every $n$ with
+  $\limsup_{n\to\infty} \tau_n = \mu(\pi) \le 7.103205$ (conjectured value $2$).
+
+All lie far below $42.96$. Exact enumeration across all odd denominators
+$q \in [101, 249]$ at $\tau \in \{1.5, 2.0, 3.0, 5.0, 7.1\}$ for $d_w = \mathrm{F}$
+(`checker.py` section `[3]`) finds **zero** empty denominators and minimum ratio
+`cnt / exp >= 0.5665` even at $\tau = 7.1$ (corroborating the expected-count
+obstruction, though finite enumeration is not an all-$q$ arithmetic lower bound).
+Moreover, the single-digit Fourier transform of $\{0, \dots, 14\} \bmod 16$ has
+flat modulus $|\sum_{d=0}^{14} e^{-2\pi i r d / 16}| = 1$ for every
+$r \in \{1, \dots, 15\}$, giving exact probability-normalized discrete $\ell^1$
+sum $\sum_{r=0}^{15} \bigl|\frac{1}{15}\sum_{d=0}^{14} e^{-2\pi i r d / 16}\bigr| = 1 + 15/15 = 2$.
+
+### 6.3 Dark-horse non-BBP domain audit & prioritized directions for Cycles 5+
+
+A broad scan of remaining mathematical frameworks confirms why none directly
+separates $\pi$ from $3 + K_w$:
+- **Word combinatorics / repetitions from $\mu(\pi)$:** $\mu(\pi) \le 7.1032$
+  only forbids large prefix repetitions ($r > 7.1032$), whereas Thue–Morse
+  $\xi_{\mathrm{TM}} \in 3 + K_w$ is overlap-free ($2^+$-power-free).
+- **$p$-adic periods ($B_{\mathrm{cris}}$, Morita $\Gamma_p$):** Live in
+  $\mathbb{C}_p$, whereas base-16 digits partition archimedean $[0, 1]$; the
+  only bridge back to $\mathbb{R}$ is global rationality $\mathbb{Q} \hookrightarrow \mathbb{R} \times \prod_p \mathbb{Q}_p$,
+  which on $y_n \in \mathbb{Q}$ is the BBP multi-prime sum itself.
+- **Rank-2 homogeneous dynamics ($\langle \times 16, \times 3 \rangle$):**
+  Furstenberg's theorem gives $\overline{\{16^a 3^b \zeta \bmod 1\}} = [0, 1]$
+  for every irrational $\zeta$, which is fully compatible with
+  $\overline{\{16^a \zeta \bmod 1\}} \subset K_{16}^{\neq F}$ (indeed
+  $\overline{\{3^b \zeta \bmod 1\}} = [0, 1]$ already holds for $\mu_w$-a.e.
+  $\zeta \in K_w$).
+- **Circle method / Maynard $\ell^1$ averaging:** Operates on distributions
+  over many integers, whereas $\pi$ is a single point whose empirical $\times 16$
+  limit measures $\nu$ can have any entropy $h_\nu \in [0, \log 15]$ inside
+  $K_{16}^{\neq F}$; proving $h_\nu = \log 16$ is equivalent to normality of $\pi$.
+- **Kolmogorov complexity / finite-state dimension:** $K(\pi \upharpoonright n) = O(\log n)$
+  matches $\xi_{\mathrm{TM}}$, and $\dim_{\mathrm{FS}}(x) = 1$ is equivalent to
+  base-16 normality (Schnorr–Stimm 1972; Dai–Lathrop–Lutz–Mayordomo 2004).
+
+**Prioritized new research directions (Cycles 5+, executed in order):**
+1. **Priority 1 — Multi-prime BBP coupling & Stoneham-to-dense interpolation (Frontier Door 1):**
+   (1A) Fast modular prime-compression study of $Y_n = \sum_{p \mid D_{n+1}} f_p(n) \pmod 1$
+   by quotient shells $h = \lfloor n/p \rfloor$ up to $n = 2000$;
+   (1B) Forward/backward BBP branch coupling across odd primes;
+   (1C) Extending Bailey–Crandall's 1-prime Stoneham Hot-Spot proof toward
+   **2-prime and sparse-prime** BBP-type series to locate the exact threshold
+   where multi-prime interference breaks equidistribution proofs *(strict
+   transfer gate: treat 1C as a single bounded diagnostic unless a mechanism
+   emerges that survives Cycle 3's dense-prime $O(1)$-plateau barrier)*.
+2. **Priority 2 — Separating $\pi$ from $16$-automatic / $2$-Mahler numbers (Frontier Door 2):**
+   Bounded literature and structural obstruction check on whether
+   $G$-function/period vs. $2$-Mahler value separation (itself a major open
+   problem, unlike function-level Bézivin / Schäfke–Singer disjointness) yields
+   a concrete obstruction to $K(z)$ satisfying a $2$-Mahler equation.
+3. **Priority 3 — Non-autonomous perturbed-shift rigidity restricted to rational orbits $y_n \in \mathbb{Q}$.**
+4. **Priority 4 — Standalone Lean formalization of already-proved paper results**
+   (fallback value-preservation track if Priorities 1–3 stall; strictly separate
+   from `V`).
