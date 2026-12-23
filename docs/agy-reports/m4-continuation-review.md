@@ -9328,3 +9328,60 @@ one operational protocol, stable preference and entry-point pointers, with
 observations in the existing log; no new metrics system or benchmark worker.
 Acceptance is configuration only. Required final staged-scope/checks and normal
 push verification follow; process benefits remain unmeasured.
+
+
+## M4-P1 Cycle 1 review — 2026-12-22
+
+Independent read-only subagent review (`M4-P1 Cycle 1 Adversarial Reviewer`,
+separate context) read `AGENTS.md`, both full adversarial guides
+(`docs/code-reviews/lean-proof-strategy-and-tooling-review.md`,
+`docs/code-reviews/lean-adversarial-review-prompt.md`), the M4-P1 protocol
+(`docs/proof-workflow.md`), the new section of `docs/m4-shared-residuals.md`,
+the Cycle 1 receipt in `docs/research-log.md`, and the checker source. Scope:
+paper proofs and M4-P1 compliance against baseline `515e6d4`; no Lean changes.
+
+Initial verdict: core mathematical conclusions and Cycle 1 suspension decision
+are sound, with 4 localized defects (D1–D4), 4 nonblocking improvements (I1–I4),
+and 3 open questions (Q1–Q3):
+
+- **D1 (repaired):** Added explicit $\psi\ge 0$ requirement and corrected lower
+  bound from $\frac{2}{3}-O(1/L_n)$ to $\frac{2}{3}-o(1)$ for general
+  nonnegative continuous $\psi$ (with $\frac{2}{3}-1/L_n$ when $\psi\equiv 1$
+  on a neighborhood of $0$).
+- **D2 (repaired):** Replaced false "generic coprime moduli" phrasing with
+  failure of *uniform* vanishing over arbitrary coprime moduli $R\asymp 16^{2m/3}$
+  via base-16-sparse $R=16^s-1$, and specified the first-period cutoff
+  $\sum_{1\le k<16^m/R}|\widehat{\mu_m}(k R)|$ (equivalently $\sum_{k\ge 1}$ for
+  the continuous level-$m$ Cantor probability measure).
+- **D3 (repaired):** Split the $v_3(s_n)>n$ scope note into $v_3(s_n)=n+1$
+  (equidistribution with $v_2(s'_n)=o(L_n)$ and odd prime-to-3 part in range)
+  versus $v_3(s_n)\ge n+2$ (explicitly outside the proved exclusion, noting
+  both uniform covering and consecutive-scale exclusion fail there).
+- **D4 (repaired):** Changed the displayed rational-shadow setup to
+  $c_n/(q_n E_n)-r_n/s_n=m_n+\varepsilon_n$ with $s_n\ge 1$ so the identity
+  $d_n=s'_n q_n E_n\varepsilon_n$ holds literally for unreduced $a_n\in\mathbb{Z}$.
+- **I1 (implemented):** Froze checker and stdout receipt in
+  `/tmp/pi-m4-p1-cycle1-20261222/` with SHA-256 hashes (`checker.py`
+  `d76b16c2bb742cdfc9fa58077aae2f1692bd426f4c3c2430ec4ec0fe74ffd96d`,
+  `receipt.txt` `9649019c194a63cde17f67c8f42a64a56a0683a79252cc9283dc01ee23def2d9`).
+- **I2 (implemented):** Tightened fixed $\eta>0$, integer $C\ge 0$, "along any
+  subsequence of scales", and explicit primitive witness formula
+  $a_n=(c_n-q_n k^*_{\nu_n})/E_n$.
+- **I3 (declined/deferred as optional):** Extra checker assertions for
+  absorption/next-digit-at-$k_4$ are not needed since the prose claims only the
+  verified rational decompositions and exact shift counts.
+- **I4 (implemented):** Added inapplicable-screen note and unmeasured timing
+  note to the `docs/research-log.md` Cycle 1 receipt.
+- **Q1 (retained & acted on):** Incorporated into Cycle 2 planning—prioritize
+  non-coherence structure of $K_\infty$ or an orthogonal route over re-entering
+  subexponential signed placement without a new mechanism past the $16^{-L}$
+  measure and $i\ge L/7$ barriers.
+- **Q2 (open):** Whether actual $K_\infty$ is rational, algebraic, or obeys a
+  stronger 17-adic Diophantine constraint from the BBP row formula remains open.
+- **Q3 (acknowledged):** Independent reviewer did not execute Python; caller
+  froze checker and receipt hashes in `/tmp/pi-m4-p1-cycle1-20261222/`.
+
+Focused follow-up recheck verdict: **clean pass, 0 remaining defects.** All four
+defects (D1–D4) and implemented improvements (I1, I2, I4) verified resolved with
+no new defects; Q1–Q3 properly retained; reviewer inspected
+`/tmp/pi-m4-p1-cycle1-20261222/receipt.txt` verbatim (without executing Python).

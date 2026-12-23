@@ -1980,3 +1980,63 @@ PDF hashb922ee68a427ad5b74617bd2ac6b6a549824eb2d5a8c97eed0d34b2de984155f;
 page1 imagebf0395dc152d4c078c6324969d0a73b21f6e816ab8c5167d47f1b3cee8161894.
 No fixture or new build is claimed for this analytic paper argument. Independent
 review and focused recheck completed; exact source page and quantified hypotheses are retained.
+
+
+## Across-scale 17-adic coherence: rational shadows, rational units, and all-scales equidistribution failure
+
+Paper result from M4-P1 Cycle 1 at baseline `515e6d4`. Let $L_n=3^n$, $q_n=3L_n=3^{n+1}$, and $E_n=17^{\nu_n}$ be the least power of 17 with $E_n\ge 16^{L_n}$ (so $16^{L_n}\le E_n<17\cdot 16^{L_n}$). For any fixed 17-adic unit $K\in\mathbb{Z}_{17}^\times$ with canonical truncations $k_{\nu_n}\equiv K\pmod{E_n}$ and any sequence of primitive $a_n\in\mathbb{Z}$ ($3\nmid a_n$), write the mixed-model phase as
+
+    θ_n = (a_n/q_n + k_(ν_n)/E_n) mod 1 = (c_n/(q_n E_n)) mod 1,    c_n = q_n k_(ν_n) + a_n E_n.
+
+Here $3\nmid c_n$ and $c_n\equiv q_n K\pmod{E_n}$. This tests what full across-scale 17-adic coherence alone implies at exponential 17-conductors, before invoking any further property of the BBP row formula or Obligation 2 (signed complementary placement).
+
+### Exclusion of fixed and moving rational shadows
+
+For each $n$, let $r_n/s_n\in\mathbb{Q}$ be written in lowest terms with $s_n=3^{v_n}s'_n\ge 1$, $3\nmid s'_n$, and assume $v_n\le n$. Write $c_n/(q_n E_n) - r_n/s_n = m_n + \varepsilon_n$ with $m_n\in\mathbb{Z}$ and $|\varepsilon_n| = \delta_n = \|\theta_n - r_n/s_n\|_{\mathbb{T}}\le 1/2$ (valid because $c_n/(q_n E_n)\equiv \theta_n\pmod{1}$). Since $v_n\le n$, $q_n/3^{v_n} = 3^{n+1-v_n}$ is an integer divisible by 3, so
+
+    d_n := s'_n c_n − r_n · 3^(n+1−v_n) E_n − m_n s'_n q_n E_n = s'_n q_n E_n ε_n ∈ ℤ.
+
+It satisfies $|d_n| = s'_n q_n E_n \delta_n$, $d_n \equiv s'_n c_n \equiv s'_n q_n K \pmod{E_n}$, and $d_n \equiv s'_n a_n E_n \not\equiv 0 \pmod{3}$ (in particular $d_n\neq 0$, so $\theta_n$ never equals $r_n/s_n$). For every $h\ge 1$ and $n$ with $v_n\le n$ and $v_{n+h}\le n+h$, coherence and $q_{n+h}=3^h q_n$ give
+
+    s'_n d_(n+h) − 3^h s'_(n+h) d_n ≡ 0 (mod E_n),
+    s'_n d_(n+h) − 3^h s'_(n+h) d_n ≡ s'_n d_(n+h) ≢ 0 (mod 3).
+
+Hence this integer combination is nonzero and divisible by $E_n$, yielding
+
+    s'_n |d_(n+h)| + 3^h s'_(n+h) |d_n| ≥ E_n ≥ 16^(L_n).
+
+Consequences for every coherent $K\in\mathbb{Z}_{17}^\times$ (in particular the actual initialized $K_\infty$):
+
+1. **Fixed rational shadows (including $1/5$, $1/3$, $1/15$, and every periodic point of $\times 16$):** For any fixed $r/s\in\mathbb{Q}$ ($s\ge 1$) and any threshold $T_n\ge 1$ with $\log T_n=o(L_n)$ (in particular $\delta_n\le \eta/16^{L_n}$ for fixed $\eta>0$, which gives $|d_n|<17\eta s' q_n$), the scales with $|d_n|\le T_n$ have gaps tending to infinity and therefore upper natural density zero. The same holds for any fixed finite union of rational periodic orbits. Thus the single-scale $1/5$ countermodel cannot persist on consecutive or positive-density scales under full across-scale coherence.
+2. **Moving subexponential rational shadows:** If $v_3(s_n)\le n$, $\log s'_n=o(L_n)$, and $|d_n|\le T_n$ with $\log T_n=o(L_n)$, then for every fixed $H\ge 1$ and $1\le h\le H$, $s'_n T_{n+h}+3^h s'_{n+h} T_n = \exp(o(L_n)) < 16^{L_n}$ eventually; the bad scales again have upper natural density zero. On consecutive scales ($h=1$), for any fixed $\eta>0$, shadowing to accuracy $\delta_n\le \eta/16^{L_n}$ requires $102\eta q_n s'_n s'_{n+1} \ge 16^{L_n}$, excluding all moving rationals with $v_3(s_n)\le n$ and $s'_n\le 16^{\beta L_n}$ for any fixed $\beta<1/4$.
+3. **Scope note on $v_3(s_n)>n$:**
+   - When $v_3(s_n)=n+1$ (e.g. $s_n=q_n$, $3\nmid r_n$), the $16^j$-orbit of $r_n/s_n$ over $0\le j<L_n$ equidistributes whenever its odd prime-to-3 part lies in the reviewed covering range and $v_2(s'_n)=o(L_n)$.
+   - When $v_3(s_n)\ge n+2$, the moving shadow lies explicitly outside the proved exclusion above: neither the reviewed $q_n$-orbit covering theorems nor consecutive-scale exclusion apply uniformly (indeed, for $s_n=3^{v_n}\ge 16^{L_n}$ all $L_n$ shifts of $16^j/3^{v_n}$ stay in $(0,1/16)$, and consecutive-scale coherent shadowing of a common rational $1/3^8$ can occur at $n=4,5$).
+
+### Rational 17-adic units equidistribute uniformly at exponential conductors
+
+Suppose $K^*=p/r\in\mathbb{Q}\cap\mathbb{Z}_{17}^\times$ with integers $p,r$, $r\ge 1$, $17\nmid pr$. For every $\nu\ge 1$ and $E=17^\nu$, the canonical residue $0\le k^*_\nu<E$ with $r k^*_\nu\equiv p\pmod{E}$ writes $r k^*_\nu - p = m_\nu E$ ($m_\nu\in\mathbb{Z}$), hence
+
+    k^*_ν / E = m_ν / r + p / (r E).
+
+Factor $r = 3^v 2^u r''$ with $\gcd(r'',6)=1$. For $n\ge v$, decomposing $m_{\nu_n}/r \equiv b_n/3^v + c_n/(2^u r'') \pmod{1}$ absorbs the 3-primary part into $a'_n := a_n + b_n\cdot 3^{n+1-v}\equiv a_n\not\equiv 0\pmod{3}$. For $j\ge u$, choosing $c'_n\equiv (2^u)^{-1} c_n\pmod{r''}$ satisfies $16^j(c_n/(2^u r''))\equiv 16^j(c'_n/r'')\pmod{1}$ because $2^u\mid 16^j$. Meanwhile, for any continuous $f\in C(\mathbb{T})$ and $\varepsilon>0$, choose $\delta>0$ by uniform continuity so $\|x-y\|_{\mathbb{T}}<\delta\Rightarrow |f(x)-f(y)|<\varepsilon/2$, and fix an integer $C\ge 0$ with $|p|/(r\cdot 16^C)<\delta$. On $u\le j<L_n-C$, $|16^j p/(r E_n)|\le |p|/(r\cdot 16^{L_n-j})<\delta$. The at most $u+C$ boundary shifts alter the average over $0\le j<L_n$ by at most $2(u+C)\|f\|_\infty/L_n\to 0$. Applying the reviewed finite-support polynomial theorem (with fixed odd prime support $\operatorname{supp}(r'')$ excluding 3 and constant conductor $r''$) shows that $16^j(a_n/q_n + k^*_{\nu_n}/E_n)\bmod 1$ ($0\le j<L_n$) equidistributes uniformly over all $3\nmid a_n$. Whether the actual $K_\infty$ is rational is unknown; even if it were, Obligation 2 (actual signed complementary placement) would remain open.
+
+### All-scales failure of equidistribution under full coherence
+
+Full across-scale 17-adic coherence—even matching an arbitrary prescribed finite actual jet $u\bmod 17^s$ of $K_\infty$ and admitting artificial rational lifts $\tilde{V}_\nu=(K^*\bmod 17^{\nu+1})+2\cdot 17^\nu$ with $\tilde{V}_{\nu+1}-\tilde{V}_\nu\equiv -2\cdot 17^\nu\pmod{17^{\nu+1}}$—does **not** imply equidistribution at exponential conductors along any subsequence of scales (for a fixed nonnegative bump $\psi$, the error $|\operatorname{avg}_n(\psi)-\int_{\mathbb{T}}\psi|$ stays uniformly bounded below on every sufficiently large scale $n$).
+
+Take the sharpness unit $K^*\in\mathbb{Z}_{17}^\times$ constructed above by $c_{n+1}=3c_n+E_n$ ($n\ge n_0$, with $17^{s+1}\mid E_{n_0}$, $c_{n_0}>0$, $3\nmid c_{n_0}$, and next-digit disagreement from $K_\infty$), with primitive witnesses $a_n=(c_n-q_n k^*_{\nu_n})/E_n\in\mathbb{Z}$ ($3\nmid a_n$ via $a_n E_n\equiv c_n\not\equiv 0\pmod{3}$). Since $c_n/E_n\to 0$, for all sufficiently large $n$ we have $0<c_n<2E_{n-1}$, hence
+
+    0 < θ_n = c_n/(q_n E_n) < 2 E_(n−1)/(q_n E_n) < 34/(q_n · 16^(2 L_n/3)).
+
+Therefore, for every $0\le j\le \frac{2}{3}L_n-2$ (a block of $\frac{2}{3}L_n-1$ permitted shifts),
+
+    0 < 16^j θ_n < 34/(256 q_n) < 1/(7 q_n) → 0.
+
+Any nonnegative continuous $\psi\in C(\mathbb{T})$ with $\psi(0)=1$ and $\int_{\mathbb{T}}\psi < 2/3$ has orbital average $\ge \frac{2}{3}-o(1)>\int_{\mathbb{T}}\psi$ on **every** sufficiently large scale $n$ (and $\ge \frac{2}{3}-1/L_n$ whenever $\psi\equiv 1$ on an open neighborhood of $0$). More generally, for any fixed integer $d\ge 1$, defining $c_{n_0+(m+1)d}=3^d c_{n_0+md}+E_{n_0+md}$ yields a coherent unit $K^*\in\mathbb{Z}_{17}^\times$ whose primitive witnesses $a_n=(c_n-q_n k^*_{\nu_n})/E_n$ ($3\nmid a_n$) concentrate at least $(1-3^{-d})L_n-1$ shifts in $(0,1/(7q_n))$ on the density-$1/d$ progression $n=n_0+md$. Thus no Weyl-criterion / exponential-sum equidistribution argument can succeed at exponential conductors $E_n\ge 16^{L_n}$ from coherence, finite jets, and the normalized difference congruence alone.
+
+### Cantor-set interval avoidance boundary and finite fixtures
+
+For complete omission of a fixed open interval (rather than equidistribution failure), every inductive coherent extension $c_n=3c_{n-1}+t_n E_{n-1}$ ($3\nmid t_n$) supplies $\log_{16}(E_n/E_{n-1})\approx \frac{2}{3}L_n$ hex digits of freedom, leaving an invariant $\frac{1}{3}L_n$-digit deficit against forcing all $L_n$ shifts near a single point (matching the rational-shadow exclusion above). By contrast, avoiding a fixed open interval such as $(15/16,1)$ costs only $L_n\log_{16}(16/15)\approx 0.0233 L_n$ hex digits of entropy. Starting from the actual initialized 3-digit jet $k_3=786\bmod 4913$ ($k_1=4$, $k_2=208$), the explicit coherent steps $a_1=1$, $t_2=1$, $t_3=8$, $t_4=2$ yield primitive phases avoiding $[15/16,1)$ across all permitted shifts at $n=1,2,3,4$ ($L=3,9,27,81$). A rigorous all-scales proof of Cantor-set intersection for the rigid 17-power grids $\{\alpha+t/17^\Delta\}$ is not claimed here: the naive missing-digit $L^1$ Fourier sum fails to vanish uniformly over arbitrary coprime moduli $R\asymp 16^{2m/3}$—specifically, for the base-16-sparse modulus $R=16^s-1$ ($s=\lceil 2m/3\rceil$), the first-period sum $\sum_{1\le k<16^m/R}|\widehat{\mu_m}(k R)|$ (equivalently $\sum_{k\ge 1}$ for the continuous level-$m$ Cantor probability measure) grows linearly in $m$ via $k=d\cdot 16^j$ ($0\le j<m-s$, $1\le d<16$), so proving vanishing for the deterministic sequence $R=17^\Delta$ cannot rely on size and $\gcd(R,16)=1$ alone. Because the all-scales equidistribution obstruction above already refutes the entire exponential-sum covering route from coherence alone, building a 17-power Maynard-type bound solely to upgrade the countermodel from equidistribution failure to strict interval omission is not justified on the critical path to V.
+
+Frozen packet `/tmp/pi-m4-p1-cycle1-20261222/`: `checker.py` SHA-256 `d76b16c2bb742cdfc9fa58077aae2f1692bd426f4c3c2430ec4ec0fe74ffd96d`, `receipt.txt` SHA-256 `9649019c194a63cde17f67c8f42a64a56a0683a79252cc9283dc01ee23def2d9` (exit 0). Verifies actual $k_1=4,k_2=208,k_3=786$, 90 exact cross-scale rational-shadow inequalities (including $1/5,1/3,2/15$, boundary $v_3(s_n)=n$, and moving denominators), 35 exact rational 17-adic decompositions (including $2\mid r$ and $3\mid r$), exact shift counts for $d=1$ ($n=2..5$: $6/9,18/27,54/81,161/243$) and $d=2$ ($n=3,5$: $24/27,215/243$), the coherent avoiding prefix at $n=1..4$, and linear growth of the $R=16^s-1$ Fourier subsum. Finite arithmetic only; no new Lean declaration, no $\pi$-word hit, and V/M4 remain open.
