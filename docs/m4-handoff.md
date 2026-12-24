@@ -2,6 +2,27 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Carbon and Astra transition — 2026-12-24
+
+The [current prompt](proof-attempt-session-prompt.md) supersedes the Sol
+experiment. Carbon supervises. Use [Astra assignments](proof-workflow.md#carbon-and-astra-assignments)
+selectively and an uninvolved Astra reviewer for acceptance. Restore funding
+limits separately by provider and carry the existing cycle count forward.
+This documentation update ran no proof cycle and opened no new allowance.
+At the next authorized strategy checkpoint compare provisional choices with
+actual decisions. Evaluate the added cost and benefit at process review.
+V, its indexing and all theorem contracts remain unchanged.
+
+## Research process transition — 2026-12-24
+
+Use the [operating summary](meta-proof-plan.md#operating-summary) and
+[current priorities](proof-plan.md#current-m4-priorities). At adoption the new
+count starts with zero completed cycles. On resumption check the latest
+[log](research-log.md) for subsequent cycles and pending reviews. The first
+scheduled strategy and process reviews fall at cycles 3 and 9 respectively.
+Earlier entries below are dated evidence. Do not rerun M4-P1 or reset any
+allowance. This process change leaves V open and grants no research budget.
+
 ## M4-P1 status and post-trial restart pointer — 2026-12-23
 
 **M4 and V remain open (0% of a proof of `PiHexadecimalDisjunctivity`).**

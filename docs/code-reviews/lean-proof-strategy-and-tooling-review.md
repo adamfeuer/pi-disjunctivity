@@ -1,19 +1,19 @@
 # Adversarial review of a Lean project's proof strategy and tooling proposals
 
-## Use in this project's Carbon reviews
+## Use in independent reviews
 
 This is required subject-matter background for tooling, workflow, skill,
 proof-strategy, and meta-proof-plan reviews, alongside `AGENTS.md`, the exact review scope, and the
-[Carbon procedure](../gemini-review.md). For a substantive Lean proof component,
+[review procedure](../gemini-review.md). For a substantive Lean proof component,
 also use the [proof guide](lean-adversarial-review-prompt.md). The procedure owns
 execution permissions, capture, recovery, and disposition. Apply the questions
 below to the material decisions in scope, not an unsolicited project-wide audit.
 
-Carbon uses read-only file tools only. Experiments, builds, profiling, and
-temporary examples below are checks to request from the caller or supplied
-evidence to inspect; they are not permission for Carbon to execute commands,
-install tools, write files, or launch other agents. Distinguish caller receipts
-from independent execution and label untested proposals. Repository trust and
+Reviewers may only inspect evidence. Request experiments, builds, profiling
+and temporary examples from the caller. Follow the procedure for read-only
+inspection. Do not install tools, write files or launch other agents.
+Distinguish caller receipts from independent execution and label untested
+proposals. Repository trust and
 dependency rules also constrain suggested experiments. An improvement outside
 the current scope may be recommended for later consideration, not implemented.
 

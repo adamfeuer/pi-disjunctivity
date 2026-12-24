@@ -7,10 +7,11 @@ This is the mathematical roadmap and the owner of exact milestone contracts.
 The [blueprint](proof-blueprint.md) indexes checked declarations, dependencies,
 and unproved hypotheses; dated validation and publication evidence live in the
 [research log](research-log.md) and linked handoffs. Follow the
-[workflow](proof-workflow.md) for execution and the [meta-plan](meta-proof-plan.md)
-for how evidence should change this plan and the proving process.
+[workflow](proof-workflow.md) for execution and the [meta-plan](meta-proof-plan.md#operating-summary)
+for how evidence should change this plan and the proving process. Start with
+[current M4 priorities](#current-m4-priorities) before following dated entries.
 
-Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](session-prompts.md#current-prompt-m4-sol-budget-experiment)
+Next session: <!-- current-prompt --> [Current prompt: M4 with Carbon and Astra](session-prompts.md#current-prompt-m4-with-carbon-and-astra)
 defines the full Step 5 research and acceptance scope, authorized when invoked.
 Saving it starts no research. B1–B3 and the [tooling milestone](b2-improvements-handoff.md)
 are complete; [the B3 handoff](b3-handoff.md) records acceptance/publication.
@@ -78,12 +79,15 @@ In proving, try to keep the proof as simple as possible, proving no unneeded lem
 
 Make sure each functional block of Lean code is thoroughly tested. Use Lean and mathematical best practices to do that.
 
-### Changed-file reviews with Gemini Carbon
+<a id="changed-file-reviews-with-gemini-carbon"></a>
+
+### Independent changed-file reviews
 
 At each milestone, review the complete task-owned diff before its initial
-commit with **Gemini Carbon on High effort** through `agy`. The
-[Gemini review procedure](gemini-review.md) is mandatory, including exact scope,
-read-only tools, result inspection, capture, and bounded recovery. Include
+commit under the [review procedure](gemini-review.md), including exact scope,
+read-only inspection, evidence capture and bounded recovery. For M4 use the
+[independent Astra reviewer](gemini-review.md#current-user-directed-reviewer-replacement).
+Carbon supervises M4. Historical Carbon reviewer instructions remain dormant. Include
 relevant surrounding code and documentation; for documentation-only milestones,
 review changed arguments, plans, and source assessments without inventing proof work.
 Supply the [required adversarial background](gemini-review.md#select-the-adversarial-review-background)
@@ -93,7 +97,7 @@ and open questions with the procedure's per-item dispositions.
 Request intermediate reviews when useful, especially after a substantial proof
 block, a theorem-contract/dependency change, or before building on an uncertain
 argument. Preserve the Viewpoint post-commit necessity review above. Obtain a
-focused Gemini follow-up for substantive fixes or simplifications before
+focused independent follow-up for substantive fixes or simplifications before
 committing them. Evaluate findings independently, record fixes or reasons for
 declining them, and rerun affected checks. No empty follow-up commit is required.
 Record evidence and limitations in the research log or a linked report.
@@ -552,10 +556,40 @@ modular computation, visitation research or final conjecture assembly.
 
 ## 5. Prove the missing universal visitation theorem
 
-**Status: M4 incomplete after bounded research on 2026-11-26.** No unconditional
-visitation argument was found. The [argument assessment](m4-visitation-obstruction.md)
-records exact countermodels and source/recovery gaps; the
+**M4 remains open.** See the exact contract below and the
+[research log](research-log.md) for subsequent investigations. The
+[argument assessment](m4-visitation-obstruction.md) records exact
+countermodels and source/recovery gaps. The
 [handoff](m4-handoff.md) owns validation and review evidence.
+
+### Current M4 priorities
+
+Gemini Carbon owns the route decision. At a missing connection, use the
+[assignment protocol](proof-workflow.md#carbon-and-astra-assignments) when
+another perspective could change the test. For the initialized comparison,
+Carbon can derive what the actual prefix supplies while Astra works backward
+from the permitted-shift hit and margin to a sufficient condition. Compare
+the two statements at the same anchor and scale. Test their proposed join on
+the avoiding comparison before investing in amplification. Reverse roles on
+a later question where useful. A surviving candidate still needs proof and
+a fresh [independent review](#independent-changed-file-reviews).
+
+Use the [operating summary](meta-proof-plan.md#operating-summary) and the invoked
+session's starting question. For the [current prompt](proof-attempt-session-prompt.md),
+the first comparison concerns placement of the initialized prefix at permitted
+shifts. Revisit these priorities at [strategy review](meta-proof-plan.md#strategy-review).
+Earlier dated sequences and proposed next tests below describe their own snapshots.
+
+| Route | Available evidence and missing step | Decision and trigger |
+| --- | --- | --- |
+| Initialized comparison | [Dyadic transfer](../PiDisjunctivity/BBP/DyadicComparison.lean) needs placement with the required interior margin at permitted shifts and arbitrarily large anchors. | Prioritize a property of the actual prefix that distinguishes the [avoiding comparison](m4-fourier-windows.md#both-resources-alone-do-not-supply-selected-target-hits). Preserve every shift and scale constraint. |
+| Forcing alone | [An altered real seed avoids an interval](../PiDisjunctivity/BBP/AlteredSeedCountermodel.lean). | Retire the all-seeds claim. Test a new mechanism only with a relevant distinguishing hypothesis. |
+| Rational entry | [Late visits from a fixed rational entry](../PiDisjunctivity/BBP/RationalEntry.lean) are equivalent to V. | Keep the interface. Invest further when a proposed construction gives independent information about such an entry. |
+| Stoneham and simplified BBP models | [Standalone results](m4-toys-a1-b1-b2.md) leave the [transfer obstruction](m4-line1-two-tier-t-wall.md) open. | Freeze incremental two-sided normality extensions on the π track. Revisit a solved toy to remove a named dependency, for example by seeking one-sided hits without full equidistribution. Require an explicit transfer test. |
+
+A toy result, a numerical distinction or an equivalent condition leaves V open.
+Use [path finding](meta-proof-plan.md#5-finding-a-path-through-intermediate-objects)
+to investigate a missing step or join partial routes within the authorized scope.
 
 <a id="m4-research-sequence--2026-11-26"></a>
 
@@ -1646,3 +1680,94 @@ the existing actual denominator rate. This excludes small-head shortcuts at
 o(L) successful anchors, not arbitrary early visits or V. It does not constrain
 an auxiliary incoming prefix cutoff separately from its later anchor. No
 actual hit, covering gain or V/M4 acceptance follows.
+
+---
+
+## 2026-12-24 Run Update — Learnings, Kernel-Checked Frontier, and Sharp Obstruction Map
+
+Subsequent bounded research cycles (Cycles 3–9, Wave-2 Priority 3, and the
+2026-12-23/24 Wave-3/Wave-4 sprints) left **Step 5 (`V`) and
+`PiHexadecimalDisjunctivity` open**, while substantially advancing both our kernel-checked positive theory
+(now **57 Lean 4 modules, 29,458 LOC, 295 guarded `#print axioms` checks**, zero
+`sorry`, zero custom axioms) and our exact understanding of why $\pi$ and $\log 2$
+resist every currently tested mechanism.
+
+### 1. New Mathematical Results Established
+
+1. **Sharp Stoneham Dichotomy (kernel-checked in `WeightedStonehamDichotomy.lean`, 2,382 LOC; [m4-sprint-stoneham-ff-mahler.md](m4-sprint-stoneham-ff-mahler.md)):**
+   Open Benchmark #1 (arbitrary positive weighted dependent composite-$g$ Stoneham
+   sums) is **false**: an explicit 4-term positive integer combination at
+   $b = 2, g = 247 = 13 \cdot 19$ suffers simultaneous $(2, 3)$-Teichmüller
+   resonance, collapsing every 6-term BBP block to an exact integer ($\ge 99.60\%$
+   zero bits, `not_isNormalInBase_counterexample247`). Conversely, positive
+   weighted sums with `PairwiseMultIndep` or dependent **prime-power** bases
+   $c_r = p_r^{a_r}$ (uniform for odd $p$ and $p = 2$) are unconditionally normal
+   and disjunctive—proving `PairwiseMultIndep` is a real structural boundary
+   between single-prime and multi-prime denominators.
+2. **Three-Step Push Across the Smooth-to-Squarefree BBP Frontier:**
+   - **Infinite-prime growing-$S(N)$ smooth BBP (kernel-checked in `GrowingSmoothBBPNormal.lean`, 1,356 LOC, and `ExplicitGrowingSmoothBBP.lean`, 1,517 LOC):**
+     Unconditional base-$b$ normality and disjunctivity for an infinite-prime BBP
+     series with the **100% computable** threshold
+     $y(m) = \max(\mathrm{minFac}(b+1), \lfloor \log_2\log_2\log_2 m \rfloor)$,
+     with every coprime prime dividing infinitely many active terms.
+   - **Crossing the $e_p = 1$ squarefree-prime cliff (Toy A1 — kernel-checked in `TwoTierSquarefreeBBPNormal.lean`, 1,541 LOC + 733 LOC additive in `SimultaneousLTE` / `MultiPrimeExpSum`; [m4-toys-a1-b1-b2.md](m4-toys-a1-b1-b2.md)):**
+     Unconditional base-$b$ normality and disjunctivity when adding infinitely
+     many **squarefree ($e_p = 1$) rough primes** (even all consecutive primes)
+     onto $\theta_{\mathrm{smooth}}$ or $\theta_{\mathrm{grow}}$ whenever
+     $n_j \ge Q_j^{3+\varepsilon}$ (universal $s$-independent exponent via
+     AP-splitting mod $T_j = \operatorname{ord}_{Q_j}(b)$ + adaptive Weyl degree
+     $d$; sub-polynomial $Q_j^{o(1)}$ for consecutive primes via Carmichael's
+     $\lambda(Q_j)$, turning small $\lambda(Q_j)$ from a Korobov/BGK fatal
+     obstruction into an asset).
+   - **Crossing *both* $T \asymp L$ and $M_{\mathrm{sm}} \gg L$ elementarily (paper-proved, [m4-line1-two-tier-t-wall.md](m4-line1-two-tier-t-wall.md)):**
+     LTE-Polynomialization + Weyl Degree-Reduction + Twisted Korobov (Theorem 1.6)
+     gives a 100% elementary power saving for all $L \ge M_{\mathrm{sm}}^\delta$
+     and squarefree primes $p \le L^{2-2\varepsilon}$ with $\operatorname{ord}_p(b) \ge L$
+     (allowing primes $p_j > n_j$ at entry), and $w$-averaged Weyl tightens Toy
+     A1's universal exponent to **$5/2 + \varepsilon$** ($2 + \varepsilon$ for $s = 1$).
+3. **Self-Contained Transcendence of Carlitz $\theta_{\mathrm{deg},\mathbb{F}_q}$ (paper-proved, [m4-line2-toy-a2-carlitz.md](m4-line2-toy-a2-carlitz.md)):**
+   Complete transcendence proof over $\mathbb{F}_q(T)$ for all prime powers $q$
+   (zero ABP black boxes, ~450–550 LOC Lean-ready $\implies$ non-$q$-automaticity
+   via Christol's Theorem), exact $\mu(\theta_{\mathrm{deg},\mathbb{F}_q}) = q$
+   ($q \ge 3$) and $2 \le \mu \le 3$ ($q = 2$), unconditional exclusion of all
+   eventually characteristic Sturmian words, and odd-$q$ parity degeneracy
+   ($\theta_{\mathrm{deg},\mathbb{F}_q} \in \mathbb{F}_q[[T^{-2}]]$).
+4. **Top-Octave Gauss-Sum Murmuration (empirical + analytic, [m4-cross-field-discovery-results.md](m4-cross-field-discovery-results.md)):**
+   Genuine $+16\sigma$–$20\sigma$ quadratic/quartic Gauss-sum phase bias in
+   top-octave BBP Sylow orbits, confirmed out-of-sample on $\log 2$'s
+   $p \equiv 7 \bmod 8$ $\sin$-bias ($+9.7\sigma$) and $F(n)$'s
+   $\left(\frac{30}{p}\right)$-twisted bias ($+10.6\sigma$).
+
+### 2. Sharpened Obstruction Map for `V`, $\log 2$, and Non-Automaticity
+
+- **2026 headline theorems as black-box axioms fail universally ([m4-2026-playbook-audit.md](m4-2026-playbook-audit.md), [m4-cross-field-discovery-results.md](m4-cross-field-discovery-results.md)):**
+  Schanuel ($\mathbb{C}, \mathbb{C}_2$), Grothendieck/André Period Conjectures,
+  effective $abc$ (automatically vacuous via unconditional near-squarefreeness
+  $\log\operatorname{rad}(v_{n+1}) / \log v_{n+1} = 1 - O(n^{-1/2}) \to 1$),
+  Vojta's Conjecture, ERH/GRH, CS/MPS rank, Mellin poles, Bourgain sum-product,
+  and Berkovich/solenoid dynamics yield zero conditional bridges to $\pi$,
+  $\log 2$, or non-automaticity.
+- **Carries are not the root obstruction ([m4-sprint-stoneham-ff-mahler.md](m4-sprint-stoneham-ff-mahler.md)):**
+  Carry-free $\mathbb{F}_2((T^{-1}))$ Countermodel **2E** reproduces exact
+  $\rho_{\mathrm{BBP}} = 1$ avoidance (4097/4097 zeros) while beating
+  $\theta_{\log,\mathbb{F}_2}$'s denominator degree.
+- **"All-or-Nothing" Sylow Cliff & Double-Squeeze Wall ([m4-cross-field-discovery-results.md](m4-cross-field-discovery-results.md), [m4-line1-two-tier-t-wall.md](m4-line1-two-tier-t-wall.md)):**
+  Omitting just **3–6 wrapping top-octave primes** erases $100\%$ of $4C(n)$ and
+  $F(n)$ avoidance coherence, so no truncated Sylow argument can separate $\pi$
+  from $4C(n)$. Moving from $O(1)$ large primes to $\log 2$ hits a simultaneous
+  double squeeze $L \le N \ll T_N = \operatorname{ord}_{Q_N}(2) \le \lambda(Q_N) = Q_N^{o(1)} \ll Q_N^\varepsilon$
+  (too short for AP-splitting and too small an order for Korobov/BGK at once).
+- **Sharpest 1-parameter non-automaticity wall ([m4-toys-a1-b1-b2.md](m4-toys-a1-b1-b2.md), [m4-line3-kempner-wall.md](m4-line3-kempner-wall.md)):**
+  The hybrid $\exp$–Mahler Kempner problem collapses to **$\kappa - \log 2 \notin \mathbb{Z}[1/2]$**,
+  where all Padé/Rukhadze/Marcovecchio integral linear forms are universally
+  sealed against $\kappa$'s $\mu = 2$ (whereas $\kappa - e \notin \mathbb{Q}$ is
+  a 1-line theorem from Shallit vs. Hurwitz).
+
+### 3. Strategic & Process Direction Going Forward
+
+- **Separate Track P (Paper/Standalone Lean) from Track $\pi$ (Breakthrough Discovery):**
+  Freeze incremental two-sided normality extensions on the `Stoneham/` hill
+  unless a theorem breaks a qualitatively new barrier (such as **one-sided
+  disjunctivity strictly past normality** via Beurling–Selberg minorants).
+- The [current meta-plan](meta-proof-plan.md#operating-summary) governs
+  discovery and repair. The [briefs from this period](meta/README.md) are archival.

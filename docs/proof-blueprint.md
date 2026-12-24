@@ -140,10 +140,10 @@ B1, B2, B3, B4, and P3 are checked. [The B3 handoff](b3-handoff.md)
 records acceptance and publication. V, Hπ, T, and π disjunctivity remain open.
 B4 retains its general vanishing-error and arbitrarily-late-visit premises;
 B3 supplies only the former for the BBP tail. P3 retains open-interval visits.
-Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](session-prompts.md#current-prompt-m4-sol-budget-experiment)
-remains the research entry point. Its 2026-11-26 invocation ended with M4
-incomplete; [the handoff](m4-handoff.md) and argument assessment record the
-tested routes. Their historical stopping proposals are superseded by the current
+Next session: <!-- current-prompt --> [Current prompt: M4 with Carbon and Astra](session-prompts.md#current-prompt-m4-with-carbon-and-astra)
+is the research entry point. The earlier 2026-11-26 attempt left M4
+incomplete. See [the handoff](m4-handoff.md) and [argument assessment](m4-visitation-obstruction.md)
+for tested routes. Their historical stopping proposals are superseded by the current
 [persistence protocol](meta-proof-plan.md#persistence-and-stopping-conditions);
 discovery does not require a new estimate before resuming. A checked countermodel of a
 different recurrence rejects a generic implication, not V. The tooling

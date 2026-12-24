@@ -91,21 +91,39 @@ uncertainty. Prefer a more expensive test when its substantially greater expecte
 learning or proof impact justifies the cost within the authorized budget. Do not
 select a cheap test with negligible gain merely because it costs less.
 
-### M4 process experiment
+### Discovery and strategy reviews
 
-On the next authorized M4 continuation, apply the provisional
-[M4-P1 process trial](docs/proof-workflow.md#m4-process-experiment-m4-p1).
-Use its early separating tests and compact existing-log receipts, then evaluate
-at its bounded endpoint. This is durable project guidance, not renewed research
-or budget authorization; all mathematical acceptance and persistence rules remain.
+Start authorized cycles with the [operating summary](docs/meta-proof-plan.md#operating-summary).
+Use [path finding](docs/meta-proof-plan.md#5-finding-a-path-through-intermediate-objects)
+to connect known facts to sufficient conditions. Retire refuted claims immediately
+and test substantive repairs as new candidates. Record the next decision and
+[review cadence](docs/meta-proof-plan.md#9-periodic-evaluation-and-strategy-revision)
+in the [cycle receipt](docs/proof-workflow.md#cycle-procedure-and-compact-receipt).
+The briefs under `docs/meta/` are archival. No process rule grants scope,
+delegation, budget or permission to run a saved prompt.
+
+### Carbon supervision and Astra assistance
+
+For the [current M4 prompt](docs/proof-attempt-session-prompt.md), Google Gemini
+Carbon supervises and owns scope enforcement, integration, validation and
+publication. Use ChatGPT Astra selectively for [bounded assignments](docs/proof-workflow.md#carbon-and-astra-assignments).
+Keep one active helper or reviewer at most. A helper returns evidence and
+stops at its assigned bound. It cannot change the plan, launch other agents
+or publish. Use a fresh, uninvolved reviewer at each acceptance gate.
+Respect the invoked task and its authorization even after a context change.
 
 ### Supervisor usage monitoring
 
-For a budgeted Codex proof session, use the project-local [ai-usage skill](.agents/skills/ai-usage/SKILL.md)
-before starting work, before delegation, and at checkpoints. The active
-session prompt or user instructions own the budget. Preserve the baseline and
-unused budget in the existing handoff across fresh chats. An unavailable or
-exhausted budget calls for a checkpoint with the next test recorded.
+For budgeted OpenAI proof work, including Astra helpers and reviewers,
+the supervisor obtains a fresh reading via the [ai-usage skill](.agents/skills/ai-usage/SKILL.md)
+before starting work, before delegation and at checkpoints. Use the authorized
+Codex side for readings if needed. Keep meter access outside read-only review.
+Record account, model, time, reset, allowance and credit balance. Charge
+unattributable account-wide drops conservatively. Track Carbon separately
+under its own limits. Preserve each baseline and unused budget in the
+handoff across sessions. If a required budget is unavailable or exhausted,
+checkpoint affected work with the next test recorded. The active user limits
+and invoked prompt govern spending.
 
 ### Persistence within an authorized milestone
 
@@ -160,35 +178,29 @@ Use the [document responsibilities and project memory rules](docs/proof-workflow
 and [handoff template](docs/handoff-template.md). Verify volatile state from the
 checkout; memory is not a second status store.
 
-## Gemini Carbon code reviews with `agy`
+<a id="gemini-carbon-code-reviews-with-agy"></a>
 
-**Current user override (2026-11-26): do not use Carbon for reviews.** Use a
-separate Codex subagent under the
-[replacement-review procedure](docs/gemini-review.md#current-user-directed-reviewer-replacement)
-for ongoing M4 work, including the persistence correction. Preserve exact scope,
-applicable adversarial guides, read-only review, evidence limits and D/I/Q
-dispositions. Carbon-specific commands below remain dormant unless the user
-reauthorizes Carbon; this changes the reviewer, not the required review gates.
+## Independent acceptance review
 
-The full [Gemini review procedure](docs/gemini-review.md) is **mandatory** for
-milestone and intermediate reviews required by
-[the proof plan](docs/proof-plan.md#changed-file-reviews-with-gemini-carbon).
-It preserves Carbon High, exact task-owned diff scope, read-only reviewer file
-tools, capture/result inspection, the literal approved command prefix, and
-bounded recovery. It supplements kernel checks and mathematical statement review.
-Supply the subject-specific adversarial guide required by that procedure:
-the Lean proof guide for proof milestones, the strategy/tooling guide for
-tooling, proof-strategy, and meta-plan reviews, and both for substantive mixed work. Require
-separate defects, nonblocking improvements, and open questions; preserve each
-recommendation's disposition and summarize the whole review cycle.
+For M4 use a fresh ChatGPT Astra reviewer in a separate Codex context under
+the [review procedure](docs/gemini-review.md#current-user-directed-reviewer-replacement).
+Carbon supervises. The prohibition on Carbon as acceptance reviewer remains
+in force. Never launch the dormant `agy` review commands. A discovery helper
+or strategy adviser cannot review its own contribution.
+
+The [proof plan](docs/proof-plan.md#independent-changed-file-reviews) sets the
+milestone and intermediate gates. Preserve exact diff scope, read-only review,
+the required [adversarial guides](docs/gemini-review.md#select-the-adversarial-review-background),
+complete evidence, bounded recovery and disposition of every defect, improvement
+and question. Use both guides for mixed work or mathematical arguments.
+Review supplements kernel and statement checks. Missing review blocks acceptance.
 
 ### Progress, timeouts, and bounded retries
 
-Follow the mandatory [progress and bounded recovery procedure](docs/gemini-review.md#progress-timeouts-and-bounded-retries).
+Follow the [progress and bounded recovery procedure](docs/gemini-review.md#progress-timeouts-and-bounded-retries).
 This heading is retained for historical incoming links.
 
 ### Persistent approval for unattended review runs
 
-Follow the mandatory [literal-prefix and host-approval procedure](docs/gemini-review.md#persistent-approval-for-unattended-review-runs).
-This heading is retained for historical incoming links. This guidance grants
-no permissions and does not authorize changing host or reviewer permissions.
+The [literal-prefix and host-approval procedure](docs/gemini-review.md#persistent-approval-for-unattended-review-runs)
+remains dormant for historical reference. It grants no permissions.

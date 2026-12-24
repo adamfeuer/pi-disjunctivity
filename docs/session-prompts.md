@@ -6,15 +6,96 @@ even where an archived prompt contains imperative instructions or a different
 policy. A completed milestone must not be repeated or automatically extended.
 Saving this prompt does not begin the milestone; invoking it does.
 
-On the next authorized M4 continuation, apply the provisional
-[M4-P1 process trial](proof-workflow.md#m4-process-experiment-m4-p1) for its
-bounded observation window. Store cycle evidence in the existing research log
-and evaluate usefulness before permanent adoption. Select tests by expected
-usefulness and total cost together; a materially more effective affordable test
-may justify greater expense. This instruction does not
-invoke research, renew a budget or change the milestone acceptance contract.
+## Current prompt: M4 with Carbon and Astra
 
-## Current prompt: M4 Sol budget experiment
+When invoked, Google Gemini Carbon supervises M4. ChatGPT Astra is the
+independent helper and a fresh Astra context handles required acceptance
+review. Follow [AGENTS.md](../AGENTS.md). Saving this prompt starts no
+research, renews no allowance and launches no models.
+
+### Start or resume
+
+Inspect the checkout, [handoff](m4-handoff.md) and [log](research-log.md).
+Recover the last completed cycle, unfinished work, pending reviews and
+original budget baselines before assigning work. Verify the active user limits
+and reserve time and allowance for verification, review and integration.
+Read the [operating summary](meta-proof-plan.md#operating-summary) and
+[current priorities](proof-plan.md#current-m4-priorities).
+
+### Mathematical question
+
+Inspect the branch, HEAD, index, and working tree. Preserve unrelated work.
+Read [the M4 handoff](m4-handoff.md), the latest relevant entries in the
+[research log](research-log.md), and [the V contract](proof-plan.md#5-prove-the-missing-universal-visitation-theorem).
+The goal remains arbitrarily late visits of the fixed initialized BBP
+recurrence to every open interval in `[0,1]`, using recurrence index `n+1`
+for orbit index `n`.
+
+Start with the [checked dyadic transfer](../PiDisjunctivity/BBP/DyadicComparison.lean)
+and the [avoiding comparison model](m4-fourier-windows.md#both-resources-alone-do-not-supply-selected-target-hits).
+Ask which exact property of the initialized rational prefix could distinguish
+its positions at the permitted shifts from those of that model. Retain the
+shift constraints, the interior margin, and the requirement of arbitrarily
+large anchors if proposing a route to V. Complete-period coverage alone
+does not give a visit at a permitted shift. Return a precise candidate lemma
+with its hypotheses, a counterexample, or the first unsupported implication.
+Use exact local computations to screen candidates. Finite results do not
+discharge the universal claim.
+
+### Supervision and collaboration
+
+- Carbon chooses the bounded question, compares expected usefulness, total cost
+  and uncertainty, then records its provisional choice in the [cycle receipt](proof-workflow.md#cycle-procedure-and-compact-receipt).
+  Keep that choice out of independent exploration packets. Carbon verifies
+  returns, owns production edits, resolves priorities and updates the plan.
+- Use the [assignment protocol](proof-workflow.md#carbon-and-astra-assignments)
+  selectively. Use one supervisor and at most one active helper or reviewer
+  at a time. Start fresh for changed questions. Rotate invention and criticism,
+  restore the full failure history before integration and test disagreements.
+- Follow the existing [review count](meta-proof-plan.md#9-periodic-evaluation-and-strategy-revision).
+  Seek an independent Astra strategy assessment every third cycle and a process
+  assessment every ninth, combining them when due. If optional consultation is
+  unavailable or unaffordable, record why and perform the assessment locally.
+  Consultations never replace mandatory review.
+
+### Budget and checkpoints
+
+- Apply the user's budgets separately to each provider. Changing supervisors
+  grants no new spend. For the existing weekly OpenAI allowance experiment,
+  wait for the user-redeemed or scheduled refill to appear in the tracker
+  before the first block. If resuming, preserve the original account, window,
+  verified baseline and unused balance. Retain ceilings of **5 percentage points** for
+  the first block and **60 percentage points** for the entire M4 trial window,
+  including helpers and required reviews.
+  Do not restart a closed block or assume those ceilings grant fresh capacity.
+  A new window requires an applicable user budget. Respect tighter limits.
+- For budgeted OpenAI work use the [usage procedure](../AGENTS.md#supervisor-usage-monitoring)
+  before starting, before delegation, after the first narrow task and at
+  checkpoints. Record Carbon usage separately under its applicable limits.
+  Never infer one provider's balance from the other. Keep the 20–30 minute
+  reassessment for extended Astra investigations within the assigned bound.
+- Reserve capacity for in-flight calls and required review. Plan for zero
+  spending-credit use. Pause work subject to an exhausted or unverifiable
+  budget, falling credit balance or changed reset window. Record the cause,
+  separate the periods and save the next test. Do not redeem resets, buy
+  credits or change plans. Restore remaining limits across chats.
+
+### Verification and stopping point
+
+Use the [proof workflow](proof-workflow.md), including early countermodel
+checks, Lean verification, audits and [publication](proof-workflow.md#regular-remote-publication).
+Use the [independent review procedure](gemini-review.md#current-user-directed-reviewer-replacement)
+at intermediate and milestone gates. Follow [persistence](meta-proof-plan.md#persistence-and-stopping-conditions)
+through bounded questions within scope. At a real interruption, save the exact
+gap, failed approaches, next test, outstanding assignments and measured usage
+in the handoff. Leave M4 incomplete until the full unconditional V contract
+passes its checks. M5 is outside this prompt.
+
+## Old prompts - do not use
+
+<a id="current-prompt-m4-sol-budget-experiment"></a>
+
+### Archived prompt: M4 Sol budget experiment
 
 When invoked, run a budgeted M4 research experiment on the current plan.
 Select GPT-6.2 Sol at Standard speed and Medium reasoning for the first block.
@@ -24,6 +105,16 @@ remaining allowance, credit balance, and time in the existing M4 handoff.
 Start after the user-redeemed or scheduled refill appears in the tracker, or
 resume from the saved baseline if the experiment is already underway. Saving
 this prompt does not invoke it.
+
+### Research procedure
+
+Follow the [operating summary](meta-proof-plan.md#operating-summary) and
+[current route decisions](proof-plan.md#current-m4-priorities). Resume the
+[cycle receipt](proof-workflow.md#cycle-procedure-and-compact-receipt) and
+[review count](meta-proof-plan.md#9-periodic-evaluation-and-strategy-revision)
+from the log. For a missing connection, [work from both ends](meta-proof-plan.md#how-to-choose-the-next-object).
+Run discovery roles sequentially within the worker and budget limits below.
+Preserve the separate acceptance review. The original M4-P1 trial is complete.
 
 ### Mathematical question
 
@@ -84,7 +175,6 @@ test and report the measured usage and outcome. Leave V and M4 incomplete
 unless the full unconditional contract passes its checks. M5 is outside this
 experiment.
 
-## Old prompts - do not use
 
 <a id="current-prompt-m4-universal-visitation"></a>
 

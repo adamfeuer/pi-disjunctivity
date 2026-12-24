@@ -13,6 +13,18 @@ handoff describes its checkout at that time, not a future authorization.
 - Local commit IDs (or a command to identify the handoff's own commit), and
   publication state: local only, pushed, or verified PR URL as applicable.
 
+## Cross-model work when applicable
+
+- Link the [cycle receipt](proof-workflow.md#cycle-procedure-and-compact-receipt).
+  Record actual supervisor, helper and reviewer identities and roles. Identify
+  any exposure to earlier conclusions and who is eligible for independent review.
+- For each pending assignment give its handle, owner, question, bound, status
+  and evidence location. Check live state before resuming or reassigning.
+  Record disagreement, decisive test, integration decision and unresolved risks.
+- Preserve each provider's original baseline, window, verified remaining limits
+  and outstanding commitments. Report unknown usage and integration overhead.
+  State what the extra perspective changed and what remained duplicative.
+
 ## Contracts and indexing
 
 - Exact checked theorem types, hypotheses, dependencies, and root visibility.
@@ -54,6 +66,10 @@ handoff describes its checkout at that time, not a future authorization.
   Use the [meta-plan](meta-proof-plan.md#review-the-plan-at-each-bounded-endpoint)
   to evaluate the evidence. Continue tests within the invoked milestone without
   renewed permission; a proposal outside that scope is not authorization.
+- For research, link the latest [cycle receipt](proof-workflow.md#cycle-procedure-and-compact-receipt).
+  Give the last completed cycle number, any unfinished question or review,
+  and the next [strategy and process checkpoints](meta-proof-plan.md#9-periodic-evaluation-and-strategy-revision).
+  Link partial paths by what they supply, what they lack and what would reopen them.
 - Link [the current session entry point](proof-attempt-session-prompt.md),
   [proof plan](proof-plan.md), [blueprint](proof-blueprint.md), and supporting
   evidence. Verify checkout state before resuming; do not copy a mutable next

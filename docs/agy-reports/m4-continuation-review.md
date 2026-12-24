@@ -9986,3 +9986,140 @@ defects.**
   Markdown files including `docs/standalone-paper-draft.md`), `unittest`
   (`38/38`), and `git diff --check` all exited `0` with **0 errors and 0
   warnings**. `PiDisjunctivity/Conjectures.lean` remains completely untouched.
+
+## Research process adoption
+
+2026-12-24 · Documentation-only update to M4 strategy and execution, including
+the distinction between discovery history and proposed method. No proof change,
+research authorization or effectiveness claim.
+
+**Scope and procedure.** Codex subagent `/root/strategy_review` under the
+[replacement procedure](../gemini-review.md#current-user-directed-reviewer-replacement).
+Baseline `5a2354ddd32ac4e65494eeeb59fba8ea53cd2ae9` on `feature/attempt-10`.
+Both guides at that revision, [strategy](../code-reviews/lean-proof-strategy-and-tooling-review.md)
+and [Lean](../code-reviews/lean-adversarial-review-prompt.md). The prepared
+index patch covers `AGENTS.md`, `README.md` and these paths under `docs/`
+for both passes. Subsequent review and publication receipts are caller records.
+
+```text
+agy-reports/m4-continuation-review.md
+handoff-template.md
+m4-cross-field-discovery-program.md
+m4-handoff.md
+meta-proof-plan.md
+meta/Frontier-Meta-Proving.md
+meta/README.md
+meta/meta-proving-strategy-briefing.md
+proof-attempt-session-prompt.md
+proof-plan.md
+proof-workflow.md
+research-log.md
+session-prompts.md
+tools/Proof-Ledger.md
+```
+
+**Initial review completed.** Full response follows.
+
+> **Verdict.** The 16-file patch implements a coherent research process. Its archive, review cadence, and handoffs preserve authorization and acceptance boundaries. V still requires arbitrarily late visits of the zero-initialized recurrence at index `n+1` for every admissible real interval. No proof advance is claimed.
+>
+> **Defects.** None found.
+>
+> **Nonblocking improvements.**
+>
+> - **I1.** `docs/meta-proof-plan.md:186–197` moves from rational entries to permitted shifts without identifying the change of route. Label the latter as a separate dyadic test and link `dyadic_frozen_prefix_hit_transfer`. Its one-hit premise has a restricted shift and margin, whereas the rational-entry equivalence quantifies over all thresholds. This would make the worked example easier to reuse correctly.
+> - **I2.** `docs/proof-workflow.md:104` records a repair and its result. Add the provisional decision before repair to that same line. This would support the comparison required by `docs/meta-proof-plan.md:345–348` without relying on retrospective reconstruction.
+>
+> **Open questions.** None blocking. Process effectiveness is explicitly unmeasured and scheduled for evaluation.
+>
+> **Coverage.** Read the complete supplied diff and inventory at `5a2354d`, verified patch SHA-256 `dec36a5f825d801fc789641e6141dfab46c05fc8d888b68341069e4e0ecfcbf1`, and read `AGENTS.md`, `docs/gemini-review.md` and both `docs/code-reviews/lean-*.md` guides in full. Inspected the current prompt, contract, relevant Lean source statements and audit locations. The 116-file documentation check, 38 tests and whitespace checks are caller receipts. No independent builds, probes or external source checks.
+
+**Dispositions.** Implemented I1 in the [worked decision](../meta-proof-plan.md#worked-decision-for-π)
+with the exact dyadic shift and margin, separating the seed and entry results.
+Implemented I2 in the [receipt](../proof-workflow.md#cycle-procedure-and-compact-receipt)
+so the initial decision is recorded before the change.
+
+**Focused recheck completed.** Full response from the same reviewer follows.
+
+> **Verdict.** I1 and I2 are resolved. The dyadic example preserves the permitted shift, one-sided margin, recurrence offset, and need for arbitrarily large anchors. The paper comparison defeats the proposed inference while V remains open. The receipt now captures the decision before repair or synthesis. The review record accurately preserves both findings and dispositions.
+>
+> **Defects.** None.
+>
+> **Nonblocking improvements.** None remaining.
+>
+> **Open questions.** None for acceptance. Process effectiveness remains unmeasured.
+>
+> **Coverage.** Verified patch `19ca2ef0fe1d9ebea65b14a8a49d653252a46dcb2c2a13a60ff017290f8fee79` against the initial 16-file review at `5a2354d`. Applied the same four fully read guides and inspected the complete delta, dyadic declarations, comparison argument and receipt. Documentation, unit and whitespace checks are caller receipts. No independent builds, probes or external checks.
+
+**Cycle summary.** No defects, two improvements implemented and rechecked,
+no open acceptance questions. Two complete responses, elapsed time unmeasured.
+The caller checked [Alpöge's account](https://alpo.ge/remark.pdf) and
+[Rubinstein's outline](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf)
+for the historical example. No independent reconstruction of that proof.
+
+## Carbon supervision and Astra collaboration
+
+2026-12-24 · Documentation and process change only. The current Codex
+session implements the instructions for later Carbon-supervised research.
+
+**Independent reviewer.** `/root/cross_model_review`, `gpt-6.3-astra`, fresh
+context without author conversation. Baseline
+`4ab8f5215f0607b6a07f3f57cb7fd1c741545647` on `feature/attempt-10`.
+Initial guides at baseline. The initial scoped index patch comprised
+`AGENTS.md`, `GEMINI.md`, `README.md` and the following files under `docs/`.
+
+```text
+agy-reports/m4-continuation-review.md
+gemini-review.md
+handoff-template.md
+m4-handoff.md
+meta-proof-plan.md
+process-tools.md
+proof-attempt-session-prompt.md
+proof-blueprint.md
+proof-plan.md
+proof-workflow.md
+research-log.md
+session-prompts.md
+```
+
+**Initial review completed.** Full response follows.
+
+> **Verdict** — Accept the documentation change. The 15-file patch at `4ab8f521` separates Carbon’s supervision from optional Astra advice and mandatory independent Astra review. An unavailable adviser permits a local assessment. An unavailable reviewer blocks acceptance and publication. The V contract and its open status are unchanged. The proposed first-nine-cycle evaluation can inform whether consultations justify their cost. No effectiveness gain has been demonstrated.
+>
+> **Defects** — None.
+>
+> **Nonblocking improvements**
+>
+> - **I1** — `docs/session-prompts.md:63–74` preserves a “refill condition” whose definition appears only in the archived prompt at lines 103–104. For a self-contained restart, spell out that the tracker must show the applicable user-redeemed or scheduled refill before a first block, and an ongoing block uses its original verified baseline. Keep the new-window authorization requirement. This small current-scope clarification would reduce reliance on archived instructions. The existing closed-block and new-window rules already preclude fresh spending from the historical trial. Suggested wording is untested.
+>
+> **Open questions or missing evidence** — None affecting documentation acceptance.
+>
+> **Coverage and limits** — I read `AGENTS.md`, `docs/gemini-review.md`, both full guides `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` and `docs/code-reviews/lean-adversarial-review-prompt.md`, the inventory and complete patch, and relevant plan, workflow, usage and handoff context. I independently checked the supplied patch SHA-256 `e9fc64954e01f39285553dd7c3b1a79d55886f6de764c57a4acacb45ea9cfdfb`. The caller reported successful documentation checks across 117 tracked Markdown files, 38 passing tests and both Git whitespace checks. I did not rerun them, access meters, exercise model routing, run Lean or conduct research. No Lean changes were present.
+
+**Disposition.** I1 implemented in the active prompt. It now states how to
+check the first refill and resume against the verified baseline. The recheck
+also covers the two guide introductions updated to use the current reviewer
+role. These bring the scope to 17 files. Subsequent evidence and publication
+receipts are caller records.
+
+**Focused recheck completed.** Same reviewer. Updated guides by SHA-256
+under `docs/code-reviews/` were `lean-adversarial-review-prompt.md`
+(`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`)
+and `lean-proof-strategy-and-tooling-review.md`
+(`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+Full response follows.
+
+> **Verdict** — Accept the revised 17-file documentation patch at `4ab8f521`. Both guides now defer to the independent review procedure for read-only permissions. The recorded initial response and disposition match the review.
+>
+> **Defects** — None.
+>
+> **Nonblocking improvements** — I1 resolved in `docs/session-prompts.md:63–71`. The active prompt states the first-block refill condition and preserves the original verified baseline on resumption, with no automatic renewal. No new improvements.
+>
+> **Open questions or missing evidence** — None affecting documentation acceptance.
+>
+> **Coverage and limits** — I compared the complete delta against the initial packet, verified SHA-256 `fec8da935968539a584889c3208511f6c58095044290a25de41736948ae159ab`, and read both revised guides in full under `AGENTS.md` and `docs/gemini-review.md`. The caller reported successful checks of 117 Markdown files, 38 tests, whitespace, prompt archive and links, active question, V statement, trust and persistence. I did not rerun checks, exercise model routing or metering, or verify model identity independently. No Lean changes or research results were under review.
+
+**Cycle summary.** Two complete responses. No defects, one improvement
+implemented and rechecked, no open questions affecting acceptance. Elapsed
+times unmeasured. The model designation records the caller's explicit selection.
+No Carbon invocation or end-to-end cross-provider trial took place.

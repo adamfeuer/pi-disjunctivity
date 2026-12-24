@@ -1,18 +1,18 @@
 # Adversarial Lean proof review
 
-## Use in this project's Carbon reviews
+## Use in independent reviews
 
 This is required subject-matter background for Lean proof milestone reviews,
 alongside `AGENTS.md`, the exact review scope, and the
-[Carbon procedure](../gemini-review.md). For a substantive tooling or meta-plan
+[review procedure](../gemini-review.md). For a substantive tooling or meta-plan
 component, also use the [strategy/tooling guide](lean-proof-strategy-and-tooling-review.md).
 The procedure owns execution permissions, capture, recovery, and disposition;
 this guide informs mathematical scrutiny without expanding the authorized scope.
 
-Carbon uses read-only file tools only. References below to builds, `#print`,
+Reviewers may only inspect evidence. References below to builds, `#print`,
 axiom audits, or temporary examples mean inspecting caller-supplied evidence
-or requesting a precise check from the caller, not running commands or writing
-files. Label unrun examples/repairs and unavailable evidence. Independent
+or requesting a precise check from the caller. Follow the procedure for
+read-only inspection. Label unrun examples/repairs and unavailable evidence. Independent
 assessment does not imply independent execution of the checks. Do not use
 placeholders or other proof bypasses, even in proposed scratch experiments.
 

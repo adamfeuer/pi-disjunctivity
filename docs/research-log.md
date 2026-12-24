@@ -9407,3 +9407,120 @@ Evaluates the completed 3-cycle [M4-P1 trial](proof-workflow.md#m4-process-exper
      - `TwoAdicSmoothCountermodel.lean` (1,883 LOC — **Cycle 8 Thm 1.1**): arbitrary $r \ge 0, K \ge 1$ recursive Mahler-series countermodel with Schikhof $C^r(\mathbb{Z}_2)$ decay, exact $2$-adic isometry (`padicNorm 2`) for both $B$ and $g$, odd $3$-power polynomial denominators $O(n^{r+K+3})$, strict $K$-monotonicity, exact BBP decay, `¬ IsDisjunctive 16`, and permanent avoidance in $[\frac{112}{585}, \frac{4}{15})$.
   3. **Standalone Paper Manuscript ([standalone-paper-draft.md](standalone-paper-draft.md)):** Complete 8-section publication draft (~9,700 words, 50 references, Table 1 mapping all **15 Lean 4 modules = 14,641 LOC** vs. Table 2 paper-level results, Mermaid architecture diagram, and explicit open-problem statement).
   4. **Verification:** Full `lake build PiDisjunctivity` (`7,599` jobs), `lake env lean Test.lean` (`Wave2PhaseCAudit`: 20 concrete instantiations + 30 axiom guards; **61** Wave-2 Phase A/B/C guards and **263** repo-wide guards, all strictly `[propext, Classical.choice, Quot.sound]`), `check_docs.py` (`103` tracked Markdown files), `unittest` (`38/38`), and `git diff --check` all exited `0` with **0 errors and 0 warnings**. `PiDisjunctivity/Conjectures.lean` remains untouched; `PiHexadecimalDisjunctivity` / `V` remains open (`0%`).
+
+
+### 2026-12-23 — Tier-1 audit of the 2026 proof playbook
+
+- **Question and use:** Audit every mathematical mechanism proposed in [math-strategy-2026-proof-playbook.md](math-strategy-2026-proof-playbook.md)—testing Schanuel ($\mathbb{C}$ and $p$-adic $\mathbb{C}_2$), Grothendieck/André Period Conjectures, tensor-rank bridges, effective $abc$, Vojta's Conjecture, ERH/GRH, Stepanov/Behrend/theta-lift chains, function-field $\mathbb{F}_q((T^{-1}))$ Carlitz analogues, and fractal-rigidity/nonlinear-pushforward theorems—against the Cycles 1–9 obstruction map before spending Lean effort on an `exp/2026-axioms` scratch branch.
+- **Outcome and evidence:** [Owner](m4-2026-playbook-audit.md). Four parallel Tier-1 tracks returned a unanimous negative verdict on an `exp/2026-axioms` Lean branch (zero conditional implications toward $\pi \notin 3 + K_w$, `IsDisjunctive 2 (Real.log 2)`, or non-automaticity of $\pi$ / $\log 2$), while establishing three new quantitative/structural results:
+  1. Unconditional near-squarefreeness $\log\operatorname{rad}(v_{n+1}) / \log v_{n+1} = 1 - O(n^{-1/2}) \to 1$ ($q_{abc} \approx 0.37\text{–}0.45 \ll 1$) renders effective $abc$ automatically vacuous on every Wall-C orbit.
+  2. Quantitative ceiling of the Cycle 5 `Stoneham/` smooth-BBP engine for growing prime sets $S(N)$: $|S(N)| \ll (\log\log N)^{1/3}$ under the current pointwise divisor bound (`DivisorBound.lean`), $\le \log_2\log N - \log_2\log\log N - \omega(1)$ under optimal $L^2$-averaged elementary Weyl differencing, and $\ll (\log N / \log\log N)^{1/3}$ even under BDG MVT.
+  3. Carry-free function-field Wall-C toy $\theta_{\log,\mathbb{F}_q} = \sum_{n \ge 1} \frac{1}{P_n(T) T^n} \in \mathbb{F}_q((T^{-1}))$ satisfies $\deg L_N = N$ ($\rho_{\mathrm{BBP}} = 1$) at every full degree shell, reproducing the exact Regime-4 cliff without carries, while Shmerkin–Wu (2019) leaves $\dim_H(X_{16,1}) + \dim_H(X_{5,1}) - 1 \approx 0.838 > 0$.
+  `V` remains open (`0%`); no Lean files were modified.
+
+
+### 2026-12-23 — Tier-1 parallel sprint: Stoneham dichotomy, growing-$S(N)$ smooth BBP, carry-free $\mathbb{F}_q((T^{-1}))$, and $\log 2$ Mahler subclasses
+
+- **Question and use:** Run a 3-agent parallel Tier-1 sprint combining (1) a mathematical + Lean-architecture feasibility study of Option 2a (dependent composite-$g$ weighted Stoneham sums) and Option 2b (growing-$S(N)$ infinite-prime smooth BBP), (2) exact $\mathbb{F}_2((T^{-1}))$ / Cartier / Hankel experiments on the carry-free Regime-4 lemniscate $\theta_{\log,\mathbb{F}_q}$ (Option 3a), and (3) subclass-exclusion and Padé–Legendre / $2$-adic audits for $\log 2$ at $z_0 = 1/2$ (Option 3b).
+- **Outcome and evidence:** [Owner](m4-sprint-stoneham-ff-mahler.md).
+  1. **Option 2a disproved as stated — sharp Stoneham dichotomy:** Open Benchmark #1 is false for composite dependent $g$: an explicit 4-term positive-weighted sum $\theta^*$ at $b = 2, g = 247 = 13 \cdot 19$ collapses every 6-term rational BBP block to an exact integer (independently verified mod $13^{12}, 19^{12}$), forcing $\ge \frac{246}{247} \approx 99.60\%$ zero bits and disproving base-2 normality. Conversely, weighted **prime-power** dependent sums ($c_r = p_r^{a_r}$) and weighted `PairwiseMultIndep` sums are unconditionally $b$-normal (Target A: ~430 LOC Lean).
+  2. **Option 2b (growing-$S(N)$ infinite-prime smooth BBP) confirmed 100% sound:** Goes through cleanly via Path II (adaptive $y(m) \to \infty$, 0 existing-file edits, ~380–450 LOC) or Path I (explicit computable $y(m) = \max(p_1, \lfloor \log_2\log_2\log_2 m \rfloor)$, ~95 LOC additive constant exports + ~650–800 LOC).
+  3. **Option 3a (carry-free $\mathbb{F}_q((T^{-1}))$):** Regime-4 cliff persists without carries—explicit carry-free Wall-C countermodel 2E has $4097/4097$ zeros while beating $\theta_{\log,\mathbb{F}_2}$'s denominator degree ($4075 > 4065$), and golden-ratio Sturmian sequences attain maximal Cartier span $2^D$. Proves a 2-line irrationality theorem + linear zero-run bound $m < \frac{q}{q-1}N + \log_q N$ for Carlitz degree-indexed $\theta_{\mathrm{deg},\mathbb{F}_q}$.
+  4. **Option 3b ($\log 2$ Mahler separation):** Closes Padé–Legendre vs. stammering clashes (threshold stays $2$ even at maximal GCD) and $H_{\log 2}(2) = 0$ (sealed by $Y^*(2) = \frac{1}{3}K_{\mathrm{TM}}(2)$), while proving self-contained order-1 $q$-Mahler / infinite-product and arbitrary-intercept Sturmian ($\mu \ge \frac{1+\sqrt{1+4\lambda}}{2}$) exclusions for $\log 2$ and $\pi$.
+  `V` remains open (`0%`); no Lean files were modified.
+
+
+### 2026-12-23 — Parallel Tier-2 Lean formalizations (Targets A & B) and Tier-1 Cross-Field Discovery (Playbook Pass 2)
+
+- **Question and use:** Simultaneously execute (1) Tier-2 Lean 4 formalizations of **Target A** (Sharp Stoneham Dichotomy) and **Target B** (Infinite-Prime Growing-$S(N)$ Smooth BBP) in disjoint new modules, and (2) Tier-1 Cross-Field Breakthrough Discovery following [m4-cross-field-discovery-program.md](m4-cross-field-discovery-program.md) (Tracks I–IV under the 4-Gate Countermodel Filter).
+- **Outcome and evidence:** [Discovery results](m4-cross-field-discovery-results.md).
+  1. **Target A (`PiDisjunctivity/Stoneham/WeightedStonehamDichotomy.lean`, 2,382 LOC):** Kernel-checked unconditional normality & disjunctivity for positive-weighted `PairwiseMultIndep` Stoneham sums (`isNormalInBase_weighted_multiStonehamSum`) and positive-weighted **prime-power** dependent sums without `PairwiseMultIndep` (`isNormalInBase_weighted_primePower_stonehamSum`), alongside the explicit 4-term $b = 2, g = 247 = 13 \cdot 19$ counterexample (`baseDigit_counterexample247_eq_zero`, `not_isNormalInBase_counterexample247`, `exists_pos_weighted_multiStoneham_not_isNormalInBase`).
+  2. **Target B (`PiDisjunctivity/Stoneham/GrowingSmoothBBPNormal.lean`, 1,356 LOC):** Kernel-checked unconditional base-$b$ normality & disjunctivity of an **infinite-prime** growing-smoothness BBP constant (`exists_growSmoothBBP_isNormalInBase`, `isNormalInBase_growSmoothBBP`, `isDisjunctive_growSmoothBBP`), with `adaptiveSmoothBound_infinitely_many_multiples` mechanically certifying that every prime coprime to $b$ divides infinitely many active terms.
+  3. **Tier-1 Cross-Field Discovery (Tracks I–IV):** Track I ("Murmurations") found a $+16\sigma$–$20\sigma$ quadratic/quartic Gauss-sum murmuration in top-octave BBP Sylow orbits (confirmed out-of-sample on $\log 2$'s $p \equiv 7 \bmod 8$ $\sin$-bias at $+9.7\sigma$ and $F$'s $\left(\frac{30}{p}\right)$-twisted bias at $+10.6\sigma$, failing Gate 1) and exposed an "all-or-nothing" threshold cliff (omitting just 3–6 wrapping top-octave primes erases $100\%$ of $4C$/$F$ avoidance coherence). Tracks II–III closed real MPS/Hartmanis–Stearns/Mellin and Machin/sum-product/carry-chain/adelic-solenoid routes against Gates 1–4. Track IV isolated 4 Minimal Bridge Lemmas clearing all 4 Gates (`B1, B2, A1, A2`) and two concrete next-cycle lemniscate toys (`Toy A1` first $e_p=1$ squarefree-prime normal BBP; `Toy A2` $\theta_{\mathrm{deg},\mathbb{F}_2}$ transcendence & complexity).
+  4. **Verification:** Full `lake build` (`7,603` jobs, 0 errors, 0 warnings), `lake env lean Test.lean` (`Wave3StonehamAudit`: 6 concrete non-vacuous instantiations + 14 new axiom guards; **277** repo-wide `#print axioms` guards all strictly `[propext, Classical.choice, Quot.sound]`), `check_docs.py` (`108` tracked Markdown files), `unittest` (`38/38`), and `git diff --check` all exited `0`. `PiDisjunctivity/Conjectures.lean` remains untouched; `PiHexadecimalDisjunctivity` / `V` remains open (`0%`).
+
+
+### 2026-12-24 — Wave 1: Explicit computable infinite-prime smooth BBP (Path I) and Tier-1 Toys A1, B1 & B2
+
+- **Question and use:** Simultaneously execute Wave 1 of the 2-wave plan: (1) upgrade Target B to **Path I** (explicit computable infinite-prime threshold $y(m) = \max(\mathrm{minFac}(b+1), \lfloor \log_2\log_2\log_2 m \rfloor)$ via purely additive explicit-constant exports in `DivisorBound.lean`, `WeylDifferencing.lean`, `MultiPrimeExpSum.lean`, plus new `ExplicitGrowingSmoothBBP.lean`); (2) audit **Toy A1** (adding infinitely many $e_p = 1$ squarefree primes to $\theta_{\mathrm{smooth}} / \theta_{\mathrm{grow}}$); and (3) audit **Toys B1 & B2** (hybrid $\exp$–Mahler Kempner toy & Hurwitz CF non-automaticity of $e$).
+- **Outcome and evidence:** [Toy A1 / B1 / B2 record](m4-toys-a1-b1-b2.md).
+  1. **Target B Path I (`PiDisjunctivity/Stoneham/ExplicitGrowingSmoothBBP.lean`, 1,517 LOC, +530 LOC additive explicit-constant exports across 3 modules):** Kernel-checked unconditional base-$b$ normality and disjunctivity (`isNormalInBase_explicitGrowSmoothBBP`, `isDisjunctive_explicitGrowSmoothBBP`) for the 100% computable threshold `explicitSmoothBound b m := max (Nat.minFac (b + 1)) (Nat.log 2 (Nat.log 2 (Nat.log 2 m)))`, with every coprime prime participating infinitely often (`explicitSmoothBound_infinitely_many_multiples`).
+  2. **Toy A1 (Unconditional elementary breakthrough across the $e_p = 1$ cliff):** Proved that adding infinitely many $e_p = 1$ squarefree primes (even all consecutive primes) onto $\theta_{\mathrm{smooth}}$ or $\theta_{\mathrm{grow}}$ is unconditionally base-$b$ normal & disjunctive via AP-splitting mod $T_j = \operatorname{ord}_{Q_j}(b)$ + adaptive Weyl degree $d \in [2, \lceil 3s/2 \rceil]$, achieving the $s$-independent universal exponent $n_j \ge Q_j^{3+\varepsilon}$ (and sub-polynomial $Q_j^{o(1)}$ for consecutive primes via Carmichael's $\lambda(Q_j)$), 100% elementary (~550–700 LOC Lean-ready).
+  3. **Toys B1 & B2:** Proved Toy B1 for Case 0 (all $r \in \mathbb{Q}_{>0}$), Case 1 ($\mu(\alpha(c)) \ge 2^{R(c)+1} \ge 4$, ruling out $r = 1+1/m$ for all $m \ge 1$ including $\log 2$), and $R(c) = \infty$ (all $r \in \mathbb{Q}_{>0}$), isolating the single 1-parameter barrier $\kappa - \log 2 \notin \mathbb{Z}[1/2]$. Confirmed full non-$b$-automaticity of $e$ (Toy B2) remains open (Kempner $\kappa$ beats Davis everywhere; Thue–Morse has unbounded partial quotients with $\mu = 2$).
+  4. **Verification:** Full `lake build` (`7,605` jobs, 0 errors, 0 warnings), `lake env lean Test.lean` (**286** repo-wide `#print axioms` guards, all strictly subset of `[propext, Classical.choice, Quot.sound]`), `check_docs.py` (`109` tracked Markdown files), `unittest` (`38/38`), and `git diff --check` all exited `0`. `PiDisjunctivity/Conjectures.lean` remains untouched; `PiHexadecimalDisjunctivity` / `V` remains open (`0%`).
+
+
+### 2026-12-24 — Wave 2: Updated standalone paper draft and rendered 21-page PDF
+
+- **Question and use:** Update [standalone-paper-draft.md](standalone-paper-draft.md) and re-render [standalone-paper-draft.pdf](standalone-paper-draft.pdf) once in Wave 2 to incorporate all Wave-3 kernel-checked Lean 4 theorems (`WeightedStonehamDichotomy.lean`, `GrowingSmoothBBPNormal.lean`, `ExplicitGrowingSmoothBBP.lean`, plus explicit constant exports across `DivisorBound`, `WeylDifferencing`, `MultiPrimeExpSum`) and Tier-1 Wave-1 findings (Toy A1, 2026 Playbook Audit, Cross-Field Discovery, Toys B1/B2).
+- **Outcome and evidence:** Updated manuscript covers all **18 standalone Lean 4 modules (20,444 LOC)** within the **56-module, 27,184-LOC** library (**84** standalone / **286** repo-wide guarded `#print axioms` checks, **51** standalone concrete examples), adds Theorems C & D (Sharp Stoneham Dichotomy + Infinite-Prime Growing-Smoothness BBP) and Theorem 3.1 (paper-level Toy A1 $e_p=1$ two-tier normality), updates the Mermaid architecture diagram and §8 open benchmarks (marking former Benchmark #1 resolved), and re-renders cleanly to a verified 21-page PDF via Headless Chrome + KaTeX + Mermaid. `check_docs.py` (`109` tracked Markdown files), `unittest` (`38/38`), and `git diff --check` all exited `0`.
+
+
+### 2026-12-24 — Wave-4 parallel sprint: Lean 4 formalization of Toy A1 ($e_p = 1$ two-tier BBP) and Tier-1 Lines 1–3 via git worktrees
+
+- **Question and use:** Formalize **Toy A1** (first unconditional $e_p = 1$ squarefree-prime normal BBP theorem) in Lean 4 in the main checkout while simultaneously executing three isolated Tier-1 worktree branches: **Line 1** (pushing Toy A1 past the $T_j \asymp L$ wall), **Line 2** (Toy A2: Wade transcendence & complexity growth of Carlitz $\theta_{\mathrm{deg},\mathbb{F}_q}$), and **Line 3** (1-parameter Kempner wall $\kappa - \log 2 \notin \mathbb{Z}[1/2]$).
+- **Outcome and evidence:**
+  1. **Tier-2 Toy A1 (`PiDisjunctivity/Stoneham/TwoTierSquarefreeBBPNormal.lean`, 1,541 LOC + 98 LOC in `SimultaneousLTE.lean` + 635 LOC in `MultiPrimeExpSum.lean`):** Kernel-checked unconditional base-$b$ normality & disjunctivity for fixed-$S$ (`isNormalInBase_twoTierSmoothBBP`, `isDisjunctive_twoTierSmoothBBP`) and growing-$y(m) \to \infty$ (`exists_twoTierGrowBBP_isNormalInBase`) two-tier smooth + $e_p = 1$ squarefree-prime BBP constants under the universal $s$-independent growth condition $n_j \ge Q_j^{3+\varepsilon}$. Full `lake build` (`7,607` jobs, 0 errors, 0 warnings) and `lake env lean Test.lean` (**295** repo-wide `#print axioms` guards, all strictly `[propext, Classical.choice, Quot.sound]`, + 2 new concrete instantiations).
+  2. **Tier-1 Line 1 ([m4-line1-two-tier-t-wall.md](m4-line1-two-tier-t-wall.md), merged from `tier1/line1-t-wall`):** Proved a 100% elementary breakthrough past **both** $T \asymp L$ and $M_{\mathrm{sm}} \gg L$ simultaneously (Theorem 1.6: LTE-Polynomialization + Weyl Degree-Reduction + Twisted Korobov, giving power saving for all $L \ge M_{\mathrm{sm}}^\delta$ and $p \le L^{2-2\varepsilon}$ with $\operatorname{ord}_p(b) \ge L$, certified at $M_{\mathrm{sm}} = 3^{21} > L = 10^{10} < p = 10{,}500{,}000{,}059$), plus **Toy A1+** ($w$-averaged Weyl eliminating Term 3, tightening universal Toy A1 from $3+\varepsilon$ to $5/2+\varepsilon$ and $2+\varepsilon$ for $s=1$), while isolating the exact triple collapse separating $O(1)$ large primes from $\log 2$.
+  3. **Tier-1 Line 2 ([m4-line2-toy-a2-carlitz.md](m4-line2-toy-a2-carlitz.md), merged from `tier1/line2-toy-a2-carlitz`):** Proved **complete self-contained transcendence over $\mathbb{F}_q(T)$** (and hence non-$q$-automaticity via Christol's Theorem) for Carlitz $\theta_{\mathrm{deg},\mathbb{F}_q}$ for **all** prime powers $q$ (~450–550 LOC Lean-ready, zero ABP black boxes), exact irrationality exponent $\mu(\theta_{\mathrm{deg},\mathbb{F}_q}) = q$ ($q \ge 3$) and $2 \le \mu(\theta_{\mathrm{deg},\mathbb{F}_2}) \le 3$, unconditional exclusion of all eventually characteristic Sturmian words (including $\phi$), and odd-$q$ parity degeneracy ($\theta_{\mathrm{deg},\mathbb{F}_q} \in \mathbb{F}_q[[T^{-2}]]$).
+  4. **Tier-1 Line 3 ([m4-line3-kempner-wall.md](m4-line3-kempner-wall.md), merged from `tier1/line3-kempner-wall`):** Proved the exact 3-regime wrap-around carry crossover at $n_*(k) = 2^{k+1}-k$, universal sealing of all integral linear forms (Padé/Rukhadze/Marcovecchio) against $\kappa$, exact odd-$u$ Kempner total cancellation in the Euler binary product $\sum \log(1+2^{-2^k})$, and the 1-line contrast $\kappa - e \notin \mathbb{Q}$, while confirming $\kappa - \log 2 \notin \mathbb{Z}[1/2]$ remains open.
+  5. **Verification:** `lake build` (`7,607` jobs), `lake env lean Test.lean` (`295` axiom guards), `check_docs.py` (`112` tracked Markdown files), `unittest` (`38/38`), and `git diff --check` all exited `0`. `PiDisjunctivity/Conjectures.lean` remains untouched; `PiHexadecimalDisjunctivity` / `V` remains open (`0%`).
+
+## 2026-12-24 — Research process adoption
+
+At `5a2354d` on `feature/attempt-10` the user requested a unified research
+process and archival treatment of the two briefs. The [meta-plan](meta-proof-plan.md#operating-summary)
+now guides cross-field synthesis, finding intermediate objects, repair and
+review. [M4 priorities](proof-plan.md#current-m4-priorities) separate π
+obligations from discovery and standalone results. Retain the early tests from
+[M4-P1](#2026-12-22--m4-p1-three-cycle-process-evaluation).
+
+This is a process change only. Contracts, hypotheses, indices, Lean and audits
+are unchanged. V remains open. No research, trial budget or workers for discovery
+started. The [restart note](m4-handoff.md#research-process-transition--2026-12-24)
+sets the new count at zero. At cycle 3 check which decisions a repair or
+synthesis changed. At cycle 9 evaluate reuse, burden and cadence. Effectiveness
+is unmeasured. See the [review record](agy-reports/m4-continuation-review.md#research-process-adoption).
+
+Caller checks before and after review changes passed. Used
+`uv --no-cache run --locked --offline python tools/check_docs.py` (116 Markdown
+files) and `uv --no-cache run --locked --offline python -m unittest discover -s tests -v`
+(38 tests), plus `git diff --check` and `git diff --cached --check`. Temporary
+cache storage avoided a denied global uv cache read. Compared the saved
+prompt limits, old prompts, V contract and original brief bodies to the
+baseline. No Lean changes or local rebuild. Independent review found no
+defects and confirmed both improvements.
+
+Published `1a54e37d38019b65ba211dfb2dddbbe771cd6426` to `origin/feature/attempt-10`.
+`git ls-remote` matched local HEAD on 2026-12-24 at 21:56:56 UTC. Post-commit
+inspection found the reviewed strategy, entry points and archive intact.
+The 14 files outside the log and review report matched the rechecked patch.
+Only review and validation receipts followed that review. No substantive
+follow-up was needed.
+
+## 2026-12-24 — Carbon supervision and Astra collaboration
+
+Starting from `4ab8f52` on `feature/attempt-10`, the user requested
+[selective cross-model collaboration](meta-proof-plan.md#cross-model-collaboration).
+The [current prompt](proof-attempt-session-prompt.md) replaces the Sol prompt.
+Carbon directs the work. Astra can independently seek paths, repair or join
+partial arguments and assess priorities. Acceptance requires a fresh reviewer.
+The [handoff](m4-handoff.md#carbon-and-astra-transition--2026-12-24) retains
+the existing review count. No new budget, research cycle, Lean change or
+mathematical result. V remains open. The next authorized reviews will assess
+actual decisions and costs. See [review evidence](agy-reports/m4-continuation-review.md#carbon-supervision-and-astra-collaboration).
+
+Caller validation passed before and after the review change.
+`uv --no-cache run --locked --offline python tools/check_docs.py` checked
+117 Markdown files. `uv --no-cache run --locked --offline python -m unittest discover -s tests -v`
+passed 38 tests. Both working and staged Git whitespace checks passed.
+Compared all five active links, archived prompt bodies, M4 question and
+contract, trust and persistence against the baseline. The Astra reviewer
+reported no defects and confirmed the refill clarification. Documentation
+only. No local Lean rebuild or live Carbon-to-Astra routing test.
+
+Published `05a8f3ac5bcf6e48073721bc76809777a806fa53` on `origin/feature/attempt-10`.
+At 2026-12-24 22:13:07 UTC `git ls-remote` matched local HEAD. Post-commit
+inspection confirmed all 15 files outside the log and review record matched
+the rechecked patch. The remaining additions were validation and review
+receipts. No substantive follow-up was needed.

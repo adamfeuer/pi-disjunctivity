@@ -1018,21 +1018,178 @@ private lemma d_le_two_pow_pred (d : ℕ) (hd : 2 ≤ d) : d ≤ 2 ^ (d - 1) := 
   have h := nat_add_one_le_two_pow (d - 1)
   omega
 
-/-- **Weyl's inequality for exact rational leading coefficients (Vaughan Lemma 2.4)**:
-for every `d ≥ 2` and `ε > 0`, there exists `C > 0` such that for every `Z ≥ 1`, every
-polynomial `P : Polynomial ℝ` of degree `≤ d`, and every `A : ℤ`, `Q ≥ 1` with `gcd(|A|, Q) = 1`
-and `d! * P.coeff d = A / Q`,
-`‖∑_{n < Z} e(P(n))‖ ≤ C * Z ^ (1 + ε) * (1 / Q + 1 / Z + Q / Z ^ d) ^ (1 / 2 ^ (d - 1))`. -/
-theorem weyl_inequality_exact_rat (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (hε : 0 < ε) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (Z : ℕ), 1 ≤ Z →
-      ∀ (P : Polynomial ℝ), P.natDegree ≤ d →
-      ∀ (A : ℤ) (Q : ℕ), 1 ≤ Q → Nat.Coprime A.natAbs Q →
-        ((Nat.factorial d : ℝ) * P.coeff d = (A : ℝ) / (Q : ℝ)) →
-        ‖∑ n ∈ Finset.range Z, eCircle (P.eval (n : ℝ))‖ ≤
-          C * (Z : ℝ) ^ (1 + ε) *
-            (1 / (Q : ℝ) + 1 / (Z : ℝ) + (Q : ℝ) / (Z : ℝ) ^ d) ^
-              ((1 : ℝ) / (2 : ℝ) ^ (d - 1)) := by
+/-- Explicit Weyl-inequality constant `C(d, ε)` from Vaughan Lemma 2.4. -/
+@[expose] noncomputable def weylConst (d : ℕ) (ε : ℝ) : ℝ :=
+  let k : ℕ := d - 1
+  let K : ℕ := 2 ^ k
+  let ε₁ : ℝ := ((K : ℝ) * ε) / (2 * (k : ℝ))
+  let ε₂ : ℝ := ((K : ℝ) * ε) / (2 * (d : ℝ))
+  let C_div : ℝ := prodTupleBoundConst k ε₁
+  let C_log : ℝ := 1 / ε₂ + 1
+  let C₁ : ℝ := (4 : ℝ) ^ (K - 1) * (1 + 2 * C_div * C_log)
+  C₁ ^ ((1 : ℝ) / (K : ℝ))
+
+/-- The explicit Weyl constant satisfies `1 ≤ weylConst d ε` for `d ≥ 2` and `ε > 0`. -/
+theorem one_le_weylConst (d : ℕ) (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) :
+    1 ≤ weylConst d ε := by
+  unfold weylConst
+  dsimp only
+  set k : ℕ := d - 1
+  set K : ℕ := 2 ^ k
+  have hKRpos : (0 : ℝ) < (K : ℝ) := by exact_mod_cast (show 0 < K by positivity)
+  have hdpos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast (show 0 < d by omega)
+  have hε₂ : 0 < ((K : ℝ) * ε) / (2 * (d : ℝ)) := by positivity
+  have hC_div : 1 ≤ prodTupleBoundConst k (((K : ℝ) * ε) / (2 * (k : ℝ))) :=
+    one_le_prodTupleBoundConst _ _
+  have hC_log : 1 ≤ 1 / (((K : ℝ) * ε) / (2 * (d : ℝ))) + 1 := by
+    linarith [one_div_pos.mpr hε₂]
+  have h4 : (1 : ℝ) ≤ (4 : ℝ) ^ (K - 1) := one_le_pow₀ (by norm_num)
+  have hC₁ : 1 ≤ (4 : ℝ) ^ (K - 1) *
+      (1 + 2 * prodTupleBoundConst k (((K : ℝ) * ε) / (2 * (k : ℝ))) *
+        (1 / (((K : ℝ) * ε) / (2 * (d : ℝ))) + 1)) := by
+    have h2 : (1 : ℝ) ≤ 1 + 2 * prodTupleBoundConst k (((K : ℝ) * ε) / (2 * (k : ℝ))) *
+        (1 / (((K : ℝ) * ε) / (2 * (d : ℝ))) + 1) := by nlinarith
+    nlinarith
+  exact Real.one_le_rpow hC₁ (by positivity)
+
+/-- The explicit Weyl constant is strictly positive for `d ≥ 2` and `ε > 0`. -/
+theorem weylConst_pos (d : ℕ) (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) :
+    0 < weylConst d ε :=
+  lt_of_lt_of_le zero_lt_one (one_le_weylConst d hd hε)
+
+/-- Explicit doubly-exponential upper bound on `weylConst d ε` for `d ≥ 2` and `ε > 0`. -/
+theorem weylConst_le_exp_exp (d : ℕ) (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) :
+    weylConst d ε ≤
+      Real.exp (Real.exp ((d : ℝ) + 8 + 6 * (d : ℝ) ^ 2 / ((2 : ℝ) ^ (d - 1) * ε))) := by
+  unfold weylConst
+  dsimp only
+  set k : ℕ := d - 1
+  have hk1 : 1 ≤ k := by omega
+  have hk_le_d : (k : ℝ) ≤ (d : ℝ) := by exact_mod_cast (show k ≤ d by omega)
+  have hd_ge2 : (2 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
+  have hdpos : (0 : ℝ) < (d : ℝ) := by linarith
+  have hkpos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk1
+  set K : ℕ := 2 ^ k
+  have hKge1 : (1 : ℝ) ≤ (K : ℝ) := by exact_mod_cast (Nat.one_le_two_pow (n := k))
+  have hKR : (K : ℝ) = (2 : ℝ) ^ (d - 1) := by
+    simp only [K, k]
+    push_cast
+    rfl
+  set α : ℝ := (K : ℝ) * ε
+  have hα : 0 < α := by positivity
+  set ε₁ : ℝ := α / (2 * (k : ℝ))
+  have hε₁ : 0 < ε₁ := by positivity
+  set ε₂ : ℝ := α / (2 * (d : ℝ))
+  have hε₂ : 0 < ε₂ := by positivity
+  set C_div : ℝ := prodTupleBoundConst k ε₁
+  set C_log : ℝ := 1 / ε₂ + 1
+  set C₁ : ℝ := (4 : ℝ) ^ (K - 1) * (1 + 2 * C_div * C_log)
+  have hC_div_ge1 : 1 ≤ C_div := one_le_prodTupleBoundConst _ _
+  have hC_log_ge1 : 1 ≤ C_log := by
+    simp only [C_log]
+    linarith [one_div_pos.mpr hε₂]
+  have hC₁_ge1 : 1 ≤ C₁ := by
+    have h4 : (1 : ℝ) ≤ (4 : ℝ) ^ (K - 1) := one_le_pow₀ (by norm_num)
+    have h2 : (1 : ℝ) ≤ 1 + 2 * C_div * C_log := by nlinarith
+    nlinarith
+  have hC_le_C₁ : C₁ ^ ((1 : ℝ) / (K : ℝ)) ≤ C₁ := by
+    conv_rhs => rw [← Real.rpow_one C₁]
+    exact Real.rpow_le_rpow_of_exponent_le hC₁_ge1 (div_le_one_of_le₀ hKge1 (by linarith))
+  set A : ℝ := (d : ℝ) + 6 + 6 * (d : ℝ) ^ 2 / α
+  have h2_le_e : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
+  have h4pow_le : (4 : ℝ) ^ (K - 1) ≤ Real.exp (Real.exp A) := by
+    have h1 : (4 : ℝ) ^ (K - 1) ≤ (4 : ℝ) ^ K :=
+      pow_le_pow_right₀ (by norm_num) (Nat.sub_le K 1)
+    have h2 : (4 : ℝ) ^ K ≤ Real.exp (2 * (K : ℝ)) := by
+      have h4e : (4 : ℝ) ≤ Real.exp 2 := by
+        have hsq := pow_le_pow_left₀ (by norm_num) h2_le_e 2
+        rw [← Real.exp_natCast_mul] at hsq
+        norm_num at hsq
+        exact hsq
+      calc
+        (4 : ℝ) ^ K ≤ (Real.exp 2) ^ K := pow_le_pow_left₀ (by norm_num) h4e K
+        _ = Real.exp ((K : ℝ) * 2) := (Real.exp_natCast_mul K 2).symm
+        _ = Real.exp (2 * (K : ℝ)) := by ring_nf
+    have h3 : 2 * (K : ℝ) ≤ Real.exp A := by
+      have hKe : (K : ℝ) ≤ Real.exp (k : ℝ) := by
+        calc
+          (K : ℝ) = (2 : ℝ) ^ k := by simp only [K]; push_cast; rfl
+          _ ≤ (Real.exp 1) ^ k := pow_le_pow_left₀ (by norm_num) h2_le_e k
+          _ = Real.exp (k : ℝ) := by rw [← Real.exp_natCast_mul, mul_one]
+      have h2K : 2 * (K : ℝ) ≤ Real.exp ((k : ℝ) + 1) := by
+        calc
+          2 * (K : ℝ) ≤ Real.exp 1 * Real.exp (k : ℝ) :=
+            mul_le_mul h2_le_e hKe (by positivity) (Real.exp_pos _).le
+          _ = Real.exp ((k : ℝ) + 1) := by rw [← Real.exp_add]; ring_nf
+      have hk1A : (k : ℝ) + 1 ≤ A := by
+        simp only [A]
+        have hnn : 0 ≤ 6 * (d : ℝ) ^ 2 / α := by positivity
+        linarith
+      exact h2K.trans (Real.exp_le_exp.mpr hk1A)
+    exact (h1.trans h2).trans (Real.exp_le_exp.mpr h3)
+  have hCdiv_le : C_div ≤ Real.exp (Real.exp A) := by
+    have h1 := prodTupleBoundConst_le_exp_exp k hε₁
+    have h2 : (k : ℝ) + 2 + 3 * (k : ℝ) / ε₁ ≤ A := by
+      have heq : 3 * (k : ℝ) / ε₁ = 6 * (k : ℝ) ^ 2 / α := by
+        simp only [ε₁]
+        field_simp [hα.ne', hkpos.ne']
+        ring
+      have hk2 : (k : ℝ) ^ 2 ≤ (d : ℝ) ^ 2 := by nlinarith
+      have hdiv : 6 * (k : ℝ) ^ 2 / α ≤ 6 * (d : ℝ) ^ 2 / α :=
+        div_le_div_of_nonneg_right (by linarith) hα.le
+      simp only [A]
+      rw [heq]
+      linarith
+    exact h1.trans (Real.exp_le_exp.mpr (Real.exp_le_exp.mpr h2))
+  have h3Clog_le : 3 * C_log ≤ Real.exp (Real.exp A) := by
+    have heq : 3 * C_log = 6 * (d : ℝ) / α + 3 := by
+      simp only [C_log, ε₂]
+      field_simp [hα.ne', hdpos.ne']
+      ring
+    have hd_le_sq : (d : ℝ) ≤ (d : ℝ) ^ 2 := by nlinarith
+    have hle_A : 3 * C_log ≤ A := by
+      rw [heq]
+      simp only [A]
+      have hdiv : 6 * (d : ℝ) / α ≤ 6 * (d : ℝ) ^ 2 / α :=
+        div_le_div_of_nonneg_right (by linarith) hα.le
+      linarith
+    have hA_exp : A ≤ Real.exp A := by linarith [Real.add_one_le_exp A]
+    have hstep : 3 * C_log ≤ Real.exp (3 * C_log) := by linarith [Real.add_one_le_exp (3 * C_log)]
+    exact hstep.trans (Real.exp_le_exp.mpr (hle_A.trans hA_exp))
+  have hmid : 1 + 2 * C_div * C_log ≤ Real.exp (Real.exp A) * Real.exp (Real.exp A) := by
+    have h1 : 1 + 2 * C_div * C_log ≤ C_div * (3 * C_log) := by nlinarith
+    exact h1.trans (mul_le_mul hCdiv_le h3Clog_le (by positivity) (Real.exp_pos _).le)
+  have hC₁_le : C₁ ≤ Real.exp (Real.exp (A + 2)) := by
+    have h3e2 : (3 : ℝ) ≤ Real.exp 2 := by linarith [Real.add_one_le_exp (2 : ℝ)]
+    calc
+      C₁ ≤ Real.exp (Real.exp A) * (Real.exp (Real.exp A) * Real.exp (Real.exp A)) :=
+          mul_le_mul h4pow_le hmid (by positivity) (Real.exp_pos _).le
+      _ = Real.exp (3 * Real.exp A) := by
+          rw [← Real.exp_add, ← Real.exp_add]
+          congr 1
+          ring
+      _ ≤ Real.exp (Real.exp 2 * Real.exp A) :=
+          Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right h3e2 (Real.exp_pos _).le)
+      _ = Real.exp (Real.exp (A + 2)) := by
+          rw [← Real.exp_add, add_comm]
+  have hA2 : A + 2 = (d : ℝ) + 8 + 6 * (d : ℝ) ^ 2 / ((2 : ℝ) ^ (d - 1) * ε) := by
+    simp only [A, α, hKR]
+    ring
+  rw [← hA2]
+  exact hC_le_C₁.trans hC₁_le
+
+/-- **Explicit Weyl's inequality for exact rational leading coefficients (Vaughan Lemma 2.4)**:
+same bound as `weyl_inequality_exact_rat`, with explicit constant `weylConst d ε`. -/
+theorem weyl_inequality_exact_rat_explicit (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+    ∀ (Z : ℕ), 1 ≤ Z →
+    ∀ (P : Polynomial ℝ), P.natDegree ≤ d →
+    ∀ (A : ℤ) (Q : ℕ), 1 ≤ Q → Nat.Coprime A.natAbs Q →
+      ((Nat.factorial d : ℝ) * P.coeff d = (A : ℝ) / (Q : ℝ)) →
+      ‖∑ n ∈ Finset.range Z, eCircle (P.eval (n : ℝ))‖ ≤
+        weylConst d ε * (Z : ℝ) ^ (1 + ε) *
+          (1 / (Q : ℝ) + 1 / (Z : ℝ) + (Q : ℝ) / (Z : ℝ) ^ d) ^
+            ((1 : ℝ) / (2 : ℝ) ^ (d - 1)) := by
+  intro Z hZ P hdeg A Q hQ hcop hlead
   set k : ℕ := d - 1
   have hk1 : 1 ≤ k := by omega
   set K : ℕ := 2 ^ k
@@ -1050,7 +1207,10 @@ theorem weyl_inequality_exact_rat (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (hε : 0 <
   have hε₂ : 0 < ε₂ := by
     have hdpos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast (show 0 < d by omega)
     positivity
-  obtain ⟨C_div, hC_div_pos, hC_div⟩ := sum_prodTupleCount_bound k hk1 ε₁ hε₁
+  set C_div : ℝ := prodTupleBoundConst k ε₁
+  have hC_div_pos : 0 < C_div := prodTupleBoundConst_pos k ε₁
+  have hC_div : ∀ m : ℕ, 1 ≤ m → (prodTupleCount k m : ℝ) ≤ C_div * (m : ℝ) ^ ε₁ := fun _ hm =>
+    prodTupleCount_le_prodTupleBoundConst_mul_rpow k hk1 hε₁ hm
   set C_log : ℝ := 1 / ε₂ + 1
   have hC_log_ge1 : 1 ≤ C_log := by
     simp only [C_log]
@@ -1062,8 +1222,10 @@ theorem weyl_inequality_exact_rat (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (hε : 0 <
     nlinarith
   have hC₁_pos : 0 < C₁ := lt_of_lt_of_le zero_lt_one hC₁_ge1
   set C : ℝ := C₁ ^ ((1 : ℝ) / (K : ℝ))
+  change ‖∑ n ∈ Finset.range Z, eCircle (P.eval (n : ℝ))‖ ≤
+    C * (Z : ℝ) ^ (1 + ε) *
+      (1 / (Q : ℝ) + 1 / (Z : ℝ) + (Q : ℝ) / (Z : ℝ) ^ d) ^ ((1 : ℝ) / (2 : ℝ) ^ (d - 1))
   have hC_pos : 0 < C := Real.rpow_pos_of_pos hC₁_pos _
-  refine ⟨C, hC_pos, fun Z hZ P hdeg A Q hQ hcop hlead => ?_⟩
   set S : ℂ := ∑ n ∈ Finset.range Z, eCircle (P.eval (n : ℝ))
   set D : ℝ := 1 / (Q : ℝ) + 1 / (Z : ℝ) + (Q : ℝ) / (Z : ℝ) ^ d
   have hZpos : (0 : ℝ) < (Z : ℝ) := by exact_mod_cast (show 0 < Z by omega)
@@ -1328,5 +1490,22 @@ theorem weyl_inequality_exact_rat (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (hε : 0 <
       _ = C₁ * (Z : ℝ) ^ ((K : ℝ) + (K : ℝ) * ε) * D := by
           simp only [C₁]
           ring
+
+/-- **Weyl's inequality for exact rational leading coefficients (Vaughan Lemma 2.4)**:
+for every `d ≥ 2` and `ε > 0`, there exists `C > 0` such that for every `Z ≥ 1`, every
+polynomial `P : Polynomial ℝ` of degree `≤ d`, and every `A : ℤ`, `Q ≥ 1` with `gcd(|A|, Q) = 1`
+and `d! * P.coeff d = A / Q`,
+`‖∑_{n < Z} e(P(n))‖ ≤ C * Z ^ (1 + ε) * (1 / Q + 1 / Z + Q / Z ^ d) ^ (1 / 2 ^ (d - 1))`. -/
+theorem weyl_inequality_exact_rat (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (Z : ℕ), 1 ≤ Z →
+      ∀ (P : Polynomial ℝ), P.natDegree ≤ d →
+      ∀ (A : ℤ) (Q : ℕ), 1 ≤ Q → Nat.Coprime A.natAbs Q →
+        ((Nat.factorial d : ℝ) * P.coeff d = (A : ℝ) / (Q : ℝ)) →
+        ‖∑ n ∈ Finset.range Z, eCircle (P.eval (n : ℝ))‖ ≤
+          C * (Z : ℝ) ^ (1 + ε) *
+            (1 / (Q : ℝ) + 1 / (Z : ℝ) + (Q : ℝ) / (Z : ℝ) ^ d) ^
+              ((1 : ℝ) / (2 : ℝ) ^ (d - 1)) :=
+  ⟨weylConst d ε, weylConst_pos d hd hε, weyl_inequality_exact_rat_explicit d hd ε hε⟩
 
 end PiDisjunctivity.Stoneham
