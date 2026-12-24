@@ -1,6 +1,6 @@
 # Proof dependency and status index
 
-Updated 2026-11-25 with the checked B3 coefficient/tail bounds and decay. This indexes
+Updated 2026-11-26 with the incomplete M4 research outcome; B3 remains checked. This indexes
 [proof-plan.md](proof-plan.md), the sole mathematical roadmap. Validation and
 review evidence are in [research-log.md](research-log.md). All Lean names below
 are in namespace `PiDisjunctivity` and exported by the library root.
@@ -86,7 +86,25 @@ the roadmap's `r ≥ 1` sum to start at zero. The exported `hasSum_bbpTail` supp
 | B3: tail control | For all `j,n : ℕ`, `abs(A(j)) ≤ 8/(8*j+1)` and `abs(R_n) ≤ 8/(15*(8*n+9))`; consequently `R_n → 0` as `n → ∞`. | `abs_bbpCoeff_le`, `abs_bbpTail_le`, `tendsto_bbpTail` in [Tail.lean](../PiDisjunctivity/BBP/Tail.lean); positive denominator comparison, local geometric `HasSum`, B2 `hasSum_bbpTail`, norm comparison and squeeze. Full root types/guards and boundary/B4 interface audits; [handoff](b3-handoff.md). | **Checked, unconditional.** Supplies vanishing error, gives no visits. |
 | B4: general transfer | For `u r : ℕ → ℝ`, assume `Filter.Tendsto r Filter.atTop (nhds 0)` and `∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∀ N : ℕ, ∃ n ≥ N, u n ∈ Set.Ioo a b`. Then `∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∃ n : ℕ, Int.fract (u n + r n) ∈ Set.Ioo a b`. | `hitsOpenIntervals_fract_add_of_tendsto_zero` in [OrbitCriteria.lean](../PiDisjunctivity/OrbitCriteria.lean); `Metric.tendsto_atTop`, quarter-width margin, `Int.fract_eq_self`. Root-exported; complete type/axiom guards in `Test.lean`. | **Checked, conditional.** No global range hypothesis; signed errors and targets touching 0 or 1 included. Late visitation and vanishing error remain premises of the general theorem; B3 discharges only the latter for `bbpTail`. |
 | P3: open intervals to cells | For `t : ℕ → ℝ`, assume `∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∃ n : ℕ, t n ∈ Set.Ioo a b`. Then `∀ k m : ℕ, m < 16 ^ k → ∃ n : ℕ, t n ∈ Set.Ico ((m : ℝ) / (16 : ℝ) ^ k) (((m : ℝ) + 1) / (16 : ℝ) ^ k)`. | `hitsHexadecimalIntervals_of_hitsOpenIntervals` in the same module; positive cell width, natural-to-real endpoint bounds, weakening the strict lower inequality. Root-exported; complete type/axiom guards. | **Checked, conditional.** Independent of B4 and BBP, with no range hypothesis. Includes `k = 0`, the first cell, and the last cell. Open-interval visitation remains a premise. |
-| V: universal visitation | For the fixed recurrence above, `∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∀ N : ℕ, ∃ n ≥ N, a < y_(n+1) ∧ y_(n+1) < b`. | Particular BBP coefficients, initialization, and indexing; [Step 5](proof-plan.md#5-prove-the-missing-universal-visitation-theorem) contains possible approaches, no complete proof. | **Open mathematical gap.** Supplies visits; neither B1 nor B3 discharges it. |
+| M4 rational-prefix support | Exact rational casts to `bbpCoeff` and inclusive `bbpPartialSum`; recurrence index `n+1`; positive coefficients/prefixes; odd denominator coprime to16 with every prime divisor at most8n+5. | [RationalPrefix.lean](../PiDisjunctivity/BBP/RationalPrefix.lean), root export and [Test.lean](../Test.lean); [elementary grid contract](m4-prime-compression.md#lean-formalization-of-the-elementary-grid-theorem). | **Kernel checked and reviewed initial support layer.** The complete elementary grid is indexed in the next row. No visitation conclusion. |
+| M4 elementary actual-denominator grid | d>0, r>1, r≡1 mod `bbpCoverLcm d`; N=(17^(r+d)−1)/8. Every numerator coprime to den(S_N) has positive complete period and normalized Ico discrepancy <17^(−d); the actual prefix is included. For each fixed w, infinitely many actual prefixes contain all length-w words with starting index below their period. | [DenominatorGrid.lean](../PiDisjunctivity/BBP/DenominatorGrid.lean); exact terminal valuation/Euler covering, principal units/CRT, finite-period indexing, grid averaging and existing cylinder theorem; root types/definitions/axioms in [Test.lean](../Test.lean). | **Kernel checked and independently reviewed.** No distribution assumption in the actual-prefix theorem. No early forced-orbit visit, V or M4 conclusion. |
+| M4 rational-affine visitation support | For x in R and r,s in Q with r nonzero, the full late open-interval visitation contract for r*x+s is equivalent to that for x. Negative r and all natural thresholds are included. | [AffineOrbit.lean](../PiDisjunctivity/AffineOrbit.lean), root export, exact types/axioms and BBP phase consumer in [Test.lean](../Test.lean); [formalization record](m4-generating-functions.md#lean-formalization-of-rational-affine-late-visitation). | **Kernel checked and independently reviewed.** No visits, early estimate or normality preservation are supplied. |
+| M4 forced-entry visitation support | For fixed N and rational e, t_0=e and t_(j+1)=16*t_j+A(N+j+1) have full late fractional-part visitation iff V. The original entry S_N gives recurrence index N+j+1. | [RationalEntry.lean](../PiDisjunctivity/BBP/RationalEntry.lean), signed-error lemmas in [OrbitCriteria.lean](../PiDisjunctivity/OrbitCriteria.lean), root audits in [Test.lean](../Test.lean); [formalization record](m4-generating-functions.md#lean-transfer-for-exact-forced-entries). | **Kernel checked and independently reviewed.** Neither visitation premise is proved. |
+| M4 actual tail asymptotics | For every k, actual coefficient a_k=B/8^(k+2) with integer B and0<mu_k<k!; for every N>0 and finite K,0<(-1)^K*(E_N-R_K(N))<(K+1)!/N^(K+2). | Concrete three-interval moments, finite integer convolution, geometric summability and signed remainder; [TailAsymptotics.lean](../PiDisjunctivity/BBP/TailAsymptotics.lean). | **Kernel checked and independently reviewed.** N=0 tail bound handled separately. No infinite asymptotic-series convergence, integer-clearing theorem or target-hit premise is assumed. |
+| M4 shifted raw moments | For every natural k and signed integer D, the actual four-pole geometric moment has a finite binomial formula, converges, and is integral; first moments are0,1,16D-23. | [ShiftedTailMoments.lean](../PiDisjunctivity/BBP/ShiftedTailMoments.lean), root export and exact type/source-form/axiom audits in [Test.lean](../Test.lean). | **Kernel checked and independently reviewed.** This row records the raw-moment prerequisite; the shifted-tail finite expansion row records that step. The checked suffix and grid components are indexed below; actual initialized placement remains open. |
+| M4 actual Taylor/Stirling residue bridge | Every actual raw moment is the finite Stirling transform of the integral coefficients of-y(1+y)^9/(1-2y-2y^3-y^4). For every Q dividing c!, one finite signed Pascal-weight set represents every actual shifted moment, all orders and signed shifts, modulo Q. Its odd-index weight sum is1 mod2 when2 divides c!. | [MomentTaylorWeights.lean](../PiDisjunctivity/BBP/MomentTaylorWeights.lean), root definitions/full types/low-coefficient/signed-shift/axiom audits in [Test.lean](../Test.lean). | **Kernel checked and independently reviewed.** The representative equality is discharged by checked moment integrality. No real asymptotic-series convergence, grid permutation or initialized phase-placement result is claimed. |
+| M4 actual moment residue grid | Every actual odd moment of order>=3 is7 mod8. At odd k>=i+4 an odd stride d changes P_k(D) to P_(k+4*2^i)(D+d*2^i) by8*2^i mod16*2^i. For t>=1, the q=2^(4t-3) specified slots cover all7 mod8 classes modulo16^t, for every odd signed stride. | [MomentDyadicResidues.lean](../PiDisjunctivity/BBP/MomentDyadicResidues.lean), [MomentResidueGrid.lean](../PiDisjunctivity/BBP/MomentResidueGrid.lean), root/types/boundary/signed-stride/axiom audits in [Test.lean](../Test.lean). | **Kernel checked and independently reviewed.** This is exact actual-moment residue coverage. The joint-prefix grid row supplies analytic assembly; canonical placement remains open. No visitation conclusion. |
+| M4 shifted-tail finite expansion | For all K,N,D with0<N and D<=N, the actual tail has its finite shifted-moment expansion and a convergent explicit four-pole remainder. Under2D<=N B=2[8(D+K+2)]^K/(8N)^(K+1) bounds abs(R), and16^E*B bounds abs(16^E*R) for every natural E. | [ShiftedTailExpansion.lean](../PiDisjunctivity/BBP/ShiftedTailExpansion.lean), root export and exact type, physical-index, boundary and axiom audits in [Test.lean](../Test.lean). | **Kernel checked and independently reviewed.** Supplies(SE), without signed endpoint, admissible-scale decay, suffix/grid or visitation claims. |
+| M4 shifted dyadic endpoint signs | For N>0 and positive even order the D=1 remainder is negative. For K>=2,K+5<=D,2D<=N the remainder is at least(8N)^(-(K+1)), with no parity premise. At s>=512, all permitted h,v give oppositely signed tail errors bounded by2^(-s/8) and2^(-s/4), with integer corrections. | [ShiftedTailSigns.lean](../PiDisjunctivity/BBP/ShiftedTailSigns.lean), [ShiftedTailShadow.lean](../PiDisjunctivity/BBP/ShiftedTailShadow.lean), root exports and [Test.lean](../Test.lean). | **Kernel checked and independently reviewed.** Absolute endpoint errors and integral clearing are formalized. The actual suffix and joint-prefix grid rows record the checked consumers. Actual initialized placement remains open. |
+| M4 actual suffix and initialized bracket | At s>=512 and all original permitted h>=1,v, the actual adjacent suffix is integer+eta with0<eta<=2*2^(-s/8). Integer lifts of the actual older and frozen prefixes bracket the actual output. The output is the older prefix lift plus0<delta<2^(-s/3); an older-prefix placement in(a,b-2^(-s/3)) transfers to recurrence index2^s+j+1, with0<=a,b<=1. | [ShiftedSuffix.lean](../PiDisjunctivity/BBP/ShiftedSuffix.lean), refined endpoint estimates in [ShiftedTailShadow.lean](../PiDisjunctivity/BBP/ShiftedTailShadow.lean), root exports and [Test.lean](../Test.lean). | **Kernel checked and independently reviewed.** Retains the actual initialized entry and the placement premise. No joint-grid permutation, initialized target placement or V conclusion. |
+| M4 actual joint-prefix grid | Under s>=32 even, all original h>=1,v shifts and t>=1 with16^t<=s/(8log_2(s+2)), every7 mod8 residue modulo16^t occurs in an actual older-prefix sample at the common output. Its explicit error is at most16^(-t)*2^(-s/4). Slot geometry and integer clearing are checked; restoring each matching actual tail gives exactly the same true output phase. | [JointGridBounds.lean](../PiDisjunctivity/BBP/JointGridBounds.lean), [JointPrefixGrid.lean](../PiDisjunctivity/BBP/JointPrefixGrid.lean), root full-type/physical-slot/nonvacuity/axiom audits in [Test.lean](../Test.lean). | **Kernel checked and independently reviewed.** Different cutoffs share one output; these are not recurrence visits. No canonical initialized carry or placement of the specific suffix endpoint is supplied; V/M4 remain open. |
+| M4 dyadic modular comparison | For s>=32, N=2^s, 1<=h<=floor(s/(16*log_2(s+2))) and 0<=v<=floor(s/16), j=h(s+3)+v satisfies16^j*E_N=z-epsilon for an integer z and0<epsilon<2^(-s/4). | Actual positive-measure remainder, exact dyadic coefficients, factorial moment bound and integer clearing; [paper proof and consumer](m4-fourier-windows.md#dyadic-anchors-give-later-modular-shadow-blocks). | **Full Lean implementation kernel checked and independently reviewed.** [DyadicTailShadow.lean](../PiDisjunctivity/BBP/DyadicTailShadow.lean) retains original bounds and general s>=128 nonvacuity. Selected-time target hits remain unproved; no V conclusion. |
+| M4 compatible dyadic grids | For every d>0 there are arbitrarily large N=2^s with both the preceding modular comparison and complete-period interval discrepancy<17^(-d) for the actual rational prefix. | r=1 mod bbpCoverLcm(d+1), k=r+d,17^k<=8N<2*17^k; unique high17 pole, enlarged existing Euler cover and generic grid contract; [proof](m4-fourier-windows.md#compatible-fine-grids-at-nearby-dyadic-anchors). | **Arithmetic grid bridge kernel checked and independently reviewed.** [DyadicGrid.lean](../PiDisjunctivity/BBP/DyadicGrid.lean), root export and full Test audits verify the denominator/grid half. The [same-anchor and finite-transfer implementation](../PiDisjunctivity/BBP/DyadicComparison.lean) is kernel checked with full audits and independently reviewed. Selected-time hits remain open. |
+| M4 quarter-anchor comparison classifier | For M=2^s=4m with sufficiently large even s and all original h,v,t shifts/precision, each actual older-prefix lift has a signed pure-dyadic predictor from the actual S_m, with error between exp(-8.05m) and exp(-7.4m), finer than1/den(S_m). At mostQ/8=o(s) v-columns can obstruct the old-lattice comparison, at most two for t=1. | [Paper derivation and exact checker receipt](m4-crt-phase.md#signed-quarter-anchor-prediction-on-the-actual-old-numerator-lattice); actual initialized p_j plus high dyadic carries retained. | **Paper result; independently reviewed, not formalized.** Bounds ambiguous classifications, not values of the unambiguous signs. The [subsequent ordinary-kick/cofinal-pole test](m4-crt-phase.md#ordinary-physical-kicks-and-four-actual-dyadic-anchor-pole-lifts) is independently reviewed at paper level. A target-band condition and cofinal exceptional triggers remain unproved; V/M4 open. |
+| M4 distinct Pschill period head | At aligned physical m=15L, the exact signed-base prefix has log reduced denominator=(8/3)m+o(m). The actual A/Ahat/Pschill denominator gcd has that exponent when u,v=m+o(m). With initialized numerators relaxed, full reduced denominators and relative exact tails admit unit-preserving translated phases meeting every fixed open arc eventually; each fixed-scale phase set is finite modulo1. | [Paper identity, prime compression, finite fixtures and limits](m4-crt-phase.md#independent-pschill-head-and-the-unselected-common-phase). | **Paper result; independently reviewed, not formalized.** Translated phases change zero initialization and reconstructed period; they are not actual pi alternatives. No target placement, dyadic-tail bridge or V conclusion. |
+| M4 nonlinear quadratic comparison | A full-conductor Apéry predictor crosses Q*width<1/2. For each nonzero rational edit k/g of W=16^N*pi, some test order<=C(1+N+log max(2,g,abs k)) rejects it; C is absolute but not numerically supplied. Actual mixed squares cancel a band of double poles, with raw/mixed conductor bounds. | [Paper precision bank, initialized evaluator, exact pole and density proofs](m4-shared-residuals.md#an-apéry-precision-test-for-rational-edits-of-the-initialized-orbit). | **Paper result; independently reviewed, not formalized.** Zero edit passes even under avoidance. Mixed residual grows as16^n*pi/(16n); density lower bounds are not pointwise at selected dyadic anchors. No target hit or V conclusion. |
+| M4 finite rational locking support | Positive allowed D_i, den(q_i) dividing D_i, and abs(q_(i+1)−q_i)*lcm(D_(i+1),D_i)<1 for every edge0≤i<N imply q_i=q_0 for everyi≤N. With coprime D_0,D_N and abs(q_0)<1 all values are zero, including N=0. | Three public theorems in [RationalLock.lean](../PiDisjunctivity/RationalLock.lean), root exports and full type/boundary/standard-axiom guards in [Test.lean](../Test.lean). | **Kernel checked and independently reviewed.** Generic arithmetic only. The [second-digit source application](m4-shared-residuals.md#second-pole-digits-guarded-positive-square-roots-and-window-coherence) remains paper-level and does not supply a target word for the actual zero class. |
+| V: universal visitation | For the fixed recurrence above, `∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∀ N : ℕ, ∃ n ≥ N, a < y_(n+1) ∧ y_(n+1) < b`. | Particular BBP coefficients, initialization, and indexing; [Step 5](proof-plan.md#5-prove-the-missing-universal-visitation-theorem), [initial assessment](m4-visitation-obstruction.md), and [continued research checkpoint](m4-handoff.md#continued-research-checkpoint--2026-11-26). | **Open; M4 incomplete.** Source, countermodel and recovery work has not supplied a BBP-specific exclusion of infinite proper limit sets. Neither B1 nor B3 discharges V; research continues. |
 | Hπ: actual cell visits | `H(Real.pi)` with no unproved premise. | B2 + B3 + B4 + V give visits to every open interval in `[0,1]`; P3 converts these to visits to each `I(k,m)`. | **Blocked.** Missing visitation V; B1/B2/B3 and conditional B4/P3 are checked. This is equivalent to the target, not independent progress. |
 | T: final theorem | `PiHexadecimalDisjunctivity` with no distribution hypothesis. | P2 applied to an unconditional proof of Hπ; alternative F3 route also possible. | **Blocked.** No exported unconditional proof exists. |
 
@@ -111,7 +129,7 @@ disjunctivity while purporting to prove it.
 
 ## Rejected inferences and next task
 
-These are review exclusions, not failed experiments performed in this pilot:
+The original pilot recorded the following review exclusions:
 almost-everywhere density does not select π; finite word checks do not prove
 universal occurrence; BBP extraction and a vanishing tail do not produce visits;
 irrationality alone does not rule out infinite proper limit sets. A global bound
@@ -122,7 +140,149 @@ B1, B2, B3, B4, and P3 are checked. [The B3 handoff](b3-handoff.md)
 records acceptance and publication. V, Hπ, T, and π disjunctivity remain open.
 B4 retains its general vanishing-error and arbitrarily-late-visit premises;
 B3 supplies only the former for the BBP tail. P3 retains open-interval visits.
-Next session: <!-- current-prompt --> [Current prompt: M4 Universal Visitation](session-prompts.md#current-prompt-m4-universal-visitation)
-defines the next research milestone, authorized only when invoked. Prompt
-preparation discharges no visitation premise. The tooling milestone is complete
-with its existing limits.
+Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](session-prompts.md#current-prompt-m4-sol-budget-experiment)
+remains the research entry point. Its 2026-11-26 invocation ended with M4
+incomplete; [the handoff](m4-handoff.md) and argument assessment record the
+tested routes. Their historical stopping proposals are superseded by the current
+[persistence protocol](meta-proof-plan.md#persistence-and-stopping-conditions);
+discovery does not require a new estimate before resuming. A checked countermodel of a
+different recurrence rejects a generic implication, not V. The tooling
+milestone is complete with its existing limits.
+
+
+The [actual quadratic word-scale comparison](m4-shared-residuals.md#actual-quadratic-cofactor-and-the-word-scale-collision-test)
+is an independently reviewed paper conditional criterion. For an omitted
+word with exponent s<1, actual square-root prefix blocks force ≫p^(2−s)
+matching nonzero source differences. A cofinal-prime little-o upper bound
+would contradict omission; no such bound is proved. The near-shift variant
+is the next investigation. Source-only Weil estimates, nonsingular marginal
+laws, and absolute CRT precision do not establish the required joint estimate.
+V/M4 remain incomplete; no new kernel assertion.
+
+For this comparison the total joint count differs by O(p log p) from the
+root-block collision energy, which is within a factor four of true π
+length-H block collision energy. No arithmetic saving has been obtained
+by this change of presentation. Cofinal primes 2·16^H<p<4·16^H remove wrap.
+
+
+The [initialized square-gap investigation](m4-shared-residuals.md#the-initialized-near-shift-square-gaps)
+adds paper reflection/isometry, tagged-subset and nonperiodicity results,
+with independent review complete. The full collision count and full recurring
+gap-byte complexity remain unproved; the latter has the same exponential
+rate as the ordinary digit language. Raw 2-adic congruences do not select
+the Archimedean square-root branch. No new Lean assertion or V/M4 acceptance.
+
+
+The [finite-precision gap comparison](m4-shared-residuals.md#canonical-gap-bytes-exact-adjacent-obstruction-and-finite-precision-comparison)
+passed independent paper review. It keeps actual quadratic q, leading prime digits
+and growing dyadic data, but changes the exact source and period. Gap
+complexity can stay≤r+63 under that relaxed interface. Actual alphabet gains
+from the failed parity-state draft are withdrawn; r+1 remains the reviewed
+lower bound. No full collision estimate or new kernel theorem is asserted.
+
+
+The [two-edge regular-gap screen](m4-shared-residuals.md#two-initialized-quadratic-edges-and-regular-gap-digits)
+passed independent paper review and focused recheck. It gives actual forcing restrictions
+and joint carry/residue fibre bounds, uniformly also for arbitrary bounded
+trial carries. It gives no ordinary word-count upper or matching source
+lower. No new Lean declaration or V/M4 acceptance.
+
+
+The [moving linear prediction screen](m4-shared-residuals.md#moving-linear-head-predictions-and-sparse-regular-matches)
+passed independent paper review and focused recheck. Sparse rational-target bounds give a
+word-sensitive FULL-match upper at the critical logarithmic length, with no
+actual initialized match lower. The quadratic forcing cancels; rounded
+comparison identities cannot supply that lower. No new Lean declaration or
+V/M4 acceptance.
+
+
+The [exact signed-annulus screen](m4-shared-residuals.md#exact-signed-annulus-completion-cost-and-primitive-shadows)
+passed independent paper review and focused rechecks. Alias-free completion retains the
+full odd character and an exponentially growing absolute cost. No signed
+joint source estimate or detector lower is proved. The next primitive-shadow
+numerator predicate is sufficient with its stated margins and shifts, but
+actual placement remains open; no new Lean declaration or V/M4 acceptance.
+
+
+The [primitive-source screen](m4-shared-residuals.md#primitive-bbp-towers-signed-reservoirs-and-predecessor-complexity)
+passed independent paper review and focused rechecks. Its actual suffix is dense modulo3,
+but only before adding the unknown earlier head. Signed reservoir cancellation
+and a necessary predecessor-proxy height bound do not supply joint placement.
+A coarse old-head escape test is the next question. No new Lean declaration,
+ordinary word hit or V/M4 acceptance.
+
+
+The [consecutive-anchor and terminal-quotient screen](m4-shared-residuals.md#consecutive-anchor-escape-and-the-initialized-terminal-quotient)
+passed independent paper review and focused rechecks. Broad coarse escape holds at all but
+Oκ(L/log L) linear-window anchors for every real seed; the actual suffix
+cancels its forcing. The primitive linear-window requirement fails for almost
+every period. Enlarged windows H=L²16^L are metrically calibrated, but give
+no actual π estimate. A sufficient aligned-word test on floor(L S_(2H))
+retains its exact Euclidean remainder; size/gcd/very narrow real bounds still
+leave every low-digit class available without the initialized numerator
+congruence. Next test is joint control of that remainder and the dyadic suffix.
+The isolated matched-anchor escape remains open, and the earlier Bugeaud
+necessity is not transferred to the enlarged scale. No new Lean declaration,
+actual primitive supply or V/M4 acceptance.
+
+
+The [short-period shadow consumer](m4-shared-residuals.md#short-period-uncertainty-in-an-initialized-primitive-shadow)
+passed independent paper review and focused recheck. A primitive q=3L shadow tolerates any
+unknown r-periodic additive phase when r=o(L), uniformly over the permitted
+L shifts, even if r does not divide L. The initialized source admits literal
+17-primary elisions, with every other prime component and future kick retained.
+A growing full incoming17 factor can also be removed, but later higher poles
+remain. The discarded modulus has logE=o(L); no leading conductor reduction
+or actual complementary hit follows. PeriodL can fail. The remaining premise
+is cofinal signed primitive smallness for the exact complement, with strict
+error, all permitted shifts and recurrence indexn+1. V/M4 remain incomplete;
+no new Lean theorem or actual π word occurrence.
+
+
+The [polynomial prime-power phase extension](m4-shared-residuals.md#polynomial-17-primary-uncertainty-in-an-initialized-primitive-shadow)
+passed independent paper review and focused recheck. Repeated finite differencing tolerates
+any17-primary phase of conductor≤L^C for fixedC, and the same for conductors
+supported on a fixed finite set of odd primes excluding3. Full actual17 parts
+at polynomial anchors qualify, including source clocks with phase period≥4L.
+This strengthens the conditional shadow consumer beyondperiodoL, but supplies
+no signed primitive placement of its initialized complement and exact kicks.
+Adaptive polynomial17 elision still fails generically for each fixed sequence
+of deterministic subexponential-size anchor sets, independent of the changed
+period. Exponential17 phases can spoil covering, so no extension to full
+primary factors at H=L²16^L follows. V/M4 remain incomplete; no Lean change.
+
+
+The [mixed-modulus interval extension](m4-shared-residuals.md#a-uniform-mixed-modulus-interval-estimate-and-the-exact-17-part-of-the-initialized-denominator)
+passed independent paper/source review. A fixed two-difference bridge applies
+Kerr–Mérai–Shparlinski Cor2.12 to reduced17 conductors with
+logE≤(logL)^(3/2−ε). All source parameters and unit/interval hypotheses remain.
+The actual full17 denominator is exactly the greatest17-power≤8i+6 at EVERY
+anchor. This covers explicit superpolynomial source clocks but not exponential
+H=L²16^L clocks. A model matching the actual first-pole unit can still avoid
+the target at exponential conductor. Actual signed placement of the retained
+complement, other primes and all forward kicks remains open. V/M4 remain
+incomplete; no source proof audit, Lean port or actual π-word occurrence.
+
+
+The [coherent initialized17 residues](m4-shared-residuals.md#coherent-initialized-17-primary-residues-and-separation-of-small-primitive-numerators)
+passed independent paper review and focused rechecks. Exact17-dilation gives sharp difference
+K_(ν+1)−K_ν≡−2·17^ν mod17^(ν+1) and the second unit208mod289. Canonical
+numerators are coherent across all pole scales. At exponential word scales,
+primitive balanced lifts obeyB_(n+h)+3^hB_n≥E_n, excluding subexponential
+small numerators on a density-one set and giving a limsup lower bound of1/3,
+optimal under coherence alone.
+Changed coherent units show sparse cofinal-small scales can still occur,
+even matching any fixed actual jet and the sharp normalized difference law.
+No omission-to-small-numerator implication or actual complementary hit is
+proved. V/M4 remain incomplete; no Lean change or new source identification.
+
+
+The [anchor-height calibration](m4-shared-residuals.md#the-required-shadow-precision-excludes-sublinear-anchors)
+passed independent paper/source review and focused recheck. A relaxed actual primitive-shadow
+hit with logE=o(L) requires liminf i/L≥1/(μ−1) under the stated rational
+approximation lower bound; the assessed μ=8 choice gives1/7. The normalized
+terminal complement retains odd denominator with liminf logd/L≥48/7 using
+the existing actual denominator rate. This excludes small-head shortcuts at
+o(L) successful anchors, not arbitrary early visits or V. It does not constrain
+an auxiliary incoming prefix cutoff separately from its later anchor. No
+actual hit, covering gain or V/M4 acceptance follows.

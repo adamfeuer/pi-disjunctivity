@@ -10,10 +10,11 @@ and unproved hypotheses; dated validation and publication evidence live in the
 [workflow](proof-workflow.md) for execution and the [meta-plan](meta-proof-plan.md)
 for how evidence should change this plan and the proving process.
 
-Next session: <!-- current-prompt --> [Current prompt: M4 Universal Visitation](session-prompts.md#current-prompt-m4-universal-visitation)
+Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](session-prompts.md#current-prompt-m4-sol-budget-experiment)
 defines the full Step 5 research and acceptance scope, authorized when invoked.
 Saving it starts no research. B1–B3 and the [tooling milestone](b2-improvements-handoff.md)
 are complete; [the B3 handoff](b3-handoff.md) records acceptance/publication.
+The [M4 handoff](m4-handoff.md) records the initial attempt's evidence and follow-up continuation.
 Universal visitation remains open, and B4/P3 retain their hypotheses.
 
 The goal is to prove `PiDisjunctivity.PiHexadecimalDisjunctivity`: every finite
@@ -551,7 +552,534 @@ modular computation, visitation research or final conjecture assembly.
 
 ## 5. Prove the missing universal visitation theorem
 
-**Status: open research; no complete argument is currently supplied.**
+**Status: M4 incomplete after bounded research on 2026-11-26.** No unconditional
+visitation argument was found. The [argument assessment](m4-visitation-obstruction.md)
+records exact countermodels and source/recovery gaps; the
+[handoff](m4-handoff.md) owns validation and review evidence.
+
+<a id="m4-research-sequence--2026-11-26"></a>
+
+### Initial M4 research sequence — 2026-11-26 snapshot
+
+The current prompt was invoked at `b7c3bca` on
+`feature/attempt-09-b4`; the initial attempt used `feature/m4-universal-visitation`.
+The exact acceptance contract is
+
+```text
+∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+  ∀ N : ℕ, ∃ n ≥ N, bbpRecurrence (n + 1) ∈ Set.Ioo a b
+```
+
+Keep the fixed initialization, every real interval (including endpoints 0 and
+1), every natural threshold, and the recurrence/orbit offset. The initial
+attempt selected the following finite sequence. Its numerical quotas describe
+that attempt, not the continuing authorization or the acceptance contract:
+
+1. **Source and dichotomy audit:** at most two primary source assessments and
+   two targeted discovery passes. Extract the precise weak-dichotomy premise,
+   its indexing, and the first missing implication for the actual BBP forcing.
+   Success means an applicable unconditional mechanism, or a documented gap;
+   a conditional theorem does not discharge V.
+2. **Permanent-avoidance test:** at most three explicit candidate implications
+   using expansion, coefficient structure, or rational approximation. Challenge
+   each with an exact nondense model or a quantified estimate. Search the pinned
+   library before proposing new supporting theory. Retain only candidates that
+   identify genuinely new BBP-specific input.
+3. **Bounded recovery:** if the central gap persists, test at most two materially
+   different representations/connections (symbolic avoidance, arithmetic, or
+   TRIZ separation of scales), with a falsifiable claim and evidence sought.
+   Continue only when a result identifies a justified new test; do not silently
+   extend the bounds or substitute peripheral formalization for the missing step.
+4. **Criticism and acceptance:** submit the strongest candidate/obstruction and
+   intended interfaces to Carbon with both guides. Formalize a surviving argument
+   only with all premises justified; export and audit unconditional V, instantiate
+   boundaries and the B2/B3/B4 consumer, and complete all mandated checks/reviews.
+   If bounded recovery leaves no justified next step, record M4 incomplete with
+   exact remaining obligations, reviewed evidence, retrospective and handoff.
+
+The invoked scope includes local commits and post-commit necessity inspection;
+it excludes M5 export/assembly, push, PR, dependency/tool/permission changes,
+and unrelated files. The initial attempt treated a reviewed obstruction as a
+stopping outcome, not acceptance of M4. The persistence correction below
+supersedes that stopping decision. The existing B4 interface audit still assumes V.
+
+**Cycle outcome:** the source audit, three avoidance candidates and two recovery
+candidates reached the same missing BBP-specific implication. Positive rational
+forcing with the BBP leading asymptotic can avoid intervals; generic irrationality,
+complexity and approximation arguments do not repair the gap. Modular residue
+coverage remains a reformulation without a new estimate. These tested generic
+routes were suspended; no justified new estimate emerged within this cycle.
+The source finite-limit argument and its translation are not new exported Lean
+theorems.
+
+### M4 continuation after the persistence correction — 2026-11-26
+
+The user reaffirmed sustained M4 research and requested durable instructions
+against premature stopping. Follow the
+[persistence protocol](meta-proof-plan.md#persistence-and-stopping-conditions)
+and current prompt. The initial quotas are exhausted experiments, not an
+exhausted milestone. Keep their valid negative results and generate materially
+different questions within the same exact V contract. Discovering a BBP-specific
+estimate is authorized work; it need not be available before continuing.
+
+Before each new cycle, record in the research log its question, unused structure
+or unresolved bridge, evidence sought and finite reassessment point; revise this
+plan when the route or contract changes. Test candidates against
+the recorded countermodels; criticize the central argument before downstream
+formalization. If none survives, change the discovery question and continue.
+Only the exact unconditional theorem, root export, guarded audits, B2/B3/B4
+integration and mandated checks/reviews accept M4. An obstruction review or
+partial-result commit is an internal checkpoint. Actual interruptions preserve
+the next inquiry and leave V/M4 incomplete; M5 remains outside this scope.
+
+The later [positive-transform assessment](m4-catalan-transforms.md) proves
+usable exact enclosures but bounds their common-prefix window uniformly even
+when cancellation order grows. Further acceleration alone is suspended as a
+way to transfer a complete rational-period occurrence guarantee. The
+[rational-forcing assessment](m4-rational-forcing.md) also separates every
+finite tail jet from visitation and retains the loss of irrationality in
+those models. None of these diagnostics discharges the fixed V contract.
+The [Pade residual](m4-pade-residues.md) and
+[signed-evaluation assessment](m4-signed-evaluation.md) provide an actual modular
+gain, exact signed formula and primitive denominator/height tradeoff, but no
+compatible selection theorem or visit. The same residue prescription cannot
+be repaired solely by retaining the sign and interval hull of its tail.
+The [backward 2-adic interpolation](m4-two-adic-reflection.md) proves a zero
+reflected anchor and exact residue permutations for the actual prefixes.
+An [analytic avoiding model](m4-two-adic-models.md) retains these, irrationality,
+exponential prefix heights and even all algebraic BBP tail terms, but provably
+has no eventual rational forcing representation or polynomial coefficient height.
+The exact local/global character comparison identifies an uncontrolled joint
+odd/dyadic weight. The actual negative branch retains the rational forcing and
+fresh primes while real characters concentrate, so a transfer must use forward
+evolution essentially. The [joint forward test](m4-forward-polynomials.md)
+retains historical denominator primes in nonlinear expressions, but the natural
+finite carry equations eliminate the initial state exactly; the floor-selection
+inequalities remain essential. The [prime-compression argument](m4-prime-compression.md)
+uses the actual four poles to prove log den(S_n)=6n+o(n), including evaluated
+cancellation. Its primitive Pade corollary excludes interval-plus-modulus
+certificates in the stated degree and height range, even after gcd reduction.
+The [shared-tail calculation](m4-shared-residuals.md) retains that dependence:
+two primitive residuals have a large common factor, while three conditioned
+actual vectors of height exp(2L+o(L)) can have primitive gcd one. This removes
+the false lattice points introduced by a pair relaxation, but supplies no
+uniform separation from the actual nonconvex tail set. A negative-branch
+extension distinguishes the forward exponent 6 from the backward exponent
+29/5 through an exact cancellation strip. These extensions and the preceding
+forward results have completed independent review. Full Fourier cancellation
+would prove more than V and is not assumed necessary. The research log owns
+each finite bound, outcome and changed source of ideas. The bridge to positive
+real visits remains unproved. The
+[analytic sampling test](m4-generating-functions.md#analytic-sampling-finite-differences-and-the-complementary-phase)
+identifies the exact growth bound lost by floor interpolation and the expanding
+recurrence still obeyed by a removed-prime complement. Its extension and the
+[entry construction](m4-generating-functions.md#finite-entry-data-still-allow-a-different-avoiding-block)
+have completed independent review. The entry construction
+preserves the actual initial floor and denominator, a complete prime component
+and increasing dyadic precision through a finite avoiding block, while changing
+global initialization. These data do not select the actual complementary phase.
+Further estimates must use additional initialized-prefix dependence. The
+[conjugate-state identity](m4-prime-compression.md#the-alternate-state-is-a-reflected-real-phase)
+proves that the other compressed state has constant -pi and real phase -S_n
+plus a positive vanishing null correction, so it supplies no independent phase.
+The [Mellin/Poisson assessment](m4-transform-phases.md) gives an explicit
+sufficient finite-frequency estimate, still unproved; reflection returns the
+original floor threshold and Gaussian inversion retains sparse extraction.
+These new paper extensions passed independent review after domain corrections.
+The [variable rational correction](m4-null-gauges.md) can program finite blocks
+while preserving pi and zero initialization, but uniform shadowing forces the
+original phase approximation. Consecutive-state root counting strengthens its
+combined denominator-content/seed cost to exponent 6 for sublinear degree.
+The [Gauss completion extension](m4-transform-phases.md#absolute-gauss-completion-cannot-help-at-odd-squarefree-moduli)
+rules out an absolute-norm gain for odd squarefree effective moduli, retaining
+prime-power and adaptive-start exceptions. The
+[antisymmetric-state test](m4-prime-compression.md#the-antisymmetric-sign-does-not-determine-the-real-crt-phase)
+retains the exact initialized CRT product and shows why the prime eigen-sign
+does not select its additive numerator phase. These extensions passed
+independent review with no D/I/Q items.
+The [prime-square lift](m4-prime-square-lift.md) now proves exact complete-block
+closure modulo p^2: regular finite-log sums collapse to a Fermat quotient and
+cancel the pole correction. General endpoints retain an incomplete prefix;
+the precision cannot be upgraded unchanged to p^3. This new paper result
+passed independent review and supplies no real visitation bound. Its new
+[two-anchor extension](m4-prime-square-lift.md#two-anchor-reconstruction-from-many-prime-endpoints)
+uses many endpoints to reconstruct the actual prefix from two rational anchors,
+explicit forcing, a denominator cap and a natural height bound. It removes
+the free-entry ambiguity, while the analogous null state shows that uniqueness
+still needs an A-specific visitation estimate. This extension passed review.
+
+The [language-auxiliary assessment](m4-language-auxiliaries.md) separates
+path-independent cancellation from membership detection: sine products retain
+their height costs, signed differences cancel without using avoidance, and
+the positive resolvent detects membership but retains all its poles. The
+source hypotheses and moving-argument costs are explicit; this assessment
+passed review. The [exact CRT consumer](m4-crt-phase.md) now retains the forcing,
+canonical carry and residual denominator. It gives a sufficient finite Fourier
+estimate, but height selection already forces a large nonzero-frequency
+correlation. Both separate and combined absolute completion lose necessary
+selection information; the latter has an explicit short-window limitation.
+Neither random residues nor uniqueness supplies the missing signed estimate.
+
+The [unrestricted difference extension](m4-prime-square-lift.md#unrestricted-differences-and-multiplicative-indices)
+removes the complete-block square restriction by cancelling pole differences
+before reduction. It gives twisted p-adic towers and mixed-prime four-corner
+relations with their full middle terms. Both new assessments passed independent
+review with no D/I/Q items. The null state satisfies these relations too.
+The [boundary comparison](m4-prime-defect-boundary.md) now proves the stronger
+k-dependent precision at paper level, using a canonical analytic inverse,
+Coleman continuation and an exact dilogarithm reflection identity. Its central
+argument passed independent review; changed-file integration is a separate gate.
+The [mixed-consumer test](m4-crt-phase.md#full-mixed-differences-retain-the-largest-denominator)
+shows that adjacent period cancellation retains a large actual dyadic
+denominator and loses initial-branch information. Its tested scalar lattice
+and word-box relaxations do not force a contradiction.
+
+The [positive-certificate investigation](m4-positive-certificates.md) supplies
+finite determinant and circle-product visit certificates. Actual denominator
+costs survive on square-root windows. Ordinary consecutive determinants have
+an equilibrium mismatch; the circle product fixes that but adds an
+anti-clustering demand not implied even by weak equidistribution and a scalar
+height cap. No actual A numerator lower bound has been proved. Production
+integration of those assessments passed independent review with no D/I/Q items.
+
+The subsequent [precision consumers](m4-prime-defect-boundary.md#precision-consumers-retain-the-canonical-carry)
+place the tested prime in actual canonical-gap denominators. Shared multipliers
+escape a single-prime coefficient cost, but an explicit infinite initialized
+subsequence defeats the proposed cross-prime divisibility transfer. Extra odd
+congruences alone leave the dyadic carry image unchanged. Further such stencils
+are suspended pending a new real consumer. The
+[Bernoulli energy](m4-positive-certificates.md#a-bounded-energy-removes-the-close-pair-instability)
+has a sharp finite avoidance gap and removes the close-pair instability.
+Its sorted numerator still requires an actual lower bound; transfer and
+complete-seed identities retain or average away the relevant carries.
+The [short-sum source tests](m4-transform-phases.md#short-sum-source-tests-retain-their-size-and-phase-hypotheses)
+identify exact nonconcentration, length, generator and forcing hypotheses
+missing in the attempted applications. The
+[isolated polygon branch](m4-language-auxiliaries.md#an-isolated-algebraic-approximation-still-has-a-height-cost)
+has good real conditioning, but bare integral polynomial evaluation is still
+too weak after the degree and digit amplification costs. Galois averaging
+does not select that branch. These are paper assessments, not Lean results.
+
+The [positive-filter test](m4-rational-forcing.md#positive-filters-and-uniformly-close-eight-pole-models)
+now proves a sharp coefficient-norm limit for the stated integer-locking
+argument. Nearby rational-period models preserve the whole positive moment
+hierarchy but lose A's forward denominator rate. The
+[null-state rate](m4-prime-compression.md#the-actual-null-state-has-denominator-exponent-eight)
+is 8, compared with A's 6. A
+[fixed-pole classification](m4-logarithmic-constraints.md#rational-periods-in-every-fixed-finite-eighth-grid-pole-family)
+then proves that rational periods in every fixed finite simple negative
+eighth-grid pole family have rate 0 or 8. This distinguishes rational periods
+but does not exclude proper infinite orbit closures. Further such classification
+is suspended without an actual-phase consequence. The
+[height consumer](m4-positive-certificates.md#height-retains-a-local-selection-weight)
+also retains a necessary local field weight; its exact elliptic Bernoulli
+connection does not provide the missing numerator estimate.
+
+The [full forced operator](m4-crt-phase.md#exact-hole-propagation-is-not-a-quantum-fourier-operator)
+remains a partial permutation, even after transition phases are attached.
+Its commuting entry projections do not meet a quantum Fourier uncertainty
+hypothesis. A classical two-coordinate Cantor lift supplies no wavefunction
+with both required supports. The direct correspondence is suspended.
+The [word-carry polynomial test](m4-language-auxiliaries.md#uniform-carry-polynomials-retain-an-entire-avoiding-cantor-set)
+retains actual forcing but admits a translated Cantor set in every relaxed
+real entry domain, even with a fixed past-language state. A uniform logarithmic
+integral rules out the proposed rational-lattice smallness for every degree
+and window. Restricting to the actual denominator grid is outside that result
+and still needs numerator selection at controlled cost.
+
+The [rational-entry bridge](m4-generating-functions.md#rational-entries-preserve-universal-late-visitation)
+identifies a valid broader consumer: full late visitation from any one fixed
+rational entry under the exact future forcing, or from one fixed finite family,
+is equivalent to V. Growing-grid averaging fails even when each target's seed
+is fixed before its time threshold; the family itself cannot depend on the
+target. The [entry-precision test](m4-prime-defect-boundary.md#rational-entries-change-raw-precision-but-may-preserve-every-orbit-value)
+distinguishes raw initialization from the canonical orbit: finite precision
+can be repaired by integer/dyadic gauges, but its height and matching threshold
+must be retained together. The unknown threshold carries remain. The
+[quantitative hole test](m4-generating-functions.md#quantitative-hole-transport-and-varying-entry-times)
+improves the rational-offset count to ord_(q_N)(16), yet supplies neither a
+common hole address nor a valid fixed-entry consumer from variable-N sampling.
+Those scalar refinements are suspended without a new actual-phase estimate.
+
+The [Gaussian moment calculation](m4-rational-forcing.md#gaussian-moment-models-match-an-exact-bbp-prefix)
+gives rational-period models matching A through index 2m-1 and a controlled
+longer comparison window. A hit inside the exact prefix would transfer to V,
+but no independent early-window estimate was found; fixed models have finite
+omega sets. The [analytic moment countertest](m4-rational-forcing.md#analytic-moment-perturbations-can-have-an-irrational-nondense-period)
+preserves rational moments, any prescribed finite prefix, positive comparisons
+and the leading tail constants while admitting an irrational nondense period.
+It loses finite rational-function forcing and denominator control. Generic
+positivity or quadrature refinements without a retained arithmetic distinction
+are suspended.
+
+The [height refinements](m4-rational-forcing.md#controlling-the-denominator-of-the-moment-models)
+first give an upper exponent below 6+eta and then, using direct moment grids,
+give exact eventual natural denominators L_A,n and exponent 6. A separate
+[pointwise congruence construction](m4-prime-defect-boundary.md#moment-models-can-retain-the-pointwise-prime-defect-laws)
+retains the displayed 2+v_p(k) laws for A/H/R, unchanged D, and rate 6 for both
+companions, while admitting an irrational nondense period. It changes the
+rational-function forcing and does not retain the normalized divided-difference
+or full analytic families. These retained scalar and pointwise conditions
+are insufficient generic substitutes for the actual visitation argument.
+
+The [analytic-family cost test](m4-prime-defect-boundary.md#full-analytic-constraints-exceed-the-uniform-moment-grid-budget)
+derives necessary Newton congruences of precision about k. Their simultaneous
+modulus at primorial endpoints grows faster than the uniform moment-grid
+budget. This defeats that counting guarantee, not all possible correlated
+constructions, and supplies no real visit by itself.
+
+The [one-prime classification](m4-logarithmic-constraints.md#one-p-adic-continuous-defect-selects-the-normalized-eight-pole-forcing)
+shows that continuous initialized p=17 defect plus the BBP asymptotic
+normalization selects A within the fixed unshifted eight-pole family. It
+does not reconstruct a competing finite-pole vector from word avoidance;
+that consumer remains missing. More same-family classification and Brumer
+formalization are suspended without an actual real-position consequence.
+
+The [rationality-criterion test](m4-generating-functions.md#a-rationality-criterion-needs-the-same-canonical-carry-series)
+identifies the actual integer carry series as a possible contradiction target,
+but the required avoidance-dependent p-adic continuation is missing. The
+prime-dependent interpolants do not supply it; their exact generating-function
+identity retains the fractional-state series. Generic missing-word series can
+also fail that continuation hypothesis.
+
+The [fixed-prime refinement](m4-prime-defect-boundary.md#fixed-prime-analytic-classes-still-admit-nondense-moment-models)
+retains Taylor valuation classes for selected finite prime sets satisfying an
+explicit cost bound, including {17} and {13,17}, while still admitting a
+nondense irrational period. Exact coefficients and finite rational forcing
+are not retained. The [global lattice test](m4-prime-defect-boundary.md#the-global-analytic-lattice-has-volume-but-no-proved-period-covering)
+finds favorable averaged volume for all stronger Newton constraints, but a
+triangular toy disproves the general inference to prescribed period covering
+or a nonzero infinite model. Neither result supplies actual visits.
+
+The [actual-dual test](m4-prime-defect-boundary.md#two-actual-lattice-duals-fail-even-after-period-alignment)
+rules out the first Newton row and one adjacent-prefix stencil under the full
+coefficient-box norm, even after optimizing their period multiplier. It does
+not settle general combinations or the feasible subset. These two certificates
+are suspended. The [canonical-borrow calculation](m4-generating-functions.md#canonical-borrow-transitions-are-sparse-but-whole-corrections-need-not-be)
+gives sparse carry-16 transitions and an exact word transfer, but whole borrow
+corrections need not be sparse. Its Hadamard word indicator has no proved
+closure under the forcing's ordinary differential equation. No formalization
+of these diagnostics is proposed without a visitation consumer.
+
+The [growing-order test](m4-prime-defect-boundary.md#growing-binomial-stencils-cannot-overcome-the-clearing-cost)
+now rules out every positive-order binomial stencil under the same box
+certificate, after division by its actual integer content and optimization
+of the period multiplier. A [separate content bound](m4-prime-defect-boundary.md#single-prefix-content-remains-subexponential-on-the-full-finite-lattice)
+settles the primitive zero-order prefix certificate. These results leave
+arbitrary Newton-row combinations and feasible-subset estimates open; they
+do not establish or refute full-family moment models.
+
+The [two-series calculation](m4-approximation-interfaces.md#two-arctangent-series-retain-an-integer-carry-obstruction)
+derives initialized arctangent recurrences with scales 4 and 9, but conversion
+to the common base depends on native integer carries. Marginal density or
+omega sets omit that ordered information; even dense rationally independent
+marginals can have a nondense sum. The actual coefficient formulas could
+still matter, but no new invariant action or visit follows from this split.
+
+The fresh-context pass found no positive consumer: finite-state moments repeat
+the language/path gap, and a logarithm lift lacks coherence across canonical
+floors. A targeted source test found that the inspected logarithmic determinant
+requires exceptional rational approximations not supplied by word avoidance;
+its preprint's headline claim is not adopted. The
+[borrow calculation](m4-generating-functions.md#canonical-borrow-transitions-are-sparse-but-whole-corrections-need-not-be)
+now tests even a badly approximable comparison phase: the same forcing with
+changed initialization can have density-one corrections. Better irrationality
+bounds alone do not repair this carry argument.
+
+The rational-prefix inquiry supplied no new carry restriction. A sparse-block
+source comparison identified a controlled integer-residue mechanism, but its
+fixed-lattice coefficient identity cannot hold for A; no actual-value substitute
+was obtained. The log records that failed bridge. A separate
+[finite bounded covering certificate](m4-prime-defect-boundary.md#a-finite-bounded-covering-certificate)
+now succeeds for the perturbation lattice at K=31,N=50,B=1/4096. A
+[single rational functional](m4-prime-defect-boundary.md#a-single-rational-functional-suffices-for-future-covering-certificates)
+gives a sufficient general consumer with a fixed positive target radius.
+Neither supplies bases at arbitrarily large cutoffs or retains the exact A.
+
+The [uniform-dual test](m4-prime-defect-boundary.md#exceptional-blocks-and-polynomial-witness-degree)
+supplies exponential witness-height control and an obstruction to sublinear
+polynomial degree. An [adaptive-window calculation](m4-prime-defect-boundary.md#logarithmic-windows-contain-good-stages-but-cannot-repair-a-frozen-history)
+proves that even sublinear frozen-history windows cannot have small full bases
+at primorial endpoints, despite large volume surplus. Global fixed-K and
+period-line covering are still open. Larger local basis searches are suspended.
+
+The [continuous-sampling test](m4-generating-functions.md#continuous-cancellation-does-not-control-integer-sampling)
+and its [Poisson follow-up](m4-generating-functions.md#poisson-sampling-retains-the-unknown-phases)
+retain exact A but produce no initialization-sensitive cross-scale estimate.
+An [arcsine prefix](m4-transforms-and-periods.md#arcsine-prefixes-retain-an-odd-division-carry)
+approximates the actual orbit with vanishing error and exposes the odd-division
+carry; its binomial valuation data do not control the coupled real phase.
+All these universal arguments are paper mathematics, not new Lean exports.
+
+The [global-support inquiry](m4-prime-defect-boundary.md#global-support-vanishing-and-exceptional-combinations)
+proves ordinary-coordinate zeros near the support horizon. Primitive
+exceptional-supported duals can still have superexponential top denominators;
+an exposed earlier coefficient excludes the constructed family from shortness.
+The [sharp conductor follow-up](m4-prime-defect-boundary.md#sharp-local-conductors-exclude-globally-sparse-duals)
+retains free roots and ancestor coordinates and excludes arbitrary duals with
+a-support size o(j/log^2 j), including exceptional endpoints. Larger supports
+and their complete-norm cancellations remain uncontrolled. These comparison
+lattice results do not give global covering or actual visitation.
+
+The completed fresh-context pass gives a
+[discrete-grid obstruction](m4-language-auxiliaries.md#the-actual-denominator-grid-still-admits-many-avoiding-entries)
+to uniform polynomial certificates, even with actual denominator and finite
+seed precision. Its necessary odd-carry target remains unproved; replacement
+entries are not the actual initialized sequence. The completed
+[actual-history inquiry](m4-two-adic-reflection.md#9-the-full-negative-carry-history-cancels-at-the-zero-anchor)
+determines the negative canonical carries and proves that their full 2-adic
+contribution cancels, returning only the original initialization. Even-carry
+decompositions retain the actual raw graph and its entire negative history
+when the positive canonical cell is relaxed. They exclude a boundedness-only
+consumer, not actual C_odd or V. Direct reflected-carry continuation is suspended.
+
+The [descendant follow-up](m4-prime-defect-boundary.md#descendant-witnesses-require-nonzero-defects-to-stay-bounded)
+constructs global witnesses at earlier roots, but proves an exponential norm
+cost for any completion retaining two specified exact zero defects. Even one
+prime's identically zero defect class has no nonzero infinite bounded vector.
+Nonzero admissible defects remain essential and uncontrolled; the full
+strong-Newton lattice is not shown to collapse.
+
+The [relative-field test](m4-language-auxiliaries.md#relative-forcing-fields-and-canonical-parity)
+preserves exact finite future forcing phases and primitive orders under
+cyclotomic conjugacy, yet admits both canonical parity branches. Fixing enough
+future phases instead makes the orbit a singleton within 8N+5 steps. The
+actual rational prefixes are fixed by the automorphisms; their chosen analytic
+exponential phases are the missing selection data. This is a precise failed
+averaging consumer, not an infinite countermodel or visitation estimate.
+
+The [completed finite-grid test](m4-language-auxiliaries.md#finite-canonical-escape-is-an-actual-threshold-covering-question)
+gives exact escape times for three complete grids and an explicit intersection
+of permuted integer half-intervals. Small fixtures reject C<5 for a bound
+C(N+1) uniform in every N; C=5 and every universal escape estimate remain
+unproved. State injectivity persists after forcing-field collapse, and the
+generic component-count error cannot certify escape. The targeted source
+screen supplies neither an outside-Cantor premise nor a full-period transfer.
+The [rational-gauge follow-up](m4-language-auxiliaries.md#rational-gauges-and-endpoint-conditioned-parity)
+does give an exact terminal-state correlation after any prescribed parity word,
+and quantifies model-label errors even on surviving seeds. Its component-count
+lower bound is strictly negative at every permutation-resonant lag, so it cannot
+reach that intended regime. Actual-seed selection and long-horizon arithmetic
+control remain open; the result does not transport a whole model carry word.
+A recovered meta-plan pass rejected raw homogenization as an archive match
+and a quadratic numerator norm as an invariant of the actual forcing.
+The [progression-support inquiry](m4-prime-defect-boundary.md#progression-support-gives-a-rescaled-conductor)
+now lowers the comparison dual's top conductor to a rescaled arithmetic
+quantity, including the original free roots. It excludes further dense
+support families but retains an unbounded primorial barrier. A uniform
+top-denominator repair is false for explicit global rows; unresolved dense
+cancellation requires control of the complete real norm. Independent paper
+review passed. The [complete-norm polynomial test](m4-prime-defect-boundary.md#a-quadratic-test-retains-the-complete-dual-error)
+now gives a rational quadratic lower bound using all coefficients and the
+entire tail. It still needs a coupled arithmetic estimate; leading-only
+capacity control cannot improve the existing exponential scale. A separating
+certificate requires dist(theta*delta,Z)>E_N(w,theta). Absence of such a
+certificate supplies neither covering sufficiency nor actual-seed selection.
+The [logarithmic source screen](m4-language-auxiliaries.md#logarithmic-values-do-not-yet-supply-pointwise-exclusion)
+found complexity and whole-set embedding results, neither a pointwise
+exclusion theorem for the required transformed pi values. The completed
+[ordered-reciprocity test](m4-language-auxiliaries.md#ordered-reciprocity-retains-an-unestimated-carry-correlation)
+derives an exact affine update with a weighted carry correlation. Synthetic
+collisions rule out closure on the specified old/scaled sums and finite raw
+precision, even with denominator reduction supplied. The actual initialized
+correlation remains uncontrolled; richer reciprocity methods are not excluded.
+The [finite-profile inquiry](m4-language-auxiliaries.md#finite-algebraic-profiles-do-not-follow-from-a-restricted-language)
+excludes finite algebraic state covers, and an eventual-nonvanishing theorem
+extends that obstruction to algebraic functions plus constant combinations
+of the four BBP tails. Fixed branches, constant coefficients and finite
+families remain essential to the stated result. Word avoidance supplies
+no such family; further profile classification is suspended without that
+consumer. The [direct-consumer screen](m4-language-auxiliaries.md#polynomial-telescopes-and-exact-integer-path-cuts)
+rules out a uniform scalar polynomial telescope for carry parity; linear
+weights return the known period. An exact integer-cell formulation retains
+the actual numerator. A single primitive box projection of coefficient mass
+at least 3 cannot separate; modularly resonant pairs remain an exception,
+with explicit open forcing-residue windows. No actual separating sign was
+obtained. The [coupled-cycle test](m4-language-auxiliaries.md#coupled-resonant-cycles-retain-the-actual-lattice-placement)
+explains one known finite escape using inconsistent rounded pairs. It
+retains the actual common lattice translation when cycles are consistent.
+Its simplest order-scaled extension fails at the next actual anchor; other
+cycles remain untested. No late incompatibility or lattice exclusion follows.
+The [inverse-sum screen](m4-transform-phases.md#modular-inverses-retain-the-complete-initialized-prefix)
+repairs denominator clearing with auxiliary moduli but retains the entire
+weighted prefix; individual inverse-phase cancellation is the wrong statistic
+and fails in this construction. The
+[finite-field conjugacy](m4-transform-phases.md#finite-field-conjugacy-and-the-split-prime-constant)
+has linearly many poles and a canonical total representative of degree p-3.
+A separately reviewed finite-logarithm proof makes its initial finite part
+C(0) vanish for every split prime p>5, removing that initialized factor.
+The inspected completion bound remains vacuous. The
+[restricted-prefix test](m4-transform-phases.md#restricted-prefix-interpolation-and-modular-taylor-error)
+also requires exact representation degree to grow with prefix length and
+excludes sufficiently accurate fixed-degree polynomial approximation at a
+fixed start. An actual pole defeats termwise Taylor smallness after modular
+reduction, leaving collective cancellation open. Suspend these tested
+consumers without a new estimate. The
+[quadratic-period test](m4-shared-residuals.md#quadratic-periods-and-equal-cutoff-enclosures)
+supplies a separate pi-squared series and two-sided scalar enclosure. At
+equal cutoff it improves only the leading error constant; its mixed period
+cancels one inverse-power term but retains denominator and branch costs.
+The accompanying avoiding model explicitly loses irrationality and the exact
+BBP formulas. The varying-coefficient extension retains an odd divisor of
+exponent 6m in the displayed primitive quadratic. Its normalized error still
+depends on the actual tails and derivative. Every rational point inside the
+original enclosure can also be selected as a rational positive root, so
+factorization cannot be dismissed; this parametrization gives no height or
+placement bound. Suspend these simplifications without a coupled consumer.
+The [qualitative density consumer](m4-prime-compression.md#a-qualitative-density-consumer-retains-the-real-matching-premise)
+proves R7 implies V at paper level, where R7 is the unproved inclusion
+7K subset K union (-K) for the actual orbit's omega-limit set. It handles
+rational-only limit sets explicitly. The exact prime-7 extraction retains
+the intervening block and amplified alternate tail; a proved limsup bound
+rejects the naive same-index match. The follow-up excludes uniform matching
+through every fixed finite lag set and through the prescribed index k-1,
+even with adaptive signs. Return-conditioned joint-limit fiber coverage
+would still suffice, but remains unproved; the fixed-prime analytic model
+shows that valuation classes alone cannot supply it. Exact real placement
+and initialization remain essential. The
+[exact coefficient recurrence](m4-rational-forcing.md#exact-coefficient-recurrence-retains-integer-rounding-cost)
+annihilates the homogeneous mode but leaves an integer rounding defect with
+primitive coefficients of order n^6. Actual irrationality forces degree-six
+spikes, so primitive normalization supplies no small residual. Exact-forcing
+comparison trajectories lose the fractional zero seed and rational raw
+samples; they reject weaker avoidance inferences only. Suspend the local
+small-residual consumer without a new initialization-sensitive estimate.
+The [recurrence source check](m4-rational-forcing.md#a-recurrence-source-gives-no-new-placement-estimate)
+found only an abstract-level prime-support conclusion, weaker than the
+retained denominator consequences and without numerator placement. No full
+source theorem application is claimed. The
+[automaton telescope test](m4-language-auxiliaries.md#rational-automaton-telescopes-lose-the-initialized-boundary)
+extends the scalar obstruction to uniform rational open-cell edge identities.
+The stated discounted enlargement recovers only state endpoints and the known
+period. This rejects those equality classes, not actual-point identities or
+inequalities. The [zero-entry inequality test](m4-language-auxiliaries.md#a-zero-entry-quadratic-sign-fails-on-low-even-carries)
+retains a strictly negative actual boundary, but its fixed quadratic tilt
+increases on low even branches. An exact-forcing comparison refutes the
+proposed monotonicity, and the late boundary retains an uncontrolled finite
+past. Near-zero irrational changed seeds share the boundary sign and have
+even tails, without preserving rational initialization. Suspend this tilt;
+neither C_odd nor V has been proved. A fresh bounded test now compares
+growing multitime determinant costs against a forbidden-set capacity gain.
+The [phase Hankel test](m4-positive-certificates.md#phase-hankel-determinants-reduce-old-prime-cost-but-lose-generic-capacity-decay)
+reduces old-state denominator multiplicity with carries fixed, but its generic
+quadratic-decay claim fails even for exact-A rational-entry finite blocks.
+The actual-history numerator and global denominator estimates remain open.
+The follow-up retains linear horizons and exactly the actual denominator,
+but changes its coprime numerator; it still refutes the generic finite-block
+quadratic-decay estimate. It does not refute an actual-history estimate or
+prove a small full determinant denominator. The next fresh-context inquiry
+must use the actual canonical numerator fixed by the zero history, beyond
+denominator and valuation data. No unfinished estimate is adopted.
+The [rational-reset test](m4-rational-forcing.md#rational-resets-require-exceptional-fine-returns-to-transfer)
+gives a controlled tail drift for separately reset paths. Its transfer to the
+actual path requires exceptional N^(-2) rational returns with quantified scale
+coverage; generic visitation does not imply those returns. Moving-center
+rounding only recovers the original phase. A source check also excludes a
+direct linear-phase holonomic density argument. These tests supply no
+surviving unconditional visitation mechanism; discovery continues.
+The log owns bounds and outcomes.
+V and all Lean contracts are unchanged; neither conditional wrapping nor more
+classification supplies visitation.
 
 For the recurrence defined in Step 4, seek a proof of
 
@@ -596,9 +1124,376 @@ pi as a dense-orbit point. In particular, excluding finite limit sets does not
 exclude infinite proper limit sets without an additional theorem. The decay
 `A(n) -> 0` alone also supplies no density conclusion.
 
-**Deliverable:** an unconditional proof of the visitation statement, or a
-precise record of the remaining unproved lemma. This is the decisive research
-milestone; no completion date or guaranteed method follows from the plan.
+**Deliverable:** an unconditional proof of the visitation statement through the
+M4 acceptance checks. At an actual interruption under the persistence protocol,
+retain an incomplete checkpoint with the remaining unproved obligation and
+next inquiry; that record does not complete M4 or authorize stopping early.
+No completion date or guaranteed method follows from the plan.
+
+### Elementary actual-denominator grid formalization — 2026-11-27
+
+The user requested that the sound intermediate finding enter Lean verification.
+The [reviewed elementary grid theorem](m4-prime-compression.md#explicit-actual-denominators-with-fine-complete-period-grids)
+is now being formalized before returning to the unresolved early-visit transfer.
+The [precise formalization boundary](m4-prime-compression.md#lean-formalization-of-the-elementary-grid-theorem)
+retains the actual inclusive prefix, natural anchor arithmetic, every unit
+numerator, complete-period counts and fixed-word quantifier order.
+
+Proceed through reviewed internal layers: rational/real prefix identity and
+odd bounded-prime denominator; exact selected 17-valuation and Euler covering;
+Carmichael/principal-unit/CRT grid; complete-period coset counting and arbitrarily
+large anchors. These layers now compose into kernel-checked declarations in
+[DenominatorGrid.lean](../PiDisjunctivity/BBP/DenominatorGrid.lean), with root
+exports, [exact audits](../Test.lean) and completed independent integration review.
+The actual-denominator and actual-prefix discrepancy bounds are strict, count
+every exponent in one positive complete period, and assume only the explicit
+d,r covering conditions (plus numerator coprimality for the arbitrary-numerator
+version). For every fixed word length, infinitely many actual prefixes contain
+all words of that length. Finite translation invariance and double counting
+supply the complete-period statement; no grid-subset substitution is used.
+The separate PNT-dependent timing comparison is outside this elementary proof.
+
+These are supporting results within M4. Even the completed frozen-period theorem
+would still leave actual early selection and the exact unconditional V statement
+open. Continue the original milestone after this internal formalization checkpoint;
+do not mark V/M4 complete or begin M5.
+
+Post-formalization mechanism tests sharpen the next decision. The
+[squarefree-support lemma](m4-prime-compression.md#every-exact-additive-grid-retains-a-slow-return)
+extends the late-traversal obstruction to every exact complete additive grid,
+including natural corrections of arbitrary finite order. The
+[short finite-log conversion](m4-prime-square-lift.md#short-finite-logarithms-do-not-become-a-fixed-set-of-full-values)
+does not retain a fixed argument set at the stated error-controlled exponential
+scale, and the
+[exact solenoid conjugacy](m4-two-adic-reflection.md#the-exact-solenoid-conjugacy-retains-the-original-real-phase)
+retains the original pi phase as its selected fiber. These are paper
+discriminators with stated source dependencies, not new visitation declarations.
+Further work must obtain information about the actual early segment or change
+the transfer mechanism. The [finite occupancy test](m4-fourier-windows.md#a-small-grid-occupancy-proof-does-not-transfer-to-the-growing-columns)
+is a valid word-location implication, but its literal full-grid counting bound
+requires exponentially many samples for the growing columns. It does not bound
+actual first-hit times. A replacement needs information about the selected
+unscaled subset; no such estimate is assumed. The [exact functional-structure test](m4-fourier-windows.md#exact-rescaling-equations-require-growing-polynomial-degree)
+retains scalar order at most5 for finite columns but proves that relation degree
+must grow at least linearly with the cutoff. The elementary base17 obstruction
+uses the actual rational coefficient's poles. It does not locate a word or
+exclude estimates with growing-complexity constants. The
+[accumulated-prefix test](m4-transform-phases.md#accumulated-prefix-estimates-retain-a-frequency-mismatch)
+also distinguishes the fixed-frequency consumer from unequal-frequency
+correlations: the latter can cancel even for a nondense rational comparison.
+The inspected clock extensions do not supply the missing estimate. Continue
+discovery using the exact initialized four-pole structure; generic absence of
+a rational coboundary is already insufficient in the archived comparison family.
+The [prime-dilation test](m4-two-adic-reflection.md#prime-time-dilation-does-not-supply-a-second-scalar-action)
+likewise leaves the actual phase in the centered identity. Its time-dilation
+map does not provide the scalar17 closure inclusion required by the separate
+circle-semigroup route. Continue discovery rather than formalize this failed
+source transfer; no visitation premise has been discharged.
+
+### Rational-affine visitation formalization — 2026-11-28
+
+The [reviewed paper bridge](m4-generating-functions.md#rational-entries-preserve-universal-late-visitation)
+has a concrete Lean consumer independent of the unresolved early-hit estimate.
+For every x in R and r,s in Q with r nonzero, universal arbitrarily late
+open-interval visitation by fract(16^n*(r*x+s)) is equivalent to the identical
+contract for x. Every interval inside [0,1], every natural threshold, negative
+r and arbitrary real lifts are retained. This is visitation invariance, not
+normality preservation or an assertion that either orbit visits.
+
+[AffineOrbit.lean](../PiDisjunctivity/AffineOrbit.lean) implements this contract
+using proper nowhere-dense orbit closures, finite torsion translations and
+finite-kernel integer multipliers. The library-root BBP audit specializes it
+at r=16^N and s=e-bbpPartialSumRat N, preserving the existing inclusive prefix.
+The [formalization record](m4-generating-functions.md#lean-formalization-of-rational-affine-late-visitation)
+owns its checks and limits. Kernel checks and independent review are complete.
+This support layer leaves V/M4
+open and calls for continued research on the actual early orbit.
+
+### Forced-entry visitation transfer — 2026-11-28
+
+This checked formal component completes the same reviewed paper bridge:
+for each fixed anchor N and rational raw entry e, let t_0=e and
+t_(j+1)=16*t_j+A(N+j+1). Universal late open-interval visitation by
+fract(t_j) is equivalent to V. The exact identity
+t_j=16^j*(e+bbpTail N)-bbpTail(N+j), vanishing signed-error transfer in
+both directions, and the accepted rational-affine theorem supply the proof.
+At e=S_N the fractional states must be bbpRecurrence(N+j+1).
+
+All interval bounds and thresholds remain explicit. Root-interface probes,
+the exact recurrence/anchor identities and endpoint consumers passed;
+kernel checks and independent review are complete. This component asserts
+no visitation premise, normality or early-hit estimate.
+The research log owns its bounds and outcomes. V/M4 remains open.
+
+### Modular comparison at dyadic anchors — 2026-11-28
+
+The [dyadic shadow argument](m4-fourier-windows.md#dyadic-anchors-give-later-modular-shadow-blocks)
+supplies a reviewed paper estimate for the actual tail. For N=2^s, selected
+shifts j=h(s+3)+v remove an integral asymptotic truncation and leave a signed
+error below2^(-s/4). The separated blocks reach order s^2/log(s); they are
+not a continuous window. The exact consumer requires a frozen-prefix hit
+in(a+e_s,b) at one of those shifts, with e_s tending to zero. Such hits for
+all targets and arbitrarily large anchors are still missing. No V premise
+has been proved. A separately reviewed
+[compatible-anchor extension](m4-fourier-windows.md#compatible-fine-grids-at-nearby-dyadic-anchors)
+preserves the unique high17 pole after the terminal index and uses the existing
+cover at depth d+1. It supplies arbitrarily large actual dyadic anchors with
+depth-d complete grids and the same shadow blocks. The remaining question is
+target placement within those blocks, retaining the full initialized prefix
+and N+j+1 recurrence offset. The
+[new denominator/grid component](m4-fourier-windows.md#lean-formalization-of-the-nearby-dyadic-grid)
+is kernel checked through the root export and exact audits; independent code
+review is complete. Its arbitrary-dyadic-exponent and fixed-word consequences
+retain complete-period scope. The [actual tail expansion](m4-fourier-windows.md#lean-formalization-of-the-actual-tail-expansion)
+now has a checked Lean component for all-order coefficient integrality,
+strict factorial moments and the signed finite remainder at every N>0 and K.
+Production audits and independent review passed. The [full comparison](m4-fourier-windows.md#lean-formalization-of-the-full-comparison)
+now implements integer clearing, every original shadow bound, nonvacuity for
+s>=128, the single common-anchor theorem and exact conditional finite transfer.
+Its root/build/audit checks pass; separate production review is complete.
+The actual frozen-prefix hit remains an explicit unproved premise. The existing
+[comparison model](m4-fourier-windows.md#both-resources-alone-do-not-supply-selected-target-hits)
+retains both resources with a rational constant and misses all selected times
+in a fixed target. Additional actual-BBP input is therefore necessary.
+The log owns the formalization cycle and independent research.
+
+### Quarter-anchor comparison classifier — 2026-11-29
+
+A new [paper investigation](m4-crt-phase.md#signed-quarter-anchor-prediction-on-the-actual-old-numerator-lattice)
+retains the actual zero-initialized quarter-prefix S_m at M=4m. A signed
+pure-dyadic filter predicts each later common-output prefix below the spacing
+1/den(S_m), with the full dyadic numerator cost retained. Exact short-gap BBP
+arithmetic bounds ambiguous columns by Q/8, uniformly over the original h
+shifts; this is not a count of signs or visits. Independent review found no defects;
+no new Lean implementation or V conclusion is claimed from this investigation.
+The ACTUAL p_j plus the high dyadic carry still needs cofinal placement in
+every interior target band. A subsequent [ordinary-kick and cofinal-pole test](m4-crt-phase.md#ordinary-physical-kicks-and-four-actual-dyadic-anchor-pole-lifts)
+determines the coarse forcing integer, but every candidate endpoint integer
+passes the guarded missing-word test at the same actual starting state.
+Four raw pole lifts have a signed vanishing sum on a cofinal subsequence;
+the remaining initialized head is retained. Its first nonbinary pole gives
+an explicit centered modular-power test. Independent review found no defects
+in this paper test; neither target placement nor even that single-pole
+collapse is proved. Do not replace the open placement with more relative
+brackets or a full-period argument.
+
+### Independent period heads and the actual numerator — 2026-11-29
+
+The [three-head paper screen](m4-crt-phase.md#independent-pschill-head-and-the-unselected-common-phase)
+checks a genuinely distinct Pschill/Euler representation after the simpler
+alternating Euler formula collapses to(A-Ahat)/2. Its exact reduced-
+denominator exponent is8/3 per aligned physical index, and its common gcd
+with A/Ahat has the same exponent at u,v=m+o(m). This
+improves denominator information but leaves finite phase sets that meet
+every fixed open arc asymptotically for an interface relaxing initialized
+numerators.
+Those alternatives do not obey all original zero-entry identities for pi.
+Aligned m=15L is not a dyadic anchor; any comparison there uses the full
+exact signed tail rather than a new small-error dyadic consumer. Independent
+review found no defects; the distinct identity and compression are paper results.
+
+A possible changed question is a quantitative nonlinear pi-squared lattice
+constraint; uniqueness under exact rational translations is insufficient.
+Its precision, conductor and actual missing-word exclusion would need to be
+tested against the [earlier scalar pi-squared screen](m4-shared-residuals.md#quadratic-periods-and-equal-cutoff-enclosures),
+without retaining an unknown W as though it were an available numeric bound.
+The old quadratic sign-to-zero enclosure fails Q_2 ε<1/2 asymptotically.
+A subsequent [Apéry precision bank](m4-shared-residuals.md#an-apéry-precision-test-for-rational-edits-of-the-initialized-orbit)
+charges the full reduced conductor and actual initialized evaluation error,
+and does cross that gate at paper level. A finite bank rejects nonzero
+rational edits with an absolute unspecified index constant; the zero edit
+still passes independently of word avoidance. No word-conditioned exclusion
+of that actual entry, new Lean theorem or V claim is supplied.
+
+The same investigation's actual mixed square cancels old double poles and
+strictly reduces the full conductor upper exponent from32n to88n/3, while
+its real remainder grows as16^n*pi/(16n). Its remaining-simple-pole density
+estimate gives no pointwise guarantee at dyadic anchors. Exact incomplete
+endpoint cofactor/canonical readout correlation is still missing. Independent
+review of these paper arguments is complete; do not infer a small circular
+remainder, target placement or V from the denominator saving.
+
+### Actual quadratic word-scale comparison — 2026-11-29
+
+The [quadratic cofactor calculation](m4-shared-residuals.md#actual-quadratic-cofactor-and-the-word-scale-collision-test)
+gives an independently reviewed paper conditional discriminator. Let
+P_n=floor(16^nπ), Z_n=floor(sqrt(T_(2n))), and H=floor(log_16 p).
+Z_n−P_n is 0 or 1 eventually; this correction is retained. On the common
+old-band interval I, the initialized cofactor jump V_p and rational source
+sum G_p satisfy V_p(n)−G_p(n)=−4(Z_(n+H)−16^H Z_n) modulo p.
+For an eventually omitted word w of length h, put
+s=log(16^h−1)/(h log16)<1. Let N_p count ordered pairs in I with
+V_p(n)−V_p(m)=G_p(n)−G_p(m)≠0. Omission forces N_p≫_w p^(2−s)
+for every sufficiently large prime. Proving N_p=o_w(p^(2−s)) on a cofinal
+prime sequence for each candidate word would settle the conditional test.
+This UPPER BOUND IS UNPROVED. The shorter-shift version has threshold
+p^(1+(1−s)/2) and shifts below p^((1+s)/2); it is the next question.
+A uniform p^(1+o(1)) total bound is stronger than needed and imposes local
+complexity beyond visitation. Windows here are broad physical prime windows,
+not a proved dyadic-index specialization. Source-only bounds control discarded
+source-equal pairs or different Fourier sums, not N_p. Absolute CRT products
+retain the square-root word phase after cancellation, so conductor precision
+alone cannot prove escape. No additional Lean declaration, analytic input
+formalization, actual pair upper estimate, or V/M4 acceptance is claimed.
+
+For this comparison the total joint count differs by O(p log p) from the
+root-block collision energy, which is within a factor four of true π
+length-H block collision energy. No arithmetic saving has been obtained
+by this change of presentation. Cofinal primes 2·16^H<p<4·16^H remove wrap.
+
+### Initialized quadratic reflection and square gaps — 2026-11-29
+
+The [square-gap investigation](m4-shared-residuals.md#the-initialized-near-shift-square-gaps)
+is independently reviewed paper mathematics. Two-radical elimination
+retains a denominator exp(64n+o(n)); its nonzero spacing is far below the
+word scale and gives no repetition-count saving. The actual squared row has
+zero reflected 2-adic sum and T_(2n)/8 is an exact analytic isometry of n.
+For a repeated literal root block, actual Q_i=T_(2i)−Z_i² labels satisfy
+v₂(Q_(n+H)−Q_(m+H))=3+v₂(n−m) in the no-wrap windows. This supplies an upper
+bound only after imposing a gap-label congruence. Total matching pairs may
+instead have separated labels; no supply of the tagged subset is established.
+The canonical Q mod256 sequence is nonperiodic, so assuming a continuous
+fixed-byte function of the index is now refuted. Its recurring word complexity
+has the same exponential rate as ordinary π digits; proving full rate would
+settle V but is an equivalent distribution question. No implication from the raw T congruence on
+a prescribed word-guard progression to the canonical root suffix has been
+established; the additional high-gap-divisibility condition remains unproved.
+The finite n=25 counterexample concerns only an unqualified mod256 rule,
+not that progression or an eventual claim.
+The common-index raw analytic graph has no fixed algebraic relation, without
+any use of π irrationality in that graph argument. Neither this structural
+fact nor the marginal isometry determines the Archimedean root branch.
+Gap-byte nonperiodicity already implies recurring complexity A(r)≥r+1;
+a superlinear lower bound would be new but would not prove V.
+Next test must obtain actual joint gap-label information, retaining real
+nearest-square selection, or identify a different selection mechanism.
+No new kernel declaration, full pair upper bound or V/M4 acceptance.
+
+### Finite-precision gap comparison — 2026-11-29
+
+The [gap-byte comparison and tag-cost screen](m4-shared-residuals.md#canonical-gap-bytes-exact-adjacent-obstruction-and-finite-precision-comparison)
+are independently reviewed paper arguments. The initial parity-state alphabet bounds
+were retracted; whether actual A(r)−r is unbounded remains OPEN.
+A corrected finite graph is an unaccepted candidate screen, not a proved bound.
+The exact surviving restriction excludes identical consecutive even gap
+residues modulo16. The raw clock is T2n≡8+184n+16n² modulo256.
+A quasi-Sturmian altered rational model has gap complexity≤r+63 and exact
+actual denominators, all leading raw quadratic odd-prime digits and growing
+dyadic agreement. Its modulus128 gap stream has period16; its bytes are
+aperiodic. Exact initialized forcing and same-π coupling are lost, so this
+is a comparison limitation rather than a counterexample to V.
+Current dyadic gap tags reduce exactly to index congruences on collisions;
+the missing-word lower pays the same tag cost. Source-only estimates and
+these nested tags therefore still give no total collision upper.
+Next quantitative question: can actual second-prime-digit constraints with
+logarithmic prime weight exceeding(16−8log2)n be used by a guarded real
+consumer? That threshold only defeats this particular steering mesh;
+additional constraints alone are neither a hit nor a complexity bound.
+The actual r+1 baseline, full collision bound and V/M4 status are unchanged.
+The finite alphabet certificate is deferred: revisit only if this finite
+classification becomes necessary support for an actual escape lemma, rather
+than building new formal tooling for a constant-only complexity improvement.
+
+### Second-prime-digit coherence and rational locking — 2026-11-29
+
+The [higher local digit calculation](m4-shared-residuals.md#second-pole-digits-guarded-positive-square-roots-and-window-coherence)
+gives the exact p² normalized pole sum, including the Fermat quotient and
+rational carry. No distribution of Fermat quotients is assumed. Two pole
+bands have log mass32n/3; five have40n/3. With full small-prime saturation,
+remaining denominators have adjacent LCM exponent16/(L+1). Two poles lock
+a common-period comparison with uniformly O(1) squared error on a fixed-gap
+progression; five lock coarse positive roots
+with bounded carries. Coprime endcaps on a chain ending at O(n²) force the
+shift to zero. This reconstructs actual heads, but the zero class remains
+compatible with hypothetical avoidance. The actual application is paper-only,
+with independent review complete. Changed incoming seeds preserve selected local
+digits, forcing within a window and the exact signed tail relative to their
+chosen period, while realizing arbitrary prescribed root blocks for relative
+length eta< (8/3)/log16−1/2. Periods may change between windows; these are not
+fixed-entry counterexamples to V or rational-entry transfers for linear π.
+
+The generic finite arithmetic core is kernel checked in
+[RationalLock.lean](../PiDisjunctivity/RationalLock.lean), with independent review complete.
+Its public statements retain positive allowed denominators, rational-denominator
+divisibility and the strict adjacent spacing bounds; zero reconstruction also
+requires coprime endpoint grids and magnitude below1. Root exports, full-type
+and boundary checks, and three standard-axiom guards are inTest.lean.
+No BBP pole, PNT, root-floor or actual visitation estimate is formalized by
+this support. Next investigation must constrain the literal initialized zero
+class across guarded windows, rather than infer a hit from reconstruction.
+V/M4 and the full actual collision/complexity estimates remain open.
+
+The [two-edge regular-gap screen](m4-shared-residuals.md#two-initialized-quadratic-edges-and-regular-gap-digits)
+passed independent paper review and focused recheck. Exact forcing gives regular-digit
+motion across two linear windows and a≤56h bound per fixed residue carry
+pair and fixed rescaled increment pair (Q_i,Q_(i+h)) on logarithmic windows.
+Fixed unscaled label differences give moving Q targets; the zero pair is
+unaffected by this distinction. Both apply even to artificial bounded-carry paths avoiding a chosen
+word. Under omission, a fixed pair of regular increments has only
+O_w(p^s log p) matches; no source lower supplying enough matches is proved.
+The all-zero pair is already sparse on average without omission. Next test:
+compute moving comparison increments from an independent real enclosure,
+then charge their dependence on the same physical index before attempting
+a nonidentity count. Split out same-carry comparisons and the zero-carry
+Q_i=D_i identity before seeking a match lower on the remaining cases. Substituting the unknown true floor or leaving arbitrary
+labels gives no new constraint. Principal pole digits cancel; the surveyed
+base-averaged Fermat-quotient theorems provide no missing transfer.
+
+The [moving linear prediction](m4-shared-residuals.md#moving-linear-head-predictions-and-sparse-regular-matches)
+passed independent paper review and focused recheck. A new sparse rational-target count
+O(p^(2/3)+sqrt(pD)) reuses the existing finite-field pole classification.
+At h=floor(log_16(p)/6), word omission with exponent s<1 bounds FULL raw
+linear/quadratic-gap matches by O_w(p^((2+s)/3)); the zero-carry scalar
+identity is removed by testing the pair. No matching lower is proved for
+the initialized seed. A changed tiny linear seed suppresses matches on any
+finite collection of windows while retaining all actual quadratic roots and
+finite real enclosures; it loses initialization or an equivalent global
+same-π tail constraint. At shorter lengths the full-pair count is already
+sublinear without omission. This is no ordinary word-count upper or V.
+Next test: a direct signed square annulus with terminal residue and interior
+margin. The annulus and periodized root test differ by O_W(16^(−i)),
+with exponentially small summed error on physical windows. Derive exact
+Fourier coefficients or completion costs and identify an independently
+estimable initialized-source term; reject the route if it merely reproduces
+the old lacunary root moments.
+
+The [exact annulus/completion screen](m4-shared-residuals.md#exact-signed-annulus-completion-cost-and-primitive-shadows)
+passed independent paper review and focused rechecks. An alias-free dyadic expansion of the
+original signed kernel has Ω_(B,W)(sqrt(16^i)) absolute cost after its inner
+quadratic cancellation; a signed joint estimate remains missing. The full
+odd complementary character has period Q_i. All-h replacement of the small
+quadratic tail costs O(f_i), so neither extra precision nor termwise bounds
+produce a word. Suspend bare Poisson and this triangle-inequality consumer.
+Next exact arithmetic test: q=3^r→∞, L=q/3, i≥q, S_(i+L)=N/D reduced;
+can qN modulo3·16^L D lie within strictD/4 of16^L D or2·16^L D cofinally?
+This primitive-shadow predicate would give a full permitted mesh3/q and
+arbitrarily late interior visits, but its actual placement is unproved.
+The scale O(16^(−L)/q) alone does not give the strict predicate. The explicit
+unrestricted converse uses an orbit interval of radius16^(−L)/(8q) and tail
+q t_(i+L)<1/8; it supplies no prime-window anchors. Absent extra physical
+restrictions the predicate is qualitatively equivalent to V.
+Charge the complete moving denominator and complement; reductions to only
+3 or16^L and generic rational-spacing bounds do not supply the condition.
+
+The [primitive-source screen](m4-shared-residuals.md#primitive-bbp-towers-signed-reservoirs-and-predecessor-complexity)
+passed independent paper review and focused rechecks. Actual3-adic tower/dilation identities
+and recoding costs do not place the full numerator. A conductor of the
+required leading size can be paid by late actual primes, but its signed
+share exceeds the primitive tolerance and is canceled by actual companion
+rows. A separate explicit suffix is dense modulo3 at fixed margins; its
+old prefix at the same s remains unknown. A targeted logarithm bound only
+gives a necessary lower on rational-proxy denominators on successful towers.
+No fixed-target constant may be applied to the moving full-height prefix.
+Next weaker test: for fixed κ>0, do cofinally many actual predecessor phases
+escape all L^(−κ) neighborhoods of rationals with1≤v≤exp(sqrt(s))? This
+is necessary for the matched shadow route, not sufficient. The direct
+baseline is ||vW_s||>vL_s^(−κ) for every integer v in the cap, with nearest-
+integer norm. Two failed endpoints may have different denominators, so a
+pair certificate must rule out the near-return inequality up to their
+PRODUCT cap exp(sqrt(s)+sqrt(t)); both pair indices must grow. Retain full
+complementary factors and the old-prime identity modulo3. Thin tower
+anchors are not supplied even by normality, and a pure-prime mean, local
+unit or complete period cannot replace actual numerator placement.
 
 ## 6. Assemble the proof of the original conjecture
 
@@ -672,5 +1567,82 @@ conditional transfer and P3's cell conversion complete M1. The full checked
 B1 identity completes M2. B2 supplies the exact orbit bridge and B3 supplies
 vanishing error, completing the required M3 arithmetic infrastructure. The B4
 transfer still needs V. B3 acceptance is recorded in its handoff. Step 5 research
-requires separate authorization; completing more infrastructure is not evidence that the
-open visitation problem is solved.
+was authorized by the invoked M4 prompt; its bounded outcome is incomplete.
+Completing more infrastructure is not evidence that the open visitation problem
+is solved. Use the M4 handoff before proposing a new research cycle.
+
+
+The [consecutive-anchor and terminal-quotient screen](m4-shared-residuals.md#consecutive-anchor-escape-and-the-initialized-terminal-quotient)
+passed independent paper review and focused rechecks. Broad coarse escape holds at all but
+Oκ(L/log L) linear-window anchors for every real seed; the actual suffix
+cancels its forcing. The primitive linear-window requirement fails for almost
+every period. Enlarged windows H=L²16^L are metrically calibrated, but give
+no actual π estimate. A sufficient aligned-word test on floor(L S_(2H))
+retains its exact Euclidean remainder; size/gcd/very narrow real bounds still
+leave every low-digit class available without the initialized numerator
+congruence. Next test is joint control of that remainder and the dyadic suffix.
+The isolated matched-anchor escape remains open, and the earlier Bugeaud
+necessity is not transferred to the enlarged scale. No new Lean declaration,
+actual primitive supply or V/M4 acceptance.
+
+
+The [short-period shadow consumer](m4-shared-residuals.md#short-period-uncertainty-in-an-initialized-primitive-shadow)
+passed independent paper review and focused recheck. A primitive q=3L shadow tolerates any
+unknown r-periodic additive phase when r=o(L), uniformly over the permitted
+L shifts, even if r does not divide L. The initialized source admits literal
+17-primary elisions, with every other prime component and future kick retained.
+A growing full incoming17 factor can also be removed, but later higher poles
+remain. The discarded modulus has logE=o(L); no leading conductor reduction
+or actual complementary hit follows. PeriodL can fail. The remaining premise
+is cofinal signed primitive smallness for the exact complement, with strict
+error, all permitted shifts and recurrence indexn+1. V/M4 remain incomplete;
+no new Lean theorem or actual π word occurrence.
+
+
+The [polynomial prime-power phase extension](m4-shared-residuals.md#polynomial-17-primary-uncertainty-in-an-initialized-primitive-shadow)
+passed independent paper review and focused recheck. Repeated finite differencing tolerates
+any17-primary phase of conductor≤L^C for fixedC, and the same for conductors
+supported on a fixed finite set of odd primes excluding3. Full actual17 parts
+at polynomial anchors qualify, including source clocks with phase period≥4L.
+This strengthens the conditional shadow consumer beyondperiodoL, but supplies
+no signed primitive placement of its initialized complement and exact kicks.
+Adaptive polynomial17 elision still fails generically for each fixed sequence
+of deterministic subexponential-size anchor sets, independent of the changed
+period. Exponential17 phases can spoil covering, so no extension to full
+primary factors at H=L²16^L follows. V/M4 remain incomplete; no Lean change.
+
+
+The [mixed-modulus interval extension](m4-shared-residuals.md#a-uniform-mixed-modulus-interval-estimate-and-the-exact-17-part-of-the-initialized-denominator)
+passed independent paper/source review. A fixed two-difference bridge applies
+Kerr–Mérai–Shparlinski Cor2.12 to reduced17 conductors with
+logE≤(logL)^(3/2−ε). All source parameters and unit/interval hypotheses remain.
+The actual full17 denominator is exactly the greatest17-power≤8i+6 at EVERY
+anchor. This covers explicit superpolynomial source clocks but not exponential
+H=L²16^L clocks. A model matching the actual first-pole unit can still avoid
+the target at exponential conductor. Actual signed placement of the retained
+complement, other primes and all forward kicks remains open. V/M4 remain
+incomplete; no source proof audit, Lean port or actual π-word occurrence.
+
+
+The [coherent initialized17 residues](m4-shared-residuals.md#coherent-initialized-17-primary-residues-and-separation-of-small-primitive-numerators)
+passed independent paper review and focused rechecks. Exact17-dilation gives sharp difference
+K_(ν+1)−K_ν≡−2·17^ν mod17^(ν+1) and the second unit208mod289. Canonical
+numerators are coherent across all pole scales. At exponential word scales,
+primitive balanced lifts obeyB_(n+h)+3^hB_n≥E_n, excluding subexponential
+small numerators on a density-one set and giving a limsup lower bound of1/3,
+optimal under coherence alone.
+Changed coherent units show sparse cofinal-small scales can still occur,
+even matching any fixed actual jet and the sharp normalized difference law.
+No omission-to-small-numerator implication or actual complementary hit is
+proved. V/M4 remain incomplete; no Lean change or new source identification.
+
+
+The [anchor-height calibration](m4-shared-residuals.md#the-required-shadow-precision-excludes-sublinear-anchors)
+passed independent paper/source review and focused recheck. A relaxed actual primitive-shadow
+hit with logE=o(L) requires liminf i/L≥1/(μ−1) under the stated rational
+approximation lower bound; the assessed μ=8 choice gives1/7. The normalized
+terminal complement retains odd denominator with liminf logd/L≥48/7 using
+the existing actual denominator rate. This excludes small-head shortcuts at
+o(L) successful anchors, not arbitrary early visits or V. It does not constrain
+an auxiliary incoming prefix cutoff separately from its later anchor. No
+actual hit, covering gain or V/M4 acceptance follows.
