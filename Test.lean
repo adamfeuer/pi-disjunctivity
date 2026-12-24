@@ -3392,3 +3392,242 @@ info: 'PiDisjunctivity.bbpPartialSumRat_den_padicValNat_five_eq_sup' depends on 
 #print axioms PiDisjunctivity.bbpPartialSumRat_den_padicValNat_five_eq_sup
 
 end Wave2PhaseAAudit
+
+section Wave2PhaseBAudit
+
+open PiDisjunctivity PiDisjunctivity.Stoneham
+
+-- Concrete non-vacuous instantiations of Cycle 5 Theorems A & B in base 16.
+example : IsNormalInBase 16 (smoothBBP 16 {3, 5}) := by
+  refine isNormalInBase_smoothBBP 16 (by decide) {3, 5} (by decide) ?_
+  intro p hp
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  rcases hp with rfl | rfl <;> decide
+
+example : IsDisjunctive 16 (smoothBBP 16 {3, 5}) := by
+  refine isDisjunctive_smoothBBP 16 (by decide) {3, 5} (by decide) ?_
+  intro p hp
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  rcases hp with rfl | rfl <;> decide
+
+example : IsNormalInBase 16 (stonehamConst 16 3) :=
+  isNormalInBase_stonehamConst 16 3 (by decide) (by decide)
+
+example : IsDisjunctive 16 (stonehamConst 16 3) :=
+  isDisjunctive_stonehamConst 16 3 (by decide) (by decide)
+
+example : IsNormalInBase 16 (stonehamConst 16 3 + stonehamConst 16 5) := by
+  refine isNormalInBase_stoneham_add 16 3 5 (by decide) (by decide) (by decide) ?_
+  intro u v hu _ hpow
+  have h3 : 3 ∣ 5 ^ v := hpow ▸ dvd_pow_self 3 (by omega)
+  have h35 : 3 ∣ 5 := (by decide : Nat.Prime 3).dvd_of_dvd_pow h3
+  exact (by decide : ¬ (3 ∣ 5)) h35
+
+example : IsDisjunctive 16 (stonehamConst 16 3 + stonehamConst 16 5) := by
+  refine isDisjunctive_stoneham_add 16 3 5 (by decide) (by decide) (by decide) ?_
+  intro u v hu _ hpow
+  have h3 : 3 ∣ 5 ^ v := hpow ▸ dvd_pow_self 3 (by omega)
+  have h35 : 3 ∣ 5 := (by decide : Nat.Prime 3).dvd_of_dvd_pow h3
+  exact (by decide : ¬ (3 ∣ 5)) h35
+
+-- Non-coprime pairwise multiplicatively independent triple: c = ![3, 5, 15] in base 16.
+example : IsDisjunctive 16 (multiStonehamSum 16 ![3, 5, 15]) := by
+  refine isDisjunctive_multiStonehamSum 16 (by decide) (by decide) ![3, 5, 15] ?_ ?_
+  · intro r
+    fin_cases r <;> decide
+  · intro r₁ r₂ hne u v hu hv hpow
+    fin_cases r₁ <;> fin_cases r₂
+    · exact hne rfl
+    · have h3 : 3 ∣ 5 ^ v := hpow ▸ dvd_pow_self 3 (by omega)
+      exact (by decide : ¬ (3 ∣ 5)) ((by decide : Nat.Prime 3).dvd_of_dvd_pow h3)
+    · have h5 : 5 ∣ 3 ^ u := hpow.symm ▸ dvd_trans (by decide : 5 ∣ 15) (dvd_pow_self 15 (by omega))
+      exact (by decide : ¬ (5 ∣ 3)) ((by decide : Nat.Prime 5).dvd_of_dvd_pow h5)
+    · have h5 : 5 ∣ 3 ^ v := hpow ▸ dvd_pow_self 5 (by omega)
+      exact (by decide : ¬ (5 ∣ 3)) ((by decide : Nat.Prime 5).dvd_of_dvd_pow h5)
+    · exact hne rfl
+    · have h3 : 3 ∣ 5 ^ u := hpow.symm ▸ dvd_trans (by decide : 3 ∣ 15) (dvd_pow_self 15 (by omega))
+      exact (by decide : ¬ (3 ∣ 5)) ((by decide : Nat.Prime 3).dvd_of_dvd_pow h3)
+    · have h5 : 5 ∣ 3 ^ v := hpow ▸ dvd_trans (by decide : 5 ∣ 15) (dvd_pow_self 15 (by omega))
+      exact (by decide : ¬ (5 ∣ 3)) ((by decide : Nat.Prime 5).dvd_of_dvd_pow h5)
+    · have h3 : 3 ∣ 5 ^ v := hpow ▸ dvd_trans (by decide : 3 ∣ 15) (dvd_pow_self 15 (by omega))
+      exact (by decide : ¬ (3 ∣ 5)) ((by decide : Nat.Prime 3).dvd_of_dvd_pow h3)
+    · exact hne rfl
+
+-- Direct instantiation of Cycle 5 Theorem A (power-saving bound for {3, 5}-smooth moduli).
+example : ∃ σ : ℝ, 0 < σ ∧ ∃ C : ℝ, 0 < C ∧
+    ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ ({3, 5} : Finset ℕ)) →
+    ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+    ∀ (L : ℕ), (M : ℝ) ^ ((1 : ℝ) / 4) ≤ (L : ℝ) →
+      ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (16 : ℝ) ^ n / (M : ℝ))‖ ≤
+        C * (L : ℝ) * (M : ℝ) ^ (-σ) := by
+  refine incomplete_geom_expSum_power_saving 16 (by decide) {3, 5} ?_ ((1 : ℝ) / 4) (by norm_num)
+  intro p hp
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  rcases hp with rfl | rfl <;> decide
+
+-- Odd base b = 3 with p = 2 ∈ S and prime-order resonance 2 ∣ ord_7(3) = 6 (I2).
+example : IsNormalInBase 3 (smoothBBP 3 {2, 7}) := by
+  refine isNormalInBase_smoothBBP 3 (by decide) {2, 7} (by decide) ?_
+  intro p hp
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  rcases hp with rfl | rfl <;> decide
+
+example : IsDisjunctive 3 (smoothBBP 3 {2, 7}) := by
+  refine isDisjunctive_smoothBBP 3 (by decide) {2, 7} (by decide) ?_
+  intro p hp
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  rcases hp with rfl | rfl <;> decide
+
+example : ∃ σ : ℝ, 0 < σ ∧ ∃ C : ℝ, 0 < C ∧
+    ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ ({2, 7} : Finset ℕ)) →
+    ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+    ∀ (N₁ N₂ : ℕ), (M : ℝ) ^ ((1 : ℝ) / 3) ≤ ((N₂ - N₁ : ℕ) : ℝ) →
+      ‖∑ n ∈ Finset.Ico N₁ N₂, eCircle ((a : ℝ) * (3 : ℝ) ^ n / (M : ℝ))‖ ≤
+        C * ((N₂ - N₁ : ℕ) : ℝ) * (M : ℝ) ^ (-σ) := by
+  refine incomplete_geom_expSum_power_saving_Ico 3 (by decide) {2, 7} ?_
+    ((1 : ℝ) / 3) (by norm_num)
+  intro p hp
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  rcases hp with rfl | rfl <;> decide
+
+/--
+info: 'PiDisjunctivity.Stoneham.isEquidistributed_of_weyl_criterion_pos' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isEquidistributed_of_weyl_criterion_pos
+
+/--
+info: 'PiDisjunctivity.Stoneham.isNormalInBase_iff_digitBlockFreq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isNormalInBase_iff_digitBlockFreq
+
+/--
+info: 'PiDisjunctivity.Stoneham.isDisjunctive_of_isNormalInBase' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isDisjunctive_of_isNormalInBase
+
+/--
+info: 'PiDisjunctivity.Stoneham.sum_prodTupleCount_bound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.sum_prodTupleCount_bound
+
+/--
+info: 'PiDisjunctivity.Stoneham.weyl_inequality_exact_rat' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.weyl_inequality_exact_rat
+
+/--
+info: 'PiDisjunctivity.Stoneham.modOne_crt_decomp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.modOne_crt_decomp
+
+/--
+info: 'PiDisjunctivity.Stoneham.simultaneous_poly_truncation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.simultaneous_poly_truncation
+
+/--
+info: 'PiDisjunctivity.Stoneham.scaled_leading_den_bounds' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.scaled_leading_den_bounds
+
+/--
+info: 'PiDisjunctivity.Stoneham.leading_den_bounds' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.leading_den_bounds
+
+/--
+info: 'PiDisjunctivity.Stoneham.incomplete_geom_expSum_bound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.incomplete_geom_expSum_bound
+
+/--
+info: 'PiDisjunctivity.Stoneham.incomplete_geom_expSum_power_saving' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.incomplete_geom_expSum_power_saving
+
+/--
+info: 'PiDisjunctivity.Stoneham.incomplete_geom_expSum_power_saving_Ico' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.incomplete_geom_expSum_power_saving_Ico
+
+/--
+info: 'PiDisjunctivity.Stoneham.isNormalInBase_smoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isNormalInBase_smoothBBP
+
+/--
+info: 'PiDisjunctivity.Stoneham.isDisjunctive_smoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isDisjunctive_smoothBBP
+
+/--
+info: 'PiDisjunctivity.Stoneham.isNormalInBase_multiStonehamSum' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isNormalInBase_multiStonehamSum
+
+/--
+info: 'PiDisjunctivity.Stoneham.isDisjunctive_multiStonehamSum' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isDisjunctive_multiStonehamSum
+
+/--
+info: 'PiDisjunctivity.Stoneham.isNormalInBase_stonehamConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isNormalInBase_stonehamConst
+
+/--
+info: 'PiDisjunctivity.Stoneham.isDisjunctive_stonehamConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isDisjunctive_stonehamConst
+
+/--
+info: 'PiDisjunctivity.Stoneham.isNormalInBase_stoneham_add' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isNormalInBase_stoneham_add
+
+/--
+info: 'PiDisjunctivity.Stoneham.isDisjunctive_stoneham_add' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isDisjunctive_stoneham_add
+
+end Wave2PhaseBAudit

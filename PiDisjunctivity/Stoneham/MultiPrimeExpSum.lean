@@ -1,0 +1,785 @@
+/-
+Copyright (c) 2026 Adam Feuer. All rights reserved.
+SPDX-License-Identifier: MIT
+Authors: Adam Feuer
+-/
+module
+
+public import PiDisjunctivity.Stoneham.WeylDifferencing
+public import PiDisjunctivity.Stoneham.SimultaneousLTE
+import Mathlib.Tactic
+
+/-!
+# Multi-prime incomplete geometric exponential-sum bounds
+
+This module combines the exact-rational Weyl inequality (`weyl_inequality_exact_rat`) with the
+simultaneous Lifting-the-Exponent polynomialization engine (`SimultaneousLTE`) to establish
+uniform incomplete exponential-sum bounds for geometric progressions modulo arbitrary `S`-smooth
+moduli `M`:
+
+1. `coprime_mul_pow_of_smooth`: multiplying a coprime numerator by `b ^ k` preserves coprimality
+   to any `S`-smooth modulus `M` when every `p ∈ S` is coprime to `b`.
+2. `incomplete_geom_expSum_bound`: explicit degree-`d` incomplete Weyl bound for
+   `∑_{n < L} e(a * b ^ n / M)` valid for all `L ≥ 1` and all `S`-smooth `M ≥ 1`.
+3. `incomplete_geom_expSum_power_saving`: uniform power-saving bound `C * L * M ^ (-σ)` for all
+   `L ≥ M ^ δ` (including the long-range regime `L > M` via block decomposition).
+4. `incomplete_geom_expSum_power_saving_Ico`: shifted-interval version over `Finset.Ico N₁ N₂`.
+-/
+
+public section
+
+namespace PiDisjunctivity.Stoneham
+
+open scoped Real
+
+/-! ### Elementary `eCircle` properties -/
+
+private lemma eCircle_add_aux (x y : ℝ) : eCircle (x + y) = eCircle x * eCircle y := by
+  rw [eCircle, eCircle, eCircle, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+private lemma norm_eCircle_aux (t : ℝ) : ‖eCircle t‖ = 1 := by
+  rw [eCircle]
+  have h : 2 * (Real.pi : ℂ) * Complex.I * (t : ℂ) =
+      ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I := by
+    push_cast
+    ring
+  rw [h, Complex.norm_exp_ofReal_mul_I]
+
+private lemma eCircle_int_aux (k : ℤ) : eCircle (k : ℝ) = 1 := by
+  rw [eCircle]
+  have h : 2 * (Real.pi : ℂ) * Complex.I * ((k : ℝ) : ℂ) =
+      (k : ℂ) * (2 * Real.pi * Complex.I) := by
+    push_cast
+    ring
+  rw [h, Complex.exp_int_mul_two_pi_mul_I]
+
+private lemma eCircle_add_int_aux (t : ℝ) (k : ℤ) : eCircle (t + (k : ℝ)) = eCircle t := by
+  rw [eCircle_add_aux, eCircle_int_aux, mul_one]
+
+/-! ### Congruence-class and block splitting of `Finset.range` -/
+
+private lemma mul_add_lt_iff_lt_div {q L w z : ℕ} (hw : w < q) :
+    q * z + w < L ↔ z < (L + q - 1 - w) / q := by
+  have hq : 0 < q := lt_of_le_of_lt (Nat.zero_le w) hw
+  have hstep : z < (L + q - 1 - w) / q ↔ q * (z + 1) ≤ L + q - 1 - w := by
+    rw [Nat.lt_iff_add_one_le, Nat.le_div_iff_mul_le hq, mul_comm]
+  rw [hstep, mul_add, mul_one]
+  omega
+
+private lemma sum_range_mod_split {α : Type*} [AddCommMonoid α] (f : ℕ → α)
+    {q : ℕ} (hq : 0 < q) (L : ℕ) :
+    ∑ n ∈ Finset.range L, f n =
+      ∑ w ∈ Finset.range q, ∑ z ∈ Finset.range ((L + q - 1 - w) / q), f (q * z + w) := by
+  symm
+  rw [Finset.sum_sigma' (Finset.range q) (fun w => Finset.range ((L + q - 1 - w) / q))
+    (fun w z => f (q * z + w))]
+  refine Finset.sum_nbij (fun p => q * p.2 + p.1) ?_ ?_ ?_ (fun _ _ => rfl)
+  · intro p hp
+    simp only [Finset.mem_sigma, Finset.mem_range] at hp
+    simp only [Finset.mem_range]
+    exact (mul_add_lt_iff_lt_div hp.1).mpr hp.2
+  · intro p₁ hp₁ p₂ hp₂ heq
+    simp only [Finset.mem_coe, Finset.mem_sigma, Finset.mem_range] at hp₁ hp₂
+    dsimp only at heq
+    have hw : p₁.1 = p₂.1 := by
+      have h1 : (q * p₁.2 + p₁.1) % q = p₁.1 := by
+        rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hp₁.1]
+      have h2 : (q * p₂.2 + p₂.1) % q = p₂.1 := by
+        rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hp₂.1]
+      rw [← h1, heq, h2]
+    have hz : p₁.2 = p₂.2 := by
+      have hmul : q * p₁.2 = q * p₂.2 := by omega
+      exact Nat.eq_of_mul_eq_mul_left hq hmul
+    cases p₁
+    cases p₂
+    simp only at hw hz
+    subst hw hz
+    rfl
+  · intro n hn
+    simp only [Finset.mem_coe, Finset.mem_range] at hn
+    refine ⟨⟨n % q, n / q⟩, ?_, ?_⟩
+    · simp only [Finset.mem_coe, Finset.mem_sigma, Finset.mem_range]
+      refine ⟨Nat.mod_lt n hq, ?_⟩
+      rw [← mul_add_lt_iff_lt_div (Nat.mod_lt n hq), Nat.div_add_mod]
+      exact hn
+    · exact Nat.div_add_mod n q
+
+private lemma sum_range_mod_split_card {q : ℕ} (hq : 0 < q) (L : ℕ) :
+    ∑ w ∈ Finset.range q, (((L + q - 1 - w) / q : ℕ) : ℝ) = (L : ℝ) := by
+  have h := sum_range_mod_split (fun _ : ℕ => (1 : ℝ)) hq L
+  simpa only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one] using h.symm
+
+private lemma class_len_bounds {q L w : ℕ} (hw : w < q) (hL : 2 * q ≤ L) :
+    1 ≤ (L + q - 1 - w) / q ∧
+      (L + q - 1 - w) / q ≤ L ∧
+      (L : ℝ) / (2 * (q : ℝ)) ≤ (((L + q - 1 - w) / q : ℕ) : ℝ) := by
+  have hq : 0 < q := lt_of_le_of_lt (Nat.zero_le w) hw
+  set Z : ℕ := (L + q - 1 - w) / q
+  have hZ_ge1 : 1 ≤ Z := by
+    rw [Nat.le_div_iff_mul_le hq]
+    omega
+  have hZ_leL : Z ≤ L := by
+    have hlt : Z < L + 1 := by
+      rw [Nat.div_lt_iff_lt_mul hq]
+      have hqL : L ≤ L * q := Nat.le_mul_of_pos_right L hq
+      rw [add_mul, one_mul]
+      omega
+    omega
+  have hZ_lower_nat : L ≤ 2 * q * Z := by
+    have hdm : q * Z + (L + q - 1 - w) % q = L + q - 1 - w :=
+      Nat.div_add_mod (L + q - 1 - w) q
+    have hmod : (L + q - 1 - w) % q < q := Nat.mod_lt _ hq
+    have hassoc : 2 * q * Z = 2 * (q * Z) := by ring
+    omega
+  have hZ_lower : (L : ℝ) / (2 * (q : ℝ)) ≤ (Z : ℝ) := by
+    have hqR : (0 : ℝ) < 2 * (q : ℝ) := by
+      have : (0 : ℝ) < (q : ℝ) := Nat.cast_pos.mpr hq
+      linarith
+    rw [div_le_iff₀ hqR]
+    have hR : (L : ℝ) ≤ 2 * (q : ℝ) * (Z : ℝ) := by exact_mod_cast hZ_lower_nat
+    linarith
+  exact ⟨hZ_ge1, hZ_leL, hZ_lower⟩
+
+private lemma sum_range_mul_blocks {α : Type*} [AddCommMonoid α] (f : ℕ → α) (M q : ℕ) :
+    ∑ n ∈ Finset.range (q * M), f n =
+      ∑ k ∈ Finset.range q, ∑ j ∈ Finset.range M, f (k * M + j) := by
+  induction q with
+  | zero => simp
+  | succ q ih =>
+    rw [Nat.succ_mul, Finset.sum_range_add, ih, Finset.sum_range_succ]
+
+private lemma sum_range_block_split {α : Type*} [AddCommMonoid α] (f : ℕ → α) (M q R : ℕ) :
+    ∑ n ∈ Finset.range (q * M + R), f n =
+      (∑ k ∈ Finset.range q, ∑ j ∈ Finset.range M, f (k * M + j)) +
+        ∑ j ∈ Finset.range R, f (q * M + j) := by
+  rw [Finset.sum_range_add, sum_range_mul_blocks]
+
+/-! ### Coprimality preservation for `S`-smooth moduli -/
+
+/-- Multiplying an integer `a` coprime to an `S`-smooth modulus `M` by `b ^ k` preserves
+coprimality to `M`, provided every prime `p ∈ S` is coprime to `b`. -/
+theorem coprime_mul_pow_of_smooth (b : ℕ) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) {M : ℕ}
+    (hM_smooth : ∀ p, p.Prime → p ∣ M → p ∈ S) {a : ℤ}
+    (ha : Nat.Coprime a.natAbs M) (k : ℕ) :
+    Nat.Coprime (a * (b : ℤ) ^ k).natAbs M := by
+  have hbM : Nat.Coprime b M := by
+    by_contra hnc
+    rw [Nat.coprime_iff_gcd_eq_one] at hnc
+    obtain ⟨p, hp, hpdvd⟩ := Nat.exists_prime_and_dvd hnc
+    have hpb : p ∣ b := dvd_trans hpdvd (Nat.gcd_dvd_left b M)
+    have hpM : p ∣ M := dvd_trans hpdvd (Nat.gcd_dvd_right b M)
+    have hcop : p.Coprime b := (hS p (hM_smooth p hp hpM)).2
+    exact hp.not_dvd_one (hcop.gcd_eq_one ▸ Nat.dvd_gcd (dvd_refl p) hpb)
+  rw [Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast]
+  exact ha.mul_left (hbM.pow_left k)
+
+/-! ### Degree-`d` incomplete geometric exponential-sum bound -/
+
+/-- **Multi-prime incomplete geometric exponential-sum bound**:
+For every base `b ≥ 2`, finite set `S` of primes coprime to `b`, degree `d ≥ 2`, and `ε > 0`,
+there exists a constant `C > 0` (depending only on `b`, `S`, `d`, `ε`) such that for every
+`S`-smooth modulus `M ≥ 1`, every `a` coprime to `M`, and every length `L ≥ 1`,
+`‖∑_{n < L} e(a * b ^ n / M)‖ ≤`
+`C * L ^ (1 + ε) * (M ^ (-1/(d+1)) + M ^ (1/(d+1)) / L + M / L ^ d) ^ (1 / 2 ^ (d - 1))`. -/
+theorem incomplete_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
+      ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+      ∀ (L : ℕ), 1 ≤ L →
+        ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+          C * (L : ℝ) ^ (1 + ε) *
+            ((M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) +
+              (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) +
+              (M : ℝ) / (L : ℝ) ^ d) ^ ((1 : ℝ) / (2 : ℝ) ^ (d - 1)) := by
+  let t₀ : ℕ := basePeriod b S
+  have ht0_pos : 0 < t₀ := basePeriod_pos b S hS
+  have ht0R_pos : (0 : ℝ) < (t₀ : ℝ) := Nat.cast_pos.mpr ht0_pos
+  have h2t0_ge1 : (1 : ℝ) ≤ 2 * (t₀ : ℝ) := by
+    have : (1 : ℝ) ≤ (t₀ : ℝ) := by exact_mod_cast ht0_pos
+    linarith
+  let D_fac : ℕ := leadingDenLowerFactor b S d
+  have hD_fac_pos : 0 < D_fac := leadingDenLowerFactor_pos b S (fun p hp => (hS p hp).1) d
+  have hD_facR_pos : (0 : ℝ) < (D_fac : ℝ) := Nat.cast_pos.mpr hD_fac_pos
+  obtain ⟨C_W, hC_W_pos, hWeyl⟩ := weyl_inequality_exact_rat d hd ε hε
+  let θ : ℝ := (1 : ℝ) / (2 : ℝ) ^ (d - 1)
+  have hθ_pos : 0 < θ := by positivity
+  let K_D : ℝ := max (D_fac : ℝ) ((2 * (t₀ : ℝ)) ^ d)
+  have hK_D_pos : 0 < K_D := lt_of_lt_of_le hD_facR_pos (le_max_left _ _)
+  let C : ℝ := max ((2 * (t₀ : ℝ)) ^ θ) (C_W * K_D ^ θ)
+  have hC_pos : 0 < C := lt_of_lt_of_le (Real.rpow_pos_of_pos (by linarith) θ) (le_max_left _ _)
+  refine ⟨C, hC_pos, fun M hM hM_smooth a ha L hL => ?_⟩
+  let P : ℕ := simultaneousStep b S d M
+  have hP_pos : 0 < P := simultaneousStep_pos b S (fun p hp => (hS p hp).1) d M
+  have hPR_pos : (0 : ℝ) < (P : ℝ) := Nat.cast_pos.mpr hP_pos
+  have hP_le : (P : ℝ) ≤ (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) :=
+    simultaneousStep_le_rpow b hb S hS d hM hM_smooth
+  let q : ℕ := t₀ * P
+  have hq_pos : 0 < q := mul_pos ht0_pos hP_pos
+  have hMpos : (0 : ℝ) < (M : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hLpos : (0 : ℝ) < (L : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hLge1 : (1 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL
+  have hd1_pos : (0 : ℝ) < (d : ℝ) + 1 := by positivity
+  let B : ℝ :=
+    (M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) +
+      (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) +
+      (M : ℝ) / (L : ℝ) ^ d
+  have hB_pos : 0 < B := by positivity
+  by_cases hLsmall : L < 2 * q
+  · have hL_le_2q : (L : ℝ) ≤ 2 * (t₀ : ℝ) * (P : ℝ) := by
+      have : (L : ℝ) ≤ (2 * q : ℕ) := by exact_mod_cast hLsmall.le
+      simpa only [q, Nat.cast_mul, Nat.cast_ofNat, mul_assoc] using this
+    have hL_le_M : (L : ℝ) ≤ 2 * (t₀ : ℝ) * (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) :=
+      hL_le_2q.trans (mul_le_mul_of_nonneg_left hP_le (by positivity))
+    have hinv_le_B : (2 * (t₀ : ℝ))⁻¹ ≤ B := by
+      have h1 : (2 * (t₀ : ℝ))⁻¹ ≤ (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) := by
+        rw [inv_eq_one_div, div_le_div_iff₀ (by linarith) hLpos]
+        linarith
+      have ha1 : 0 ≤ (M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) := by positivity
+      have ha2 : 0 ≤ (M : ℝ) / (L : ℝ) ^ d := by positivity
+      linarith
+    have hCB_ge1 : 1 ≤ C * B ^ θ := by
+      have h1 : ((2 * (t₀ : ℝ))⁻¹) ^ θ ≤ B ^ θ :=
+        Real.rpow_le_rpow (by positivity) hinv_le_B hθ_pos.le
+      have h2 : (2 * (t₀ : ℝ)) ^ θ * ((2 * (t₀ : ℝ))⁻¹) ^ θ = 1 := by
+        rw [← Real.mul_rpow (by positivity) (by positivity),
+          mul_inv_cancel₀ (by linarith), Real.one_rpow]
+      calc
+        1 = (2 * (t₀ : ℝ)) ^ θ * ((2 * (t₀ : ℝ))⁻¹) ^ θ := h2.symm
+        _ ≤ (2 * (t₀ : ℝ)) ^ θ * B ^ θ :=
+            mul_le_mul_of_nonneg_left h1 (Real.rpow_nonneg (by positivity) _)
+        _ ≤ C * B ^ θ :=
+            mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.rpow_nonneg hB_pos.le _)
+    have htriv : ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤ (L : ℝ) := by
+      calc
+        ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖
+          ≤ ∑ n ∈ Finset.range L, ‖eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ :=
+            norm_sum_le _ _
+        _ = (L : ℝ) := by simp [norm_eCircle_aux]
+    have hL_rpow : (L : ℝ) ≤ (L : ℝ) ^ (1 + ε) := by
+      conv_lhs => rw [← Real.rpow_one (L : ℝ)]
+      exact Real.rpow_le_rpow_of_exponent_le hLge1 (by linarith)
+    calc
+      ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖
+        ≤ (L : ℝ) ^ (1 + ε) := htriv.trans hL_rpow
+      _ = (L : ℝ) ^ (1 + ε) * 1 := (mul_one _).symm
+      _ ≤ (L : ℝ) ^ (1 + ε) * (C * B ^ θ) :=
+          mul_le_mul_of_nonneg_left hCB_ge1 (Real.rpow_nonneg hLpos.le _)
+      _ = C * (L : ℝ) ^ (1 + ε) * B ^ θ := by ring
+  · have hL_ge_2q : 2 * q ≤ L := Nat.le_of_not_lt hLsmall
+    rw [sum_range_mod_split (fun n => eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))) hq_pos L]
+    have hclass : ∀ w ∈ Finset.range q,
+        ‖∑ z ∈ Finset.range ((L + q - 1 - w) / q),
+            eCircle ((a : ℝ) * (b : ℝ) ^ (q * z + w) / (M : ℝ))‖ ≤
+          (C_W * K_D ^ θ * (L : ℝ) ^ ε * B ^ θ) * (((L + q - 1 - w) / q : ℕ) : ℝ) := by
+      intro w hw_mem
+      have hw : w < q := Finset.mem_range.mp hw_mem
+      obtain ⟨hZw_ge1, hZw_leL, hZw_lo⟩ := class_len_bounds hw hL_ge_2q
+      set Z_w : ℕ := (L + q - 1 - w) / q
+      have hZw_pos : (0 : ℝ) < (Z_w : ℝ) := Nat.cast_pos.mpr (by omega)
+      set P_Q : Polynomial ℚ := polyTrunc b S d M a w
+      set P_R : Polynomial ℝ := P_Q.map (Rat.castHom ℝ)
+      have hPR_deg : P_R.natDegree ≤ d :=
+        Polynomial.natDegree_map_le.trans (polyTrunc_natDegree_le b S d M a w)
+      have hsum_eq :
+          ∑ z ∈ Finset.range Z_w, eCircle ((a : ℝ) * (b : ℝ) ^ (q * z + w) / (M : ℝ)) =
+            ∑ z ∈ Finset.range Z_w, eCircle (P_R.eval (z : ℝ)) := by
+        refine Finset.sum_congr rfl fun z _ => ?_
+        obtain ⟨K, hK⟩ := simultaneous_poly_truncation b hb S hS d hM hM_smooth a w z
+        have hK_real :
+            (a : ℝ) * (b : ℝ) ^ (q * z + w) / (M : ℝ) = P_R.eval (z : ℝ) + (K : ℝ) := by
+          have hcast := congrArg (Rat.cast : ℚ → ℝ) hK
+          simp only [Rat.cast_div, Rat.cast_mul, Rat.cast_intCast, Rat.cast_pow,
+            Rat.cast_natCast, Rat.cast_add] at hcast
+          have heval : ((P_Q.eval (z : ℚ) : ℚ) : ℝ) = P_R.eval (z : ℝ) := by
+            have hmap := Polynomial.eval_map_apply (f := Rat.castHom ℝ) (p := P_Q) (x := (z : ℚ))
+            simpa only [P_R, Rat.coe_castHom, Rat.cast_natCast] using hmap.symm
+          rw [← heval]
+          exact hcast
+        rw [hK_real, eCircle_add_int_aux]
+      set qScaled : ℚ := (Nat.factorial d : ℚ) * P_Q.coeff d
+      set A' : ℤ := qScaled.num
+      set Q' : ℕ := qScaled.den
+      have hQ'_ge1 : 1 ≤ Q' := Rat.pos qScaled
+      have hQ'_pos : (0 : ℝ) < (Q' : ℝ) := Nat.cast_pos.mpr hQ'_ge1
+      have hQ'_cop : Nat.Coprime A'.natAbs Q' := qScaled.reduced
+      have hlead : (Nat.factorial d : ℝ) * P_R.coeff d = (A' : ℝ) / (Q' : ℝ) := by
+        have hcoeff : P_R.coeff d = ((P_Q.coeff d : ℚ) : ℝ) := by
+          simp only [P_R, Polynomial.coeff_map, Rat.coe_castHom]
+        have hscaled : (Nat.factorial d : ℝ) * ((P_Q.coeff d : ℚ) : ℝ) = (qScaled : ℝ) := by
+          simp only [qScaled, Rat.cast_mul, Rat.cast_natCast]
+        rw [hcoeff, hscaled, Rat.cast_def]
+      have hweyl_w := hWeyl Z_w hZw_ge1 P_R hPR_deg A' Q' hQ'_ge1 hQ'_cop hlead
+      obtain ⟨hQ'_lo, hQ'_hi⟩ := scaled_leading_den_bounds b hb S hS d hM hM_smooth a ha w
+      set D_w : ℝ := 1 / (Q' : ℝ) + 1 / (Z_w : ℝ) + (Q' : ℝ) / (Z_w : ℝ) ^ d
+      have hDw_pos : 0 < D_w := by positivity
+      have ht1 : 1 / (Q' : ℝ) ≤ K_D * (M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) := by
+        have hneg : (M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) =
+            ((M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)))⁻¹ := by
+          rw [neg_div, Real.rpow_neg hMpos.le]
+        have h1 : 1 / (Q' : ℝ) ≤ (D_fac : ℝ) * (M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) := by
+          rw [hneg, one_div, ← inv_inv (D_fac : ℝ), ← mul_inv]
+          exact inv_anti₀ (by positivity) hQ'_lo
+        exact h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
+      have ht2 : 1 / (Z_w : ℝ) ≤ K_D * ((M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ)) := by
+        have h2t0_le_pow : 2 * (t₀ : ℝ) ≤ (2 * (t₀ : ℝ)) ^ d := by
+          conv_lhs => rw [← pow_one (2 * (t₀ : ℝ))]
+          exact pow_le_pow_right₀ h2t0_ge1 (by omega)
+        have h1 : 1 / (Z_w : ℝ) ≤ 2 * (q : ℝ) / (L : ℝ) := by
+          rw [div_le_div_iff₀ hZw_pos hLpos, one_mul]
+          have hqR : (0 : ℝ) < 2 * (q : ℝ) := by
+            have : (0 : ℝ) < (q : ℝ) := Nat.cast_pos.mpr hq_pos
+            linarith
+          linarith [(div_le_iff₀ hqR).mp hZw_lo]
+        have h2 : 2 * (q : ℝ) / (L : ℝ) ≤
+            (2 * (t₀ : ℝ)) * ((M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ)) := by
+          have hqeq : 2 * (q : ℝ) / (L : ℝ) = (2 * (t₀ : ℝ)) * ((P : ℝ) / (L : ℝ)) := by
+            simp only [q, Nat.cast_mul]
+            ring
+          rw [hqeq]
+          exact mul_le_mul_of_nonneg_left
+            (div_le_div_of_nonneg_right hP_le hLpos.le) (by positivity)
+        exact (h1.trans h2).trans
+          (mul_le_mul_of_nonneg_right (h2t0_le_pow.trans (le_max_right _ _)) (by positivity))
+      have ht3 : (Q' : ℝ) / (Z_w : ℝ) ^ d ≤ K_D * ((M : ℝ) / (L : ℝ) ^ d) := by
+        have hQP_le_M : (Q' : ℝ) * (P : ℝ) ^ d ≤ (M : ℝ) := by
+          have hPd : (P : ℝ) ^ d ≤ (M : ℝ) ^ ((d : ℝ) / ((d : ℝ) + 1)) := by
+            calc
+              (P : ℝ) ^ d ≤ ((M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1))) ^ d :=
+                pow_le_pow_left₀ hPR_pos.le hP_le d
+              _ = (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1) * (d : ℝ)) := by
+                rw [← Real.rpow_natCast, ← Real.rpow_mul hMpos.le]
+              _ = (M : ℝ) ^ ((d : ℝ) / ((d : ℝ) + 1)) := by
+                congr 1
+                ring
+          calc
+            (Q' : ℝ) * (P : ℝ) ^ d
+              ≤ (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) * (M : ℝ) ^ ((d : ℝ) / ((d : ℝ) + 1)) :=
+                mul_le_mul hQ'_hi hPd (pow_nonneg hPR_pos.le d) (by positivity)
+            _ = (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1) + (d : ℝ) / ((d : ℝ) + 1)) :=
+                (Real.rpow_add hMpos _ _).symm
+            _ = (M : ℝ) := by
+                have hexp : (1 : ℝ) / ((d : ℝ) + 1) + (d : ℝ) / ((d : ℝ) + 1) = 1 := by
+                  field_simp [hd1_pos.ne']
+                  ring
+                rw [hexp, Real.rpow_one]
+        have hZpow : ((L : ℝ) / (2 * (q : ℝ))) ^ d ≤ (Z_w : ℝ) ^ d :=
+          pow_le_pow_left₀ (by positivity) hZw_lo d
+        have h1 : (Q' : ℝ) / (Z_w : ℝ) ^ d ≤ (Q' : ℝ) / ((L : ℝ) / (2 * (q : ℝ))) ^ d :=
+          div_le_div_of_nonneg_left hQ'_pos.le (by positivity) hZpow
+        have h2 : (Q' : ℝ) / ((L : ℝ) / (2 * (q : ℝ))) ^ d =
+            (2 * (t₀ : ℝ)) ^ d * (((Q' : ℝ) * (P : ℝ) ^ d) / (L : ℝ) ^ d) := by
+          rw [div_pow, div_div_eq_mul_div]
+          have hqcast : (2 * (q : ℝ)) ^ d = (2 * (t₀ : ℝ)) ^ d * (P : ℝ) ^ d := by
+            simp only [q, Nat.cast_mul, ← mul_assoc, mul_pow]
+          rw [hqcast]
+          ring
+        have h3 : (2 * (t₀ : ℝ)) ^ d * (((Q' : ℝ) * (P : ℝ) ^ d) / (L : ℝ) ^ d) ≤
+            (2 * (t₀ : ℝ)) ^ d * ((M : ℝ) / (L : ℝ) ^ d) :=
+          mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hQP_le_M (by positivity))
+            (by positivity)
+        exact ((h1.trans_eq h2).trans h3).trans
+          (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
+      have hDw_le : D_w ≤ K_D * B := by
+        simp only [D_w, B]
+        linarith
+      have hDw_rpow : D_w ^ θ ≤ K_D ^ θ * B ^ θ := by
+        calc
+          D_w ^ θ ≤ (K_D * B) ^ θ := Real.rpow_le_rpow hDw_pos.le hDw_le hθ_pos.le
+          _ = K_D ^ θ * B ^ θ := Real.mul_rpow hK_D_pos.le hB_pos.le
+      have hZw_rpow : (Z_w : ℝ) ^ (1 + ε) ≤ (L : ℝ) ^ ε * (Z_w : ℝ) := by
+        have hZw_leLR : (Z_w : ℝ) ≤ (L : ℝ) := by exact_mod_cast hZw_leL
+        calc
+          (Z_w : ℝ) ^ (1 + ε) = (Z_w : ℝ) ^ (1 : ℝ) * (Z_w : ℝ) ^ ε :=
+            Real.rpow_add hZw_pos 1 ε
+          _ = (Z_w : ℝ) * (Z_w : ℝ) ^ ε := by rw [Real.rpow_one]
+          _ ≤ (Z_w : ℝ) * (L : ℝ) ^ ε :=
+            mul_le_mul_of_nonneg_left
+              (Real.rpow_le_rpow hZw_pos.le hZw_leLR hε.le) hZw_pos.le
+          _ = (L : ℝ) ^ ε * (Z_w : ℝ) := mul_comm _ _
+      rw [hsum_eq]
+      calc
+        ‖∑ z ∈ Finset.range Z_w, eCircle (P_R.eval (z : ℝ))‖
+          ≤ C_W * (Z_w : ℝ) ^ (1 + ε) * D_w ^ θ := hweyl_w
+        _ ≤ C_W * ((L : ℝ) ^ ε * (Z_w : ℝ)) * (K_D ^ θ * B ^ θ) :=
+            mul_le_mul (mul_le_mul_of_nonneg_left hZw_rpow hC_W_pos.le)
+              hDw_rpow (Real.rpow_nonneg hDw_pos.le _) (by positivity)
+        _ = (C_W * K_D ^ θ * (L : ℝ) ^ ε * B ^ θ) * (Z_w : ℝ) := by ring
+    calc
+      ‖∑ w ∈ Finset.range q, ∑ z ∈ Finset.range ((L + q - 1 - w) / q),
+          eCircle ((a : ℝ) * (b : ℝ) ^ (q * z + w) / (M : ℝ))‖
+        ≤ ∑ w ∈ Finset.range q,
+            ‖∑ z ∈ Finset.range ((L + q - 1 - w) / q),
+              eCircle ((a : ℝ) * (b : ℝ) ^ (q * z + w) / (M : ℝ))‖ := norm_sum_le _ _
+      _ ≤ ∑ w ∈ Finset.range q,
+            (C_W * K_D ^ θ * (L : ℝ) ^ ε * B ^ θ) * (((L + q - 1 - w) / q : ℕ) : ℝ) :=
+          Finset.sum_le_sum hclass
+      _ = (C_W * K_D ^ θ * (L : ℝ) ^ ε * B ^ θ) *
+            ∑ w ∈ Finset.range q, (((L + q - 1 - w) / q : ℕ) : ℝ) :=
+          (Finset.mul_sum _ _ _).symm
+      _ = (C_W * K_D ^ θ * (L : ℝ) ^ ε * B ^ θ) * (L : ℝ) := by
+          rw [sum_range_mod_split_card hq_pos L]
+      _ = (C_W * K_D ^ θ) * (L : ℝ) ^ (1 + ε) * B ^ θ := by
+          have hLsplit : (L : ℝ) ^ (1 + ε) = (L : ℝ) * (L : ℝ) ^ ε := by
+            rw [Real.rpow_add hLpos 1 ε, Real.rpow_one]
+          rw [hLsplit]
+          ring
+      _ ≤ C * (L : ℝ) ^ (1 + ε) * B ^ θ := by
+          exact mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hLpos.le _))
+            (Real.rpow_nonneg hB_pos.le _)
+
+/-! ### Power-saving corollary for all `L ≥ M ^ δ` -/
+
+private lemma incomplete_geom_expSum_power_saving_le_mod (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (δ : ℝ) (hδ : 0 < δ) :
+    ∃ σ : ℝ, 0 < σ ∧ ∃ C : ℝ, 0 < C ∧
+      ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
+      ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+      ∀ (L : ℕ), (M : ℝ) ^ δ ≤ (L : ℝ) → L ≤ M →
+        ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+          C * (L : ℝ) * (M : ℝ) ^ (-σ) := by
+  let d : ℕ := max 2 (Nat.floor (1 / δ) + 1)
+  have hd : 2 ≤ d := le_max_left _ _
+  have hd_gt : 1 / δ < (d : ℝ) := by
+    have h1 : 1 / δ < (Nat.floor (1 / δ) : ℝ) + 1 := Nat.lt_floor_add_one (1 / δ)
+    have h2 : ((Nat.floor (1 / δ) + 1 : ℕ) : ℝ) ≤ (d : ℝ) := by
+      exact_mod_cast le_max_right 2 (Nat.floor (1 / δ) + 1)
+    push_cast at h2
+    linarith
+  have hdδ_gt1 : 1 < (d : ℝ) * δ := by
+    rwa [div_lt_iff₀ hδ] at hd_gt
+  have hd_pos : (0 : ℝ) < (d : ℝ) := by positivity
+  have hd1_pos : (0 : ℝ) < (d : ℝ) + 1 := by positivity
+  have hinv_lt_δ : (1 : ℝ) / ((d : ℝ) + 1) < δ := by
+    have h1 : (1 : ℝ) / ((d : ℝ) + 1) < (1 : ℝ) / (d : ℝ) :=
+      one_div_lt_one_div_of_lt hd_pos (by linarith)
+    have h2 : (1 : ℝ) / (d : ℝ) < δ := by
+      rw [div_lt_iff₀ hd_pos]
+      linarith
+    exact h1.trans h2
+  let η : ℝ := min ((1 : ℝ) / ((d : ℝ) + 1))
+    (min (δ - (1 : ℝ) / ((d : ℝ) + 1)) ((d : ℝ) * δ - 1))
+  have hη_pos : 0 < η := by
+    simp only [η]
+    exact lt_min (by positivity) (lt_min (by linarith) (by linarith))
+  let θ : ℝ := (1 : ℝ) / (2 : ℝ) ^ (d - 1)
+  have hθ_pos : 0 < θ := by positivity
+  let σ : ℝ := η * θ / 2
+  have hσ_pos : 0 < σ := by positivity
+  obtain ⟨C₁, hC₁_pos, hB₁⟩ := incomplete_geom_expSum_bound b hb S hS d hd σ hσ_pos
+  refine ⟨σ, hσ_pos, C₁ * (3 : ℝ) ^ θ, by positivity, fun M hM hM_smooth a ha L hLlo hLhi => ?_⟩
+  have hMge1 : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
+  have hMpos : (0 : ℝ) < (M : ℝ) := by linarith
+  have hLge1_R : (1 : ℝ) ≤ (L : ℝ) := (Real.one_le_rpow hMge1 hδ.le).trans hLlo
+  have hLge1 : 1 ≤ L := by exact_mod_cast hLge1_R
+  have hLpos : (0 : ℝ) < (L : ℝ) := by linarith
+  have hLleM_R : (L : ℝ) ≤ (M : ℝ) := by exact_mod_cast hLhi
+  have hbound := hB₁ M hM hM_smooth a ha L hLge1
+  set B : ℝ :=
+    (M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) +
+      (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) +
+      (M : ℝ) / (L : ℝ) ^ d
+  have hB_pos : 0 < B := by positivity
+  have hη1 : η ≤ (1 : ℝ) / ((d : ℝ) + 1) := min_le_left _ _
+  have hη2 : η ≤ δ - (1 : ℝ) / ((d : ℝ) + 1) := (min_le_right _ _).trans (min_le_left _ _)
+  have hη3 : η ≤ (d : ℝ) * δ - 1 := (min_le_right _ _).trans (min_le_right _ _)
+  have ht1 : (M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) ≤ (M : ℝ) ^ (-η) :=
+    Real.rpow_le_rpow_of_exponent_le hMge1 (by rw [neg_div]; linarith)
+  have ht2 : (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) ≤ (M : ℝ) ^ (-η) := by
+    calc
+      (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ)
+        ≤ (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (M : ℝ) ^ δ :=
+          div_le_div_of_nonneg_left (by positivity) (by positivity) hLlo
+      _ = (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1) - δ) := (Real.rpow_sub hMpos _ _).symm
+      _ ≤ (M : ℝ) ^ (-η) := Real.rpow_le_rpow_of_exponent_le hMge1 (by linarith)
+  have ht3 : (M : ℝ) / (L : ℝ) ^ d ≤ (M : ℝ) ^ (-η) := by
+    have hLdpow : (M : ℝ) ^ ((d : ℝ) * δ) ≤ (L : ℝ) ^ d := by
+      calc
+        (M : ℝ) ^ ((d : ℝ) * δ) = ((M : ℝ) ^ δ) ^ (d : ℝ) := by
+          rw [← Real.rpow_mul hMpos.le, mul_comm]
+        _ = ((M : ℝ) ^ δ) ^ d := Real.rpow_natCast _ d
+        _ ≤ (L : ℝ) ^ d := pow_le_pow_left₀ (by positivity) hLlo d
+    calc
+      (M : ℝ) / (L : ℝ) ^ d
+        ≤ (M : ℝ) / (M : ℝ) ^ ((d : ℝ) * δ) :=
+          div_le_div_of_nonneg_left hMpos.le (by positivity) hLdpow
+      _ = (M : ℝ) ^ (1 - (d : ℝ) * δ) := by
+          rw [Real.rpow_sub hMpos, Real.rpow_one]
+      _ ≤ (M : ℝ) ^ (-η) := Real.rpow_le_rpow_of_exponent_le hMge1 (by linarith)
+  have hB_le : B ≤ 3 * (M : ℝ) ^ (-η) := by
+    simp only [B]
+    linarith
+  have hB_rpow : B ^ θ ≤ (3 : ℝ) ^ θ * (M : ℝ) ^ (-η * θ) := by
+    calc
+      B ^ θ ≤ (3 * (M : ℝ) ^ (-η)) ^ θ := Real.rpow_le_rpow hB_pos.le hB_le hθ_pos.le
+      _ = (3 : ℝ) ^ θ * ((M : ℝ) ^ (-η)) ^ θ := Real.mul_rpow (by norm_num) (by positivity)
+      _ = (3 : ℝ) ^ θ * (M : ℝ) ^ (-η * θ) := by rw [← Real.rpow_mul hMpos.le]
+  have hL_rpow : (L : ℝ) ^ (1 + σ) ≤ (L : ℝ) * (M : ℝ) ^ σ := by
+    rw [Real.rpow_add hLpos 1 σ, Real.rpow_one]
+    exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hLpos.le hLleM_R hσ_pos.le) hLpos.le
+  calc
+    ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖
+      ≤ C₁ * (L : ℝ) ^ (1 + σ) * B ^ θ := hbound
+    _ ≤ C₁ * ((L : ℝ) * (M : ℝ) ^ σ) * ((3 : ℝ) ^ θ * (M : ℝ) ^ (-η * θ)) :=
+        mul_le_mul (mul_le_mul_of_nonneg_left hL_rpow hC₁_pos.le)
+          hB_rpow (Real.rpow_nonneg hB_pos.le _) (by positivity)
+    _ = (C₁ * (3 : ℝ) ^ θ) * (L : ℝ) * ((M : ℝ) ^ σ * (M : ℝ) ^ (-η * θ)) := by ring
+    _ = (C₁ * (3 : ℝ) ^ θ) * (L : ℝ) * (M : ℝ) ^ (-σ) := by
+        rw [← Real.rpow_add hMpos]
+        congr 2
+        simp only [σ]
+        ring
+
+private lemma remainder_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
+      ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+      ∀ (R : ℕ), R ≤ M →
+        ‖∑ n ∈ Finset.range R, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+          C * (M : ℝ) * (M : ℝ) ^ (-(1 : ℝ) / 8) := by
+  obtain ⟨C₂, hC₂_pos, hB₂⟩ :=
+    incomplete_geom_expSum_bound b hb S hS 2 (le_refl 2) ((1 : ℝ) / 24) (by norm_num)
+  refine ⟨C₂ * (3 : ℝ) ^ ((1 : ℝ) / 2), by positivity, fun M hM hM_smooth a ha R hRM => ?_⟩
+  have hMge1 : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
+  have hMpos : (0 : ℝ) < (M : ℝ) := by linarith
+  rcases Nat.eq_zero_or_pos R with rfl | hRpos_nat
+  · simp only [Finset.range_zero, Finset.sum_empty, norm_zero]
+    positivity
+  · have hRpos : (0 : ℝ) < (R : ℝ) := Nat.cast_pos.mpr hRpos_nat
+    have hRleM : (R : ℝ) ≤ (M : ℝ) := by exact_mod_cast hRM
+    have hbound := hB₂ M hM hM_smooth a ha R hRpos_nat
+    set B₂ : ℝ :=
+      (M : ℝ) ^ (-(1 : ℝ) / ((2 : ℕ) + (1 : ℝ))) +
+        (M : ℝ) ^ ((1 : ℝ) / ((2 : ℕ) + (1 : ℝ))) / (R : ℝ) +
+        (M : ℝ) / (R : ℝ) ^ (2 : ℕ)
+    have hB₂_pos : 0 < B₂ := by positivity
+    have hB₂_eq : B₂ = (M : ℝ) ^ (-(1 : ℝ) / 3) + (M : ℝ) ^ ((1 : ℝ) / 3) / (R : ℝ) +
+        (M : ℝ) / (R : ℝ) ^ 2 := by
+      simp only [B₂, Nat.cast_ofNat]
+      norm_num
+    have hR2B₂ : (R : ℝ) ^ 2 * B₂ ≤ 3 * (M : ℝ) ^ ((5 : ℝ) / 3) := by
+      have hexpand : (R : ℝ) ^ 2 * B₂ =
+          (R : ℝ) ^ 2 * (M : ℝ) ^ (-(1 : ℝ) / 3) +
+            (R : ℝ) * (M : ℝ) ^ ((1 : ℝ) / 3) + (M : ℝ) := by
+        rw [hB₂_eq]
+        field_simp [hRpos.ne']
+      have ht1 : (R : ℝ) ^ 2 * (M : ℝ) ^ (-(1 : ℝ) / 3) ≤ (M : ℝ) ^ ((5 : ℝ) / 3) := by
+        calc
+          (R : ℝ) ^ 2 * (M : ℝ) ^ (-(1 : ℝ) / 3)
+            ≤ (M : ℝ) ^ 2 * (M : ℝ) ^ (-(1 : ℝ) / 3) :=
+              mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hRpos.le hRleM 2) (by positivity)
+          _ = (M : ℝ) ^ ((2 : ℝ) + (-(1 : ℝ) / 3)) := by
+              rw [← Real.rpow_natCast, ← Real.rpow_add hMpos]
+              norm_num
+          _ = (M : ℝ) ^ ((5 : ℝ) / 3) := by congr 1; norm_num
+      have ht2 : (R : ℝ) * (M : ℝ) ^ ((1 : ℝ) / 3) ≤ (M : ℝ) ^ ((5 : ℝ) / 3) := by
+        calc
+          (R : ℝ) * (M : ℝ) ^ ((1 : ℝ) / 3)
+            ≤ (M : ℝ) * (M : ℝ) ^ ((1 : ℝ) / 3) :=
+              mul_le_mul_of_nonneg_right hRleM (by positivity)
+          _ = (M : ℝ) ^ ((1 : ℝ) + (1 : ℝ) / 3) := by
+              rw [Real.rpow_add hMpos, Real.rpow_one]
+          _ ≤ (M : ℝ) ^ ((5 : ℝ) / 3) :=
+              Real.rpow_le_rpow_of_exponent_le hMge1 (by norm_num)
+      have ht3 : (M : ℝ) ≤ (M : ℝ) ^ ((5 : ℝ) / 3) := by
+        conv_lhs => rw [← Real.rpow_one (M : ℝ)]
+        exact Real.rpow_le_rpow_of_exponent_le hMge1 (by norm_num)
+      linarith
+    have hRB₂_half : (R : ℝ) * B₂ ^ ((1 : ℝ) / 2) ≤
+        (3 : ℝ) ^ ((1 : ℝ) / 2) * (M : ℝ) ^ ((5 : ℝ) / 6) := by
+      have hlhs : ((R : ℝ) ^ 2 * B₂) ^ ((1 : ℝ) / 2) = (R : ℝ) * B₂ ^ ((1 : ℝ) / 2) := by
+        rw [Real.mul_rpow (pow_nonneg hRpos.le 2) hB₂_pos.le, ← Real.rpow_natCast,
+          ← Real.rpow_mul hRpos.le]
+        norm_num
+      calc
+        (R : ℝ) * B₂ ^ ((1 : ℝ) / 2) = ((R : ℝ) ^ 2 * B₂) ^ ((1 : ℝ) / 2) := hlhs.symm
+        _ ≤ (3 * (M : ℝ) ^ ((5 : ℝ) / 3)) ^ ((1 : ℝ) / 2) :=
+            Real.rpow_le_rpow (by positivity) hR2B₂ (by norm_num)
+        _ = (3 : ℝ) ^ ((1 : ℝ) / 2) * ((M : ℝ) ^ ((5 : ℝ) / 3)) ^ ((1 : ℝ) / 2) :=
+            Real.mul_rpow (by norm_num) (by positivity)
+        _ = (3 : ℝ) ^ ((1 : ℝ) / 2) * (M : ℝ) ^ ((5 : ℝ) / 6) := by
+            rw [← Real.rpow_mul hMpos.le]
+            norm_num
+    have hexp_half : (1 : ℝ) / (2 : ℝ) ^ (2 - 1) = (1 : ℝ) / 2 := by norm_num
+    rw [hexp_half] at hbound
+    have hR_split : (R : ℝ) ^ (1 + (1 : ℝ) / 24) * B₂ ^ ((1 : ℝ) / 2) =
+        (R : ℝ) ^ ((1 : ℝ) / 24) * ((R : ℝ) * B₂ ^ ((1 : ℝ) / 2)) := by
+      rw [Real.rpow_add hRpos 1 ((1 : ℝ) / 24), Real.rpow_one]
+      ring
+    have hR24 : (R : ℝ) ^ ((1 : ℝ) / 24) ≤ (M : ℝ) ^ ((1 : ℝ) / 24) :=
+      Real.rpow_le_rpow hRpos.le hRleM (by norm_num)
+    have hM_comb : (M : ℝ) ^ ((1 : ℝ) / 24) * (M : ℝ) ^ ((5 : ℝ) / 6) =
+        (M : ℝ) * (M : ℝ) ^ (-(1 : ℝ) / 8) := by
+      rw [← Real.rpow_add hMpos,
+        show (M : ℝ) * (M : ℝ) ^ (-(1 : ℝ) / 8) = (M : ℝ) ^ ((1 : ℝ) + (-(1 : ℝ) / 8)) by
+          rw [Real.rpow_add hMpos, Real.rpow_one]]
+      congr 1
+      norm_num
+    calc
+      ‖∑ n ∈ Finset.range R, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖
+        ≤ C₂ * (R : ℝ) ^ (1 + (1 : ℝ) / 24) * B₂ ^ ((1 : ℝ) / 2) := hbound
+      _ = C₂ * ((R : ℝ) ^ ((1 : ℝ) / 24) * ((R : ℝ) * B₂ ^ ((1 : ℝ) / 2))) := by
+          rw [mul_assoc, hR_split]
+      _ ≤ C₂ * ((M : ℝ) ^ ((1 : ℝ) / 24) *
+            ((3 : ℝ) ^ ((1 : ℝ) / 2) * (M : ℝ) ^ ((5 : ℝ) / 6))) :=
+          mul_le_mul_of_nonneg_left
+            (mul_le_mul hR24 hRB₂_half (by positivity) (by positivity)) hC₂_pos.le
+      _ = (C₂ * (3 : ℝ) ^ ((1 : ℝ) / 2)) *
+            ((M : ℝ) ^ ((1 : ℝ) / 24) * (M : ℝ) ^ ((5 : ℝ) / 6)) := by
+          ring
+      _ = (C₂ * (3 : ℝ) ^ ((1 : ℝ) / 2)) * (M : ℝ) * (M : ℝ) ^ (-(1 : ℝ) / 8) := by
+          rw [hM_comb]
+          ring
+
+/-- **Multi-prime incomplete exponential-sum power-saving bound (all lengths `L ≥ M ^ δ`)**:
+For every base `b ≥ 2`, finite set `S` of primes coprime to `b`, and exponent `δ > 0`, there exist
+`σ > 0` and `C > 0` (depending only on `b`, `S`, `δ`) such that for every `S`-smooth `M ≥ 1`,
+every `a` coprime to `M`, and every `L` with `M ^ δ ≤ L` (including `L > M`),
+`‖∑_{n < L} e(a * b ^ n / M)‖ ≤ C * L * M ^ (-σ)`. -/
+theorem incomplete_geom_expSum_power_saving (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (δ : ℝ) (hδ : 0 < δ) :
+    ∃ σ : ℝ, 0 < σ ∧ ∃ C : ℝ, 0 < C ∧
+      ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
+      ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+      ∀ (L : ℕ), (M : ℝ) ^ δ ≤ (L : ℝ) →
+        ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+          C * (L : ℝ) * (M : ℝ) ^ (-σ) := by
+  let δ' : ℝ := min δ 1
+  have hδ' : 0 < δ' := lt_min hδ zero_lt_one
+  obtain ⟨σ₁, hσ₁_pos, C_blk, hC_blk_pos, hBlk⟩ :=
+    incomplete_geom_expSum_power_saving_le_mod b hb S hS δ' hδ'
+  obtain ⟨C_rem, hC_rem_pos, hRem⟩ := remainder_geom_expSum_bound b hb S hS
+  let σ : ℝ := min σ₁ ((1 : ℝ) / 8)
+  have hσ_pos : 0 < σ := lt_min hσ₁_pos (by norm_num)
+  refine ⟨σ, hσ_pos, C_blk + C_rem, by linarith, fun M hM hM_smooth a ha L hL => ?_⟩
+  have hMge1 : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
+  have hMpos : (0 : ℝ) < (M : ℝ) := by linarith
+  have hL_δ' : (M : ℝ) ^ δ' ≤ (L : ℝ) :=
+    (Real.rpow_le_rpow_of_exponent_le hMge1 (min_le_left δ 1)).trans hL
+  have hM_δ' : (M : ℝ) ^ δ' ≤ (M : ℝ) := by
+    conv_rhs => rw [← Real.rpow_one (M : ℝ)]
+    exact Real.rpow_le_rpow_of_exponent_le hMge1 (min_le_right δ 1)
+  have hpow1 : (M : ℝ) ^ (-σ₁) ≤ (M : ℝ) ^ (-σ) :=
+    Real.rpow_le_rpow_of_exponent_le hMge1 (neg_le_neg (min_le_left _ _))
+  have hpow2 : (M : ℝ) ^ (-(1 : ℝ) / 8) ≤ (M : ℝ) ^ (-σ) :=
+    Real.rpow_le_rpow_of_exponent_le hMge1 (by rw [neg_div]; exact neg_le_neg (min_le_right _ _))
+  by_cases hLM : L ≤ M
+  · calc
+      ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖
+        ≤ C_blk * (L : ℝ) * (M : ℝ) ^ (-σ₁) := hBlk M hM hM_smooth a ha L hL_δ' hLM
+      _ ≤ C_blk * (L : ℝ) * (M : ℝ) ^ (-σ) :=
+          mul_le_mul_of_nonneg_left hpow1 (by positivity)
+      _ ≤ (C_blk + C_rem) * (L : ℝ) * (M : ℝ) ^ (-σ) := by
+          exact mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right (by linarith) (Nat.cast_nonneg L)) (by positivity)
+  · have hMleL : M ≤ L := Nat.le_of_not_ge hLM
+    have hMleL_R : (M : ℝ) ≤ (L : ℝ) := by exact_mod_cast hMleL
+    set q : ℕ := L / M
+    set R : ℕ := L % M
+    have hL_decomp : q * M + R = L := by
+      simpa only [q, R, mul_comm M] using Nat.div_add_mod L M
+    have hRleM : R ≤ M := (Nat.mod_lt L (by omega)).le
+    have hqM_leL : ((q * M : ℕ) : ℝ) ≤ (L : ℝ) := by
+      exact_mod_cast (show q * M ≤ L by omega)
+    conv_lhs => rw [← hL_decomp, sum_range_block_split]
+    have hfull_block : ∀ k ∈ Finset.range q,
+        ‖∑ j ∈ Finset.range M, eCircle ((a : ℝ) * (b : ℝ) ^ (k * M + j) / (M : ℝ))‖ ≤
+          C_blk * (M : ℝ) * (M : ℝ) ^ (-σ) := by
+      intro k _
+      have hshift :
+          ∑ j ∈ Finset.range M, eCircle ((a : ℝ) * (b : ℝ) ^ (k * M + j) / (M : ℝ)) =
+            ∑ j ∈ Finset.range M,
+              eCircle (((a * (b : ℤ) ^ (k * M) : ℤ) : ℝ) * (b : ℝ) ^ j / (M : ℝ)) := by
+        refine Finset.sum_congr rfl fun j _ => ?_
+        congr 1
+        push_cast
+        rw [pow_add]
+        ring
+      rw [hshift]
+      have hcop_k := coprime_mul_pow_of_smooth b S hS hM_smooth ha (k * M)
+      exact (hBlk M hM hM_smooth _ hcop_k M hM_δ' (le_refl M)).trans
+        (mul_le_mul_of_nonneg_left hpow1 (by positivity))
+    have hrem_block :
+        ‖∑ j ∈ Finset.range R, eCircle ((a : ℝ) * (b : ℝ) ^ (q * M + j) / (M : ℝ))‖ ≤
+          C_rem * (L : ℝ) * (M : ℝ) ^ (-σ) := by
+      have hshift :
+          ∑ j ∈ Finset.range R, eCircle ((a : ℝ) * (b : ℝ) ^ (q * M + j) / (M : ℝ)) =
+            ∑ j ∈ Finset.range R,
+              eCircle (((a * (b : ℤ) ^ (q * M) : ℤ) : ℝ) * (b : ℝ) ^ j / (M : ℝ)) := by
+        refine Finset.sum_congr rfl fun j _ => ?_
+        congr 1
+        push_cast
+        rw [pow_add]
+        ring
+      rw [hshift]
+      have hcop_q := coprime_mul_pow_of_smooth b S hS hM_smooth ha (q * M)
+      calc
+        ‖∑ j ∈ Finset.range R,
+            eCircle (((a * (b : ℤ) ^ (q * M) : ℤ) : ℝ) * (b : ℝ) ^ j / (M : ℝ))‖
+          ≤ C_rem * (M : ℝ) * (M : ℝ) ^ (-(1 : ℝ) / 8) :=
+            hRem M hM hM_smooth _ hcop_q R hRleM
+        _ ≤ C_rem * (L : ℝ) * (M : ℝ) ^ (-σ) :=
+            mul_le_mul (mul_le_mul_of_nonneg_left hMleL_R hC_rem_pos.le)
+              hpow2 (by positivity) (by positivity)
+    have hfull_sum :
+        ‖∑ k ∈ Finset.range q,
+            ∑ j ∈ Finset.range M, eCircle ((a : ℝ) * (b : ℝ) ^ (k * M + j) / (M : ℝ))‖ ≤
+          C_blk * (L : ℝ) * (M : ℝ) ^ (-σ) := by
+      calc
+        ‖∑ k ∈ Finset.range q,
+            ∑ j ∈ Finset.range M, eCircle ((a : ℝ) * (b : ℝ) ^ (k * M + j) / (M : ℝ))‖
+          ≤ ∑ k ∈ Finset.range q,
+              ‖∑ j ∈ Finset.range M, eCircle ((a : ℝ) * (b : ℝ) ^ (k * M + j) / (M : ℝ))‖ :=
+            norm_sum_le _ _
+        _ ≤ ∑ _k ∈ Finset.range q, (C_blk * (M : ℝ) * (M : ℝ) ^ (-σ)) :=
+            Finset.sum_le_sum hfull_block
+        _ = C_blk * ((q * M : ℕ) : ℝ) * (M : ℝ) ^ (-σ) := by
+            rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_mul]
+            ring
+        _ ≤ C_blk * (L : ℝ) * (M : ℝ) ^ (-σ) :=
+            mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_left hqM_leL hC_blk_pos.le) (by positivity)
+    calc
+      ‖(∑ k ∈ Finset.range q,
+          ∑ j ∈ Finset.range M, eCircle ((a : ℝ) * (b : ℝ) ^ (k * M + j) / (M : ℝ))) +
+          ∑ j ∈ Finset.range R, eCircle ((a : ℝ) * (b : ℝ) ^ (q * M + j) / (M : ℝ))‖
+        ≤ ‖∑ k ∈ Finset.range q,
+            ∑ j ∈ Finset.range M, eCircle ((a : ℝ) * (b : ℝ) ^ (k * M + j) / (M : ℝ))‖ +
+          ‖∑ j ∈ Finset.range R, eCircle ((a : ℝ) * (b : ℝ) ^ (q * M + j) / (M : ℝ))‖ :=
+          norm_add_le _ _
+      _ ≤ C_blk * (L : ℝ) * (M : ℝ) ^ (-σ) + C_rem * (L : ℝ) * (M : ℝ) ^ (-σ) :=
+          add_le_add hfull_sum hrem_block
+      _ = (C_blk + C_rem) * (L : ℝ) * (M : ℝ) ^ (-σ) := by ring
+
+/-- Shifted-interval version of `incomplete_geom_expSum_power_saving` over `Finset.Ico N₁ N₂`. -/
+theorem incomplete_geom_expSum_power_saving_Ico (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (δ : ℝ) (hδ : 0 < δ) :
+    ∃ σ : ℝ, 0 < σ ∧ ∃ C : ℝ, 0 < C ∧
+      ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
+      ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+      ∀ (N₁ N₂ : ℕ), (M : ℝ) ^ δ ≤ ((N₂ - N₁ : ℕ) : ℝ) →
+        ‖∑ n ∈ Finset.Ico N₁ N₂, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+          C * ((N₂ - N₁ : ℕ) : ℝ) * (M : ℝ) ^ (-σ) := by
+  obtain ⟨σ, hσ_pos, C, hC_pos, hPS⟩ :=
+    incomplete_geom_expSum_power_saving b hb S hS δ hδ
+  refine ⟨σ, hσ_pos, C, hC_pos, fun M hM hM_smooth a ha N₁ N₂ hlen => ?_⟩
+  rw [Finset.sum_Ico_eq_sum_range]
+  have hshift :
+      ∑ k ∈ Finset.range (N₂ - N₁), eCircle ((a : ℝ) * (b : ℝ) ^ (N₁ + k) / (M : ℝ)) =
+        ∑ k ∈ Finset.range (N₂ - N₁),
+          eCircle (((a * (b : ℤ) ^ N₁ : ℤ) : ℝ) * (b : ℝ) ^ k / (M : ℝ)) := by
+    refine Finset.sum_congr rfl fun k _ => ?_
+    congr 1
+    push_cast
+    rw [pow_add]
+    ring
+  rw [hshift]
+  exact hPS M hM hM_smooth _ (coprime_mul_pow_of_smooth b S hS hM_smooth ha N₁) (N₂ - N₁) hlen
+
+end PiDisjunctivity.Stoneham

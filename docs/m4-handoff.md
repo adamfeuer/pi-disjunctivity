@@ -82,23 +82,32 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   three-way adelic/Sylow non-separation; Track 9B: confirmed zero 2020–2026
   Hypothesis-A bypasses and audited Mathlib `v4.37.0-rc1` prerequisites for
   Wave-2 Priority 3).
-- **Active Direction — Wave-2 Priority 3 (Standalone Lean 4 + Mathlib Formalization):**
-  Wave-2 stop/pivot rule triggered cleanly after Cycle 9 (see
+- **Completed Wave-2 Priority 3 (Standalone Lean 4 + Mathlib Formalization):**
+  Wave-2 stop/pivot rule executed cleanly after Cycle 9 (see
   [m4-adelic-wall-c.md §2.2](m4-adelic-wall-c.md#22-wave-2-pivot-triggered-ranked-lean-4--mathlib-v4370-rc1-formalization-blueprint)).
   Strictly separate from `PiDisjunctivity/Conjectures.lean` (`V` remains open
-  at `0%`), zero external axioms, zero `sorry`:
-  - **Phase A (COMPLETE — Lean 4 + Mathlib `v4.37.0-rc1` kernel-checked, 2,045 LOC, 0 defects):**
+  at `0%`), zero external axioms (`[propext, Classical.choice, Quot.sound]`
+  only), zero `sorry`, independently adversarially reviewed with 0 defects:
+  - **Phase A (COMPLETE — `656ddf3`, 2,045 LOC, 0 defects):**
     `PiDisjunctivity/Moments/HausdorffChebyshev.lean` (Cycle 8 Thm 2.1),
     `PiDisjunctivity/Moments/HausdorffLeibnizCollapse.lean` (Cycle 8 Thm 2.2),
     `PiDisjunctivity/BBP/AlteredSeedCountermodel.lean` (Cycle 3 Thm 4.2 +
     uncountable injective Cantor family), and
     `PiDisjunctivity/BBP/FiveAdicNonCancellation.lean` (Cycle 9 Thm 1.1),
     all exported in `PiDisjunctivity.lean` and audited in `Test.lean`.
-  - **Phase B (IN PROGRESS — ~1,150–1,380 LOC flagship):**
-    `PiDisjunctivity/Stoneham/` (Cycle 5 Theorems A & B: elementary
-    unconditional $b$-normality and `IsDisjunctive` for all finite
-    pairwise-multiplicatively-independent Stoneham sums and all $S$-smooth BBP
-    constants; `Normality.lean` pilot and `SimultaneousLTE.lean` green).
+  - **Phase B (COMPLETE — 7,179 LOC flagship, 0 defects):**
+    `PiDisjunctivity/Stoneham/` (`Normality.lean`, `DivisorBound.lean`,
+    `WeylDifferencing.lean`, `SimultaneousLTE.lean`, `MultiPrimeExpSum.lean`,
+    `SmoothBBPNormal.lean`, `MultiStonehamNormal.lean`) formalizing **Cycle 5
+    Theorems A & B**: Weyl's criterion & general-base normality equivalence,
+    Vaughan Lemma 2.4 Weyl differencing, simultaneous multi-prime LTE degree-$d$
+    polynomial truncation & $M^{1/(d+1)}$ denominator bounds, incomplete
+    multi-prime geometric exponential-sum power saving for all $L \ge M^\delta$,
+    and unconditional $b$-normality + `IsDisjunctive` for all $S$-smooth BBP
+    constants $\theta_{\mathrm{smooth}}(b; S)$ and all finite
+    pairwise-multiplicatively-independent Stoneham sums
+    $\sum_{r=1}^s \alpha_{b, c_r}$, all exported in `PiDisjunctivity.lean` and
+    audited in `Test.lean` (`Wave2PhaseBAudit`).
 
 ## Process trial configured — 2026-11-29
 

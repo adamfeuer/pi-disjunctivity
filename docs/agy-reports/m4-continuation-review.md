@@ -9888,3 +9888,52 @@ completely untouched (`V` remains honestly open at `0%`).
   `#print axioms` audits confirming strictly `[propext, Classical.choice, Quot.sound]`,
   full `mathlibStandardSet` linters, and all new I1 boundary checks) both exited
   `0` with **0 errors and 0 warnings**.
+
+
+## Wave-2 Priority 3 Phase B Lean 4 review — 2026-12-23
+
+Independent read-only adversarial Lean proof subagent (`Wave-2 Phase B Lean 4
+Adversarial Reviewer`, fresh context reading `AGENTS.md`, `docs/gemini-review.md`,
+`docs/code-reviews/lean-adversarial-review-prompt.md`,
+`docs/m4-multiprime-bbp-dynamics.md` §§3.1–3.2, `PiDisjunctivity/Definitions.lean`,
+`PiDisjunctivity/Digits.lean`, `PiDisjunctivity/Conjectures.lean`,
+`lakefile.toml`, `PiDisjunctivity.lean`, `Test.lean`, and all 7 new Phase B
+Lean files in `PiDisjunctivity/Stoneham/` totaling 7,179 LOC) audited Wave-2
+Priority 3 Phase B against baseline `656ddf3`.
+
+Verdict: **PASS — 0 defects (D: none) on static mathematical and trust review.**
+All seven Phase B modules (`Normality.lean` 896 LOC, `DivisorBound.lean` 299
+LOC, `WeylDifferencing.lean` 1,376 LOC, `SimultaneousLTE.lean` 947 LOC,
+`MultiPrimeExpSum.lean` 785 LOC, `SmoothBBPNormal.lean` 1,285 LOC,
+`MultiStonehamNormal.lean` 1,591 LOC) faithfully formalize Cycle 5 Theorems A,
+B(1), and B(2) directly against Mathlib `v4.37.0-rc1` and
+`PiDisjunctivity.IsDisjunctive`, with exact quantifier order, non-vacuous
+hypotheses, odd-base `p = 2 ∈ S` and prime-order resonance handling, zero
+`sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`implemented_by`/`set_option`,
+SPDX MIT / `Adam Feuer` headers, zero line-length violations (`≤ 100`), and
+`PiDisjunctivity/Conjectures.lean` completely untouched (`V` remains open at
+`0%`).
+
+- **D: none.**
+- **I1 (deferred to later optional cleanup):** Consolidate ~350 lines of
+  private helpers (`eCircle` algebraic/Lipschitz lemmas, interval-partition
+  lemmas, ultrametric rational-denominator lemmas, `nat_add_one_le_two_pow`)
+  duplicated across `Stoneham/` modules.
+- **I2 (implemented):** Added concrete odd-base `b = 3, S = {2, 7}` examples in
+  `Test.lean` (`Wave2PhaseBAudit`) exercising `p = 2 ∈ S` and prime-order
+  resonance `2 ∣ ord_7(3) = 6` (`isNormalInBase_smoothBBP`,
+  `isDisjunctive_smoothBBP`, `incomplete_geom_expSum_power_saving_Ico`), plus
+  5 additional `#guard_msgs in #print axioms` audits (`modOne_crt_decomp`,
+  `leading_den_bounds`, `incomplete_geom_expSum_power_saving_Ico`,
+  `isNormalInBase_stonehamConst`, `isDisjunctive_stonehamConst`), bringing
+  `Wave2PhaseBAudit` to 11 concrete instantiations and 20 axiom guards.
+- **I3 (deferred to later optional cleanup):** Minor unused-parameter/naming
+  polish (`_hZ` in `sum_min_inv_dist_exact_rat`, `_hb` in `smoothBBP_nonneg`,
+  `sum_prodTupleCount_bound` naming).
+- **Q1 (resolved by caller receipts):** Fresh `lake build PiDisjunctivity`
+  (7,589 jobs) and `lake env lean Test.lean` (including all 20 `Wave2PhaseBAudit`
+  `#guard_msgs in #print axioms` confirming strictly
+  `[propext, Classical.choice, Quot.sound]`, full `mathlibStandardSet` linters,
+  and all 11 concrete instantiations including `b = 3, S = {2, 7}`), plus
+  `check_docs.py`, `unittest`, and `git diff --check`, all exited `0` with
+  **0 errors and 0 warnings**.

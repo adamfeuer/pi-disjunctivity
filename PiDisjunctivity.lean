@@ -46,6 +46,13 @@ public import PiDisjunctivity.Moments.HausdorffChebyshev
 public import PiDisjunctivity.Moments.HausdorffLeibnizCollapse
 public import PiDisjunctivity.BBP.AlteredSeedCountermodel
 public import PiDisjunctivity.BBP.FiveAdicNonCancellation
+public import PiDisjunctivity.Stoneham.Normality
+public import PiDisjunctivity.Stoneham.DivisorBound
+public import PiDisjunctivity.Stoneham.WeylDifferencing
+public import PiDisjunctivity.Stoneham.SimultaneousLTE
+public import PiDisjunctivity.Stoneham.MultiPrimeExpSum
+public import PiDisjunctivity.Stoneham.SmoothBBPNormal
+public import PiDisjunctivity.Stoneham.MultiStonehamNormal
 import PiDisjunctivity.Examples
 
 /-! Hexadecimal disjunctivity: foundations, orbit criteria, BBP analytic lemmas, and examples. -/
