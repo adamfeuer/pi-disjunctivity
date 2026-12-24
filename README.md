@@ -126,11 +126,15 @@ sharp, cleanly isolated open benchmarks (see also
    algebraic point $z_0 = 1/b$, overcoming the $\theta \circ \sigma_2 = 2\,\sigma_2 \circ \theta$
    commutation barrier (extending function-level differential hypertranscendence
    of Adamczewski–Dreyfus–Hardouin 2021 to values).
-3. **Dependent composite-$g$ multi-prime Stoneham sums (near-term reachable target):**
-   Extend our Lean-verified Theorem B(2) to positive integer linear combinations
-   $\sum_{r=1}^s w_r \alpha_{b, c_r}$ without `PairwiseMultIndep`, handling
-   prime-specific alternating cancellations such as $\alpha_{2, 15} + 14\,\alpha_{2, 225}$
-   where one prime cancels while another prime still dominates.
+3. **Dependent composite-$g$ multi-prime Stoneham sums (resolved in Tier-1 as a sharp dichotomy; ready for Lean 4):**
+   The naive extension of Theorem B(2) to arbitrary positive integer linear
+   combinations $\sum_{r=1}^s w_r \alpha_{b, c_r}$ without `PairwiseMultIndep`
+   is **false**: an explicit 4-term positive weighted sum at $b = 2, g = 247 = 13 \cdot 19$
+   collapses every 6-term BBP block to an exact integer ($\ge 99.60\%$ zero bits,
+   provably non-normal), whereas weighted **prime-power** dependent sums are
+   unconditionally normal ([m4-sprint-stoneham-ff-mahler.md](docs/m4-sprint-stoneham-ff-mahler.md)).
+   Alongside this, **growing-$S(N)$ infinite-prime smooth BBP** is 100% sound and
+   ready for Lean 4 formalization.
 4. **Period-specific structure of $\pi$ outside rational orbits:**
    Identify a genuinely new property of $\pi$ as a Kontsevich–Zagier period
    (beyond irrationality measure $\mu(\pi)$, transcendence, or the BBP
@@ -176,6 +180,7 @@ pi-disjunctivity/
 │   ├── m4-global-rigidity-collapse.md# Cycle 8 Walls A & B collapse onto Wall C
 │   ├── m4-adelic-wall-c.md           # Cycle 9 Wall-C theorems & adelic non-separation
 │   ├── m4-2026-playbook-audit.md     # Tier-1 audit of 2026 axioms, growing S(N), & translations
+│   ├── m4-sprint-stoneham-ff-mahler.md # Tier-1 sprint: g=247 dichotomy, growing S(N), FF, log 2 Mahler
 │   ├── m4-non-shadow-obstructions.md # Cycles 3–4 altered seeds, rho_BBP, Cantor-proximity
 │   ├── m4-shared-residuals.md        # Cycles 1–2 17-adic coherence & shadow records
 │   └── agy-reports/m4-continuation-review.md # Independent adversarial review dispositions
