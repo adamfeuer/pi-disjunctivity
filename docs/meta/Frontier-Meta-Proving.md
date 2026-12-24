@@ -2,23 +2,24 @@
 
 **Research strategy brief · 24 December 2026 · π disjunctivity**
 
-Give each research session one decision to change. For example, can a proposed lemma distinguish the decimal orbit of π from an orbit that misses a digit? If the answer is no, a short counterexample can save weeks of formalization. If the answer is yes, name the exact property of π the proof still needs.
+Give each research round one decision to change. For example, would a proposed proof of universal visitation still work if we changed only the initial value of the recurrence? A checked counterexample can rule out an entire class of arguments. A surviving proposal should identify the property of the actual orbit that does the work.
 
-The long-term objective is a checked proof or disproof of the intended theorem. The immediate experiment is whether a few agents can **increase useful, verified progress per token** across many sessions. The strategy below works with a notebook and Lean. [Proof Ledger](Proof-Ledger.md) makes it searchable and measurable.
+This brief complements the [meta-plan](../meta-proof-plan.md). The [proof plan](../proof-plan.md) owns the mathematical roadmap and the [workflow](../proof-workflow.md) governs execution. The experiments below ask whether a small team can make better mathematical decisions within the same budget. They grant no research, delegation or spending authority. The existing records and Lean suffice to try the methods. [Proof Ledger](../tools/Proof-Ledger.md) proposes optional search support.
 
-## 1. Fix the target before allocating effort
+## 1. Start at the open implication
 
-The project's November handoff specifies every finite decimal word, including leading zeros, occurring contiguously after the decimal point of π. The working convention takes digits by floors, starting at offset zero. For a general base b ≥ 2 and x ≥ 0, put
+The [formal target](../../PiDisjunctivity/Conjectures.lean) is `PiHexadecimalDisjunctivity`, defined as `IsDisjunctive 16 Real.pi`. Every finite hexadecimal word, including those with leading zeros, must occur contiguously after the radix point. The [digit convention](../problem-formulation.md) uses floors and starts at offset zero. For a word of length k and value m, the cell is [m/16ᵏ, (m+1)/16ᵏ). Keep k alongside m. The empty word is automatic. No frequency estimate is required.
 
-    yₙ = fractionalPart(bⁿ x)
-    digit(n) = floor(b yₙ)
-    C(w) = [a/bᵏ, (a+1)/bᵏ)
+The [blueprint](../proof-blueprint.md) indexes the checked word, cell and orbit-closure equivalences, the Bailey–Borwein–Plouffe (BBP) identity, the recurrence bridge and the vanishing tail. Reuse those results. For the current BBP route, write
 
-Here k is the word length and a its base-b value. Keep k alongside a. The words 007 and 7 have different intervals. Terminating expansions use trailing zeros. The empty word is automatic.
+    tₙ = fract(16ⁿ π)
+    y₀ = 0
+    yₙ₊₁ = fract(16 yₙ + bbpCoeff n)
+    tₙ = fract(yₙ₊₁ + bbpTail n)
 
-The useful bridge is that w occurs at n exactly when yₙ belongs to C(w). Thus occurrence of all words is equivalent to the closure of the orbit in ℝ being [0,1]. Every open interval inside (0,1) contains an entire sufficiently fine base-b cell. Conversely, every nonempty word cell contains an open interval, so density gives a hit. The endpoints enter by closure. Requiring uniform frequencies would strengthen the target to normality and increase the burden.
+The open [M4 obligation V](../proof-plan.md#5-prove-the-missing-universal-visitation-theorem) is precise. For every real pair 0 ≤ a < b ≤ 1 and every natural threshold N, find n ≥ N with a < yₙ₊₁ < b. The index shift matters. The checked transfer uses late visits to absorb the tail. Tail decay alone supplies no visit. Final assembly belongs to M5.
 
-**Start from the checkout.** Inspect the current definitions, theorem signatures, axiom reports, active branches and recent notes. Map the example above to existing declarations and mark completed work for reuse. The handoff establishes intent only. This brief makes no claims about the current build. If the bridge is complete, use it as a regression test and move directly to the first unresolved implication.
+Before choosing work, check the live declarations, [root audits](../../Test.lean), recent [research log](../research-log.md) and [M4 handoff](../m4-handoff.md). Distinguish checked results about other constants from evidence that discharges a premise for π.
 
 ## 2. Five levels of decision-making
 
@@ -36,34 +37,32 @@ The flow goes both ways. A failed check at level 0 can expose a missing endpoint
 
 ## 3. Run one research round
 
-One person or model can perform the roles sequentially. Reserve independent contexts for decisions where shared history is most likely to bias the result.
+Use the [M4-P1 procedure](../proof-workflow.md#m4-process-experiment-m4-p1), provisionally retained after its [three-cycle evaluation](../research-log.md#2026-12-22--m4-p1-three-cycle-process-evaluation). Keep its compact receipt in the existing research log. One researcher can explore alternatives sequentially. Required independent review remains a separate step.
 
-1. **Select a bottleneck.** The coordinator writes the exact target, current strongest result, unresolved implication, available assumptions and a cheap test that could reverse the decision. Prefer a question that affects several branches. Keep a small allowance for a genuinely different representation even when its immediate payoff is uncertain.
-2. **Generate two independent approaches.** Give one builder the relevant verified lemmas and prior attempts. Give a second the same problem and underlying definitions with prior strategic conclusions withheld. Ask for different mathematical mechanisms. Two agents rewriting the same proof sketch count as one approach.
-3. **Challenge the first fragile step.** A critic gets the proposed implication. Ask for a minimal counterexample, hidden quantifier change, circular premise or misuse of a generic theorem. Distinguish a mathematical objection from a missing library lemma.
-4. **Share selectively.** Exchange a short statement, evidence and unresolved assumption. Have each builder identify one idea from the other route that could discharge its own missing premise. Preserve the initial independent proposals for comparison.
-5. **Verify the consequential fragment.** Check fragile definitions and interfaces early. Formalize a long argument once its key implication survives criticism. Rebuild from pinned sources, inspect transitive axioms and have a separate reviewer compare the formal statement with the intended claim.
-6. **Decide and hand off.** Continue if a new fact changes the next experiment. Pause if the same unresolved premise survives the budget. Reopen when an identified assumption, theorem, tool or representation changes. After verification, simplify the proof and extract reusable lemmas while preserving the statement and axiom policy.
+1. **Select a bottleneck.** State the exact implication, known inputs, downstream use and bounded endpoint. Compare the expected learning or proof impact, total cost and uncertainty of tests. Prefer a costlier test when the additional learning warrants it within budget. For a new direction, do the [prior-work check](../meta-proof-plan.md#prior-work-when-a-direction-changes) early.
+2. **Generate alternatives.** When delegation is authorized, try two different mathematical mechanisms. Give both builders the contract, definitions and essential counterexamples. As an experiment, withhold previous strategic conclusions from one builder initially. Preserve both proposals and check them against the full failure record before investing further.
+3. **Challenge the first fragile step.** Ask for a counterexample, hidden quantifier change, circular premise or misuse of a theorem. Apply the [four-gate countermodel filter](../m4-cross-field-discovery-program.md#2-mandatory-4-gate-countermodel-filter) to candidates in that program. Distinguish mathematical failure from a missing library lemma or compiler error.
+4. **Share selectively.** Exchange the claim, evidence and unresolved assumption. Have each builder identify one idea from the other route that could discharge its own missing premise. Two rewrites of the same mechanism count as one approach.
+5. **Verify the consequential fragment.** Probe fragile interfaces through the library root early. Check a key implication before long formalization. Follow the [verification sequence](../proof-workflow.md#minimal-working-feedback-loop) and [independent review procedure](../gemini-review.md#current-user-directed-reviewer-replacement). Simplify while preserving the statement, dependencies and audits.
+6. **Reassess.** Record what changed and the next test. Suspend refuted routes and specify what would justify reopening them. At a self-chosen bound, change the question or method and continue the authorized milestone. At a genuine interruption, save the obstruction and next inquiry under the [persistence protocol](../meta-proof-plan.md#persistence-and-stopping-conditions).
 
-A reasonable first allocation for ten comparable sessions is four on the strongest route, two on independent alternatives, two on criticism and verification, one on synthesis and one on process experiments. Adjust for the actual quota. These are trial settings. A check belongs in every round even when there is no dedicated verifier session.
+One possible trial over ten comparable sessions allocates four to the strongest route, two to alternatives, two to criticism and verification, one to synthesis and one to process experiments. Adjust to the actual budget. Every round still needs checks.
 
 ## 4. Worked round on the π problem
 
-**Question.** Can irrationality alone force the decimal orbit to be dense?
+**Question.** Does the exact BBP forcing sequence guarantee universal visitation for every initial seed in [0,1)?
 
-- **Work backward.** Fix a word w. It suffices to prove the orbit enters its cell. Ask what estimate would give even one hit. A positive lower bound on the number of hits by some finite N(w) suffices. An asymptotic frequency theorem would do far more work.
-- **Invert the question.** Describe the set of x whose orbit avoids the cell forever. This gives a concrete family to test against any proposed sufficient condition.
-- **Use contradiction carefully.** Assume there exists one fixed word avoided at every offset. Deduce a consequence incompatible with a proved property of π. The logical reversal alone supplies no such property.
-- **Attack a toy claim.** Consider x = Σ over j ≥ 1 of 10 raised to −j². Its decimal expansion has ones at square positions and zeros elsewhere. It misses 2. The gaps between ones grow without bound, yet ones recur infinitely often, ruling out eventual periodicity. Hence x is irrational. This is an informal counterexample to the proposed general implication, ready for independent checking.
-- **Revise the route.** The critic has ruled out irrationality as the sole premise. Preserve the orbit formulation. Ask the builder to name an additional property, show exactly where it excludes this example, and identify separate evidence that π satisfies it. If the new property merely restates density, record the equivalence and avoid counting it as a reduction in difficulty.
+**Challenge the quantifier.** Keep every coefficient and replace y₀ = 0 by y₀ = α. The checked theorem [`exists_altered_seed_avoiding_bbpRecurrence`](../../PiDisjunctivity/BBP/AlteredSeedCountermodel.lean) gives a real α in [0,1) for which every positive iterate lies in (1/18, 14/15). Even the interval (0, 1/18) is missed at every positive step. This refutes the all-seeds claim. The original recurrence starts at zero and V remains open.
 
-**Transfer and recombination.** A constructed decimal stream containing successive enumerations of all words supplies explicit witnesses. A symbolic-dynamics argument may turn witnesses into orbit hits. Combine these by specifying the interface “given w, produce an offset.” The enumeration supplies that interface by construction. The missing input for π remains a way to produce or guarantee witnesses. This example isolates which part transfers.
+**Try a narrower transfer.** After a fixed coefficient index N, set a raw entry to e and advance by multiplying by 16 and adding the successive coefficients starting at `bbpCoeff (N + 1)`. For each fixed rational e, [`bbpRawEntry_hitsOpenIntervals_late_iff`](../../PiDisjunctivity/BBP/RationalEntry.lean) says that arbitrarily late visits by the fractional parts of these entries are equivalent to V. This interface uses a rational entry after an anchor. The counterexample allows a real seed before the first coefficient. The equivalence proves neither side.
 
-A second trap is the distinction between the additive orbit of n times an irrational and the multiplicative orbit of 10ⁿ times that irrational. Check the iterate in every retrieved theorem. Similarly, a result holding for almost every x leaves open whether π lies in the exceptional set. A finite computation can refute a proposed finite bound with certified digits. Any finite prefix still admits tails that permanently omit some sufficiently long word.
+**Decision.** Retire the argument that forcing alone suffices. For a new candidate, ask which step uses initialization, why it fails on the avoiding orbit and what independent evidence establishes it for the actual orbit. An unconditional proof for even one fixed rational entry would transfer. Merely choosing that entry leaves the visitation obligation intact.
 
-**Decision.** Retire the universal irrationality implication. Keep the interval bridge. Allocate the next exploratory session to a π-specific premise with an explicit falsification test. Do not spend another session proving that irrational numbers have nonrepeating expansions unless a named dependency needs it.
+Use this round as a regression test for retrieval and criticism. A finite search can challenge a proposed finite bound. An almost-everywhere result still needs a reason it applies to π, and an additive orbit theorem still needs a bridge to the multiplicative iterate.
 
 ## 5. Use TRIZ to change the research process
+
+Here TRIZ means a retrospective on counterproductive habits. The [meta-plan’s inventive problem-solving TRIZ](../meta-proof-plan.md#triz-for-generating-and-improving-approaches) addresses tensions in mathematical approaches. The two exercises serve different decisions.
 
 The [Liberating Structures exercise](https://www.liberatingstructures.com/creative-destruction) asks a group to imagine deliberately producing a disastrous result, recognize its own contributions and choose behaviors to stop. Here is a shortened adaptation for agents. Run it after several rounds or when progress stalls. Generate each list independently before combining it.
 
@@ -82,7 +81,7 @@ TRIZ can reveal a policy worth testing. Its effectiveness here is an empirical q
 
 ## 6. Teach a team of frozen models to improve
 
-Store four kinds of experience. Mathematical records contain checked statements and dependencies. Research records contain arguments, examples and unresolved gaps. Strategy records describe when a procedure applies and what would defeat it. Experiment records connect each procedure version to costs, outcomes and later reuse.
+Use the [existing project records](../proof-workflow.md#records-and-project-memory) for four kinds of experience. Mathematical records contain checked statements and dependencies. Research records contain arguments, examples and unresolved gaps. Strategy records describe when a procedure applies and what would defeat it. Experiment records connect each procedure version to costs, outcomes and later reuse.
 
 The teaching unit is a **decision with evidence**. Capture the observable choice, alternatives, decisive observation and next test. Then give a fresh agent a related problem with the result hidden. Ask it to choose a method and identify when to switch. Compare its choice with the recorded outcome. Repeating this on different problems tests whether the lesson transfers.
 
@@ -90,19 +89,19 @@ A candidate strategy can come from comparing two failed attempts. If both applie
 
 ### A compact assignment for the next agent
 
-> State the exact implication you will investigate and the downstream goal it serves. Identify the cheapest observation that would change your recommendation. Work within the assigned budget. Return a checkable artifact or a scoped obstacle, the assumptions used, what changed, and one next decision. Label any unverified claim. If you recommend retrying an old approach, identify the changed condition.
+> State the exact implication you will investigate and the downstream goal it serves. Choose an early test that could change your recommendation. Explain its expected value, cost and uncertainty. Work within the assigned budget. Return a checkable artifact or a scoped obstacle, the assumptions used, what changed, and one next decision. Label any unverified claim. If you recommend retrying an old approach, identify the changed condition.
 
 ## 7. Measure progress without rewarding busywork
 
-Preselect meaningful obligations before the run. The primary comparison is the number of distinct preselected obligations discharged and independently accepted per million reported input plus output tokens, pooled across runs. Count each obligation once per arm. Include planning, retrieval context, failed attempts, review and repairs. Show raw counts, costs, elapsed time and model mix. Record cached usage separately according to provider semantics. Where usage is unavailable, compare matched quota windows or bounded sessions and label the denominator.
+**Formalization.** Preselect meaningful obligations. Compare distinct independently accepted obligations per million reported input plus output tokens, pooled across runs. Count each once per arm. Include planning, retrieval, failures, review and repairs. Show raw counts, costs, elapsed time and model mix. Record cached usage separately. Use comparable quota windows or bounded sessions when counts are unavailable and label the denominator.
 
-Track verified counterexamples, later reuse, duplicate attempts, reviewer time and new feasible approaches separately. A proof that eliminates an entire route matters even when the primary metric stays flat. Review the hardest remaining implication weekly. A rising score alongside an unchanged bottleneck is a reason to inspect the task selection.
+**Discovery.** Record verified counterexamples, precisely scoped eliminations, newly feasible approaches and any reduction in the remaining hypotheses. State what decision each changed, its evidence level and whether V advanced. Track later reuse, duplicate work and review cost separately. The M4-P1 evaluation documented useful eliminations while V stayed open. It had no matched cost comparison. Neither rejection counts nor a growing library establish progress on V.
 
 **First experiment.** Freeze a set of independent project tasks with known acceptance tests. Compare ordinary Lean and source search against the same tools plus curated memory. Keep the model, budget and starting revision equal. Randomize order, isolate workspaces and exclude answers, downstream imports and later notes from both arms. Report paired wins, losses, ties and timeouts. Repeat on new task families before expanding the policy. Then compare shared versus initially blind exploration. Small samples guide the next trial and cannot establish a frontier success probability.
 
 ## 8. Optional support from Proof Ledger
 
-[Proof Ledger](Proof-Ledger.md) implements the workflow without requiring agents to adopt a particular proof strategy.
+[Proof Ledger](../tools/Proof-Ledger.md) proposes a searchable view of the existing evidence. Its value depends on a comparison with the current workflow.
 
 | When the agent needs to… | Use the system to… | Main safeguard |
 |---|---|---|
@@ -112,7 +111,7 @@ Track verified counterexamples, later reuse, duplicate attempts, reviewer time a
 | Explore independently | Start from a restricted snapshot | Withhold previous conclusions and answer-bearing files |
 | Review a strategy | Compare runs, budgets, accepted outputs and reuse | Include failures and record missing usage |
 
-Begin with plain Markdown records if necessary. The first useful automation is a bounded answer to “what has already been tried under these assumptions, and what would change the outcome?”
+Start with the existing Markdown records. The first useful automation is a bounded answer to “what has already been tried under these assumptions, and what would change the outcome?”
 
 ## 9. Evidence and reading guide
 
