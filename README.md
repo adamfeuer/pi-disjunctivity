@@ -181,6 +181,7 @@ pi-disjunctivity/
 │   ├── m4-adelic-wall-c.md           # Cycle 9 Wall-C theorems & adelic non-separation
 │   ├── m4-2026-playbook-audit.md     # Tier-1 audit of 2026 axioms, growing S(N), & translations
 │   ├── m4-sprint-stoneham-ff-mahler.md # Tier-1 sprint: g=247 dichotomy, growing S(N), FF, log 2 Mahler
+│   ├── m4-cross-field-discovery-program.md # Playbook pass 2: 4-Gate Filter & cross-field discovery plan
 │   ├── m4-non-shadow-obstructions.md # Cycles 3–4 altered seeds, rho_BBP, Cantor-proximity
 │   ├── m4-shared-residuals.md        # Cycles 1–2 17-adic coherence & shadow records
 │   └── agy-reports/m4-continuation-review.md # Independent adversarial review dispositions
