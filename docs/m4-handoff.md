@@ -41,8 +41,8 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   $c_r$ and all $S$-smooth BBP constants $\theta_{\mathrm{smooth}}(b; S)$, plus
   the exact 5-regime squarefree/$L=O(1)$ cliff blocking transfer to $\pi$).
 - **Completed Priority 2 — $G$-function/period vs. $2$-Mahler separation (Cycle 6):**
-  [m4-mahler-separation.md](m4-mahler-separation.md)
-  (Track 2A: exact $2$-adic five-logarithm closed form and transcendence for
+  [m4-mahler-separation.md](m4-mahler-separation.md) (`13742de`;
+  Track 2A: exact $2$-adic five-logarithm closed form and transcendence for
   $H(16) \in \mathbb{Z}_2^\times$, geometric identity $H_\infty(1/16) = -16 B(-1) = 0$,
   countermodel collapse at $z=16$ and $z \to 1^-$ via $K_{\mathrm{TM}}, K_g, K_{\mathrm{osc}}$,
   and operator non-commutation barrier $\theta \circ \sigma_2 = 2\,\sigma_2 \circ \theta$
@@ -51,14 +51,29 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   non-$2$-Mahlerity through $r = 10$ at $M = 600$, and $2$-kernel size
   $|\mathrm{ker}_2(b)| \ge 254$ on $\pi$'s $0$-indexed fractional binary bits:
   $\ge 254$ LSB-first states, $\ge 8$ MSB-first states).
-- **Prioritized active research frontier (Cycles 7+):**
-  See [§6.3](m4-non-shadow-obstructions.md#63-dark-horse-non-bbp-domain-audit--prioritized-directions-for-cycles-5):
-  (1) Priority 1 complete; (2) Priority 2 closed; (3) **Priority 3 active next
-  (Cycle 7):** non-autonomous perturbed-shift rigidity restricted to rational
-  orbits $y_n \in \mathbb{Q}$ (testing strictly positive polynomial-denominator
-  avoiding forcings $c_n \asymp 1/n^2$ and fresh creative ideation beyond
-  Priorities 1–3); (4) Priority 4: standalone Lean formalization fallback
-  (Cycle 2's 17-adic $K_\infty$, Cycle 5's Theorems A & B, Cycle 6's $H(16)$).
+- **Completed Priority 3 — Rational-orbit non-autonomous rigidity (Cycle 7):**
+  [m4-rational-orbit-rigidity.md](m4-rational-orbit-rigidity.md)
+  (Track 3A: knockout positive odd-denominator cancelling-dipole countermodel
+  **Theorem 1.1** achieving $y_0 = 0$, strictly positive $K$-monotonicity for
+  arbitrary $K \ge 1$, exact BBP decay $\frac{15}{64 n^2} + O(n^{-3})$, odd
+  polynomial denominators $\operatorname{den}(c_n) = O(n^{2K+8})$ and
+  $\operatorname{den}(y_n) = O(n^{2K+6})$ [$O(n^6)/O(n^5)$ buffered],
+  transcendental $\theta \in 3 + K_{16,\{3,4\}}$ with $\mu(\theta) = 2$,
+  optional $v_2(c_n - f_n) \to \infty$, and permanent avoidance
+  $y_{n+1} \in [\frac{112}{585}, \frac{4}{15})$; Track 3B: literature closure
+  of 1995–2026 non-autonomous/quenched rigidity and Wave-2 roadmap).
+- **Wave-2 Prioritized Research Frontier (Cycles 8+):**
+  See [m4-rational-orbit-rigidity.md §3.2](m4-rational-orbit-rigidity.md#32-wave-2-prioritized-research-directions-cycles-8):
+  (1) **Wave-2 Priority 1 (Cycle 8 — active next):** Walls A & B left standing
+  by Cycle 7 — $K = \infty$ complete monotonicity (Hausdorff moment $\mu \ge 0$)
+  and global $\mathbb{Z}_2$-continuity/analyticity *jointly with* polynomial odd
+  denominators $\operatorname{den}(c_n) = O(n^D)$;
+  (2) **Wave-2 Priority 2 (Cycle 9):** global adelic / height-product-formula
+  and all-primes coherence on actual rational forcing $c_n = A(n)$ (Wall C);
+  (3) **Wave-2 Priority 3 (Priority 4 carryover):** standalone Lean 4 + Mathlib
+  formalization of Cycle 5 Theorems A & B (multi-prime Stoneham & $S$-smooth
+  BBP $b$-normality) and/or Cycle 3/4/5/7 exact BBP countermodels & Fermat
+  collapse (strictly separated from `V`).
 
 ## Process trial configured — 2026-11-29
 

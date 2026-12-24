@@ -9692,3 +9692,59 @@ recheck:
   $\mathbb{G}_a \times \mathbb{G}_m^5$ splitting argument, Machin guard
   enclosure, and `git diff --stat 9a295f9` (4 doc files, zero Lean changes)
   with 0 defects remaining; ready for validation and commit.
+
+
+## M4-P1 Cycle 7 review — 2026-12-23
+
+Independent read-only adversarial subagent (`M4-P1 Cycle 7 Adversarial Reviewer`,
+fresh context reading both full adversarial guides,
+`docs/m4-rational-orbit-rigidity.md`, `docs/research-log.md`,
+`docs/m4-handoff.md`, `/tmp/pi-m4-p1-cycle7-20261223/{checker.py,receipt.txt}`,
+independently verifying SHA-256 hashes, `git diff --stat 13742de`, live
+bibliographic records, and running read-only algebraic verification checks)
+audited Cycle 7 (doc-only, zero Lean changes).
+
+Verdict: **Main Theorem 1.1 is mathematically sound and genuinely closes
+Priority 3, with 5 localized defects (D1–D5), 3 nonblocking improvements
+(I1–I3), and 2 open questions (Q1–Q2).** All 5 defects and all 3 improvements
+were repaired before focused recheck:
+
+- **D1 (repaired):** Fixed Model 5 contrast benchmark in §1.4 & Table 1.5:
+  corrected the reversed inequality ($q_k = 16^{2^k}-1 < n_k^4 \implies s_{n_k} = 1/q_k \sim n_k^{-4}$),
+  corrected the false "exponentially growing orbit denominator / `exp. LCM`"
+  to $O(n^6)$ (since $2^k \mid 2^K$ collapses $\operatorname{lcm}_{k \le K}(16^{2^k}-1) = 16^{2^K}-1 < n_K^4$,
+  now explicitly asserted in `checker.py`), and added the 2-line disjoint
+  $2$-adic partition proof of $y_{n+1} \in [\frac{112}{585}, \frac{4}{15})$.
+- **D2 (repaired):** Fixed Variant B's exact negative modulo-$1$ remainder
+  index condition in §1.3 item 2 from $0 \le u \le v(n)-1$ to
+  $0 \le u < v(n-u),\, n-u \ge m_0$ (eliminating the spurious $u = v(n)-1$
+  term at jumps $n = 16^k$, explicitly verified at $n = 4096 = 16^3$ in
+  `checker.py`).
+- **D3 (repaired):** Corrected the erroneous Haydn–Nicol–Török–Vaienti
+  citation in §2 and `research-log.md` to ***Trans. AMS* 369(8) (2017),
+  5293–5316**.
+- **D4 (repaired):** Replaced the false monotonicity claim for $r_K(m)/m$ in
+  Theorem 1.1 Condition 3 with the smooth strictly decreasing upper envelope
+  $U_K(m) := \frac{\frac{K+2}{4}\log_2 m + R_K + 1}{m}$ on $[3, \infty)$.
+- **D5 (repaired):** Removed the `if start < m0:` divergence from `b_buffered`
+  in `checker.py` so Models 3A/3B match the doc identically; added exact
+  single-denominator divisibility assertions for Models 3A/3B (`n >= m0`),
+  exact two-consecutive-factor divisibility assertions for Model 4, and the two
+  missing Variant B proof steps (`(n/m)^3 < 1.11` and $m_{\max} < 2 m_{\min}$)
+  in §1.3; reran `checker.py` (`exit 0`) and updated SHA-256 digests
+  (`checker.py` `416c6cea...`, `receipt.txt` `f69f49ec...`).
+- **I1–I3 (all implemented):** Added $n = 0$ odd-denominator sentence,
+  Condition 2 monotonicity citation, and cubic-base $K=1$ integral in §1.2–1.3
+  (I1); fixed Bugeaud (2011) unnumbered Theorem and Lagarias (2001) Theorem 3.3
+  description (I2); added explicit Wave-2 stop/pivot rule to Priority 3
+  standalone Lean 4 formalizations after Cycles 8–9 in §3.2 (I3).
+- **Q1–Q2 (dispositions):** Q1 (Walls A & B) active in Cycle 8; Q2 (updated
+  packet rerun & hashes) resolved by D5.
+- **Focused recheck (complete — PASS, 0 defects):** `M4-P1 Cycle 7 Adversarial
+  Reviewer` verified all five repairs (D1–D5), all three improvements (I1–I3),
+  Q2 resolution, both SHA-256 digests in `/tmp/pi-m4-p1-cycle7-20261223/`
+  (`checker.py` `416c6cea...`, `receipt.txt` `f69f49ec...`), Model 5's
+  $O(n^6)$ LCM collapse, Variant B's exact $n = 4096$ remainder check, smooth
+  envelope $U_K(m)$, Variant A doc/checker alignment, and `git diff --stat 13742de`
+  (4 doc files, zero Lean changes) with 0 defects remaining; ready for
+  validation and commit.
