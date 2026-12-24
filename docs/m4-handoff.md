@@ -95,19 +95,30 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
     uncountable injective Cantor family), and
     `PiDisjunctivity/BBP/FiveAdicNonCancellation.lean` (Cycle 9 Thm 1.1),
     all exported in `PiDisjunctivity.lean` and audited in `Test.lean`.
-  - **Phase B (COMPLETE — 7,179 LOC flagship, 0 defects):**
+  - **Phase B + Refactor `I1` (COMPLETE — `a8b500a` + refactor, 8 modules, 6,836 LOC, 0 defects):**
     `PiDisjunctivity/Stoneham/` (`Normality.lean`, `DivisorBound.lean`,
     `WeylDifferencing.lean`, `SimultaneousLTE.lean`, `MultiPrimeExpSum.lean`,
-    `SmoothBBPNormal.lean`, `MultiStonehamNormal.lean`) formalizing **Cycle 5
-    Theorems A & B**: Weyl's criterion & general-base normality equivalence,
-    Vaughan Lemma 2.4 Weyl differencing, simultaneous multi-prime LTE degree-$d$
-    polynomial truncation & $M^{1/(d+1)}$ denominator bounds, incomplete
-    multi-prime geometric exponential-sum power saving for all $L \ge M^\delta$,
-    and unconditional $b$-normality + `IsDisjunctive` for all $S$-smooth BBP
-    constants $\theta_{\mathrm{smooth}}(b; S)$ and all finite
-    pairwise-multiplicatively-independent Stoneham sums
-    $\sum_{r=1}^s \alpha_{b, c_r}$, all exported in `PiDisjunctivity.lean` and
-    audited in `Test.lean` (`Wave2PhaseBAudit`).
+    `PlateauHelpers.lean`, `SmoothBBPNormal.lean`, `MultiStonehamNormal.lean`)
+    formalizing **Cycle 5 Theorems A & B** (with shared `eCircle`, interval-partition,
+    and ultrametric rational-denominator helpers factored out in Refactor `I1`),
+    all exported in `PiDisjunctivity.lean` and audited in `Test.lean` (`Wave2PhaseBAudit`).
+  - **Phase C (COMPLETE — 3 modules, 5,752 LOC, 0 defects):**
+    `PiDisjunctivity/BBP/WallCAvoidingModels.lean` (Cycle 9 Thm 1.2: avoiding
+    Wall-C models $4 C(n)$ and $F(n)$, mirror forcing $-A^-(n)$, prime-compression
+    non-vanishing, and unconditional top-octave primorial divisibility),
+    `PiDisjunctivity/BBP/CancellingDipoleCountermodel.lean` (Cycle 7 Thm 1.1:
+    positive odd-polynomial-denominator $K$-monotone cancelling-dipole countermodel
+    avoiding $>92.4\%$), and
+    `PiDisjunctivity/BBP/TwoAdicSmoothCountermodel.lean` (Cycle 8 Thm 1.1:
+    global $C^r(\mathbb{Z}_2)$ exact $2$-adic isometry countermodel with odd
+    $3$-power polynomial denominators $O(n^{r+K+3})$), all exported in
+    `PiDisjunctivity.lean` and audited in `Test.lean` (`Wave2PhaseCAudit`, 30
+    axiom guards, 20 concrete instantiations).
+  - **Standalone Paper Manuscript (COMPLETE):**
+    [standalone-paper-draft.md](standalone-paper-draft.md) packages all **15
+    kernel-checked Lean 4 modules (14,641 LOC, 61 Wave-2 axiom guards / 263
+    repo-wide, strictly `[propext, Classical.choice, Quot.sound]`, 0 `sorry`)**
+    and the Cycles 1–9 structural obstruction map into a publication-ready draft.
 
 ## Process trial configured — 2026-11-29
 

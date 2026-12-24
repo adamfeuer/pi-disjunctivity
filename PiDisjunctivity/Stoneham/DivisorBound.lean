@@ -24,7 +24,8 @@ namespace PiDisjunctivity.Stoneham
 
 /-! ### Elementary divisor bound -/
 
-private lemma nat_add_one_le_two_pow (e : ℕ) : e + 1 ≤ 2 ^ e := by
+/-- Elementary exponential lower bound `e + 1 ≤ 2 ^ e` for all `e : ℕ`. -/
+theorem nat_add_one_le_two_pow (e : ℕ) : e + 1 ≤ 2 ^ e := by
   induction e with
   | zero => decide
   | succ e ih =>

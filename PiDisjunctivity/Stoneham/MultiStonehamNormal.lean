@@ -6,8 +6,8 @@ Authors: Adam Feuer
 module
 
 public import PiDisjunctivity.Stoneham.MultiPrimeExpSum
+import PiDisjunctivity.Stoneham.PlateauHelpers
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Data.Nat.Log
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic
@@ -104,385 +104,6 @@ theorem pairwiseMultIndep_of_pairwise_coprime {s : ℕ} (c : Fin s → ℕ)
       _ ≤ (c r₁) ^ u := Nat.pow_le_pow_right (by have := hc r₁; omega) hu
   omega
 
-/-! ### Elementary `eCircle` properties and Lipschitz perturbation bound -/
-
-private lemma eCircle_add_aux (x y : ℝ) : eCircle (x + y) = eCircle x * eCircle y := by
-  rw [eCircle, eCircle, eCircle, ← Complex.exp_add]
-  congr 1
-  push_cast
-  ring
-
-private lemma norm_eCircle_aux (t : ℝ) : ‖eCircle t‖ = 1 := by
-  rw [eCircle]
-  have h : 2 * (Real.pi : ℂ) * Complex.I * (t : ℂ) =
-      ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I := by
-    push_cast
-    ring
-  rw [h, Complex.norm_exp_ofReal_mul_I]
-
-private lemma norm_exp_ofReal_mul_I_sub_one_le (θ : ℝ) :
-    ‖Complex.exp ((θ : ℂ) * Complex.I) - 1‖ ≤ |θ| := by
-  have hsq : ‖Complex.exp ((θ : ℂ) * Complex.I) - 1‖ ^ 2 ≤ |θ| ^ 2 := by
-    rw [Complex.exp_mul_I, Complex.sq_norm, Complex.normSq_apply]
-    simp only [Complex.sub_re, Complex.add_re, Complex.cos_ofReal_re, Complex.mul_re,
-      Complex.sin_ofReal_re, Complex.I_re, mul_zero, Complex.sin_ofReal_im, Complex.I_im,
-      mul_one, sub_zero, add_zero, Complex.one_re, Complex.sub_im, Complex.add_im,
-      Complex.cos_ofReal_im, Complex.mul_im, zero_add, Complex.one_im]
-    have htrig : (Real.cos θ - 1) * (Real.cos θ - 1) + Real.sin θ * Real.sin θ =
-        4 * Real.sin (θ / 2) ^ 2 := by
-      have hsc := Real.sin_sq_add_cos_sq θ
-      have hcos : Real.cos θ = 1 - 2 * Real.sin (θ / 2) ^ 2 := by
-        have h2 := Real.cos_two_mul' (θ / 2)
-        have hsc2 := Real.sin_sq_add_cos_sq (θ / 2)
-        have hhalf : 2 * (θ / 2) = θ := by ring
-        rw [hhalf] at h2
-        linarith
-      nlinarith
-    rw [htrig]
-    have hsin : |Real.sin (θ / 2)| ≤ |θ / 2| := Real.abs_sin_le_abs
-    have hsin2 : Real.sin (θ / 2) ^ 2 ≤ (θ / 2) ^ 2 := by
-      have h := sq_le_sq.mpr hsin
-      simpa only [sq_abs] using h
-    rw [sq_abs]
-    nlinarith
-  nlinarith [norm_nonneg (Complex.exp ((θ : ℂ) * Complex.I) - 1), abs_nonneg θ]
-
-private lemma norm_eCircle_sub_le (x y : ℝ) :
-    ‖eCircle x - eCircle y‖ ≤ 2 * Real.pi * |x - y| := by
-  have hfact : eCircle x - eCircle y = eCircle y * (eCircle (x - y) - 1) := by
-    rw [mul_sub, mul_one, ← eCircle_add_aux, add_sub_cancel]
-  rw [hfact, norm_mul, norm_eCircle_aux, one_mul, eCircle]
-  have harg : 2 * (Real.pi : ℂ) * Complex.I * ((x - y : ℝ) : ℂ) =
-      ((2 * Real.pi * (x - y) : ℝ) : ℂ) * Complex.I := by
-    push_cast
-    ring
-  rw [harg]
-  calc
-    ‖Complex.exp (((2 * Real.pi * (x - y) : ℝ) : ℂ) * Complex.I) - 1‖
-      ≤ |2 * Real.pi * (x - y)| := norm_exp_ofReal_mul_I_sub_one_le _
-    _ = 2 * Real.pi * |x - y| := by
-        rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * Real.pi)]
-
-/-! ### Partitioning `Finset.Ico` along sorted interior kicks -/
-
-private def intervalBlocks : ℕ → List ℕ → ℕ → List (ℕ × ℕ)
-  | lo, [], hi => [(lo, hi)]
-  | lo, x :: xs, hi => (lo, x) :: intervalBlocks x xs hi
-
-private lemma intervalBlocks_length (lo : ℕ) (L : List ℕ) (hi : ℕ) :
-    (intervalBlocks lo L hi).length = L.length + 1 := by
-  induction L generalizing lo with
-  | nil => rfl
-  | cons x xs ih => simp [intervalBlocks, ih]
-
-private lemma intervalBlocks_mem_spec (lo : ℕ) (L : List ℕ) (hi : ℕ)
-    (hlo_hi : lo ≤ hi) (hsorted : L.Pairwise (· < ·))
-    (hbounds : ∀ x ∈ L, lo < x ∧ x < hi) :
-    ∀ p ∈ intervalBlocks lo L hi,
-      lo ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ hi ∧ ∀ x ∈ L, ¬(p.1 < x ∧ x < p.2) := by
-  induction L generalizing lo with
-  | nil =>
-    intro p hp
-    simp only [intervalBlocks, List.mem_singleton] at hp
-    subst hp
-    refine ⟨le_rfl, hlo_hi, le_rfl, fun _ hx => by cases hx⟩
-  | cons x xs ih =>
-    intro p hp
-    have hx_bounds := hbounds x (List.mem_cons_self ..)
-    have hxs_sorted : xs.Pairwise (· < ·) := (List.pairwise_cons.mp hsorted).2
-    have hxs_gt : ∀ y ∈ xs, x < y := (List.pairwise_cons.mp hsorted).1
-    have hxs_bounds : ∀ y ∈ xs, x < y ∧ y < hi := fun y hy =>
-      ⟨hxs_gt y hy, (hbounds y (List.mem_cons_of_mem x hy)).2⟩
-    simp only [intervalBlocks, List.mem_cons] at hp
-    rcases hp with rfl | hp'
-    · refine ⟨le_rfl, hx_bounds.1.le, hx_bounds.2.le, fun y hy => ?_⟩
-      simp only [List.mem_cons] at hy
-      rcases hy with rfl | hy'
-      · omega
-      · have := hxs_gt y hy'
-        omega
-    · obtain ⟨h1, h2, h3, h4⟩ := ih x hx_bounds.2.le hxs_sorted hxs_bounds p hp'
-      refine ⟨hx_bounds.1.le.trans h1, h2, h3, fun y hy => ?_⟩
-      simp only [List.mem_cons] at hy
-      rcases hy with rfl | hy'
-      · omega
-      · exact h4 y hy'
-
-private lemma intervalBlocks_sum_lengths (lo : ℕ) (L : List ℕ) (hi : ℕ)
-    (hlo_hi : lo ≤ hi) (hsorted : L.Pairwise (· < ·))
-    (hbounds : ∀ x ∈ L, lo < x ∧ x < hi) :
-    ((intervalBlocks lo L hi).map (fun p => p.2 - p.1)).sum = hi - lo := by
-  induction L generalizing lo with
-  | nil => simp [intervalBlocks]
-  | cons x xs ih =>
-    have hx_bounds := hbounds x (List.mem_cons_self ..)
-    have hxs_sorted : xs.Pairwise (· < ·) := (List.pairwise_cons.mp hsorted).2
-    have hxs_gt : ∀ y ∈ xs, x < y := (List.pairwise_cons.mp hsorted).1
-    have hxs_bounds : ∀ y ∈ xs, x < y ∧ y < hi := fun y hy =>
-      ⟨hxs_gt y hy, (hbounds y (List.mem_cons_of_mem x hy)).2⟩
-    simp only [intervalBlocks, List.map_cons, List.sum_cons]
-    rw [ih x hx_bounds.2.le hxs_sorted hxs_bounds]
-    omega
-
-private lemma intervalBlocks_sum_Ico {α : Type*} [AddCommMonoid α] (f : ℕ → α)
-    (lo : ℕ) (L : List ℕ) (hi : ℕ)
-    (hlo_hi : lo ≤ hi) (hsorted : L.Pairwise (· < ·))
-    (hbounds : ∀ x ∈ L, lo < x ∧ x < hi) :
-    ∑ n ∈ Finset.Ico lo hi, f n =
-      ((intervalBlocks lo L hi).map (fun p => ∑ n ∈ Finset.Ico p.1 p.2, f n)).sum := by
-  induction L generalizing lo with
-  | nil => simp [intervalBlocks]
-  | cons x xs ih =>
-    have hx_bounds := hbounds x (List.mem_cons_self ..)
-    have hxs_sorted : xs.Pairwise (· < ·) := (List.pairwise_cons.mp hsorted).2
-    have hxs_gt : ∀ y ∈ xs, x < y := (List.pairwise_cons.mp hsorted).1
-    have hxs_bounds : ∀ y ∈ xs, x < y ∧ y < hi := fun y hy =>
-      ⟨hxs_gt y hy, (hbounds y (List.mem_cons_of_mem x hy)).2⟩
-    simp only [intervalBlocks, List.map_cons, List.sum_cons]
-    rw [← ih x hx_bounds.2.le hxs_sorted hxs_bounds,
-      Finset.sum_Ico_consecutive f hx_bounds.1.le hx_bounds.2.le]
-
-private lemma norm_list_sum_le {E : Type*} [SeminormedAddCommGroup E] (L : List E) :
-    ‖L.sum‖ ≤ (L.map (fun x => ‖x‖)).sum := by
-  induction L with
-  | nil => simp
-  | cons x xs ih =>
-    simp only [List.sum_cons, List.map_cons]
-    exact (norm_add_le x xs.sum).trans (add_le_add le_rfl ih)
-
-private lemma list_sum_le_of_forall {α : Type*} (L : List α) (f g : α → ℝ)
-    (h : ∀ x ∈ L, f x ≤ g x) :
-    (L.map f).sum ≤ (L.map g).sum := by
-  induction L with
-  | nil => simp
-  | cons x xs ih =>
-    simp only [List.map_cons, List.sum_cons]
-    exact add_le_add (h x (List.mem_cons_self ..))
-      (ih fun y hy => h y (List.mem_cons_of_mem x hy))
-
-/-! ### Ultrametric rational-sum denominator lemmas -/
-
-private lemma rat_num_mul_den_eq {q : ℚ} {a : ℤ} {d : ℕ} (hd : d ≠ 0)
-    (h : q = (a : ℚ) / (d : ℚ)) :
-    q.num * (d : ℤ) = a * (q.den : ℤ) := by
-  have hdq : (d : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hd
-  have hqden : (q.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr q.den_nz
-  have h1 : (q.num : ℚ) / (q.den : ℚ) = (a : ℚ) / (d : ℚ) :=
-    (Rat.num_div_den q).trans h
-  have h2 : (q.num : ℚ) * (d : ℚ) = (a : ℚ) * (q.den : ℚ) := by
-    rwa [div_eq_div_iff hqden hdq] at h1
-  exact_mod_cast h2
-
-private lemma rat_den_dvd_of_eq_div {q : ℚ} {a : ℤ} {d : ℕ} (hd : d ≠ 0)
-    (h : q = (a : ℚ) / (d : ℚ)) : q.den ∣ d := by
-  have heq := congrArg Int.natAbs (rat_num_mul_den_eq hd h)
-  simp only [Int.natAbs_mul, Int.natAbs_natCast] at heq
-  have hdvd : q.den ∣ q.num.natAbs * d := ⟨a.natAbs, by linarith⟩
-  exact q.reduced.symm.dvd_of_dvd_mul_left hdvd
-
-private lemma rat_den_factorization_eq_of_eq_div {q : ℚ} {a : ℤ} {d : ℕ} {p : ℕ}
-    (hd : d ≠ 0) (ha : ¬ (p ∣ a.natAbs)) (h : q = (a : ℚ) / (d : ℚ)) :
-    q.den.factorization p = d.factorization p := by
-  have hdvd : q.den ∣ d := rat_den_dvd_of_eq_div hd h
-  have hle : q.den.factorization p ≤ d.factorization p :=
-    (Nat.factorization_le_iff_dvd q.den_nz hd).mpr hdvd p
-  have ha_ne : a.natAbs ≠ 0 := by
-    intro h0
-    exact ha (h0 ▸ dvd_zero p)
-  have heq := congrArg Int.natAbs (rat_num_mul_den_eq hd h)
-  simp only [Int.natAbs_mul, Int.natAbs_natCast] at heq
-  have hqnum_ne : q.num.natAbs ≠ 0 := by
-    intro h0
-    rw [h0, zero_mul] at heq
-    have := mul_ne_zero ha_ne q.den_nz
-    exact this heq.symm
-  have hfac := congrArg (fun n : ℕ => n.factorization p) heq
-  rw [Nat.factorization_mul hqnum_ne hd, Nat.factorization_mul ha_ne q.den_nz,
-    Finsupp.add_apply, Finsupp.add_apply] at hfac
-  have ha_fac : a.natAbs.factorization p = 0 :=
-    Nat.factorization_eq_zero_of_not_dvd ha
-  omega
-
-private lemma rat_add_eq_div_common (q₁ q₂ : ℚ) {D : ℕ}
-    (h₁ : q₁.den ∣ D) (h₂ : q₂.den ∣ D) (hD : D ≠ 0) :
-    q₁ + q₂ =
-      ((q₁.num * ((D / q₁.den : ℕ) : ℤ) +
-          q₂.num * ((D / q₂.den : ℕ) : ℤ) : ℤ) : ℚ) /
-        (D : ℚ) := by
-  have hD_q : (D : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hD
-  have h1q : (q₁.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr q₁.den_nz
-  have h2q : (q₂.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr q₂.den_nz
-  have hmul1 : ((D / q₁.den : ℕ) : ℚ) * (q₁.den : ℚ) = (D : ℚ) := by
-    exact_mod_cast Nat.div_mul_cancel h₁
-  have hmul2 : ((D / q₂.den : ℕ) : ℚ) * (q₂.den : ℚ) = (D : ℚ) := by
-    exact_mod_cast Nat.div_mul_cancel h₂
-  have hq1 : q₁ = (q₁.num : ℚ) / (q₁.den : ℚ) := (Rat.num_div_den q₁).symm
-  have hq2 : q₂ = (q₂.num : ℚ) / (q₂.den : ℚ) := (Rat.num_div_den q₂).symm
-  rw [eq_div_iff hD_q, add_mul]
-  conv_lhs => rw [hq1, hq2]
-  simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast]
-  have ht1 : (q₁.num : ℚ) / (q₁.den : ℚ) * (D : ℚ) =
-      (q₁.num : ℚ) * ((D / q₁.den : ℕ) : ℚ) := by
-    rw [← hmul1]
-    field_simp [h1q]
-  have ht2 : (q₂.num : ℚ) / (q₂.den : ℚ) * (D : ℚ) =
-      (q₂.num : ℚ) * ((D / q₂.den : ℕ) : ℚ) := by
-    rw [← hmul2]
-    field_simp [h2q]
-  rw [ht1, ht2]
-
-private lemma rat_add_den_dvd {q₁ q₂ : ℚ} {D : ℕ} (hD : D ≠ 0)
-    (h₁ : q₁.den ∣ D) (h₂ : q₂.den ∣ D) : (q₁ + q₂).den ∣ D :=
-  rat_den_dvd_of_eq_div hD (rat_add_eq_div_common q₁ q₂ h₁ h₂ hD)
-
-private lemma rat_sum_den_dvd {ι : Type*} (T : Finset ι) (f : ι → ℚ) {D : ℕ} (hD : D ≠ 0)
-    (hf : ∀ i ∈ T, (f i).den ∣ D) : (∑ i ∈ T, f i).den ∣ D := by
-  classical
-  induction T using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha]
-    exact rat_add_den_dvd hD (hf a (Finset.mem_insert_self a s))
-      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
-private lemma rat_add_den_factorization_le (q₁ q₂ : ℚ) (p : ℕ) :
-    (q₁ + q₂).den.factorization p ≤
-      max (q₁.den.factorization p) (q₂.den.factorization p) := by
-  let D : ℕ := Nat.lcm q₁.den q₂.den
-  have hD : D ≠ 0 := Nat.lcm_ne_zero q₁.den_nz q₂.den_nz
-  have hdvd : (q₁ + q₂).den ∣ D :=
-    rat_add_den_dvd hD (Nat.dvd_lcm_left _ _) (Nat.dvd_lcm_right _ _)
-  have hle : (q₁ + q₂).den.factorization p ≤ D.factorization p :=
-    (Nat.factorization_le_iff_dvd (q₁ + q₂).den_nz hD).mpr hdvd p
-  have hlcm : D.factorization p = max (q₁.den.factorization p) (q₂.den.factorization p) := by
-    change (Nat.lcm q₁.den q₂.den).factorization p = _
-    rw [Nat.factorization_lcm q₁.den_nz q₂.den_nz, Finsupp.sup_apply]
-  omega
-
-private lemma rat_sum_den_factorization_lt {ι : Type*} (T : Finset ι) (f : ι → ℚ)
-    (p E : ℕ) (hE : 0 < E) (hf : ∀ i ∈ T, (f i).den.factorization p < E) :
-    (∑ i ∈ T, f i).den.factorization p < E := by
-  classical
-  induction T using Finset.induction_on with
-  | empty => simp [hE]
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha]
-    have h1 := hf a (Finset.mem_insert_self a s)
-    have h2 := ih fun i hi => hf i (Finset.mem_insert_of_mem hi)
-    exact lt_of_le_of_lt (rat_add_den_factorization_le _ _ p) (max_lt h1 h2)
-
-private lemma rat_add_den_factorization_eq_of_lt {q₁ q₂ : ℚ} {p : ℕ} (hp : p.Prime)
-    (hlt : q₂.den.factorization p < q₁.den.factorization p) :
-    (q₁ + q₂).den.factorization p = q₁.den.factorization p := by
-  let D : ℕ := Nat.lcm q₁.den q₂.den
-  have hD : D ≠ 0 := Nat.lcm_ne_zero q₁.den_nz q₂.den_nz
-  have h1 : q₁.den ∣ D := Nat.dvd_lcm_left _ _
-  have h2 : q₂.den ∣ D := Nat.dvd_lcm_right _ _
-  have hD_fac : D.factorization p = q₁.den.factorization p := by
-    have hlcm : D.factorization p = max (q₁.den.factorization p) (q₂.den.factorization p) := by
-      change (Nat.lcm q₁.den q₂.den).factorization p = _
-      rw [Nat.factorization_lcm q₁.den_nz q₂.den_nz, Finsupp.sup_apply]
-    omega
-  set m₁ : ℕ := D / q₁.den
-  set m₂ : ℕ := D / q₂.den
-  have hD_pos : 0 < D := Nat.pos_of_ne_zero hD
-  have hm₁_ne : m₁ ≠ 0 := (Nat.div_pos (Nat.le_of_dvd hD_pos h1) q₁.pos).ne'
-  have hm₂_ne : m₂ ≠ 0 := (Nat.div_pos (Nat.le_of_dvd hD_pos h2) q₂.pos).ne'
-  have hm₁_fac : m₁.factorization p = 0 := by
-    have h := congrArg (fun n : ℕ => n.factorization p) (Nat.div_mul_cancel h1)
-    rw [Nat.factorization_mul hm₁_ne q₁.den_nz, Finsupp.add_apply] at h
-    omega
-  have hm₂_fac : 1 ≤ m₂.factorization p := by
-    have h := congrArg (fun n : ℕ => n.factorization p) (Nat.div_mul_cancel h2)
-    rw [Nat.factorization_mul hm₂_ne q₂.den_nz, Finsupp.add_apply] at h
-    omega
-  have hp_not_m₁ : ¬ (p ∣ m₁) := by
-    intro hd
-    have hpos : 0 < m₁.factorization p := hp.factorization_pos_of_dvd hm₁_ne hd
-    omega
-  have hp_dvd_m₂ : p ∣ m₂ := Nat.dvd_of_factorization_pos (by omega)
-  have hp_dvd_q₁den : p ∣ q₁.den := Nat.dvd_of_factorization_pos (by omega)
-  have hp_not_q₁num : ¬ (p ∣ q₁.num.natAbs) := by
-    intro hd
-    exact hp.not_dvd_one (q₁.reduced.gcd_eq_one ▸ Nat.dvd_gcd hd hp_dvd_q₁den)
-  set A : ℤ := q₁.num * (m₁ : ℤ) + q₂.num * (m₂ : ℤ)
-  have hp_not_A : ¬ (p ∣ A.natAbs) := by
-    intro hd
-    have hZ : (p : ℤ) ∣ A := Int.natCast_dvd.mpr hd
-    have hZ2 : (p : ℤ) ∣ q₂.num * (m₂ : ℤ) :=
-      dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hp_dvd_m₂) _
-    have hZ1 : (p : ℤ) ∣ q₁.num * (m₁ : ℤ) := by
-      have : q₁.num * (m₁ : ℤ) = A - q₂.num * (m₂ : ℤ) := by simp only [A]; ring
-      rw [this]
-      exact dvd_sub hZ hZ2
-    have hnat1 : p ∣ q₁.num.natAbs * m₁ := by
-      have := Int.natCast_dvd.mp hZ1
-      simpa only [Int.natAbs_mul, Int.natAbs_natCast] using this
-    rcases hp.dvd_mul.mp hnat1 with hna | hnm
-    · exact hp_not_q₁num hna
-    · exact hp_not_m₁ hnm
-  have hsum := rat_add_eq_div_common q₁ q₂ h1 h2 hD
-  exact (rat_den_factorization_eq_of_eq_div hD hp_not_A hsum).trans hD_fac
-
-private lemma rat_mul_nat_den_dvd (h : ℕ) (q : ℚ) : ((h : ℚ) * q).den ∣ q.den := by
-  have heq : (h : ℚ) * q = (((h : ℤ) * q.num : ℤ) : ℚ) / (q.den : ℚ) := by
-    conv_lhs => rw [← Rat.num_div_den q]
-    push_cast
-    ring
-  exact rat_den_dvd_of_eq_div q.den_nz heq
-
-private lemma rat_mul_nat_den_factorization_ge {h : ℕ} (hh : 0 < h) (q : ℚ) {p : ℕ}
-    (hp : p.Prime) :
-    q.den.factorization p - h.factorization p ≤ ((h : ℚ) * q).den.factorization p := by
-  by_cases h0 : q.den.factorization p = 0
-  · simp [h0]
-  · set q' : ℚ := (h : ℚ) * q
-    have heq_q : q' = (((h : ℤ) * q.num : ℤ) : ℚ) / (q.den : ℚ) := by
-      simp only [q']
-      conv_lhs => rw [← Rat.num_div_den q]
-      push_cast
-      ring
-    have heq := congrArg Int.natAbs (rat_num_mul_den_eq q.den_nz heq_q)
-    simp only [Int.natAbs_mul, Int.natAbs_natCast] at heq
-    have hp_dvd_qden : p ∣ q.den := Nat.dvd_of_factorization_pos h0
-    have hp_not_qnum : ¬ (p ∣ q.num.natAbs) := by
-      intro hd
-      exact hp.not_dvd_one (q.reduced.gcd_eq_one ▸ Nat.dvd_gcd hd hp_dvd_qden)
-    have hqnum_ne : q.num.natAbs ≠ 0 := by
-      intro hzero
-      exact hp_not_qnum (hzero ▸ dvd_zero p)
-    have hq'num_ne : q'.num.natAbs ≠ 0 := by
-      intro hzero
-      rw [hzero, zero_mul] at heq
-      have hne : h * q.num.natAbs * q'.den ≠ 0 :=
-        mul_ne_zero (mul_ne_zero hh.ne' hqnum_ne) q'.den_nz
-      exact hne heq.symm
-    have hfac := congrArg (fun n : ℕ => n.factorization p) heq
-    rw [Nat.factorization_mul hq'num_ne q.den_nz,
-      Nat.factorization_mul (mul_ne_zero hh.ne' hqnum_ne) q'.den_nz,
-      Nat.factorization_mul hh.ne' hqnum_ne,
-      Finsupp.add_apply, Finsupp.add_apply, Finsupp.add_apply] at hfac
-    have hqnum_fac : q.num.natAbs.factorization p = 0 :=
-      Nat.factorization_eq_zero_of_not_dvd hp_not_qnum
-    omega
-
-private lemma rat_pow_div_pow_den {b c : ℕ} (hc : 1 ≤ c) (hcop : Nat.Coprime c b) (m k : ℕ) :
-    (((b : ℚ) ^ m) / (((c ^ k : ℕ) : ℚ))).den = c ^ k := by
-  set q : ℚ := ((b : ℚ) ^ m) / (((c ^ k : ℕ) : ℚ))
-  have hck_ne : c ^ k ≠ 0 := pow_ne_zero k (by omega)
-  have hq_eq : q = ((b ^ m : ℕ) : ℤ) / ((c ^ k : ℕ) : ℚ) := by
-    simp only [q]
-    push_cast
-    rfl
-  have hdvd1 : q.den ∣ c ^ k := rat_den_dvd_of_eq_div hck_ne hq_eq
-  have heq := congrArg Int.natAbs (rat_num_mul_den_eq hck_ne hq_eq)
-  simp only [Int.natAbs_mul, Int.natAbs_natCast] at heq
-  have hcop_pow : Nat.Coprime (c ^ k) (b ^ m) := (hcop.pow_left k).pow_right m
-  have hdvd2 : c ^ k ∣ q.den := by
-    have h : c ^ k ∣ b ^ m * q.den := ⟨q.num.natAbs, by linarith⟩
-    exact hcop_pow.dvd_of_dvd_mul_left h
-  exact Nat.dvd_antisymm hdvd1 hdvd2
-
 /-! ### Prime support, prefix rational sum, and strict slope-dominance non-cancellation -/
 
 private def primeSupport {s : ℕ} (c : Fin s → ℕ) : Finset ℕ :=
@@ -513,12 +134,8 @@ private lemma prefixRat_den_dvd_prod (b : ℕ) {s : ℕ} (c : Fin s → ℕ)
     (hc : ∀ r, 2 ≤ c r ∧ Nat.Coprime (c r) b) (n₀ : ℕ) :
     (prefixRat b c n₀).den ∣ ∏ r : Fin s, (c r) ^ (Nat.log (c r) n₀) := by
   set D : ℕ := ∏ r : Fin s, (c r) ^ (Nat.log (c r) n₀)
-  have hD_ne : D ≠ 0 := by
-    rw [Finset.prod_ne_zero_iff]
-    intro r _
-    exact pow_ne_zero _ (by have := (hc r).1; omega)
-  refine rat_sum_den_dvd Finset.univ _ hD_ne fun r _ => ?_
-  refine rat_sum_den_dvd (Finset.Icc 1 (Nat.log (c r) n₀)) _ hD_ne fun k hk => ?_
+  refine rat_sum_den_dvd Finset.univ _ D fun r _ => ?_
+  refine rat_sum_den_dvd (Finset.Icc 1 (Nat.log (c r) n₀)) _ D fun k hk => ?_
   rw [rat_pow_div_pow_den (by have := (hc r).1; omega) (hc r).2]
   have hk_le : k ≤ Nat.log (c r) n₀ := (Finset.mem_Icc.mp hk).2
   exact dvd_trans (Nat.pow_dvd_pow (c r) hk_le) (Finset.dvd_prod_of_mem _ (Finset.mem_univ r))
@@ -765,7 +382,7 @@ private lemma strict_slope_dominance_no_cancellation (b : ℕ) {s : ℕ} (hs : 1
     have hlt : rest.den.factorization p < (term rStar kStar).den.factorization p := by
       rw [hmain_fac]
       exact hrest_lt
-    exact (rat_add_den_factorization_eq_of_lt hp hlt).trans hmain_fac
+    exact (rat_add_den_factorization_eq_of_lt hlt).trans hmain_fac
   set qh : ℚ := (h : ℚ) * prefixRat b c n₀
   have hqh_dvd_prod : qh.den ∣ ∏ r : Fin s, (c r) ^ (Nat.log (c r) n₀) :=
     dvd_trans (rat_mul_nat_den_dvd h (prefixRat b c n₀)) (prefixRat_den_dvd_prod b c hc n₀)
@@ -776,7 +393,7 @@ private lemma strict_slope_dominance_no_cancellation (b : ℕ) {s : ℕ} (hs : 1
     (Nat.le_of_dvd hprod_pos hqh_dvd_prod).trans (prod_log_pow_le c hn₀_ge1), ?_⟩
   have hqh_fac : kStar * vStar - h.factorization p ≤ qh.den.factorization p := by
     rw [← hprefix_fac]
-    exact rat_mul_nat_den_factorization_ge hh (prefixRat b c n₀) hp
+    exact rat_mul_nat_den_factorization_ge hh (prefixRat b c n₀) p
   have hp_pow_le_den : p ^ (kStar * vStar - h.factorization p) ≤ qh.den := by
     have h1 : p ^ (kStar * vStar - h.factorization p) ≤ p ^ (qh.den.factorization p) :=
       Nat.pow_le_pow_right hp.pos hqh_fac
@@ -1198,7 +815,7 @@ private theorem tendsto_weyl_multiStonehamSum (b : ℕ) (hb : 2 ≤ b) {s : ℕ}
       Finset.length_sort _
     rw [h1]
     exact (Finset.card_filter_le _ _).trans hkicks_card
-  let blocks : List (ℕ × ℕ) := intervalBlocks N₀ L_kicks N
+  let blocks : List (ℕ × ℕ) := splitIntervals N₀ L_kicks N
   let f : ℕ → ℂ := fun n => eCircle ((h : ℝ) * ((b : ℝ) ^ n * multiStonehamSum b c))
   let E_N : ℝ := K_err * (N : ℝ) ^ (-(2 : ℝ)) + K_main * (N : ℝ) ^ (-(γ * σ / 2))
   have hE_nonneg : 0 ≤ E_N := by positivity
@@ -1207,14 +824,14 @@ private theorem tendsto_weyl_multiStonehamSum (b : ℕ) (hb : 2 ≤ b) {s : ℕ}
         (L_min : ℝ) + (Δ : ℝ) + ((p.2 - p.1 : ℕ) : ℝ) * E_N := by
     intro p hp
     obtain ⟨hn₀_ge, hp_le, hn₁_le, hno_kick_L⟩ :=
-      intervalBlocks_mem_spec N₀ L_kicks N hN0_le_N hL_sorted hL_bounds p hp
+      splitIntervals_mem_props hN0_le_N L_kicks hL_sorted hL_bounds hp
     set n₀ : ℕ := p.1
     set n₁ : ℕ := p.2
     by_cases hshort : n₁ - n₀ < L_min
     · calc
         ‖∑ n ∈ Finset.Ico n₀ n₁, f n‖
           ≤ ∑ n ∈ Finset.Ico n₀ n₁, ‖f n‖ := norm_sum_le _ _
-        _ = ((n₁ - n₀ : ℕ) : ℝ) := by simp [f, norm_eCircle_aux]
+        _ = ((n₁ - n₀ : ℕ) : ℝ) := by simp [f, norm_eCircle]
         _ ≤ (L_min : ℝ) := by exact_mod_cast hshort.le
         _ ≤ (L_min : ℝ) + (Δ : ℝ) + ((n₁ - n₀ : ℕ) : ℝ) * E_N := by
             have h1 : 0 ≤ (Δ : ℝ) := Nat.cast_nonneg _
@@ -1234,7 +851,7 @@ private theorem tendsto_weyl_multiStonehamSum (b : ℕ) (hb : 2 ≤ b) {s : ℕ}
         calc
           ‖∑ n ∈ Finset.Ico (n₁ - Δ) n₁, f n‖
             ≤ ∑ n ∈ Finset.Ico (n₁ - Δ) n₁, ‖f n‖ := norm_sum_le _ _
-          _ = ((n₁ - (n₁ - Δ) : ℕ) : ℝ) := by simp [f, norm_eCircle_aux]
+          _ = ((n₁ - (n₁ - Δ) : ℕ) : ℝ) := by simp [f, norm_eCircle]
           _ ≤ (Δ : ℝ) := by exact_mod_cast (show n₁ - (n₁ - Δ) ≤ Δ by omega)
       have hn₀_dom : N_dom ≤ n₀ := hN0_ge_dom.trans hn₀_ge
       have hn₀_ge1 : 1 ≤ n₀ := hN_dom_ge1.trans hn₀_dom
@@ -1301,7 +918,7 @@ private theorem tendsto_weyl_multiStonehamSum (b : ℕ) (hb : 2 ≤ b) {s : ℕ}
           rw [Finset.mem_sort]
           exact Finset.mem_filter.mpr
             ⟨hmem_kicks, lt_of_le_of_lt hn₀_ge hgt, lt_of_lt_of_le hlt hn₁_le⟩
-        exact hno_kick_L ((c r) ^ k) hmem_L ⟨hgt, hlt⟩
+        exact hno_kick_L ((c r) ^ k) hgt hlt hmem_L
       let g : ℕ → ℂ := fun n => eCircle ((a : ℝ) * (b : ℝ) ^ (n - n₀) / (M : ℝ))
       let sf : ℂ := ∑ n ∈ Finset.Ico n₀ (n₁ - Δ), f n
       let sg : ℂ := ∑ n ∈ Finset.Ico n₀ (n₁ - Δ), g n
@@ -1392,19 +1009,19 @@ private theorem tendsto_weyl_multiStonehamSum (b : ℕ) (hb : 2 ≤ b) {s : ℕ}
     calc
       ‖∑ n ∈ Finset.range N₀, f n‖
         ≤ ∑ n ∈ Finset.range N₀, ‖f n‖ := norm_sum_le _ _
-      _ = (N₀ : ℝ) := by simp [f, norm_eCircle_aux]
+      _ = (N₀ : ℝ) := by simp [f, norm_eCircle]
       _ ≤ (N : ℝ) ^ ((1 : ℝ) / 2) := hN0_le_rpow
   have hblocks_norm :
       ‖∑ n ∈ Finset.Ico N₀ N, f n‖ ≤
         (blocks.length : ℝ) * ((L_min : ℝ) + (Δ : ℝ)) + (N : ℝ) * E_N := by
-    rw [intervalBlocks_sum_Ico f N₀ L_kicks N hN0_le_N hL_sorted hL_bounds]
+    rw [sum_Ico_partition_by_list f hN0_le_N L_kicks hL_sorted hL_bounds]
     have h1 := norm_list_sum_le (blocks.map (fun p => ∑ n ∈ Finset.Ico p.1 p.2, f n))
     rw [List.map_map] at h1
     let g_blk : ℕ × ℕ → ℝ :=
       fun p => (L_min : ℝ) + (Δ : ℝ) + ((p.2 - p.1 : ℕ) : ℝ) * E_N
     have h2 : (blocks.map (fun p => ‖∑ n ∈ Finset.Ico p.1 p.2, f n‖)).sum ≤
         (blocks.map g_blk).sum :=
-      list_sum_le_of_forall blocks _ _ hblock_bound
+      list_sum_map_le blocks _ _ hblock_bound
     have h3 : (blocks.map g_blk).sum =
         (blocks.length : ℝ) * ((L_min : ℝ) + (Δ : ℝ)) +
           (((blocks.map (fun p => p.2 - p.1)).sum : ℕ) : ℝ) * E_N := by
@@ -1417,7 +1034,7 @@ private theorem tendsto_weyl_multiStonehamSum (b : ℕ) (hb : 2 ≤ b) {s : ℕ}
         rw [ih]
         ring
     have hsum_len : (blocks.map (fun p => p.2 - p.1)).sum = N - N₀ :=
-      intervalBlocks_sum_lengths N₀ L_kicks N hN0_le_N hL_sorted hL_bounds
+      splitIntervals_sum_len_nat hN0_le_N L_kicks hL_sorted hL_bounds
     have hlen_le_N : (((blocks.map (fun p => p.2 - p.1)).sum : ℕ) : ℝ) ≤ (N : ℝ) := by
       rw [hsum_len]
       exact_mod_cast Nat.sub_le N N₀
@@ -1431,7 +1048,7 @@ private theorem tendsto_weyl_multiStonehamSum (b : ℕ) (hb : 2 ≤ b) {s : ℕ}
           add_le_add le_rfl (mul_le_mul_of_nonneg_right hlen_le_N hE_nonneg)
   have hblocks_len_le : (blocks.length : ℝ) ≤ A_log * (N : ℝ) ^ ((1 : ℝ) / 16) := by
     have hbl : blocks.length ≤ s * Nat.log 2 N + 1 := by
-      rw [intervalBlocks_length]
+      rw [splitIntervals_length]
       omega
     have hblR : (blocks.length : ℝ) ≤ (s : ℝ) * (Nat.log 2 N : ℝ) + 1 := by
       exact_mod_cast hbl

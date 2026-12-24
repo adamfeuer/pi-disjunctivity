@@ -8,6 +8,7 @@ module
 public import PiDisjunctivity.Definitions
 public import Mathlib.Analysis.Fourier.AddCircle
 import PiDisjunctivity.Digits
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Tactic
 
 /-!
@@ -49,6 +50,99 @@ theorem eCircle_neg (t : ℝ) : eCircle (-t) = conj (eCircle t) := by
   congr 1
   simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat, Complex.ofReal_neg]
   ring
+
+/-- `eCircle 0 = 1`. -/
+theorem eCircle_zero : eCircle 0 = 1 := by
+  simp [eCircle]
+
+/-- Additivity of the exponential character `eCircle`. -/
+theorem eCircle_add (x y : ℝ) : eCircle (x + y) = eCircle x * eCircle y := by
+  rw [eCircle, eCircle, eCircle, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+/-- Subtraction formula for `eCircle` in terms of complex conjugation. -/
+theorem eCircle_sub (x y : ℝ) : eCircle (x - y) = eCircle x * conj (eCircle y) := by
+  rw [sub_eq_add_neg, eCircle_add, eCircle_neg]
+
+/-- Every value of `eCircle` lies on the unit circle. -/
+theorem norm_eCircle (t : ℝ) : ‖eCircle t‖ = 1 := by
+  rw [eCircle]
+  have h : 2 * (Real.pi : ℂ) * Complex.I * (t : ℂ) =
+      ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I := by
+    push_cast
+    ring
+  rw [h, Complex.norm_exp_ofReal_mul_I]
+
+/-- `eCircle` evaluates to `1` at every integer. -/
+theorem eCircle_int (k : ℤ) : eCircle (k : ℝ) = 1 := by
+  rw [eCircle]
+  have h : 2 * (Real.pi : ℂ) * Complex.I * ((k : ℝ) : ℂ) =
+      (k : ℂ) * (2 * Real.pi * Complex.I) := by
+    push_cast
+    ring
+  rw [h, Complex.exp_int_mul_two_pi_mul_I]
+
+/-- Integer periodicity of `eCircle`. -/
+theorem eCircle_add_int (t : ℝ) (k : ℤ) : eCircle (t + (k : ℝ)) = eCircle t := by
+  rw [eCircle_add, eCircle_int, mul_one]
+
+/-- Natural-number scaling of the argument of `eCircle` corresponds to taking powers. -/
+theorem eCircle_mul_nat (θ : ℝ) (n : ℕ) : eCircle (θ * (n : ℝ)) = (eCircle θ) ^ n := by
+  induction n with
+  | zero => simp [eCircle_zero]
+  | succ n ih =>
+    rw [Nat.cast_succ, mul_add, mul_one, eCircle_add, ih, pow_succ]
+
+private lemma norm_exp_I_mul_sub_one_le (θ : ℝ) :
+    ‖Complex.exp ((θ : ℂ) * Complex.I) - 1‖ ≤ |θ| := by
+  have hsq : ‖Complex.exp ((θ : ℂ) * Complex.I) - 1‖ ^ 2 ≤ |θ| ^ 2 := by
+    rw [Complex.exp_mul_I, Complex.sq_norm, Complex.normSq_apply]
+    simp only [Complex.sub_re, Complex.add_re, Complex.cos_ofReal_re, Complex.mul_re,
+      Complex.sin_ofReal_re, Complex.I_re, mul_zero, Complex.sin_ofReal_im, Complex.I_im,
+      mul_one, sub_zero, add_zero, Complex.one_re, Complex.sub_im, Complex.add_im,
+      Complex.cos_ofReal_im, Complex.mul_im, zero_add, Complex.one_im]
+    have htrig : (Real.cos θ - 1) * (Real.cos θ - 1) + Real.sin θ * Real.sin θ =
+        4 * Real.sin (θ / 2) ^ 2 := by
+      have hsc := Real.sin_sq_add_cos_sq θ
+      have hcos : Real.cos θ = 1 - 2 * Real.sin (θ / 2) ^ 2 := by
+        have h2 := Real.cos_two_mul' (θ / 2)
+        have hsc2 := Real.sin_sq_add_cos_sq (θ / 2)
+        have hhalf : 2 * (θ / 2) = θ := by ring
+        rw [hhalf] at h2
+        linarith
+      nlinarith
+    rw [htrig]
+    have hsin : |Real.sin (θ / 2)| ≤ |θ / 2| := Real.abs_sin_le_abs
+    have hsin2 : Real.sin (θ / 2) ^ 2 ≤ (θ / 2) ^ 2 := by
+      have h := sq_le_sq.mpr hsin
+      simpa only [sq_abs] using h
+    rw [sq_abs]
+    nlinarith
+  nlinarith [norm_nonneg (Complex.exp ((θ : ℂ) * Complex.I) - 1), abs_nonneg θ]
+
+/-- Lipschitz perturbation bound for `eCircle`: `‖eCircle x - eCircle y‖ ≤ 2 π |x - y|`. -/
+theorem norm_eCircle_sub_le (x y : ℝ) :
+    ‖eCircle x - eCircle y‖ ≤ 2 * Real.pi * |x - y| := by
+  have hfact : eCircle x - eCircle y = eCircle y * (eCircle (x - y) - 1) := by
+    rw [mul_sub, mul_one, ← eCircle_add, add_sub_cancel]
+  rw [hfact, norm_mul, norm_eCircle, one_mul, eCircle]
+  have harg : 2 * (Real.pi : ℂ) * Complex.I * ((x - y : ℝ) : ℂ) =
+      ((2 * Real.pi * (x - y) : ℝ) : ℂ) * Complex.I := by
+    push_cast
+    ring
+  rw [harg]
+  calc
+    ‖Complex.exp (((2 * Real.pi * (x - y) : ℝ) : ℂ) * Complex.I) - 1‖
+      ≤ |2 * Real.pi * (x - y)| := norm_exp_I_mul_sub_one_le _
+    _ = 2 * Real.pi * |x - y| := by
+        rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * Real.pi)]
+
+/-- Additive perturbation bound for `eCircle`: `‖eCircle (x + y) - eCircle x‖ ≤ 2 π |y|`. -/
+theorem norm_eCircle_add_sub_le (x y : ℝ) :
+    ‖eCircle (x + y) - eCircle x‖ ≤ 2 * Real.pi * |y| := by
+  simpa only [add_sub_cancel_left] using norm_eCircle_sub_le (x + y) x
 
 /-! ### Equidistribution modulo 1 and normality in base `b` -/
 
