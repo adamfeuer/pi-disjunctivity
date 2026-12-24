@@ -32,33 +32,6 @@ namespace PiDisjunctivity.Stoneham
 
 open scoped Real
 
-/-! ### Elementary `eCircle` properties -/
-
-private lemma eCircle_add_aux (x y : ℝ) : eCircle (x + y) = eCircle x * eCircle y := by
-  rw [eCircle, eCircle, eCircle, ← Complex.exp_add]
-  congr 1
-  push_cast
-  ring
-
-private lemma norm_eCircle_aux (t : ℝ) : ‖eCircle t‖ = 1 := by
-  rw [eCircle]
-  have h : 2 * (Real.pi : ℂ) * Complex.I * (t : ℂ) =
-      ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I := by
-    push_cast
-    ring
-  rw [h, Complex.norm_exp_ofReal_mul_I]
-
-private lemma eCircle_int_aux (k : ℤ) : eCircle (k : ℝ) = 1 := by
-  rw [eCircle]
-  have h : 2 * (Real.pi : ℂ) * Complex.I * ((k : ℝ) : ℂ) =
-      (k : ℂ) * (2 * Real.pi * Complex.I) := by
-    push_cast
-    ring
-  rw [h, Complex.exp_int_mul_two_pi_mul_I]
-
-private lemma eCircle_add_int_aux (t : ℝ) (k : ℤ) : eCircle (t + (k : ℝ)) = eCircle t := by
-  rw [eCircle_add_aux, eCircle_int_aux, mul_one]
-
 /-! ### Congruence-class and block splitting of `Finset.range` -/
 
 private lemma mul_add_lt_iff_lt_div {q L w z : ℕ} (hw : w < q) :
@@ -259,7 +232,7 @@ theorem incomplete_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
         ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖
           ≤ ∑ n ∈ Finset.range L, ‖eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ :=
             norm_sum_le _ _
-        _ = (L : ℝ) := by simp [norm_eCircle_aux]
+        _ = (L : ℝ) := by simp [norm_eCircle]
     have hL_rpow : (L : ℝ) ≤ (L : ℝ) ^ (1 + ε) := by
       conv_lhs => rw [← Real.rpow_one (L : ℝ)]
       exact Real.rpow_le_rpow_of_exponent_le hLge1 (by linarith)
@@ -300,7 +273,7 @@ theorem incomplete_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
             simpa only [P_R, Rat.coe_castHom, Rat.cast_natCast] using hmap.symm
           rw [← heval]
           exact hcast
-        rw [hK_real, eCircle_add_int_aux]
+        rw [hK_real, eCircle_add_int]
       set qScaled : ℚ := (Nat.factorial d : ℚ) * P_Q.coeff d
       set A' : ℤ := qScaled.num
       set Q' : ℕ := qScaled.den

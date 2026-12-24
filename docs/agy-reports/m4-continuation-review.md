@@ -9937,3 +9937,52 @@ SPDX MIT / `Adam Feuer` headers, zero line-length violations (`≤ 100`), and
   and all 11 concrete instantiations including `b = 3, S = {2, 7}`), plus
   `check_docs.py`, `unittest`, and `git diff --check`, all exited `0` with
   **0 errors and 0 warnings**.
+
+
+## Refactor `I1` and Wave-2 Priority 3 Phase C Lean 4 review — 2026-12-23
+
+Independent read-only adversarial Lean proof subagent (`Refactor I1 & Phase C
+Adversarial Lean Reviewer`, fresh context reading `AGENTS.md`,
+`docs/gemini-review.md`, `docs/code-reviews/lean-adversarial-review-prompt.md`,
+`docs/m4-adelic-wall-c.md` §1.3, `docs/m4-rational-orbit-rigidity.md` §§1.1–1.2,
+`docs/m4-global-rigidity-collapse.md` §1.1, `PiDisjunctivity/Definitions.lean`,
+`PiDisjunctivity/Conjectures.lean`, `PiDisjunctivity.lean`, `Test.lean`, all
+`PiDisjunctivity/Stoneham/` Refactor `I1` diffs including `PlateauHelpers.lean`,
+and all 3 new Phase C Lean modules totaling 5,752 LOC) audited Refactor `I1`
+and Phase C against baseline `a8b500a`.
+
+Initial verdict: **mathematically `PASS`, style-blocked `FAIL` (1 low-severity
+style defect D1, 0 mathematical/soundness/policy defects).**
+Focused recheck verdict after repairs: **`PASS` — 0 defects remaining, 0 new
+defects.**
+
+- **D1 (repaired & verified):** Wrapped all 47 flagged lines in
+  `PlateauHelpers.lean` (7), `SmoothBBPNormal.lean` (L260),
+  `WallCAvoidingModels.lean` (7), and `TwoAdicSmoothCountermodel.lean` (32) so
+  that every code/doc line across all 12 in-scope files is `≤ 100` in both
+  Unicode characters and UTF-8 bytes (0 violations remaining).
+- **I1 (implemented & verified):** Strengthened
+  `twoAdicSmoothCountermodel_theorem (r K : ℕ) (hK : 1 ≤ K)` to quantify `∀ b`
+  uniformly inside both `∃ C` clauses (covering `mahlerB`, `mahlerG`, and
+  `mahlerOrbitRat` with a single uniform `Cden`), and added 7 concrete `example`
+  instantiations + 4 `#guard_msgs in #print axioms` guards
+  (`wallCFKernel_nonneg`, `dipolePartialSumRat_den_odd_and_poly`,
+  `mahlerB_den_odd_and_poly`, `mahlerOrbitRat_den_odd_and_poly`) in
+  `Test.lean` (`Wave2PhaseCAudit`, bringing Phase C to 30 axiom guards and 20
+  concrete instantiations).
+- **I2 + Q1.3 (implemented & verified):** Extracted public
+  `theorem wallCFKernel_nonneg` in `WallCAvoidingModels.lean`, reused it in
+  `wallCFModelRat_pos` and `wallCFModelRat_strictAnti`, and removed unused
+  `import Mathlib.Data.Nat.Factorization.Basic`.
+- **I3 (implemented & verified):** Added the standard scope disclaimer sentence
+  to `TwoAdicSmoothCountermodel.lean`'s module docstring confirming zero claim
+  on `Real.pi` or `PiHexadecimalDisjunctivity`.
+- **I4 (deferred to possible later work):** Optional future deduplication of
+  the shared `t_n, f_n` base forcing across Phase C1–C3.
+- **Q1 (resolved by caller receipts & focused recheck):** Fresh
+  `lake build PiDisjunctivity` (`7,599` jobs), `lake env lean Test.lean`
+  (263 repo-wide `#guard_msgs in #print axioms` guards, all strictly
+  `[propext, Classical.choice, Quot.sound]`), `check_docs.py` (`103` tracked
+  Markdown files including `docs/standalone-paper-draft.md`), `unittest`
+  (`38/38`), and `git diff --check` all exited `0` with **0 errors and 0
+  warnings**. `PiDisjunctivity/Conjectures.lean` remains completely untouched.

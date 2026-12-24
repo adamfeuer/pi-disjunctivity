@@ -3631,3 +3631,296 @@ info: 'PiDisjunctivity.Stoneham.isDisjunctive_stoneham_add' depends on axioms:
 #print axioms PiDisjunctivity.Stoneham.isDisjunctive_stoneham_add
 
 end Wave2PhaseBAudit
+
+section Wave2PhaseCAudit
+
+open PiDisjunctivity
+
+-- Concrete non-vacuous instantiations of Cycle 9 Thm 1.2 (Wall-C avoiding models & mirror forcing).
+example : nullBBPFourRecurrence 2 ∈ Set.Ioo (0 : ℝ) (1 / 40) :=
+  nullBBPFourRecurrence_avoids 1 (by decide)
+
+example : wallCFRecurrence 1 ∈ Set.Ioo (31 / 350 : ℝ) (11 / 21) :=
+  wallCFRecurrence_avoids 0
+
+example : 0 ≤ wallCFKernel (1 / 2) :=
+  wallCFKernel_nonneg ⟨by norm_num, by norm_num⟩
+
+example : 11 ∣ (nullBBPFourPartialSumRat 1).den ∧ 13 ∣ (nullBBPFourPartialSumRat 1).den :=
+  ⟨prime_dvd_nullBBPFourPartialSumRat_den_of_top_octave 1 11 (by decide) (by decide) (by decide),
+   prime_dvd_nullBBPFourPartialSumRat_den_of_top_octave 1 13 (by decide) (by decide) (by decide)⟩
+
+example : 13 ∣ (wallCFPartialSumRat 1).den :=
+  prime_dvd_wallCFPartialSumRat_den_of_top_octave 1 13 (by decide) (by decide) (by decide)
+
+example : 11 ∣ (mirrorBBPPartialSumRat 1).den ∧ ¬ 13 ∣ (mirrorBBPPartialSumRat 1).den :=
+  ⟨prime_dvd_mirrorBBPPartialSumRat_den_of_top_octave_three_mod_four
+      1 11 (by decide) (by decide) (by decide) (by decide),
+   not_prime_dvd_mirrorBBPPartialSumRat_den_of_top_octave_one_mod_four
+      1 13 (by decide) (by decide) (by decide)⟩
+
+example : HasSum (fun j => (mirrorBBPRat j : ℝ) / (16 : ℝ) ^ j) Real.pi :=
+  mirrorBBP_hasSum_pi
+
+example : nullBBPFourCompressionConst 0 6 ≠ 0 :=
+  nullBBPFourCompressionConst_ne_zero 0 6 (Or.inl ⟨by decide, by decide⟩)
+
+-- Concrete non-vacuous instantiations of Cycle 7 Thm 1.1 (cancelling-dipole odd-poly countermodel).
+example : dipoleOrbit 2 (fun m => decide (m % 2 = 0)) 1 ∈ Set.Ico (112 / 585 : ℝ) (4 / 15) :=
+  dipoleOrbit_avoids 2 (by decide) (fun m => decide (m % 2 = 0)) 0
+
+example : ¬ IsDisjunctive 16 (dipoleLimit 2 (fun m => decide (m % 2 = 0))) :=
+  dipoleLimit_not_isDisjunctive 2 (fun m => decide (m % 2 = 0))
+
+example : 0 < altDiff (fun m => (dipoleForcingRat 2 (fun k => decide (k % 2 = 0)) m : ℝ)) 2 0 :=
+  dipoleForcing_k_monotone 2 (by decide) (fun k => decide (k % 2 = 0)) 0 2 (by decide)
+
+example : ∃ C : ℕ, ∀ (b : ℕ → Bool) (n : ℕ),
+    Odd (dipoleForcingRat 2 b n).den ∧
+      (dipoleForcingRat 2 b n).den ≤ C * (n + 1) ^ 12 :=
+  dipoleForcingRat_den_odd_and_poly 2 (by decide)
+
+example : ∃ C : ℕ, ∀ (b : ℕ → Bool) (n : ℕ),
+    Odd (dipoleOrbitRat 2 b (n + 1)).den ∧
+      (dipoleOrbitRat 2 b (n + 1)).den ≤ C * (n + 1) ^ 10 :=
+  dipoleOrbitRat_den_odd_and_poly 2 (by decide)
+
+example : ∃ C : ℝ, ∀ (b : ℕ → Bool) (n : ℕ), 1 ≤ n →
+    |(dipoleForcingRat 2 b n : ℝ) - 15 / (64 * (n : ℝ) ^ 2)| ≤ C / (n : ℝ) ^ 3 :=
+  dipoleForcing_bbp_asymptotic 2 (by decide)
+
+-- Concrete non-vacuous instantiations of Cycle 8 Thm 1.1 (C^r(Z_2) 2-adic isometry countermodel).
+example : mahlerOrbit 2 2 (fun m => decide (m % 2 = 0)) 1 ∈ Set.Ico (112 / 585 : ℝ) (4 / 15) :=
+  mahlerOrbit_avoids 2 2 (fun m => decide (m % 2 = 0)) 0
+
+example : ¬ IsDisjunctive 16 (twoAdicXi 2 (fun m => decide (m % 2 = 0))) :=
+  twoAdicXi_not_isDisjunctive 2 (fun m => decide (m % 2 = 0))
+
+example : padicNorm 2
+    (mahlerG 2 2 (fun m => decide (m % 2 = 0)) 5 - mahlerG 2 2 (fun m => decide (m % 2 = 0)) 1) =
+    padicNorm 2 ((5 : ℚ) - (1 : ℚ)) :=
+  mahlerG_twoAdic_isometry 2 2 (fun m => decide (m % 2 = 0)) 5 1
+
+example : (∀ b n, Odd (mahlerG 2 2 b n).den) ∧
+    ∃ C : ℕ, ∀ b n, (mahlerG 2 2 b n).den ≤ C * (n + 1) ^ 7 :=
+  mahlerG_den_odd_and_poly 2 2
+
+example : (∀ b n, Odd (mahlerOrbitRat 2 2 b n).den) ∧
+    ∃ C : ℕ, ∀ b n, (mahlerOrbitRat 2 2 b n).den ≤ C * (n + 1) ^ 7 :=
+  mahlerOrbitRat_den_odd_and_poly 2 2
+
+example : ∃ C : ℝ, ∀ (b : ℕ → Bool) (n : ℕ), 1 ≤ n →
+    |(mahlerG 2 2 b n : ℝ) - 15 / (64 * (n : ℝ) ^ 2)| ≤ C / (n : ℝ) ^ 3 :=
+  mahlerG_bbp_asymptotic 2 2 (by decide)
+
+/--
+info: 'PiDisjunctivity.nullBBPFourRecurrence_avoids' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.nullBBPFourRecurrence_avoids
+
+/--
+info: 'PiDisjunctivity.nullBBPFour_hasSum_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.nullBBPFour_hasSum_zero
+
+/--
+info: 'PiDisjunctivity.nullBBPFourCompressionConst_ne_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.nullBBPFourCompressionConst_ne_zero
+
+/--
+info: 'PiDisjunctivity.prod_top_octave_primes_dvd_nullBBPFourPartialSumRat_den' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.prod_top_octave_primes_dvd_nullBBPFourPartialSumRat_den
+
+/--
+info: 'PiDisjunctivity.wallCFKernel_nonneg' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.wallCFKernel_nonneg
+
+/--
+info: 'PiDisjunctivity.wallCFRecurrence_avoids' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.wallCFRecurrence_avoids
+
+/--
+info: 'PiDisjunctivity.prod_top_octave_primes_dvd_wallCFPartialSumRat_den' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.prod_top_octave_primes_dvd_wallCFPartialSumRat_den
+
+/--
+info: 'PiDisjunctivity.mirrorBBP_hasSum_pi' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mirrorBBP_hasSum_pi
+
+/--
+info: 'PiDisjunctivity.prod_top_octave_three_mod_four_primes_dvd_mirrorBBPPartialSumRat_den' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.prod_top_octave_three_mod_four_primes_dvd_mirrorBBPPartialSumRat_den
+
+/--
+info: 'PiDisjunctivity.not_prime_dvd_mirrorBBPPartialSumRat_den_of_top_octave_one_mod_four' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_prime_dvd_mirrorBBPPartialSumRat_den_of_top_octave_one_mod_four
+
+/--
+info: 'PiDisjunctivity.dipoleForcing_k_monotone' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dipoleForcing_k_monotone
+
+/--
+info: 'PiDisjunctivity.dipoleForcing_bbp_asymptotic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dipoleForcing_bbp_asymptotic
+
+/--
+info: 'PiDisjunctivity.dipoleForcingRat_den_odd_and_poly' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dipoleForcingRat_den_odd_and_poly
+
+/--
+info: 'PiDisjunctivity.dipolePartialSumRat_den_odd_and_poly' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dipolePartialSumRat_den_odd_and_poly
+
+/--
+info: 'PiDisjunctivity.dipoleOrbitRat_den_odd_and_poly' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dipoleOrbitRat_den_odd_and_poly
+
+/--
+info: 'PiDisjunctivity.dipoleForcing_hasSum_cantor' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dipoleForcing_hasSum_cantor
+
+/--
+info: 'PiDisjunctivity.dipoleOrbit_avoids' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dipoleOrbit_avoids
+
+/--
+info: 'PiDisjunctivity.dipoleLimit_not_isDisjunctive' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dipoleLimit_not_isDisjunctive
+
+/--
+info: 'PiDisjunctivity.mahlerCoeff_twoAdic_decay' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mahlerCoeff_twoAdic_decay
+
+/--
+info: 'PiDisjunctivity.mahlerB_twoAdic_isometry' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mahlerB_twoAdic_isometry
+
+/--
+info: 'PiDisjunctivity.mahlerG_twoAdic_isometry' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mahlerG_twoAdic_isometry
+
+/--
+info: 'PiDisjunctivity.mahlerB_den_odd_and_poly' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mahlerB_den_odd_and_poly
+
+/--
+info: 'PiDisjunctivity.mahlerG_den_odd_and_poly' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mahlerG_den_odd_and_poly
+
+/--
+info: 'PiDisjunctivity.mahlerOrbitRat_den_odd_and_poly' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mahlerOrbitRat_den_odd_and_poly
+
+/--
+info: 'PiDisjunctivity.mahlerG_k_monotone' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mahlerG_k_monotone
+
+/--
+info: 'PiDisjunctivity.mahlerG_bbp_asymptotic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mahlerG_bbp_asymptotic
+
+/--
+info: 'PiDisjunctivity.mahlerG_hasSum_xi' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mahlerG_hasSum_xi
+
+/--
+info: 'PiDisjunctivity.twoAdicXi_not_isDisjunctive' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.twoAdicXi_not_isDisjunctive
+
+/--
+info: 'PiDisjunctivity.mahlerOrbit_avoids' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mahlerOrbit_avoids
+
+/--
+info: 'PiDisjunctivity.twoAdicSmoothCountermodel_theorem' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.twoAdicSmoothCountermodel_theorem
+
+end Wave2PhaseCAudit

@@ -36,43 +36,6 @@ namespace PiDisjunctivity.Stoneham
 
 open scoped ComplexConjugate Real
 
-/-! ### Elementary properties of `eCircle` -/
-
-private lemma eCircle_zero : eCircle 0 = 1 := by
-  simp [eCircle]
-
-private lemma eCircle_add (x y : ℝ) : eCircle (x + y) = eCircle x * eCircle y := by
-  rw [eCircle, eCircle, eCircle, ← Complex.exp_add]
-  congr 1
-  push_cast
-  ring
-
-private lemma eCircle_sub (x y : ℝ) : eCircle (x - y) = eCircle x * conj (eCircle y) := by
-  rw [sub_eq_add_neg, eCircle_add, eCircle_neg]
-
-private lemma norm_eCircle (t : ℝ) : ‖eCircle t‖ = 1 := by
-  rw [eCircle]
-  have h : 2 * (Real.pi : ℂ) * Complex.I * (t : ℂ) = ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I := by
-    push_cast
-    ring
-  rw [h, Complex.norm_exp_ofReal_mul_I]
-
-private lemma eCircle_int (k : ℤ) : eCircle (k : ℝ) = 1 := by
-  rw [eCircle]
-  have h : 2 * (Real.pi : ℂ) * Complex.I * ((k : ℝ) : ℂ) = (k : ℂ) * (2 * Real.pi * Complex.I) := by
-    push_cast
-    ring
-  rw [h, Complex.exp_int_mul_two_pi_mul_I]
-
-private lemma eCircle_add_int (t : ℝ) (k : ℤ) : eCircle (t + (k : ℝ)) = eCircle t := by
-  rw [eCircle_add, eCircle_int, mul_one]
-
-private lemma eCircle_mul_nat (θ : ℝ) (n : ℕ) : eCircle (θ * (n : ℝ)) = (eCircle θ) ^ n := by
-  induction n with
-  | zero => simp [eCircle_zero]
-  | succ n ih =>
-    rw [Nat.cast_succ, mul_add, mul_one, eCircle_add, ih, pow_succ]
-
 /-! ### Single-step Weyl squaring -/
 
 private lemma sum_Ico_rev {α : Type*} [AddCommMonoid α] (Z : ℕ) (f : ℕ → α) :
@@ -212,13 +175,6 @@ private lemma sq_sum_le_card_mul_sum_sq {ι : Type*} (s : Finset ι) (a : ι →
     ring
   linarith
 
-private lemma nat_add_one_le_two_pow_local (k : ℕ) : k + 1 ≤ 2 ^ k := by
-  induction k with
-  | zero => decide
-  | succ k ih =>
-    rw [pow_succ]
-    omega
-
 /-- Iterated Weyl differencing for an arbitrary real phase function `f : ℕ → ℝ`. -/
 theorem weyl_differencing_iter_general (k : ℕ) (f : ℕ → ℝ) (Z : ℕ) :
     ‖∑ n ∈ Finset.range Z, eCircle (f n)‖ ^ (2 ^ k) ≤
@@ -255,7 +211,7 @@ theorem weyl_differencing_iter_general (k : ℕ) (f : ℕ → ℝ) (Z : ℕ) :
       set R' : ℝ := ∑ h ∈ box',
         ‖∑ n ∈ Finset.range (Z - ∑ i, h i), eCircle (iterFwdDiff (k + 1) h f n)‖
       have hRnn : 0 ≤ R := Finset.sum_nonneg fun _ _ => norm_nonneg _
-      have h2k_ge : k + 1 ≤ 2 ^ k := nat_add_one_le_two_pow_local k
+      have h2k_ge : k + 1 ≤ 2 ^ k := nat_add_one_le_two_pow k
       have h2k_pos : 1 ≤ 2 ^ k := by omega
       have hpow_split : ‖∑ n ∈ Finset.range Z, eCircle (f n)‖ ^ (2 ^ (k + 1)) =
           (‖∑ n ∈ Finset.range Z, eCircle (f n)‖ ^ (2 ^ k)) ^ 2 := by
@@ -1059,7 +1015,7 @@ private lemma log_add_one_le_const_mul_rpow {δ : ℝ} (hδ : 0 < δ) {x : ℝ} 
   linarith
 
 private lemma d_le_two_pow_pred (d : ℕ) (hd : 2 ≤ d) : d ≤ 2 ^ (d - 1) := by
-  have h := nat_add_one_le_two_pow_local (d - 1)
+  have h := nat_add_one_le_two_pow (d - 1)
   omega
 
 /-- **Weyl's inequality for exact rational leading coefficients (Vaughan Lemma 2.4)**:
