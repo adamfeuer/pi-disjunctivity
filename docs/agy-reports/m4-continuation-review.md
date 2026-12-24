@@ -9796,3 +9796,58 @@ frozen verification packet:
   all 4 unchanged SHA-256 digests in `/tmp/pi-m4-p1-cycle8-20261223/`, and
   `git diff --stat c7c40f8` (4 doc files, zero Lean changes) with 0 defects
   remaining; ready for validation and commit.
+
+
+## M4-P1 Cycle 9 review — 2026-12-23
+
+Independent read-only adversarial subagent (`M4-P1 Cycle 9 Adversarial Reviewer`,
+fresh context reading both full adversarial guides,
+`docs/m4-adelic-wall-c.md`, `docs/research-log.md`, `docs/m4-handoff.md`,
+`/tmp/pi-m4-p1-cycle9-20261223/{checker.py,receipt.txt}`, independently
+re-executing `checker.py` to match `receipt.txt`'s SHA-256 byte-for-byte,
+inspecting `.lake/packages/mathlib` for all 12 cited Mathlib `v4.37.0-rc1`
+declarations, and verifying `git diff --stat d07ccf8` and live 2025–2026
+journal references) audited Cycle 9 (doc-only, zero Lean changes).
+
+Verdict: **conditionally sound — Theorem 1.1 ($p=5$ non-cancellation on $A(n)$)
+is airtight, Theorem 1.2 ($\log v_{n+1} = 8n + o(n)$ on $4 C(n), F(n)$ vs.
+$6n + o(n)$ on $A(n), -A^-(n)$) is true, the Wave-2 pivot to standalone Lean 4
+formalizations is well-justified, with 3 targeted doc-only defects (D1–D3),
+3 nonblocking improvements (I1–I3), and 2 open questions (Q1–Q2).** All 3
+defects, all 3 improvements, and Q2's deferral disposition were applied cleanly
+without altering the frozen verification packet:
+
+- **D1 (repaired — Moderate):** Split §1.4's Wall-C avoiding-model bullet so
+  exact top-octave equality ($3{,}507/3{,}507$ pairs), $N=2000$ $45$-pair
+  Rayleigh correlations, and $100\%$ anti-phase-locking ($|C(1,1)| = 1.0000$)
+  are attributed specifically to $4 C(n)$, while $F(n)$ is stated accurately
+  as the fixed rational rescaling $y_{n+1}^{(F, p)} = \{15\cdot 2^{-1}\cdot 16^n / p\}$
+  ($p \in (4n+7, 8n+5], p > 7$) phase-locked onto the $3$-cycle
+  $\{\frac{11}{21}, \frac{8}{21}, \frac{2}{21}\}$ ($|C(1,1)| \to \sqrt{2}/3$).
+- **D2 (repaired — Moderate):** Replaced the ill-typed claim that irrational
+  avoiding shifts $\alpha$ share the Sylow tower $(y_{n+1}^{(p)})_p$ (across
+  `m4-adelic-wall-c.md` and `research-log.md`) with the exact statement that
+  they share the forcing Sylow tower $(A^{(p)}(n))_p$ and zero-initialized
+  rational Sylow partial-sum tower $(y_{n+1}^{(p)})_p$ up to the Archimedean
+  seed twist $y_{n+1}^{(\alpha)} = \{16^{n+1}\alpha + \sum_p y_{n+1}^{(p)}\}$
+  (noting $y_{n+1}^{(\alpha)} \notin \mathbb{Q}/\mathbb{Z}$ has no torsion
+  Sylow decomposition).
+- **D3 (repaired — Minor):** Added the complete 3-line proof of Theorem 1.2(3)
+  (mirror forcing $-A^-(n)$: $\sum (-A^-)16^{-n} = \pi$,
+  $C_{h,\sigma,\ell}^{(-A^-)} = -C_{h,-\sigma,\ell}^{(A)} \ne 0$, eligible
+  primes $\theta(8n+7;4,3)+\theta(4n+1;4,1) = 6n+o(n)$, disjoint $3\bmod 4$
+  top-octave support).
+- **I1–I3 (all implemented):** Added the three 1-line upper-bound / avoidance
+  justifications in Theorem 1.2(1)–(2) (I1); added Cycle 9 Theorem 1.1
+  (`BBP/FiveAdicNonCancellation.lean`, ~95 LOC) as a fourth fast-win file in
+  Phase A and harmonized Phase B's LOC estimate to `~1,150–1,380 LOC` across
+  all three docs (I2); clarified rational altered seeds $\alpha = r/s$ as
+  diagnostic invariance checks rather than avoiding countermodels (I3).
+- **Q1–Q2 (dispositions):** Q1 (`Normality.lean` pilot validation for Phase B)
+  incorporated explicitly into §2.2; Q2 (explicit deferral of Cycle 7 Thm 1.1
+  and Cycle 8 Thm 1.1 behind Phase A+B) recorded in §2.2.
+- **Focused recheck (complete — PASS, 0 defects):** `M4-P1 Cycle 9 Adversarial
+  Reviewer` verified all three doc-only repairs (D1–D3), all three improvements
+  (I1–I3), Q1–Q2 dispositions, both unchanged SHA-256 digests in
+  `/tmp/pi-m4-p1-cycle9-20261223/`, and `git diff --stat d07ccf8` (4 doc files,
+  zero Lean changes) with 0 defects remaining; ready for validation and commit.

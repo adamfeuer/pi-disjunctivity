@@ -63,8 +63,8 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   $y_{n+1} \in [\frac{112}{585}, \frac{4}{15})$; Track 3B: literature closure
   of 1995–2026 non-autonomous/quenched rigidity and Wave-2 roadmap).
 - **Completed Wave-2 Priority 1 — Collapse of Walls A & B onto Wall C (Cycle 8):**
-  [m4-global-rigidity-collapse.md](m4-global-rigidity-collapse.md)
-  (Track 8A / Wall B: sharp phase transition — broken for all finite
+  [m4-global-rigidity-collapse.md](m4-global-rigidity-collapse.md) (`d07ccf8`;
+  Track 8A / Wall B: sharp phase transition — broken for all finite
   $C^r(\mathbb{Z}_2)$ down to $O(n^4)$ odd $3$-power denominators & super-poly
   $C^\infty(\mathbb{Z}_2)$ by exact $2$-adic isometries with $B(-1)=0$ and
   $\mu(\theta)=2$, collapsed onto Wall C at $C^{12 D + 3}(\mathbb{Z}_2)$ /
@@ -74,15 +74,30 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   subexponential denominators via Chebyshev–Hausdorff width, 10-line Leibniz
   collapse, and Siegel + Blaschke + HIT for $\rho \le e^{0.005}$ [opt.
   $1.0201$], sharp at exponential odd denominators $O(n^4 \cdot 16^n)$).
-- **Wave-2 Active Frontier (Cycles 9+):**
-  See [m4-global-rigidity-collapse.md §3](m4-global-rigidity-collapse.md#3-synthesis--next-active-direction-wave-2-priority-2-cycle-9):
-  (1) **Wave-2 Priority 2 (Cycle 9 — active next):** Global Adelic /
-  Height-Product-Formula & All-Primes Coherence probes directly on **Wall C**
-  (actual rational forcing $c_n = A(n)$);
-  (2) **Wave-2 Priority 3 (stop/pivot target after Cycle 9 if no Hypothesis-A
-  bypass emerges):** standalone Lean 4 + Mathlib formalization of Cycle 5
-  Theorems A & B, Cycle 7 Theorem 1.1, and Cycle 8 Theorems 1.1 / 2.1 / 2.2
-  (strictly separated from `V`, which remains open at 0%).
+- **Completed Wave-2 Priority 2 — Wall C Global Adelic / Sylow Audit & Pivot (Cycle 9):**
+  [m4-adelic-wall-c.md](m4-adelic-wall-c.md)
+  (Track 9A: proved all-$n$ $p=5$ non-cancellation Theorem 1.1, proved avoiding
+  Wall-C models $4 C(n)$ and $F(n)$ strictly beat $\pi$'s exponential height
+  at $\log v_{n+1} = 8n + o(n)$ vs. $6n + o(n)$ Theorem 1.2, and established
+  three-way adelic/Sylow non-separation; Track 9B: confirmed zero 2020–2026
+  Hypothesis-A bypasses and audited Mathlib `v4.37.0-rc1` prerequisites for
+  Wave-2 Priority 3).
+- **Active Next Direction — Wave-2 Priority 3 (Standalone Lean 4 + Mathlib Formalization):**
+  Wave-2 stop/pivot rule triggered cleanly after Cycle 9 (see
+  [m4-adelic-wall-c.md §2.2](m4-adelic-wall-c.md#22-wave-2-pivot-triggered-ranked-lean-4--mathlib-v4370-rc1-formalization-blueprint)).
+  Strictly separate from `PiDisjunctivity/Conjectures.lean` (`V` remains open
+  at `0%`), zero external axioms, zero `sorry`:
+  - **Phase A (~550 LOC fast win):** `PiDisjunctivity/Moments/` (Cycle 8
+    Theorems 2.1–2.2: Chebyshev–Hausdorff finite-prefix rigidity & 10-line
+    Leibniz collapse), `PiDisjunctivity/BBP/AlteredSeedCountermodel.lean`
+    (Cycle 3 Theorem 4.2 directly on `bbpCoeff`), and
+    `PiDisjunctivity/BBP/FiveAdicNonCancellation.lean` (Cycle 9 Theorem 1.1
+    directly on `bbpPartialSumRat`).
+  - **Phase B (~1,150–1,380 LOC flagship, piloted via `Normality.lean`):**
+    `PiDisjunctivity/Stoneham/` (Cycle 5 Theorems A & B: elementary
+    unconditional $b$-normality and `IsDisjunctive` for all finite
+    pairwise-multiplicatively-independent Stoneham sums and all $S$-smooth BBP
+    constants).
 
 ## Process trial configured — 2026-11-29
 
