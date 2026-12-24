@@ -2,7 +2,7 @@
 
 **Local search and research memory for Lean agents · Design brief · 24 December 2026**
 
-Companion to [How a small agent team can pursue a frontier proof](../meta/Frontier-Meta-Proving.md). The initial application is hexadecimal disjunctivity of π. Proof Ledger is a proposal. Its CLI, sample events and pilot tests below describe an unimplemented design.
+The [meta-plan](../meta-proof-plan.md#8-verification-and-knowledge-retention) governs research memory. The initial application is hexadecimal disjunctivity of π. Proof Ledger is a proposal. Its CLI, sample events and pilot tests below describe an unimplemented design.
 
 ## 1. Problem and first useful result
 
@@ -212,12 +212,17 @@ Adopt only if the gain justifies the total cost without losing essential hypothe
 
 Treat 12–24 hours as an unverified estimate for a first cut. Measure a small export and ingestion run, including elapsed time, throughput, body coverage, peak memory and disk use, before setting a deadline. A credible effectiveness study needs additional research sessions.
 
+A possible retrieval test is to find two [partial paths](../meta-proof-plan.md#how-to-choose-the-next-object)
+where one supplies a property needed by the other. Compare with manual search
+in existing records. Include a near match with incompatible quantifiers. Show
+both sets of premises and label any proposed connection as unverified.
+
 ## 10. Successive milestones and decisions
 
 The PL labels below refer only to optional tooling. The [mathematical milestones](../proof-plan.md) retain their existing names and acceptance criteria.
 
 1. **PL1 — Reliable daily reuse.** Add stale-result warnings, restore tests and import-aware ranking. Introduce incremental indexing only if rebuild time warrants it. Compare clean and incremental results after a change.
-2. **PL2 — Measured retrieval.** Use the [strategy brief](../meta/Frontier-Meta-Proving.md) to compare exact search, lexical plus structural search and strategic history. Track time to a valid application, context delivered and accepted obligations per budget. Evaluate discovery decisions separately. Test full-library coverage or vectors only for demonstrated misses.
+2. **PL2 — Measured retrieval.** Use the [evaluation procedure](../meta-proof-plan.md#lightweight-evaluation) to compare exact search, lexical plus structural search and strategic history. Track time to a valid application, context delivered and accepted obligations per budget. Evaluate discovery decisions separately. Test full-library coverage or vectors only for demonstrated misses.
 3. **PL3 — Strategy experiments.** Compare delayed sharing with full sharing. For strict comparisons, test that a hidden marker never appears in blind results, counts or expansions. Record failures and actual costs. Review proposed policy changes before adoption.
 4. **PL4 — Selective automation.** Consider an MCP adapter if CLI overhead is measurable. Keep policy and verification code shared. Require explicit authorization for scheduling and allocation, obey retry limits and preserve a rollback path.
 5. **PL5 — Reusable mathematics.** Extract general lemmas, short explanations and transferable counterexamples. Test the tool on a second small Lean project with separate permissions. Publish only reviewed MIT-compatible outputs within authorized scope.

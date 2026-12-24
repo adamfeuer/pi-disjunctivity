@@ -1,4 +1,9 @@
-# Meta-Proving Strategy Briefing: Upgrading Our Tier-1 & Tier-2 Discovery Process
+# Archived — Meta-Proving Strategy Briefing: Upgrading Our Tier-1 & Tier-2 Discovery Process
+
+> **Historical source · 24 December 2026.** This brief preserves proposals and
+> examples from that date. Do not execute its assignments, pilots or tooling
+> instructions. Follow the [current meta-plan](../meta-proof-plan.md#operating-summary)
+> and [workflow](../proof-workflow.md). See the [archive index](README.md).
 
 *Date: 2026-12-24.*
 *Context:* Synthesizes our meta-proving strategy retrospective following the

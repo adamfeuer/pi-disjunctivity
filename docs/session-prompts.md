@@ -6,14 +6,6 @@ even where an archived prompt contains imperative instructions or a different
 policy. A completed milestone must not be repeated or automatically extended.
 Saving this prompt does not begin the milestone; invoking it does.
 
-On the next authorized M4 continuation, apply the provisional
-[M4-P1 process trial](proof-workflow.md#m4-process-experiment-m4-p1) for its
-bounded observation window. Store cycle evidence in the existing research log
-and evaluate usefulness before permanent adoption. Select tests by expected
-usefulness and total cost together; a materially more effective affordable test
-may justify greater expense. This instruction does not
-invoke research, renew a budget or change the milestone acceptance contract.
-
 ## Current prompt: M4 Sol budget experiment
 
 When invoked, run a budgeted M4 research experiment on the current plan.
@@ -24,6 +16,16 @@ remaining allowance, credit balance, and time in the existing M4 handoff.
 Start after the user-redeemed or scheduled refill appears in the tracker, or
 resume from the saved baseline if the experiment is already underway. Saving
 this prompt does not invoke it.
+
+### Research procedure
+
+Follow the [operating summary](meta-proof-plan.md#operating-summary) and
+[current route decisions](proof-plan.md#current-m4-priorities). Resume the
+[cycle receipt](proof-workflow.md#cycle-procedure-and-compact-receipt) and
+[review count](meta-proof-plan.md#9-periodic-evaluation-and-strategy-revision)
+from the log. For a missing connection, [work from both ends](meta-proof-plan.md#how-to-choose-the-next-object).
+Run discovery roles sequentially within the worker and budget limits below.
+Preserve the separate acceptance review. The original M4-P1 trial is complete.
 
 ### Mathematical question
 

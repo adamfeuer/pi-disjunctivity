@@ -9986,3 +9986,72 @@ defects.**
   Markdown files including `docs/standalone-paper-draft.md`), `unittest`
   (`38/38`), and `git diff --check` all exited `0` with **0 errors and 0
   warnings**. `PiDisjunctivity/Conjectures.lean` remains completely untouched.
+
+## Research process adoption
+
+2026-12-24 · Documentation-only update to M4 strategy and execution, including
+the distinction between discovery history and proposed method. No proof change,
+research authorization or effectiveness claim.
+
+**Scope and procedure.** Codex subagent `/root/strategy_review` under the
+[replacement procedure](../gemini-review.md#current-user-directed-reviewer-replacement).
+Baseline `5a2354ddd32ac4e65494eeeb59fba8ea53cd2ae9` on `feature/attempt-10`.
+Both guides at that revision, [strategy](../code-reviews/lean-proof-strategy-and-tooling-review.md)
+and [Lean](../code-reviews/lean-adversarial-review-prompt.md). The prepared
+index patch covers `AGENTS.md`, `README.md` and these paths under `docs/`
+for both passes. Subsequent review and publication receipts are caller records.
+
+```text
+agy-reports/m4-continuation-review.md
+handoff-template.md
+m4-cross-field-discovery-program.md
+m4-handoff.md
+meta-proof-plan.md
+meta/Frontier-Meta-Proving.md
+meta/README.md
+meta/meta-proving-strategy-briefing.md
+proof-attempt-session-prompt.md
+proof-plan.md
+proof-workflow.md
+research-log.md
+session-prompts.md
+tools/Proof-Ledger.md
+```
+
+**Initial review completed.** Full response follows.
+
+> **Verdict.** The 16-file patch implements a coherent research process. Its archive, review cadence, and handoffs preserve authorization and acceptance boundaries. V still requires arbitrarily late visits of the zero-initialized recurrence at index `n+1` for every admissible real interval. No proof advance is claimed.
+>
+> **Defects.** None found.
+>
+> **Nonblocking improvements.**
+>
+> - **I1.** `docs/meta-proof-plan.md:186–197` moves from rational entries to permitted shifts without identifying the change of route. Label the latter as a separate dyadic test and link `dyadic_frozen_prefix_hit_transfer`. Its one-hit premise has a restricted shift and margin, whereas the rational-entry equivalence quantifies over all thresholds. This would make the worked example easier to reuse correctly.
+> - **I2.** `docs/proof-workflow.md:104` records a repair and its result. Add the provisional decision before repair to that same line. This would support the comparison required by `docs/meta-proof-plan.md:345–348` without relying on retrospective reconstruction.
+>
+> **Open questions.** None blocking. Process effectiveness is explicitly unmeasured and scheduled for evaluation.
+>
+> **Coverage.** Read the complete supplied diff and inventory at `5a2354d`, verified patch SHA-256 `dec36a5f825d801fc789641e6141dfab46c05fc8d888b68341069e4e0ecfcbf1`, and read `AGENTS.md`, `docs/gemini-review.md` and both `docs/code-reviews/lean-*.md` guides in full. Inspected the current prompt, contract, relevant Lean source statements and audit locations. The 116-file documentation check, 38 tests and whitespace checks are caller receipts. No independent builds, probes or external source checks.
+
+**Dispositions.** Implemented I1 in the [worked decision](../meta-proof-plan.md#worked-decision-for-π)
+with the exact dyadic shift and margin, separating the seed and entry results.
+Implemented I2 in the [receipt](../proof-workflow.md#cycle-procedure-and-compact-receipt)
+so the initial decision is recorded before the change.
+
+**Focused recheck completed.** Full response from the same reviewer follows.
+
+> **Verdict.** I1 and I2 are resolved. The dyadic example preserves the permitted shift, one-sided margin, recurrence offset, and need for arbitrarily large anchors. The paper comparison defeats the proposed inference while V remains open. The receipt now captures the decision before repair or synthesis. The review record accurately preserves both findings and dispositions.
+>
+> **Defects.** None.
+>
+> **Nonblocking improvements.** None remaining.
+>
+> **Open questions.** None for acceptance. Process effectiveness remains unmeasured.
+>
+> **Coverage.** Verified patch `19ca2ef0fe1d9ebea65b14a8a49d653252a46dcb2c2a13a60ff017290f8fee79` against the initial 16-file review at `5a2354d`. Applied the same four fully read guides and inspected the complete delta, dyadic declarations, comparison argument and receipt. Documentation, unit and whitespace checks are caller receipts. No independent builds, probes or external checks.
+
+**Cycle summary.** No defects, two improvements implemented and rechecked,
+no open acceptance questions. Two complete responses, elapsed time unmeasured.
+The caller checked [Alpöge's account](https://alpo.ge/remark.pdf) and
+[Rubinstein's outline](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf)
+for the historical example. No independent reconstruction of that proof.

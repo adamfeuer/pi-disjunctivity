@@ -1,4 +1,9 @@
-# How a small agent team can pursue a frontier proof
+# Archived — How a small agent team can pursue a frontier proof
+
+> **Historical source · 24 December 2026.** This brief preserves proposals and
+> examples from that date. Do not execute its assignments, pilots or tooling
+> instructions. Follow the [current meta-plan](../meta-proof-plan.md#operating-summary)
+> and [workflow](../proof-workflow.md). See the [archive index](README.md).
 
 **Research strategy brief · 24 December 2026 · π disjunctivity**
 

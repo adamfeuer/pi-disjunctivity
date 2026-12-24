@@ -4,9 +4,12 @@ Use only <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](sess
 Invoking it starts a measured Sol trial on the Step 5/obligation V problem,
 within the allowance limits in the prompt. Saving it does not start research.
 M4 remains open; a documented obstruction is not completion.
-Read [the M4 handoff](m4-handoff.md) for the initial attempt's evidence, and the
-current [persistence protocol](meta-proof-plan.md#persistence-and-stopping-conditions)
-for continued research. Historical route suspensions do not require a new
+Read the [operating summary](meta-proof-plan.md#operating-summary),
+[current route decisions](proof-plan.md#current-m4-priorities) and
+[M4 handoff](m4-handoff.md). Restore the latest cycle number, partial paths
+and any pending review from the [log](research-log.md). Follow the
+[persistence protocol](meta-proof-plan.md#persistence-and-stopping-conditions).
+Historical route suspensions do not require a new
 estimate before discovery can resume.
 
 B1–B3 are checked; [the B3 handoff](b3-handoff.md) records their latest acceptance

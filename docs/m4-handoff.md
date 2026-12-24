@@ -2,6 +2,16 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Research process transition — 2026-12-24
+
+Use the [operating summary](meta-proof-plan.md#operating-summary) and
+[current priorities](proof-plan.md#current-m4-priorities). At adoption the new
+count starts with zero completed cycles. On resumption check the latest
+[log](research-log.md) for subsequent cycles and pending reviews. The first
+scheduled strategy and process reviews fall at cycles 3 and 9 respectively.
+Earlier entries below are dated evidence. Do not rerun M4-P1 or reset any
+allowance. This process change leaves V open and grants no research budget.
+
 ## M4-P1 status and post-trial restart pointer — 2026-12-23
 
 **M4 and V remain open (0% of a proof of `PiHexadecimalDisjunctivity`).**

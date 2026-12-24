@@ -7,8 +7,9 @@ This is the mathematical roadmap and the owner of exact milestone contracts.
 The [blueprint](proof-blueprint.md) indexes checked declarations, dependencies,
 and unproved hypotheses; dated validation and publication evidence live in the
 [research log](research-log.md) and linked handoffs. Follow the
-[workflow](proof-workflow.md) for execution and the [meta-plan](meta-proof-plan.md)
-for how evidence should change this plan and the proving process.
+[workflow](proof-workflow.md) for execution and the [meta-plan](meta-proof-plan.md#operating-summary)
+for how evidence should change this plan and the proving process. Start with
+[current M4 priorities](#current-m4-priorities) before following dated entries.
 
 Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](session-prompts.md#current-prompt-m4-sol-budget-experiment)
 defines the full Step 5 research and acceptance scope, authorized when invoked.
@@ -78,12 +79,15 @@ In proving, try to keep the proof as simple as possible, proving no unneeded lem
 
 Make sure each functional block of Lean code is thoroughly tested. Use Lean and mathematical best practices to do that.
 
-### Changed-file reviews with Gemini Carbon
+<a id="changed-file-reviews-with-gemini-carbon"></a>
+
+### Independent changed-file reviews
 
 At each milestone, review the complete task-owned diff before its initial
-commit with **Gemini Carbon on High effort** through `agy`. The
-[Gemini review procedure](gemini-review.md) is mandatory, including exact scope,
-read-only tools, result inspection, capture, and bounded recovery. Include
+commit under the [review procedure](gemini-review.md), including exact scope,
+read-only inspection, evidence capture and bounded recovery. For M4 use the
+[independent Codex reviewer](gemini-review.md#current-user-directed-reviewer-replacement).
+This overrides historical Carbon instructions throughout the plan. Include
 relevant surrounding code and documentation; for documentation-only milestones,
 review changed arguments, plans, and source assessments without inventing proof work.
 Supply the [required adversarial background](gemini-review.md#select-the-adversarial-review-background)
@@ -93,7 +97,7 @@ and open questions with the procedure's per-item dispositions.
 Request intermediate reviews when useful, especially after a substantial proof
 block, a theorem-contract/dependency change, or before building on an uncertain
 argument. Preserve the Viewpoint post-commit necessity review above. Obtain a
-focused Gemini follow-up for substantive fixes or simplifications before
+focused independent follow-up for substantive fixes or simplifications before
 committing them. Evaluate findings independently, record fixes or reasons for
 declining them, and rerun affected checks. No empty follow-up commit is required.
 Record evidence and limitations in the research log or a linked report.
@@ -552,10 +556,30 @@ modular computation, visitation research or final conjecture assembly.
 
 ## 5. Prove the missing universal visitation theorem
 
-**Status: M4 incomplete after bounded research on 2026-11-26.** No unconditional
-visitation argument was found. The [argument assessment](m4-visitation-obstruction.md)
-records exact countermodels and source/recovery gaps; the
+**M4 remains open.** See the exact contract below and the
+[research log](research-log.md) for subsequent investigations. The
+[argument assessment](m4-visitation-obstruction.md) records exact
+countermodels and source/recovery gaps. The
 [handoff](m4-handoff.md) owns validation and review evidence.
+
+### Current M4 priorities
+
+Use the [operating summary](meta-proof-plan.md#operating-summary) and the invoked
+session's starting question. For the [current prompt](proof-attempt-session-prompt.md),
+the first comparison concerns placement of the initialized prefix at permitted
+shifts. Revisit these priorities at [strategy review](meta-proof-plan.md#strategy-review).
+Earlier dated sequences and proposed next tests below describe their own snapshots.
+
+| Route | Available evidence and missing step | Decision and trigger |
+| --- | --- | --- |
+| Initialized comparison | [Dyadic transfer](../PiDisjunctivity/BBP/DyadicComparison.lean) needs placement with the required interior margin at permitted shifts and arbitrarily large anchors. | Prioritize a property of the actual prefix that distinguishes the [avoiding comparison](m4-fourier-windows.md#both-resources-alone-do-not-supply-selected-target-hits). Preserve every shift and scale constraint. |
+| Forcing alone | [An altered real seed avoids an interval](../PiDisjunctivity/BBP/AlteredSeedCountermodel.lean). | Retire the all-seeds claim. Test a new mechanism only with a relevant distinguishing hypothesis. |
+| Rational entry | [Late visits from a fixed rational entry](../PiDisjunctivity/BBP/RationalEntry.lean) are equivalent to V. | Keep the interface. Invest further when a proposed construction gives independent information about such an entry. |
+| Stoneham and simplified BBP models | [Standalone results](m4-toys-a1-b1-b2.md) leave the [transfer obstruction](m4-line1-two-tier-t-wall.md) open. | Freeze incremental two-sided normality extensions on the π track. Revisit a solved toy to remove a named dependency, for example by seeking one-sided hits without full equidistribution. Require an explicit transfer test. |
+
+A toy result, a numerical distinction or an equivalent condition leaves V open.
+Use [path finding](meta-proof-plan.md#5-finding-a-path-through-intermediate-objects)
+to investigate a missing step or join partial routes within the authorized scope.
 
 <a id="m4-research-sequence--2026-11-26"></a>
 
@@ -1652,8 +1676,8 @@ actual hit, covering gain or V/M4 acceptance follows.
 ## 2026-12-24 Run Update — Learnings, Kernel-Checked Frontier, and Sharp Obstruction Map
 
 Subsequent bounded research cycles (Cycles 3–9, Wave-2 Priority 3, and the
-2026-12-23/24 Wave-3/Wave-4 sprints) left **Step 5 (`V` / `PiHexadecimalDisjunctivity`)
-at `0%`**, while substantially advancing both our kernel-checked positive theory
+2026-12-23/24 Wave-3/Wave-4 sprints) left **Step 5 (`V`) and
+`PiHexadecimalDisjunctivity` open**, while substantially advancing both our kernel-checked positive theory
 (now **57 Lean 4 modules, 29,458 LOC, 295 guarded `#print axioms` checks**, zero
 `sorry`, zero custom axioms) and our exact understanding of why $\pi$ and $\log 2$
 resist every currently tested mechanism.
@@ -1735,10 +1759,5 @@ resist every currently tested mechanism.
   Freeze incremental two-sided normality extensions on the `Stoneham/` hill
   unless a theorem breaks a qualitatively new barrier (such as **one-sided
   disjunctivity strictly past normality** via Beurling–Selberg minorants).
-- **Upgrade Tier-1 discovery from single-turn audits to mechanism extraction and
-  multi-round mutation:** See the companion meta-proving briefing
-  [meta-proving-strategy-briefing.md](meta/meta-proving-strategy-briefing.md) for
-  the full analysis of our Tier-1/Tier-2 limitations, Liberating Structures
-  Creative Destruction (Stop-Doing Gate), extracting internal 2026 proof engines
-  (OpenAI ATG spectral prices, Alpöge averaged Bost slope + one-sided Landau),
-  and the concrete methodology update plan.
+- The [current meta-plan](meta-proof-plan.md#operating-summary) governs
+  discovery and repair. The [briefs from this period](meta/README.md) are archival.

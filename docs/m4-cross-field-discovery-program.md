@@ -9,11 +9,12 @@
 [m4-2026-playbook-audit.md](m4-2026-playbook-audit.md), and
 [m4-sprint-stoneham-ff-mahler.md](m4-sprint-stoneham-ff-mahler.md).
 
-**Status:** Open-problem discovery program (`V`, `PiHexadecimalDisjunctivity`,
-`IsDisjunctive 2 (Real.log 2)`, and non-$2$-automaticity of $\pi$ and $\log 2$
-remain at `0%`). This document governs **Tier-1 Pure-Math Discovery**
-subagents running in parallel with **Tier-2 Lean 4** formalizations (Playbook
-§3.3). Discovery agents are strictly **read-only** on Lean source files.
+**Scope.** Sections 2 and 5 supply the countermodel and handoff checks for
+this program under the [current meta-plan](meta-proof-plan.md#6-the-proving-cycle).
+Sections 1, 3 and 4 describe the December 23 investigation and its historical
+assignments. See the [results](m4-cross-field-discovery-results.md) before
+proposing new work. No assignment here starts a run or authorizes delegation.
+Discovery workers remain read-only on Lean sources.
 
 ---
 
@@ -45,8 +46,12 @@ was not applying existing number-theory conjectures as black boxes—it was
 
 Every candidate invariant, heuristic, or proof sketch proposed under this
 program **must** pass all four gates before any deep development or Lean effort.
-If an idea fails any gate, record the exact failure in one paragraph and drop it
-immediately.
+Address each gate explicitly, explaining any inapplicable screen. On failure,
+stop that candidate and record the exact obstruction. Retire any refuted claim.
+A missing argument or timeout leaves a gap. Preserve useful components and
+try a bounded repair when it changes the mechanism or assumptions and has a
+new distinguishing test. Each replacement starts again at Gate 1. No repair,
+synthesis or conditional Lean probe bypasses the checks in section 5.
 
 | Gate | Exact Surviving Countermodel(s) | What the Candidate Must Separate |
 | --- | --- | --- |
@@ -239,9 +244,11 @@ repository files, and run any throwaway Python computations exclusively in `/tmp
 
 ---
 
+<a id="discovery-handoff"></a>
+
 ## 5. Tier-1 $\to$ Tier-2 Handoff Rule
 
-Nothing produced by Discovery Subagents 1 or 2 enters Lean directly. Any
+Nothing produced by discovery in this program enters Lean directly. Any
 promising candidate conjecture or minimal bridge lemma must first pass:
 1. All **4 Gates** above (with an explicit Python falsification script in `/tmp`),
 2. An independent `pi-argument-critic` pass checking quantifier order, exact

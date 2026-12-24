@@ -5,8 +5,8 @@ The mathematical roadmap remains [proof-plan.md](proof-plan.md); the
 [blueprint](proof-blueprint.md) indexes its dependencies and the
 [research log](research-log.md) records actual attempts and validation.
 This workflow authorizes no additional research, services, or workers.
-The user-directed Gemini Carbon review requirement below is the specified review
-exception; it does not authorize broader orchestration or additional services.
+For M4, follow the [independent Codex review procedure](gemini-review.md#current-user-directed-reviewer-replacement).
+This review exception grants no broader delegation authority.
 
 Use the [meta-plan](meta-proof-plan.md) to evaluate and revise the mathematical
 route and this workflow at bounded endpoints. Completed process trials and tool
@@ -82,40 +82,29 @@ work, not accepting or committing unreviewed results.
 
 ## M4 process experiment M4-P1
 
-Configured at the user's request on 2026-11-29 from the
-[second-block retrospective](retrospectives/retrospective-2026-11-29-m4-sol-block-2.md#what-we-can-improve).
-This is a provisional process trial, not an observed improvement. It changes
-neither the mathematical roadmap nor acceptance, trust, review, persistence or
-budget rules. Configuration does not resume research or renew the closed block.
-
-### Scope and hypothesis
-
-Apply the trial to the next **three consecutive bounded M4 research cycles**
-when research is next authorized within a verified user-owned budget. Review
-sooner if that block ends or is interrupted. An interrupted cycle is recorded,
-not silently excluded; fewer than three cycles may leave the trial inconclusive.
-Reaching three cycles ends this observation window, not the M4 effort. Continue
-normal authorized work after the process decision under the persistence rules.
-
-Hypothesis: stating the missing implication and choosing an early test by
-expected usefulness and total cost will
-expose unusable candidates before downstream work relying on the test's result,
-make changes of question better justified, and make the remaining gap easier to
-understand.
-Discovery is eligible: when no candidate lemma exists, state the exact question
-and what the first check could teach. A breakthrough is not an entry condition.
-
-The historical reference is the closed second block at 24 of 25 additional
-points used: supporting results and useful eliminations, but no unconditional
-new π word hit. Its retrospective records repeated open placement premises,
-scale mismatches and reporting bulk. Treat it as descriptive context, not a
-matched control; do not invent historical per-route timings or cost counts.
+The original three-cycle trial is [complete and evaluated](research-log.md#2026-12-22--m4-p1-three-cycle-process-evaluation).
+It helped eliminate routes. V remained open and comparative efficiency was
+unmeasured. Retain its early separating test and short receipt. Use the
+[meta-plan](meta-proof-plan.md#operating-summary) for decisions and the new
+review intervals. Do not restart the old trial or renew its budget.
 
 ### Cycle procedure and compact receipt
 
-Use one short entry labeled **M4-P1 cycle 1/2/3** in the existing research log.
-Link full contracts and evidence in their owning records. Aim for 6–12 receipt
-lines; this is a length goal, never permission to omit hypotheses or evidence.
+Use one short [research log](research-log.md) entry per bounded research
+question. Carry the [cycle number](meta-proof-plan.md#9-periodic-evaluation-and-strategy-revision)
+across sessions. Aim for 6–12 lines and link full statements and evidence.
+Do not omit hypotheses to meet a length target. Copy only the relevant lines.
+
+```text
+Research cycle <number> · <date> · <question and intended consumer>
+Before — known output → missing implication → sufficient condition, open premises
+Choice — alternatives, expected learning, total cost, uncertainty and bound
+Test — decisive check and possible decisions for pass / fail / inconclusive
+After — evidence and limits, π obligation before and after, other outcomes
+Repair or synthesis — provisional decision before repair, change, test result and remaining gap
+Decision — reason, cost if known, next bounded question or reopening condition
+Review when due — strategy or process decision, changed record, next review
+```
 
 Before substantive development, record:
 
@@ -135,6 +124,7 @@ Before substantive development, record:
   interpretations and why the selected test's expected benefit warrants its
   cost, plus its effort bound within the active budget.
 
+Before a repair or synthesis, record the decision you would make without it.
 Perform the chosen test before downstream development that relies on its
 result. If the test itself needs substantial setup, include that setup and its
 validation in the usefulness/cost decision and build only what the test needs.
@@ -162,31 +152,14 @@ Progress updates lead with established learning, the open step and the next test
 
 ### Evaluation, adoption and rollback
 
-At the third checkpoint or earlier block interruption, use the ordinary review
-and retrospective to assess: did the chosen test precede downstream work
-relying on its result; were expected usefulness and total cost both assessed; did the result change
-or justify a decision or discharge a real obligation; did remaining premises
-stay correct; and did the compact receipt reduce or add reporting burden?
-Being inexpensive is not a success criterion; judge whether the observed
-benefit warranted the cost, with uncertain or unmeasured comparisons labeled.
-Give concrete evidence, including unsuccessful cycles.
-Process compliance alone is not mathematical progress or proof of usefulness.
-
-Retain provisionally only if the receipts are complete, at least one useful
-decision or obligation change is evidenced, and overhead and clarity are
-acceptable without weakened checks. Otherwise revise, drop, or report
-inconclusive; explain which observation controlled the decision. Do not require
-a new π theorem to recognize a useful elimination, or count rejection frequency
-as a gain. Different questions, learning and model choices confound comparison
-with the historical block: no causal speed, quota-saving or model-efficiency
-claim follows. Treat unmeasured benefits as unmeasured.
-
-Record the evaluation once in the existing research log, linking reviews and
-the retrospective; the handoff holds only the restart pointer. If the trial adds
-burden without useful decisions, remove or simplify these trial-specific receipt
-requirements and entry-point pointers. The pre-existing workflow and all trust,
-review, budget and persistence obligations remain the fallback. No automatic
-extension of the trial, new spend or proof-research authorization is granted.
+At [strategy review](meta-proof-plan.md#strategy-review), compare the current
+partial paths and note any change in priorities or its absence. At
+[process review](meta-proof-plan.md#10-improving-the-proving-process), assess
+the decisions gained, missed failures, repeated work and reporting burden.
+Use the same entry and link any retrospective. Record the last completed cycle
+and any unfinished review in the handoff. Suspend or simplify an unhelpful
+experiment while retaining the base workflow and required checks. A strategy
+review cannot replace independent changed-file review.
 
 ## Read and coordinate by dependency
 
@@ -333,7 +306,7 @@ lake env lean Test.lean
    counts. Valid links do not establish current mathematical status.
    Read bounded source sections and display summaries; retain full review
    captures under the mandatory procedure.
-   Obtain the required Gemini Carbon High review of the task-owned milestone
+   Obtain the required independent review of the task-owned milestone
    diff, triage its findings, and rerun affected checks after fixes, following
    the review procedure below.
    Record concise actual outcomes and evidence links in the log, declaration
@@ -374,9 +347,10 @@ cause and continue useful authorized work without bypassing host rules.
 
 The [proof-plan policy](proof-plan.md#changed-file-reviews-with-gemini-carbon)
 defines milestone/intermediate review cadence and post-commit necessity review.
-Follow the mandatory [Gemini procedure](gemini-review.md) for preparation,
-subject-specific adversarial background, literal invocation, capture, terminal
-inspection, and bounded recovery. Ask for defects, nonblocking improvements,
+Follow the mandatory [review procedure](gemini-review.md) for preparation,
+adversarial guides, evidence, result inspection and bounded recovery. Its
+[Codex replacement](gemini-review.md#current-user-directed-reviewer-replacement)
+governs M4. Leave Carbon commands dormant. Ask for defects, nonblocking improvements,
 and open questions, rather than correctness failures alone. Record the
 [disposition of every item](gemini-review.md#response-categories-and-caller-disposition),
 including suggestions outside the findings section; report earlier fixes as
@@ -395,7 +369,7 @@ with their explicit premises. Do not reinterpret them as failed formalizations
 of an unconditional theorem. Frozen-manifest approvals, placeholder drafts,
 companion installation, remote search, and source-statement changes are not
 adopted. The repository headers, pins, trust rules, complete authorized scope,
-root probes, checks, and Carbon reviews prevail over skill guidance. Pins, Mathlib-facing imports,
+root probes, checks, and independent reviews prevail over skill guidance. Pins, Mathlib-facing imports,
 and the no-placeholder/trust prohibitions apply to disposable scratch files too;
 these probes do not require production headers, root exports, or Git-staged review.
 Use Mathlib-facing imports rather than direct imports of its transitive packages.

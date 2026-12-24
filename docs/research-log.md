@@ -9465,3 +9465,28 @@ Evaluates the completed 3-cycle [M4-P1 trial](proof-workflow.md#m4-process-exper
   3. **Tier-1 Line 2 ([m4-line2-toy-a2-carlitz.md](m4-line2-toy-a2-carlitz.md), merged from `tier1/line2-toy-a2-carlitz`):** Proved **complete self-contained transcendence over $\mathbb{F}_q(T)$** (and hence non-$q$-automaticity via Christol's Theorem) for Carlitz $\theta_{\mathrm{deg},\mathbb{F}_q}$ for **all** prime powers $q$ (~450–550 LOC Lean-ready, zero ABP black boxes), exact irrationality exponent $\mu(\theta_{\mathrm{deg},\mathbb{F}_q}) = q$ ($q \ge 3$) and $2 \le \mu(\theta_{\mathrm{deg},\mathbb{F}_2}) \le 3$, unconditional exclusion of all eventually characteristic Sturmian words (including $\phi$), and odd-$q$ parity degeneracy ($\theta_{\mathrm{deg},\mathbb{F}_q} \in \mathbb{F}_q[[T^{-2}]]$).
   4. **Tier-1 Line 3 ([m4-line3-kempner-wall.md](m4-line3-kempner-wall.md), merged from `tier1/line3-kempner-wall`):** Proved the exact 3-regime wrap-around carry crossover at $n_*(k) = 2^{k+1}-k$, universal sealing of all integral linear forms (Padé/Rukhadze/Marcovecchio) against $\kappa$, exact odd-$u$ Kempner total cancellation in the Euler binary product $\sum \log(1+2^{-2^k})$, and the 1-line contrast $\kappa - e \notin \mathbb{Q}$, while confirming $\kappa - \log 2 \notin \mathbb{Z}[1/2]$ remains open.
   5. **Verification:** `lake build` (`7,607` jobs), `lake env lean Test.lean` (`295` axiom guards), `check_docs.py` (`112` tracked Markdown files), `unittest` (`38/38`), and `git diff --check` all exited `0`. `PiDisjunctivity/Conjectures.lean` remains untouched; `PiHexadecimalDisjunctivity` / `V` remains open (`0%`).
+
+## 2026-12-24 — Research process adoption
+
+At `5a2354d` on `feature/attempt-10` the user requested a unified research
+process and archival treatment of the two briefs. The [meta-plan](meta-proof-plan.md#operating-summary)
+now guides cross-field synthesis, finding intermediate objects, repair and
+review. [M4 priorities](proof-plan.md#current-m4-priorities) separate π
+obligations from discovery and standalone results. Retain the early tests from
+[M4-P1](#2026-12-22--m4-p1-three-cycle-process-evaluation).
+
+This is a process change only. Contracts, hypotheses, indices, Lean and audits
+are unchanged. V remains open. No research, trial budget or workers for discovery
+started. The [restart note](m4-handoff.md#research-process-transition--2026-12-24)
+sets the new count at zero. At cycle 3 check which decisions a repair or
+synthesis changed. At cycle 9 evaluate reuse, burden and cadence. Effectiveness
+is unmeasured. See the [review record](agy-reports/m4-continuation-review.md#research-process-adoption).
+
+Caller checks before and after review changes passed. Used
+`uv --no-cache run --locked --offline python tools/check_docs.py` (116 Markdown
+files) and `uv --no-cache run --locked --offline python -m unittest discover -s tests -v`
+(38 tests), plus `git diff --check` and `git diff --cached --check`. Temporary
+cache storage avoided a denied global uv cache read. Compared the saved
+prompt limits, old prompts, V contract and original brief bodies to the
+baseline. No Lean changes or local rebuild. Independent review found no
+defects and confirmed both improvements.

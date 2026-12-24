@@ -1,14 +1,385 @@
-# Meta-plan for improving the proving process
+# Proof strategy, discovery and continuous improvement
 
-The [proof plan](proof-plan.md) says what mathematics is needed. This document
-says how we evaluate that route and improve the process used to pursue it.
-The [workflow](proof-workflow.md) owns execution; the
-[blueprint](proof-blueprint.md) owns dependencies and unresolved hypotheses.
-Keep observations in the [research log](research-log.md), retrospectives and
-linked handoffs, rather than accumulating execution history here.
+This is the current strategy for choosing research, running a cycle and changing
+course. The [proof plan](proof-plan.md) owns the mathematics and acceptance
+contracts. The [workflow](proof-workflow.md) owns execution and checks. The
+[blueprint](proof-blueprint.md) indexes declarations and open hypotheses.
+
+## Operating summary
 
 Next session: <!-- current-prompt --> [Current prompt](session-prompts.md#current-prompt-m4-sol-budget-experiment).
-A proposed next task becomes work only when authorized.
+Only an invoked task authorizes work. Preserve its scope, budget, worker limits
+and [stopping conditions](#persistence-and-stopping-conditions).
+
+1. **Restore the decision.** Check the branch, working tree, exact contract,
+   declarations, audits, latest [log](research-log.md) and [handoff](m4-handoff.md).
+   Resume the last question and review count. What evidence would change the next decision?
+2. **Choose the test.** Name the first gap, consumer, open premises, alternatives,
+   expected learning, total cost, uncertainty and bound. Predict what a positive,
+   negative or inconclusive result would change. Check prior work on a new direction.
+3. **Find a path.** [Work from both ends](#5-finding-a-path-through-intermediate-objects).
+   Describe what each side supplies or needs. Search other fields for the missing
+   operation. Test the weakest connection before building on it.
+4. **Build, challenge, repair and combine.** [Retire false claims](#6-the-proving-cycle).
+   Recheck each substantive replacement. Separate mathematical gaps from tool
+   failures. Use conditional Lean probes to clarify what remains.
+5. **Verify and decide.** Finish the same [short receipt](proof-workflow.md#cycle-procedure-and-compact-receipt).
+   Record evidence, remaining obligations, decision, next test and any reopening
+   condition. Obtain [independent review](gemini-review.md#current-user-directed-reviewer-replacement)
+   at the required gates.
+6. **Reassess and continue.** Review the decision each cycle, the
+   [strategy every three](#9-periodic-evaluation-and-strategy-revision) and the
+   [process every nine](#10-improving-the-proving-process), sooner on decisive
+   evidence. These intervals are provisional. None ends an authorized milestone.
+
+## 1. Mission and measures of progress
+
+The target is [hexadecimal disjunctivity of π](../PiDisjunctivity/Conjectures.lean).
+Every finite word, including leading zeros, must occur. Frequencies are unnecessary.
+For the BBP route, [M4 requires](proof-plan.md#5-prove-the-missing-universal-visitation-theorem)
+the recurrence initialized at zero, every real interval with 0 ≤ a < b ≤ 1,
+every natural threshold N and some n ≥ N with a < yₙ₊₁ < b. B3 supplies tail
+decay. B4 still needs late visits and P3 needs open-interval visits. V, Hπ, T
+and π disjunctivity remain open. M5 owns final assembly.
+
+Report outcomes separately. State the evidence level and the before/after
+obligation, including unchanged premises.
+
+| Outcome | What warrants reporting it |
+| --- | --- |
+| π proof progress | A checked implication applies to the actual target and discharges or demonstrably weakens an open obligation. Show the consumer and the improvement. |
+| Discovery | A counterexample, scoped elimination, necessary distinction, useful reduction or feasible new test changes a decision. State whether V advanced. |
+| Standalone mathematics | A result for another constant, paper or library has its own value. Identify any outstanding transfer to π. |
+
+Distinguish experiments, informal arguments, conditional results and kernel-checked
+theorems. An equivalence can improve access while leaving both sides open.
+Report explicit gaps instead of percentages of an unknown proof. Lines, guard
+counts, rejected ideas and publication work measure other things.
+
+## 2. Five levels of decision-making
+
+| Level | Question | When to change level |
+| --- | --- | --- |
+| 0 · Verification | Does the claimed application check under the stated assumptions? | Repair elaboration locally. Escalate a semantic mismatch to the lemma. |
+| 1 · Discovery | What would establish or refute this claim? | Repeated dependence on the same missing property calls for a different construction. |
+| 2 · Proof architecture | Which chain of implications could reach the target? | When distinct chains need the same unsupported step, reconsider the portfolio. |
+| 3 · Portfolio | Which questions deserve the next block of effort? | Repeated selection of known dead ends calls for process review. |
+| 4 · Process | Which habit helped or hindered decisions? | Test one reversible change and use the evidence to guide later choices. |
+
+## 3. Proof strategy and research portfolio
+
+Work backward from the exact theorem. Sketch the shortest known route and an
+alternative when useful. Label each implication with its hypotheses and evidence.
+Compare the chance of decisive learning, magnitude of proof impact, distinctness
+of the mechanism, uncertainty and total cost through review and integration.
+A costlier affordable test can be the better choice. Avoid quotas and automatic
+preference for cheap checks.
+
+Reserve room for a different construction or a synthesis of suspended approaches
+when the likely gain justifies it. Compare proposals by what makes the implication
+true. Two presentations relying on the same missing estimate are one mechanism.
+Keep [current route choices](proof-plan.md#current-m4-priorities) in the proof plan.
+
+## 4. Cross-field exploration and mathematical synthesis
+
+Search by **what the proof needs to do**. For instance, avoidance may need to
+impose a constraint, arithmetic to force an incompatible one, and a third
+construction to let both constraints act on the same object. A list of fields
+leaves the hard question unanswered.
+
+For a promising source, inspect the primary technical argument. Record four
+short lines in the existing investigation or log when useful.
+
+- **Obstruction.** What could the original method not do?
+- **Mechanism.** Which construction, identity or inequality supplied that ability?
+- **Conditions.** Which hypotheses, scale, sign and losses made it work?
+- **Transfer.** What would play each role here? State the first unproved connection and a test.
+
+A theorem that fails as a direct input may still contain a useful construction.
+Conversely, similar terminology supplies no translation. Check the actual maps,
+quantifiers and pointwise hypotheses. Allow several connecting objects. Look for
+a common representation in which one approach's conclusion satisfies another's
+premise, including across branches that failed for different reasons.
+
+### Prior work when a direction changes
+
+For a materially new research direction or opening, do a bounded prior-work
+search early, before substantial development. Search the exact mathematical
+structure and nearby generalizations, not just the conjecture's name. Check
+primary statements and relevant public Lean developments; distinguish an exact
+prior result, an applicable general theorem, a related method, and a hypothesis
+mismatch. Inspect actual definitions and theorem types before claiming a Lean
+match, and distinguish source inspection from rebuilding and axiom auditing.
+
+Before suggesting that an intermediate result is original, search its exact
+statement and plausible alternative formulations again. Record the sources,
+remaining bridge and search limits in the existing mathematical owner/log.
+Use "new to this project" for a locally closed gap. No matching search result
+leaves originality undetermined; it does not establish a new literature result.
+Separate Codex review also does not mean external human peer review.
+
+Reuse the existing source map for small refinements of an already assessed
+route; repeat searches when the statement, mechanism or hypotheses change
+materially. A search bound is a reassessment checkpoint, not a reason to stop
+authorized research. Record unavailable evidence and continue useful independent
+work without making unsupported priority or formalization claims.
+
+## 5. Finding a path through intermediate objects
+
+### What the Alpöge–Claude account suggests
+
+[Alpöge's account, pp. 1–4](https://alpo.ge/remark.pdf) describes recognizing
+a version of Stepanov's argument in work on Siegel zeros and identifying the
+missing role of multiplicity. A finite-field Fourier argument suggested a
+repeatable operation. An automorphic determinant gave a first gain from one
+to two. Chaining theta lifts offered a way to repeat the gain. Alpöge credits
+Claude with proposing about √X lifts for a sum of length X. A preliminary cost
+estimate still left an exponent of 2/3, motivating further work on the losses.
+
+The [outline of the shortened proof, steps 5–10](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf)
+explains the eventual balance between divisibility and size. The announcement
+gives a retrospective timeline, with explicit uncertainties. The exposition
+explains why a construction works. Neither establishes how alternatives were
+ranked. The following is our adaptation to test.
+
+### How to choose the next object
+
+1. **Find a solved analogue.** Include incomplete approaches to related problems.
+   Identify a specific obstruction the analogue shares.
+2. **Decompose its proof.** For each useful object, write down the operation it
+   enables and the exact output used next.
+3. **Locate the break.** Remove a hypothesis unavailable here. Which operation
+   stops working? Which parts of the proof still survive?
+4. **Seek substitutes.** Search by that operation in other fields. Reprove a
+   solved toy case differently if it lets us remove the troublesome dependence.
+   Specify the retained obstruction and the missing transfer back.
+5. **Work from both ends.** Forward, derive properties of available objects.
+   Backward, derive sufficient conditions for the target. Try an object on which
+   both sets of constraints can be expressed. Neither side has to reach the other
+   in one cycle.
+6. **Test one nontrivial gain.** State the smallest case in which the proposed
+   object supplies something the old construction lacked. Test against the
+   strongest relevant countermodel. Record exactly what would fail there.
+7. **Try to repeat it.** Identify what survives composition, which parameters
+   drift and whether the next application still meets its hypotheses.
+8. **Calculate the required strength.** Work back from the final estimate or
+   quantifiers. Compare gain with all losses at the needed scale. Check
+   uniformity, thresholds and endpoint cases before investing in iteration.
+9. **Repair a specific deficit.** Seek another mechanism that addresses the
+   measured loss or supplies the missing premise. Retest the modified connection.
+10. **Preserve partial paths.** Record what each fragment takes and gives, its
+    evidence and where to resume. At strategy review try joining fragments
+    across routes. Keep valid fragments even when a proposed join fails.
+
+Use the steps that resolve the current uncertainty. A productive next object
+can expose a precise obstruction, supply a missing operation or make competing
+mechanisms distinguishable. If a candidate merely renames the open condition,
+look for a different operation.
+
+### Worked decision for π
+
+Take the [initialized comparison](proof-plan.md#current-m4-priorities).
+Two [dyadic results](../PiDisjunctivity/BBP/DyadicComparison.lean) expose
+a tempting connection.
+
+**Forward.** At arbitrarily large dyadic anchors, the rational prefix gives
+fine coverage over a complete period. The tail estimate controls certain
+shifts at the same anchors.
+
+**Backward.** To obtain a visit to (a, b), `dyadic_frozen_prefix_hit_transfer`
+needs a prefix phase in `(a + dyadicShadowError s, b)` at a permitted shift
+`j = h * (s + 3) + v` under its bounds on s, h and v. It yields a visit at
+recurrence index `2 ^ s + j + 1`. For V this strategy seeks such witnesses
+at arbitrarily large anchors for every interval.
+
+**Test the join.** Does full-period coverage put a hit among those shifts?
+The [paper comparison](m4-fourier-windows.md#both-resources-alone-do-not-supply-selected-target-hits)
+preserves both resources while missing (3/4, 7/8) at the selected phases.
+Retire that inference. Keep the transfer. Ask which property of the actual
+initialized prefix controls placement on the permitted shifts. First check
+whether the comparison shares it, then ask how to establish the property
+and the placement implication independently. A single finite hit leaves
+the late-visit requirement open.
+
+**Check other paths before reusing the idea.** The [altered-seed theorem](../PiDisjunctivity/BBP/AlteredSeedCountermodel.lean)
+keeps the BBP coefficients but changes the initial real seed and misses
+(0, 1/18) at every positive step. This rules out forcing alone for all seeds.
+The [rational-entry equivalence](../PiDisjunctivity/BBP/RationalEntry.lean)
+uses a fixed rational entry after an anchor. An independent proof of late
+visits there would suffice. Choosing the entry alone leaves V open.
+
+## 6. The proving cycle
+
+### Review the plan at each bounded endpoint
+
+**Before work**, open one [cycle receipt](proof-workflow.md#cycle-procedure-and-compact-receipt).
+Run a short stop-doing check. What activity would look productive while leaving
+this uncertainty untouched? Compare with actual failures. Replace that activity
+with a test that could change the decision. A discovery question is sufficient
+when no candidate lemma exists.
+
+**During discovery**, separate these roles in time or, when authorized, across
+researchers. One researcher can run all four passes. Independent acceptance
+review remains separate.
+
+| Role | Deliverable |
+| --- | --- |
+| Builder | Give the strongest candidate and its first fragile step. Where useful, develop an alternative from a different mechanism before criticism. |
+| Adversary | Test for false quantifiers, circular assumptions, omitted losses and countermodels. Give a specific failure or the surviving gap. |
+| Patcher | Retire a refuted claim immediately. When informative, try one or two bounded repairs. State the changed assumption or construction, why the counterexample may fail and a new test. |
+| Synthesizer | Match what one fragment supplies to what another lacks. Give the connecting lemma, including parameter ranges, or explain the mismatch. |
+
+Apply the [four gates](m4-cross-field-discovery-program.md#2-mandatory-4-gate-countermodel-filter)
+to every candidate in that program, including repairs, before deep development
+or Lean work. Keep its [handoff checks](m4-cross-field-discovery-program.md#discovery-handoff).
+A failed gate stops development of that candidate. Record whether the claim
+was refuted or a premise merely lacks evidence. Skip empty repair rounds. Suspend a
+mechanism with a reopening condition when continued repairs offer no new test.
+A timeout leaves a question unresolved.
+
+**At the bound**, compare the outcome and cost with expectations. What changed,
+what remains open and what could the next test resolve? Continue, narrow,
+combine, replace or suspend the route. Record the reason and continue within
+scope under the [persistence protocol](#persistence-and-stopping-conditions).
+
+## 7. Mathematical invention and recovery
+
+### When mathematical progress stalls
+
+#### Recognizing stuckness
+
+Slow discovery can still change decisions. Reassess early when attempts keep
+returning to the same premise, only notation changes, or the next test has no
+distinguishable outcomes. If the evidence, assessment and next question remain
+unchanged, identify the smallest obstruction and change the source of ideas.
+Use the [workflow](proof-workflow.md#handling-a-failed-attempt) for compiler,
+library or environment failures.
+
+#### Recovery protocol
+
+| Difficulty | Change to try | Evidence to seek |
+| --- | --- | --- |
+| The direct claim seems too strong | Work backward or assume permanent avoidance | A weaker sufficient condition or forced consequence |
+| A solved example uses unavailable structure | Change the proof of the toy example | A construction independent of the missing feature |
+| A counterexample survives every proposed statistic | Isolate the structure it lacks | A testable distinction independently available for π |
+| Each route supplies only part of an estimate | Compare inputs and outputs across fields | A joint object and a first connecting lemma |
+| A numerical separation looks promising | State a falsifiable claim and challenge boundary cases | An exact counterexample or a named proof obligation |
+| Repeated attempts share the same assumptions | Reconstruct independently from the contract and failure record | A genuinely different mechanism or sharper obstruction |
+
+Use [countermodels and controlled extensions](https://terrytao.wordpress.com/career-advice/be-sceptical-of-your-own-work/)
+and [competing hypotheses](https://worthylab.org/wp-content/uploads/2019/05/platt1964.pdf)
+as discovery aids. Keep speculation in Markdown. A change of perspective can
+be a separate backward pass by the same researcher.
+
+### TRIZ for generating and improving approaches
+
+Adapt [inventive TRIZ](https://aitriz.org/pages/triz) to mathematical tensions.
+Name two requirements that obstruct each other within a method. Inventory
+available resources and the desired result under the unchanged contract.
+Try separating scales or cases, reversing the argument, adding an intermediate
+object, removing an unnecessary component or turning a liability into an
+advantage. Convert the change into an exact claim and a discriminating test.
+A design tension alone proves no contradiction. The [process exercise](#10-improving-the-proving-process)
+addresses habits separately.
+
+## 8. Verification and knowledge retention
+
+Use Lean in both directions. After applicable discovery gates, probe a fragile
+interface through the library root early. Prove a conditional implication with
+the missing premise as an explicit parameter. Try weaker hypotheses and inspect
+what the proof consumes. Return the revised sufficient condition to discovery.
+Typechecking alone cannot establish logical minimality or supply that premise.
+
+Follow the [verification sequence](proof-workflow.md#minimal-working-feedback-loop),
+[trust rules](dependencies-and-trust.md) and [independent Codex review](gemini-review.md#current-user-directed-reviewer-replacement).
+Instantiate the claimed interface in boundary checks. Separate exact or certified
+counterexamples from numerical hints. Disclose all evidence limits.
+
+Keep one decision with its evidence in the [existing records](proof-workflow.md#records-and-project-memory).
+Link the contract, alternatives, decisive observation and next test. For a
+partial path, include the available output, needed input, missing implication
+and reopening trigger. A fresh researcher should be able to choose the next
+test without rediscovering a known failure.
+
+## 9. Periodic evaluation and strategy revision
+
+The supervisor counts completed bounded research cycles in the log across
+sessions, starting at one on the first authorized cycle after adoption. A cycle
+is one question with a recorded decision, including an inconclusive one.
+Parallel workers, repairs and verification passes within it share the same
+count. Record interrupted work and resume its count without double-counting.
+Old M4-P1 entries stay historical.
+
+| When | Decision |
+| --- | --- |
+| Each cycle | Assess what the test taught us. Name the next test. |
+| Every third cycle | Review the portfolio and update the mathematical plan wherever choices change. |
+| Every ninth cycle | Also evaluate the process and the review intervals themselves. |
+| Earlier | Revisit strategy immediately on a changed premise, counterexample affecting the plan or altered interface. Review the process at a milestone or persistent systemic stall. |
+
+Early reviews do not reset scheduled counts. Combine coincident reviews in one
+receipt. At a resource stop preserve any pending review in the handoff. Never
+extend the budget to reach a scheduled review.
+
+### Strategy review
+
+1. Reconstruct the shortest credible chain to the exact target. Compare open
+   premises with the previous review. Which obstacles recur across routes?
+2. Inspect partial paths for new joins. Which missing capability could a distant
+   field supply? Consider a synthesis cycle if joining fragments has high value.
+3. Rank the next questions by likely learning, impact, cost, uncertainty and
+   diversity. Decide what to retain, reorder, combine, replace or suspend and
+   what would reopen it. Explain an unchanged strategy too.
+4. Record the decision once in the log. Change [route priorities](proof-plan.md#current-m4-priorities)
+   and contracts in the proof plan within authorization, dependencies and open
+   hypotheses in the blueprint, execution changes in the workflow and strategy
+   rules here. Link evidence in the handoff. Escalate changes outside scope to
+   the user. Never weaken the target.
+
+## 10. Improving the proving process
+
+Use [Creative Destruction](https://www.liberatingstructures.com/creative-destruction)
+at process review. Imagine how to spend a block learning nothing. Compare
+that list with actual decisions, missed hypotheses, duplicated effort, premature
+closures, review findings and costs. Distinguish observed patterns from risks.
+Choose one evidenced habit to stop or retain the current policy with reasons.
+For a change, name the owner, replacement, review point and rollback condition.
+
+### Lightweight evaluation
+
+Use the existing receipt and [retrospective convention](../AGENTS.md#bounded-proof-research).
+Test a change against the current fallback with comparable tasks, starting
+revision, model, acceptance criteria and total budget. Include failures, timeouts,
+retrieval, preparation, review and repairs. Record elapsed time and usage only
+where measurable. Report raw outcomes and denominators. Account-wide readings
+cannot identify worker costs. A small unmatched sample cannot establish speedup.
+
+Start by asking whether a repair or synthesis led to a useful test that the
+initial criticism missed. At the first strategy review, compare the actual
+examples with their pre-repair decisions. At the first process review, weigh
+later reuse and reporting burden. Simplify the added recording or adjust the
+intervals if their cost exceeds the evidence gained. Preserve the existing
+early test, compact receipt, budget, trust, persistence and review gates.
+
+Other trials need a specific problem and an adoption criterion set in advance.
+
+- **Exploration.** Compare shared versus initially independent proposals. Supply
+  the contract, essential failures and countermodels to both. Withhold only
+  strategic conclusions initially. Restore full history before investing.
+  Measure duplicate work as well as distinct viable mechanisms.
+- **Learning across sessions.** On fresh comparable tasks with outcomes hidden,
+  compare ordinary search with curated decisions. Exclude answer-bearing files
+  and downstream imports from both arms. Vary order and report wins, losses,
+  ties and timeouts. Check whether lessons transfer to a different task family.
+- **Formalization.** Preselect meaningful obligations. Count distinct independently
+  accepted obligations once per arm against comparable recorded cost. Evaluate
+  discovery separately by decisions changed and remaining assumptions.
+
+Adopt, revise, defer with a trigger or drop the change. Preserve evidence in the
+log and link any dated retrospective. Test optional tooling only against a
+demonstrated recurring cost, including setup, maintenance, a failure case and a
+working fallback. Start with Markdown and existing tools. [Proof Ledger](tools/Proof-Ledger.md)
+remains a proposal. The [archived briefs](meta/README.md) provide background only.
 
 ## Persistence and stopping conditions
 
@@ -24,7 +395,7 @@ When no promising candidate is available, make discovery the next task. Ask
 what structure the failed methods ignored, what a countermodel fails to retain,
 or which smaller claim would distinguish two mechanisms. A justified research
 question needs a connection to the target and a way to learn; it need not come
-with a plausible proof already in hand. Use the recovery protocol below to
+with a plausible proof already in hand. Use the [recovery protocol](#recovery-protocol) to
 generate such questions. Keep conjectures explicit and retain informative
 failures. There is no fixed quota of failed candidates that exhausts a milestone.
 
@@ -55,233 +426,7 @@ Progress reports explain learning and the next inquiry; they are not substitutes
 for that inquiry. This policy grants no new scope, tools, spend or permissions,
 and makes no claim that more effort must solve the problem.
 
-## Prior work when a direction changes
-
-For a materially new research direction or opening, do a bounded prior-work
-search early, before substantial development. Search the exact mathematical
-structure and nearby generalizations, not just the conjecture's name. Check
-primary statements and relevant public Lean developments; distinguish an exact
-prior result, an applicable general theorem, a related method, and a hypothesis
-mismatch. Inspect actual definitions and theorem types before claiming a Lean
-match, and distinguish source inspection from rebuilding and axiom auditing.
-
-Before suggesting that an intermediate result is original, search its exact
-statement and plausible alternative formulations again. Record the sources,
-remaining bridge and search limits in the existing mathematical owner/log.
-Use "new to this project" for a locally closed gap. No matching search result
-leaves originality undetermined; it does not establish a new literature result.
-Separate Codex review also does not mean external human peer review.
-
-Reuse the existing source map for small refinements of an already assessed
-route; repeat searches when the statement, mechanism or hypotheses change
-materially. A search bound is a reassessment checkpoint, not a reason to stop
-authorized research. Record unavailable evidence and continue useful independent
-work without making unsupported priority or formalization claims.
-
-## Review the plan at each bounded endpoint
-
-Test selection weighs estimated usefulness and total cost together, including
-uncertainty. The user prefers a materially more effective test when its extra
-cost is justified within the authorized budget. References to small or cheap
-checks below do not make low cost an independent objective or justify choosing
-negligible learning over a substantially more useful affordable test.
-
-1. **Choose the uncertainty that matters.** Work backward from the target and
-   name the first unsupported implication on the proposed route. Identify what
-   the next task's result would enable. Separate missing mathematics from
-   library, elaboration and environment problems. More checked infrastructure
-   is useful only when its intended consumer is clear.
-2. **Set a discriminating endpoint.** Before a cycle, state the exact claim,
-   hypotheses, evidence sought, effort limit or stopping condition, and how
-   success, failure or an inconclusive result would change the next decision.
-   Test the central mathematical argument before extensive formalization.
-   Use a small interface probe when the uncertainty is whether results compose.
-3. **Monitor the actual obstacle.** During work, classify failures and record
-   evidence that changes the assessment. If retries yield no new information,
-   apply the [stuckness checkpoint](#recognizing-stuckness) and identify the
-   obstruction. Keep compiler repairs separate from discoveries; a failed
-   search is not a counterexample.
-4. **Evaluate at checkpoints and completion.** Compare the result with the
-   endpoint, including unsuccessful attempts and review findings. Ask whether
-   the proof frontier moved, the next step became feasible, or a route was
-   ruled out. Review the plan immediately if an assumption, dependency or
-   theorem interface changes; otherwise use existing milestone checkpoints.
-5. **Revise once, in the owning record.** Keep, narrow, reorder, replace or
-   suspend the proposed route according to the evidence. Update mathematical
-   contracts in the proof plan and dependencies in the blueprint; update
-   execution rules in the workflow. Record the reason and next bounded test
-   in the handoff/log. Preserve checked results and unresolved hypotheses.
-   Changes beyond the authorized scope, including user-owned policy choices,
-   require a user decision.
-
-## Signals and decisions
-
-| Observation | Decision it should inform |
-| --- | --- |
-| A checked result applies downstream and discharges or strictly weakens an open obligation | Continue the formalization route within scope. A new wrapper around an unproved premise is not movement of the proof frontier. |
-| A candidate's central implication lacks an argument, has a counterexample, or merely restates the target | Revise or suspend that route; record the exact gap before further infrastructure work. |
-| An effort bound is reached without a decisive result | Use the recovery protocol below to narrow the question or change approach; suspend unproductive infrastructure work. Inconclusive does not mean false. |
-| Repeated library search, interface repair or feedback delays dominate a concrete obligation | Trial one small process/tool change against the working fallback. |
-| Review finds a semantic or trust defect | Repair and recheck before acceptance; add a targeted guard when it would catch recurrence. |
-| Documentation disagrees with declarations despite passing link checks | Reconcile the owning records and their active summaries manually. |
-| Reviews or reporting repeat evidence without changing decisions | Shorten packets and summaries while preserving required scope, guides, checks and dispositions. |
-
-For the current BBP route, the decisive uncertainty is
-[universal visitation](proof-plan.md#5-prove-the-missing-universal-visitation-theorem).
-B3 supplies vanishing error, not visits. B4 still needs arbitrarily late visits;
-P3 still needs open-interval visits. V, Hπ, T and π disjunctivity remain open.
-A future authorized research cycle should challenge a candidate implication
-before investing in substantial Lean infrastructure. This document supplies
-no new visitation argument and starts no such cycle.
-
-## When mathematical progress stalls
-
-### Recognizing stuckness
-
-**Stuck:** We cannot identify a justified next step, and bounded exploration is
-no longer changing our understanding of the mathematical obstruction.
-
-Use these observable signs as heuristics, not a fixed failure quota:
-
-- Different attempts repeatedly reach the same unproved implication.
-- Changes are mostly notation, tactics or reformulation, without a new
-  mathematical mechanism or insight into why the method fails.
-- We cannot explain what the next experiment would distinguish or teach us.
-- The agreed effort bound expires without a useful lemma, counterexample,
-  source connection or sharper obstruction.
-
-**Slow progress is not necessarily stuckness.** Eliminating a plausible
-approach, exposing an essential hypothesis or explaining a failure can be
-valuable progress even when no theorem has been proved. A failed library search
-alone does not establish a mathematical gap; library, compiler and environment
-obstacles use the workflow's corresponding repair loop.
-
-**Checkpoint rule:** At each research checkpoint, and sooner when repeated
-failures suggest a stall, state with evidence: **What did we learn? What changed?
-What could the next attempt resolve?** Compare with the preceding attempts.
-If the answers remain unchanged and no justified next step emerges, record
-mathematical stuckness and activate the recovery protocol below. Reaching the
-effort bound requires reassessment; use the persistence protocol to select a
-new bounded cycle within existing authorization, respecting external limits.
-A bounded failure records the limits of the present attempt; it does not
-establish impossibility.
-
-The parent and any delegated agents use this same rule. Carry the latest
-checkpoint answers, failed approaches and exact obstruction into handoffs, so
-a fresh agent can recognize the stall without repeating it. Keep this evidence
-in the existing research log/handoff rather than a separate status ledger.
-
-### Recovery protocol
-
-These are discovery heuristics, not a recipe guaranteeing a breakthrough.
-
-1. **Expose the obstruction.** In the existing research log, state the smallest
-   missing lemma, its consumer, established facts, and failed approaches with
-   reasons. Identify which special property of π or the BBP coefficients the
-   argument must use. Check whether the desired lemma is stronger than necessary.
-2. **Change the question or representation.** Allow a short exploratory pass
-   before choosing a test. Use a relevant technique below, not the whole menu
-   every time. Keep conjectures and informal calculations explicitly speculative
-   in Markdown; proof shortcuts remain prohibited even in scratch Lean.
-
-   | Technique | Useful output |
-   | --- | --- |
-   | Specialize, simplify, or build a toy model | A case retaining the obstruction, plus a list of discarded assumptions and the bridge back to the original problem. |
-   | Generalize or change representation | A formulation exposing structure: for example arithmetic, symbolic sequences or dynamics. Prove the translation or record it as another obligation. |
-   | Work backward; argue from failure | A sufficient intermediate lemma, or consequences of permanent interval avoidance that could contradict a known property. |
-   | Seek counterexamples and boundary cases | A rejected candidate or an essential hypothesis. Test whether the proposed method would also wrongly prove visits for a known nondense model. |
-   | Compare with a solved neighbouring problem | The mechanism that makes its proof work, and the exact point where transfer fails here. |
-   | TRIZ: expose conflicting requirements | A proposed transformation that removes a method's tradeoff, followed by an exact claim and test; see below. |
-
-3. **Seek a precise connection.** Search by the obstruction's structure as well
-   as by conjecture name. Map objects and hypotheses to a candidate source
-   theorem; record the missing bridge and simplest applicability check. A list
-   of promising fields is not a connection. Almost-everywhere or random-model
-   results still need a justified passage to this particular π orbit.
-4. **Discriminate between ideas.** For materially different candidates, choose
-   a small check that could refute a step or expose why one method applies.
-   Set its effort bound and expected interpretations first. Use exact or
-   certified computations for claimed counterexamples; numerical patterns only
-   suggest conjectures. Finite experiments cannot establish universal visits.
-   Conditional/interface probes may diagnose a route but do not discharge it.
-5. **Reset and criticize.** Reconstruct the best candidate from the obstruction
-   note, then challenge it separately. A later fresh context may reveal fixation;
-   it must receive the failed approaches so it does not repeat them. If outside
-   expertise would help, prepare a precise question and minimal example for the
-   user; contacting people or launching extra agents needs authorization.
-6. **Keep learning or change course.** At the bound, retain any checked lemma,
-   counterexample, precise source bridge, or sharper obstruction; report an
-   inconclusive outcome honestly. Suspend an unproductive approach and identify
-   what would distinguish a useful revision from repeating it. Continue with
-   another authorized subproblem or a discovery cycle using steps 1–3. Do not
-   require that a new estimate already exist before searching for one. Only
-   end the effort under the stopping conditions above; do not manufacture
-   activity or silently weaken the target.
-
-The model/counterexample approach follows [Tao's research advice](https://terrytao.wordpress.com/career-advice/be-sceptical-of-your-own-work/)
-and [controlled extensions of known methods](https://terrytao.wordpress.com/career-advice/continually-aim-just-beyond-your-current-range/).
-Comparing alternatives adapts [Platt's strong inference](https://worthylab.org/wp-content/uploads/2019/05/platt1964.pdf)
-to mathematical exploration, where experimental support never replaces proof.
-These are methodological recommendations, not measured gains for this agent.
-[Human incubation studies](https://pubmed.ncbi.nlm.nih.gov/19210055/) report
-task-dependent benefits; they do not establish that waiting improves an AI's
-reasoning. Here a reset means a deliberate change of task/context, not idle time.
-
-### TRIZ for generating and improving approaches
-
-[TRIZ](https://aitriz.org/pages/triz), the Theory of Inventive Problem Solving,
-offers contradiction analysis, an ideal final result, resource analysis and
-inventive/separation principles. Its [Body of Knowledge](https://aitriz.org/documents/articles/TRIZ_Body_of_Knowledge.pdf)
-primarily addresses technological systems; the following is our mathematical
-adaptation, not a validated theorem-discovery algorithm or full ARIZ procedure.
-
-- State the method's tension: improving one requirement obstructs another.
-  For example, a useful bound might need to be both easy to prove and sharp
-  enough downstream. This is a design conflict, not an assumed logical contradiction.
-- Describe the ideal result under the unchanged theorem contract and inventory
-  available resources: checked lemmas, hypotheses, structure and representations.
-- Try a few relevant transformations: separate cases/scales, invert the approach,
-  introduce an intermediate object, or remove an unnecessary component. Explain
-  how each addresses the tension. Do not force mathematics into the engineering
-  contradiction matrix or treat a principle's name as an argument.
-- Convert the promising idea into an explicit lemma or process change, with
-  preserved assumptions and the smallest discriminating check. Retain it only
-  for concrete progress or informative failure under the cycle's effort bound.
-
-When research and delegation are authorized, distinct subagents can formulate
-the tension/resources and propose alternative transformations or connections.
-Carbon can independently criticize the resulting candidates under the
-[review procedure](gemini-review.md); the caller runs any proposed checks.
-Give each the exact contract and failed attempts, use bounded roles and explicit
-handoffs. Ideation workers return an exact candidate, the special structure it
-uses, a nondense-model/counterexample check, and its first unproved bridge;
-unknowns remain explicit. The parent filters these before sending a focused
-candidate to Carbon, using both guides for a mathematical argument as required
-by the procedure. The parent integrates checked results; agent agreement is
-not proof. This strategy does not launch a research or agent campaign.
-
-## Lightweight evaluation
-
-Use the existing handoff and review report, not a separate metrics ledger.
-Record the result, exact remaining obstruction and evidence that affected a
-decision. Include observed interface/semantic failures, compiler repairs
-separately from mathematical gaps, review attempts and elapsed time, capture
-limits, and stale-status incidents. Use “not measured” when appropriate.
-Separate proof and review/finalization time only when timestamps support it;
-overlapping work and cumulative model usage are not elapsed-time breakdowns.
-
-Evaluate a proposed tool or skill on a real obligation, with the same revision,
-acceptance criteria and comparable budget as the existing method. State the
-adoption criterion, setup/maintenance cost, fallback and rollback before the
-trial. Check its result at the intended call site and include a failure case.
-Prefer fresh cases when feasible; known replays establish functionality with
-learning/cache effects, not general productivity. Distinguish installed,
-configured, protocol-tested and tested in the actual host.
-
-After a trial, adopt, revise, defer with a trigger, or drop it. Successful
-installation or a larger candidate list is insufficient. Keep optional tooling
-only where observed benefit justifies its cost. No tooling change supplies
-missing mathematics or relaxes the dependency/trust policy.
+## Maintained decisions and evidence
 
 The two-milestone observation requested by
 [Carbon Q2](agy-reports/carbon-review-improvements-review.md#items-and-dispositions)
@@ -293,8 +438,6 @@ scopes prevent a causal speed or detection-rate claim. Continue ordinary review
 receipts; no additional benchmark reviews or permanent reporting trial is needed.
 Use the [compact receipt](gemini-review.md#evidence-utilities-and-retention);
 raw telemetry is captured and inspected without routine Markdown transcription.
-
-## Maintained decisions and evidence
 
 The [B3 adoption handoff](b3-process-improvements-handoff.md) maps retrospective
 lessons to the workflow and review procedure. The [tool evaluation](b2-tool-evaluation.md#persistent-installation-and-native-host-follow-up)

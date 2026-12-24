@@ -91,13 +91,16 @@ uncertainty. Prefer a more expensive test when its substantially greater expecte
 learning or proof impact justifies the cost within the authorized budget. Do not
 select a cheap test with negligible gain merely because it costs less.
 
-### M4 process experiment
+### Discovery and strategy reviews
 
-On the next authorized M4 continuation, apply the provisional
-[M4-P1 process trial](docs/proof-workflow.md#m4-process-experiment-m4-p1).
-Use its early separating tests and compact existing-log receipts, then evaluate
-at its bounded endpoint. This is durable project guidance, not renewed research
-or budget authorization; all mathematical acceptance and persistence rules remain.
+Start authorized cycles with the [operating summary](docs/meta-proof-plan.md#operating-summary).
+Use [path finding](docs/meta-proof-plan.md#5-finding-a-path-through-intermediate-objects)
+to connect known facts to sufficient conditions. Retire refuted claims immediately
+and test substantive repairs as new candidates. Record the next decision and
+[review cadence](docs/meta-proof-plan.md#9-periodic-evaluation-and-strategy-revision)
+in the [cycle receipt](docs/proof-workflow.md#cycle-procedure-and-compact-receipt).
+The briefs under `docs/meta/` are archival. No process rule grants scope,
+delegation, budget or permission to run a saved prompt.
 
 ### Supervisor usage monitoring
 

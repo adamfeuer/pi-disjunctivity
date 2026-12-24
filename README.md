@@ -22,8 +22,8 @@ Wikipedia article on general sequences: [Disjunctive sequence](https://en.wikipe
 > disjunctivity of π (`PiHexadecimalDisjunctivity`), base-16 normality of π, or
 > Bailey–Crandall Hypothesis A.** Steps 1–4 of the BBP reduction (definitions,
 > digit/cylinder/orbit equivalences, BBP series, exact recurrence-to-orbit
-> bridge, and tail/denominator asymptotics) are 100% kernel-checked in Lean 4;
-> **Step 5 (universal visitation `V`) remains completely open (`0%`).** Open
+> bridge, and tail/denominator asymptotics) are kernel-checked in Lean 4.
+> **Step 5 (universal visitation `V`) remains open.** Open
 > conjectures are strictly isolated as definitions in
 > [PiDisjunctivity/Conjectures.lean](PiDisjunctivity/Conjectures.lean) and are
 > never assumed as axioms.
@@ -91,12 +91,16 @@ and handoffs. The [formulation review](docs/formulation-review.md) and
 [follow-up](docs/review-follow-up.md) record the semantic review of the problem.
 
 Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](docs/session-prompts.md#current-prompt-m4-sol-budget-experiment)
-defines the archived M4 research milestone prompt. Invoking it authorizes M4;
-saving it does not begin research. The [M4 handoff](docs/m4-handoff.md) records
+sets the scope and limits of the experiment when invoked. Saving it does
+not begin research. The [M4 handoff](docs/m4-handoff.md) records
 the full Cycles 1–9 status and Wave-2 Priority 3 formalizations. B3 is accepted;
 universal visitation remains open.
 The [tooling handoff](docs/b2-improvements-handoff.md) retains its tool limits.
-Read [AGENTS.md](AGENTS.md) and the [workflow](docs/proof-workflow.md).
+Read [AGENTS.md](AGENTS.md), the [operating summary](docs/meta-proof-plan.md#operating-summary)
+and the [workflow](docs/proof-workflow.md). The meta-plan explains
+[how to find intermediate objects](docs/meta-proof-plan.md#5-finding-a-path-through-intermediate-objects)
+and when to revise the [M4 priorities](docs/proof-plan.md#current-m4-priorities).
+The [two source briefs](docs/meta/README.md) are archival only.
 
 ## What did not work and where the obstructions are
 
@@ -191,6 +195,8 @@ pi-disjunctivity/
 │   ├── standalone-paper-draft.pdf    # Rendered publication-ready manuscript (PDF, 21 pp.)
 │   ├── standalone-paper-draft.md     # Paper draft Markdown + LaTeX source (18 modules, 20,444 LOC)
 │   ├── m4-handoff.md                 # Authoritative current status & Cycles 1–9 / Wave-2 summary
+│   ├── meta-proof-plan.md            # Current research and strategy review process
+│   ├── meta/                         # Archived strategy briefs only
 │   ├── research-log.md               # Chronological dated log of all cycles & formalizations
 │   ├── m4-multiprime-bbp-dynamics.md # Cycle 5 Theorems A & B + 5-regime cliff
 │   ├── m4-mahler-separation.md       # Cycle 6 H(16) 2-adic transcendence & Mahler barrier
