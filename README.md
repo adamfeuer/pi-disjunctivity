@@ -105,6 +105,7 @@ Hypothesis A)**:
 | **Non-autonomous rational-orbit rigidity (Cycle 7)** | **Closed.** Positive odd-polynomial-denominator cancelling dipoles ($O(n^{2K+8})$, $O(n^6)$ buffered) achieve $y_0 = 0$, arbitrary finite $K$-monotonicity, exact BBP decay $\frac{15}{64 n^2}$, transcendental $\mu(\theta) = 2$, and $>92.4\%$ permanent avoidance. | [m4-rational-orbit-rigidity.md](docs/m4-rational-orbit-rigidity.md) |
 | **Wall A ($K = \infty$ complete monotonicity) & Wall B ($2$-adic regularity) (Cycle 8)** | **Collapsed onto Wall C.** Wall B breaks for all finite $C^r(\mathbb{Z}_2)$ (down to $O(n^4)$ odd $3$-power denominators) and super-poly $C^\infty(\mathbb{Z}_2)$, then collapses to piecewise/global rationality past $C^{12D+3}(\mathbb{Z}_2)$ and Tate analyticity. Wall A collapses 100% onto $c_n \in \mathbb{Q}(n)$ for all polynomial and subexponential denominators ($\rho \le 1.0201$), sharp at exponential $O(n^4 \cdot 16^n)$ denominators. | [m4-global-rigidity-collapse.md](docs/m4-global-rigidity-collapse.md) |
 | **Wall C global adelic / height / Sylow probes (Cycle 9)** | **Non-separating.** Avoiding Wall-C rational-forcing models $4 C(n)$ and $F(n)$ strictly *beat* $\pi$'s exponential Weil height ($\log v_{n+1} = 8n + o(n)$ vs. $6n + o(n)$) and match its top-octave Sylow/Rayleigh statistics; the sole surviving invariant separating $A(n)$ from $4 C(n)$ and $F(n)$ is irrationality of $\pi$ itself (Hypothesis A). | [m4-adelic-wall-c.md](docs/m4-adelic-wall-c.md) |
+| **2026 playbook axioms & cross-field translations (Tier-1 audit)** | **Closed.** Schanuel ($\mathbb{C}, \mathbb{C}_2$), GPC/AGPC, effective $abc$ (vacuous via unconditional near-squarefreeness $\operatorname{rad}(v_{n+1}) = v_{n+1}^{1-O(n^{-1/2})}$), Vojta, ERH/GRH, Stepanov/Behrend chains, Carlitz $\mathbb{F}_q((T^{-1}))$ analogs ($\theta_{\log,\mathbb{F}_q}$ reproduces $\rho_{\mathrm{BBP}}=1$), and Shmerkin–Wu / Baker–Banaji fractal rigidity yield zero conditional bridges to $\pi$, $\log 2$, or non-automaticity. | [m4-2026-playbook-audit.md](docs/m4-2026-playbook-audit.md) |
 
 ## Promising ideas and frontier benchmarks for forward progress
 
@@ -174,6 +175,7 @@ pi-disjunctivity/
 │   ├── m4-rational-orbit-rigidity.md # Cycle 7 cancelling-dipole countermodel
 │   ├── m4-global-rigidity-collapse.md# Cycle 8 Walls A & B collapse onto Wall C
 │   ├── m4-adelic-wall-c.md           # Cycle 9 Wall-C theorems & adelic non-separation
+│   ├── m4-2026-playbook-audit.md     # Tier-1 audit of 2026 axioms, growing S(N), & translations
 │   ├── m4-non-shadow-obstructions.md # Cycles 3–4 altered seeds, rho_BBP, Cantor-proximity
 │   ├── m4-shared-residuals.md        # Cycles 1–2 17-adic coherence & shadow records
 │   └── agy-reports/m4-continuation-review.md # Independent adversarial review dispositions
