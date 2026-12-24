@@ -29,8 +29,8 @@ Wikipedia article on general sequences: [Disjunctive sequence](https://en.wikipe
 > never assumed as axioms.
 
 **Paper manuscript:** For a self-contained synthesis of all kernel-checked Lean
-4 theorems and the Cycles 1–9 structural obstruction map, see the
-**[Standalone Paper Draft (PDF, 13 pp.)](docs/standalone-paper-draft.pdf)**
+4 theorems and the Cycles 1–9 + Wave-3 structural obstruction map, see the
+**[Standalone Paper Draft (PDF, 21 pp.)](docs/standalone-paper-draft.pdf)**
 ([Markdown + LaTeX source](docs/standalone-paper-draft.md)) — *Multi-Prime
 Smooth BBP Normality and the Structural Obstruction Map for Bailey–Crandall
 Rational Orbits: A Lean 4 Formalization and Rigidity Analysis*.
@@ -185,8 +185,8 @@ pi-disjunctivity/
 │       ├── GrowingSmoothBBPNormal.lean       # Adaptive infinite-prime growing-S(N) BBP
 │       └── ExplicitGrowingSmoothBBP.lean     # Explicit computable log2^3 infinite-prime BBP
 ├── docs/                             # Research records, paper draft, plans, & adversarial reviews
-│   ├── standalone-paper-draft.pdf    # Rendered publication-ready manuscript (PDF, 13 pp.)
-│   ├── standalone-paper-draft.md     # Paper draft Markdown + LaTeX source (~9,700 words)
+│   ├── standalone-paper-draft.pdf    # Rendered publication-ready manuscript (PDF, 21 pp.)
+│   ├── standalone-paper-draft.md     # Paper draft Markdown + LaTeX source (18 modules, 20,444 LOC)
 │   ├── m4-handoff.md                 # Authoritative current status & Cycles 1–9 / Wave-2 summary
 │   ├── research-log.md               # Chronological dated log of all cycles & formalizations
 │   ├── m4-multiprime-bbp-dynamics.md # Cycle 5 Theorems A & B + 5-regime cliff
@@ -314,8 +314,8 @@ axiom lists, dependency inspection, validation results, and remaining limitation
 
 - [Standalone paper draft (PDF)](docs/standalone-paper-draft.pdf) and
   [Markdown + LaTeX source](docs/standalone-paper-draft.md): publication-ready
-  13-page manuscript synthesizing all 15 Wave-2 Lean 4 modules (14,641 LOC) and
-  the Cycles 1–9 obstruction/rigidity-collapse map.
+  21-page manuscript synthesizing all 18 standalone Lean 4 modules (20,444 LOC)
+  and the Cycles 1–9 + Wave-3 obstruction/rigidity-collapse map.
 - [M4 handoff](docs/m4-handoff.md) and [research log](docs/research-log.md):
   authoritative current status and chronological cycle/formalization records.
 - [Document responsibilities](docs/proof-workflow.md#records-and-project-memory):
