@@ -52,8 +52,8 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   $|\mathrm{ker}_2(b)| \ge 254$ on $\pi$'s $0$-indexed fractional binary bits:
   $\ge 254$ LSB-first states, $\ge 8$ MSB-first states).
 - **Completed Priority 3 — Rational-orbit non-autonomous rigidity (Cycle 7):**
-  [m4-rational-orbit-rigidity.md](m4-rational-orbit-rigidity.md)
-  (Track 3A: knockout positive odd-denominator cancelling-dipole countermodel
+  [m4-rational-orbit-rigidity.md](m4-rational-orbit-rigidity.md) (`c7c40f8`;
+  Track 3A: knockout positive odd-denominator cancelling-dipole countermodel
   **Theorem 1.1** achieving $y_0 = 0$, strictly positive $K$-monotonicity for
   arbitrary $K \ge 1$, exact BBP decay $\frac{15}{64 n^2} + O(n^{-3})$, odd
   polynomial denominators $\operatorname{den}(c_n) = O(n^{2K+8})$ and
@@ -62,18 +62,27 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   optional $v_2(c_n - f_n) \to \infty$, and permanent avoidance
   $y_{n+1} \in [\frac{112}{585}, \frac{4}{15})$; Track 3B: literature closure
   of 1995–2026 non-autonomous/quenched rigidity and Wave-2 roadmap).
-- **Wave-2 Prioritized Research Frontier (Cycles 8+):**
-  See [m4-rational-orbit-rigidity.md §3.2](m4-rational-orbit-rigidity.md#32-wave-2-prioritized-research-directions-cycles-8):
-  (1) **Wave-2 Priority 1 (Cycle 8 — active next):** Walls A & B left standing
-  by Cycle 7 — $K = \infty$ complete monotonicity (Hausdorff moment $\mu \ge 0$)
-  and global $\mathbb{Z}_2$-continuity/analyticity *jointly with* polynomial odd
-  denominators $\operatorname{den}(c_n) = O(n^D)$;
-  (2) **Wave-2 Priority 2 (Cycle 9):** global adelic / height-product-formula
-  and all-primes coherence on actual rational forcing $c_n = A(n)$ (Wall C);
-  (3) **Wave-2 Priority 3 (Priority 4 carryover):** standalone Lean 4 + Mathlib
-  formalization of Cycle 5 Theorems A & B (multi-prime Stoneham & $S$-smooth
-  BBP $b$-normality) and/or Cycle 3/4/5/7 exact BBP countermodels & Fermat
-  collapse (strictly separated from `V`).
+- **Completed Wave-2 Priority 1 — Collapse of Walls A & B onto Wall C (Cycle 8):**
+  [m4-global-rigidity-collapse.md](m4-global-rigidity-collapse.md)
+  (Track 8A / Wall B: sharp phase transition — broken for all finite
+  $C^r(\mathbb{Z}_2)$ down to $O(n^4)$ odd $3$-power denominators & super-poly
+  $C^\infty(\mathbb{Z}_2)$ by exact $2$-adic isometries with $B(-1)=0$ and
+  $\mu(\theta)=2$, collapsed onto Wall C at $C^{12 D + 3}(\mathbb{Z}_2)$ /
+  $C^\infty(\mathbb{Z}_2)$ via piecewise rationality and at Tate-analytic
+  $R=1, h=o(n)$ via global rationality; Track 8B / Wall A: $100\%$ collapse of
+  $K=\infty$ complete monotonicity onto Wall C under all polynomial and
+  subexponential denominators via Chebyshev–Hausdorff width, 10-line Leibniz
+  collapse, and Siegel + Blaschke + HIT for $\rho \le e^{0.005}$ [opt.
+  $1.0201$], sharp at exponential odd denominators $O(n^4 \cdot 16^n)$).
+- **Wave-2 Active Frontier (Cycles 9+):**
+  See [m4-global-rigidity-collapse.md §3](m4-global-rigidity-collapse.md#3-synthesis--next-active-direction-wave-2-priority-2-cycle-9):
+  (1) **Wave-2 Priority 2 (Cycle 9 — active next):** Global Adelic /
+  Height-Product-Formula & All-Primes Coherence probes directly on **Wall C**
+  (actual rational forcing $c_n = A(n)$);
+  (2) **Wave-2 Priority 3 (stop/pivot target after Cycle 9 if no Hypothesis-A
+  bypass emerges):** standalone Lean 4 + Mathlib formalization of Cycle 5
+  Theorems A & B, Cycle 7 Theorem 1.1, and Cycle 8 Theorems 1.1 / 2.1 / 2.2
+  (strictly separated from `V`, which remains open at 0%).
 
 ## Process trial configured — 2026-11-29
 

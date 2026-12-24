@@ -9748,3 +9748,51 @@ were repaired before focused recheck:
   envelope $U_K(m)$, Variant A doc/checker alignment, and `git diff --stat 13742de`
   (4 doc files, zero Lean changes) with 0 defects remaining; ready for
   validation and commit.
+
+
+## M4-P1 Cycle 8 review — 2026-12-23
+
+Independent read-only adversarial subagent (`M4-P1 Cycle 8 Adversarial Reviewer`,
+fresh context reading both full adversarial guides,
+`docs/m4-global-rigidity-collapse.md`, `docs/research-log.md`,
+`docs/m4-handoff.md`, `docs/m4-two-adic-models.md`,
+`docs/m4-rational-orbit-rigidity.md`, and all four files in
+`/tmp/pi-m4-p1-cycle8-20261223/`, independently verifying all 4 SHA-256 hashes,
+`git diff --stat c7c40f8`, and live bibliographic records) audited Cycle 8
+(doc-only, zero Lean changes).
+
+Verdict: **substantively sound — every principal theorem of Track 8A (Theorems
+1.1–1.4, Cor. 1.2) and Track 8B (Theorems 2.1–2.4) holds as advertised and
+legitimately closes Walls A & B onto Wall C, with 4 localized doc-only defects
+(D1–D4), 4 nonblocking improvements (I1–I4), and 2 open side questions
+(Q1–Q2).** All 4 defects and I1–I3 were repaired cleanly without altering the
+frozen verification packet:
+
+- **D1 (repaired):** Corrected Cilleruelo (2011) citation from *Adv. Math.* 226
+  to ***Compos. Math.* 147(4) (2011), 1129–1150**.
+- **D2 (repaired):** Updated Theorem 2.4 Subcase-1a exit bound from `<= 106` to
+  `<= 111 steps` matching the stated `> 1.01` growth factor ($1.01^{111} > 3$).
+- **D3 (repaired):** Separated the $k = 1$ step ($\zeta_1 = p_1 \le 0.73$,
+  $T_1'(u) < \frac{1}{63}$) from $k \ge 2$ ($\zeta_k \le 0.5329$,
+  $T_k'(u) < \frac{1}{86}$) in Theorem 2.4, yielding
+  $|\ln(M_m'(v)/M_m'(w))| \le \frac{2}{47}(1 + \frac{1}{63}\cdot\frac{86}{85}) < 0.0433 < 0.044$.
+- **D4 (repaired):** Clarified Theorem 1.2(B)'s comparison remark to note
+  $D \ge r + 2$ matches Theorem 1.1's $O(n^{r+K+3})$ within $+1$ at $K = 0$
+  (and up to $n^{o(1)}$ if $v_n$ is tightened to $r\lfloor\log_2(n+2)\rfloor + \omega(1)$).
+- **I1–I3 (implemented); I4 (noted in doc):** Updated Theorem 2.4 to two-sided
+  snapping clearance ($< 0.30$ in 1a, $< 1.60$ in 1b) and exact $11.25\%$ vs.
+  $>12.9\%$ avoided-band measure (I1); added non-decreasing $\psi \uparrow \infty$
+  in Cor. 1.2 (I2); added $r=0$ case in Theorem 1.2(B), explicit definition of
+  $\mathcal{M}(C,D,c_0)$ in Theorem 2.1, and $Q \not\equiv 0$ + nonvanishing
+  on $\mathbb{Z}_{\ge 1}$ precision in Theorem 2.2 and `research-log.md` (I3);
+  noted Check 4's witness scaling $Q_m = \lfloor 300/W_{\mathrm{mom}}\rfloor + 1$
+  in Theorem 2.4 while leaving the verified frozen packet untouched (I4).
+- **Q1–Q2 (retained as nonblocking side questions):** Exact Wall-A rationality
+  threshold $\rho_* \in [1.0201, 2]$ (Q1) and sharp Wall-B linear slope between
+  $r = D - 2$ and $r = 12D + 3$ (Q2); neither affects the closure of Walls A & B.
+- **Focused recheck (complete — PASS, 0 defects):** `M4-P1 Cycle 8 Adversarial
+  Reviewer` verified all four doc-only repairs (D1–D4), all four improvements
+  (I1–I4, plus the optional $s D - \alpha$ $s=0$ polish applied on line 153),
+  all 4 unchanged SHA-256 digests in `/tmp/pi-m4-p1-cycle8-20261223/`, and
+  `git diff --stat c7c40f8` (4 doc files, zero Lean changes) with 0 defects
+  remaining; ready for validation and commit.
