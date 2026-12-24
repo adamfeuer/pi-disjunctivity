@@ -121,7 +121,7 @@ and visitation as listed above, outside this completed process milestone.
 After local completion, the user requested deletion of the unused, untracked
 `uv` package scaffold; `src/` was removed. The user then requested publication.
 Commits through `4e5bc2f8171ee961ee38a39e611abeed4fb19298` were pushed in
-[PR #5](https://github.com/adamfeuer/pi-disjunctivity/pull/5), covering B2
+the original PR #5 ([merge commit](https://github.com/adamfeuer/pi-disjunctivity/commit/b166703786600953b292b19b96ddf08e989d21b5)), covering B2
 prompt preparation, the retrospective, and process improvements. B2 itself was
 not implemented. At that head, both push/PR build and process jobs passed;
 the docs jobs were skipped.

@@ -1230,7 +1230,8 @@ checks. No push, PR, permission change, Lean change, or B2 execution occurred.
 ## 2026-11-25 — Documentation alignment and publication follow-up
 
 After the process milestone, the user authorized deleting the unused untracked
-`src/` scaffold and opening [PR #5](https://github.com/adamfeuer/pi-disjunctivity/pull/5).
+`src/` scaffold and opening the original PR #5
+([merge commit](https://github.com/adamfeuer/pi-disjunctivity/commit/b166703786600953b292b19b96ddf08e989d21b5)).
 The PR includes B2 prompt preparation, the retrospective, and its process
 improvements; it does not implement B2. Build and process CI passed at `4e5bc2f`.
 

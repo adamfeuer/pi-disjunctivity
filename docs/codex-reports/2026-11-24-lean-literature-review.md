@@ -51,10 +51,12 @@ Primary sources: DeepMind's
 [pi statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/NormalityOfPi.lean), and
 [Bugeaud statements](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Books/BugeaudDistributionModuloOne/NormalAndRich.lean);
 the [linked rwst proof](https://github.com/rwst/formal-conjectures/blob/a522a5352dd28df0b5ef08c213c368b5f6a5df6e/FormalConjectures/Books/BugeaudDistributionModuloOne/NormalAndRich.lean);
-the decimal repository's
-[definitions](https://github.com/adamfeuer/pi-disjunctivity/blob/b536f31e47cc391a16c747d37f22293a04590ce3/PiDisjunctivity/Definitions.lean),
-[conjectures](https://github.com/adamfeuer/pi-disjunctivity/blob/b536f31e47cc391a16c747d37f22293a04590ce3/PiDisjunctivity/Conjectures.lean), and
-[equivalence proofs](https://github.com/adamfeuer/pi-disjunctivity/blob/b536f31e47cc391a16c747d37f22293a04590ce3/PiDisjunctivity/Equivalences.lean).
+the decimal development, originally cited at `b536f31`. That revision is no
+longer available at its original URL. This repository's initial commit also
+contains the decimal
+[definitions](https://github.com/adamfeuer/pi-disjunctivity/blob/b35247feff14be447dd4ec2d4e7aafe0baacd6ae/PiDisjunctivity/Definitions.lean),
+[conjectures](https://github.com/adamfeuer/pi-disjunctivity/blob/b35247feff14be447dd4ec2d4e7aafe0baacd6ae/PiDisjunctivity/Conjectures.lean), and
+[equivalence proofs](https://github.com/adamfeuer/pi-disjunctivity/blob/b35247feff14be447dd4ec2d4e7aafe0baacd6ae/PiDisjunctivity/Equivalences.lean).
 
 The [companion report](2026-11-24-deepmind-comparison.md) compares the closest
 match at theorem and definition level. The decimal repository uses the same
