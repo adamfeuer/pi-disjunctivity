@@ -152,23 +152,74 @@ theorem coprime_mul_pow_of_smooth (b : ℕ) (S : Finset ℕ)
 
 /-! ### Degree-`d` incomplete geometric exponential-sum bound -/
 
-/-- **Multi-prime incomplete geometric exponential-sum bound**:
-For every base `b ≥ 2`, finite set `S` of primes coprime to `b`, degree `d ≥ 2`, and `ε > 0`,
-there exists a constant `C > 0` (depending only on `b`, `S`, `d`, `ε`) such that for every
-`S`-smooth modulus `M ≥ 1`, every `a` coprime to `M`, and every length `L ≥ 1`,
-`‖∑_{n < L} e(a * b ^ n / M)‖ ≤`
-`C * L ^ (1 + ε) * (M ^ (-1/(d+1)) + M ^ (1/(d+1)) / L + M / L ^ d) ^ (1 / 2 ^ (d - 1))`. -/
-theorem incomplete_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+/-- Explicit constant `C(b, S, d, ε)` in `incomplete_geom_expSum_bound_explicit`. -/
+@[expose] noncomputable def incompleteGeomBoundConst (b : ℕ) (S : Finset ℕ) (d : ℕ) (ε : ℝ) : ℝ :=
+  let t₀ : ℕ := basePeriod b S
+  let D_fac : ℕ := leadingDenLowerFactor b S d
+  let C_W : ℝ := weylConst d ε
+  let θ : ℝ := (1 : ℝ) / (2 : ℝ) ^ (d - 1)
+  let K_D : ℝ := max (D_fac : ℝ) ((2 * (t₀ : ℝ)) ^ d)
+  max ((2 * (t₀ : ℝ)) ^ θ) (C_W * K_D ^ θ)
+
+/-- The explicit constant `incompleteGeomBoundConst b S d ε` is strictly positive. -/
+theorem incompleteGeomBoundConst_pos (b : ℕ) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (d : ℕ) (ε : ℝ) :
+    0 < incompleteGeomBoundConst b S d ε := by
+  unfold incompleteGeomBoundConst
+  have ht0_pos : (0 : ℝ) < (basePeriod b S : ℝ) := Nat.cast_pos.mpr (basePeriod_pos b S hS)
+  exact lt_of_lt_of_le (Real.rpow_pos_of_pos (by linarith) _) (le_max_left _ _)
+
+/-- Explicit upper bound on `incompleteGeomBoundConst b S d ε` for `d ≥ 2` and `ε > 0`. -/
+theorem incompleteGeomBoundConst_le (b : ℕ) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (d : ℕ) (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) :
+    incompleteGeomBoundConst b S d ε ≤
+      weylConst d ε *
+        max (leadingDenLowerFactor b S d : ℝ) ((2 * (basePeriod b S : ℝ)) ^ d) := by
+  unfold incompleteGeomBoundConst
+  dsimp only
+  set t₀ : ℕ := basePeriod b S
+  set D_fac : ℕ := leadingDenLowerFactor b S d
+  set C_W : ℝ := weylConst d ε
+  set θ : ℝ := (1 : ℝ) / (2 : ℝ) ^ (d - 1)
+  set K_D : ℝ := max (D_fac : ℝ) ((2 * (t₀ : ℝ)) ^ d)
+  have ht0_ge1 : (1 : ℝ) ≤ (t₀ : ℝ) := by exact_mod_cast basePeriod_pos b S hS
+  have h2t0_ge1 : (1 : ℝ) ≤ 2 * (t₀ : ℝ) := by linarith
+  have h2t0_le_KD : 2 * (t₀ : ℝ) ≤ K_D := by
+    have hpow : 2 * (t₀ : ℝ) ≤ (2 * (t₀ : ℝ)) ^ d := by
+      conv_lhs => rw [← pow_one (2 * (t₀ : ℝ))]
+      exact pow_le_pow_right₀ h2t0_ge1 (by omega)
+    exact hpow.trans (le_max_right _ _)
+  have hKD_ge1 : 1 ≤ K_D := h2t0_ge1.trans h2t0_le_KD
+  have hCW_ge1 : 1 ≤ C_W := one_le_weylConst d hd hε
+  have hθ_le1 : θ ≤ 1 := by
+    dsimp only [θ]
+    have h2pow : (1 : ℝ) ≤ (2 : ℝ) ^ (d - 1) := one_le_pow₀ (by norm_num)
+    exact div_le_one_of_le₀ h2pow (by positivity)
+  apply max_le
+  · have h1 : (2 * (t₀ : ℝ)) ^ θ ≤ 2 * (t₀ : ℝ) := by
+      conv_rhs => rw [← Real.rpow_one (2 * (t₀ : ℝ))]
+      exact Real.rpow_le_rpow_of_exponent_le h2t0_ge1 hθ_le1
+    have h2 : 2 * (t₀ : ℝ) ≤ C_W * K_D := by nlinarith
+    exact h1.trans h2
+  · have h1 : K_D ^ θ ≤ K_D := by
+      conv_rhs => rw [← Real.rpow_one K_D]
+      exact Real.rpow_le_rpow_of_exponent_le hKD_ge1 hθ_le1
+    exact mul_le_mul_of_nonneg_left h1 (by linarith)
+
+/-- **Explicit multi-prime incomplete geometric exponential-sum bound**:
+same bound as `incomplete_geom_expSum_bound`, with explicit constant
+`incompleteGeomBoundConst b S d ε`. -/
+theorem incomplete_geom_expSum_bound_explicit (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
     (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (hε : 0 < ε) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
-      ∀ (a : ℤ), Nat.Coprime a.natAbs M →
-      ∀ (L : ℕ), 1 ≤ L →
-        ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
-          C * (L : ℝ) ^ (1 + ε) *
-            ((M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) +
-              (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) +
-              (M : ℝ) / (L : ℝ) ^ d) ^ ((1 : ℝ) / (2 : ℝ) ^ (d - 1)) := by
+    ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
+    ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+    ∀ (L : ℕ), 1 ≤ L →
+      ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+        incompleteGeomBoundConst b S d ε * (L : ℝ) ^ (1 + ε) *
+          ((M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) +
+            (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) +
+            (M : ℝ) / (L : ℝ) ^ d) ^ ((1 : ℝ) / (2 : ℝ) ^ (d - 1)) := by
+  intro M hM hM_smooth a ha L hL
   let t₀ : ℕ := basePeriod b S
   have ht0_pos : 0 < t₀ := basePeriod_pos b S hS
   have ht0R_pos : (0 : ℝ) < (t₀ : ℝ) := Nat.cast_pos.mpr ht0_pos
@@ -178,14 +229,19 @@ theorem incomplete_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
   let D_fac : ℕ := leadingDenLowerFactor b S d
   have hD_fac_pos : 0 < D_fac := leadingDenLowerFactor_pos b S (fun p hp => (hS p hp).1) d
   have hD_facR_pos : (0 : ℝ) < (D_fac : ℝ) := Nat.cast_pos.mpr hD_fac_pos
-  obtain ⟨C_W, hC_W_pos, hWeyl⟩ := weyl_inequality_exact_rat d hd ε hε
+  let C_W : ℝ := weylConst d ε
+  have hC_W_pos : 0 < C_W := weylConst_pos d hd hε
+  have hWeyl := weyl_inequality_exact_rat_explicit d hd ε hε
   let θ : ℝ := (1 : ℝ) / (2 : ℝ) ^ (d - 1)
   have hθ_pos : 0 < θ := by positivity
   let K_D : ℝ := max (D_fac : ℝ) ((2 * (t₀ : ℝ)) ^ d)
   have hK_D_pos : 0 < K_D := lt_of_lt_of_le hD_facR_pos (le_max_left _ _)
   let C : ℝ := max ((2 * (t₀ : ℝ)) ^ θ) (C_W * K_D ^ θ)
-  have hC_pos : 0 < C := lt_of_lt_of_le (Real.rpow_pos_of_pos (by linarith) θ) (le_max_left _ _)
-  refine ⟨C, hC_pos, fun M hM hM_smooth a ha L hL => ?_⟩
+  change ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+    C * (L : ℝ) ^ (1 + ε) *
+      ((M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) +
+        (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) +
+        (M : ℝ) / (L : ℝ) ^ d) ^ ((1 : ℝ) / (2 : ℝ) ^ (d - 1))
   let P : ℕ := simultaneousStep b S d M
   have hP_pos : 0 < P := simultaneousStep_pos b S (fun p hp => (hS p hp).1) d M
   have hPR_pos : (0 : ℝ) < (P : ℝ) := Nat.cast_pos.mpr hP_pos
@@ -406,82 +462,224 @@ theorem incomplete_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
             (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hLpos.le _))
             (Real.rpow_nonneg hB_pos.le _)
 
-/-! ### Power-saving corollary for all `L ≥ M ^ δ` -/
-
-private lemma incomplete_geom_expSum_power_saving_le_mod (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
-    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (δ : ℝ) (hδ : 0 < δ) :
-    ∃ σ : ℝ, 0 < σ ∧ ∃ C : ℝ, 0 < C ∧
+/-- **Multi-prime incomplete geometric exponential-sum bound**:
+For every base `b ≥ 2`, finite set `S` of primes coprime to `b`, degree `d ≥ 2`, and `ε > 0`,
+there exists a constant `C > 0` (depending only on `b`, `S`, `d`, `ε`) such that for every
+`S`-smooth modulus `M ≥ 1`, every `a` coprime to `M`, and every length `L ≥ 1`,
+`‖∑_{n < L} e(a * b ^ n / M)‖ ≤`
+`C * L ^ (1 + ε) * (M ^ (-1/(d+1)) + M ^ (1/(d+1)) / L + M / L ^ d) ^ (1 / 2 ^ (d - 1))`. -/
+theorem incomplete_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧
       ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
       ∀ (a : ℤ), Nat.Coprime a.natAbs M →
-      ∀ (L : ℕ), (M : ℝ) ^ δ ≤ (L : ℝ) → L ≤ M →
+      ∀ (L : ℕ), 1 ≤ L →
         ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
-          C * (L : ℝ) * (M : ℝ) ^ (-σ) := by
-  let d : ℕ := max 2 (Nat.floor (1 / δ) + 1)
+          C * (L : ℝ) ^ (1 + ε) *
+            ((M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) +
+              (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) +
+              (M : ℝ) / (L : ℝ) ^ d) ^ ((1 : ℝ) / (2 : ℝ) ^ (d - 1)) :=
+  ⟨incompleteGeomBoundConst b S d ε, incompleteGeomBoundConst_pos b S hS d ε,
+    incomplete_geom_expSum_bound_explicit b hb S hS d hd ε hε⟩
+
+/-! ### Power-saving corollary for all `L ≥ M ^ δ` -/
+
+/-- Explicit degree `d = max 2 (⌊1 / min δ 1⌋ + 1)` used in the power-saving bound. -/
+@[expose] noncomputable def incompleteGeomDegree (δ : ℝ) : ℕ :=
+  max 2 (Nat.floor (1 / min δ 1) + 1)
+
+/-- The chosen degree satisfies `2 ≤ incompleteGeomDegree δ`. -/
+theorem two_le_incompleteGeomDegree (δ : ℝ) : 2 ≤ incompleteGeomDegree δ :=
+  le_max_left _ _
+
+/-- Explicit pre-clamp Weyl saving exponent `σ₁(δ)` for `L ≤ M`. -/
+@[expose] noncomputable def incompleteGeomRawExp (δ : ℝ) : ℝ :=
+  let δ' : ℝ := min δ 1
+  let d : ℕ := incompleteGeomDegree δ
+  let η : ℝ := min ((1 : ℝ) / ((d : ℝ) + 1))
+    (min (δ' - (1 : ℝ) / ((d : ℝ) + 1)) ((d : ℝ) * δ' - 1))
+  let θ : ℝ := (1 : ℝ) / (2 : ℝ) ^ (d - 1)
+  η * θ / 2
+
+/-- Explicit power-saving exponent `σ(δ) = min (incompleteGeomRawExp δ) (1 / 8)` valid for all
+lengths `L ≥ M ^ δ` (including `L > M`). -/
+@[expose] noncomputable def incompleteGeomExp (δ : ℝ) : ℝ :=
+  min (incompleteGeomRawExp δ) ((1 : ℝ) / 8)
+
+/-- Explicit power-saving constant `C(b, S, δ) = C_blk + C_rem` valid for all lengths
+`L ≥ M ^ δ` (including the `L > M` remainder block). -/
+@[expose] noncomputable def incompleteGeomConst (b : ℕ) (S : Finset ℕ) (δ : ℝ) : ℝ :=
+  let d : ℕ := incompleteGeomDegree δ
+  let σ₁ : ℝ := incompleteGeomRawExp δ
+  let θ : ℝ := (1 : ℝ) / (2 : ℝ) ^ (d - 1)
+  incompleteGeomBoundConst b S d σ₁ * (3 : ℝ) ^ θ +
+    incompleteGeomBoundConst b S 2 ((1 : ℝ) / 24) * (3 : ℝ) ^ ((1 : ℝ) / 2)
+
+/-- For every `δ > 0`, `0 < incompleteGeomRawExp δ`. -/
+theorem incompleteGeomRawExp_pos {δ : ℝ} (hδ : 0 < δ) : 0 < incompleteGeomRawExp δ := by
+  unfold incompleteGeomRawExp incompleteGeomDegree
+  dsimp only
+  set δ' : ℝ := min δ 1
+  have hδ' : 0 < δ' := lt_min hδ zero_lt_one
+  set d : ℕ := max 2 (Nat.floor (1 / δ') + 1)
   have hd : 2 ≤ d := le_max_left _ _
-  have hd_gt : 1 / δ < (d : ℝ) := by
-    have h1 : 1 / δ < (Nat.floor (1 / δ) : ℝ) + 1 := Nat.lt_floor_add_one (1 / δ)
-    have h2 : ((Nat.floor (1 / δ) + 1 : ℕ) : ℝ) ≤ (d : ℝ) := by
-      exact_mod_cast le_max_right 2 (Nat.floor (1 / δ) + 1)
+  have hd_gt : 1 / δ' < (d : ℝ) := by
+    have h1 : 1 / δ' < (Nat.floor (1 / δ') : ℝ) + 1 := Nat.lt_floor_add_one (1 / δ')
+    have h2 : ((Nat.floor (1 / δ') + 1 : ℕ) : ℝ) ≤ (d : ℝ) := by
+      exact_mod_cast le_max_right 2 (Nat.floor (1 / δ') + 1)
     push_cast at h2
     linarith
-  have hdδ_gt1 : 1 < (d : ℝ) * δ := by
-    rwa [div_lt_iff₀ hδ] at hd_gt
+  have hdδ_gt1 : 1 < (d : ℝ) * δ' := by rwa [div_lt_iff₀ hδ'] at hd_gt
   have hd_pos : (0 : ℝ) < (d : ℝ) := by positivity
-  have hd1_pos : (0 : ℝ) < (d : ℝ) + 1 := by positivity
-  have hinv_lt_δ : (1 : ℝ) / ((d : ℝ) + 1) < δ := by
+  have hinv_lt_δ' : (1 : ℝ) / ((d : ℝ) + 1) < δ' := by
     have h1 : (1 : ℝ) / ((d : ℝ) + 1) < (1 : ℝ) / (d : ℝ) :=
       one_div_lt_one_div_of_lt hd_pos (by linarith)
-    have h2 : (1 : ℝ) / (d : ℝ) < δ := by
+    have h2 : (1 : ℝ) / (d : ℝ) < δ' := by
+      rw [div_lt_iff₀ hd_pos]
+      linarith
+    exact h1.trans h2
+  have hη : 0 < min ((1 : ℝ) / ((d : ℝ) + 1))
+      (min (δ' - (1 : ℝ) / ((d : ℝ) + 1)) ((d : ℝ) * δ' - 1)) :=
+    lt_min (by positivity) (lt_min (by linarith) (by linarith))
+  positivity
+
+/-- For every `δ > 0`, `0 < incompleteGeomExp δ`. -/
+theorem incompleteGeomExp_pos {δ : ℝ} (hδ : 0 < δ) : 0 < incompleteGeomExp δ :=
+  lt_min (incompleteGeomRawExp_pos hδ) (by norm_num)
+
+/-- The power-saving exponent satisfies `incompleteGeomExp δ ≤ 1 / 8`. -/
+theorem incompleteGeomExp_le_eighth (δ : ℝ) : incompleteGeomExp δ ≤ (1 : ℝ) / 8 :=
+  min_le_right _ _
+
+/-- The explicit constant `incompleteGeomConst b S δ` is strictly positive. -/
+theorem incompleteGeomConst_pos (b : ℕ) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (δ : ℝ) :
+    0 < incompleteGeomConst b S δ := by
+  unfold incompleteGeomConst
+  have h1 := incompleteGeomBoundConst_pos b S hS (incompleteGeomDegree δ) (incompleteGeomRawExp δ)
+  have h2 := incompleteGeomBoundConst_pos b S hS 2 ((1 : ℝ) / 24)
+  positivity
+
+/-- Explicit upper bound on `incompleteGeomConst b S δ` in terms of `b`, `S`, `δ`, and
+`d = incompleteGeomDegree δ`. -/
+theorem incompleteGeomConst_le (b : ℕ) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) {δ : ℝ} (hδ : 0 < δ) :
+    let d : ℕ := incompleteGeomDegree δ
+    let σ₁ : ℝ := incompleteGeomRawExp δ
+    incompleteGeomConst b S δ ≤
+      3 * (weylConst d σ₁ *
+          max (leadingDenLowerFactor b S d : ℝ) ((2 * (basePeriod b S : ℝ)) ^ d) +
+        weylConst 2 ((1 : ℝ) / 24) *
+          max (leadingDenLowerFactor b S 2 : ℝ) ((2 * (basePeriod b S : ℝ)) ^ 2)) := by
+  intro d σ₁
+  unfold incompleteGeomConst
+  dsimp only
+  have hd : 2 ≤ d := two_le_incompleteGeomDegree δ
+  have hσ₁ : 0 < σ₁ := incompleteGeomRawExp_pos hδ
+  have h1 := incompleteGeomBoundConst_le b S hS d hd hσ₁
+  have h2 := incompleteGeomBoundConst_le b S hS 2 le_rfl (by norm_num : (0 : ℝ) < (1 : ℝ) / 24)
+  have hθ_le1 : (1 : ℝ) / (2 : ℝ) ^ (d - 1) ≤ 1 := by
+    have h2pow : (1 : ℝ) ≤ (2 : ℝ) ^ (d - 1) := one_le_pow₀ (by norm_num)
+    exact div_le_one_of_le₀ h2pow (by positivity)
+  have h3θ : (3 : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ (d - 1)) ≤ 3 := by
+    conv_rhs => rw [← Real.rpow_one (3 : ℝ)]
+    exact Real.rpow_le_rpow_of_exponent_le (by norm_num) hθ_le1
+  have h3half : (3 : ℝ) ^ ((1 : ℝ) / 2) ≤ 3 := by
+    conv_rhs => rw [← Real.rpow_one (3 : ℝ)]
+    exact Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+  have hb1 : incompleteGeomBoundConst b S d σ₁ * (3 : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ (d - 1)) ≤
+      3 * (weylConst d σ₁ *
+        max (leadingDenLowerFactor b S d : ℝ) ((2 * (basePeriod b S : ℝ)) ^ d)) := by
+    have hmul := mul_le_mul h1 h3θ (by positivity)
+      (mul_nonneg (weylConst_pos d hd hσ₁).le
+        (le_trans (Nat.cast_nonneg _) (le_max_left _ _)))
+    linarith
+  have hb2 : incompleteGeomBoundConst b S 2 ((1 : ℝ) / 24) * (3 : ℝ) ^ ((1 : ℝ) / 2) ≤
+      3 * (weylConst 2 ((1 : ℝ) / 24) *
+        max (leadingDenLowerFactor b S 2 : ℝ) ((2 * (basePeriod b S : ℝ)) ^ 2)) := by
+    have hmul := mul_le_mul h2 h3half (by positivity)
+      (mul_nonneg (weylConst_pos 2 le_rfl (by norm_num)).le
+        (le_trans (Nat.cast_nonneg _) (le_max_left _ _)))
+    linarith
+  linarith
+
+private lemma incomplete_geom_expSum_power_saving_le_mod_explicit (b : ℕ) (hb : 2 ≤ b)
+    (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (δ : ℝ) (hδ : 0 < δ) :
+    let d : ℕ := incompleteGeomDegree δ
+    let σ₁ : ℝ := incompleteGeomRawExp δ
+    let θ : ℝ := (1 : ℝ) / (2 : ℝ) ^ (d - 1)
+    ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
+    ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+    ∀ (L : ℕ), (M : ℝ) ^ (min δ 1) ≤ (L : ℝ) → L ≤ M →
+      ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+        (incompleteGeomBoundConst b S d σ₁ * (3 : ℝ) ^ θ) * (L : ℝ) * (M : ℝ) ^ (-σ₁) := by
+  intro d σ₁ θ M hM hM_smooth a ha L hLlo hLhi
+  let δ' : ℝ := min δ 1
+  have hδ' : 0 < δ' := lt_min hδ zero_lt_one
+  have hd : 2 ≤ d := two_le_incompleteGeomDegree δ
+  have hd_gt : 1 / δ' < (d : ℝ) := by
+    have h1 : 1 / δ' < (Nat.floor (1 / δ') : ℝ) + 1 := Nat.lt_floor_add_one (1 / δ')
+    have h2 : ((Nat.floor (1 / δ') + 1 : ℕ) : ℝ) ≤ (d : ℝ) := by
+      exact_mod_cast le_max_right 2 (Nat.floor (1 / δ') + 1)
+    push_cast at h2
+    linarith
+  have hdδ_gt1 : 1 < (d : ℝ) * δ' := by
+    rwa [div_lt_iff₀ hδ'] at hd_gt
+  have hd_pos : (0 : ℝ) < (d : ℝ) := by positivity
+  have hinv_lt_δ' : (1 : ℝ) / ((d : ℝ) + 1) < δ' := by
+    have h1 : (1 : ℝ) / ((d : ℝ) + 1) < (1 : ℝ) / (d : ℝ) :=
+      one_div_lt_one_div_of_lt hd_pos (by linarith)
+    have h2 : (1 : ℝ) / (d : ℝ) < δ' := by
       rw [div_lt_iff₀ hd_pos]
       linarith
     exact h1.trans h2
   let η : ℝ := min ((1 : ℝ) / ((d : ℝ) + 1))
-    (min (δ - (1 : ℝ) / ((d : ℝ) + 1)) ((d : ℝ) * δ - 1))
+    (min (δ' - (1 : ℝ) / ((d : ℝ) + 1)) ((d : ℝ) * δ' - 1))
   have hη_pos : 0 < η := by
     simp only [η]
     exact lt_min (by positivity) (lt_min (by linarith) (by linarith))
-  let θ : ℝ := (1 : ℝ) / (2 : ℝ) ^ (d - 1)
   have hθ_pos : 0 < θ := by positivity
-  let σ : ℝ := η * θ / 2
-  have hσ_pos : 0 < σ := by positivity
-  obtain ⟨C₁, hC₁_pos, hB₁⟩ := incomplete_geom_expSum_bound b hb S hS d hd σ hσ_pos
-  refine ⟨σ, hσ_pos, C₁ * (3 : ℝ) ^ θ, by positivity, fun M hM hM_smooth a ha L hLlo hLhi => ?_⟩
+  have hσ₁_pos : 0 < σ₁ := incompleteGeomRawExp_pos hδ
+  have hσ₁_eq : σ₁ = η * θ / 2 := rfl
+  set C₁ : ℝ := incompleteGeomBoundConst b S d σ₁
+  have hC₁_pos : 0 < C₁ := incompleteGeomBoundConst_pos b S hS d σ₁
   have hMge1 : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
   have hMpos : (0 : ℝ) < (M : ℝ) := by linarith
-  have hLge1_R : (1 : ℝ) ≤ (L : ℝ) := (Real.one_le_rpow hMge1 hδ.le).trans hLlo
+  have hLge1_R : (1 : ℝ) ≤ (L : ℝ) := (Real.one_le_rpow hMge1 hδ'.le).trans hLlo
   have hLge1 : 1 ≤ L := by exact_mod_cast hLge1_R
   have hLpos : (0 : ℝ) < (L : ℝ) := by linarith
   have hLleM_R : (L : ℝ) ≤ (M : ℝ) := by exact_mod_cast hLhi
-  have hbound := hB₁ M hM hM_smooth a ha L hLge1
+  have hbound :=
+    incomplete_geom_expSum_bound_explicit b hb S hS d hd σ₁ hσ₁_pos M hM hM_smooth a ha L hLge1
   set B : ℝ :=
     (M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) +
       (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) +
       (M : ℝ) / (L : ℝ) ^ d
   have hB_pos : 0 < B := by positivity
   have hη1 : η ≤ (1 : ℝ) / ((d : ℝ) + 1) := min_le_left _ _
-  have hη2 : η ≤ δ - (1 : ℝ) / ((d : ℝ) + 1) := (min_le_right _ _).trans (min_le_left _ _)
-  have hη3 : η ≤ (d : ℝ) * δ - 1 := (min_le_right _ _).trans (min_le_right _ _)
+  have hη2 : η ≤ δ' - (1 : ℝ) / ((d : ℝ) + 1) := (min_le_right _ _).trans (min_le_left _ _)
+  have hη3 : η ≤ (d : ℝ) * δ' - 1 := (min_le_right _ _).trans (min_le_right _ _)
   have ht1 : (M : ℝ) ^ (-(1 : ℝ) / ((d : ℝ) + 1)) ≤ (M : ℝ) ^ (-η) :=
     Real.rpow_le_rpow_of_exponent_le hMge1 (by rw [neg_div]; linarith)
   have ht2 : (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ) ≤ (M : ℝ) ^ (-η) := by
     calc
       (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (L : ℝ)
-        ≤ (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (M : ℝ) ^ δ :=
+        ≤ (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (M : ℝ) ^ δ' :=
           div_le_div_of_nonneg_left (by positivity) (by positivity) hLlo
-      _ = (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1) - δ) := (Real.rpow_sub hMpos _ _).symm
+      _ = (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1) - δ') := (Real.rpow_sub hMpos _ _).symm
       _ ≤ (M : ℝ) ^ (-η) := Real.rpow_le_rpow_of_exponent_le hMge1 (by linarith)
   have ht3 : (M : ℝ) / (L : ℝ) ^ d ≤ (M : ℝ) ^ (-η) := by
-    have hLdpow : (M : ℝ) ^ ((d : ℝ) * δ) ≤ (L : ℝ) ^ d := by
+    have hLdpow : (M : ℝ) ^ ((d : ℝ) * δ') ≤ (L : ℝ) ^ d := by
       calc
-        (M : ℝ) ^ ((d : ℝ) * δ) = ((M : ℝ) ^ δ) ^ (d : ℝ) := by
+        (M : ℝ) ^ ((d : ℝ) * δ') = ((M : ℝ) ^ δ') ^ (d : ℝ) := by
           rw [← Real.rpow_mul hMpos.le, mul_comm]
-        _ = ((M : ℝ) ^ δ) ^ d := Real.rpow_natCast _ d
+        _ = ((M : ℝ) ^ δ') ^ d := Real.rpow_natCast _ d
         _ ≤ (L : ℝ) ^ d := pow_le_pow_left₀ (by positivity) hLlo d
     calc
       (M : ℝ) / (L : ℝ) ^ d
-        ≤ (M : ℝ) / (M : ℝ) ^ ((d : ℝ) * δ) :=
+        ≤ (M : ℝ) / (M : ℝ) ^ ((d : ℝ) * δ') :=
           div_le_div_of_nonneg_left hMpos.le (by positivity) hLdpow
-      _ = (M : ℝ) ^ (1 - (d : ℝ) * δ) := by
+      _ = (M : ℝ) ^ (1 - (d : ℝ) * δ') := by
           rw [Real.rpow_sub hMpos, Real.rpow_one]
       _ ≤ (M : ℝ) ^ (-η) := Real.rpow_le_rpow_of_exponent_le hMge1 (by linarith)
   have hB_le : B ≤ 3 * (M : ℝ) ^ (-η) := by
@@ -492,33 +690,33 @@ private lemma incomplete_geom_expSum_power_saving_le_mod (b : ℕ) (hb : 2 ≤ b
       B ^ θ ≤ (3 * (M : ℝ) ^ (-η)) ^ θ := Real.rpow_le_rpow hB_pos.le hB_le hθ_pos.le
       _ = (3 : ℝ) ^ θ * ((M : ℝ) ^ (-η)) ^ θ := Real.mul_rpow (by norm_num) (by positivity)
       _ = (3 : ℝ) ^ θ * (M : ℝ) ^ (-η * θ) := by rw [← Real.rpow_mul hMpos.le]
-  have hL_rpow : (L : ℝ) ^ (1 + σ) ≤ (L : ℝ) * (M : ℝ) ^ σ := by
-    rw [Real.rpow_add hLpos 1 σ, Real.rpow_one]
-    exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hLpos.le hLleM_R hσ_pos.le) hLpos.le
+  have hL_rpow : (L : ℝ) ^ (1 + σ₁) ≤ (L : ℝ) * (M : ℝ) ^ σ₁ := by
+    rw [Real.rpow_add hLpos 1 σ₁, Real.rpow_one]
+    exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hLpos.le hLleM_R hσ₁_pos.le) hLpos.le
   calc
     ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖
-      ≤ C₁ * (L : ℝ) ^ (1 + σ) * B ^ θ := hbound
-    _ ≤ C₁ * ((L : ℝ) * (M : ℝ) ^ σ) * ((3 : ℝ) ^ θ * (M : ℝ) ^ (-η * θ)) :=
+      ≤ C₁ * (L : ℝ) ^ (1 + σ₁) * B ^ θ := hbound
+    _ ≤ C₁ * ((L : ℝ) * (M : ℝ) ^ σ₁) * ((3 : ℝ) ^ θ * (M : ℝ) ^ (-η * θ)) :=
         mul_le_mul (mul_le_mul_of_nonneg_left hL_rpow hC₁_pos.le)
           hB_rpow (Real.rpow_nonneg hB_pos.le _) (by positivity)
-    _ = (C₁ * (3 : ℝ) ^ θ) * (L : ℝ) * ((M : ℝ) ^ σ * (M : ℝ) ^ (-η * θ)) := by ring
-    _ = (C₁ * (3 : ℝ) ^ θ) * (L : ℝ) * (M : ℝ) ^ (-σ) := by
+    _ = (C₁ * (3 : ℝ) ^ θ) * (L : ℝ) * ((M : ℝ) ^ σ₁ * (M : ℝ) ^ (-η * θ)) := by ring
+    _ = (C₁ * (3 : ℝ) ^ θ) * (L : ℝ) * (M : ℝ) ^ (-σ₁) := by
         rw [← Real.rpow_add hMpos]
         congr 2
-        simp only [σ]
+        rw [hσ₁_eq]
         ring
 
-private lemma remainder_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+private lemma remainder_geom_expSum_bound_explicit (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
     (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
-      ∀ (a : ℤ), Nat.Coprime a.natAbs M →
-      ∀ (R : ℕ), R ≤ M →
-        ‖∑ n ∈ Finset.range R, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
-          C * (M : ℝ) * (M : ℝ) ^ (-(1 : ℝ) / 8) := by
-  obtain ⟨C₂, hC₂_pos, hB₂⟩ :=
-    incomplete_geom_expSum_bound b hb S hS 2 (le_refl 2) ((1 : ℝ) / 24) (by norm_num)
-  refine ⟨C₂ * (3 : ℝ) ^ ((1 : ℝ) / 2), by positivity, fun M hM hM_smooth a ha R hRM => ?_⟩
+    ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
+    ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+    ∀ (R : ℕ), R ≤ M →
+      ‖∑ n ∈ Finset.range R, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+        (incompleteGeomBoundConst b S 2 ((1 : ℝ) / 24) * (3 : ℝ) ^ ((1 : ℝ) / 2)) *
+          (M : ℝ) * (M : ℝ) ^ (-(1 : ℝ) / 8) := by
+  intro M hM hM_smooth a ha R hRM
+  set C₂ : ℝ := incompleteGeomBoundConst b S 2 ((1 : ℝ) / 24)
+  have hC₂_pos : 0 < C₂ := incompleteGeomBoundConst_pos b S hS 2 ((1 : ℝ) / 24)
   have hMge1 : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
   have hMpos : (0 : ℝ) < (M : ℝ) := by linarith
   rcases Nat.eq_zero_or_pos R with rfl | hRpos_nat
@@ -526,7 +724,9 @@ private lemma remainder_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset �
     positivity
   · have hRpos : (0 : ℝ) < (R : ℝ) := Nat.cast_pos.mpr hRpos_nat
     have hRleM : (R : ℝ) ≤ (M : ℝ) := by exact_mod_cast hRM
-    have hbound := hB₂ M hM hM_smooth a ha R hRpos_nat
+    have hbound :=
+      incomplete_geom_expSum_bound_explicit b hb S hS 2 (le_refl 2) ((1 : ℝ) / 24) (by norm_num)
+        M hM hM_smooth a ha R hRpos_nat
     set B₂ : ℝ :=
       (M : ℝ) ^ (-(1 : ℝ) / ((2 : ℕ) + (1 : ℝ))) +
         (M : ℝ) ^ ((1 : ℝ) / ((2 : ℕ) + (1 : ℝ))) / (R : ℝ) +
@@ -610,27 +810,36 @@ private lemma remainder_geom_expSum_bound (b : ℕ) (hb : 2 ≤ b) (S : Finset �
           rw [hM_comb]
           ring
 
-/-- **Multi-prime incomplete exponential-sum power-saving bound (all lengths `L ≥ M ^ δ`)**:
-For every base `b ≥ 2`, finite set `S` of primes coprime to `b`, and exponent `δ > 0`, there exist
-`σ > 0` and `C > 0` (depending only on `b`, `S`, `δ`) such that for every `S`-smooth `M ≥ 1`,
-every `a` coprime to `M`, and every `L` with `M ^ δ ≤ L` (including `L > M`),
-`‖∑_{n < L} e(a * b ^ n / M)‖ ≤ C * L * M ^ (-σ)`. -/
-theorem incomplete_geom_expSum_power_saving (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+/-- **Explicit multi-prime incomplete exponential-sum power-saving bound
+(all lengths `L ≥ M ^ δ`)**:
+same bound as `incomplete_geom_expSum_power_saving`, with explicit exponent `incompleteGeomExp δ`
+and explicit constant `incompleteGeomConst b S δ` (covering both `L ≤ M` and the `L > M` remainder
+block). -/
+theorem incomplete_geom_expSum_power_saving_explicit (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
     (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (δ : ℝ) (hδ : 0 < δ) :
-    ∃ σ : ℝ, 0 < σ ∧ ∃ C : ℝ, 0 < C ∧
-      ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
-      ∀ (a : ℤ), Nat.Coprime a.natAbs M →
-      ∀ (L : ℕ), (M : ℝ) ^ δ ≤ (L : ℝ) →
-        ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
-          C * (L : ℝ) * (M : ℝ) ^ (-σ) := by
+    ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
+    ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+    ∀ (L : ℕ), (M : ℝ) ^ δ ≤ (L : ℝ) →
+      ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+        incompleteGeomConst b S δ * (L : ℝ) * (M : ℝ) ^ (-incompleteGeomExp δ) := by
+  intro M hM hM_smooth a ha L hL
   let δ' : ℝ := min δ 1
-  have hδ' : 0 < δ' := lt_min hδ zero_lt_one
-  obtain ⟨σ₁, hσ₁_pos, C_blk, hC_blk_pos, hBlk⟩ :=
-    incomplete_geom_expSum_power_saving_le_mod b hb S hS δ' hδ'
-  obtain ⟨C_rem, hC_rem_pos, hRem⟩ := remainder_geom_expSum_bound b hb S hS
-  let σ : ℝ := min σ₁ ((1 : ℝ) / 8)
-  have hσ_pos : 0 < σ := lt_min hσ₁_pos (by norm_num)
-  refine ⟨σ, hσ_pos, C_blk + C_rem, by linarith, fun M hM hM_smooth a ha L hL => ?_⟩
+  let d : ℕ := incompleteGeomDegree δ
+  let σ₁ : ℝ := incompleteGeomRawExp δ
+  let θ : ℝ := (1 : ℝ) / (2 : ℝ) ^ (d - 1)
+  let σ : ℝ := incompleteGeomExp δ
+  let C_blk : ℝ := incompleteGeomBoundConst b S d σ₁ * (3 : ℝ) ^ θ
+  let C_rem : ℝ := incompleteGeomBoundConst b S 2 ((1 : ℝ) / 24) * (3 : ℝ) ^ ((1 : ℝ) / 2)
+  have hC_blk_pos : 0 < C_blk := by
+    have := incompleteGeomBoundConst_pos b S hS d σ₁
+    positivity
+  have hC_rem_pos : 0 < C_rem := by
+    have := incompleteGeomBoundConst_pos b S hS 2 ((1 : ℝ) / 24)
+    positivity
+  have hBlk := incomplete_geom_expSum_power_saving_le_mod_explicit b hb S hS δ hδ
+  have hRem := remainder_geom_expSum_bound_explicit b hb S hS
+  change ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+    (C_blk + C_rem) * (L : ℝ) * (M : ℝ) ^ (-σ)
   have hMge1 : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
   have hMpos : (0 : ℝ) < (M : ℝ) := by linarith
   have hL_δ' : (M : ℝ) ^ δ' ≤ (L : ℝ) :=
@@ -729,6 +938,23 @@ theorem incomplete_geom_expSum_power_saving (b : ℕ) (hb : 2 ≤ b) (S : Finset
       _ ≤ C_blk * (L : ℝ) * (M : ℝ) ^ (-σ) + C_rem * (L : ℝ) * (M : ℝ) ^ (-σ) :=
           add_le_add hfull_sum hrem_block
       _ = (C_blk + C_rem) * (L : ℝ) * (M : ℝ) ^ (-σ) := by ring
+
+/-- **Multi-prime incomplete exponential-sum power-saving bound (all lengths `L ≥ M ^ δ`)**:
+For every base `b ≥ 2`, finite set `S` of primes coprime to `b`, and exponent `δ > 0`, there exist
+`σ > 0` and `C > 0` (depending only on `b`, `S`, `δ`) such that for every `S`-smooth `M ≥ 1`,
+every `a` coprime to `M`, and every `L` with `M ^ δ ≤ L` (including `L > M`),
+`‖∑_{n < L} e(a * b ^ n / M)‖ ≤ C * L * M ^ (-σ)`. -/
+theorem incomplete_geom_expSum_power_saving (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (δ : ℝ) (hδ : 0 < δ) :
+    ∃ σ : ℝ, 0 < σ ∧ ∃ C : ℝ, 0 < C ∧
+      ∀ (M : ℕ), 1 ≤ M → (∀ p, p.Prime → p ∣ M → p ∈ S) →
+      ∀ (a : ℤ), Nat.Coprime a.natAbs M →
+      ∀ (L : ℕ), (M : ℝ) ^ δ ≤ (L : ℝ) →
+        ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ))‖ ≤
+          C * (L : ℝ) * (M : ℝ) ^ (-σ) :=
+  ⟨incompleteGeomExp δ, incompleteGeomExp_pos hδ, incompleteGeomConst b S δ,
+    incompleteGeomConst_pos b S hS δ,
+    incomplete_geom_expSum_power_saving_explicit b hb S hS δ hδ⟩
 
 /-- Shifted-interval version of `incomplete_geom_expSum_power_saving` over `Finset.Ico N₁ N₂`. -/
 theorem incomplete_geom_expSum_power_saving_Ico (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)

@@ -35,8 +35,8 @@ Wikipedia article on general sequences: [Disjunctive sequence](https://en.wikipe
 Smooth BBP Normality and the Structural Obstruction Map for Bailey–Crandall
 Rational Orbits: A Lean 4 Formalization and Rigidity Analysis*.
 
-Across **55 Lean 4 + Mathlib (`v4.37.0-rc1`) library modules (25,119 LOC)**,
-verified with **zero `sorry`**, **zero custom axioms**, and **277 guarded
+Across **56 Lean 4 + Mathlib (`v4.37.0-rc1`) library modules (27,184 LOC)**,
+verified with **zero `sorry`**, **zero custom axioms**, and **286 guarded
 `#print axioms` checks** in [Test.lean](Test.lean) (all strictly
 `[propext, Classical.choice, Quot.sound]`), the repository establishes two
 complementary bodies of work:
@@ -49,8 +49,8 @@ complementary bodies of work:
      denominators, shifted tail asymptotics, dyadic tail shadows, and finite-word
      discrepancy reductions (`BBP/*`, `PrimeGrid17`, `RationalHexOrbit`,
      `RationalLock`).
-2. **Standalone positive theorems & BBP obstruction formalizations (Wave-2 Priority 3 + Wave-3 — 17 modules, 18,379 LOC):**
-   - **Unconditional multi-prime normality, sharp Stoneham dichotomy & infinite-prime growing-$S(N)$ BBP (`PiDisjunctivity/Stoneham/`, 10 modules, 10,574 LOC):**
+2. **Standalone positive theorems & BBP obstruction formalizations (Wave-2 Priority 3 + Wave-3 — 18 modules, 20,444 LOC):**
+   - **Unconditional multi-prime normality, sharp Stoneham dichotomy & infinite-prime growing-$S(N)$ BBP (`PiDisjunctivity/Stoneham/`, 11 modules, 12,639 LOC):**
      Elementary incomplete geometric exponential-sum power saving for all
      $S$-smooth moduli $M$ and lengths $L \ge M^\delta$ (via simultaneous
      Lifting-the-Exponent polynomialization, ultrametric leading-denominator
@@ -58,12 +58,15 @@ complementary bodies of work:
      base-$b$ normality and `IsDisjunctive` for every $S$-smooth BBP constant
      $\theta_{\mathrm{smooth}}(b; S)$, every finite additive/positive-weighted
      sum of Stoneham constants with `PairwiseMultIndep` or dependent prime-power
-     bases $c_r = p_r^{a_r}$, and an **infinite-prime** growing-smoothness BBP
-     constant $\theta_{\mathrm{grow}}(b; y)$ (`GrowingSmoothBBPNormal.lean`) in
-     every base $b \ge 2$ where every coprime prime participates infinitely
-     often—together with the explicit $b = 2, g = 247 = 13 \cdot 19$ positive
-     4-term non-normal counterexample (`WeightedStonehamDichotomy.lean`)
-     proving `PairwiseMultIndep` is sharp for composite bases.
+     bases $c_r = p_r^{a_r}$, and **infinite-prime** growing-smoothness BBP
+     constants $\theta_{\mathrm{grow}}(b; y)$—both adaptive
+     (`GrowingSmoothBBPNormal.lean`) and with the **explicit computable**
+     threshold $y(m) = \max(\mathrm{minFac}(b+1), \lfloor \log_2\log_2\log_2 m \rfloor)$
+     (`ExplicitGrowingSmoothBBP.lean`)—in every base $b \ge 2$ where every
+     coprime prime participates infinitely often, together with the explicit
+     $b = 2, g = 247 = 13 \cdot 19$ positive 4-term non-normal counterexample
+     (`WeightedStonehamDichotomy.lean`) proving `PairwiseMultIndep` is sharp
+     for composite bases.
    - **Hausdorff moment rigidity (Cycle 8 Theorems 2.1 & 2.2 — `PiDisjunctivity/Moments/`, 2 modules, 928 LOC):**
      Chebyshev–Hausdorff width bound $U_m - L_m \le 4^{1-m} c_0$ with finite-prefix
      finiteness for $\rho < 2$, and the 10-line elementary Leibniz collapse from
@@ -141,7 +144,9 @@ sharp, cleanly isolated open benchmarks (see also
    dependent sums are unconditionally normal. Alongside this, **infinite-prime
    growing-$S(N)$ smooth BBP** is kernel-checked in
    [GrowingSmoothBBPNormal.lean](PiDisjunctivity/Stoneham/GrowingSmoothBBPNormal.lean)
-   (`exists_growSmoothBBP_isNormalInBase`).
+   (adaptive) and
+   [ExplicitGrowingSmoothBBP.lean](PiDisjunctivity/Stoneham/ExplicitGrowingSmoothBBP.lean)
+   (explicit computable $y(m) = \max(\mathrm{minFac}(b+1), \lfloor \log_2\log_2\log_2 m \rfloor)$).
 4. **Period-specific structure of $\pi$ outside rational orbits:**
    Identify a genuinely new property of $\pi$ as a Kontsevich–Zagier period
    (beyond irrationality measure $\mu(\pi)$, transcendence, or the BBP
@@ -152,9 +157,9 @@ sharp, cleanly isolated open benchmarks (see also
 
 ```text
 pi-disjunctivity/
-├── PiDisjunctivity.lean              # Root export wiring all 55 library modules
-├── Test.lean                         # Executable audit: 277 #print axioms guards + concrete examples
-├── PiDisjunctivity/                  # 55 Lean 4 + Mathlib modules (25,119 LOC, 0 sorry)
+├── PiDisjunctivity.lean              # Root export wiring all 56 library modules
+├── Test.lean                         # Executable audit: 286 #print axioms guards + concrete examples
+├── PiDisjunctivity/                  # 56 Lean 4 + Mathlib modules (27,184 LOC, 0 sorry)
 │   ├── Definitions.lean              # baseDigit, IsDisjunctive
 │   ├── Conjectures.lean              # Isolated open conjectures (never imported by proofs)
 │   ├── BlockValue.lean, Digits.lean, Disjunctivity.lean, Cylinders.lean
@@ -172,12 +177,13 @@ pi-disjunctivity/
 │   ├── Moments/                      # Phase A Wall-A rigidity (928 LOC):
 │   │   ├── HausdorffChebyshev.lean           # Cycle 8 Thm 2.1 (378 LOC)
 │   │   └── HausdorffLeibnizCollapse.lean     # Cycle 8 Thm 2.2 (550 LOC)
-│   └── Stoneham/                     # Phase B + I1 + Wave-3 normality (10 modules, 10,574 LOC):
+│   └── Stoneham/                     # Phase B + I1 + Wave-3 normality (11 modules, 12,639 LOC):
 │       ├── Normality.lean, DivisorBound.lean, WeylDifferencing.lean
-│       ├── SimultaneousLTE.lean, MultiPrimeExpSum.lean  # Cycle 5 Thm A
+│       ├── SimultaneousLTE.lean, MultiPrimeExpSum.lean  # Cycle 5 Thm A + explicit constants
 │       ├── PlateauHelpers.lean, SmoothBBPNormal.lean, MultiStonehamNormal.lean # Cycle 5 Thm B
 │       ├── WeightedStonehamDichotomy.lean    # Sharp g=247 counterexample + weighted prime-power
-│       └── GrowingSmoothBBPNormal.lean       # Infinite-prime growing-S(N) normal/disjunctive BBP
+│       ├── GrowingSmoothBBPNormal.lean       # Adaptive infinite-prime growing-S(N) BBP
+│       └── ExplicitGrowingSmoothBBP.lean     # Explicit computable log2^3 infinite-prime BBP
 ├── docs/                             # Research records, paper draft, plans, & adversarial reviews
 │   ├── standalone-paper-draft.pdf    # Rendered publication-ready manuscript (PDF, 13 pp.)
 │   ├── standalone-paper-draft.md     # Paper draft Markdown + LaTeX source (~9,700 words)
@@ -192,6 +198,7 @@ pi-disjunctivity/
 │   ├── m4-sprint-stoneham-ff-mahler.md # Tier-1 sprint: g=247 dichotomy, growing S(N), FF, log 2 Mahler
 │   ├── m4-cross-field-discovery-program.md # Playbook pass 2: 4-Gate Filter & cross-field discovery plan
 │   ├── m4-cross-field-discovery-results.md # Playbook pass 2 results: Murmurations, CS/AddComb, Bridge Taxonomy
+│   ├── m4-toys-a1-b1-b2.md           # Wave-1 Tier-1: e_p=1 two-tier normal BBP & Toys B1/B2
 │   ├── m4-non-shadow-obstructions.md # Cycles 3–4 altered seeds, rho_BBP, Cantor-proximity
 │   ├── m4-shared-residuals.md        # Cycles 1–2 17-adic coherence & shadow records
 │   └── agy-reports/m4-continuation-review.md # Independent adversarial review dispositions

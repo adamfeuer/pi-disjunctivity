@@ -4110,4 +4110,101 @@ info: 'PiDisjunctivity.Stoneham.exists_growSmoothBBP_isNormalInBase' depends on 
 #guard_msgs (whitespace := lax) in
 #print axioms PiDisjunctivity.Stoneham.exists_growSmoothBBP_isNormalInBase
 
+-- Concrete non-vacuous instantiations for Target B Path I (ExplicitGrowingSmoothBBP)
+
+/-- `explicitSmoothBound` computes concrete thresholds cleanly. -/
+example : explicitSmoothBound 2 100 = 3 ∧ explicitSmoothBound 16 100 = 17 := by
+  have h100 : Nat.log 2 100 = 6 := by
+    refine le_antisymm (Nat.lt_succ_iff.mp (Nat.log_lt_of_lt_pow (by omega) (by norm_num)))
+      (Nat.le_log_of_pow_le (by norm_num) (by norm_num))
+  have h6 : Nat.log 2 6 = 2 := by
+    refine le_antisymm (Nat.lt_succ_iff.mp (Nat.log_lt_of_lt_pow (by omega) (by norm_num)))
+      (Nat.le_log_of_pow_le (by norm_num) (by norm_num))
+  have h2 : Nat.log 2 2 = 1 :=
+    le_antisymm (Nat.lt_succ_iff.mp (Nat.log_lt_of_lt_pow (by omega) (by norm_num)))
+      (Nat.le_log_of_pow_le (by norm_num) (by norm_num))
+  have hm3 : Nat.minFac 3 = 3 := (by decide : Nat.Prime 3).minFac_eq
+  have hm17 : Nat.minFac 17 = 17 := (by decide : Nat.Prime 17).minFac_eq
+  simp only [explicitSmoothBound, h100, h6, h2, Nat.reduceAdd, hm3, hm17]
+  norm_num
+
+/-- Explicit computable infinite-prime growing-smoothness BBP constant is normal and disjunctive
+in base 16 and base 2, with every coprime prime (e.g. `17`, `19`) dividing arbitrarily large terms. -/
+example :
+    IsNormalInBase 16 (growSmoothBBP 16 (explicitSmoothBound 16)) ∧
+    IsDisjunctive 16 (growSmoothBBP 16 (explicitSmoothBound 16)) ∧
+    IsNormalInBase 2 (growSmoothBBP 2 (explicitSmoothBound 2)) ∧
+    IsDisjunctive 2 (growSmoothBBP 2 (explicitSmoothBound 2)) ∧
+    ∃ m ≥ 1000, IsGrowSmooth (explicitSmoothBound 16) 16 m ∧ 19 ∣ m :=
+  ⟨isNormalInBase_explicitGrowSmoothBBP 16 (by norm_num),
+   isDisjunctive_explicitGrowSmoothBBP 16 (by norm_num),
+   isNormalInBase_explicitGrowSmoothBBP 2 le_rfl,
+   isDisjunctive_explicitGrowSmoothBBP 2 le_rfl,
+   explicitSmoothBound_infinitely_many_multiples 16 (by norm_num) 19 (by decide) (by decide) 1000⟩
+
+-- Guarded axiom audits for Target B Path I & explicit constant exports (9 declarations)
+
+/--
+info: 'PiDisjunctivity.Stoneham.card_divisors_le_divisorBoundConst_mul_rpow' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.card_divisors_le_divisorBoundConst_mul_rpow
+
+/--
+info: 'PiDisjunctivity.Stoneham.weyl_inequality_exact_rat_explicit' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.weyl_inequality_exact_rat_explicit
+
+/--
+info: 'PiDisjunctivity.Stoneham.incomplete_geom_expSum_power_saving_explicit' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.incomplete_geom_expSum_power_saving_explicit
+
+/--
+info: 'PiDisjunctivity.Stoneham.explicitSmoothBound_monotone' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.explicitSmoothBound_monotone
+
+/--
+info: 'PiDisjunctivity.Stoneham.explicitSmoothBound_tendsto' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.explicitSmoothBound_tendsto
+
+/--
+info: 'PiDisjunctivity.Stoneham.explicitSmoothBound_infinitely_many_multiples' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.explicitSmoothBound_infinitely_many_multiples
+
+/--
+info: 'PiDisjunctivity.Stoneham.tendsto_weyl_explicitGrowSmoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.tendsto_weyl_explicitGrowSmoothBBP
+
+/--
+info: 'PiDisjunctivity.Stoneham.isNormalInBase_explicitGrowSmoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isNormalInBase_explicitGrowSmoothBBP
+
+/--
+info: 'PiDisjunctivity.Stoneham.isDisjunctive_explicitGrowSmoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isDisjunctive_explicitGrowSmoothBBP
+
 end Wave3StonehamAudit

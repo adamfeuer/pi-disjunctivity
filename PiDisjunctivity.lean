@@ -58,6 +58,7 @@ public import PiDisjunctivity.Stoneham.SmoothBBPNormal
 public import PiDisjunctivity.Stoneham.MultiStonehamNormal
 public import PiDisjunctivity.Stoneham.WeightedStonehamDichotomy
 public import PiDisjunctivity.Stoneham.GrowingSmoothBBPNormal
+public import PiDisjunctivity.Stoneham.ExplicitGrowingSmoothBBP
 import PiDisjunctivity.Examples
 
 /-! Hexadecimal disjunctivity: foundations, orbit criteria, BBP analytic lemmas, and examples. -/

@@ -112,22 +112,33 @@ private lemma real_rpow_eq_prod_primeFactors {m : ℕ} (hm : m ≠ 0) (ε : ℝ)
   refine Finset.prod_congr rfl fun p _ => ?_
   rw [← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg p)]
 
-/-- Elementary divisor bound: for every `ε > 0`, there is a constant `C > 0` such that
-`m.divisors.card ≤ C * m ^ ε` for all `m ≥ 1`. -/
-theorem card_divisors_le_const_mul_rpow (ε : ℝ) (hε : 0 < ε) :
-    ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m → ((m.divisors.card : ℝ)) ≤ C * (m : ℝ) ^ ε := by
+/-- Explicit divisor-bound constant `C_ε = (max 1 (1 / (2 ^ ε - 1))) ^ ⌈2 ^ (1 / ε)⌉`. -/
+@[expose] noncomputable def divisorBoundConst (ε : ℝ) : ℝ :=
+  (max 1 (1 / ((2 : ℝ) ^ ε - 1))) ^ Nat.ceil ((2 : ℝ) ^ (1 / ε))
+
+/-- The explicit divisor-bound constant satisfies `1 ≤ divisorBoundConst ε`. -/
+theorem one_le_divisorBoundConst (ε : ℝ) : 1 ≤ divisorBoundConst ε :=
+  one_le_pow₀ (le_max_left _ _)
+
+/-- The explicit divisor-bound constant is strictly positive. -/
+theorem divisorBoundConst_pos (ε : ℝ) : 0 < divisorBoundConst ε :=
+  lt_of_lt_of_le zero_lt_one (one_le_divisorBoundConst ε)
+
+/-- Explicit elementary divisor bound: for every `ε > 0` and `m ≥ 1`,
+`m.divisors.card ≤ divisorBoundConst ε * m ^ ε`. -/
+theorem card_divisors_le_divisorBoundConst_mul_rpow {ε : ℝ} (hε : 0 < ε) {m : ℕ} (hm : 1 ≤ m) :
+    ((m.divisors.card : ℝ)) ≤ divisorBoundConst ε * (m : ℝ) ^ ε := by
   set P₀ : ℕ := Nat.ceil ((2 : ℝ) ^ (1 / ε))
   set K : ℝ := max 1 (1 / ((2 : ℝ) ^ ε - 1))
   have hK1 : (1 : ℝ) ≤ K := le_max_left _ _
   have hKpos : 0 < K := lt_of_lt_of_le zero_lt_one hK1
-  refine ⟨K ^ P₀, pow_pos hKpos P₀, fun m hm => ?_⟩
   have hm0 : m ≠ 0 := by omega
   have hcard : (m.divisors.card : ℝ) =
       ∏ p ∈ m.primeFactors, ((m.factorization p + 1 : ℕ) : ℝ) := by
     rw [Nat.card_divisors hm0]
     push_cast
     rfl
-  rw [hcard, real_rpow_eq_prod_primeFactors hm0 ε]
+  rw [divisorBoundConst, hcard, real_rpow_eq_prod_primeFactors hm0 ε]
   let S_small := m.primeFactors.filter (· < P₀)
   let S_large := m.primeFactors.filter (fun p => ¬ p < P₀)
   have hsplit_lhs :
@@ -171,6 +182,81 @@ theorem card_divisors_le_const_mul_rpow (ε : ℝ) (hε : 0 < ε) :
     (Finset.prod_nonneg fun _ _ => Nat.cast_nonneg _)
     (mul_nonneg (pow_nonneg hKpos.le P₀)
       (Finset.prod_nonneg fun p _ => Real.rpow_nonneg (Nat.cast_nonneg p) _))
+
+/-- Explicit doubly-exponential upper bound on `divisorBoundConst ε` for all `ε > 0`. -/
+theorem divisorBoundConst_le_exp_exp {ε : ℝ} (hε : 0 < ε) :
+    divisorBoundConst ε ≤ Real.exp (Real.exp (2 + 3 / ε)) := by
+  have hlog2_ge : (1 : ℝ) / 2 ≤ Real.log 2 := by
+    have h1 : (1 : ℝ) / 2 ≤ Real.exp (-(1 / 2 : ℝ)) := by
+      have := Real.add_one_le_exp (-(1 / 2 : ℝ))
+      linarith
+    have h2 : Real.exp ((1 : ℝ) / 2) ≤ 2 := by
+      rw [Real.exp_neg] at h1
+      have hpos : 0 < Real.exp ((1 : ℝ) / 2) := Real.exp_pos _
+      have := (le_inv_comm₀ (by norm_num : (0 : ℝ) < 1 / 2) hpos).mp h1
+      linarith
+    have h3 := Real.log_le_log (Real.exp_pos _) h2
+    rwa [Real.log_exp] at h3
+  have hlog2_le : Real.log 2 ≤ 1 := by
+    have h2 : (2 : ℝ) ≤ Real.exp 1 := by
+      have := Real.add_one_le_exp (1 : ℝ)
+      linarith
+    have h3 := Real.log_le_log (by norm_num : (0 : ℝ) < 2) h2
+    rwa [Real.log_exp] at h3
+  have h2eps_sub : ε / 2 ≤ (2 : ℝ) ^ ε - 1 := by
+    have h1 : 1 + ε * Real.log 2 ≤ (2 : ℝ) ^ ε := by
+      rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2), mul_comm (Real.log 2) ε]
+      linarith [Real.add_one_le_exp (ε * Real.log 2)]
+    nlinarith
+  have hinv_le : 1 / ((2 : ℝ) ^ ε - 1) ≤ 2 / ε := by
+    have hden_pos : 0 < (2 : ℝ) ^ ε - 1 := by linarith
+    rw [div_le_div_iff₀ hden_pos hε]
+    linarith
+  set K : ℝ := max 1 (1 / ((2 : ℝ) ^ ε - 1))
+  have hK_le : K ≤ Real.exp (1 + 2 / ε) := by
+    have h1 : K ≤ 1 + 2 / ε := by
+      apply max_le
+      · linarith [div_pos (by norm_num : (0 : ℝ) < 2) hε]
+      · linarith
+    exact h1.trans (by linarith [Real.add_one_le_exp (1 + 2 / ε)])
+  set P₀ : ℕ := Nat.ceil ((2 : ℝ) ^ (1 / ε))
+  have h2inv_le : (2 : ℝ) ^ (1 / ε) ≤ Real.exp (1 / ε) := by
+    rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2)]
+    apply Real.exp_le_exp.mpr
+    have hinv_pos : 0 < 1 / ε := one_div_pos.mpr hε
+    nlinarith
+  have hP0_le : (P₀ : ℝ) ≤ Real.exp (1 + 1 / ε) := by
+    have h1 : (P₀ : ℝ) ≤ (2 : ℝ) ^ (1 / ε) + 1 :=
+      (Nat.ceil_lt_add_one (Real.rpow_nonneg (by norm_num) _)).le
+    have h2 : (1 : ℝ) ≤ Real.exp (1 / ε) := Real.one_le_exp (one_div_nonneg.mpr hε.le)
+    have h3 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
+    calc
+      (P₀ : ℝ) ≤ Real.exp (1 / ε) + 1 := by linarith
+      _ ≤ 2 * Real.exp (1 / ε) := by linarith
+      _ ≤ Real.exp 1 * Real.exp (1 / ε) :=
+          mul_le_mul_of_nonneg_right h3 (Real.exp_pos _).le
+      _ = Real.exp (1 + 1 / ε) := (Real.exp_add 1 (1 / ε)).symm
+  have hKnn : 0 ≤ K := le_trans zero_le_one (le_max_left _ _)
+  calc
+    divisorBoundConst ε = K ^ P₀ := rfl
+    _ ≤ (Real.exp (1 + 2 / ε)) ^ P₀ := pow_le_pow_left₀ hKnn hK_le P₀
+    _ = Real.exp ((P₀ : ℝ) * (1 + 2 / ε)) := (Real.exp_natCast_mul _ _).symm
+    _ ≤ Real.exp (Real.exp (1 + 1 / ε) * Real.exp (1 + 2 / ε)) := by
+        apply Real.exp_le_exp.mpr
+        have h12 : 1 + 2 / ε ≤ Real.exp (1 + 2 / ε) := by
+          linarith [Real.add_one_le_exp (1 + 2 / ε)]
+        exact mul_le_mul hP0_le h12 (by positivity) (Real.exp_pos _).le
+    _ = Real.exp (Real.exp (2 + 3 / ε)) := by
+        rw [← Real.exp_add]
+        congr 2
+        ring
+
+/-- Elementary divisor bound: for every `ε > 0`, there is a constant `C > 0` such that
+`m.divisors.card ≤ C * m ^ ε` for all `m ≥ 1`. -/
+theorem card_divisors_le_const_mul_rpow (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m → ((m.divisors.card : ℝ)) ≤ C * (m : ℝ) ^ ε :=
+  ⟨divisorBoundConst ε, divisorBoundConst_pos ε,
+    fun _ hm => card_divisors_le_divisorBoundConst_mul_rpow hε hm⟩
 
 /-! ### Multiplicative tuple counting -/
 
@@ -265,13 +351,30 @@ theorem prodTupleCount_le_card_divisors_pow (k m : ℕ) (hk : 1 ≤ k) (hm : 1 �
       _ = m.divisors.card ^ (k' + 1) := by
           rw [Finset.sum_const, smul_eq_mul, pow_succ']
 
-/-- Divisor-type upper bound for `prodTupleCount k m`: for any `k ≥ 1` and `ε > 0`, there is a
-constant `C > 0` such that `prodTupleCount k m ≤ C * m ^ ε` for all `m ≥ 1`. -/
-theorem sum_prodTupleCount_bound (k : ℕ) (hk : 1 ≤ k) (ε : ℝ) (hε : 0 < ε) :
-    ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m → (prodTupleCount k m : ℝ) ≤ C * (m : ℝ) ^ ε := by
-  by_cases hk1 : k = 1
-  · subst hk1
-    refine ⟨1, zero_lt_one, fun m hm => ?_⟩
+/-- Explicit multiplicative tuple-count bound constant `C_{k,ε}`. -/
+@[expose] noncomputable def prodTupleBoundConst (k : ℕ) (ε : ℝ) : ℝ :=
+  if k ≤ 1 then 1 else divisorBoundConst (ε / ((k - 1 : ℕ) : ℝ)) ^ (k - 1)
+
+/-- The explicit tuple-count bound constant satisfies `1 ≤ prodTupleBoundConst k ε`. -/
+theorem one_le_prodTupleBoundConst (k : ℕ) (ε : ℝ) : 1 ≤ prodTupleBoundConst k ε := by
+  unfold prodTupleBoundConst
+  split_ifs
+  · exact le_rfl
+  · exact one_le_pow₀ (one_le_divisorBoundConst _)
+
+/-- The explicit tuple-count bound constant is strictly positive. -/
+theorem prodTupleBoundConst_pos (k : ℕ) (ε : ℝ) : 0 < prodTupleBoundConst k ε :=
+  lt_of_lt_of_le zero_lt_one (one_le_prodTupleBoundConst k ε)
+
+/-- Explicit divisor-type upper bound for `prodTupleCount k m`: for `k ≥ 1`, `ε > 0`, and `m ≥ 1`,
+`prodTupleCount k m ≤ prodTupleBoundConst k ε * m ^ ε`. -/
+theorem prodTupleCount_le_prodTupleBoundConst_mul_rpow (k : ℕ) (hk : 1 ≤ k) {ε : ℝ} (hε : 0 < ε)
+    {m : ℕ} (hm : 1 ≤ m) :
+    (prodTupleCount k m : ℝ) ≤ prodTupleBoundConst k ε * (m : ℝ) ^ ε := by
+  by_cases hk1 : k ≤ 1
+  · have hkeq : k = 1 := by omega
+    subst hkeq
+    simp only [prodTupleBoundConst, le_rfl, ↓reduceIte]
     have hle : prodTupleCount 1 m ≤ 1 := by
       simpa only [Nat.sub_self, pow_zero] using prodTupleCount_le_card_divisors_pow 1 m le_rfl hm
     have hm1 : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
@@ -279,22 +382,62 @@ theorem sum_prodTupleCount_bound (k : ℕ) (hk : 1 ≤ k) (ε : ℝ) (hε : 0 < 
     calc
       (prodTupleCount 1 m : ℝ) ≤ 1 := by exact_mod_cast hle
       _ ≤ 1 * (m : ℝ) ^ ε := by linarith
-  · have hk2 : 2 ≤ k := by omega
+  · simp only [prodTupleBoundConst, hk1, ↓reduceIte]
     have hksub_pos : (0 : ℝ) < ((k - 1 : ℕ) : ℝ) := by
       exact_mod_cast (show 0 < k - 1 by omega)
-    obtain ⟨C₀, hC₀pos, hC₀⟩ :=
-      card_divisors_le_const_mul_rpow (ε / ((k - 1 : ℕ) : ℝ)) (div_pos hε hksub_pos)
-    refine ⟨C₀ ^ (k - 1), pow_pos hC₀pos (k - 1), fun m hm => ?_⟩
-    have hbound := hC₀ m hm
+    have hbound :=
+      card_divisors_le_divisorBoundConst_mul_rpow (div_pos hε hksub_pos) hm
     have hcast : (prodTupleCount k m : ℝ) ≤ (m.divisors.card : ℝ) ^ (k - 1) := by
       exact_mod_cast prodTupleCount_le_card_divisors_pow k m hk hm
     have hpow : (m.divisors.card : ℝ) ^ (k - 1) ≤
-        (C₀ * (m : ℝ) ^ (ε / ((k - 1 : ℕ) : ℝ))) ^ (k - 1) :=
+        (divisorBoundConst (ε / ((k - 1 : ℕ) : ℝ)) *
+          (m : ℝ) ^ (ε / ((k - 1 : ℕ) : ℝ))) ^ (k - 1) :=
       pow_le_pow_left₀ (Nat.cast_nonneg _) hbound (k - 1)
     have hsimp :
-        (C₀ * (m : ℝ) ^ (ε / ((k - 1 : ℕ) : ℝ))) ^ (k - 1) = C₀ ^ (k - 1) * (m : ℝ) ^ ε := by
+        (divisorBoundConst (ε / ((k - 1 : ℕ) : ℝ)) *
+            (m : ℝ) ^ (ε / ((k - 1 : ℕ) : ℝ))) ^ (k - 1) =
+          divisorBoundConst (ε / ((k - 1 : ℕ) : ℝ)) ^ (k - 1) * (m : ℝ) ^ ε := by
       rw [mul_pow, ← Real.rpow_natCast ((m : ℝ) ^ _), ← Real.rpow_mul (Nat.cast_nonneg m),
         div_mul_cancel₀ _ hksub_pos.ne']
     exact hcast.trans (hpow.trans_eq hsimp)
+
+/-- Explicit doubly-exponential upper bound on `prodTupleBoundConst k ε` for all `ε > 0`. -/
+theorem prodTupleBoundConst_le_exp_exp (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    prodTupleBoundConst k ε ≤ Real.exp (Real.exp ((k : ℝ) + 2 + 3 * (k : ℝ) / ε)) := by
+  unfold prodTupleBoundConst
+  split_ifs with hk1
+  · exact Real.one_le_exp (Real.exp_pos _).le
+  · have hksub_pos : (0 : ℝ) < ((k - 1 : ℕ) : ℝ) := by
+      exact_mod_cast (show 0 < k - 1 by omega)
+    have hksub_le : ((k - 1 : ℕ) : ℝ) ≤ (k : ℝ) := by exact_mod_cast Nat.sub_le k 1
+    have hdiv_le := divisorBoundConst_le_exp_exp (div_pos hε hksub_pos)
+    have harg_le : 2 + 3 / (ε / ((k - 1 : ℕ) : ℝ)) ≤ 2 + 3 * (k : ℝ) / ε := by
+      have heq : 3 / (ε / ((k - 1 : ℕ) : ℝ)) = 3 * ((k - 1 : ℕ) : ℝ) / ε := by
+        field_simp [hε.ne', hksub_pos.ne']
+      rw [heq]
+      gcongr
+    have hk_exp : ((k - 1 : ℕ) : ℝ) ≤ Real.exp (k : ℝ) :=
+      hksub_le.trans (by linarith [Real.add_one_le_exp (k : ℝ)])
+    calc
+      divisorBoundConst (ε / ((k - 1 : ℕ) : ℝ)) ^ (k - 1)
+        ≤ (Real.exp (Real.exp (2 + 3 / (ε / ((k - 1 : ℕ) : ℝ))))) ^ (k - 1) :=
+          pow_le_pow_left₀ (divisorBoundConst_pos _).le hdiv_le (k - 1)
+      _ = Real.exp (((k - 1 : ℕ) : ℝ) * Real.exp (2 + 3 / (ε / ((k - 1 : ℕ) : ℝ)))) :=
+          (Real.exp_natCast_mul _ _).symm
+      _ ≤ Real.exp (Real.exp (k : ℝ) * Real.exp (2 + 3 * (k : ℝ) / ε)) := by
+          apply Real.exp_le_exp.mpr
+          exact mul_le_mul hk_exp (Real.exp_le_exp.mpr harg_le) (Real.exp_pos _).le
+            (Real.exp_pos _).le
+      _ = Real.exp (Real.exp ((k : ℝ) + 2 + 3 * (k : ℝ) / ε)) := by
+          rw [← Real.exp_add]
+          congr 2
+          ring
+
+/-- Divisor-type upper bound for `prodTupleCount k m`: for any `k ≥ 1` and `ε > 0`, there is a
+constant `C > 0` such that `prodTupleCount k m ≤ C * m ^ ε` for all `m ≥ 1`. -/
+theorem sum_prodTupleCount_bound (k : ℕ) (hk : 1 ≤ k) (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m → (prodTupleCount k m : ℝ) ≤ C * (m : ℝ) ^ ε :=
+  ⟨prodTupleBoundConst k ε, prodTupleBoundConst_pos k ε,
+    fun _ hm => prodTupleCount_le_prodTupleBoundConst_mul_rpow k hk hε hm⟩
 
 end PiDisjunctivity.Stoneham
