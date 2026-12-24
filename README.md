@@ -18,12 +18,61 @@ Wikipedia article on general sequences: [Disjunctive sequence](https://en.wikipe
 
 ## Scope and current status
 
-The formulation and its digit/interval/orbit equivalences are verified. The
-unconditional BBP series, exact recurrence-to-orbit bridge, and B3 coefficient/
-tail bounds and decay are checked. Universal visitation remains unproved;
-the conditional transfer still needs arbitrarily late visits. See
-[the B3 handoff](docs/b3-handoff.md) for acceptance and publication evidence.
-This repository does not establish π disjunctivity.
+> **Open-problem status:** **This repository does not prove hexadecimal
+> disjunctivity of π (`PiHexadecimalDisjunctivity`), base-16 normality of π, or
+> Bailey–Crandall Hypothesis A.** Steps 1–4 of the BBP reduction (definitions,
+> digit/cylinder/orbit equivalences, BBP series, exact recurrence-to-orbit
+> bridge, and tail/denominator asymptotics) are 100% kernel-checked in Lean 4;
+> **Step 5 (universal visitation `V`) remains completely open (`0%`).** Open
+> conjectures are strictly isolated as definitions in
+> [PiDisjunctivity/Conjectures.lean](PiDisjunctivity/Conjectures.lean) and are
+> never assumed as axioms.
+
+**Paper manuscript:** For a self-contained synthesis of all kernel-checked Lean
+4 theorems and the Cycles 1–9 structural obstruction map, see the
+**[Standalone Paper Draft (PDF, 13 pp.)](docs/standalone-paper-draft.pdf)**
+([Markdown + LaTeX source](docs/standalone-paper-draft.md)) — *Multi-Prime
+Smooth BBP Normality and the Structural Obstruction Map for Bailey–Crandall
+Rational Orbits: A Lean 4 Formalization and Rigidity Analysis*.
+
+Across **53 Lean 4 + Mathlib (`v4.37.0-rc1`) library modules (21,381 LOC)**,
+verified with **zero `sorry`**, **zero custom axioms**, and **263 guarded
+`#print axioms` checks** in [Test.lean](Test.lean) (all strictly
+`[propext, Classical.choice, Quot.sound]`), the repository establishes two
+complementary bodies of work:
+
+1. **Core BBP & orbit-reduction infrastructure (38 modules, 6,740 LOC):**
+   - Exact equivalence between `IsDisjunctive 16 Real.pi`, hexadecimal orbit
+     closure, and universal open-interval visitation of the zero-initialized BBP
+     recurrence $y_{n+1} = \{16 y_n + A(n)\}$ (`OrbitEquivalence`, `OrbitCriteria`).
+   - Unconditional BBP series identity, exact rational prefix arithmetic, odd
+     denominators, shifted tail asymptotics, dyadic tail shadows, and finite-word
+     discrepancy reductions (`BBP/*`, `PrimeGrid17`, `RationalHexOrbit`,
+     `RationalLock`).
+2. **Standalone positive theorems & BBP obstruction formalizations (Wave-2 Priority 3 — 15 modules, 14,641 LOC):**
+   - **Unconditional multi-prime normality & disjunctivity (Cycle 5 Theorems A & B — `PiDisjunctivity/Stoneham/`, 8 modules, 6,836 LOC):**
+     Elementary incomplete geometric exponential-sum power saving for all
+     $S$-smooth moduli $M$ and lengths $L \ge M^\delta$ (via simultaneous
+     Lifting-the-Exponent polynomialization, ultrametric leading-denominator
+     bounds, and Vaughan Lemma 2.4 Weyl differencing), proving unconditional
+     base-$b$ normality and `IsDisjunctive` for every $S$-smooth BBP constant
+     $\theta_{\mathrm{smooth}}(b; S)$ and every finite additive sum of Stoneham
+     constants $\sum_{r=1}^s \alpha_{b, c_r}$ with pairwise multiplicatively
+     independent $c_r \ge 2$ coprime to $b$.
+   - **Hausdorff moment rigidity (Cycle 8 Theorems 2.1 & 2.2 — `PiDisjunctivity/Moments/`, 2 modules, 928 LOC):**
+     Chebyshev–Hausdorff width bound $U_m - L_m \le 4^{1-m} c_0$ with finite-prefix
+     finiteness for $\rho < 2$, and the 10-line elementary Leibniz collapse from
+     fixed polynomial denominators $Q(n) c_n \in \mathbb{Z}$ to $c_n \in \mathbb{Q}(n)$.
+   - **Avoiding rational-orbit countermodels & Wall-C arithmetic (Cycles 3, 7, 8, 9 — 5 modules in `PiDisjunctivity/BBP/`, 6,877 LOC):**
+     Uncountable altered-seed Cantor countermodels with exact BBP forcing $A(n)$;
+     arbitrary-$K$-monotone odd-polynomial-denominator ($O(n^{2K+8})/O(n^{2K+6})$)
+     cancelling-dipole countermodels avoiding $>92.4\%$ of $[0, 1)$; global
+     $C^r(\mathbb{Z}_2)$ exact $2$-adic isometries with odd $3$-power polynomial
+     denominators $O(n^{r+K+3})$; unconditional all-$n$ $5$-adic non-cancellation
+     on actual BBP $A(n)$; and avoiding Wall-C rational-forcing models $4 C(n)$
+     (avoiding $>97.5\%$) and $F(n)$ with all-$(h,\ell)$ prime-compression
+     non-vanishing, top-octave primorial divisibility, and the mirror forcing
+     $-A^-(n)$ representing $\pi$ on disjoint $3 \bmod 4$ top-octave primes.
 
 Use the [proof plan](docs/proof-plan.md) for the mathematical roadmap and exact
 milestone contracts, the [blueprint](docs/proof-blueprint.md) for declarations
@@ -32,12 +81,105 @@ and handoffs. The [formulation review](docs/formulation-review.md) and
 [follow-up](docs/review-follow-up.md) record the semantic review of the problem.
 
 Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](docs/session-prompts.md#current-prompt-m4-sol-budget-experiment)
-defines the next research milestone. Invoking it authorizes M4; saving it does
-not begin research. The [M4 handoff](docs/m4-handoff.md) records an incomplete
-bounded research attempt and subsequent persistence correction. B3 is accepted;
+defines the archived M4 research milestone prompt. Invoking it authorizes M4;
+saving it does not begin research. The [M4 handoff](docs/m4-handoff.md) records
+the full Cycles 1–9 status and Wave-2 Priority 3 formalizations. B3 is accepted;
 universal visitation remains open.
 The [tooling handoff](docs/b2-improvements-handoff.md) retains its tool limits.
 Read [AGENTS.md](AGENTS.md) and the [workflow](docs/proof-workflow.md).
+
+## What did not work and where the obstructions are
+
+Across nine bounded research cycles (Cycles 1–9), every accessible analytic,
+$p$-adic, dynamical, Diophantine, Mahler, and adelic route toward `V` either
+failed via an explicit avoiding countermodel or collapsed identically onto
+**Wall C (global rational forcing $c_n \in \mathbb{Q}(n)$ = Bailey–Crandall
+Hypothesis A)**:
+
+| Route Tested | Outcome & Exact Obstruction | Owning Record |
+| --- | --- | --- |
+| **17-adic / single-prime shadows (Cycles 1–2)** | **Suspended.** Growing 17-adic coherence rules out persistent tiny numerators on a positive density of scales, but single-scale large-$B$ countermodels still avoid across all $L$ shifts and exponential full-17 conductors exceed uniform Kerr–Mérai–Shparlinski covering ranges. | [m4-shared-residuals.md](docs/m4-shared-residuals.md) |
+| **Diophantine / Cantor-proximity & $\rho_{\mathrm{BBP}}$ sparse sets (Cycles 3–4)** | **Closed.** $\mu(\pi) \le 7.1032$ is far below the $\tau_{\mathrm{crit}} \approx 42.96$ threshold needed even to thin out single-digit missing-digit Cantor sets; classic $\pi$ BBP is supercritical ($\rho_{\mathrm{BBP}} = 6/\log 16 \approx 2.164 > 1$), saturating $\mathbb{Z}/16^L\mathbb{Z}$ exponentially; altered seeds avoid permanently with exact forcing $A(n)$. | [m4-non-shadow-obstructions.md](docs/m4-non-shadow-obstructions.md) |
+| **Multi-prime BBP / Stoneham interpolation (Cycle 5)** | **Standalone positive theorem; fails transfer to $\pi$.** Fixed-$s$ $S$-smooth BBP and multi-prime Stoneham sums are unconditionally normal (Theorems A & B), but moving to dense-prime $\log 2$ or $\pi$ hits a **triple cliff**: plateaus collapse to $L = O(1)$, $\delta_{\mathrm{eff}} = O(1/N) \to 0$, and squarefree primes $p \in (\sqrt{N}, N]$ ($e_p = 1$) kill $p$-adic LTE. Backward shell isolation fails via 100% anti-phase-locking. | [m4-multiprime-bbp-dynamics.md](docs/m4-multiprime-bbp-dynamics.md) |
+| **$G$-function / period vs. $2$-Mahler separation (Cycle 6)** | **Closed.** Even the weaker claim "$\pi$ is not $16$-automatic" stalls at operator non-commutation ($\theta \circ \sigma_2 = 2\,\sigma_2 \circ \theta$) and $G$-function divergence ($\sigma(H) = e^6 \gg 16$), despite proving a new exact $2$-adic five-logarithm closed form and transcendence for $H(16)$. | [m4-mahler-separation.md](docs/m4-mahler-separation.md) |
+| **Non-autonomous rational-orbit rigidity (Cycle 7)** | **Closed.** Positive odd-polynomial-denominator cancelling dipoles ($O(n^{2K+8})$, $O(n^6)$ buffered) achieve $y_0 = 0$, arbitrary finite $K$-monotonicity, exact BBP decay $\frac{15}{64 n^2}$, transcendental $\mu(\theta) = 2$, and $>92.4\%$ permanent avoidance. | [m4-rational-orbit-rigidity.md](docs/m4-rational-orbit-rigidity.md) |
+| **Wall A ($K = \infty$ complete monotonicity) & Wall B ($2$-adic regularity) (Cycle 8)** | **Collapsed onto Wall C.** Wall B breaks for all finite $C^r(\mathbb{Z}_2)$ (down to $O(n^4)$ odd $3$-power denominators) and super-poly $C^\infty(\mathbb{Z}_2)$, then collapses to piecewise/global rationality past $C^{12D+3}(\mathbb{Z}_2)$ and Tate analyticity. Wall A collapses 100% onto $c_n \in \mathbb{Q}(n)$ for all polynomial and subexponential denominators ($\rho \le 1.0201$), sharp at exponential $O(n^4 \cdot 16^n)$ denominators. | [m4-global-rigidity-collapse.md](docs/m4-global-rigidity-collapse.md) |
+| **Wall C global adelic / height / Sylow probes (Cycle 9)** | **Non-separating.** Avoiding Wall-C rational-forcing models $4 C(n)$ and $F(n)$ strictly *beat* $\pi$'s exponential Weil height ($\log v_{n+1} = 8n + o(n)$ vs. $6n + o(n)$) and match its top-octave Sylow/Rayleigh statistics; the sole surviving invariant separating $A(n)$ from $4 C(n)$ and $F(n)$ is irrationality of $\pi$ itself (Hypothesis A). | [m4-adelic-wall-c.md](docs/m4-adelic-wall-c.md) |
+
+## Promising ideas and frontier benchmarks for forward progress
+
+We have **not** identified an unconditional path to `PiHexadecimalDisjunctivity`
+within existing techniques. Rather than spinning further incremental BBP
+variations, genuine forward progress requires a new theorem on one of four
+sharp, cleanly isolated open benchmarks (see also
+[standalone-paper-draft.md §8](docs/standalone-paper-draft.md#8-open-problems-and-frontier-benchmarks)):
+
+1. **Simplest dense-prime Wall-C benchmark — $\log 2$ in base $2$ ($c_n = 1/(n+1)$):**
+   Before attacking $\pi$, find *any* mechanism that separates non-telescoping
+   dense-prime rational forcing $y_{n+1} = \{2 y_n + 1/(n+1)\}$ from avoiding
+   Wall-C models ($4 C(n)$, $F(n)$) across the Regime-4 squarefree-prime cliff
+   ($p \in (N/2, N]$ with $e_p = 1$, $L = O(1)$).
+2. **Weaker stepping stone — non-automaticity of $\pi$ (or $\log 2$):**
+   Develop a value-level transcendence/functional-equation bridge separating
+   differential/$G$-function/period values from $b$-Mahler values at a fixed
+   algebraic point $z_0 = 1/b$, overcoming the $\theta \circ \sigma_2 = 2\,\sigma_2 \circ \theta$
+   commutation barrier (extending function-level differential hypertranscendence
+   of Adamczewski–Dreyfus–Hardouin 2021 to values).
+3. **Dependent composite-$g$ multi-prime Stoneham sums (near-term reachable target):**
+   Extend our Lean-verified Theorem B(2) to positive integer linear combinations
+   $\sum_{r=1}^s w_r \alpha_{b, c_r}$ without `PairwiseMultIndep`, handling
+   prime-specific alternating cancellations such as $\alpha_{2, 15} + 14\,\alpha_{2, 225}$
+   where one prime cancels while another prime still dominates.
+4. **Period-specific structure of $\pi$ outside rational orbits:**
+   Identify a genuinely new property of $\pi$ as a Kontsevich–Zagier period
+   (beyond irrationality measure $\mu(\pi)$, transcendence, or the BBP
+   recurrence) capable of bounding $\sum_{n < N} e(h \cdot 16^n \pi)$ or
+   excluding $\pi \in 3 + K_{16, w}$.
+
+## What this repository contains (concise map)
+
+```text
+pi-disjunctivity/
+├── PiDisjunctivity.lean              # Root export wiring all 53 library modules
+├── Test.lean                         # Executable audit: 263 #print axioms guards + concrete examples
+├── PiDisjunctivity/                  # 53 Lean 4 + Mathlib modules (21,381 LOC, 0 sorry)
+│   ├── Definitions.lean              # baseDigit, IsDisjunctive
+│   ├── Conjectures.lean              # Isolated open conjectures (never imported by proofs)
+│   ├── BlockValue.lean, Digits.lean, Disjunctivity.lean, Cylinders.lean
+│   ├── OrbitEquivalence.lean, OrbitCriteria.lean, AffineOrbit.lean
+│   ├── PrimeGrid17.lean, ShiftedGrid.lean, RationalHexOrbit.lean
+│   ├── FiniteWordDiscrepancy.lean, RationalGridDiscrepancy.lean, RationalLock.lean
+│   ├── Examples.lean                 # Concrete hexadecimal digit examples
+│   ├── BBP/                          # BBP series, orbit bridge, tail/dyadic shadows, + Phase A/C:
+│   │   ├── Series.lean, Orbit.lean, Tail.lean, TailAsymptotics.lean, ...
+│   │   ├── AlteredSeedCountermodel.lean      # Phase A (Cycle 3 Thm 4.2, 449 LOC)
+│   │   ├── FiveAdicNonCancellation.lean      # Phase A (Cycle 9 Thm 1.1, 676 LOC)
+│   │   ├── WallCAvoidingModels.lean          # Phase C (Cycle 9 Thm 1.2, 1,990 LOC)
+│   │   ├── CancellingDipoleCountermodel.lean # Phase C (Cycle 7 Thm 1.1, 1,879 LOC)
+│   │   └── TwoAdicSmoothCountermodel.lean    # Phase C (Cycle 8 Thm 1.1, 1,883 LOC)
+│   ├── Moments/                      # Phase A Wall-A rigidity (928 LOC):
+│   │   ├── HausdorffChebyshev.lean           # Cycle 8 Thm 2.1 (378 LOC)
+│   │   └── HausdorffLeibnizCollapse.lean     # Cycle 8 Thm 2.2 (550 LOC)
+│   └── Stoneham/                     # Phase B + I1 multi-prime normality (8 modules, 6,836 LOC):
+│       ├── Normality.lean, DivisorBound.lean, WeylDifferencing.lean
+│       ├── SimultaneousLTE.lean, MultiPrimeExpSum.lean  # Cycle 5 Thm A
+│       └── PlateauHelpers.lean, SmoothBBPNormal.lean, MultiStonehamNormal.lean # Cycle 5 Thm B
+├── docs/                             # Research records, paper draft, plans, & adversarial reviews
+│   ├── standalone-paper-draft.pdf    # Rendered publication-ready manuscript (PDF, 13 pp.)
+│   ├── standalone-paper-draft.md     # Paper draft Markdown + LaTeX source (~9,700 words)
+│   ├── m4-handoff.md                 # Authoritative current status & Cycles 1–9 / Wave-2 summary
+│   ├── research-log.md               # Chronological dated log of all cycles & formalizations
+│   ├── m4-multiprime-bbp-dynamics.md # Cycle 5 Theorems A & B + 5-regime cliff
+│   ├── m4-mahler-separation.md       # Cycle 6 H(16) 2-adic transcendence & Mahler barrier
+│   ├── m4-rational-orbit-rigidity.md # Cycle 7 cancelling-dipole countermodel
+│   ├── m4-global-rigidity-collapse.md# Cycle 8 Walls A & B collapse onto Wall C
+│   ├── m4-adelic-wall-c.md           # Cycle 9 Wall-C theorems & adelic non-separation
+│   ├── m4-non-shadow-obstructions.md # Cycles 3–4 altered seeds, rho_BBP, Cantor-proximity
+│   ├── m4-shared-residuals.md        # Cycles 1–2 17-adic coherence & shadow records
+│   └── agy-reports/m4-continuation-review.md # Independent adversarial review dispositions
+├── tools/                            # Documentation link & prompt-marker checker (check_docs.py)
+└── tests/                            # Offline Python unit tests for process/doc tooling (38 tests)
+```
 
 ## Installation
 
@@ -145,6 +287,12 @@ axiom lists, dependency inspection, validation results, and remaining limitation
 
 ## Repository guide
 
+- [Standalone paper draft (PDF)](docs/standalone-paper-draft.pdf) and
+  [Markdown + LaTeX source](docs/standalone-paper-draft.md): publication-ready
+  13-page manuscript synthesizing all 15 Wave-2 Lean 4 modules (14,641 LOC) and
+  the Cycles 1–9 obstruction/rigidity-collapse map.
+- [M4 handoff](docs/m4-handoff.md) and [research log](docs/research-log.md):
+  authoritative current status and chronological cycle/formalization records.
 - [Document responsibilities](docs/proof-workflow.md#records-and-project-memory):
   authoritative records, project memory, and handoff conventions.
 - [Session entry point](docs/proof-attempt-session-prompt.md): current instructions
