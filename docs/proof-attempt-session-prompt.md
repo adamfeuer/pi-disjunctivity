@@ -1,8 +1,10 @@
 # Proof-attempt session prompt entry point
 
-Use only <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](session-prompts.md#current-prompt-m4-sol-budget-experiment).
-Invoking it starts a measured Sol trial on the Step 5/obligation V problem,
-within the allowance limits in the prompt. Saving it does not start research.
+Use only <!-- current-prompt --> [Current prompt: M4 with Carbon and Astra](session-prompts.md#current-prompt-m4-with-carbon-and-astra).
+Gemini Carbon supervises Step 5 under the active user limits. Use
+[ChatGPT Astra](proof-workflow.md#carbon-and-astra-assignments) for selected
+independent assignments and a fresh, uninvolved Astra reviewer at acceptance
+gates. The former Sol prompt is archived. Saving a prompt starts no research.
 M4 remains open; a documented obstruction is not completion.
 Read the [operating summary](meta-proof-plan.md#operating-summary),
 [current route decisions](proof-plan.md#current-m4-priorities) and

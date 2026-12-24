@@ -7,9 +7,13 @@ contracts. The [workflow](proof-workflow.md) owns execution and checks. The
 
 ## Operating summary
 
-Next session: <!-- current-prompt --> [Current prompt](session-prompts.md#current-prompt-m4-sol-budget-experiment).
+Next session: <!-- current-prompt --> [Current prompt](session-prompts.md#current-prompt-m4-with-carbon-and-astra).
 Only an invoked task authorizes work. Preserve its scope, budget, worker limits
 and [stopping conditions](#persistence-and-stopping-conditions).
+
+For the current M4 prompt, **Gemini Carbon supervises**. Use **ChatGPT Astra**
+selectively for [independent discovery and strategy](#cross-model-collaboration).
+Reserve a fresh, uninvolved Astra reviewer for [acceptance](gemini-review.md#current-user-directed-reviewer-replacement).
 
 1. **Restore the decision.** Check the branch, working tree, exact contract,
    declarations, audits, latest [log](research-log.md) and [handoff](m4-handoff.md).
@@ -79,6 +83,42 @@ Reserve room for a different construction or a synthesis of suspended approaches
 when the likely gain justifies it. Compare proposals by what makes the implication
 true. Two presentations relying on the same missing estimate are one mechanism.
 Keep [current route choices](proof-plan.md#current-m4-priorities) in the proof plan.
+
+### Cross-model collaboration
+
+Carbon owns the research question, resource allocation, verification, integration
+and final recommendation within the user's scope. Astra contributes another
+line of reasoning. Different models may still share blind spots. Judge the
+contribution by the evidence it adds to Carbon's provisional decision.
+
+| Trigger | Assignment for Astra | Carbon's next decision |
+| --- | --- | --- |
+| A major connection is missing or the same premise recurs | Work independently from the other end of the proof. Propose intermediate objects, a first gain and a way to test it. | Compare dependencies, then test the most informative difference. |
+| A construction fails on a countermodel | Invent a repair that preserves the useful part and explains what changes on that model. | Reapply the gates to the new claim or suspend it with a reopening condition. |
+| Two paths stop at different gaps | Try joining them, possibly through a third object. Identify the exact connecting lemma and losses. | Test the join before extending either path. |
+| A source or Lean interface blocks progress | Extract the decisive argument or reconstruct a narrowly scoped application from stated inputs. | Check the source or application independently and retain every missing premise. |
+| A consequential argument survives | Challenge it with the full evidence, or reconstruct it independently from permitted inputs. | Resolve objections before investing further. Reserve separate acceptance review. |
+
+Use the [assignment protocol](proof-workflow.md#carbon-and-astra-assignments).
+Rotate who invents and who challenges. Sometimes give Astra the initial
+construction and have Carbon seek counterexamples. For a valuable failed
+candidate, compare independent repairs before sharing proposals. Routine
+edits and repeated confirmations rarely justify another call.
+
+### Resolving disagreements
+
+State the smallest proposition or choice on which the recommendations diverge.
+For a factual disagreement, check the primary statement and its hypotheses.
+For correctness, seek a proof, exact counterexample or kernel check. For
+applicability, test the proposed transfer at the stated scale. For competing
+architectures, compare what each supplies and design a bounded test with
+different predicted outcomes. For priorities, Carbon weighs impact, learning,
+cost and uncertainty. For process disputes, plan a reversible comparison.
+
+Record the evidence, decision, reason and residual uncertainty in the same
+cycle entry. Agreement is no proof. A vote or supervisor preference cannot
+resolve a mathematical objection. Keep unresolved premises visible and block
+acceptance when they affect the claim.
 
 ## 4. Cross-field exploration and mathematical synthesis
 
@@ -291,7 +331,7 @@ what the proof consumes. Return the revised sufficient condition to discovery.
 Typechecking alone cannot establish logical minimality or supply that premise.
 
 Follow the [verification sequence](proof-workflow.md#minimal-working-feedback-loop),
-[trust rules](dependencies-and-trust.md) and [independent Codex review](gemini-review.md#current-user-directed-reviewer-replacement).
+[trust rules](dependencies-and-trust.md) and [independent Astra review](gemini-review.md#current-user-directed-reviewer-replacement).
 Instantiate the claimed interface in boundary checks. Separate exact or certified
 counterexamples from numerical hints. Disclose all evidence limits.
 
@@ -323,6 +363,14 @@ extend the budget to reach a scheduled review.
 
 ### Strategy review
 
+At each scheduled strategy review Carbon first records its provisional ranking.
+Within the authorized budget, ask a fresh Astra context to assess the same
+evidence without that ranking. Request the bottleneck, an overlooked join or
+prematurely suspended path, and up to three ranked investigations with costs,
+uncertainties and reversal conditions. Reconcile the lists using the
+[disagreement procedure](#resolving-disagreements). If consultation is unavailable,
+record the limit and complete the strategy review locally.
+
 1. Reconstruct the shortest credible chain to the exact target. Compare open
    premises with the previous review. Which obstacles recur across routes?
 2. Inspect partial paths for new joins. Which missing capability could a distant
@@ -344,6 +392,28 @@ that list with actual decisions, missed hypotheses, duplicated effort, premature
 closures, review findings and costs. Distinguish observed patterns from risks.
 Choose one evidenced habit to stop or retain the current policy with reasons.
 For a change, name the owner, replacement, review point and rollback condition.
+
+### Evaluating cross-model work
+
+At the ninth cycle and each scheduled process review thereafter, ask Astra to
+audit Carbon's allocations, repeated assumptions, premature closures, neglected
+paths and review burden, including the cost of using Astra. Carbon compares this
+assessment with its own and records a decision. Use the same fallback as for
+strategy review. Combine both questions in one advisory assignment when due
+together. Keep changed-file review separate.
+
+For the first nine research cycles after adoption, compare Carbon's recorded
+next step before an optional consultation with the actual decision afterwards.
+Look for a distinct mechanism, usable join, repaired claim, material defect or
+well-supported change of priority. Track later reuse, duplicated work, failed
+calls and preparation, review and integration effort. Preserve the difference
+between a changed decision and progress on V. Report missing cost data.
+
+Retain a type of optional consultation if a concrete benefit justifies its cost.
+Narrow or drop repetitive calls, or defer judgment with a test if evidence is
+thin. A before/after account cannot establish a causal model advantage. For a
+stronger test use comparable independent tasks under the controls below.
+Never vary mandatory acceptance review as an experiment.
 
 ### Lightweight evaluation
 

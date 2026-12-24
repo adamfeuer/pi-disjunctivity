@@ -1,29 +1,40 @@
-# Gemini Carbon code reviews with `agy`
+# Independent review of proof and strategy changes
 
 ## Current user-directed reviewer replacement
 
-On 2026-11-26 the user explicitly stopped Carbon reviews and requested a Codex
-subagent instead, while continuing M4. This override governs ongoing M4 and
-its persistence correction until the user changes it. Do not launch or resume
-Carbon. References to Carbon in the plan/current prompt now mean the replacement
-reviewer for this work; the Carbon CLI/model/capture recipes below are dormant.
+**M4 uses a fresh ChatGPT Astra reviewer in a separate Codex context.** Google
+Gemini Carbon supervises the current research prompt. The 2026-11-26 stop on
+Carbon acceptance reviews remains in force. Do not invoke `agy` for reviews.
+This document also retains historical Carbon procedures for earlier references.
 
-Use a separate subagent with the exact task-owned diff, baseline/hash, applicable
-guides, relevant context, intended claims and caller receipts. Require the same
-adversarial assessment, separate D/I/Q categories, evidence limits, per-item
-dispositions and focused follow-up for substantive fixes. The reviewer must not
-edit files, mutate Git, run builds/probes, install tools, contact services or
-delegate. It may inspect files and diffs through read-only tool calls, including
-read-only shell commands; the caller runs requested checks. Record the agent
-identity, exact scope, full returned review, actual completion and limitations
-in the existing review evidence. Subagent agreement is not proof or a measured
-review-quality gain. An incomplete review still blocks acceptance; use at most
-one focused recovery for a failed review, with no Carbon fallback.
+For every required [gate](proof-plan.md#independent-changed-file-reviews),
+select a reviewer that did not build, repair, synthesize or advise on the
+work under review. Do not inherit the author's conversation. A prior advisory
+critique, strategy assessment or reconstruction cannot be promoted to a review.
+The same independent reviewer may recheck fixes to its own findings.
 
-This user-directed substitution overrides the Carbon-only requirement below;
-it preserves the subject guides, review standards and trust policy. Historical
-Carbon receipts remain evidence of their actual outcomes, not authorization
-to restart that service.
+**Supervisor.** Verify the reviewer role and capacity, prepare the exact
+task-owned patch, supply the [guides](#select-the-adversarial-review-background)
+and [neutral request](#prepare-a-neutral-self-contained-review-request).
+Provide all relevant failures, assumptions, exclusions and caller checks.
+Withholding hypotheses or objections for exploration never applies here.
+Run any requested verification yourself. Check the complete response and
+[resolve every finding](#response-categories-and-caller-disposition).
+Record actual reviewer model and identity, scope, baseline, diff hash, guide
+revisions, attempts, completion, evidence limits and full response in the
+existing review record. Report unavailable timing or telemetry honestly.
+
+**Reviewer.** Inspect files and diffs read-only, including read-only shell
+commands. Do not edit files, mutate Git, build, run probes, install tools,
+contact services or delegate. Ask the supervisor for any needed checks.
+Report the verdict, defects, improvements, questions and limits separately.
+
+**Unavailable or incomplete review.** Follow [bounded recovery](#progress-timeouts-and-bounded-retries).
+If still incomplete, block acceptance and publication of affected work.
+Preserve the pending packet and continue useful independent work within scope.
+No Carbon fallback. Review supplements mathematical statement and kernel checks.
+
+### Historical Carbon invocation — dormant
 
 Use Gemini Carbon on **High effort** for the milestone and intermediate reviews
 required by [the proof plan](proof-plan.md#changed-file-reviews-with-gemini-carbon),
@@ -36,7 +47,7 @@ authenticate in an interactive `agy` session first.
 
 Supply the appropriate guide **in addition to** `AGENTS.md`, this procedure,
 the exact task-owned diff, and relevant surrounding context. Explicitly ask
-Carbon to read the selected document; a link in an unrelated file is not enough.
+the reviewer to read the selected document; a link in an unrelated file is not enough.
 
 | Review subject | Required background |
 | --- | --- |
@@ -52,14 +63,12 @@ Apply each guide to the supplied scope; background material does not authorize
 reviewing or implementing an unrelated milestone, solving an open conjecture,
 changing dependencies, or expanding tool permissions.
 
-The guides describe possible builds, probes, and experiments. **Carbon remains
-read-only and file-tool-only under this procedure:** it must not run shell/Bash,
-write a temporary example, execute Lean, install tools, or modify files. It may
-inspect supplied outputs and propose the smallest check needed. The caller runs
-authorized checks and returns the exact commands, results, and relevant source
-revision; Carbon distinguishes these receipts from checks it independently
-performed. Untested examples and repairs must remain explicitly untested, with
-no prohibited proof shortcuts. Missing evidence stays a verification limit.
+The guides describe possible builds, probes and experiments. The reviewer
+may inspect supplied outputs and propose the smallest check needed. The caller
+runs authorized checks and returns exact commands, results and source revision.
+The reviewer distinguishes these receipts from independent observations.
+Apply the current read-only role above wherever a guide mentions Carbon.
+Untested repairs stay explicitly untested. Missing evidence stays a limitation.
 
 Record the selected guide paths and revisions or content hashes in the review
 report, and verify they were read or supplied in full. If a required guide is
@@ -72,12 +81,12 @@ the needed context; a saved conversation ID alone does not establish continuity.
 Supply the baseline, exact diff/hash and file list, intended claims/contracts,
 scope exclusions, relevant API/source locations, and prior items needing
 recheck. Present caller checks as evidence with their limits, separately from
-the author's interpretation. Do not ask Carbon merely to confirm that the
+the author's interpretation. Do not ask the reviewer merely to confirm that the
 change is correct or compliant, or treat a previous no-findings verdict as an
 endorsement it must preserve. Passing builds constrain some failure modes;
 they do not settle mathematical meaning, strategy, or engineering value.
 
-Ask Carbon to reconstruct the intended claim, challenge the weakest-supported
+Ask the reviewer to reconstruct the intended claim, challenge the weakest-supported
 implication, and consider what could be simplified, removed, or tested more
 convincingly. For tooling, compare the proposal with the existing workflow and
 the simplest credible alternative, including setup and maintenance cost.
@@ -98,6 +107,9 @@ and concise caller receipts. Keep the full required diff and guides, but link
 to existing evidence instead of repeating file inventories and status history.
 Request a short verdict with material D/I/Q evidence and coverage limits; a
 shorter response must not omit a category or required scope.
+
+### Historical Carbon requests — dormant
+
 Use `--mode plan`, request read-only file tools only,
 and explicitly prohibit file changes and shell/Bash calls: even a read-only
 shell action can be denied by the headless reviewer's internal permissions.
@@ -190,7 +202,7 @@ reviewer advice is not permission to expand the authorized task.
 
 Do not finalize with a confirmed defect or unresolved question that undermines
 the required acceptance claim. Deferral cannot waive a required check, review,
-trust rule, or missing mathematical obligation. Obtain focused Carbon follow-up
+trust rule, or missing mathematical obligation. Obtain focused independent follow-up
 for substantive fixes as required by the proof plan; retain the existing
 bounded recovery rules for failed invocations.
 
@@ -204,6 +216,16 @@ Neither a low finding count nor a second model establishes review effectiveness;
 no detection-rate or productivity claim is warranted without an evaluation.
 
 ## Progress, timeouts, and bounded retries
+
+For M4, agree on a bounded review and request updates at meaningful
+inspection boundaries. On failure inspect returned evidence, diagnose the
+cause and verify the previous attempt ended. Allow at most **one focused
+recovery per failed review** within existing limits. Preserve both attempts
+and original coverage. Missing scope, incomplete capture or an unavailable
+guide blocks acceptance. A focused recheck of substantive fixes after a
+completed review is separate from failure recovery.
+
+### Historical Carbon monitoring — dormant
 
 Ask Carbon for periodic short updates at meaningful inspection boundaries and
 before long analysis: completed work, next step, and any blocker. These are
@@ -248,7 +270,7 @@ focused follow-up review of substantive fixes after a completed review.
 
 ## Persistent approval for unattended review runs
 
-Use the exact literal command prefix, with these arguments in this order:
+**Historical Carbon commands only.** Use the exact literal command prefix, with these arguments in this order:
 
 ```text
 agy --model gemini-4-carbon-high --mode plan
@@ -304,6 +326,12 @@ See the [Antigravity headless documentation](https://antigravity.google/docs/cli
 for output formats and conversation continuation.
 
 ## Evidence utilities and retention
+
+For M4 use the [current review record requirements](#current-user-directed-reviewer-replacement)
+and [scoped diff helper](process-tools.md#prepare-an-explicitly-scoped-review).
+The stream and CLI capture instructions below apply only to historical Carbon runs.
+
+### Historical Carbon captures — dormant
 
 Keep the durable receipt compact: baseline/diff hash and scope, model and
 conversation, per-invocation wall time, capture completeness/inspector result,

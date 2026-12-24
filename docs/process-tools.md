@@ -2,7 +2,7 @@
 
 These tools prepare/check evidence; they do not invoke `agy`, retry reviews,
 change permissions, or assess proof correctness. Follow the mandatory
-[Gemini procedure](gemini-review.md) and [workflow](proof-workflow.md).
+[review procedure](gemini-review.md) and [workflow](proof-workflow.md).
 
 ## Setup and checks
 
@@ -81,6 +81,13 @@ Check the scope and hash again if files change. This is file-level selection:
 split mixed-ownership edits deliberately before preparing; the helper cannot
 infer ownership of hunks. Capture files belong outside the scoped diff.
 
+For M4 supply the prepared patch and inventory to the
+[independent Astra reviewer](gemini-review.md#current-user-directed-reviewer-replacement).
+Record the full response and actual evidence limits. No Carbon commands or
+stream captures are required for Astra.
+
+### Historical Carbon invocation — dormant
+
 Supply that exact diff inline in the literal `agy` command or in a reviewer-readable
 file, together with baseline/hash/scope and the review question. Keep the actual
 invocation outside scripts/wrappers, as prescribed in the Gemini procedure.
@@ -88,6 +95,8 @@ Prefer inline evidence for paths outside reviewer access; never retry a denied
 read through another tool. The helper does not execute a command or grant authorization.
 
 ## Save and inspect review capture
+
+The following CLI capture steps are for historical Carbon reviews only.
 
 Request an adequate execution-tool output budget (the recent local runs used
 50,000 tokens initially and 60,000 per poll). Save the full returned object after

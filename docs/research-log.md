@@ -9497,3 +9497,24 @@ inspection found the reviewed strategy, entry points and archive intact.
 The 14 files outside the log and review report matched the rechecked patch.
 Only review and validation receipts followed that review. No substantive
 follow-up was needed.
+
+## 2026-12-24 — Carbon supervision and Astra collaboration
+
+Starting from `4ab8f52` on `feature/attempt-10`, the user requested
+[selective cross-model collaboration](meta-proof-plan.md#cross-model-collaboration).
+The [current prompt](proof-attempt-session-prompt.md) replaces the Sol prompt.
+Carbon directs the work. Astra can independently seek paths, repair or join
+partial arguments and assess priorities. Acceptance requires a fresh reviewer.
+The [handoff](m4-handoff.md#carbon-and-astra-transition--2026-12-24) retains
+the existing review count. No new budget, research cycle, Lean change or
+mathematical result. V remains open. The next authorized reviews will assess
+actual decisions and costs. See [review evidence](agy-reports/m4-continuation-review.md#carbon-supervision-and-astra-collaboration).
+
+Caller validation passed before and after the review change.
+`uv --no-cache run --locked --offline python tools/check_docs.py` checked
+117 Markdown files. `uv --no-cache run --locked --offline python -m unittest discover -s tests -v`
+passed 38 tests. Both working and staged Git whitespace checks passed.
+Compared all five active links, archived prompt bodies, M4 question and
+contract, trust and persistence against the baseline. The Astra reviewer
+reported no defects and confirmed the refill clarification. Documentation
+only. No local Lean rebuild or live Carbon-to-Astra routing test.

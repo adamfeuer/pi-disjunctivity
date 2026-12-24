@@ -13,6 +13,18 @@ handoff describes its checkout at that time, not a future authorization.
 - Local commit IDs (or a command to identify the handoff's own commit), and
   publication state: local only, pushed, or verified PR URL as applicable.
 
+## Cross-model work when applicable
+
+- Link the [cycle receipt](proof-workflow.md#cycle-procedure-and-compact-receipt).
+  Record actual supervisor, helper and reviewer identities and roles. Identify
+  any exposure to earlier conclusions and who is eligible for independent review.
+- For each pending assignment give its handle, owner, question, bound, status
+  and evidence location. Check live state before resuming or reassigning.
+  Record disagreement, decisive test, integration decision and unresolved risks.
+- Preserve each provider's original baseline, window, verified remaining limits
+  and outstanding commitments. Report unknown usage and integration overhead.
+  State what the extra perspective changed and what remained duplicative.
+
 ## Contracts and indexing
 
 - Exact checked theorem types, hypotheses, dependencies, and root visibility.

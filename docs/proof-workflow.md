@@ -5,7 +5,7 @@ The mathematical roadmap remains [proof-plan.md](proof-plan.md); the
 [blueprint](proof-blueprint.md) indexes its dependencies and the
 [research log](research-log.md) records actual attempts and validation.
 This workflow authorizes no additional research, services, or workers.
-For M4, follow the [independent Codex review procedure](gemini-review.md#current-user-directed-reviewer-replacement).
+For M4, follow the [independent Astra review procedure](gemini-review.md#current-user-directed-reviewer-replacement).
 This review exception grants no broader delegation authority.
 
 Use the [meta-plan](meta-proof-plan.md) to evaluate and revise the mathematical
@@ -102,6 +102,7 @@ Choice — alternatives, expected learning, total cost, uncertainty and bound
 Test — decisive check and possible decisions for pass / fail / inconclusive
 After — evidence and limits, π obligation before and after, other outcomes
 Repair or synthesis — provisional decision before repair, change, test result and remaining gap
+If consulted — Carbon's prior choice, Astra's contribution, disagreement, evidence and cost
 Decision — reason, cost if known, next bounded question or reopening condition
 Review when due — strategy or process decision, changed record, next review
 ```
@@ -170,13 +171,61 @@ truncated, narrow the read; do not repeatedly request the same broad dump.
 Keep one compact acceptance checklist with evidence pointers in the task notes
 or handoff, rather than creating another status document.
 
-When delegation is authorized, assign distinct scratch-file ownership and ask
+When delegated work produces files, assign distinct scratch-file ownership and ask
 each worker to deliver a final immutable path, exact declaration names/types,
 verification command and result, and an explicit completion signal. The parent
 integrates only after that signal and checks the result through the intended
 interface. A worker needing a later revision delivers a new path and receipt;
 it must not rename or edit a delivered file while the parent consumes it.
 The parent owns production edits. This protocol grants no delegation authority.
+
+### Carbon and Astra assignments
+
+For the [current M4 prompt](proof-attempt-session-prompt.md) Carbon supervises
+and owns production changes. Use the available authorized channel for Astra.
+Check actual model, permissions, usage limits and capacity for required review
+before each handoff. Run at most one helper or reviewer at a time under this
+prompt. Reuse the same research cycle number across passes. No nested delegation.
+
+1. **Choose a decision.** Use the [trigger table](meta-proof-plan.md#cross-model-collaboration).
+   Record Carbon's provisional next step and what would change it before
+   consultation. Keep it outside the initial packet for independent work.
+2. **Choose a mode.** Start a fresh context without inherited discussion for
+   independent work. Give access only to the relevant authorized inputs.
+   If prior conclusions are visible, label the pass informed. Never withhold
+   constraints, known failures, countermodels or material evidence to claim
+   independence. Restore the relevant history before substantive investment.
+3. **Send a bounded assignment.** Use the template below for research or
+   advice. A helper returns evidence and stops at its assigned bound. Keep
+   discovery read-only on Lean sources. Any implementation needs explicit
+   scratch ownership and the applicable [handoff gates](m4-cross-field-discovery-program.md#discovery-handoff).
+4. **Integrate.** Inspect the actual result and independently verify decisive
+   claims. Compare mechanisms and test joins. [Resolve disagreements](meta-proof-plan.md#resolving-disagreements)
+   and finish the cycle receipt. Log actual model and role, context limits,
+   timeouts, costs where measurable and what changed. Preserve failed or
+   partial returns as such.
+
+| Mode | Material to supply | Expected return |
+| --- | --- | --- |
+| Independent exploration | Exact problem, established facts, essential failures and constraints. Omit preferred strategy and proposed solution initially. | A candidate path and its first unsupported step |
+| Collaborative synthesis | Both proposals, full relevant history, inputs, outputs and losses | A connecting lemma or demonstrated mismatch |
+| Adversarial examination | Complete argument, relevant sources, assumptions and evidence | Strongest objection, surviving gap and distinguishing test |
+| Independent reconstruction | Exact claim and permitted inputs with the derivation withheld | Independently derived steps or the point reconstruction fails |
+
+```text
+Assignment — role, mode, exact objective, consumer and revision
+Inputs — definitions, established facts, open premises, constraints, countermodels
+Context — relevant files, prior failures, what is initially withheld
+Limits — permitted tools and sources, ownership, budget and bounded endpoint
+Return — objects and functions, implications, first gap, countermodel assessment
+Evidence — verification status, limits, possible repair or refutation, next test
+```
+
+If an optional helper is unavailable, skip the call and use a separate local
+pass within scope. Never label this independent cross-model evidence.
+[Acceptance review](gemini-review.md#current-user-directed-reviewer-replacement)
+requires a separate, uninvolved reviewer and the full review packet. An
+advisory response, including a critique or reconstruction, cannot fill that role.
 
 ## Minimal working feedback loop
 
@@ -349,8 +398,8 @@ The [proof-plan policy](proof-plan.md#changed-file-reviews-with-gemini-carbon)
 defines milestone/intermediate review cadence and post-commit necessity review.
 Follow the mandatory [review procedure](gemini-review.md) for preparation,
 adversarial guides, evidence, result inspection and bounded recovery. Its
-[Codex replacement](gemini-review.md#current-user-directed-reviewer-replacement)
-governs M4. Leave Carbon commands dormant. Ask for defects, nonblocking improvements,
+[Astra review protocol](gemini-review.md#current-user-directed-reviewer-replacement)
+governs M4. Leave Carbon reviewer commands dormant. Ask for defects, nonblocking improvements,
 and open questions, rather than correctness failures alone. Record the
 [disposition of every item](gemini-review.md#response-categories-and-caller-disposition),
 including suggestions outside the findings section; report earlier fixes as

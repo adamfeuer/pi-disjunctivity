@@ -11,7 +11,7 @@ and unproved hypotheses; dated validation and publication evidence live in the
 for how evidence should change this plan and the proving process. Start with
 [current M4 priorities](#current-m4-priorities) before following dated entries.
 
-Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](session-prompts.md#current-prompt-m4-sol-budget-experiment)
+Next session: <!-- current-prompt --> [Current prompt: M4 with Carbon and Astra](session-prompts.md#current-prompt-m4-with-carbon-and-astra)
 defines the full Step 5 research and acceptance scope, authorized when invoked.
 Saving it starts no research. B1–B3 and the [tooling milestone](b2-improvements-handoff.md)
 are complete; [the B3 handoff](b3-handoff.md) records acceptance/publication.
@@ -86,8 +86,8 @@ Make sure each functional block of Lean code is thoroughly tested. Use Lean and 
 At each milestone, review the complete task-owned diff before its initial
 commit under the [review procedure](gemini-review.md), including exact scope,
 read-only inspection, evidence capture and bounded recovery. For M4 use the
-[independent Codex reviewer](gemini-review.md#current-user-directed-reviewer-replacement).
-This overrides historical Carbon instructions throughout the plan. Include
+[independent Astra reviewer](gemini-review.md#current-user-directed-reviewer-replacement).
+Carbon supervises M4. Historical Carbon reviewer instructions remain dormant. Include
 relevant surrounding code and documentation; for documentation-only milestones,
 review changed arguments, plans, and source assessments without inventing proof work.
 Supply the [required adversarial background](gemini-review.md#select-the-adversarial-review-background)
@@ -563,6 +563,16 @@ countermodels and source/recovery gaps. The
 [handoff](m4-handoff.md) owns validation and review evidence.
 
 ### Current M4 priorities
+
+Gemini Carbon owns the route decision. At a missing connection, use the
+[assignment protocol](proof-workflow.md#carbon-and-astra-assignments) when
+another perspective could change the test. For the initialized comparison,
+Carbon can derive what the actual prefix supplies while Astra works backward
+from the permitted-shift hit and margin to a sufficient condition. Compare
+the two statements at the same anchor and scale. Test their proposed join on
+the avoiding comparison before investing in amplification. Reverse roles on
+a later question where useful. A surviving candidate still needs proof and
+a fresh [independent review](#independent-changed-file-reviews).
 
 Use the [operating summary](meta-proof-plan.md#operating-summary) and the invoked
 session's starting question. For the [current prompt](proof-attempt-session-prompt.md),

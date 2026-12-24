@@ -10055,3 +10055,71 @@ no open acceptance questions. Two complete responses, elapsed time unmeasured.
 The caller checked [Alpöge's account](https://alpo.ge/remark.pdf) and
 [Rubinstein's outline](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf)
 for the historical example. No independent reconstruction of that proof.
+
+## Carbon supervision and Astra collaboration
+
+2026-12-24 · Documentation and process change only. The current Codex
+session implements the instructions for later Carbon-supervised research.
+
+**Independent reviewer.** `/root/cross_model_review`, `gpt-6.3-astra`, fresh
+context without author conversation. Baseline
+`4ab8f5215f0607b6a07f3f57cb7fd1c741545647` on `feature/attempt-10`.
+Initial guides at baseline. The initial scoped index patch comprised
+`AGENTS.md`, `GEMINI.md`, `README.md` and the following files under `docs/`.
+
+```text
+agy-reports/m4-continuation-review.md
+gemini-review.md
+handoff-template.md
+m4-handoff.md
+meta-proof-plan.md
+process-tools.md
+proof-attempt-session-prompt.md
+proof-blueprint.md
+proof-plan.md
+proof-workflow.md
+research-log.md
+session-prompts.md
+```
+
+**Initial review completed.** Full response follows.
+
+> **Verdict** — Accept the documentation change. The 15-file patch at `4ab8f521` separates Carbon’s supervision from optional Astra advice and mandatory independent Astra review. An unavailable adviser permits a local assessment. An unavailable reviewer blocks acceptance and publication. The V contract and its open status are unchanged. The proposed first-nine-cycle evaluation can inform whether consultations justify their cost. No effectiveness gain has been demonstrated.
+>
+> **Defects** — None.
+>
+> **Nonblocking improvements**
+>
+> - **I1** — `docs/session-prompts.md:63–74` preserves a “refill condition” whose definition appears only in the archived prompt at lines 103–104. For a self-contained restart, spell out that the tracker must show the applicable user-redeemed or scheduled refill before a first block, and an ongoing block uses its original verified baseline. Keep the new-window authorization requirement. This small current-scope clarification would reduce reliance on archived instructions. The existing closed-block and new-window rules already preclude fresh spending from the historical trial. Suggested wording is untested.
+>
+> **Open questions or missing evidence** — None affecting documentation acceptance.
+>
+> **Coverage and limits** — I read `AGENTS.md`, `docs/gemini-review.md`, both full guides `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` and `docs/code-reviews/lean-adversarial-review-prompt.md`, the inventory and complete patch, and relevant plan, workflow, usage and handoff context. I independently checked the supplied patch SHA-256 `e9fc64954e01f39285553dd7c3b1a79d55886f6de764c57a4acacb45ea9cfdfb`. The caller reported successful documentation checks across 117 tracked Markdown files, 38 passing tests and both Git whitespace checks. I did not rerun them, access meters, exercise model routing, run Lean or conduct research. No Lean changes were present.
+
+**Disposition.** I1 implemented in the active prompt. It now states how to
+check the first refill and resume against the verified baseline. The recheck
+also covers the two guide introductions updated to use the current reviewer
+role. These bring the scope to 17 files. Subsequent evidence and publication
+receipts are caller records.
+
+**Focused recheck completed.** Same reviewer. Updated guides by SHA-256
+under `docs/code-reviews/` were `lean-adversarial-review-prompt.md`
+(`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`)
+and `lean-proof-strategy-and-tooling-review.md`
+(`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+Full response follows.
+
+> **Verdict** — Accept the revised 17-file documentation patch at `4ab8f521`. Both guides now defer to the independent review procedure for read-only permissions. The recorded initial response and disposition match the review.
+>
+> **Defects** — None.
+>
+> **Nonblocking improvements** — I1 resolved in `docs/session-prompts.md:63–71`. The active prompt states the first-block refill condition and preserves the original verified baseline on resumption, with no automatic renewal. No new improvements.
+>
+> **Open questions or missing evidence** — None affecting documentation acceptance.
+>
+> **Coverage and limits** — I compared the complete delta against the initial packet, verified SHA-256 `fec8da935968539a584889c3208511f6c58095044290a25de41736948ae159ab`, and read both revised guides in full under `AGENTS.md` and `docs/gemini-review.md`. The caller reported successful checks of 117 Markdown files, 38 tests, whitespace, prompt archive and links, active question, V statement, trust and persistence. I did not rerun checks, exercise model routing or metering, or verify model identity independently. No Lean changes or research results were under review.
+
+**Cycle summary.** Two complete responses. No defects, one improvement
+implemented and rechecked, no open questions affecting acceptance. Elapsed
+times unmeasured. The model designation records the caller's explicit selection.
+No Carbon invocation or end-to-end cross-provider trial took place.

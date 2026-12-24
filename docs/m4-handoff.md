@@ -2,6 +2,17 @@
 
 <a id="m4-universal-visitation-handoff--2026-11-26"></a>
 
+## Carbon and Astra transition — 2026-12-24
+
+The [current prompt](proof-attempt-session-prompt.md) supersedes the Sol
+experiment. Carbon supervises. Use [Astra assignments](proof-workflow.md#carbon-and-astra-assignments)
+selectively and an uninvolved Astra reviewer for acceptance. Restore funding
+limits separately by provider and carry the existing cycle count forward.
+This documentation update ran no proof cycle and opened no new allowance.
+At the next authorized strategy checkpoint compare provisional choices with
+actual decisions. Evaluate the added cost and benefit at process review.
+V, its indexing and all theorem contracts remain unchanged.
+
 ## Research process transition — 2026-12-24
 
 Use the [operating summary](meta-proof-plan.md#operating-summary) and

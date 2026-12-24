@@ -90,9 +90,12 @@ and hypotheses, and the [research log](docs/research-log.md) for dated evidence
 and handoffs. The [formulation review](docs/formulation-review.md) and
 [follow-up](docs/review-follow-up.md) record the semantic review of the problem.
 
-Next session: <!-- current-prompt --> [Current prompt: M4 Sol budget experiment](docs/session-prompts.md#current-prompt-m4-sol-budget-experiment)
-sets the scope and limits of the experiment when invoked. Saving it does
-not begin research. The [M4 handoff](docs/m4-handoff.md) records
+Next session: <!-- current-prompt --> [Current prompt: M4 with Carbon and Astra](docs/session-prompts.md#current-prompt-m4-with-carbon-and-astra)
+sets the M4 scope when invoked. Gemini Carbon supervises and ChatGPT Astra
+provides [independent research support](docs/meta-proof-plan.md#cross-model-collaboration).
+A fresh Astra reviewer handles independent review before acceptance.
+See [the Carbon entry point](GEMINI.md). Saving the prompt starts no research.
+The [M4 handoff](docs/m4-handoff.md) records
 the full Cycles 1–9 status and Wave-2 Priority 3 formalizations. B3 is accepted;
 universal visitation remains open.
 The [tooling handoff](docs/b2-improvements-handoff.md) retains its tool limits.
