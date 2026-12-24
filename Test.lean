@@ -3924,3 +3924,190 @@ info: 'PiDisjunctivity.twoAdicSmoothCountermodel_theorem' depends on axioms:
 #print axioms PiDisjunctivity.twoAdicSmoothCountermodel_theorem
 
 end Wave2PhaseCAudit
+
+section Wave3StonehamAudit
+
+open PiDisjunctivity PiDisjunctivity.Stoneham
+
+-- Concrete non-vacuous instantiations for Target A (WeightedStonehamDichotomy)
+
+/-- Weighted pairwise multiplicatively independent sum in base 16 is normal and disjunctive. -/
+example :
+    IsNormalInBase 16 (weightedMultiStonehamSum 16 ![2, 7] ![3, 5]) ∧
+    IsDisjunctive 16 (weightedMultiStonehamSum 16 ![2, 7] ![3, 5]) := by
+  have hindep : PairwiseMultIndep (![3, 5] : Fin 2 → ℕ) :=
+    pairwiseMultIndep_of_pairwise_coprime ![3, 5]
+      (by intro r; fin_cases r <;> norm_num)
+      (by intro r₁ r₂ hne; fin_cases r₁ <;> fin_cases r₂ <;> simp_all <;> decide)
+  refine ⟨isNormalInBase_weighted_multiStonehamSum 16 (by norm_num) (by norm_num) ![2, 7] ![3, 5]
+      (by intro r; fin_cases r <;> norm_num)
+      (by intro r; fin_cases r <;> norm_num)
+      (by intro r; fin_cases r <;> decide) hindep,
+    isDisjunctive_weighted_multiStonehamSum 16 (by norm_num) (by norm_num) ![2, 7] ![3, 5]
+      (by intro r; fin_cases r <;> norm_num)
+      (by intro r; fin_cases r <;> norm_num)
+      (by intro r; fin_cases r <;> decide) hindep⟩
+
+/-- Dependent prime-power weighted sum `3 * α_{16, 3} + 5 * α_{16, 9} + 2 * α_{16, 27}`
+(violating `PairwiseMultIndep`) is unconditionally normal and disjunctive in base 16. -/
+example :
+    IsNormalInBase 16
+      (weightedMultiStonehamSum 16 ![3, 5, 2] (fun r : Fin 3 => (![3, 3, 3] r) ^ (![1, 2, 3] r))) ∧
+    IsDisjunctive 16
+      (weightedMultiStonehamSum 16 ![3, 5, 2] (fun r : Fin 3 => (![3, 3, 3] r) ^ (![1, 2, 3] r))) := by
+  refine ⟨isNormalInBase_weighted_primePower_stonehamSum 16 (by norm_num) (by norm_num)
+      ![3, 5, 2] ![3, 3, 3] ![1, 2, 3]
+      (by intro r; fin_cases r <;> norm_num)
+      (by intro r; fin_cases r <;> decide)
+      (by intro r; fin_cases r <;> norm_num)
+      (by intro r; fin_cases r <;> decide),
+    isDisjunctive_weighted_primePower_stonehamSum 16 (by norm_num) (by norm_num)
+      ![3, 5, 2] ![3, 3, 3] ![1, 2, 3]
+      (by intro r; fin_cases r <;> norm_num)
+      (by intro r; fin_cases r <;> decide)
+      (by intro r; fin_cases r <;> norm_num)
+      (by intro r; fin_cases r <;> decide)⟩
+
+/-- Odd-base `b = 3` dependent `2`-power weighted sum `α_{3, 2} + 7 * α_{3, 4}` is normal in base 3. -/
+example :
+    IsNormalInBase 3
+      (weightedMultiStonehamSum 3 ![1, 7] (fun r : Fin 2 => (![2, 2] r) ^ (![1, 2] r))) :=
+  isNormalInBase_weighted_primePower_stonehamSum 3 (by norm_num) (by norm_num)
+    ![1, 7] ![2, 2] ![1, 2]
+    (by intro r; fin_cases r <;> norm_num)
+    (by intro r; fin_cases r <;> decide)
+    (by intro r; fin_cases r <;> norm_num)
+    (by intro r; fin_cases r <;> decide)
+
+/-- Explicit `b = 2, g = 247` counterexample has zero digit at `n = 247 ^ 6` and is not base-2 normal. -/
+example :
+    baseDigit 2 counterexample247 (247 ^ 6) = 0 ∧
+    ¬ IsNormalInBase 2 counterexample247 :=
+  ⟨baseDigit_counterexample247_eq_zero 1 le_rfl (247 ^ 6) le_rfl (by norm_num),
+   not_isNormalInBase_counterexample247⟩
+
+-- Concrete non-vacuous instantiations for Target B (GrowingSmoothBBPNormal)
+
+/-- Adaptive growing-smoothness BBP constant in base 16 is normal, disjunctive, and includes
+multiples of `17` above any threshold. -/
+example :
+    IsNormalInBase 16 (growSmoothBBP 16 (adaptiveSmoothBound 16 (by norm_num))) ∧
+    IsDisjunctive 16 (growSmoothBBP 16 (adaptiveSmoothBound 16 (by norm_num))) ∧
+    ∃ m ≥ 1000, IsGrowSmooth (adaptiveSmoothBound 16 (by norm_num)) 16 m ∧ 17 ∣ m :=
+  ⟨isNormalInBase_growSmoothBBP 16 (by norm_num),
+   isDisjunctive_growSmoothBBP 16 (by norm_num),
+   adaptiveSmoothBound_infinitely_many_multiples 16 (by norm_num) 17 (by decide) (by decide) 1000⟩
+
+/-- Existential infinite-prime growing-smoothness BBP theorem instantiated at base 2. -/
+example :
+    ∃ y : ℕ → ℕ,
+      Monotone y ∧
+      Filter.Tendsto y Filter.atTop Filter.atTop ∧
+      (∀ p : ℕ, p.Prime → Nat.Coprime p 2 → ∀ N : ℕ, ∃ m ≥ N, IsGrowSmooth y 2 m ∧ p ∣ m) ∧
+      IsNormalInBase 2 (growSmoothBBP 2 y) ∧
+      IsDisjunctive 2 (growSmoothBBP 2 y) :=
+  exists_growSmoothBBP_isNormalInBase 2 le_rfl
+
+-- Guarded axiom audits for WeightedStonehamDichotomy (8 declarations)
+
+/--
+info: 'PiDisjunctivity.Stoneham.weightedMultiStonehamSum_nonneg' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.weightedMultiStonehamSum_nonneg
+
+/--
+info: 'PiDisjunctivity.Stoneham.isNormalInBase_weighted_multiStonehamSum' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isNormalInBase_weighted_multiStonehamSum
+
+/--
+info: 'PiDisjunctivity.Stoneham.isDisjunctive_weighted_multiStonehamSum' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isDisjunctive_weighted_multiStonehamSum
+
+/--
+info: 'PiDisjunctivity.Stoneham.isNormalInBase_weighted_primePower_stonehamSum' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isNormalInBase_weighted_primePower_stonehamSum
+
+/--
+info: 'PiDisjunctivity.Stoneham.isDisjunctive_weighted_primePower_stonehamSum' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isDisjunctive_weighted_primePower_stonehamSum
+
+/--
+info: 'PiDisjunctivity.Stoneham.baseDigit_counterexample247_eq_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.baseDigit_counterexample247_eq_zero
+
+/--
+info: 'PiDisjunctivity.Stoneham.not_isNormalInBase_counterexample247' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.not_isNormalInBase_counterexample247
+
+/--
+info: 'PiDisjunctivity.Stoneham.exists_pos_weighted_multiStoneham_not_isNormalInBase' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.exists_pos_weighted_multiStoneham_not_isNormalInBase
+
+-- Guarded axiom audits for GrowingSmoothBBPNormal (6 declarations)
+
+/--
+info: 'PiDisjunctivity.Stoneham.growSmooth_no_cancellation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.growSmooth_no_cancellation
+
+/--
+info: 'PiDisjunctivity.Stoneham.adaptiveSmoothBound_infinitely_many_multiples' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.adaptiveSmoothBound_infinitely_many_multiples
+
+/--
+info: 'PiDisjunctivity.Stoneham.tendsto_weyl_growSmoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.tendsto_weyl_growSmoothBBP
+
+/--
+info: 'PiDisjunctivity.Stoneham.isNormalInBase_growSmoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isNormalInBase_growSmoothBBP
+
+/--
+info: 'PiDisjunctivity.Stoneham.isDisjunctive_growSmoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isDisjunctive_growSmoothBBP
+
+/--
+info: 'PiDisjunctivity.Stoneham.exists_growSmoothBBP_isNormalInBase' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.exists_growSmoothBBP_isNormalInBase
+
+end Wave3StonehamAudit
