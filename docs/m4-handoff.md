@@ -82,22 +82,23 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   three-way adelic/Sylow non-separation; Track 9B: confirmed zero 2020–2026
   Hypothesis-A bypasses and audited Mathlib `v4.37.0-rc1` prerequisites for
   Wave-2 Priority 3).
-- **Active Next Direction — Wave-2 Priority 3 (Standalone Lean 4 + Mathlib Formalization):**
+- **Active Direction — Wave-2 Priority 3 (Standalone Lean 4 + Mathlib Formalization):**
   Wave-2 stop/pivot rule triggered cleanly after Cycle 9 (see
   [m4-adelic-wall-c.md §2.2](m4-adelic-wall-c.md#22-wave-2-pivot-triggered-ranked-lean-4--mathlib-v4370-rc1-formalization-blueprint)).
   Strictly separate from `PiDisjunctivity/Conjectures.lean` (`V` remains open
   at `0%`), zero external axioms, zero `sorry`:
-  - **Phase A (~550 LOC fast win):** `PiDisjunctivity/Moments/` (Cycle 8
-    Theorems 2.1–2.2: Chebyshev–Hausdorff finite-prefix rigidity & 10-line
-    Leibniz collapse), `PiDisjunctivity/BBP/AlteredSeedCountermodel.lean`
-    (Cycle 3 Theorem 4.2 directly on `bbpCoeff`), and
-    `PiDisjunctivity/BBP/FiveAdicNonCancellation.lean` (Cycle 9 Theorem 1.1
-    directly on `bbpPartialSumRat`).
-  - **Phase B (~1,150–1,380 LOC flagship, piloted via `Normality.lean`):**
+  - **Phase A (COMPLETE — Lean 4 + Mathlib `v4.37.0-rc1` kernel-checked, 2,045 LOC, 0 defects):**
+    `PiDisjunctivity/Moments/HausdorffChebyshev.lean` (Cycle 8 Thm 2.1),
+    `PiDisjunctivity/Moments/HausdorffLeibnizCollapse.lean` (Cycle 8 Thm 2.2),
+    `PiDisjunctivity/BBP/AlteredSeedCountermodel.lean` (Cycle 3 Thm 4.2 +
+    uncountable injective Cantor family), and
+    `PiDisjunctivity/BBP/FiveAdicNonCancellation.lean` (Cycle 9 Thm 1.1),
+    all exported in `PiDisjunctivity.lean` and audited in `Test.lean`.
+  - **Phase B (IN PROGRESS — ~1,150–1,380 LOC flagship):**
     `PiDisjunctivity/Stoneham/` (Cycle 5 Theorems A & B: elementary
     unconditional $b$-normality and `IsDisjunctive` for all finite
     pairwise-multiplicatively-independent Stoneham sums and all $S$-smooth BBP
-    constants).
+    constants; `Normality.lean` pilot and `SimultaneousLTE.lean` green).
 
 ## Process trial configured — 2026-11-29
 

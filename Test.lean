@@ -3221,3 +3221,174 @@ example (h : |(1 : ℚ)| < 1) : False := by
 #print axioms PiDisjunctivity.rat_finite_chain_eq_zero_of_den_dvd
 
 end RationalLockAudit
+
+
+-- Wave-2 Priority 3 Phase A: standalone Hausdorff moment rigidity, altered-seed BBP
+-- countermodel, and unconditional all-n 5-adic non-cancellation (strictly separate from V).
+section Wave2PhaseAAudit
+
+open PiDisjunctivity PiDisjunctivity.Moments
+
+example : bbpAlteredRecurrence 0 = bbpRecurrence :=
+  bbpAlteredRecurrence_zero_eq
+
+example (n : ℕ) : bbpTail n ∈ Set.Ioo (0 : ℝ) (1 / 120) :=
+  bbpTail_mem_Ioo n
+
+example : ∃ α ∈ Set.Ico (0 : ℝ) 1,
+    (∀ n : ℕ, bbpAlteredRecurrence α (n + 1) ∈ Set.Ioo (1 / 18 : ℝ) (14 / 15)) ∧
+      ¬∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∃ n : ℕ, bbpAlteredRecurrence α n ∈ Set.Ioo a b :=
+  exists_altered_seed_avoiding_bbpRecurrence
+
+example (f : ℕ → Bool) (n : ℕ) :
+    bbpAlteredRecurrence (cantorAlteredSeed f) (n + 1) ∈ Set.Ioo (1 / 8 : ℝ) (1 / 5) :=
+  bbpAlteredRecurrence_cantorAlteredSeed_mem_Ioo f n
+
+example : Function.Injective cantorAlteredSeed :=
+  cantorAlteredSeed_injective
+
+example (n : ℕ) : padicValRat 5 (bbpPartialSumRat n) = -(fiveExp n : ℤ) :=
+  bbpPartialSumRat_padicValRat_five n
+
+example (n : ℕ) : multiplicity 5 (bbpPartialSumRat n).den = fiveExp n :=
+  bbpPartialSumRat_den_multiplicity_five n
+
+example (n : ℕ) :
+    (Finset.range (n + 1)).sup (fun j => padicValNat 5 (bbpCoeffRat j).den) =
+      padicValNat 5 (bbpPartialSumRat n).den :=
+  bbpPartialSumRat_den_padicValNat_five_eq_sup n
+
+example : fiveExp 0 = 1 := by
+  have h1 : 1 ≤ fiveExp 0 := fiveExp_pos 0
+  have h2 : 5 ^ fiveExp 0 ≤ 5 := by simpa using pow_fiveExp_le 0
+  have h3 : fiveExp 0 < 2 := by
+    by_contra h
+    have : 5 ^ 2 ≤ 5 ^ fiveExp 0 := Nat.pow_le_pow_right (by norm_num) (by omega)
+    omega
+  omega
+
+-- Non-vacuity and sharp-boundary instantiations for Phase A (Moments & 5-adic sign flip).
+example : |moment (MeasureTheory.Measure.dirac (0 : ℝ)) 1 -
+    moment (MeasureTheory.Measure.dirac (1 : ℝ)) 1| ≤
+    4 / (4 : ℝ) ^ 1 * moment (MeasureTheory.Measure.dirac (0 : ℝ)) 0 := by
+  refine hausdorff_moment_width_le (le_refl 1) (fun k hk => ?_)
+  have hk0 : k = 0 := Nat.lt_one_iff.mp hk
+  subst hk0
+  simp [moment, MeasureTheory.Measure.real]
+
+example : ∃ P : Polynomial ℚ, P.natDegree ≤ (1 : Polynomial ℤ).natDegree ∧
+    (∀ n : ℕ, max 0 1 ≤ n → (((1 : Polynomial ℤ).eval (n : ℤ) : ℤ) : ℝ) *
+      (moment (MeasureTheory.Measure.dirac (0 : ℝ)) n - moment 0 n) =
+      ((P.eval (n : ℚ) : ℚ) : ℝ)) ∧
+    (∀ n : ℕ, max 0 1 ≤ n → (((if n = 0 then (1 : ℤ) else 0) : ℤ) : ℚ) = P.eval (n : ℚ)) := by
+  refine fixed_poly_den_hausdorff_collapse
+    (MeasureTheory.Measure.dirac (0 : ℝ)) 0 1 0 (fun n => if n = 0 then 1 else 0) ?_
+  intro n _
+  cases n with
+  | zero => simp [moment, MeasureTheory.Measure.real]
+  | succ n =>
+    have hdir : moment (MeasureTheory.Measure.dirac (0 : ℝ)) (n + 1) = 0 := by
+      rw [moment, MeasureTheory.setIntegral_dirac' (f := fun x : ℝ => x ^ (n + 1))
+        (continuous_pow (n + 1)).stronglyMeasurable (hs := measurableSet_Icc)]
+      simp
+    have hzero : moment 0 (n + 1) = 0 := by
+      simp [moment]
+    simp [hdir, hzero]
+
+example : fiveExp 2 = 1 ∧ fiveExp 3 = 2 := by
+  have h2lo : 1 ≤ fiveExp 2 := fiveExp_pos 2
+  have h2hi : fiveExp 2 < 2 := by
+    by_contra h
+    have hp : 5 ^ 2 ≤ 5 ^ fiveExp 2 := Nat.pow_le_pow_right (by norm_num) (by omega)
+    have hle : 5 ^ fiveExp 2 ≤ 21 := by simpa using pow_fiveExp_le 2
+    omega
+  have h3lo : 2 ≤ fiveExp 3 := by
+    by_contra h
+    have hlt : 29 < 5 ^ (fiveExp 3 + 1) := by simpa using lt_pow_fiveExp_succ 3
+    have hp : 5 ^ (fiveExp 3 + 1) ≤ 5 ^ 2 := Nat.pow_le_pow_right (by norm_num) (by omega)
+    omega
+  have h3hi : fiveExp 3 < 3 := by
+    by_contra h
+    have hp : 5 ^ 3 ≤ 5 ^ fiveExp 3 := Nat.pow_le_pow_right (by norm_num) (by omega)
+    have hle : 5 ^ fiveExp 3 ≤ 29 := by simpa using pow_fiveExp_le 3
+    omega
+  omega
+
+/--
+info: 'PiDisjunctivity.Moments.hausdorff_moment_width_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Moments.hausdorff_moment_width_le
+
+/--
+info: 'PiDisjunctivity.Moments.hausdorff_finite_prefix_unique_of_den_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Moments.hausdorff_finite_prefix_unique_of_den_lt
+
+/--
+info: 'PiDisjunctivity.Moments.hausdorff_poly_den_finite' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Moments.hausdorff_poly_den_finite
+
+/--
+info: 'PiDisjunctivity.Moments.fixed_poly_den_hausdorff_collapse' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Moments.fixed_poly_den_hausdorff_collapse
+
+/--
+info: 'PiDisjunctivity.bbpAlteredRecurrence_avoids_of_safe_orbit' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAlteredRecurrence_avoids_of_safe_orbit
+
+/--
+info: 'PiDisjunctivity.cantorAlteredSeed_injective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.cantorAlteredSeed_injective
+
+/--
+info: 'PiDisjunctivity.exists_altered_seed_avoiding_bbpRecurrence' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.exists_altered_seed_avoiding_bbpRecurrence
+
+/--
+info: 'PiDisjunctivity.bbpPartialSumRat_five_leading_residue_reduced' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpPartialSumRat_five_leading_residue_reduced
+
+/--
+info: 'PiDisjunctivity.bbpPartialSumRat_padicValRat_five' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpPartialSumRat_padicValRat_five
+
+/--
+info: 'PiDisjunctivity.bbpPartialSumRat_den_multiplicity_five' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpPartialSumRat_den_multiplicity_five
+
+/--
+info: 'PiDisjunctivity.bbpPartialSumRat_den_padicValNat_five_eq_sup' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpPartialSumRat_den_padicValNat_five_eq_sup
+
+end Wave2PhaseAAudit

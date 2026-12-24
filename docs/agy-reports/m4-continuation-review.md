@@ -9851,3 +9851,40 @@ without altering the frozen verification packet:
   (I1–I3), Q1–Q2 dispositions, both unchanged SHA-256 digests in
   `/tmp/pi-m4-p1-cycle9-20261223/`, and `git diff --stat d07ccf8` (4 doc files,
   zero Lean changes) with 0 defects remaining; ready for validation and commit.
+
+
+## Wave-2 Priority 3 Phase A Lean 4 review — 2026-12-23
+
+Independent read-only adversarial Lean proof subagent (`Wave-2 Phase A Lean 4
+Adversarial Reviewer`, fresh context reading both full adversarial guides,
+`AGENTS.md`, `docs/gemini-review.md`, `lakefile.toml`, `PiDisjunctivity.lean`,
+`Test.lean`, `PiDisjunctivity/Conjectures.lean`, all 4 new Phase A Lean files
+totaling 2,045 LOC, and the owning paper docs) audited Wave-2 Priority 3 Phase A
+against baseline `b5bc8b4`.
+
+Verdict: **PASS — 0 defects (D: none) on static mathematical and trust review.**
+All four Phase A modules faithfully formalize their advertised theorems directly
+against Mathlib `v4.37.0-rc1` and the exact repository BBP definitions
+(`bbpCoeff`, `bbpRecurrence`, `bbpPartialSumRat`, `bbpCoeffRat`), with zero
+`sorry`, `admit`, `native_decide`, `axiom`, `unsafe`, or `implemented_by`,
+MIT SPDX / `Adam Feuer` headers, and `PiDisjunctivity/Conjectures.lean`
+completely untouched (`V` remains honestly open at `0%`).
+
+- **D: none.**
+- **I1 (implemented):** Added concrete non-vacuity and sharp-boundary `example`s
+  in `Test.lean` (`Wave2PhaseAAudit`): `hausdorff_moment_width_le` on
+  `Measure.dirac 0` vs `Measure.dirac 1` at `m = 1`,
+  `fixed_poly_den_hausdorff_collapse` on `Measure.dirac 0` showing `n ≥ max n₀ 1`
+  is sharp, and `fiveExp 2 = 1 ∧ fiveExp 3 = 2` spanning the sign flip and
+  exponent jump.
+- **I2 (implemented):** Added explicit scope notes to the module docstrings of
+  `HausdorffChebyshev.lean` and `HausdorffLeibnizCollapse.lean` distinguishing
+  their formalized integral-moment / elementary `n ≥ max n₀ 1` scope from the
+  unformalized Hausdorff representation theorem and complex Blaschke extension.
+- **I3–I4 (deferred to later optional cleanup):** Explicit `Int.fract` denominator
+  bridge and unused `_hm` binder in `abs_eval_shiftedMonicChebyshev_le`.
+- **Q1 (resolved by caller receipts below):** `lake build PiDisjunctivity`
+  (7,333 jobs) and `lake env lean Test.lean` (including all 11 `#guard_msgs`
+  `#print axioms` audits confirming strictly `[propext, Classical.choice, Quot.sound]`,
+  full `mathlibStandardSet` linters, and all new I1 boundary checks) both exited
+  `0` with **0 errors and 0 warnings**.

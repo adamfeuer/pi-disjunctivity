@@ -42,6 +42,10 @@ public import PiDisjunctivity.BBP.DyadicComparison
 public import PiDisjunctivity.FiniteWordDiscrepancy
 public import PiDisjunctivity.RationalGridDiscrepancy
 public import PiDisjunctivity.RationalLock
+public import PiDisjunctivity.Moments.HausdorffChebyshev
+public import PiDisjunctivity.Moments.HausdorffLeibnizCollapse
+public import PiDisjunctivity.BBP.AlteredSeedCountermodel
+public import PiDisjunctivity.BBP.FiveAdicNonCancellation
 import PiDisjunctivity.Examples
 
 /-! Hexadecimal disjunctivity: foundations, orbit criteria, BBP analytic lemmas, and examples. -/
