@@ -4207,4 +4207,174 @@ info: 'PiDisjunctivity.Stoneham.isDisjunctive_explicitGrowSmoothBBP' depends on 
 #guard_msgs (whitespace := lax) in
 #print axioms PiDisjunctivity.Stoneham.isDisjunctive_explicitGrowSmoothBBP
 
+-- Concrete non-vacuous instantiations for Toy A1 (TwoTierSquarefreeBBPNormal)
+
+/-- Fixed-`S` two-tier squarefree-prime BBP theorem instantiated at `b = 16, S = {3, 5}`
+with `ε = 1` and a strictly increasing sequence of rough primes `p j ≥ 7` (`p j ∉ {3, 5}`). -/
+example :
+    ∃ (p n : ℕ → ℕ),
+      StrictMono p ∧ StrictMono n ∧
+      (∀ j, (p j).Prime ∧ (p j).Coprime 16 ∧ p j ∉ ({3, 5} : Finset ℕ)) ∧
+      (∀ j, (∏ i ∈ Finset.range (j + 1), (p i : ℝ)) ^ (4 : ℝ) ≤ (n j : ℝ)) ∧
+      IsNormalInBase 16 (twoTierSmoothBBP 16 {3, 5} p n) ∧
+      IsDisjunctive 16 (twoTierSmoothBBP 16 {3, 5} p n) := by
+  let nextPrime : ℕ → ℕ := fun m => Classical.choose (Nat.exists_infinite_primes (m + 1))
+  have hnext : ∀ m, m + 1 ≤ nextPrime m ∧ (nextPrime m).Prime := fun m =>
+    Classical.choose_spec (Nat.exists_infinite_primes (m + 1))
+  let p : ℕ → ℕ := Nat.rec 7 (fun _ prev => nextPrime prev)
+  have hp_step : ∀ j, p j < p (j + 1) := fun j => by
+    have h := (hnext (p j)).1
+    change p j < nextPrime (p j)
+    omega
+  have hp_mono : StrictMono p := strictMono_nat_of_lt_succ hp_step
+  have hp_prime : ∀ j, (p j).Prime := fun j => by
+    induction j with
+    | zero => exact by decide
+    | succ j _ => exact (hnext (p j)).2
+  have hp_ge7 : ∀ j, 7 ≤ p j := fun j => hp_mono.monotone (Nat.zero_le j)
+  have hp_cop : ∀ j, (p j).Coprime 16 := fun j => by
+    have hge := hp_ge7 j
+    have hne2 : p j ≠ 2 := by omega
+    have h2 : (p j).Coprime 2 := ((hp_prime j).coprime_iff_not_dvd).mpr (fun hd =>
+      hne2 ((Nat.prime_dvd_prime_iff_eq (hp_prime j) Nat.prime_two).mp hd))
+    simpa only [show (16 : ℕ) = 2 ^ 4 by norm_num] using h2.pow_right 4
+  have hp_notS : ∀ j, p j ∉ ({3, 5} : Finset ℕ) := fun j => by
+    have hge := hp_ge7 j
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    omega
+  let n : ℕ → ℕ := fun j => (∏ i ∈ Finset.range (j + 1), p i) ^ 4 + j
+  have hn_mono : StrictMono n := fun i j hij => by
+    have hprod_le : ∏ k ∈ Finset.range (i + 1), p k ≤ ∏ k ∈ Finset.range (j + 1), p k :=
+      Finset.prod_le_prod_of_subset_of_one_le (Finset.range_mono (by omega))
+        (fun k _ _ => (hp_prime k).one_le)
+    have hpow : (∏ k ∈ Finset.range (i + 1), p k) ^ 4 ≤ (∏ k ∈ Finset.range (j + 1), p k) ^ 4 :=
+      Nat.pow_le_pow_left hprod_le 4
+    dsimp [n]
+    omega
+  have hgrowth : ∀ j, (∏ i ∈ Finset.range (j + 1), (Nat.cast (p i) : ℝ)) ^ ((3 : ℝ) + 1) ≤
+      (Nat.cast (n j) : ℝ) := by
+    intro j
+    have h4 : ((3 : ℝ) + 1) = ((4 : ℕ) : ℝ) := by norm_num
+    rw [h4, Real.rpow_natCast]
+    have hprod : (∏ i ∈ Finset.range (j + 1), (Nat.cast (p i) : ℝ)) ^ 4 =
+        (Nat.cast ((∏ i ∈ Finset.range (j + 1), p i) ^ 4) : ℝ) := by
+      rw [Nat.cast_pow, Nat.cast_prod]
+    rw [hprod]
+    exact Nat.cast_le.mpr (Nat.le_add_right _ j)
+  have hS : ∀ q ∈ ({3, 5} : Finset ℕ), q.Prime ∧ q.Coprime 16 := by
+    intro q hq
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hq
+    rcases hq with rfl | rfl <;> exact ⟨by decide, by decide⟩
+  refine ⟨p, n, hp_mono, hn_mono, fun j => ⟨hp_prime j, hp_cop j, hp_notS j⟩,
+    fun j => by simpa [show (3 : ℝ) + 1 = 4 by norm_num] using hgrowth j,
+    isNormalInBase_twoTierSmoothBBP 16 (by norm_num) {3, 5} (by simp) hS p n
+      (fun j => ⟨hp_prime j, hp_cop j⟩) hn_mono (by norm_num : (0 : ℝ) < 1) hgrowth,
+    isDisjunctive_twoTierSmoothBBP 16 (by norm_num) {3, 5} (by simp) hS p n
+      (fun j => ⟨hp_prime j, hp_cop j⟩) hn_mono (by norm_num : (0 : ℝ) < 1) hgrowth⟩
+
+/-- Growing-smoothness two-tier squarefree-prime BBP theorem instantiated at `b = 2, ε = 1`
+with an infinite strictly increasing sequence of odd primes `p j ≥ 5`. -/
+example :
+    ∃ p y n : ℕ → ℕ,
+      StrictMono p ∧
+      (∀ j, (p j).Prime ∧ (p j).Coprime 2) ∧
+      Monotone y ∧
+      Filter.Tendsto y Filter.atTop Filter.atTop ∧
+      StrictMono n ∧
+      (∀ j, y (n j) < p j) ∧
+      (∀ j, (∏ i ∈ Finset.range (j + 1), (p i : ℝ)) ^ (4 : ℝ) ≤ (n j : ℝ)) ∧
+      IsNormalInBase 2 (twoTierGrowBBP 2 y p n) ∧
+      IsDisjunctive 2 (twoTierGrowBBP 2 y p n) := by
+  let nextPrime : ℕ → ℕ := fun m => Classical.choose (Nat.exists_infinite_primes (m + 1))
+  have hnext : ∀ m, m + 1 ≤ nextPrime m ∧ (nextPrime m).Prime := fun m =>
+    Classical.choose_spec (Nat.exists_infinite_primes (m + 1))
+  let p : ℕ → ℕ := Nat.rec 5 (fun _ prev => nextPrime prev)
+  have hp_mono : StrictMono p := strictMono_nat_of_lt_succ fun j => by
+    have h := (hnext (p j)).1
+    change p j < nextPrime (p j)
+    omega
+  have hp_prime : ∀ j, (p j).Prime := fun j => by
+    induction j with
+    | zero => exact by decide
+    | succ j _ => exact (hnext (p j)).2
+  have hp_ge5 : ∀ j, 5 ≤ p j := fun j => hp_mono.monotone (Nat.zero_le j)
+  have hp_cop : ∀ j, (p j).Coprime 2 := fun j => by
+    have hge := hp_ge5 j
+    exact ((hp_prime j).coprime_iff_not_dvd).mpr (fun hd =>
+      (by omega : p j ≠ 2) ((Nat.prime_dvd_prime_iff_eq (hp_prime j) Nat.prime_two).mp hd))
+  have hp1_le3 : smallestCoprimePrime 2 (by norm_num) ≤ 3 :=
+    smallestCoprimePrime_le 2 (by norm_num) (by decide) (by decide)
+  obtain ⟨y, n, hy_m, hy_t, hn_m, hlt, hgr, _, hnorm, hdisj⟩ :=
+    exists_twoTierGrowBBP_isNormalInBase 2 le_rfl p hp_mono
+      (fun j => ⟨hp_prime j, hp_cop j⟩)
+      (fun j => lt_of_le_of_lt hp1_le3 (by have := hp_ge5 j; omega))
+      (by norm_num : (0 : ℝ) < 1)
+  exact ⟨p, y, n, hp_mono, fun j => ⟨hp_prime j, hp_cop j⟩, hy_m, hy_t, hn_m, hlt,
+    fun j => by simpa [show (3 : ℝ) + 1 = 4 by norm_num] using hgr j, hnorm, hdisj⟩
+
+-- Guarded axiom audits for Toy A1 (9 declarations)
+
+/--
+info: 'PiDisjunctivity.Stoneham.basePeriod_pow_dvd' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.basePeriod_pow_dvd
+
+/--
+info: 'PiDisjunctivity.Stoneham.multiplicity_pow_basePeriod_pow_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.multiplicity_pow_basePeriod_pow_le
+
+/--
+info: 'PiDisjunctivity.Stoneham.leadingDenLowerFactor_pow_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.leadingDenLowerFactor_pow_le
+
+/--
+info: 'PiDisjunctivity.Stoneham.incomplete_geom_expSum_bound_pow_base' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.incomplete_geom_expSum_bound_pow_base
+
+/--
+info: 'PiDisjunctivity.Stoneham.incomplete_geom_expSum_two_tier_adaptive' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.incomplete_geom_expSum_two_tier_adaptive
+
+/--
+info: 'PiDisjunctivity.Stoneham.tendsto_weyl_twoTierSmoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.tendsto_weyl_twoTierSmoothBBP
+
+/--
+info: 'PiDisjunctivity.Stoneham.isNormalInBase_twoTierSmoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isNormalInBase_twoTierSmoothBBP
+
+/--
+info: 'PiDisjunctivity.Stoneham.isDisjunctive_twoTierSmoothBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.isDisjunctive_twoTierSmoothBBP
+
+/--
+info: 'PiDisjunctivity.Stoneham.exists_twoTierGrowBBP_isNormalInBase' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.Stoneham.exists_twoTierGrowBBP_isNormalInBase
+
 end Wave3StonehamAudit

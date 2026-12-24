@@ -944,4 +944,102 @@ theorem leading_den_bounds (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
   have h := rpow_inv_succ_bounds hD d hlo hhi
   exact ⟨inv_pos.mpr (Nat.cast_pos.mpr hD), Nat.cast_pos.mpr (Nat.factorial_pos d), h.1, h.2⟩
 
+/-! ### Power-base period, LTE valuation, and leading-denominator bounds -/
+
+/-- Passing to a power base `b ^ T` can only divide the simultaneous base period
+`basePeriod b S`. -/
+theorem basePeriod_pow_dvd (b : ℕ) (S : Finset ℕ) (T : ℕ) :
+    basePeriod (b ^ T) S ∣ basePeriod b S := by
+  unfold basePeriod
+  refine Finset.lcm_dvd fun p hpS => dvd_trans ?_ (Finset.dvd_lcm hpS)
+  unfold primeBasePeriod
+  split_ifs with hp2
+  · exact dvd_refl 2
+  · rw [Nat.cast_pow]
+    exact orderOf_pow_dvd T
+
+private lemma nat_sub_one_dvd_pow_sub_one {a : ℕ} (ha : 1 ≤ a) (k : ℕ) :
+    a - 1 ∣ a ^ k - 1 := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have h1 : 1 ≤ a ^ k := Nat.one_le_pow k a (by omega)
+    have hdecomp : a ^ (k + 1) - 1 = a ^ k * (a - 1) + (a ^ k - 1) := by
+      zify [ha, h1, Nat.one_le_pow (k + 1) a (by omega)]
+      ring
+    rw [hdecomp]
+    exact dvd_add (dvd_mul_left _ _) ih
+
+/-- **Power-base LTE valuation bound**:
+For every base `b ≥ 2`, finite set `S` of primes coprime to `b`, `T ≥ 1`, and `p ∈ S`,
+`multiplicity p ((b ^ T) ^ basePeriod (b ^ T) S - 1) ≤`
+`multiplicity p (b ^ basePeriod b S - 1) + multiplicity p T`. -/
+theorem multiplicity_pow_basePeriod_pow_le (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) {T : ℕ} (hT : 1 ≤ T) {p : ℕ} (hpS : p ∈ S) :
+    multiplicity p ((b ^ T) ^ basePeriod (b ^ T) S - 1) ≤
+      multiplicity p (b ^ basePeriod b S - 1) + multiplicity p T := by
+  have hp : p.Prime := (hS p hpS).1
+  have : Fact p.Prime := ⟨hp⟩
+  have ht0 : 0 < basePeriod b S := basePeriod_pos b S hS
+  obtain ⟨k, hk⟩ := basePeriod_pow_dvd b S T
+  have h1lt : 1 < b ^ (basePeriod b S * T) :=
+    one_lt_pow₀ (by omega : 1 < b) (mul_pos ht0 (by omega)).ne'
+  have hne : b ^ (basePeriod b S * T) - 1 ≠ 0 := by omega
+  have hST : ∀ q ∈ S, q.Prime ∧ q.Coprime (b ^ T) :=
+    fun q hq => ⟨(hS q hq).1, (hS q hq).2.pow_right T⟩
+  have ht0' : 0 < basePeriod (b ^ T) S := basePeriod_pos (b ^ T) S hST
+  have h1lt' : 1 < (b ^ T) ^ basePeriod (b ^ T) S := by
+    have hbT : 1 < b ^ T := one_lt_pow₀ (by omega : 1 < b) (by omega)
+    exact one_lt_pow₀ hbT ht0'.ne'
+  have hdvd : (b ^ T) ^ basePeriod (b ^ T) S - 1 ∣ b ^ (basePeriod b S * T) - 1 := by
+    have heq : b ^ (basePeriod b S * T) = ((b ^ T) ^ basePeriod (b ^ T) S) ^ k := by
+      rw [← pow_mul, ← pow_mul]
+      congr 1
+      rw [hk]
+      ring
+    rw [heq]
+    exact nat_sub_one_dvd_pow_sub_one (by omega) k
+  have hle : multiplicity p ((b ^ T) ^ basePeriod (b ^ T) S - 1) ≤
+      multiplicity p (b ^ (basePeriod b S * T) - 1) := by
+    rw [Nat.multiplicity_eq_factorization hp, Nat.multiplicity_eq_factorization hp]
+    exact (Nat.factorization_le_iff_dvd (by omega) hne).mpr hdvd p
+  rwa [lte_base_step b hb S hS hpS hT] at hle
+
+/-- **Power-base leading-denominator lower-factor bound**:
+Replacing base `b` by `b ^ T` (`T ≥ 1`) inflates `leadingDenLowerFactor` by at most a factor `T`. -/
+theorem leadingDenLowerFactor_pow_le (b : ℕ) (hb : 2 ≤ b) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime ∧ p.Coprime b) (d : ℕ) {T : ℕ} (hT : 1 ≤ T) :
+    leadingDenLowerFactor (b ^ T) S d ≤ leadingDenLowerFactor b S d * T := by
+  have hT_part : ∏ p ∈ S, p ^ multiplicity p T ≤ T := by
+    classical
+    have hdvd : ∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → ∏ p ∈ U, p ^ multiplicity p T ∣ T := by
+      intro U
+      induction U using Finset.induction_on with
+      | empty => intro _; simp
+      | insert q U' hq ih =>
+        intro hU
+        have hqp : q.Prime := hU q (Finset.mem_insert_self q U')
+        have hU' : ∀ p ∈ U', p.Prime := fun p hp => hU p (Finset.mem_insert_of_mem hp)
+        rw [Finset.prod_insert hq]
+        refine Nat.Coprime.mul_dvd_of_dvd_of_dvd ?_ ?_ (ih hU')
+        · refine Nat.Coprime.prod_right fun p hp => ?_
+          have hne : q ≠ p := fun heq => hq (heq ▸ hp)
+          exact ((Nat.coprime_primes hqp (hU' p hp)).mpr hne).pow _ _
+        · rw [Nat.multiplicity_eq_factorization hqp]
+          exact Nat.ordProj_dvd T q
+    exact Nat.le_of_dvd (by omega) (hdvd S fun p hp => (hS p hp).1)
+  calc
+    leadingDenLowerFactor (b ^ T) S d
+      = ∏ p ∈ S, p ^ max (multiplicity p ((b ^ T) ^ basePeriod (b ^ T) S - 1)) d := rfl
+    _ ≤ ∏ p ∈ S, p ^ (max (multiplicity p (b ^ basePeriod b S - 1)) d + multiplicity p T) := by
+        refine Finset.prod_le_prod fun p hp => ?_
+        have hmult := multiplicity_pow_basePeriod_pow_le b hb S hS hT hp
+        exact Nat.pow_le_pow_right (hS p hp).1.pos (by omega)
+    _ = (∏ p ∈ S, p ^ max (multiplicity p (b ^ basePeriod b S - 1)) d) *
+          (∏ p ∈ S, p ^ multiplicity p T) := by
+        rw [← Finset.prod_mul_distrib]
+        refine Finset.prod_congr rfl fun p _ => pow_add _ _ _
+    _ = leadingDenLowerFactor b S d * ∏ p ∈ S, p ^ multiplicity p T := rfl
+    _ ≤ leadingDenLowerFactor b S d * T := Nat.mul_le_mul_left _ hT_part
+
 end PiDisjunctivity.Stoneham
