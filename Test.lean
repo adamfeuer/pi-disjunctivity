@@ -4856,3 +4856,314 @@ info: 'PiDisjunctivity.wallCF_shift3_not_mem_Ioo' depends on axioms:
 #print axioms PiDisjunctivity.wallCF_shift3_not_mem_Ioo
 
 end MultiShiftNonCollapseAudit
+
+section AcceleratedFiveAdicShadowAudit
+
+open PiDisjunctivity
+
+-- Full-type signature audits for all 20 public theorems in `AcceleratedFiveAdicShadow.lean`.
+
+example (M r d a j : ℕ) (hM : M.Coprime 10) (hr : 1 ≤ r)
+    (hb : ∀ p : ℕ, p.Prime → p ∣ M → (p - 1).factorization 5 ≤ r - 1)
+    (ha : a.Coprime 5) :
+    ∃ t : ℕ, Int.fract ((16 : ℝ) ^ t * ((a : ℝ) / (5 ^ (d + r) * M))) =
+      Int.fract ((a : ℝ) / (5 ^ (d + r) * M) + j / (5 : ℝ) ^ d) :=
+  PrimeGrid5.rationalGrid5 M r d a j hM hr hb ha
+
+example (M r d a : ℕ) (hM : M.Coprime 10) (hr : 1 ≤ r)
+    (hb : ∀ p : ℕ, p.Prime → p ∣ M → (p - 1).factorization 5 ≤ r - 1)
+    (ha : a.Coprime (5 ^ (d + r) * M))
+    (u v : ℝ) (hu : 0 ≤ u) (huv : u ≤ v) (hv : v ≤ 1) :
+    |(((Finset.range (orderOf (16 : ZMod (5 ^ (d + r) * M)))).filter
+        (fun t => Int.fract ((16 : ℝ) ^ t * ((a : ℝ) / (5 ^ (d + r) * M : ℕ))) ∈
+          Set.Ico u v)).card : ℝ) /
+      (orderOf (16 : ZMod (5 ^ (d + r) * M)) : ℝ) - (v - u)| < 1 / (5 : ℝ) ^ d :=
+  PrimeGrid5.rational_period_grid5_discrepancy M r d a hM hr hb ha u v hu huv hv
+
+example (m : ℕ) :
+    bbpTail m =
+      ∫ x in (0 : ℝ)..1,
+        x ^ (8 * m + 8) * (4 - 2 * x ^ 3 - x ^ 4 - x ^ 5) / (16 - x ^ 8) :=
+  bbpTail_eq_integral m
+
+example (N k : ℕ) (hk : k ≤ N) :
+    (16 : ℝ) ^ N * Real.pi - (bbpAccelShadowRat N k : ℝ) =
+      (16 / 15 : ℝ) ^ k * (-1 : ℝ) ^ k *
+        ∫ x in (0 : ℝ)..1,
+          x ^ (8 * (N - k) + 8) * (1 - x ^ 8) ^ k *
+            (4 - 2 * x ^ 3 - x ^ 4 - x ^ 5) / (16 - x ^ 8) :=
+  bbpAccelShadow_error_eq_integral N k hk
+
+example (N k : ℕ) (hk : 2 * k ≤ N + 1) :
+    |(16 : ℝ) ^ N * Real.pi - (bbpAccelShadowRat N k : ℝ)| ≤ (4 / 15 : ℝ) ^ (k + 1) :=
+  abs_pow_mul_pi_sub_bbpAccelShadow_le N k hk
+
+example (N k t : ℕ) (hk : 2 * k ≤ N + 1) :
+    |(16 : ℝ) ^ (N + t) * Real.pi - (16 : ℝ) ^ t * (bbpAccelShadowRat N k : ℝ)| ≤
+      (16 : ℝ) ^ t * (4 / 15 : ℝ) ^ (k + 1) :=
+  abs_shifted_pi_sub_bbpAccelShadow_le N k t hk
+
+example (N k : ℕ) (hk : 2 * k ≤ N + 1) :
+    0 < bbpAccelShadowRat N k :=
+  bbpAccelShadowRat_pos N k hk
+
+example (r : ℕ) :
+    8 * ((5 ^ (2 * r) - 1) / 8) + 1 = 5 ^ (2 * r) :=
+  bbpAnchor5_eq r
+
+example (N k : ℕ) :
+    (bbpAccelShadowRat N k).den ∣
+      15 ^ k * ∏ j ∈ Finset.range (k + 1), (bbpPartialSumRat (N - j)).den :=
+  bbpAccelShadowRat_den_dvd N k
+
+example (N k : ℕ) :
+    Odd (bbpAccelShadowRat N k).den :=
+  bbpAccelShadowRat_den_odd N k
+
+example (r k : ℕ) (hr : 1 ≤ r) (hk : k ≤ (5 ^ (2 * r) - 1) / 8) :
+    padicValRat 5 (bbpAccelShadowRat ((5 ^ (2 * r) - 1) / 8) k) =
+      -((2 * r + k : ℕ) : ℤ) :=
+  bbpAccelShadowRat_val5 r k hr hk
+
+example (r k : ℕ) (hr : 1 ≤ r) (hk : k ≤ (5 ^ (2 * r) - 1) / 8) :
+    ∃ D : ℕ,
+      (bbpAccelShadowRat ((5 ^ (2 * r) - 1) / 8) k).den = 5 ^ (2 * r + k) * D ∧
+      D.Coprime 10 ∧
+      (∀ p : ℕ, p.Prime → p ∣ D → (p - 1).factorization 5 ≤ 2 * r - 1) :=
+  bbpAccelShadowRat_den_decomposition5 r k hr hk
+
+example (r k j : ℕ) (hr : 1 ≤ r) (hk : 2 * k ≤ (5 ^ (2 * r) - 1) / 8 + 1) :
+    let N := (5 ^ (2 * r) - 1) / 8
+    let R := bbpAccelShadowRat N k
+    ∃ t < orderOf (16 : ZMod R.den),
+      Int.fract ((16 : ℝ) ^ t * (R : ℝ)) = Int.fract ((R : ℝ) + (j : ℝ) / (5 : ℝ) ^ k) :=
+  bbpAccelShadow_grid_in_period r k j hr hk
+
+example (r k : ℕ) (hr : 1 ≤ r) (hk : 2 * k ≤ (5 ^ (2 * r) - 1) / 8 + 1)
+    (u v : ℝ) (hu : 0 ≤ u) (huv : u ≤ v) (hv : v ≤ 1) :
+    let N := (5 ^ (2 * r) - 1) / 8
+    let R := bbpAccelShadowRat N k
+    let P := orderOf (16 : ZMod R.den)
+    |(((Finset.range P).filter
+        (fun t => Int.fract ((16 : ℝ) ^ t * (R : ℝ)) ∈ Set.Ico u v)).card : ℝ) /
+      (P : ℝ) - (v - u)| < 1 / (5 : ℝ) ^ k :=
+  bbpAccelShadow_period_discrepancy r k hr hk u v hu huv hv
+
+example (n : ℕ) :
+    teleStarPartialSumRat n = (16 : ℚ) ^ (n + 1) - 1 / (8 * (n : ℚ) + 9) :=
+  teleStarPartialSumRat_eq n
+
+example (r : ℕ) (hr : 1 ≤ r) :
+    let N := (5 ^ (2 * r) - 1) / 8
+    let k := N / 2
+    padicValRat 5 (teleStarShadowRat N k) = -((2 * r + k : ℕ) : ℤ) :=
+  teleStarShadowRat_val5 r hr
+
+example (N k : ℕ) (hkN : k ≤ N) (heven : Even k) :
+    (teleStarShadowRat N k : ℝ) < (16 : ℝ) ^ (N + 1) :=
+  teleStarShadow_lt_pow_of_even N k hkN heven
+
+example {α : Type*} [DecidableEq α] (L : ℕ) (f : Fin L → α) :
+    L ^ 2 ≤ (Finset.univ.image f).card * (L + 2 * strictCollisionCount L f) :=
+  sq_le_card_image_mul_add_two_mul_strictCollisionCount L f
+
+example (x y u v b : ℝ) (hx : Int.fract x ∈ Set.Ico u v) (hxy : |x - y| ≤ b) :
+    circleThickenedIco u v b (Int.fract y) :=
+  fract_mem_circleThickenedIco_of_abs_sub_le x y u v b hx hxy
+
+example (m : ℕ) (x u v b : ℝ) [DecidablePred (circleThickenedIco u v b)]
+    (huv : u ≤ v) (hb : 0 ≤ b) (hlen : (v - u) + 2 * b ≤ 1) :
+    ((((Finset.range m).filter
+        (fun j : ℕ => circleThickenedIco u v b (Int.fract (x + (j : ℝ) / m)))).card : ℝ)) <
+      (m : ℝ) * ((v - u) + 2 * b) + 1 :=
+  shiftedGrid_circleThickenedIco_count_lt m x u v b huv hb hlen
+
+-- Concrete boundary instantiations: `k = 0` identity recovery, `r = 1` (`N = 3, k = 1`, `v_5 = -3`
+-- on both `R_{3,1}` and `R^*_{3,1}`), even `k = 0, 2` on `A_*`, `L = 0, 4` on Cauchy-Schwarz
+-- collision counting, and wrap-around `b`-thickened interval `[0, 1/8)` (`u - b = -1/16 < 0`).
+
+example (N : ℕ) : bbpAccelShadowRat N 0 = bbpPartialSumRat N := by
+  unfold bbpAccelShadowRat bbpBackwardDiffRat
+  simp
+
+example :
+    padicValRat 5 (bbpAccelShadowRat 3 1) = -3 ∧
+    padicValRat 5 (teleStarShadowRat 3 1) = -3 ∧
+    |(16 : ℝ) ^ 3 * Real.pi - (bbpAccelShadowRat 3 1 : ℝ)| ≤ (4 / 15 : ℝ) ^ 2 ∧
+    (teleStarShadowRat 0 0 : ℝ) < (16 : ℝ) ^ 1 ∧
+    (teleStarShadowRat 4 2 : ℝ) < (16 : ℝ) ^ 5 :=
+  ⟨bbpAccelShadowRat_val5 1 1 le_rfl (by decide),
+    teleStarShadowRat_val5 1 le_rfl,
+    abs_pow_mul_pi_sub_bbpAccelShadow_le 3 1 (by decide),
+    teleStarShadow_lt_pow_of_even 0 0 le_rfl (by decide),
+    teleStarShadow_lt_pow_of_even 4 2 (by decide) (by decide)⟩
+
+example :
+    let f0 : Fin 0 → ℕ := Fin.elim0
+    let f4 : Fin 4 → ℕ := ![0, 1, 0, 1]
+    strictCollisionCount 0 f0 = 0 ∧
+    0 ^ 2 ≤ (Finset.univ.image f0).card * (0 + 2 * strictCollisionCount 0 f0) ∧
+    strictCollisionCount 4 f4 = 2 ∧
+    4 ^ 2 ≤ (Finset.univ.image f4).card * (4 + 2 * strictCollisionCount 4 f4) ∧
+    circleThickenedIco 0 (1 / 8) (1 / 16) (Int.fract (-1 / 32 : ℝ)) := by
+  refine ⟨by decide, sq_le_card_image_mul_add_two_mul_strictCollisionCount 0 Fin.elim0,
+    by decide, sq_le_card_image_mul_add_two_mul_strictCollisionCount 4 ![0, 1, 0, 1], ?_⟩
+  have hx : Int.fract (0 : ℝ) ∈ Set.Ico (0 : ℝ) (1 / 8) := by
+    rw [Int.fract_zero]
+    exact ⟨le_rfl, by norm_num⟩
+  exact fract_mem_circleThickenedIco_of_abs_sub_le 0 (-1 / 32) 0 (1 / 8) (1 / 16) hx (by norm_num)
+
+example :
+    ((((@Finset.filter ℕ
+        (fun j : ℕ => circleThickenedIco (0 : ℝ) (1 / 8) (1 / 16)
+          (Int.fract ((0 : ℝ) + (j : ℝ) / 8)))
+        (fun j => Classical.decPred (circleThickenedIco (0 : ℝ) (1 / 8) (1 / 16))
+          (Int.fract ((0 : ℝ) + (j : ℝ) / 8)))
+        (Finset.range 8)).card : ℝ)) <
+      (8 : ℝ) * (((1 / 8 : ℝ) - 0) + 2 * (1 / 16)) + 1) :=
+  @shiftedGrid_circleThickenedIco_count_lt 8 0 0 (1 / 8) (1 / 16)
+    (Classical.decPred _) (by norm_num) (by norm_num) (by norm_num)
+
+-- Guarded axiom audits for AcceleratedFiveAdicShadow (20 declarations).
+
+/--
+info: 'PiDisjunctivity.PrimeGrid5.rationalGrid5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.PrimeGrid5.rationalGrid5
+
+/--
+info: 'PiDisjunctivity.PrimeGrid5.rational_period_grid5_discrepancy' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.PrimeGrid5.rational_period_grid5_discrepancy
+
+/--
+info: 'PiDisjunctivity.bbpTail_eq_integral' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpTail_eq_integral
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadow_error_eq_integral' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadow_error_eq_integral
+
+/--
+info: 'PiDisjunctivity.abs_pow_mul_pi_sub_bbpAccelShadow_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.abs_pow_mul_pi_sub_bbpAccelShadow_le
+
+/--
+info: 'PiDisjunctivity.abs_shifted_pi_sub_bbpAccelShadow_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.abs_shifted_pi_sub_bbpAccelShadow_le
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadowRat_pos' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadowRat_pos
+
+/--
+info: 'PiDisjunctivity.bbpAnchor5_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAnchor5_eq
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadowRat_den_dvd' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadowRat_den_dvd
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadowRat_den_odd' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadowRat_den_odd
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadowRat_val5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadowRat_val5
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadowRat_den_decomposition5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadowRat_den_decomposition5
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadow_grid_in_period' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadow_grid_in_period
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadow_period_discrepancy' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadow_period_discrepancy
+
+/--
+info: 'PiDisjunctivity.teleStarPartialSumRat_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.teleStarPartialSumRat_eq
+
+/--
+info: 'PiDisjunctivity.teleStarShadowRat_val5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.teleStarShadowRat_val5
+
+/--
+info: 'PiDisjunctivity.teleStarShadow_lt_pow_of_even' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.teleStarShadow_lt_pow_of_even
+
+/--
+info: 'PiDisjunctivity.sq_le_card_image_mul_add_two_mul_strictCollisionCount' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.sq_le_card_image_mul_add_two_mul_strictCollisionCount
+
+/--
+info: 'PiDisjunctivity.fract_mem_circleThickenedIco_of_abs_sub_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.fract_mem_circleThickenedIco_of_abs_sub_le
+
+/--
+info: 'PiDisjunctivity.shiftedGrid_circleThickenedIco_count_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.shiftedGrid_circleThickenedIco_count_lt
+
+end AcceleratedFiveAdicShadowAudit

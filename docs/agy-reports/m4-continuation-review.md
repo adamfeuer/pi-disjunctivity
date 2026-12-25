@@ -12103,3 +12103,334 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 > **Review-cycle disposition:** Nine defects resolved, six improvements implemented, two questions resolved, zero remaining acceptance-blocking findings.
 
 **Cycle 3 acceptance review summary.** Three complete acceptance-review passes (`01a2ab3d-51ac-7532-862c-6ff4f5506bde`, `01a2ab4c-9dab-7b92-8520-1376eff3f3b7`, `01a2ab56-ae9b-7950-9192-f58933565559`, separate from advisory Strategy Review `01a2ab2d-4598-7132-a631-c8a2e91a8359`). Nine defects (`D1–D9`) fixed (`0` remaining defects, `0` Lean defects across all three passes), six nonblocking improvements (`I1–I6`) implemented, two open questions (`Q1–Q2`) resolved (`0` acceptance-blocking questions remaining). Subsequent edits record this final review outcome only (updating the Blueprint row to `**Kernel checked and independently reviewed**` and recording the final review summary in `docs/research-log.md` and `docs/m4-handoff.md`). `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+## Research cycle 4 — 2026-12-25
+
+### Initial changed-file acceptance review (`01a2ab7a-195b-7be2-bf66-5b887fd967eb`)
+
+- **Reviewer identity & separation:** Fresh, uninvolved read-only `gpt-6.3-astra` session `01a2ab7a-195b-7be2-bf66-5b887fd967eb` (`codex exec -m gpt-6.3-astra --disable code_mode_host --web-search disabled --ephemeral -s read-only`, `2m44s`, `110,398` tokens, exit `0`; OpenAI meter `34% → 33%` on `afdb1338-33ae-4d64-b876-e4d7ed91ce1a` / `reset_at: 2026-12-27T00:55:01.000000Z`, credit balance `31793.4978140000` unchanged).
+- **Reviewed baseline, scope & exact hashes:** Baseline `4fa7960d4e15fb7bc7e7d3a88594da1fe54958f6`; 9 task-owned paths (`PiDisjunctivity.lean`, `PiDisjunctivity/BBP/AcceleratedFiveAdicShadow.lean` [7 `@[expose]` definitions + 20 public theorems], `Test.lean`, `docs/agy-reports/m4-continuation-review.md`, `docs/m4-accelerated-5adic-shadows.md`, `docs/m4-handoff.md`, `docs/proof-blueprint.md`, `docs/proof-plan.md`, `docs/research-log.md`); `prepare_review.py` initial staged diff `/tmp/pi-m4-cycle4-review-20261225/diff.patch` (`152,678` bytes, SHA-256 `8c8fd8936ccbaa89f65ed3efe28790ae3cd63ad267063e15e0ce14f1642a95b7`); inline packet `/tmp/pi-m4-cycle4-review-20261225/full_packet.md` (`275,400` bytes, SHA-256 `1d19ec6e9bd06760ac07eab274ec28671965cf52ca7479b9196b4c7c1dc08e0e`).
+- **Full guides supplied at baseline `4fa7960`:**
+  - `AGENTS.md` (SHA-256 `196eaccb19baf890bd66b9c6ba9a440d7d61f58fbae9ea111b4f9066829fef77`)
+  - `docs/gemini-review.md` (SHA-256 `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`)
+  - `docs/code-reviews/lean-adversarial-review-prompt.md` (SHA-256 `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`)
+  - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (SHA-256 `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`)
+- **Verbatim response capture (`/tmp/pi-m4-cycle4-review-20261225/review_response.md`, raw `12375` bytes, `ends_with_nl=False`, `has_cr=False`, raw SHA-256 `e10b2fc9d08b52fe8b413d1300e4e46815d6cdd74d670d58dd24697de6d3c727`; `6` trailing-double-space hard-break lines `[113, 116, 119, 122, 127, 130]` trimmed solely to satisfy `git diff --cached --check`, giving `12363` unquoted bytes with SHA-256 `244264496e965734b2c5c8c77f2945167ab0842322fb66d75634bec6f0ec6584`):**
+
+> ## 1. Verdict
+>
+> **Changes requested before Cycle 4 acceptance.** The supplied Lean implementation supports the advertised exponential shadow, denominator valuation, complete-period grid, thickened-arc and collision-count theorems. I found no defect in those twenty theorem statements or their proof dependencies by inspection.
+>
+> The accompanying mathematical analysis contains an incorrect digit implication, an unsupported prime-survival criterion, and several finite-check and downstream-contract discrepancies. These affect acceptance of the combined research result. `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+>
+> Reviewed baseline `4fa7960d4e15fb7bc7e7d3a88594da1fe54958f6`, supplied nine-path diff SHA-256 `8c8fd8936ccbaa89f65ed3efe28790ae3cd63ad267063e15e0ce14f1642a95b7`.
+>
+> ## 2. Defects
+>
+> ### D1 — High. The prime-survival test uses the wrong coefficient
+>
+> **Location** — `docs/m4-accelerated-5adic-shadows.md:82`, §5, with downstream implications for `docs/proof-plan.md:586` and the Cycle 4 research-log decision.
+>
+> The coefficient multiplying the pole at index \(m_p\) is
+>
+> \[
+> F_t=\sum_{j=0}^{\min(k,t)}(-1)^j\binom{k}{j}16^{t-j},
+> \qquad t=N-m_p.
+> \]
+>
+> The stated condition \(p\nmid\binom{k}{t}\) does not establish \(p\nmid F_t\).
+>
+> For example, at the actual anchor \(N=78\), take admissible \(k=16\), \(m_p=77\), and prime \(p=617=8m_p+1\). This prime lies in the specified top octave. Here \(F_1=16-k=0\), although \(617\nmid\binom{16}{1}\). The pole disappears completely.
+>
+> This example refutes the general coefficient inference. It does not independently refute a specialized survival theorem restricted to \(k=\lfloor N/2\rfloor\) at the designated anchors.
+>
+> **Repair** — Replace the survival condition with \(p\nmid F_{N-m_p}\), explain uniqueness of the top-octave denominator occurrence, and record establishing sufficiently many such surviving poles as an open Cycle 5 subproblem. The binomial condition alone is especially uninformative here because the relevant primes exceed \(k\).
+>
+> ### D2 — High. The even-order inequality does not imply a leading hexadecimal `F`
+>
+> **Location** — `docs/m4-accelerated-5adic-shadows.md:46`, §3.1.
+>
+> The theorem establishes \(R^*_{N,k}<16^{N+1}\). The prose infers a leading digit `F` for every even \(k\le N\).
+>
+> Take \(N=k=0\). Then
+>
+> \[
+> R^*_{0,0}=16-\frac19,\qquad
+> \left\lfloor16\operatorname{fract}(R^*_{0,0})\right\rfloor=14.
+> \]
+>
+> The claimed universal digit conclusion is false. The checked inequality and the specific \(r=3\) digit assertion survive.
+>
+> **Repair** — Restrict the digit statement to the individually verified example or supply a separate proximity argument for the intended half-order anchors. The displayed integral in the Lean proof gives, when \(2k\le N\),
+>
+> \[
+> 0<16^{N+1}-R^*_{N,k}
+> \le \frac19(4/15)^k
+> \]
+>
+> for even \(k\). This is below \(1/16\) for \(k\ge1\). This paper repair follows directly from the integral estimate and has not been tested in Lean.
+>
+> ### D3 — High. Gate 3 uses a different window and misstates the lag complexity
+>
+> **Location** — `docs/m4-accelerated-5adic-shadows.md:66–73,391–407`, checker `tm_pts`.
+>
+> The table specifies the window \([1953,2343)\), whereas `tm_bit(t + m)` evaluates starts \(0,\ldots,389\).
+>
+> The reported total can nevertheless be recovered mathematically for the intended window. Writing \(C(n)\) for the number of Thue–Morse bit transitions among the first \(n\) adjacent pairs gives \(C(n)=n-C(\lfloor n/2\rfloor)\). Consequently,
+>
+> \[
+> C(2343)-C(1953)=1562-1302=260.
+> \]
+>
+> The four two-digit cells have multiplicities \(65,130,130,65\). Distinct cells cannot produce additional near-collisions, including across the circle seam, because `000` and `FFF` are absent. Thus the intended total is indeed
+>
+> \[
+> 2\binom{65}{2}+2\binom{130}{2}=20930.
+> \]
+>
+> The table's “quadratic across dyadic lags” wording is also untenable. Each lag contributes at most \(L-h\), and all dyadic lags together contribute at most \(O(L\log L)\).
+>
+> **Repair** — Use `tm_bit(1953 + t + m)`, rerun the checker, and replace the lag characterization with a measured maximum or a correct statement about total collisions. Refresh the embedded source, receipt and hashes.
+>
+> ### D4 — Medium. The dipole error assertion omits the enclosure margin
+>
+> **Location** — `docs/m4-accelerated-5adic-shadows.md:73,409–434`, checker `err_D_21`.
+>
+> The assertion compares the naive shadow with the truncated dipole constant. It establishes a distance exceeding \(1/9\) for that approximation. The true distance is certified only above \(1/9-\texttt{tail_D_err}\) from the displayed assertion.
+>
+> The weaker conclusion exceeding \(1/17\) survives comfortably. The collision and cell classifications already include appropriate margins.
+>
+> **Repair** — Assert `err_D_21 > Fraction(1, 9) + tail_D_err` and rerun, or weaken the recorded bound to the certified value. The stronger assertion is untested.
+>
+> ### D5 — High. The proposed sufficiency criterion lacks its essential exponent quantifier
+>
+> **Location** — `docs/m4-accelerated-5adic-shadows.md:77–82`, §5, and `docs/proof-plan.md:586`.
+>
+> A bound \(E_N(H)\le L^{1+\varepsilon}\) with an unspecified fixed positive \(\varepsilon\) does not deliver the proposed maximal-complexity argument. Cauchy–Schwarz then yields only approximately \(L^{1-\varepsilon}\) occupied cells. The entropy loss from avoiding a fixed word can be arbitrarily small as the word length increases.
+>
+> **Repair** — State the sufficient target explicitly as
+>
+> \[
+> \forall\varepsilon>0,\ \forall r_0,\ \exists r\ge r_0,\quad
+> E_{N_r}(H_r)\le L_r^{1+\varepsilon}.
+> \]
+>
+> Explain the paper reduction. If visitation fails, choose a fixed cylinder strictly inside an eventually avoided interval. Exponential shadow accuracy forces the corresponding length-\(\log_{16}H\) shadow blocks to avoid that word, apart from any discarded terminal starts. Their occupied-cell count is then \(O(H^{1-\delta_w})\) for some \(\delta_w>0\), contradicting the collision lower bound when \(\varepsilon<\delta_w\).
+>
+> A generic power saving over quadratic collisions remains a useful intermediate experiment. Its sufficiency for `V` is unestablished without the stronger exponent control.
+>
+> ### D6 — Medium. The checker receipt overstates grid verification
+>
+> **Location** — `docs/m4-accelerated-5adic-shadows.md:91`, §6 checker `grid_exps` loop and final `print`.
+>
+> The printed receipt associates the grid exponents with both `A & A_*`. The order calculation exclusively uses `shadows_A[r].denominator`. The assertions for `A_*` cover the denominator valuation and coprimality.
+>
+> **Repair** — Label the grid exponents as BBP-only in the receipt, or calculate the control orders separately. Preserve the distinction when updating the frozen evidence.
+>
+> ## 3. Nonblocking improvements
+>
+> **I1 — Make the control's shared grid explicit.**
+> `docs/m4-accelerated-5adic-shadows.md:43–52`, `docs/proof-plan.md:585`. Shared valuation alone does not establish shared grid size. The control denominators have prime factors at most \(8N+9=5^{2r}+8\), together with factors of \(15\). The same parity argument excludes \(5^{2r}\mid p-1\). Adding this short paper argument would directly substantiate the decision to suspend grid amplification. Low cost, current scope.
+>
+> **I2 — Exercise the advertised boundary contracts directly.**
+> `Test.lean:4980–5015`, `AcceleratedFiveAdicShadowAudit`. The concrete collision examples evaluate `strictCollisionCount`, while the general theorem is exercised by the signature audit. The comments also mention even \(k=0\), but the concrete strict-inequality application uses \(k=2\). Add direct theorem applications at \(L=0,4\), even \(k=0\), and a wrapped grid count. This would discriminate contract regressions from definition evaluation. Suggested checks are unrun.
+>
+> **I3 — Strengthen per-lag evidence cheaply.**
+> `docs/m4-accelerated-5adic-shadows.md:68–73`, checker `rational_collision_count`. Preserve and assert the returned maximum for `F`, and check that its colliding pairs are precisely those with \(3\mid h\). The current aggregate count and occupied-cell count do not establish their lag placement. This is a small extension to an existing computation.
+>
+> **I4 — Distinguish ordinary cell equality from proximity to the collision threshold.**
+> `docs/m4-accelerated-5adic-shadows.md:61–68`. The 390 wall-margin checks certify the true π cells. They do not certify that the true π orbit has exactly 608 near-collisions. The present shadow functional is mathematically appropriate. If an exact π collision count is desired, assert that every shadow pair's circular distance differs from \(1/256\) by more than twice the maximum window error. Otherwise retain explicit shadow labeling. Optional, current scope.
+>
+> ## 4. Open questions or missing evidence
+>
+> **Q1 — Corrected finite-check receipt.**
+> `docs/m4-accelerated-5adic-shadows.md`, §§4 and 6. The smallest caller check is one execution of the corrected checker addressing D3, D4 and D6, with the exact revised source, output and hashes. Acceptance of the currently stated finite verification depends on that evidence.
+>
+> **Q2 — Specialized top-octave survival.**
+> `docs/m4-accelerated-5adic-shadows.md:82`. Is there independent evidence for the claimed survival implication restricted to half-order 5-adic anchors? A modular evaluation of the actual \(F_t\) for the eligible primes at \(r=2,3\) would provide a useful initial falsification test. Passing these cases would leave the general theorem open. Acceptance can proceed without such a theorem once D1 is corrected and the obligation is explicitly retained.
+>
+> ## 5. Coverage and limitations
+>
+> ### Mathematical and strategic coverage
+>
+> | Obligation | Independent assessment |
+> |---|---|
+> | Exact integral and initialized shadow | Correct indexing, normalization, sign and exponent bounds in the supplied Lean source. |
+> | Valuation and complete-period grid | Correct unique minimal valuation argument, cofactor bound, principal-unit construction and period reduction. No hidden Euler-cover requirement found. |
+> | Telescoping control | Checked valuation and strict even-order inequality support the stated Lean contracts. D2 affects the stronger prose conclusion. |
+> | Thickened arcs and avoidance | Single-arc transfer and strict grid estimate are sound. The summed exceptional-set estimate is a valid paper corollary for sufficiently large anchors. |
+> | Collision interface | The strict-pair definition and fiber-count identity are correct. The checker uses the correct circular-distance threshold and pair ranges. |
+> | Initialized numerator dispersion | Open. D1 and D5 affect the proposed next research step. |
+>
+> The exact subgroup-size formula is consistent with taking the kernel of reduction from the generated subgroup modulo \(Q\) to its image modulo \(D\), using the order modulo \(5^{2r+k}\). The paper asymptotic estimates also have the required exponential decay.
+>
+> I support suspension of further grid amplification, subject to the clarification in I1. I support a bounded Priority 2 investigation with D1 and D5 corrected. The finite separation supplies a useful diagnostic. It supplies no cofinal collision estimate.
+>
+> ### Verification record
+>
+> I applied the supplied full versions of `AGENTS.md`, `docs/gemini-review.md`, `docs/code-reviews/lean-adversarial-review-prompt.md`, and `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` at the specified baseline and guide hashes.
+>
+> I inspected all nine supplied diff sections, the surrounding source excerpts, the checker and its receipt. I independently reconstructed the analytic, arithmetic and combinatorial arguments, including the separating examples and Thue–Morse count above. I found seven exposed definitions, twenty public theorem declarations, corresponding signature applications and twenty new guarded axiom audits. No prohibited proof bypass or external Lean dependency is visible in the supplied changes.
+>
+> The successful builds, axiom outputs, repository-wide counts, documentation checks, unit tests, checker execution and artifact hashes are caller receipts. I did not independently execute commands, inspect the checkout, recompute hashes, verify usage authorization, modify files or contact services.
+>
+> **Acceptance remains pending resolution of D1–D6 and Q1, followed by focused review of the substantive corrections.**
+
+**Caller dispositions on initial Cycle 4 review (`01a2ab7a-195b-7be2-bf66-5b887fd967eb`):**
+
+- **D1 (Top-octave prime pole survival criterion uses $p \nmid F_{N - m_p}$ rather than $p \nmid \binom{k}{N - m_p}$) — Implemented:** Replaced $p \nmid \binom{k}{N - m_p}$ with $p \nmid F_{N - m_p}$ ($F_t = \sum_{j=0}^{\min(k,t)} (-1)^j \binom{k}{j} 16^{t-j} = [x^t]\frac{(1-x)^k}{1-16x}$) in [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md#5-exact-downstream-mathematical-obligation-for-cycles-5), [proof-plan.md](../proof-plan.md#current-m4-priorities), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md); explained uniqueness of the top-octave occurrence $p = 8 m_p + r_p$ ($r_p \in \{1, 5\}$, $2p > 8N + 5$, $p$ coprime to $30$ and unable to divide $8m + 4$ or $8m + 6$), asserted the $(N = 78, k = 16, p = 617, F_1 = 0)$ counterexample in `checker_v2.py`, and explicitly recorded proving cofinal positive-density pole survival $p \nmid F_{N - m_p}$ as an open Cycle 5 subproblem.
+- **D2 (Even-order inequality $R^*_{N,k} < 16^{N+1}$ vs. leading hexadecimal digit `F`) — Implemented:** Updated [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md#3-telescoping-negative-control-a_n-and-boundary-thickened-circle-arc-counts-lean-parts-4--6) (§3.1 and §6 scope attribution), [proof-plan.md](../proof-plan.md#current-m4-priorities), [proof-blueprint.md](../proof-blueprint.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) to separate the Lean theorem `teleStarShadow_lt_pow_of_even` ($R^*_{N,k} < 16^{N+1}$ for all even $k \le N$, noting $R^*_{0,0} = 16 - 1/9$ has leading digit `E = 14`, verified in `checker_v2.py`) from the paper integral proximity bound $0 < 16^{N+1} - R^*_{N,k} \le \frac{1}{9}(4/15)^k < 1/16$ for even $k \ge 2$ with $2k \le N$ (which holds for $k = \lfloor N/2 \rfloor$ at every even-$k$ anchor and is verified directly at $r = 3$, $N = 1953, k = 976$, digit `F = 15`, in `checker_v2.py`).
+- **D3 (Gate 3 Thue–Morse window offset $[1953, 2343)$ and lag characterization) — Implemented:** Updated `checker_v2.py` (`tm_bit(1953 + t + m)`) and [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md#4-cauchyschwarz-collision-interface-lean-part-5--discriminating-r--3-4-gate-diagnostic) (§4.2 and §6) to evaluate Gate 3 on the exact window $[1953, 2343)$ (confirming $E(256) = 20{,}930$ and occupied cells `{0, 15, 240, 255}`), replaced `"quadratic across dyadic lags"` with the exact measured maximum single-lag count `231` (`h = 24`), and added the analytical explanation ($C(2343) - C(1953) = 260$, cell multiplicities $65, 130, 130, 65$, $O(L \log L)$ total across dyadic lags vs. quadratic total across all lags).
+- **D4 (Dipole $t = 21$ error assertion includes `tail_D_err` enclosure margin) — Implemented:** Strengthened the `checker_v2.py` assertion to `assert err_D_21 > Fraction(1, 9) + tail_D_err` (passing with exact rational arithmetic) so the true Gate-4 orbit distance from naive $R_{1953,976}^{(D)}$ at $t = 21$ ($n = 1974$) is certified strictly $> 1/9 > 1/17$.
+- **D5 (Essential $\forall \varepsilon > 0$ exponent quantifier on $E_N(H)$ for sufficiency toward `V`) — Implemented:** Updated [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md#5-exact-downstream-mathematical-obligation-for-cycles-5) (§5) and [proof-plan.md](../proof-plan.md#current-m4-priorities) (Priority 2) to state the sufficient target explicitly as $\forall \varepsilon > 0,\ \forall r_0 \in \mathbb{N},\ \exists r \ge r_0,\ E_{N_r}(H_r) \le L_r^{1+\varepsilon}$ ($H_r = 16^{\lfloor \log_{16} L_r \rfloor}$), spelled out the paper reduction from an avoided open interval via an interior length-$w$ cylinder ($O_w(H_r^{1-\delta_w})$ occupied cells vs. Cauchy–Schwarz $\gg H_r^{1-\varepsilon}$ for $\varepsilon < \delta_w$), and distinguished this $\forall \varepsilon > 0$ criterion from fixed power-saving intermediate milestones $L_r^{2-\kappa}$.
+- **D6 (Separate grid-exponent verification for $A$ and $A_*$ in checker and receipt) — Implemented:** Updated `checker_v2.py` to compute exact complete-period 5-adic grid exponents separately for both `shadows_A[r]` and `shadows_star[r]` at $r \in \{1, 2\}$ and report both (`G_A={1: 1, 2: 40}, G_star={1: 1, 2: 40}`) in `receipt_v2.txt`.
+- **I1 (Explicit paper proof of shared unconditional $G_{N,k}^* \ge 5^k$ grid on $A_*(n)$) — Implemented:** Added the paper proof in [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md#3-telescoping-negative-control-a_n-and-boundary-thickened-circle-arc-counts-lean-parts-4--6) (§3.1) and [proof-plan.md](../proof-plan.md#current-m4-priorities) (Priority 1): every prime $p \mid D_{N,k}^*$ satisfies $p = 3$ or odd $p \le 8N + 9 = 5^{2r} + 8 < 2 \cdot 5^{2r} + 1$ ($r \ge 1$), so parity excludes $5^{2r} \mid (p - 1)$ and proves $G_{N,k}^* \ge 5^k$, substantiating suspension of further grid-size amplification.
+- **I2 (Direct theorem applications at boundary parameters in `Test.lean`) — Implemented:** Updated `AcceleratedFiveAdicShadowAudit` in [Test.lean](../../Test.lean) to invoke `teleStarShadow_lt_pow_of_even 0 0` (even $k = 0$), `sq_le_card_image_mul_add_two_mul_strictCollisionCount` directly at $L = 0$ and $L = 4$, and `shiftedGrid_circleThickenedIco_count_lt` directly on the wrapped interval `circleThickenedIco 0 (1/8) (1/16)` (`u - b = -1/16 < 0`, `m = 8`).
+- **I3 (Assert `max_lag` and exact `3 ∣ h` pair characterization for `F` in checker) — Implemented:** Updated `rational_collision_count` and `main` in `checker_v2.py` to assert `(EF, occF, lagF) == (25155, 3, (387, 3))` and verify across all $75{,}855$ pairs $(i, i + h)$ that $R_{1953,976}^{(F)}$ collides at threshold $1/256$ if and only if $3 \mid h$.
+- **I4 (Distinguish $390/390$ cell-wall certification from $75{,}855$-pair collision-threshold certification) — Implemented:** Added the explicit $75{,}855$-pair threshold check $|\|16^j R_{1953,976}^{(A)} - 16^i R_{1953,976}^{(A)}\| - 1/256| > 2 \cdot 16^{390} (4/15)^{977}$ to `checker_v2.py` (passing across all pairs) and separated cell-wall certification from pair-threshold certification ($E_\pi(256) = E_{1953}(256) = 608$) in [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md#4-cauchyschwarz-collision-interface-lean-part-5--discriminating-r--3-4-gate-diagnostic) (§4.2).
+- **Q1 (Corrected finite-check receipt) — Resolved:** Executed `/tmp/pi-m4-cycle4-5adic-20261225/checker_v2.py` (SHA-256 `2508bbc25f8b017e29145a1d27b976b84b798a5cc29fdfe4d7830942336468c3`, exit `0`) producing `/tmp/pi-m4-cycle4-5adic-20261225/receipt_v2.txt` (SHA-256 `6b5f97924e909b8ebf73b853ada7059d96bbb71ea0748d17a9f45347fbef5ed3`) and embedded both verbatim in [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md#6-reproducible-exact-arithmetic-checker-and-receipt) (§6).
+- **Q2 (Modular evaluation of $F_{N - m_p} \bmod p$ at half-order 5-adic anchors $r = 2, 3$) — Resolved (with general cofinal survival retained open):** Added exact modular evaluation across all top-octave primes $p \in (4N + 3, 8N + 5]$ with $p \equiv 1, 5 \pmod 8$ in `checker_v2.py`, verifying $p \mid \operatorname{den}(R_{N,k}) \iff F_{N - m_p} \not\equiv 0 \pmod p$ and finding `24/24` (`100%`) survival at $r = 2$ ($N = 78, k = 39$) and `414/414` (`100%`) survival at $r = 3$ ($N = 1953, k = 976$), while explicitly keeping general cofinal pole survival open for Cycle 5.
+
+### Focused follow-up recheck (`01a2ab89-8ac0-7e70-9d0f-2833bd0976c6`)
+
+- **Reviewer identity & scope:** Fresh, uninvolved read-only `gpt-6.3-astra` session `01a2ab89-8ac0-7e70-9d0f-2833bd0976c6` (`codex exec -m gpt-6.3-astra --disable code_mode_host --web-search disabled --ephemeral -s read-only`, `2m49s`, `123,163` tokens, exit `0`; OpenAI meter `33% → 33%` on `afdb1338-33ae-4d64-b876-e4d7ed91ce1a` / `reset_at: 2026-12-27T00:55:01.000000Z`, credit balance `31793.4978140000` unchanged). Inspected the 9-file updated staged diff `/tmp/pi-m4-cycle4-recheck-20261225/diff.patch` (`187,564` bytes, SHA-256 `168bde75e71dd658d2e32b3f267582942b775e87679f1cbb6520cdf48f3ffe31`; inline packet `/tmp/pi-m4-cycle4-recheck-20261225/recheck_packet.md`, `325,172` bytes, SHA-256 `29678a9cd907dd1c3c45a5fd6783d6007bff87c55d9231f8b13286a62cf6beb2`) against baseline `4fa7960d4e15fb7bc7e7d3a88594da1fe54958f6` with all 4 full guides at unchanged hashes.
+- **Verbatim response (`/tmp/pi-m4-cycle4-recheck-20261225/recheck_response.md`, `9173` bytes, `ends_with_nl=False`, `has_cr=False`, byte-identical unquoted SHA-256 `9909aa935aff1d5104b816bc877ef5da8d6350524211f8661ce9a391141b67a1`):**
+
+> ## 1. Verdict
+>
+> **Accept the Cycle 4 mathematical and Lean results.** All six prior defects are resolved, all four improvements are implemented, and both evidence questions are resolved within their stated scope. I found no remaining acceptance-blocking defect.
+>
+> The strengthened collision criterion is a valid paper-level sufficient condition for `V`. However, I found a further obstruction to the proposed Cycle 5 strategy. The null control `4C` shares the entire specified top-octave prime-survival pattern with BBP at every anchor. This rules out survival alone as a distinguishing mechanism.
+>
+> Reviewed baseline `4fa7960d4e15fb7bc7e7d3a88594da1fe54958f6`, supplied nine-file staged diff SHA-256 `168bde75e71dd658d2e32b3f267582942b775e87679f1cbb6520cdf48f3ffe31`.
+>
+> `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> | ID | Location | Independent assessment |
+> |---|---|---|
+> | D1 | `docs/m4-accelerated-5adic-shadows.md` §5 | The corrected coefficient \(F_{N-m_p}\) follows by interchanging the finite sums. The uniqueness argument excludes every other denominator occurrence, and the normalization is a \(p\)-adic unit. The \(617\) counterexample is correctly retained. |
+> | D2 | §3.1 and §6 | The Lean inequality and paper digit conclusion are correctly distinguished. Factoring out \(x^{8(N-2k+1)}\) gives the claimed \(1/9\) integral factor when \(2k\le N\). The zero-order counterexample is correct. |
+> | D3 | §4.2 and `checker_v2.py`, `tm_pts` | The corrected offset covers exactly \([1953,2343)\). The transition recurrence gives \(1562-1302=260\), yielding the four multiplicities and \(20,930\) collisions. The revised dyadic-lag characterization is correct. |
+> | D4 | §4.2 and `err_D_21` | The strengthened assertion includes the enclosure margin. The reverse triangle inequality now certifies true-orbit distance strictly greater than \(1/9\). |
+> | D5 | §5 and `docs/proof-plan.md:586` | The required quantifier order is restored. Since \(H\le L<16H\), the collision bound yields \(\gg H^{1-\varepsilon}\) occupied cells, contradicting the forbidden-word upper bound for \(\varepsilon<\delta_w\). |
+> | D6 | §2.2, §6 and `exact_5adic_grid_exponent` | The checker independently factors and computes the orders for both denominators. The receipt distinguishes the two resulting exponent dictionaries correctly. |
+>
+> ### Remaining defects
+>
+> None.
+>
+> ### New defects
+>
+> None affecting the Cycle 4 acceptance claims. The strategic obstruction below concerns the proposed investigation, which the patch explicitly leaves open.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> - **I1 — Shared control grid.** The paper proof in §3.1 correctly bounds every cofactor prime and uses parity to exclude \(5^{2r}\mid p-1\). This supports suspending grid-size amplification.
+> - **I2 — Boundary contracts.** `Test.lean`, `AcceleratedFiveAdicShadowAudit`, directly applies the requested theorems at even \(k=0\), \(L=0,4\), and the wrapped eight-point grid. The wrapped interval has length \(1/4\), satisfying the theorem's length hypothesis.
+> - **I3 — Gate 2 lag evidence.** The checker tests the equivalence for every pair and asserts the maximum. Independently, the three residue classes each contain 130 indices, giving \(3\binom{130}{2}=25,155\) and maximum \(390-3=387\).
+> - **I4 — Separate collision margins.** Both margin checks are correctly normalized. Circular distance changes by at most twice the uniform pointwise error, establishing the asserted transfer of all 75,855 classifications.
+>
+> ### Remaining prior improvements
+>
+> None.
+>
+> ### New improvements
+>
+> **I5 — High strategic value. Retire top-octave survival alone as a discriminator.**
+>
+> Location — `docs/m4-accelerated-5adic-shadows.md` §5, `docs/proof-plan.md:586`, and the Cycle 5 research-log decision.
+>
+> From the supplied checker definitions,
+>
+> \[
+> A(m)-4C(m)=
+> \frac4{8m+2}+\frac2{8m+3}+\frac2{8m+4}
+> -\frac1{2(8m+7)}.
+> \]
+>
+> For every eligible prime \(p\equiv1,5\pmod8\) in the specified octave, none of these denominators is divisible by \(p\). The even denominators have smaller odd factors, and the remaining odd denominators belong to the complementary residue classes. Also \(2p>8N+7\).
+>
+> Consequently,
+>
+> \[
+> R^{(A)}_{N,k}-R^{(4C)}_{N,k}\in\mathbb Z_{(p)}.
+> \]
+>
+> The two shadows therefore have identical pole survival and identical leading pole residues at **every** eligible prime, for every \(k\le N\).
+>
+> The null control also has the required exponential shadow estimate. Its polynomial kernel has absolute value at most \(33/2\) on \([0,1]\). Applying the same backward-difference integral argument to its zero sum gives
+>
+> \[
+> |R^{(4C)}_{N,k}|
+> \le \frac{11}{10}(4/15)^k
+> \qquad (2k\le N+1).
+> \]
+>
+> At half-order anchors, \(16^L|R^{(4C)}_{N,k}|=o(1/H)\). Thus every pair eventually collides, giving \(E^{(4C)}_N(H)=\binom L2\).
+>
+> **Recommendation for Cycle 5:** Record this obstruction before investing in a general survival theorem. Require a candidate to exploit additional information distinguishing BBP from `4C`, such as complementary residue-class contributions tied to a real-phase estimate. Cofinal survival remains an open arithmetic question, but even proving it would transfer the same survival property to the null control.
+>
+> This is a paper argument derived independently from the supplied definitions. It has not been formalized or executed.
+>
+> **I6 — Make the recurrence-to-orbit transfer explicit.**
+>
+> Location — `docs/m4-accelerated-5adic-shadows.md` §5.
+>
+> The displayed sufficiency argument is sound. Its exposition would be stronger with the explicit estimate
+>
+> \[
+> d_{\mathbb R/\mathbb Z}
+> \left(y_{n+1},\operatorname{fract}(16^{t+s}R_{N,k})\right)
+> \le |\mathrm{bbpTail}(n)|+16^{t+s}b_{N,k},
+> \quad n=N+t+s.
+> \]
+>
+> Both terms tend uniformly to zero over the required offsets. This directly connects failure of the recurrence formulation of `V` to avoidance by the shadow blocks.
+>
+> **I7 — Tighten frozen-checker wording and regression assertions.**
+>
+> Location — §6, `checker_v2.py` docstring and `main`.
+>
+> The dipole docstring attributes the \(1/9+\texttt{tail_D_err}\) margin to the true orbit. The assertion establishes that stronger inequality for the truncated approximation and \(>1/9\) for the true orbit. The table and receipt correctly state the certified conclusion.
+>
+> For future reproducibility, also consider asserting the observed `grid_exps_star` dictionary, `lag_tm`, `lag_D`, and `top_octave_survival` values exactly. They are currently computed and printed, with weaker or aggregate assertions. These proposals are unrun.
+>
+> ## 4. Open questions or missing evidence
+>
+> - **Q1 — Resolved.** The corrected checker source, output, hashes and successful caller execution receipt are supplied and embedded in §6. The relevant repairs are visible in both supplied source copies.
+> - **Q2 — Resolved at the requested finite scope.** The checker evaluates the actual \(F_t\bmod p\), enumerates the correct prime interval and residue classes, and cross-checks reduced-denominator divisibility. The reported \(24/24\) and \(414/414\) outcomes address the requested falsification test. General cofinal positive-density survival remains open.
+>
+> **New acceptance-blocking questions:** None.
+>
+> The substantive mathematical uncertainty remains whether BBP-specific arithmetic information beyond the shared pole data can establish the required cofinal collision bound.
+>
+> ## 5. Coverage and limitations
+>
+> I applied all four supplied guides in full at baseline `4fa7960`, using the specified revisions.
+>
+> | Guide | Supplied SHA-256 prefix | Application |
+> |---|---|---|
+> | `AGENTS.md` | `196eaccb19ba` | Trust, scope, status and acceptance requirements |
+> | `docs/gemini-review.md` | `aa856abbedc3` | Independent review and finding dispositions |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` | Theorem meaning, dependencies, boundaries and mathematical arguments |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` | Downstream sufficiency, countermodels and research investment |
+>
+> I inspected all nine supplied diff sections, the surrounding Lean excerpts, prior response, updated checker and receipt. I independently reconstructed the principal analytic, arithmetic and combinatorial implications, including the additional `4C` obstruction. The supplied Lean changes contain seven exposed definitions, twenty public theorems, corresponding signature applications and twenty guarded axiom audits. I found no prohibited proof bypass, unauthorized dependency, or consequential formatting defect by inspection.
+>
+> The builds, kernel execution, repository-wide axiom count, documentation checks, unit tests, checker execution, artifact hashes and usage telemetry remain caller-supplied evidence. I did not execute commands, inspect the checkout, recompute hashes, modify files, delegate or contact services.
+>
+> **Review-cycle disposition:** Six defects resolved, zero remaining defects, four prior improvements implemented, three new nonblocking improvements, two prior evidence questions resolved, and zero acceptance-blocking questions remaining. Cycle 4 is suitable for acceptance within its stated mathematical scope.
+
+**Caller dispositions on focused follow-up recheck (`01a2ab89-8ac0-7e70-9d0f-2833bd0976c6`):**
+
+- **I5 (Retire `(1, 5) mod 8` top-octave pole survival alone as a discriminator because $R_{N,k}^{(A)} - R_{N,k}^{(4C)} \in \mathbb{Z}_{(p)}$ while $|R_{N,k}^{(4C)}| \le \frac{11}{10}(4/15)^k$ gives $E_N^{(4C)}(H) = \binom{L}{2}$) — Deferred to Research Cycle 5 (next cycle, pointer recorded in [m4-handoff.md](../m4-handoff.md) and [research-log.md](../research-log.md)):** Independently confirmed by Carbon's preliminary `/tmp` test during the recheck (`835/835` surviving top-octave primes and `389/389` non-integral lags $16^i(16^h-1)R_{1953,976}^{(4C)} \notin \mathbb{Z}$ coexisting with `100%` collisions on `4 C`, plus sporadic half-order cancellation $F_{16}(1) = 0$ at $N = 33, k = 16, p = 257$). Deferred from the Cycle 4 commit solely to keep `docs/m4-accelerated-5adic-shadows.md` and `docs/proof-plan.md` byte-identical to the accepted rechecked patch `168bde75...`; triggered immediately at the start of **Research Cycle 5**, which formalizes both the `4C`/control top-octave non-separation barrier and the collision-to-`V` reduction in Lean 4 before testing genuinely discriminating real-phase/complementary-class mechanisms.
+- **I6 (Explicit recurrence-to-orbit circular distance transfer $d_{\mathbb{R}/\mathbb{Z}}(y_{n+1}, \operatorname{fract}(16^{t+s} R_{N,k})) \le |\mathrm{bbpTail}(n)| + 16^{t+s} b_{N,k}$) — Deferred to Research Cycle 5 (pointer recorded in [m4-handoff.md](../m4-handoff.md) and [research-log.md](../research-log.md)):** Triggered immediately in **Research Cycle 5**, where the complete quantitative and asymptotic collision-complexity-to-`V` sufficiency theorem (including explicit `bbpTail n` + `16^(t+s) b_{N,k}` interior transfer to `bbpRecurrence (n + 1) ∈ Set.Ioo a b`) is formalized and kernel-checked in Lean 4.
+- **I7 (Exact dictionary/tuple regression assertions in checker and dipole docstring wording) — Deferred to Research Cycle 5 (pointer recorded in [m4-handoff.md](../m4-handoff.md)):** Deferred from the Cycle 4 commit so the accepted frozen `checker_v2.py` (`2508bbc2...`) and `receipt_v2.txt` (`6b5f9792...`) in `docs/m4-accelerated-5adic-shadows.md` remain untouched; triggered on the Cycle 5 exact rational checker (which asserts exact tuple/dictionary values on all diagnostics).
+
+**Cycle 4 acceptance review summary.** Two complete independent acceptance-review passes (`01a2ab7a-195b-7be2-bf66-5b887fd967eb`, `01a2ab89-8ac0-7e70-9d0f-2833bd0976c6`). Six defects (`D1–D6`) fixed (`0` remaining defects, `0` Lean defects across both passes), four prior nonblocking improvements (`I1–I4`) implemented, three new forward-looking nonblocking improvements (`I5–I7`) deferred with explicit pointers to Research Cycle 5, and two open evidence questions (`Q1–Q2`) resolved (`0` acceptance-blocking questions remaining). Subsequent edits record this final review outcome only (updating the Blueprint row to `**Kernel checked and independently reviewed**` and recording the final review summary and `I5–I7` Cycle 5 pointers in `docs/research-log.md` and `docs/m4-handoff.md`). `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
