@@ -13,39 +13,59 @@ At the next authorized strategy checkpoint compare provisional choices with
 actual decisions. Evaluate the added cost and benefit at process review.
 V, its indexing and all theorem contracts remain unchanged.
 
-### Active M4 session checkpoint — 2026-12-25 (Research cycle 1)
+### Active M4 session checkpoint — 2026-12-25 (Research cycles 1–2)
 
-- **Checkout & cycle count:** `feature/attempt-11` from baseline `3900280`.
-  Completed **Research cycle 1** under the 2026-12-24 unified research process
-  ([log receipt](research-log.md#research-cycle-1--2026-12-25--dyadic-permitted-shift-equivalence-irrational-sum-countermodels-and-wall-c-anchor-rigidity);
-  [mathematical owner](m4-fourier-windows.md#exact-sparse-window-equivalence-irrational-sum-countermodels-and-wall-c-dyadic-rigidity)).
-  Next scheduled strategy review: **cycle 3**; process review: **cycle 9**.
+- **Checkout & cycle count:** `feature/attempt-11` from baseline `3900280`
+  (Cycle 1 published at `512d71d`). Completed **Research cycles 1 and 2** under
+  the 2026-12-24 unified research process
+  ([Cycle 1 receipt](research-log.md#research-cycle-1--2026-12-25--dyadic-permitted-shift-equivalence-irrational-sum-countermodels-and-wall-c-anchor-rigidity),
+  [owner](m4-fourier-windows.md#exact-sparse-window-equivalence-irrational-sum-countermodels-and-wall-c-dyadic-rigidity);
+  [Cycle 2 receipt](research-log.md#research-cycle-2--2026-12-25--weyl-free-one-sided-bbp-disjunctivity-and-intermediate-block-transfer-test),
+  [owner](m4-one-sided-disjunctivity.md)).
+  Next scheduled strategy review: **cycle 3** (next cycle); process review: **cycle 9**.
 - **OpenAI usage baseline & checkpoints (first-block 5-point ceiling; Carbon tracked separately):**
   Account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, plan `prolite`, weekly window
   (`604800`s) `reset_at: 2026-12-27T00:55:01.000000Z`, credit balance
   `31793.4978140000` unchanged across all readings (schema 1, exit 0, nonstale):
   - Session start `2026-12-25T01:07:21.277381Z`: `38%` remaining (`62%` used).
-  - Pre-Astra `2026-12-25T01:17:57.824582Z` and post-Astra exploration
-    `2026-12-25T01:26:53.533847Z`: `37%` remaining; pre-review
-    `2026-12-25T01:35:58.438498Z` and post-initial-review
-    `2026-12-25T01:39:51.699070Z`: `36%` remaining (`2` percentage points charged
-    conservatively against the 5-point first-block ceiling; `3` points remaining
-    before hard stop at `33%`).
+  - Cycle 1 Astra exploration + acceptance reviews (`01a2aacd`, `01a2aad8`,
+    `01a2aae0`, `01a2aae4`): `36%` remaining (`2` percentage points charged
+    conservatively).
+  - Pre-Cycle-2-review `2026-12-25T02:20:27.213146Z` and all three Cycle 2
+    acceptance-review checkpoints (`01a2ab02` at `02:26:06Z`, `01a2ab0d` at
+    `02:38:54Z`, `01a2ab17` at `02:48:10Z`): `35%` remaining (`65%` used; `3`
+    percentage points charged conservatively against the 5-point first-block
+    ceiling; `2` points remaining before hard stop at `33%`, reserved for
+    Cycle 3 strategy + acceptance reviews).
 - **Mathematical status (`V` / M4 remain open):**
-  `DyadicComparison.lean` now exports six kernel-checked bidirectional/reduction
-  theorems (`301` repo-wide `#print axioms` guards in `Test.lean`, strictly
-  `[propext, Classical.choice, Quot.sound]`), proving that cofinal permitted-shift
-  placement of `bbpPartialSumRat (2^s)` is equivalent (`↔`) to visitation of
-  `bbpRecurrence (2^s + j + 1)` and `fract(16^(2^s + j) * pi)` on the ultra-sparse
-  windows `2^s + J_s` (`|J_s| = Θ(s² / log s) = Θ((log log Q)² / log log log Q)`).
-  Models I & II eliminate the `C = 32/21 ∈ ℚ` loophole of `F` (even when `V`
-  holds!), while Wall-C dyadic anchor rigidity proves no nonzero
-  `R(n) = ∑_{r=1}^{8B} c_r/(8n+r)` can satisfy `log den(W_{2^s}^R) = o(2^s)`
-  without rational telescoping (`R = 0` if `W_{2^s}^R ∈ ℤ`). Searches relying
-  solely on those shared `J_s` invariants are suspended; Cycle 2 investigates
-  whether Wall-C rational-forcing structure (e.g. on `log 2` / `A(n)` via
-  multi-anchor differences or one-sided positivity/anti-clustering) yields an
-  independently justified bridge to unrestricted cofinal visitation `V`.
+  - *Cycle 1 (`DyadicComparison.lean`, `6` public theorems):* Cofinal permitted-shift
+    placement of `bbpPartialSumRat (2^s)` is equivalent (`↔`) to visitation on
+    `2^s + J_s` (`|J_s| = Θ(s² / log s)`), Models I & II eliminate the rational-sum
+    loophole on `J_s` (even when `V` holds), and Wall-C dyadic anchor rigidity
+    rules out `log den(W_{2^s}^R) = o(2^s)` for non-telescoping `R(n) = ∑_{r=1}^{8B} c_r/(8n+r)`.
+  - *Cycle 2 (`OneSidedBBPDisjunctivity.lean`, `12` public theorems, `313`
+    repo-wide `#print axioms` guards in `Test.lean`, zero `WeylDifferencing`
+    modules in its 18-module transitive project closure):* Proves Weyl-free
+    one-sided hexadecimal disjunctivity (`IsDisjunctive 16`) and base-16
+    non-normality (`¬ Stoneham.IsNormalInBase 16`) for the explicit positive
+    irrational 17-adic cancelling-dipole BBP constant `dipole17BBPConst`,
+    upgrades all `17`-cover actual BBP prefixes to strict quarter-interior
+    cylinder hits (`d = w + 1`), and proves sufficiency of a joint `(hcell, hblock)`
+    witness (`|(bbpPartialSum (N + t) - 16^t * bbpPartialSum N) - z| < 1/(8 * 16^w)`)
+    for `π` word occurrence at `N + t` (`N ≥ 16^w`). By inspection of
+    `bbpCover_prefix_quarter_interior_in_period`'s contract, complete-period
+    discrepancy supplies no short hitting-time bound; the separate analytical
+    arguments in [m4-one-sided-disjunctivity.md](m4-one-sided-disjunctivity.md#32-barrier-b--piecewise-gate-1-carry-law-and-anti-phase-locking-on-4-cn-and-fn)
+    show `4 C(n)` (via the carry-`1` branch of its piecewise modulo-`1` identity)
+    and `F(n)` (via `wallCFRecurrence_avoids`) cancel all target frozen visits
+    in `(3/4, 7/8)`; and the finite `A(n)` vs. `4 C(n)` diagnostic (`checker_v3.py`,
+    non-cover anchor `N = 36`, `1 ≤ t < 240`, digit `12`) finds `0` joint
+    `(hcell, hblock)` witnesses on both `A(n)` (`0/6` frozen `[49/64, 51/64)`
+    hits) and `4 C(n)` (`0/3`), while measuring `14` `[12/16, 13/16)` visits on
+    `A(n)` (`0/14` with `dist(B_{36,t}, ℤ) < 1/128`) versus `0` on `4 C(n)`.
+    Cycle 3 investigates candidate invariants distinguishing `A(n)` (and mirror
+    `-A^-(n) = A(n) - 4 C(n)`) from rational-sum Wall-C and piecewise models,
+    followed by the scheduled Cycle 3 Strategy Review.
 
 ## Research process transition — 2026-12-24
 

@@ -10734,3 +10734,418 @@ Eleven defects (`D1–D11`) fixed and rechecked (`0` remaining defects), four
 nonblocking improvements (`I1–I4`) implemented and rechecked, four open
 questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+## Research cycle 2 — 2026-12-25
+
+### Initial independent Astra acceptance review (`01a2ab02-987e-7173-a7b7-03c91ccecf12`)
+
+- **Reviewer model & session:** `gpt-6.3-astra` via `codex exec` in a fresh, uninvolved read-only context (`session id: 01a2ab02-987e-7173-a7b7-03c91ccecf12`; `--disable code_mode_host --web-search disabled --ephemeral -s read-only`; `70,932` tokens, `2m31s`, exit `0`; OpenAI allowance meter `35% → 35%`, credit balance `31793.4978140000` unchanged).
+- **Reviewed scope & baseline:** 8-file staged index diff against `512d71dd9478ce0baa5e37c602c59c3ea7e3befa` (`PiDisjunctivity.lean`, `PiDisjunctivity/OneSidedBBPDisjunctivity.lean`, `Test.lean`, `docs/m4-handoff.md`, `docs/m4-one-sided-disjunctivity.md`, `docs/proof-blueprint.md`, `docs/proof-plan.md`, `docs/research-log.md`; `81,792` bytes, SHA-256 `30fcaa15468a54a48a9dabed1ee87104567f63f3c29b50d4b5b8f19bf50b1d89`; packet `/tmp/pi-m4-cycle2-review-20261225/full_packet.md`, SHA-256 `d02712db763df47700a51811bf50400b7fca84d2b07abfcef0df0fe2e7c639ec`).
+- **Guides supplied in full at `512d71d`:**
+  - `AGENTS.md` (`196eaccb19baf890bd66b9c6ba9a440d7d61f58fbae9ea111b4f9066829fef77`)
+  - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`)
+  - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`)
+  - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`)
+- **Verbatim response capture (`/tmp/pi-m4-cycle2-review-20261225/review_response.md`, raw `11428` bytes, `ends_with_nl=False`, `has_cr=False`, raw SHA-256 `caf88a92fd38419fdb083b5b67016c743ae5ebb6d890484495c6fceb390a3b1b`; `13` trailing-double-space hard-break lines trimmed solely to satisfy `git diff --cached --check`, giving `11402` unquoted bytes with SHA-256 `9c9fe2092a9b54787499b3ed86dc8e59e5b66d824b550512bb72f700fe7405d4`):**
+
+> ## 1. Verdict
+>
+> **Changes requested.** The supplied Lean proofs support the unconditional positive, irrational, disjunctive, non-normal dipole construction and the conditional π transfer theorem. I found no mathematical defect in those theorem statements or their visible proof chains.
+>
+> The transfer analysis contains a false universal identity, an incorrect cylinder endpoint, and unsupported implications concerning π and the proposed research priorities. These block acceptance of the eight-file patch as submitted. `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Quarter-interior placement at admissible anchors | Supported by the supplied discrepancy theorem |
+> | Signed perturbation and π transfer | Valid conditional reduction |
+> | Dipole positivity, convergence, disjunctivity, irrationality and non-normality | Supported by the supplied proofs |
+> | Intermediate-block control at the same qualifying shift | Open |
+> | Universal Gate-1 fractional-part identity | Refuted by D1 |
+> | Necessity of the proposed Cycle 3 invariant | Unsupported by D5 |
+>
+> ## 2. Defects
+>
+> **D1 — High. The universal Gate-1 carry identity is false.**
+> `docs/m4-one-sided-disjunctivity.md:70–74`, `docs/research-log.md:9550`.
+>
+> Write \(a=\operatorname{fract}(16^tS_N)\) and \(u=S_{N+t}\) for the null model. Since \(0<u<1\),
+>
+> \[
+> a+\operatorname{fract}(B_{N,t})=
+> \begin{cases}
+> u & a\le u,\\
+> 1+u & a>u.
+> \end{cases}
+> \]
+>
+> The documented identity asserts the second branch for every shift.
+>
+> A concrete counterexample follows from the supplied `null_4C` formula. Take \(N=1,t=14\). Direct rational arithmetic gives
+>
+> \[
+> S_1=\frac{1072}{45045},\qquad
+> \operatorname{fract}(16^{14}S_1)=\frac{67}{45045}.
+> \]
+>
+> Indeed \(16^{15}\equiv1\pmod{45045}\) and \(1072=16\cdot67\). Meanwhile, positivity of \(S_{16}\) gives
+>
+> \[
+> S_{15}>-\frac{4C(16)}{16}>
+> \frac1{512}>\frac{67}{45045},
+> \]
+>
+> where \(-4C(16)>10/132-4/129-1/270>1/32\).
+>
+> Thus the sum of fractional parts equals \(S_{15}\), contradicting the asserted universal formula.
+>
+> **Repair:** State the piecewise identity or restrict the carry-one conclusion to frozen hits in \((3/4,7/8)\). The intended cancellation of those visits survives unchanged. Add the counterexample as an exact checker regression. High confidence in the finding and algebraic repair. The regression is unrun.
+>
+> **D2 — High. The checker tests the wrong digit-12 quarter-interior.**
+> `docs/m4-one-sided-disjunctivity.md:72–74,89`, `docs/research-log.md:9550`, supplied `checker.py`, frozen-hit loop.
+>
+> The correct interval is
+>
+> \[
+> [(12+1/4)/16,(12+3/4)/16)=[49/64,51/64).
+> \]
+>
+> The checker uses \([49/64,55/64)\), which also contains the entire digit-13 quarter-interior and the intervening gap. The seven reported hits therefore do not establish seven digit-12 quarter-interior hits.
+>
+> **Repair:** Use `Fraction(51, 64)` as the upper endpoint, rerun the count, revise the threshold and receipts accordingly, and update every associated numerical claim. Retain the wider interval separately if useful. The corrected count is unknown from the supplied evidence.
+>
+> **D3 — High. The π avoidance equivalence does not follow from the BBP split.**
+> `docs/m4-one-sided-disjunctivity.md:76–78`, `docs/research-log.md:9551`.
+>
+> Failure of the small-block condition at qualifying frozen hits does not imply that π avoids the cylinder. A larger perturbation can preserve membership, and π can visit at shifts where the frozen prefix misses the quarter-interior.
+>
+> For example, a frozen point at the cylinder midpoint and a positive block displacement of \(3/(16\cdot16^w)\), with zero tail, violates the proposed \(1/(8\cdot16^w)\) bound while retaining the word. This separates the claimed implication at the level of the stated inequalities.
+>
+> **Repair:** Delete the biconditional. State precisely that a common witness satisfying `hcell` and `hblock` is sufficient. Cylinder avoidance excludes such witnesses by contraposition. No converse has been established. Preserve both hypotheses in the handoff and research-log summaries.
+>
+> **D4 — Medium. Barrier A overstates what the period calculation establishes.**
+> `docs/m4-one-sided-disjunctivity.md:56–64`, `docs/proof-plan.md:588`, `docs/m4-handoff.md`, Cycle 2 mathematical status.
+>
+> The \(N=36\) calculation demonstrates enormous periods at one anchor. It supplies no lower bound on the first qualifying hit at admissible cover anchors. In particular, \(r+(w+1)=2\) is incompatible with \(r>1\), so this example is outside the new cover theorem for every \(w\).
+>
+> Moreover, the reported \(P_{36}/T_0=1\) means stepping by \(T_0\) fixes the entire rational phase at this example. It cannot demonstrate nontrivial pure 17-adic grid translations there. A large full period alone does not force target hits to occur late.
+>
+> **Repair:** Label this a finite scale diagnostic at a non-cover anchor. Replace the assertion about generic hit locations with the supported observation that the complete-period guarantee supplies no sufficiently short hitting-time bound. Distinguish any separately established asymptotic order bounds from this calculation.
+>
+> **D5 — Medium. The proposed strategy restriction is stronger than the countermodel evidence.**
+> `docs/m4-one-sided-disjunctivity.md:68,78`, `docs/proof-plan.md:588`, `docs/research-log.md:9552–9554`.
+>
+> The examples eliminate arguments relying solely on properties shared with the relevant avoiding models. They do not establish that every viable mechanism must explicitly combine global rational forcing and irrationality. Other distinguishing arithmetic information remains logically possible. The dipole itself also demonstrates that global rational-function forcing is unnecessary for disjunctivity in the broader series class.
+>
+> **Repair:** Retain the proposed coupling as a justified Cycle 3 candidate. Reopen the suspended route upon any independently demonstrated invariant that excludes the relevant countermodels and controls the required joint witnesses. Remove the mathematical necessity claim.
+>
+> **D6 — Medium. The blueprint prematurely records acceptance.**
+> `docs/proof-blueprint.md:107`, `docs/research-log.md:9555`.
+>
+> The blueprint says “Kernel checked and independently reviewed” while the cycle receipt records pending review. This review identifies outstanding defects.
+>
+> **Repair:** Record caller-validated, independent acceptance pending until substantive corrections and focused recheck are complete.
+>
+> ## 3. Nonblocking improvements
+>
+> **I1 — Complete the advertised theorem-type audits.**
+> `Test.lean:4507–4560`.
+>
+> The explicit type examples cover ten public results through six individual applications and one four-result conjunction. `dipole17Block_pos` and `summable_dipole17Block` receive axiom guards but lack corresponding explicit type examples.
+>
+> Add those two applications or narrow the “12 declarations” type-audit comment. Low cost and useful protection against interface drift.
+>
+> **I2 — Make the transfer test discriminate between the actual and null coefficients.**
+> Supplied `checker.py`, `main()` transfer loop, and `docs/research-log.md:9547–9550`.
+>
+> The loop evaluates block cancellation only for `4C`. The actual \(A\) calculation stops at denominator and order diagnostics. For the corrected cell, separately report frozen-hit counts, simultaneous small-block counts, and combined-phase hits for both models over the same finite window. Record explicitly whether the stated separation criterion passed, failed, or remained inconclusive. This is a small, unrun extension.
+>
+> **I3 — Correct checker provenance and stale descriptions.**
+> Supplied `checker.py` opening docstring and transfer-loop comment, `docs/m4-one-sided-disjunctivity.md:82–91`.
+>
+> The docstring advertises different stage indices and a zero-digit desert check absent from the executable assertions. The comment says shifts through 80 while the loop reaches 119. Align these descriptions with execution. Preserve the script or its exact source in durable review evidence because a `/tmp` path and digest alone cannot reproduce it after deletion.
+>
+> **I4 — Correct the baseline declaration reference.**
+> `docs/research-log.md:9545`.
+>
+> The supplied `DenominatorGrid.lean:127–135` names the theorem `bbpCover_prefix_words`. Replace `bbpCover_prefix_all_words_in_period` with that declaration. This makes the claimed baseline improvement directly traceable.
+>
+> ## 4. Open questions or missing evidence
+>
+> **Q1 — Transitive import independence.**
+> `PiDisjunctivity/OneSidedBBPDisjunctivity.lean:8–15`, `docs/m4-one-sided-disjunctivity.md:48`.
+>
+> The visible imports and proof applications support the absence of direct Weyl-differencing use. The transitive import graph was not supplied, and axiom guards cannot establish its contents.
+>
+> **Smallest caller check:** Supply the recursive module dependency closure for the standalone module, identifying any `WeylDifferencing` or exponential-sum modules. This is required for the stronger advertised import-graph claim. Alternatively, narrow that claim to the demonstrated proof dependencies.
+>
+> **Q2 — Exact checker-to-Lean coefficient correspondence.**
+> Supplied `checker.py`, `null_4C`, and `PiDisjunctivity/BBP/WallCAvoidingModels.lean`.
+>
+> The surrounding excerpts establish universal prefix bounds but omit the defining equation of `nullBBPFourRat`.
+>
+> **Smallest caller check:** Supply that definition and the inclusive prefix definition. This confirms the exact counterexample in D1 and numerical receipts against the project constants. The carry distinction itself follows directly from fractional-part arithmetic.
+>
+> **Q3 — Exact normality predicate.**
+> `PiDisjunctivity/OneSidedBBPDisjunctivity.lean`, `not_isNormalInBase_dipole17BBPConst`.
+>
+> The proof visibly contradicts convergence of the \([0,1/2)\) prefix frequency to \(1/2\). The supplied `Stoneham/Normality.lean:830–910` excerpt omits the predicate definition.
+>
+> **Smallest caller check:** Supply `Stoneham.IsNormalInBase` and its immediately referenced frequency definition to complete independent statement verification.
+>
+> ## 5. Coverage and limitations
+>
+> Reviewed the supplied eight-file patch against baseline `512d71dd9478ce0baa5e37c602c59c3ea7e3befa`, identified by the caller’s SHA-256 `30fcaa15468a54a48a9dabed1ee87104567f63f3c29b50d4b5b8f19bf50b1d89`.
+>
+> Read and applied all four guides supplied in full at that baseline.
+>
+> - `AGENTS.md`
+> - `docs/gemini-review.md`
+> - `docs/code-reviews/lean-adversarial-review-prompt.md`
+> - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md`
+>
+> Independently inspected the written propositions, proof dependencies, word quantifiers, inclusive-prefix indexing, signed perturbation margins, rational-denominator irrationality argument, stage collapse, geometric tail estimates, desert counting, checker logic, and strategy implications. The dipole proof preserves one common start for every digit, including leading zeros. The π theorem correctly retains the frozen-hit hypothesis and uses the tail at \(N+t\).
+>
+> All build, test, axiom, documentation, Git, and checker execution outcomes are caller receipts. I invoked no tools, performed no independent compilation or execution, and did not recompute hashes. Proposed checks and repairs remain unrun.
+>
+> **Acceptance remains blocked pending D1–D6 disposition, resolution of material evidence questions, and focused independent recheck of substantive corrections.**
+
+**Caller dispositions after initial review (`D1–D6`, `I1–I4`, `Q1–Q3`):**
+
+- **D1 — Fixed:** Replaced the false universal carry-`1` assertion in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.2 and [research-log.md](../research-log.md) with the exact piecewise Gate-1 carry identity ($a + \operatorname{fract}(B_{N,t}^{(4C)}) = u$ when $a \le u$, and $1 + u$ when $a > u$, for $a = \operatorname{fract}(16^t S_N^{(4C)})$ and $u = S_{N+t}^{(4C)} \in (0, 1)$), added the exact carry-`0` regression $(N = 1, t = 14)$ ($S_1^{(4C)} = 1072/45045$, $a = 67/45045 < S_{15}^{(4C)} < 1/40$) to `checker_v2.py`, and restricted the carry-`1` anti-phase-locking conclusion to target cells above $1/40$ (such as $[49/64, 51/64)$ and $[3/4, 7/8)$ when $N + t \ge 1$).
+- **D2 — Fixed:** Updated `checker_v2.py` (`7dabb282b6503a89042453bce2c13e8befca34b41c48fa565a0bec515e2bea19`), [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §§3.2–3.3, and [research-log.md](../research-log.md) to evaluate the exact digit-`12` quarter-interior $[49/64, 51/64)$ separately from the wider $(3/4, 7/8)$ sub-interval $[49/64, 55/64)$.
+- **D3 — Fixed:** Removed the unsupported biconditional in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §§2.1 & 3.3, [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md); stated accurately that a joint `(hcell, hblock)` witness is sufficient for word occurrence in $\pi$ (so cylinder avoidance excludes joint witnesses by contraposition, while neither `hcell` nor `hblock` is necessary).
+- **D4 — Fixed:** Reframed Barrier A in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.1, [proof-plan.md](../proof-plan.md), and [m4-handoff.md](../m4-handoff.md) accurately: `bbpCover_prefix_quarter_interior_in_period` supplies no short hitting-time bound ($t = O(1)$ or $t \ll N$), while $N = 36$ is labeled explicitly as a non-cover first-$17^2$ finite scale diagnostic ($r + (w + 1) = 2$ violates `hr : 1 < r`, and $P_{36}/T_0 = 1$ means $17 \mid T_0$, fixing the rational phase under $T_0$-steps).
+- **D5 — Fixed:** Removed the mathematical necessity claim in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.3, [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md); retained global $c_n \in \mathbb{Q}(n)$ + irrational period sum as a concrete Cycle 3 candidate while keeping reopening open to any independently demonstrated invariant excluding the relevant countermodels.
+- **D6 — Fixed:** Updated the new row in [proof-blueprint.md](../proof-blueprint.md) to `**Kernel checked**` with a direct link to this review record rather than prematurely asserting completed review acceptance before the focused recheck.
+- **I1 — Implemented:** Added explicit full-type `example` checks for `dipole17Block_pos` and `summable_dipole17Block` in `Test.lean` (`OneSidedBBPDisjunctivityAudit`), matching all `12` public theorems and `12` `#print axioms` guards.
+- **I2 — Implemented:** Extended `checker_v2.py` to evaluate `A(n)` and `4 C(n)` side by side across $1 \le t < 240$ at $N = 36$ on $[49/64, 51/64)$ (`A=(6, 0, 0, 14, 23)` vs. `4C=(3, 0, 0, 0, 14)`), exposing and recording the negative generic-shift transfer result (`0/6` small-block `< 1/128` hits on `A(n)` despite `14` total `[12/16, 13/16)` cylinder hits via non-small displacements).
+- **I3 — Implemented:** Aligned `checker_v2.py` stage indices ($k = 0, 1, 2$, $w = 0, 1, 2$, $273$ cells) with `OneSidedBBPDisjunctivity.lean`, added an explicit stage-`0` $16\times$ desert assertion on $[69, 1104)$, aligned all docstring/comment ranges, and embedded `checker_v2.py` verbatim in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §4 for durable reproducibility.
+- **I4 — Implemented:** Corrected `bbpCover_prefix_all_words_in_period` to `bbpCover_prefix_words` (`DenominatorGrid.lean:127`) in [research-log.md](../research-log.md).
+- **Q1 — Answered & supplied:** Executed recursive import traversal from `PiDisjunctivity.OneSidedBBPDisjunctivity`; its complete 18-module `PiDisjunctivity.*` closure is `BBP.Series`, `BBP.Orbit`, `BBP.RationalPrefix`, `BBP.PrimeDenominator`, `BBP.EulerCover`, `PrimeGrid17`, `Definitions`, `RationalHexOrbit`, `ShiftedGrid`, `RationalGridDiscrepancy`, `BlockValue`, `Digits`, `Cylinders`, `FiniteWordDiscrepancy`, `BBP.DenominatorGrid`, `BBP.Tail`, `Stoneham.Normality`, and `OneSidedBBPDisjunctivity` (zero `WeylDifferencing` or exponential-sum modules; recorded in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §2.2 and supplied in the focused recheck packet).
+- **Q2 — Answered & supplied:** Included `PiDisjunctivity/BBP/WallCAvoidingModels.lean:35..58` (`nullBBPFourRat` and `nullBBPFourPartialSumRat`) verbatim in the focused recheck packet, confirming exact correspondence with `null_4C` and `prefix_table` in `checker_v2.py`.
+- **Q3 — Answered & supplied:** Included `PiDisjunctivity/Stoneham/Normality.lean:148..168` (`IsEquidistributedModOne` and `IsNormalInBase`) verbatim in the focused recheck packet and cited the predicate in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §2.2.
+
+### First focused independent Astra recheck (`01a2ab0d-d446-7201-ab17-417ee262112f`)
+
+- **Reviewer model & session:** `gpt-6.3-astra` via `codex exec` in a fresh read-only context (`session id: 01a2ab0d-d446-7201-ab17-417ee262112f`; `--disable code_mode_host --web-search disabled --ephemeral -s read-only`; `74,273` tokens, `2m24s`, exit `0`; OpenAI allowance meter `35% → 35%`, credit balance `31793.4978140000` unchanged).
+- **Reviewed scope & baseline:** 9-file staged index diff against `512d71dd9478ce0baa5e37c602c59c3ea7e3befa` (`115,622` bytes, SHA-256 `502908ac467ff6dc64210fcdffa91b31ae5effdb2ce304c1c26fbc6cff00da53`; packet `/tmp/pi-m4-cycle2-recheck-20261225/recheck_packet.md`, SHA-256 `49887546db6d9015743edaf2878564d9aa3d683f01e4c296d9546a921444755c`).
+- **Verbatim response capture (`/tmp/pi-m4-cycle2-recheck-20261225/recheck_response.md`, `8955` bytes, `ends_with_nl=False`, `has_cr=False`, byte-identical unquoted SHA-256 `78e1c0fe26f72ba88aeb2624d5a137c34e049c7f577c5a848b20225b4de9affd`):**
+
+> ## 1. Verdict
+>
+> **Changes requested.** The Lean results support the unconditional positive, irrational, disjunctive, non-normal dipole construction and the conditional π transfer theorem. I found no new Lean proof or trust defect.
+>
+> The revised transfer analysis still contains an incorrect inequality and draws conclusions beyond the checker’s evidence. These issues block acceptance of the nine-file patch. `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.
+>
+> ## 2. Recheck status and defects
+>
+> ### Previous findings
+>
+> | ID | Status | Assessment |
+> |---|---|---|
+> | D1 | **Partially resolved** | The piecewise carry identity and exact carry-zero regression are correct. One overgeneralized inequality remains. |
+> | D2 | Resolved | The checker and documentation distinguish `[49/64,51/64)` from `[49/64,55/64)` correctly. |
+> | D3 | Resolved | The common-witness sufficiency statement and avoidance contrapositive are correct. |
+> | D4 | **Partially resolved** | The non-cover diagnostic and period interpretation are corrected. The asserted smallest admissible anchor requires additional evidence under Q4. |
+> | D5 | Resolved | Global rational forcing coupled with irrationality is now a candidate. Other distinguishing invariants remain eligible. |
+> | D6 | Resolved | The blueprint records kernel checking without claiming completed independent acceptance. |
+> | I1 | Implemented | All 12 public theorem types are exercised, including both previously omitted applications. All 12 axiom guards are present. |
+> | I2 | **Partially implemented** | Both models receive comparable measurements. The subsequent interpretation exceeds the measured statistics under D7. |
+> | I3 | **Partially implemented** | Stage indices, desert verification, loop bounds and durable source are corrected. One checker-description mismatch remains under D9. |
+> | I4 | Implemented | `bbpCover_prefix_words` matches `DenominatorGrid.lean:127`. |
+> | Q1 | Resolved | The supplied 18-module project closure excludes the named Weyl-differencing and exponential-sum modules. |
+> | Q2 | Resolved | The seven coefficient terms and inclusive prefix recurrence match `WallCAvoidingModels.lean:41–49`. |
+> | Q3 | Resolved | `Normality.lean:151–161` confirms precisely the frequency predicate contradicted by the desert proof. |
+>
+> ### Remaining defect
+>
+> **D1 — Medium. The revised carry-one argument contains a false inequality.**
+>
+> `docs/m4-one-sided-disjunctivity.md`, §3.2, Gate 1, carry-one bullet.
+>
+> The text assumes \(a\ge 1/40\) and concludes
+>
+> \[
+> u<1/40<49/64\le a.
+> \]
+>
+> The last inequality does not follow. Using the supplied exact prefix, take \(N=1,t=1\). Then
+>
+> \[
+> a=\frac{17152}{45045}\in(1/40,49/64).
+> \]
+>
+> The carry-one conclusion nevertheless holds because \(u<1/40\le a\).
+>
+> **Repair.** Use \(u<1/40\le a\) for the general branch. State \(49/64\le a\) separately for the two designated checker intervals. The piecewise identity, equality case, and \((1,14)\) regression remain valid.
+>
+> ### New defects
+>
+> **D7 — High. The checker does not establish that all 14 actual-prefix cylinder hits occur through non-small displacements.**
+>
+> `docs/m4-one-sided-disjunctivity.md`, opening impact statement, §3.3 and §4 checker loop. Also `docs/m4-handoff.md`, `docs/proof-plan.md:588`, `docs/research-log.md:9550`, and the I2 disposition in `docs/agy-reports/m4-continuation-review.md`.
+>
+> The checker increments `total_cyl12` independently, but evaluates `dist_int(B_Nt) < block_tol` only inside the frozen quarter-interior branch.
+>
+> The reported \(A=(6,0,0,14,23)\) establishes that all 14 combined-cylinder hits occur outside the frozen quarter-interior. It does not determine their block distances.
+>
+> For example,
+>
+> \[
+> a=\frac{97}{128},\qquad B=\frac1{256}
+> \]
+>
+> gives a frozen point outside the quarter-interior, a combined point inside the digit-12 cylinder, and \(\operatorname{dist}(B,\mathbb Z)<1/128\). This separates the two assertions mathematically.
+>
+> **Repair.** Count small-block displacements independently among all combined-cylinder hits. Report that count for both models and revise the affected statements accordingly. Alternatively, remove the unmeasured displacement characterization and retain the established frozen-cell distinction.
+>
+> The proposed additional measurement is unrun. The actual count remains unknown.
+>
+> **D8 — Medium. The finite diagnostic is generalized into an unsupported claim about transfer outside shadow windows.**
+>
+> `docs/m4-one-sided-disjunctivity.md`, §3 introduction, §3.3 and closing scope paragraph. Also `docs/research-log.md:9550–9554`, `docs/proof-plan.md:588`, and the Cycle 2 handoff.
+>
+> The experiment establishes failure of the simultaneous criterion at six qualifying shifts for one word, one anchor and one finite window. It supplies no general failure theorem for other shifts, anchors, words or asymptotic regimes.
+>
+> Moreover, small blocks themselves readily occur. At \(N=36,t=1\),
+>
+> \[
+> 0<B_{36,1}^{(A)}=A(37)
+> <4\left(\frac1{297}-\frac1{302}\right)
+> =\frac{20}{297\cdot302}<\frac1{128}.
+> \]
+>
+> More generally, \(A(N+1)=O(N^{-2})\) follows directly from the displayed coefficients. The unresolved issue is simultaneous placement in the desired frozen cell.
+>
+> **Repair.** State that the diagnostic found zero joint witnesses in the tested window and failed to discriminate the models through that criterion. Retain suspension of the naive route as a research-priority decision. Remove language asserting general falsification outside shadow windows or a general absence of small-block guarantees.
+>
+> This leaves the conditional Lean theorem and the identified research obstruction intact.
+>
+> **D9 — Low. The embedded checker still advertises broader carry-one verification than it executes.**
+>
+> `docs/m4-one-sided-disjunctivity.md`, §4, checker docstring item 3 and transfer loop.
+>
+> The docstring claims an assertion at every frozen hit in \((3/4,7/8)\). The executable assertions cover `[49/64,55/64)` and its narrower subset. The omitted outer portions receive no such assertion.
+>
+> **Repair.** Restrict the docstring to the interval actually tested or add an independent assertion over the advertised interval. The universal mathematical carry argument remains available after D1 is repaired.
+>
+> ## 3. Nonblocking improvements
+>
+> **I5 — Make the numerical regression enforce its reported outcome.**
+>
+> `docs/m4-one-sided-disjunctivity.md`, §4, final `stats` assertions.
+>
+> The current assertions allow `PASS` even if the actual-model small-block count becomes positive or its combined-at-quarter-interior count changes. Those fields determine the reported transfer verdict.
+>
+> After resolving D7, assert the complete expected statistic tuples for this frozen deterministic fixture, including the additional measurement if retained. This is a low-cost protection against future checker drift. The proposed change is unrun.
+>
+> ## 4. Open questions or missing evidence
+>
+> **Q4 — Does \(r=2,w=0\) satisfy the cover congruence?**
+>
+> `docs/m4-one-sided-disjunctivity.md`, §3.1.
+>
+> The claim that \(614=(17^3-1)/8\) is the smallest cover anchor requires both `hr` and `hcong`. The supplied theorem requires
+>
+> \[
+> 2\equiv1\pmod{\mathrm{bbpCoverLcm}(1)}.
+> \]
+>
+> The definition or evaluation of `bbpCoverLcm 1` is absent from the supplied context.
+>
+> **Smallest resolution.** Supply its definition and evaluation, or replace the assertion with the established lower bound that every admissible anchor has \(N\ge614\). The exclusion of \(N=36\) already follows from `hr` alone.
+>
+> No other material evidence questions remain from Q1–Q3.
+>
+> ## 5. Coverage and limitations
+>
+> Reviewed the supplied nine-file staged patch against baseline `512d71dd9478ce0baa5e37c602c59c3ea7e3befa`, identified by caller SHA-256 `502908ac467ff6dc64210fcdffa91b31ae5effdb2ce304c1c26fbc6cff00da53`.
+>
+> Read and applied all four supplied guides in full.
+>
+> - `AGENTS.md`
+> - `docs/gemini-review.md`
+> - `docs/code-reviews/lean-adversarial-review-prompt.md`
+> - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md`
+>
+> Independently inspected the theorem hypotheses, common-witness quantifiers, signed margins, inclusive-prefix indexing, dipole cancellation, geometric tail bounds, normality contradiction, theorem-type applications, axiom guards, project import graph, checker predicates, numerical receipt interpretation and strategy dispositions.
+>
+> The initial review quotation preserves the substantive response, including all six defects, four improvements, three evidence questions and coverage limitations. The documented 26-byte reduction is consistent with trimming 13 double-space hard breaks. I did not independently verify byte equality or hashes.
+>
+> The build, Lean audit, documentation, unittest, Git and checker execution results are caller receipts. I invoked no tools, executed no checks, and made no changes.
+>
+> **Acceptance remains blocked by D1 and D7–D9, together with the unresolved anchor assertion in Q4.** The mathematical dipole result and conditional π transfer reduction remain supported.
+
+**Caller dispositions after first focused recheck (`D1`, `D7–D9`, `I5`, `Q4`):**
+
+- **D1 — Fixed:** Corrected the general carry-`1` inequality in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.2 to $u = S_{N+t}^{(4C)} < \frac{1}{40} \le a$ whenever $a \ge \frac{1}{40}$ ($N + t \ge 1$), added the exact carry-`1`-below-$49/64$ regression $(N = 1, t = 1)$ ($a = 17152/45045 \in (1/40, 49/64)$, $a + \operatorname{fract}(B_{1,1}^{(4C)}) = 1 + S_2^{(4C)}$) to `checker_v3.py`, and stated $a > 3/4 > 1/40 > u$ separately for $[49/64, 51/64)$ and $(3/4, 7/8)$.
+- **D7 — Fixed:** Added `small_block_at_cyl12` directly in `checker_v3.py` (`ecae1e74ec790330084571e0d855bec948032b0c3da6632d14acfdcbeed0c001`), measuring $\operatorname{dist}(B_{36,t}, \mathbb{Z}) < 1/128$ across all `14` `total_cyl12` shifts on `A(n)` (and `4 C(n)`), yielding `0/14` (`stats["A"] == (6, 0, 0, 14, 0, 23)`, `stats["4C"] == (3, 0, 0, 0, 0, 14)`), and updated [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) with that directly measured statistic.
+- **D8 — Fixed:** Removed all generalizations beyond the tested finite window across [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md), [proof-blueprint.md](../proof-blueprint.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md); explicitly recorded and asserted in `checker_v3.py` that small blocks do occur at short shifts ($0 < B_{36,1}^{(A)} = A(37) < 1/128$, while $\operatorname{fract}(16 S_{36}^{(A)}) \notin [49/64, 51/64)$), framed the `0` joint `(hcell, hblock)` count strictly as a finite diagnostic failing to discriminate the models in that window, and retained suspension of unguided joint-witness searches strictly as a research-priority decision.
+- **D9 — Fixed:** Added an explicit executable assertion over the entire open interval `Fraction(3, 4) < f_frozen < Fraction(7, 8)` on `4 C(n)` in `checker_v3.py` so the checker executes every carry-`1` check advertised in its docstring.
+- **I5 — Implemented:** Added exact deterministic fixture assertions `assert stats["A"] == (6, 0, 0, 14, 0, 23)` and `assert stats["4C"] == (3, 0, 0, 0, 0, 14)` in `checker_v3.py` (embedded verbatim in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §4).
+- **Q4 — Resolved:** Replaced the unverified smallest-anchor equality claim in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.1 with the established lower bound: `hr : 1 < r` alone forces $r + (w + 1) \ge 3$ and hence $N \ge (17^3 - 1)/8 = 614$ for every admissible cover anchor (already excluding $N = 36$ without requiring $2 \equiv 1 \pmod{\mathrm{bbpCoverLcm}(1)}$).
+
+### Second focused independent Astra recheck (`01a2ab17-dcb0-78e1-9354-c3973a0084d6`)
+
+- **Reviewer model & session:** `gpt-6.3-astra` via `codex exec` in a fresh read-only context (`session id: 01a2ab17-dcb0-78e1-9354-c3973a0084d6`; `--disable code_mode_host --web-search disabled --ephemeral -s read-only`; `66,637` tokens, `1m11s`, exit `0`; OpenAI allowance meter `35% → 35%`, credit balance `31793.4978140000` unchanged).
+- **Reviewed scope & baseline:** 9-file staged index diff against `512d71dd9478ce0baa5e37c602c59c3ea7e3befa` (`130,511` bytes, SHA-256 `c81c45fafea33341100d0bc3c998e6d856e463343100a8185462b37d12b0a6d6`; packet `/tmp/pi-m4-cycle2-recheck2-20261225/recheck2_packet.md`, SHA-256 `22ec70cfff5bb6887577a9691ee19fe737519c705c86a6f5215016a1a72238ed`).
+- **Verbatim response capture (`/tmp/pi-m4-cycle2-recheck2-20261225/recheck2_response.md`, `2901` bytes, `ends_with_nl=False`, `has_cr=False`, byte-identical unquoted SHA-256 `a970658a1201e5e2bbf3f385437c6cd3b70c6292bdc1e7bfe1e63f8f861657a0`):**
+
+> ## 1. Verdict
+>
+> **Changes requested for one remaining documentation defect.** D1, D7, D9, I5 and Q4 are resolved. D8’s finite-window interpretation and research-priority decision are corrected, with one remaining evidence-attribution issue.
+>
+> The unconditional dipole construction and conditional π transfer theorem remain supported. `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+>
+> ## 2. Defects
+>
+> **D8 — Low, partially resolved. The handoff still overstates the diagnostic’s evidentiary scope.**
+>
+> `docs/m4-handoff.md`, Cycle 2 mathematical-status bullet.
+>
+> The handoff attributes both the absence of a short hitting-time guarantee and confirmation of `F(n)` cancellation to the finite `checker_v3.py` diagnostic.
+>
+> The checker evaluates only `A(n)` and `4 C(n)` at the non-cover anchor \(N=36\). The hitting-time limitation follows from inspecting the complete-period theorem’s contract. The `F(n)` cancellation follows from the separate analytical argument in §3.2 of `m4-one-sided-disjunctivity.md`.
+>
+> **Repair.** Attribute these three conclusions separately in the handoff. Retain the checker’s exact numerical results unchanged. High confidence in the finding and proposed wording correction. No additional computation is needed for this distinction.
+>
+> ## 3. Nonblocking improvements
+>
+> None remaining.
+>
+> **I5 implemented.** Both complete six-component statistic tuples are now enforced by executable assertions.
+>
+> ## 4. Open questions or missing evidence
+>
+> None remaining.
+>
+> **Q4 resolved.** The lower bound \(r+(w+1)\ge3\) implies \(N\ge614\) without requiring evidence that equality is attainable under `hcong`.
+>
+> ## 5. Coverage and limitations
+>
+> Reviewed the supplied nine-file staged diff against baseline `512d71dd9478ce0baa5e37c602c59c3ea7e3befa`, identified by caller SHA-256 `c81c45fafea33341100d0bc3c998e6d856e463343100a8185462b37d12b0a6d6`.
+>
+> | Item | Recheck outcome |
+> |---|---|
+> | D1 | Correct general inequality, separate target-interval argument and both carry regressions |
+> | D7 | Independent measurement across all combined-cylinder hits supports `0/14` |
+> | D8 | Finite conclusions and priority decision corrected, residual handoff attribution above |
+> | D9 | Executable assertion covers the entire advertised open interval |
+> | I5 | Exact deterministic tuple assertions present |
+> | Q4 | Valid lower-bound replacement |
+>
+> Read and applied all four supplied guides in full, including both adversarial review guides. Inspected the unchanged Lean contracts and audits, embedded checker logic, mathematical arguments, numerical receipt and updated status documents.
+>
+> Build, test, axiom-audit, Git and checker execution outcomes are caller receipts. I invoked no tools, executed no checks, recomputed no hashes and made no changes.
+>
+> **Acceptance remains pending the narrow D8 handoff correction.** No new Lean, mathematical-transfer or checker-computation defect was identified.
+
+**Caller disposition after second focused recheck (`D8` narrow handoff attribution):**
+
+- **D8 — Fixed:** Separated the three evidence attributions in [m4-handoff.md](../m4-handoff.md) so the absence of a short hitting-time guarantee is attributed to `bbpCover_prefix_quarter_interior_in_period`'s complete-period contract, `4 C(n)` and `F(n)` target-visit cancellation in $(3/4, 7/8)$ is attributed to the analytical arguments in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md#32-barrier-b--piecewise-gate-1-carry-law-and-anti-phase-locking-on-4-cn-and-fn), and `checker_v3.py` is credited strictly with the $N = 36, 1 \le t < 240$ `A(n)` vs. `4 C(n)` numerical counts (`(6, 0, 0, 14, 0, 23)` vs. `(3, 0, 0, 0, 0, 14)`). Per the reviewer's disposition (*"High confidence in the finding and proposed wording correction. No additional computation is needed for this distinction"*), this non-substantive prose-attribution fix completes Cycle 2 review acceptance.
+
+**Cycle summary.** Three complete responses (`01a2ab02`, `01a2ab0d`, `01a2ab17`).
+Nine defects (`D1–D9`) fixed (`0` remaining defects, `0` Lean defects across all
+three passes), five nonblocking improvements (`I1–I5`) implemented, four open
+questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
+`V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.

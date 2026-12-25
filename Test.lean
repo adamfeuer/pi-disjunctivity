@@ -4499,3 +4499,188 @@ info: 'PiDisjunctivity.Stoneham.exists_twoTierGrowBBP_isNormalInBase' depends on
 #print axioms PiDisjunctivity.Stoneham.exists_twoTierGrowBBP_isNormalInBase
 
 end Wave3StonehamAudit
+
+namespace OneSidedBBPDisjunctivityAudit
+
+open PiDisjunctivity
+
+-- Full theorem-type audits for OneSidedBBPDisjunctivity (12 declarations).
+
+example (x : ℝ) (P : ℕ) (hP : 0 < P) (w : ℕ) (epsilon : ℝ)
+    (hepsilon : epsilon < 1 / (2 * (16 : ℝ) ^ w))
+    (hdisc : ∀ u v : ℝ, 0 ≤ u → u < v → v ≤ 1 →
+      |(hexadecimalPrefixIcoCount x P u v : ℝ) / (P : ℝ) - (v - u)| ≤ epsilon)
+    (s : Fin w → Fin 16) :
+    ∃ t < P, Int.fract ((16 : ℝ) ^ t * x) ∈
+      Set.Ico (((blockValue w s : ℝ) + 1 / 4) / (16 : ℝ) ^ w)
+        (((blockValue w s : ℝ) + 3 / 4) / (16 : ℝ) ^ w) :=
+  quarter_interior_occurs_before_of_discrepancy x P hP w epsilon hepsilon hdisc s
+
+example (w : ℕ) : 1 / (17 : ℝ) ^ (w + 1) < 1 / (2 * (16 : ℝ) ^ w) :=
+  grid17_mesh_lt_half_cylinder w
+
+example (w r : ℕ) (hr : 1 < r)
+    (hcong : r ≡ 1 [MOD bbpCoverLcm (w + 1)]) (s : Fin w → Fin 16) :
+    let N := (17 ^ (r + (w + 1)) - 1) / 8
+    ∃ t < orderOf (16 : ZMod (bbpPartialSumRat N).den),
+      Int.fract ((16 : ℝ) ^ t * (bbpPartialSumRat N : ℝ)) ∈
+        Set.Ico (((blockValue w s : ℝ) + 1 / 4) / (16 : ℝ) ^ w)
+          (((blockValue w s : ℝ) + 3 / 4) / (16 : ℝ) ^ w) :=
+  bbpCover_prefix_quarter_interior_in_period w r hr hcong s
+
+example (y : ℝ) (hy : 0 ≤ y) (N t w : ℕ) (S : ℝ) (s : Fin w → Fin 16)
+    (hcell : Int.fract ((16 : ℝ) ^ t * S) ∈
+      Set.Ico (((blockValue w s : ℝ) + 1 / 4) / (16 : ℝ) ^ w)
+        (((blockValue w s : ℝ) + 3 / 4) / (16 : ℝ) ^ w))
+    (z : ℤ) (δ : ℝ)
+    (heq : (16 : ℝ) ^ (N + t) * y = (16 : ℝ) ^ t * S + (z : ℝ) + δ)
+    (hδ : |δ| < 1 / (4 * (16 : ℝ) ^ w)) :
+    ∀ i : Fin w, baseDigit 16 y (N + t + i.val) = (s i).val :=
+  word_occurs_of_quarter_interior_perturbation y hy N t w S s hcell z δ heq hδ
+
+example (N t w : ℕ) (hN : 16 ^ w ≤ N) (s : Fin w → Fin 16)
+    (hcell : Int.fract ((16 : ℝ) ^ t * (bbpPartialSumRat N : ℝ)) ∈
+      Set.Ico (((blockValue w s : ℝ) + 1 / 4) / (16 : ℝ) ^ w)
+        (((blockValue w s : ℝ) + 3 / 4) / (16 : ℝ) ^ w))
+    (z : ℤ)
+    (hblock : |(bbpPartialSum (N + t) - (16 : ℝ) ^ t * bbpPartialSum N) - (z : ℝ)| <
+      1 / (8 * (16 : ℝ) ^ w)) :
+    ∀ i : Fin w, baseDigit 16 Real.pi (N + t + i.val) = (s i).val :=
+  pi_word_of_bbpPrefix_block_perturbation N t w hN s hcell z hblock
+
+example (x : ℝ) (hx : 0 ≤ x) (h : IsDisjunctive 16 x) : Irrational x :=
+  irrational_of_isDisjunctive x hx h
+
+example (k : ℕ) : 0 < dipole17Block k :=
+  dipole17Block_pos k
+
+example : Summable dipole17Block :=
+  summable_dipole17Block
+
+example : 0 < dipole17BBPConst ∧ Irrational dipole17BBPConst ∧
+    IsDisjunctive 16 dipole17BBPConst ∧ ¬ Stoneham.IsNormalInBase 16 dipole17BBPConst :=
+  ⟨dipole17BBPConst_pos, irrational_dipole17BBPConst,
+    isDisjunctive_dipole17BBPConst, not_isNormalInBase_dipole17BBPConst⟩
+
+-- Concrete boundary instantiations: empty word `w = 0`, single digit `w = 1` with both negative
+-- and positive signed perturbations, and stage-0 anchor/span definitional checks.
+
+example : dipole17Anchor 0 = 1 ∧ dipole17Span 0 = 68 ∧ dipole17Anchor 1 = 1136 :=
+  ⟨rfl, rfl, rfl⟩
+
+example : ∀ i : Fin 0,
+    baseDigit 16 (3 / 8 : ℝ) (0 + 0 + i.val) = ((Fin.elim0 : Fin 0 → Fin 16) i).val :=
+  word_occurs_of_quarter_interior_perturbation (3 / 8) (by norm_num) 0 0 0 (1 / 2) Fin.elim0
+    (by
+      rw [show blockValue 0 (Fin.elim0 : Fin 0 → Fin 16) = 0 from rfl, pow_zero, one_mul,
+        Int.fract_eq_self.mpr ⟨by norm_num, by norm_num⟩]
+      exact ⟨by norm_num, by norm_num⟩)
+    0 (-1 / 8) (by norm_num) (by norm_num)
+
+example : (∃ n, ∀ i : Fin 2,
+    baseDigit 16 dipole17BBPConst (n + i.val) = (fun _ : Fin 2 => (⟨0, by decide⟩ : Fin 16)) i) :=
+  isDisjunctive_dipole17BBPConst 2 (fun _ => ⟨0, by decide⟩)
+
+-- Concrete `w = 1` signed-perturbation boundary checks (negative and positive `δ`) for digit `12`.
+example : baseDigit 16 ((12 + 1 / 2 - 1 / 8 : ℝ) / 16) 0 = 12 ∧
+    baseDigit 16 ((12 + 1 / 2 + 1 / 8 : ℝ) / 16) 0 = 12 := by
+  let s12 : Fin 1 → Fin 16 := fun _ => ⟨12, by decide⟩
+  have hbv : blockValue 1 s12 = 12 := by decide
+  have hcell : Int.fract ((16 : ℝ) ^ 0 * ((12 + 1 / 2 : ℝ) / 16)) ∈
+      Set.Ico (((blockValue 1 s12 : ℝ) + 1 / 4) / (16 : ℝ) ^ 1)
+        (((blockValue 1 s12 : ℝ) + 3 / 4) / (16 : ℝ) ^ 1) := by
+    rw [hbv, pow_zero, one_mul, Int.fract_eq_self.mpr ⟨by norm_num, by norm_num⟩]
+    exact ⟨by norm_num, by norm_num⟩
+  have hneg := word_occurs_of_quarter_interior_perturbation
+    ((12 + 1 / 2 - 1 / 8 : ℝ) / 16) (by norm_num) 0 0 1 ((12 + 1 / 2 : ℝ) / 16) s12 hcell
+    0 (-1 / 128) (by norm_num) (by norm_num) ⟨0, by decide⟩
+  have hpos := word_occurs_of_quarter_interior_perturbation
+    ((12 + 1 / 2 + 1 / 8 : ℝ) / 16) (by norm_num) 0 0 1 ((12 + 1 / 2 : ℝ) / 16) s12 hcell
+    0 (1 / 128) (by norm_num) (by norm_num) ⟨0, by decide⟩
+  exact ⟨hneg, hpos⟩
+
+-- Guarded axiom audits for OneSidedBBPDisjunctivity (12 declarations).
+
+/--
+info: 'PiDisjunctivity.quarter_interior_occurs_before_of_discrepancy' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.quarter_interior_occurs_before_of_discrepancy
+
+/--
+info: 'PiDisjunctivity.grid17_mesh_lt_half_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.grid17_mesh_lt_half_cylinder
+
+/--
+info: 'PiDisjunctivity.bbpCover_prefix_quarter_interior_in_period' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpCover_prefix_quarter_interior_in_period
+
+/--
+info: 'PiDisjunctivity.word_occurs_of_quarter_interior_perturbation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.word_occurs_of_quarter_interior_perturbation
+
+/--
+info: 'PiDisjunctivity.pi_word_of_bbpPrefix_block_perturbation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_word_of_bbpPrefix_block_perturbation
+
+/--
+info: 'PiDisjunctivity.irrational_of_isDisjunctive' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_of_isDisjunctive
+
+/--
+info: 'PiDisjunctivity.dipole17Block_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dipole17Block_pos
+
+/--
+info: 'PiDisjunctivity.summable_dipole17Block' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.summable_dipole17Block
+
+/--
+info: 'PiDisjunctivity.dipole17BBPConst_pos' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dipole17BBPConst_pos
+
+/--
+info: 'PiDisjunctivity.isDisjunctive_dipole17BBPConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.isDisjunctive_dipole17BBPConst
+
+/--
+info: 'PiDisjunctivity.irrational_dipole17BBPConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_dipole17BBPConst
+
+/--
+info: 'PiDisjunctivity.not_isNormalInBase_dipole17BBPConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_isNormalInBase_dipole17BBPConst
+
+end OneSidedBBPDisjunctivityAudit
