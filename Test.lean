@@ -5502,3 +5502,339 @@ info: 'PiDisjunctivity.sq_sub_mean_le_sum_sq_sub_mean' depends on axioms:
 #print axioms PiDisjunctivity.sq_sub_mean_le_sum_sq_sub_mean
 
 end CollisionVisitationBridgeAudit
+
+section ExceptionalDirectionLiftAudit
+
+open PiDisjunctivity
+
+-- Definitional exposure checks (`rfl`) for all 4 `@[expose]` definitions.
+example (r L : ℕ) (h : ℤ) (Y : ℝ) (c : ℕ) :
+    fiveAdicWindowExpSum r L h Y c =
+      (∑ i ∈ Finset.range L,
+        Stoneham.eCircle ((h : ℝ) * (16 : ℝ) ^ i * (Y + (c : ℝ) / (5 : ℝ) ^ (2 * r)))) /
+        (L : ℂ) := rfl
+
+example (r : ℕ) :
+    bbpCutoffPrefixRat r =
+      let N := (5 ^ (2 * r) - 1) / 8
+      (∑ m ∈ Finset.range N, (16 : ℚ) ^ (N - m) * bbpCoeffRat m) +
+        4 / (5 : ℚ) ^ (2 * r) := rfl
+
+example (r : ℕ) :
+    bbpPrimaryDir r =
+      let q := ((5 : ℚ) ^ (2 * r)) * bbpCutoffPrefixRat r
+      ((q.num : ZMod (5 ^ (2 * r))) * ((q.den : ZMod (5 ^ (2 * r))))⁻¹).val := rfl
+
+example (N k ℓ : ℕ) :
+    bbpPochhammerDen N k ℓ =
+      ∏ j ∈ Finset.range (k + 1), (8 * (N - k + j) + ℓ) := rfl
+
+-- Exact signature audits for all 15 public theorems in ExceptionalDirectionLift.
+example :
+    ∀ (r L : ℕ) (_hr : 1 ≤ r) (_hL : 1 ≤ L) (h : ℤ) (_hh : h ≠ 0) (Y : ℝ),
+      (∑ c ∈ Finset.range (5 ^ (2 * r)), ‖fiveAdicWindowExpSum r L h Y c‖ ^ 2) ≤
+        ((5 ^ (2 * r) : ℕ) : ℝ) / (L : ℝ) +
+          5 * ((Nat.gcd h.natAbs (5 ^ (2 * r - 1)) : ℕ) : ℝ) :=
+  @PiDisjunctivity.sum_norm_sq_fiveAdicWindowExpSum_le
+
+example :
+    ∀ (r L m : ℕ) (_hr : 1 ≤ r) (_hL : 1 ≤ L) {a b : ℝ}
+      (_ha : 0 ≤ a) (_hab : a < b) (_hb : b ≤ 1)
+      (_hm : 2 / (b - a) ^ 2 < (m : ℝ)) (Y : ℝ),
+      (((Finset.range (5 ^ (2 * r))).filter
+        (fun c : ℕ => ∀ i < L,
+          Int.fract ((16 : ℝ) ^ i * (Y + (c : ℝ) / (5 : ℝ) ^ (2 * r))) ∉
+            Set.Ioo a b)).card : ℝ) ≤
+        4 * ((m : ℝ) - 1) ^ 2 * (((5 ^ (2 * r) : ℕ) : ℝ) / (L : ℝ) + 5 * ((m : ℝ) - 1)) :=
+  @PiDisjunctivity.card_fiveAdicExceptionalDirections_le
+
+example :
+    ∀ {a b : ℝ} (_ha : 0 ≤ a) (_hab : a < b) (_hb : b ≤ 1),
+      ∃ C : ℕ, ∀ r ≥ 2, ∀ Y : ℝ,
+        let L := ((5 ^ (2 * r) - 1) / 8) / 5
+        ((Finset.range (5 ^ (2 * r))).filter
+          (fun c : ℕ => ∀ i < L,
+            Int.fract ((16 : ℝ) ^ i * (Y + (c : ℝ) / (5 : ℝ) ^ (2 * r))) ∉
+              Set.Ioo a b)).card ≤ C :=
+  @PiDisjunctivity.exists_uniform_bound_fiveAdicExceptionalDirections
+
+example :
+    ∀ (r : ℕ),
+      let N := (5 ^ (2 * r) - 1) / 8
+      bbpPartialSumRat N - bbpCutoffPrefixRat r =
+        -2 / (8 * (N : ℚ) + 4) - 1 / (8 * (N : ℚ) + 5) - 1 / (8 * (N : ℚ) + 6) :=
+  @PiDisjunctivity.bbpPartialSumRat_sub_bbpCutoffPrefixRat
+
+example :
+    ∀ (r : ℕ), ¬ 5 ∣ (((5 : ℚ) ^ (2 * r)) * bbpCutoffPrefixRat r).den :=
+  @PiDisjunctivity.not_five_dvd_mul_bbpCutoffPrefixRat_den
+
+example :
+    ∀ (r : ℕ),
+      ((5 : ℤ) ^ (2 * r + 1)) ∣
+        (((5 : ℚ) ^ (2 * (r + 1))) * bbpCutoffPrefixRat (r + 1) -
+          ((5 : ℚ) ^ (2 * r)) * bbpCutoffPrefixRat r).num :=
+  @PiDisjunctivity.five_pow_dvd_bbpCutoffPrefixRat_step_num
+
+example : ∀ (r : ℕ), bbpPrimaryDir r < 5 ^ (2 * r) :=
+  @PiDisjunctivity.bbpPrimaryDir_lt
+
+example : bbpPrimaryDir 0 = 0 :=
+  @PiDisjunctivity.bbpPrimaryDir_zero
+
+example : bbpPrimaryDir 1 = 9 :=
+  @PiDisjunctivity.bbpPrimaryDir_one
+
+example :
+    ∀ (r : ℕ), ¬ 5 ∣ (bbpCutoffPrefixRat r - (bbpPrimaryDir r : ℚ) / (5 : ℚ) ^ (2 * r)).den :=
+  @PiDisjunctivity.not_five_dvd_sub_bbpPrimaryDir_den
+
+example : ∀ (r : ℕ), bbpPrimaryDir (r + 1) % 5 ^ (2 * r) = bbpPrimaryDir r :=
+  @PiDisjunctivity.bbpPrimaryDir_succ_mod
+
+example : ∀ (r : ℕ) (_hr : 1 ≤ r), bbpPrimaryDir r % 5 = 4 :=
+  @PiDisjunctivity.bbpPrimaryDir_mod_five
+
+example :
+    ∀ (r : ℕ) {a b η : ℝ} (_ha : 0 ≤ a) (_hb : b ≤ 1)
+      (_herr :
+        (16 : ℝ) ^ (((5 ^ (2 * r) - 1) / 8) / 5) *
+            (4 / 15 : ℝ) ^ (((5 ^ (2 * r) - 1) / 8) / 2 + 1) +
+          8 / (15 * (8 * (((5 ^ (2 * r) - 1) / 8 : ℕ) : ℝ) + 9)) ≤ η)
+      (_hnonexc :
+        let N := (5 ^ (2 * r) - 1) / 8
+        let k := N / 2
+        let L := N / 5
+        let Y := (bbpAccelShadowRat N k : ℝ) - (bbpPrimaryDir r : ℝ) / (5 : ℝ) ^ (2 * r)
+        bbpPrimaryDir r ∉
+          (Finset.range (5 ^ (2 * r))).filter
+            (fun c : ℕ => ∀ i < L,
+              Int.fract ((16 : ℝ) ^ i * (Y + (c : ℝ) / (5 : ℝ) ^ (2 * r))) ∉
+                Set.Ioo (a + η) (b - η))),
+      let N := (5 ^ (2 * r) - 1) / 8
+      let L := N / 5
+      ∃ n, N ≤ n ∧ n < N + L ∧ bbpRecurrence (n + 1) ∈ Set.Ioo a b :=
+  @PiDisjunctivity.bbpRecurrence_visit_of_bbpPrimaryDir_nonExceptional
+
+example :
+    ∀ (_hnonexc : ∀ a' b' : ℝ, 0 ≤ a' → a' < b' → b' ≤ 1 → ∀ r₀ : ℕ, ∃ r ≥ r₀,
+        let N := (5 ^ (2 * r) - 1) / 8
+        let k := N / 2
+        let L := N / 5
+        let Y := (bbpAccelShadowRat N k : ℝ) - (bbpPrimaryDir r : ℝ) / (5 : ℝ) ^ (2 * r)
+        bbpPrimaryDir r ∉
+          (Finset.range (5 ^ (2 * r))).filter
+            (fun c : ℕ => ∀ i < L,
+              Int.fract ((16 : ℝ) ^ i * (Y + (c : ℝ) / (5 : ℝ) ^ (2 * r))) ∉
+                Set.Ioo a' b'))
+      (a b : ℝ) (_ha : 0 ≤ a) (_hab : a < b) (_hb : b ≤ 1) (N₀ : ℕ),
+      ∃ n ≥ N₀, bbpRecurrence (n + 1) ∈ Set.Ioo a b :=
+  @PiDisjunctivity.bbpRecurrence_hitsOpenIntervals_late_of_cofinal_nonExceptional
+
+example :
+    ∀ (N k : ℕ) (_hk : k < N),
+      bbpAccelShadowRat N (k + 1) - bbpAccelShadowRat N k =
+        (-1 : ℚ) ^ k *
+          (((16 : ℚ) ^ k * (8 : ℚ) ^ k * (Nat.factorial k : ℚ)) / (15 : ℚ) ^ (k + 1)) *
+          (4 / (bbpPochhammerDen N k 1 : ℚ) -
+            2 / (bbpPochhammerDen N k 4 : ℚ) -
+            1 / (bbpPochhammerDen N k 5 : ℚ) -
+            1 / (bbpPochhammerDen N k 6 : ℚ)) :=
+  @PiDisjunctivity.bbpAccelShadowRat_succ_sub_eq_pochhammer
+
+-- Non-vacuous boundary and concrete instantiations.
+example : bbpCutoffPrefixRat 0 = 4 := by
+  unfold bbpCutoffPrefixRat
+  norm_num
+
+example :
+    bbpPrimaryDir 2 % 25 = 9 ∧ bbpPrimaryDir 3 % 5 = 4 ∧ bbpPrimaryDir 2 < 625 := by
+  refine ⟨?_, bbpPrimaryDir_mod_five 3 (by decide), ?_⟩
+  · simpa only [show 5 ^ (2 * 1) = 25 by norm_num, bbpPrimaryDir_one] using
+      bbpPrimaryDir_succ_mod 1
+  · simpa only [show 5 ^ (2 * 2) = 625 by norm_num] using bbpPrimaryDir_lt 2
+
+example : bbpPochhammerDen 2 1 1 = 9 * 17 := by
+  unfold bbpPochhammerDen
+  norm_num [Finset.prod_range_succ]
+
+example :
+    bbpAccelShadowRat 2 1 - bbpAccelShadowRat 2 0 =
+      (1 / 15 : ℚ) * (4 / 17 - 2 / 20 - 1 / 21 - 1 / 22) := by
+  rw [bbpAccelShadowRat_succ_sub_eq_pochhammer 2 0 (by decide)]
+  unfold bbpPochhammerDen
+  norm_num
+
+example :
+    (∑ c ∈ Finset.range 25, ‖fiveAdicWindowExpSum 1 1 1 0 c‖ ^ 2) ≤ 30 := by
+  have h := sum_norm_sq_fiveAdicWindowExpSum_le 1 1 (by decide) (by decide) 1 (by decide) 0
+  norm_num at h ⊢
+  exact h
+
+example (Y : ℝ) :
+    (∑ c ∈ Finset.range 625, ‖fiveAdicWindowExpSum 2 50 (-5) Y c‖ ^ 2) ≤ 75 / 2 := by
+  have h :=
+    sum_norm_sq_fiveAdicWindowExpSum_le 2 50 (by decide) (by decide) (-5) (by decide) Y
+  have hgcd : Nat.gcd (-5 : ℤ).natAbs (5 ^ (2 * 2 - 1)) = 5 := by decide
+  rw [hgcd] at h
+  norm_num at h ⊢
+  exact h
+
+example (Y : ℝ) :
+    (∑ c ∈ Finset.range 625, ‖fiveAdicWindowExpSum 2 20 (-5) Y c‖ ^ 2) ≤ 225 / 4 := by
+  have h :=
+    sum_norm_sq_fiveAdicWindowExpSum_le 2 20 (by decide) (by decide) (-5) (by decide) Y
+  have hgcd : Nat.gcd (-5 : ℤ).natAbs (5 ^ (2 * 2 - 1)) = 5 := by decide
+  rw [hgcd] at h
+  norm_num at h ⊢
+  exact h
+
+example
+    (hnonexc :
+      let Y := (bbpAccelShadowRat 78 39 : ℝ) - (bbpPrimaryDir 2 : ℝ) / 625
+      bbpPrimaryDir 2 ∉
+        (Finset.range 625).filter
+          (fun c : ℕ => ∀ i < 15,
+            Int.fract ((16 : ℝ) ^ i * (Y + (c : ℝ) / 625)) ∉
+              Set.Ioo (3 / 8 : ℝ) (5 / 8))) :
+    ∃ n, 78 ≤ n ∧ n < 93 ∧ bbpRecurrence (n + 1) ∈ Set.Ioo (1 / 4 : ℝ) (3 / 4) := by
+  have herr :
+      (16 : ℝ) ^ (((5 ^ (2 * 2) - 1) / 8) / 5) *
+          (4 / 15 : ℝ) ^ (((5 ^ (2 * 2) - 1) / 8) / 2 + 1) +
+        8 / (15 * (8 * (((5 ^ (2 * 2) - 1) / 8 : ℕ) : ℝ) + 9)) ≤
+      (1 / 8 : ℝ) := by
+    norm_num
+  have hnonexc' :
+      let N := (5 ^ (2 * 2) - 1) / 8
+      let k := N / 2
+      let L := N / 5
+      let Y := (bbpAccelShadowRat N k : ℝ) - (bbpPrimaryDir 2 : ℝ) / (5 : ℝ) ^ (2 * 2)
+      bbpPrimaryDir 2 ∉
+        (Finset.range (5 ^ (2 * 2))).filter
+          (fun c : ℕ => ∀ i < L,
+            Int.fract ((16 : ℝ) ^ i * (Y + (c : ℝ) / (5 : ℝ) ^ (2 * 2))) ∉
+              Set.Ioo ((1 / 4 : ℝ) + 1 / 8) ((3 / 4 : ℝ) - 1 / 8)) := by
+    norm_num at hnonexc ⊢
+    exact hnonexc
+  simpa using
+    (bbpRecurrence_visit_of_bbpPrimaryDir_nonExceptional 2
+      (a := (1 / 4 : ℝ)) (b := (3 / 4 : ℝ)) (η := (1 / 8 : ℝ))
+      (by norm_num) (by norm_num) herr hnonexc')
+
+example :
+    ∃ C : ℕ, ∀ r ≥ 2, ∀ Y : ℝ,
+      let L := ((5 ^ (2 * r) - 1) / 8) / 5
+      ((Finset.range (5 ^ (2 * r))).filter
+        (fun c : ℕ => ∀ i < L,
+          Int.fract ((16 : ℝ) ^ i * (Y + (c : ℝ) / (5 : ℝ) ^ (2 * r))) ∉
+            Set.Ioo (1 / 4 : ℝ) (3 / 4))).card ≤ C :=
+  exists_uniform_bound_fiveAdicExceptionalDirections (by norm_num) (by norm_num) (by norm_num)
+
+-- Guarded axiom audits for ExceptionalDirectionLift (15 declarations).
+
+/--
+info: 'PiDisjunctivity.sum_norm_sq_fiveAdicWindowExpSum_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.sum_norm_sq_fiveAdicWindowExpSum_le
+
+/--
+info: 'PiDisjunctivity.card_fiveAdicExceptionalDirections_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.card_fiveAdicExceptionalDirections_le
+
+/--
+info: 'PiDisjunctivity.exists_uniform_bound_fiveAdicExceptionalDirections' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.exists_uniform_bound_fiveAdicExceptionalDirections
+
+/--
+info: 'PiDisjunctivity.bbpPartialSumRat_sub_bbpCutoffPrefixRat' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpPartialSumRat_sub_bbpCutoffPrefixRat
+
+/--
+info: 'PiDisjunctivity.not_five_dvd_mul_bbpCutoffPrefixRat_den' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_five_dvd_mul_bbpCutoffPrefixRat_den
+
+/--
+info: 'PiDisjunctivity.five_pow_dvd_bbpCutoffPrefixRat_step_num' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.five_pow_dvd_bbpCutoffPrefixRat_step_num
+
+/--
+info: 'PiDisjunctivity.bbpPrimaryDir_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpPrimaryDir_lt
+
+/--
+info: 'PiDisjunctivity.bbpPrimaryDir_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpPrimaryDir_zero
+
+/--
+info: 'PiDisjunctivity.bbpPrimaryDir_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpPrimaryDir_one
+
+/--
+info: 'PiDisjunctivity.not_five_dvd_sub_bbpPrimaryDir_den' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_five_dvd_sub_bbpPrimaryDir_den
+
+/--
+info: 'PiDisjunctivity.bbpPrimaryDir_succ_mod' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpPrimaryDir_succ_mod
+
+/--
+info: 'PiDisjunctivity.bbpPrimaryDir_mod_five' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpPrimaryDir_mod_five
+
+/--
+info: 'PiDisjunctivity.bbpRecurrence_visit_of_bbpPrimaryDir_nonExceptional' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpRecurrence_visit_of_bbpPrimaryDir_nonExceptional
+
+/--
+info: 'PiDisjunctivity.bbpRecurrence_hitsOpenIntervals_late_of_cofinal_nonExceptional' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpRecurrence_hitsOpenIntervals_late_of_cofinal_nonExceptional
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadowRat_succ_sub_eq_pochhammer' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadowRat_succ_sub_eq_pochhammer
+
+end ExceptionalDirectionLiftAudit
