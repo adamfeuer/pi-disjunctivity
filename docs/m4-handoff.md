@@ -13,13 +13,13 @@ At the next authorized strategy checkpoint compare provisional choices with
 actual decisions. Evaluate the added cost and benefit at process review.
 V, its indexing and all theorem contracts remain unchanged.
 
-### Active M4 session checkpoint — 2026-12-25 (Research cycles 1–4)
+### Active M4 session checkpoint — 2026-12-25 (Research cycles 1–5)
 
 - **Checkout & cycle count:** `feature/attempt-11` from baseline `3900280`
   (Cycle 1 published at `512d71d`, Cycle 2 published at `abab035`, Cycle 3 &
-  Strategy Review published at `4fa7960`). Completed **Research cycles 1, 2, 3,
-  and 4** plus the scheduled **Cycle 3 Strategy Review** under the 2026-12-24
-  unified research process
+  Strategy Review published at `4fa7960`, Cycle 4 published at `0cf1354`).
+  Completed **Research cycles 1, 2, 3, 4, and 5** plus the scheduled **Cycle 3
+  Strategy Review** under the 2026-12-24 unified research process
   ([Cycle 1 receipt](research-log.md#research-cycle-1--2026-12-25--dyadic-permitted-shift-equivalence-irrational-sum-countermodels-and-wall-c-anchor-rigidity),
   [owner](m4-fourier-windows.md#exact-sparse-window-equivalence-irrational-sum-countermodels-and-wall-c-dyadic-rigidity);
   [Cycle 2 receipt](research-log.md#research-cycle-2--2026-12-25--weyl-free-one-sided-bbp-disjunctivity-and-intermediate-block-transfer-test),
@@ -27,8 +27,10 @@ V, its indexing and all theorem contracts remain unchanged.
   [Cycle 3 & Strategy Review receipt](research-log.md#research-cycle-3--scheduled-strategy-review--2026-12-25--multi-shift-bbp-non-collapse-gate-12-annihilation-and-accelerated-5-adic-shadow-strategy),
   [owner](m4-multishift-noncollapse.md);
   [Cycle 4 receipt](research-log.md#research-cycle-4--2026-12-25--accelerated-5-adic-bbp-shadows-unconditional-1--5k-grids-and-r--3-4-gate-collision-separation),
-  [owner](m4-accelerated-5adic-shadows.md)).
-  Next scheduled strategy review: **cycle 6**; process review: **cycle 9**.
+  [owner](m4-accelerated-5adic-shadows.md);
+  [Cycle 5 receipt](research-log.md#research-cycle-5--2026-12-25--collision-to-visitation-bridge-top-octave-4-c-non-separation-eulerbeta-steps-and-52r-1-chord-slope-incidence),
+  [owner](m4-collision-visitation-bridge.md)).
+  Next scheduled strategy review: **cycle 6** (next cycle); process review: **cycle 9**.
 - **OpenAI usage baseline, expanded authorization & checkpoints (Carbon tracked separately):**
   Account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, plan `prolite`, weekly window
   (`604800`s) `reset_at: 2026-12-27T00:55:01.000000Z`, credit balance
@@ -51,7 +53,13 @@ V, its indexing and all theorem contracts remain unchanged.
     `01a2ab89-8ac0-7e70-9d0f-2833bd0976c6`, reading `2026-12-25T04:53:57.554473Z`):
     `33%` remaining (`67%` used; `5` points used from `38%` session baseline,
     `33%` authorized weekly allowance remaining).
-- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–4:**
+  - Cycle 5 independent Astra exploration (`01a2ab92-9f32-7023-8aa7-adc07a03c270`,
+    `33%` remaining) and independent acceptance review (`01a2ae17-94da-7523-931e-23576e3f17cb`,
+    `01a2ae26-5e62-7753-9ff4-26d3b79de928`, `01a2ae2b-e08e-70f3-9531-63bd79c705ed`,
+    reading `2026-12-25T17:08:38.895210Z`): `29%` remaining (`71%` used; `9` points
+    used from `38%` session baseline, `29%` authorized weekly allowance remaining,
+    `31793.4978140000` credits unchanged).
+- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–5:**
   - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
     shared invariants; synthesizing Astra's rational-perturbation test produced
     Wall-C Dyadic-Anchor Rigidity, sharpening reopening triggers to global `ℚ(n)`.
@@ -75,6 +83,17 @@ V, its indexing and all theorem contracts remain unchanged.
     `∀ ε > 0, ∀ r_0, ∃ r ≥ r_0, E_{N_r}(H_r) ≤ L_r^(1+ε)` and replaced the naive
     binomial top-octave pole test with `p ∤ F_{N-m_p}` (`24/24` surviving at
     `r = 2`, `414/414` at `r = 3`, general cofinal survival open for Cycle 5).
+  - *Cycle 5:* Carbon recorded its provisional plan (`scratch/cycle5_carbon_provisional.md`,
+    SHA-256 `faf5b081...`: formalizing `I5` + `I6` + Euler–Beta step cancellation +
+    testing `{1,5}`–`{3,7}` cross-stratum dispersion) before consulting independent
+    Astra exploration (`01a2ab92-9f32-7023-8aa7-adc07a03c270`). Synthesizing both
+    retired pure `{1, 5} mod 8` top-octave survival (`4 C` local isomorphism +
+    `20/21,625` sporadic half-order vanishings incl. `(33, 16, 257)` + finite-scale
+    irrational twist `R_B(m)`) and converted the Priority 2 collision problem into
+    and `5^(2r-1)` chord-slope incidence graph on `(ZMod (5^(2r-1)))^2`, where the
+    slope-averaged first moment is unconditionally `O(L log L)` (`∑_c C(c) ≤ (2r-1) L^2`)
+    and finite `r = 3` variance `V_1953 / L^2` observes `0.5595` on `A(n)` vs.
+    `> 820.63` across the five tested controls.
 - **Mathematical status (`V` / M4 remain open):**
   - *Cycle 1 (`DyadicComparison.lean`, `6` public theorems):* Sparse `2^s + J_s`
     equivalence (`↔`), irrational-sum Models I & II, Wall-C dyadic anchor rigidity.
@@ -92,18 +111,30 @@ V, its indexing and all theorem contracts remain unchanged.
     `abs(16^(N+t)*π - 16^t*R_{N,k}) ≤ 16^t*(4/15)^(k+1)` (`2k ≤ N+1`), Euler-cover-free
     factorization `den(R_{N,k}) = 5^(2r+k)*D` (`D.Coprime 10`, `(p-1).factorization 5 ≤ 2r-1`)
     and `< 1/5^k` complete-period discrepancy at `N = (5^(2r)-1)/8` (`r ≥ 1`),
-    `A_*(n)` negative control (`padicValRat 5 = -(2r + ⌊N/2⌋)` and even-`k ≤ N`
-    strict `< 16^(N+1)` bound, with paper proximity `< (1/9)*(4/15)^k < 1/16`
-    giving digit `F` for even `k ≥ 2, 2k ≤ N` vs. `N = k = 0` digit `E`),
-    wrap-around `b`-thickened single-arc grid count `< m*((v-u)+2b)+1`, and
-    Cauchy–Schwarz `L^2 ≤ card(image f)*(L + 2*strictCollisionCount L f)`, plus
-    certified `r = 3` (`N = 1953, L = 390, H = 256`) `390/390` `π` cells and
-    `E_π(256) = E_shadow(256) = 608` 4-Gate separation. Cycle 5 targets Priority 2
-    collision bounds `E_N(H)` while incorporating deferred Cycle 4 recheck items
-    `I5` (`R^{(A)}_{N,k} - R^{(4C)}_{N,k} ∈ ℤ_{(p)}` + `|R^{(4C)}_{N,k}| ≤ (11/10)(4/15)^k`
-    retiring `{1, 5} mod 8` top-octave pole survival alone as a discriminator),
-    `I6` (explicit `|bbpTail n| + 16^(t+s) b_{N,k}` recurrence-to-orbit collision-to-`V`
-    transfer), and `I7` (exact tuple/dictionary checker assertions).
+    `A_*(n)` negative control, wrap-around `b`-thickened single-arc grid count
+    `< m*((v-u)+2b)+1`, and Cauchy–Schwarz `L^2 ≤ card(image f)*(L + 2*strictCollisionCount L f)`,
+    plus certified `r = 3` (`N = 1953, L = 390, H = 256`) `390` two-hex-digit
+    cell assignments of `π` (`190 / 256` distinct cells occupied) and
+    `E_π(256) = E_shadow(256) = 608` 4-Gate separation.
+  - *Cycle 5 (`CollisionVisitationBridge.lean`, `7` `@[expose]` defs + `20` public
+    theorems, `363` repo-wide `#print axioms` guards in `Test.lean`, discharging
+    Cycle 4 `I5–I7`):* Kernel-checks base-`B` digit avoidance `(B - 1)^q`, padded
+    sub-block bound, computable `ratHexNearCollisionCount`, explicit `|bbpTail n| +
+    16^(L+m)*(4/15)^(k+1)` recurrence visit transfer (`I6`), and unconditional
+    asymptotic collision-to-`V` sufficiency `bbpRecurrence_hitsOpenIntervals_late_of_subquadratic_collisions`;
+    exact linear-form top-octave `{1, 5} mod 8` pole criterion `p ∣ den(R_{N,k}) ↔
+    ¬ p ∣ F_k(N - p/8)` and half-order `(33, 16, 257)` cancellation witness;
+    Gate-1 `4 C` top-octave `1 mod 4` local isomorphism + `|R_{N,k}^(4C)| ≤ (1/2)*(4/15)^k`
+    `100%` collision collapse (`I5`, paired with paper irrational-sum twist `R_B(m)`);
+    pole-cancelling Euler–Beta step `bbpAccelShadow_succ_sub_eq_integral` + strict
+    alternating `π` brackets; and `ZMod M` neighbor-shift domination, injective
+    `5`-adic chord abscissae `x_i = (16^i - 1)/5 mod 5^s`, and unconditional
+    first-moment bound `∑_c chordSlopeCollisionCount s L b c ≤ s * L^2` (`I7`
+    full exact tuple/dictionary/integer-variance assertions verified in
+    `/tmp/pi-m4-cycle5-dispersion-20261225/checker_v3.py`, SHA-256 `ee84ddb5...`).
+    Cycle 6 runs the scheduled **Cycle 6 Strategy Review** alongside comparing
+    direct active-direction `C(4)` bounds vs. chord-slope variance `V_{N_r}` and
+    orthogonal multi-anchor / Padé routes.
 
 ## Research process transition — 2026-12-24
 

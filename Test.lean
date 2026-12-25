@@ -5167,3 +5167,338 @@ info: 'PiDisjunctivity.shiftedGrid_circleThickenedIco_count_lt' depends on axiom
 #print axioms PiDisjunctivity.shiftedGrid_circleThickenedIco_count_lt
 
 end AcceleratedFiveAdicShadowAudit
+
+/-! ## Cycle 5: Collision-to-Visitation Bridge, `4 C` Non-Separation, Euler–Beta, Chord Slopes -/
+
+section CollisionVisitationBridgeAudit
+
+open PiDisjunctivity
+
+example (B q c : ℕ) (hc : c < B) :
+    ((Finset.range (B ^ q)).filter (fun u => ∀ s < q, (u / B ^ s) % B ≠ c)).card =
+      (B - 1) ^ q :=
+  card_filter_baseDigit_ne B q c hc
+
+example (w m c : ℕ) (hc : c < 16 ^ w) :
+    ((Finset.range (16 ^ m)).filter
+      (fun u => ∀ s < m / w, ((u / 16 ^ (m % w)) / (16 ^ w) ^ s) % 16 ^ w ≠ c)).card ≤
+      (16 ^ w - 1) ^ (m / w) * 16 ^ (m % w) :=
+  card_filter_hexSubblock_ne_le w m c hc
+
+example (R : ℚ) (L H : ℕ) (hH : 0 < H) :
+    strictCollisionCount L
+        (fun i : Fin L => ⌊(H : ℝ) * Int.fract ((16 : ℝ) ^ (i : ℕ) * (R : ℝ))⌋₊) ≤
+      ratHexNearCollisionCount R L H :=
+  strictCollisionCount_cell_le_ratHexNearCollisionCount R L H hH
+
+example (N k L w m c : ℕ) (a b η : ℝ)
+    (hk : 2 * k ≤ N + 1) (hc : c < 16 ^ w)
+    (ha : 0 ≤ a) (hb : b ≤ 1)
+    (hlo : a + η ≤ (c : ℝ) / (16 : ℝ) ^ w)
+    (hhi : ((c : ℝ) + 1) / (16 : ℝ) ^ w ≤ b - η)
+    (herr : (16 : ℝ) ^ (L + m) * (4 / 15 : ℝ) ^ (k + 1) +
+      8 / (15 * (8 * (N : ℝ) + 9)) < η)
+    (hcoll : ((16 ^ w - 1) ^ (m / w) * 16 ^ (m % w)) *
+      (L + 2 * ratHexNearCollisionCount (bbpAccelShadowRat N k) L (16 ^ m)) < L ^ 2) :
+    ∃ n ≥ N, n < N + L + m ∧ bbpRecurrence (n + 1) ∈ Set.Ioo a b :=
+  bbpRecurrence_visit_of_ratHexNearCollisionCount_lt N k L w m c a b η
+    hk hc ha hb hlo hhi herr hcoll
+
+example
+    (hcoll : ∀ ε : ℝ, 0 < ε → ∀ r₀ : ℕ, ∃ r ≥ r₀,
+      let N := (5 ^ (2 * r) - 1) / 8
+      let k := N / 2
+      let L := N / 5
+      let H := 16 ^ Nat.log 16 L
+      (ratHexNearCollisionCount (bbpAccelShadowRat N k) L H : ℝ) ≤ (L : ℝ) ^ (1 + ε)) :
+    ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ N₀ : ℕ, ∃ n ≥ N₀, bbpRecurrence (n + 1) ∈ Set.Ioo a b :=
+  bbpRecurrence_hitsOpenIntervals_late_of_subquadratic_collisions hcoll
+
+example (N k : ℕ) (hk : k ≤ N) :
+    bbpBackwardDiffRat N k =
+      ∑ m ∈ Finset.range (N + 1), (bbpBackwardLinearCoeff k (N - m) : ℚ) * bbpCoeffRat m :=
+  bbpBackwardDiffRat_eq_linearForm N k hk
+
+example (N k p : ℕ)
+    (hN : 1 ≤ N) (hk : k ≤ N) (hp : p.Prime)
+    (hlo : 4 * N + 3 < p) (hhi : p ≤ 8 * N + 5) (hmod : p % 8 = 1 ∨ p % 8 = 5) :
+    p ∣ (bbpAccelShadowRat N k).den ↔
+      ¬ (p : ℤ) ∣ bbpBackwardLinearCoeff k (N - p / 8) :=
+  topOctave_prime_dvd_bbpAccelShadowRat_den_iff N k p hN hk hp hlo hhi hmod
+
+example :
+    Nat.Prime 257 ∧ 4 * 33 + 3 < 257 ∧ 257 ≤ 8 * 33 + 5 ∧ 257 % 8 = 1 ∧
+      bbpBackwardLinearCoeff (33 / 2) (33 - 257 / 8) = 0 ∧
+      ¬ 257 ∣ (bbpAccelShadowRat 33 (33 / 2)).den :=
+  bbpAccelShadowRat_halfOrder_vanishing_witness
+
+example (N k : ℕ) (hk : k < N) :
+    (bbpAccelShadowRat N (k + 1) : ℝ) - (bbpAccelShadowRat N k : ℝ) =
+      (-1 : ℝ) ^ k * ((16 : ℝ) ^ k / (15 : ℝ) ^ (k + 1)) *
+        ∫ x in (0 : ℝ)..1,
+          x ^ (8 * (N - k)) * (1 - x ^ 8) ^ k * (4 - 2 * x ^ 3 - x ^ 4 - x ^ 5) :=
+  bbpAccelShadow_succ_sub_eq_integral N k hk
+
+example (N k : ℕ) (hk : k ≤ N) (heven : Even k) :
+    (bbpAccelShadowRat N k : ℝ) < (16 : ℝ) ^ N * Real.pi :=
+  bbpAccelShadow_lt_pow_mul_pi_of_even N k hk heven
+
+example (N k : ℕ) (hk : k ≤ N) (hodd : Odd k) :
+    (16 : ℝ) ^ N * Real.pi < (bbpAccelShadowRat N k : ℝ) :=
+  pow_mul_pi_lt_bbpAccelShadow_of_odd N k hk hodd
+
+example (N k p : ℕ)
+    (hN : 1 ≤ N) (hk : k ≤ N) (hp : p.Prime) (hlo : 4 * N + 3 < p) (hmod : p % 4 = 1) :
+    ¬ p ∣ (bbpAccelShadowRat N k - nullBBPAccelShadowRat N k).den :=
+  not_prime_dvd_bbp_sub_nullBBP_accelShadow_den N k p hN hk hp hlo hmod
+
+example (N k p : ℕ)
+    (hN : 1 ≤ N) (hk : k ≤ N) (hp : p.Prime) (hlo : 4 * N + 3 < p) (hmod : p % 4 = 1) :
+    p ∣ (bbpAccelShadowRat N k).den ↔ p ∣ (nullBBPAccelShadowRat N k).den :=
+  prime_dvd_bbpAccelShadowRat_den_iff_nullBBP N k p hN hk hp hlo hmod
+
+example (N k : ℕ) (hk : 2 * k ≤ N + 1) :
+    |(nullBBPAccelShadowRat N k : ℝ)| ≤ (1 / 2 : ℝ) * (4 / 15 : ℝ) ^ k :=
+  abs_nullBBPAccelShadow_le N k hk
+
+example (R : ℚ) (L H : ℕ) (hH : 0 < H)
+    (hsmall : (16 : ℝ) ^ L * |(R : ℝ)| ≤ 1 / (2 * (H : ℝ))) :
+    ratHexNearCollisionCount R L H = L * (L - 1) / 2 :=
+  ratHexNearCollisionCount_eq_choose_two_of_abs_le R L H hH hsmall
+
+example (N k L H : ℕ)
+    (hk : 2 * k ≤ N + 1) (hH : 0 < H)
+    (hscale : (16 : ℝ) ^ L * (4 / 15 : ℝ) ^ k ≤ 1 / (H : ℝ)) :
+    ratHexNearCollisionCount (nullBBPAccelShadowRat N k) L H = L * (L - 1) / 2 :=
+  nullBBPAccelShadow_all_pairs_collide N k L H hk hH hscale
+
+example (M L K : ℕ) [NeZero M] (v : Fin L → ZMod M) :
+    2 * modNearCollisionCount M L K v ≤
+      (2 * K + 1) * (L + 2 * strictCollisionCount L v) :=
+  two_mul_modNearCollisionCount_le M L K v
+
+example (s : ℕ) {i j : ℕ} (hi : i < 5 ^ s) (hj : j < 5 ^ s)
+    (heq : (fiveAdicChordX i : ZMod (5 ^ s)) = (fiveAdicChordX j : ZMod (5 ^ s))) : i = j :=
+  fiveAdicChordX_mod_injective s hi hj heq
+
+example (s L : ℕ) (hL : L ≤ 5 ^ s) (b : Fin L → ZMod (5 ^ s)) :
+    (∑ c : ZMod (5 ^ s), chordSlopeCollisionCount s L b c) ≤ s * L ^ 2 :=
+  sum_chordSlopeCollisionCount_le s L hL b
+
+example {ι : Type*} [Fintype ι] [Nonempty ι] (f : ι → ℝ) (c₀ : ι) :
+    (f c₀ - (∑ c : ι, f c) / (Fintype.card ι : ℝ)) ^ 2 ≤
+      ∑ c : ι, (f c - (∑ c' : ι, f c') / (Fintype.card ι : ℝ)) ^ 2 :=
+  sq_sub_mean_le_sum_sq_sub_mean f c₀
+
+-- Concrete boundary instantiations for Cycle 5 definitions and theorems (plus Cycle 4
+-- `teleStarCoeffRat 0` coverage).
+
+example :
+    teleStarCoeffRat 0 = 143 / 9 ∧
+    ratCircleNorm (7 / 8 : ℚ) = 1 / 8 ∧
+    ((Finset.range (4 ^ 2)).filter (fun u => ∀ s < 2, (u / 4 ^ s) % 4 ≠ 1)).card = 9 ∧
+    ratHexNearCollisionCount 0 4 16 = 6 ∧
+    bbpBackwardLinearCoeff 1 2 = 240 ∧
+    (bbpAccelShadowRat 3 0 : ℝ) < (16 : ℝ) ^ 3 * Real.pi ∧
+    (16 : ℝ) ^ 3 * Real.pi < (bbpAccelShadowRat 3 1 : ℝ) ∧
+    |(nullBBPAccelShadowRat 3 1 : ℝ)| ≤ (1 / 2 : ℝ) * (4 / 15 : ℝ) ^ 1 ∧
+    (29 ∣ (bbpAccelShadowRat 3 1).den ↔ 29 ∣ (nullBBPAccelShadowRat 3 1).den) ∧
+    fiveAdicChordX 2 = 51 ∧
+    (fiveAdicChordX 1 : ZMod (5 ^ 2)) ≠ (fiveAdicChordX 2 : ZMod (5 ^ 2)) ∧
+    (∑ c : ZMod (5 ^ 1), chordSlopeCollisionCount 1 5 (fun _ => 0) c) ≤ 1 * 5 ^ 2 :=
+  ⟨by unfold teleStarCoeffRat; norm_num,
+    by
+      unfold ratCircleNorm
+      rw [Int.fract_eq_self.mpr ⟨by norm_num, by norm_num⟩]
+      norm_num,
+    card_filter_baseDigit_ne 4 2 1 (by decide),
+    ratHexNearCollisionCount_eq_choose_two_of_abs_le 0 4 16 (by decide) (by norm_num),
+    by decide,
+    bbpAccelShadow_lt_pow_mul_pi_of_even 3 0 (by decide) (by decide),
+    pow_mul_pi_lt_bbpAccelShadow_of_odd 3 1 (by decide) (by decide),
+    abs_nullBBPAccelShadow_le 3 1 (by decide),
+    prime_dvd_bbpAccelShadowRat_den_iff_nullBBP 3 1 29 (by decide) (by decide)
+      (by decide) (by decide) (by decide),
+    by decide,
+    fun h => absurd (fiveAdicChordX_mod_injective 2 (by decide) (by decide) h) (by decide),
+    sum_chordSlopeCollisionCount_le 1 5 le_rfl (fun _ => 0)⟩
+
+example :
+    modNearCollisionCount 5 3 1 ![0, 1, 4] = 2 ∧
+    2 * modNearCollisionCount 5 3 1 ![0, 1, 4] ≤
+      (2 * 1 + 1) * (3 + 2 * strictCollisionCount 3 (![0, 1, 4] : Fin 3 → ZMod 5)) :=
+  ⟨by decide, two_mul_modNearCollisionCount_le 5 3 1 ![0, 1, 4]⟩
+
+example :
+    ratHexNearCollisionCount (1 / 16) 2 16 = 1 ∧
+    ratHexNearCollisionCount (1 / 16) 2 17 = 0 := by
+  have hnorm15 : ratCircleNorm (15 / 16 : ℚ) = 1 / 16 := by
+    unfold ratCircleNorm
+    rw [Int.fract_eq_self.mpr ⟨by norm_num, by norm_num⟩]
+    norm_num
+  have hnorm_inv : ratCircleNorm (1 - (16 : ℚ)⁻¹) = 1 / 16 := by
+    rw [show (1 - (16 : ℚ)⁻¹) = (15 / 16 : ℚ) by norm_num]
+    exact hnorm15
+  have h16 :
+      ((Finset.univ : Finset (Fin 2 × Fin 2)).filter
+        (fun p => p.1 < p.2 ∧
+          ratCircleNorm ((16 : ℚ) ^ (p.2 : ℕ) * (1 / 16) -
+            (16 : ℚ) ^ (p.1 : ℕ) * (1 / 16)) ≤ 1 / ((16 : ℕ) : ℚ))) = {(0, 1)} := by
+    ext ⟨i, j⟩
+    fin_cases i <;> fin_cases j <;> simp
+    norm_num [hnorm_inv, hnorm15]
+  have h17 :
+      ((Finset.univ : Finset (Fin 2 × Fin 2)).filter
+        (fun p => p.1 < p.2 ∧
+          ratCircleNorm ((16 : ℚ) ^ (p.2 : ℕ) * (1 / 16) -
+            (16 : ℚ) ^ (p.1 : ℕ) * (1 / 16)) ≤ 1 / ((17 : ℕ) : ℚ))) = ∅ := by
+    ext ⟨i, j⟩
+    fin_cases i <;> fin_cases j <;> simp
+    norm_num [hnorm_inv, hnorm15]
+  exact ⟨by unfold ratHexNearCollisionCount; rw [h16]; rfl,
+    by unfold ratHexNearCollisionCount; rw [h17]; rfl⟩
+
+-- Guarded axiom audits for CollisionVisitationBridge (20 declarations).
+
+/--
+info: 'PiDisjunctivity.card_filter_baseDigit_ne' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.card_filter_baseDigit_ne
+
+/--
+info: 'PiDisjunctivity.card_filter_hexSubblock_ne_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.card_filter_hexSubblock_ne_le
+
+/--
+info: 'PiDisjunctivity.strictCollisionCount_cell_le_ratHexNearCollisionCount' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.strictCollisionCount_cell_le_ratHexNearCollisionCount
+
+/--
+info: 'PiDisjunctivity.bbpRecurrence_visit_of_ratHexNearCollisionCount_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpRecurrence_visit_of_ratHexNearCollisionCount_lt
+
+/--
+info: 'PiDisjunctivity.bbpRecurrence_hitsOpenIntervals_late_of_subquadratic_collisions' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpRecurrence_hitsOpenIntervals_late_of_subquadratic_collisions
+
+/--
+info: 'PiDisjunctivity.bbpBackwardDiffRat_eq_linearForm' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpBackwardDiffRat_eq_linearForm
+
+/--
+info: 'PiDisjunctivity.topOctave_prime_dvd_bbpAccelShadowRat_den_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.topOctave_prime_dvd_bbpAccelShadowRat_den_iff
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadowRat_halfOrder_vanishing_witness' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadowRat_halfOrder_vanishing_witness
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadow_succ_sub_eq_integral' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadow_succ_sub_eq_integral
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadow_lt_pow_mul_pi_of_even' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadow_lt_pow_mul_pi_of_even
+
+/--
+info: 'PiDisjunctivity.pow_mul_pi_lt_bbpAccelShadow_of_odd' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pow_mul_pi_lt_bbpAccelShadow_of_odd
+
+/--
+info: 'PiDisjunctivity.not_prime_dvd_bbp_sub_nullBBP_accelShadow_den' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_prime_dvd_bbp_sub_nullBBP_accelShadow_den
+
+/--
+info: 'PiDisjunctivity.prime_dvd_bbpAccelShadowRat_den_iff_nullBBP' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.prime_dvd_bbpAccelShadowRat_den_iff_nullBBP
+
+/--
+info: 'PiDisjunctivity.abs_nullBBPAccelShadow_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.abs_nullBBPAccelShadow_le
+
+/--
+info: 'PiDisjunctivity.ratHexNearCollisionCount_eq_choose_two_of_abs_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ratHexNearCollisionCount_eq_choose_two_of_abs_le
+
+/--
+info: 'PiDisjunctivity.nullBBPAccelShadow_all_pairs_collide' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.nullBBPAccelShadow_all_pairs_collide
+
+/--
+info: 'PiDisjunctivity.two_mul_modNearCollisionCount_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.two_mul_modNearCollisionCount_le
+
+/--
+info: 'PiDisjunctivity.fiveAdicChordX_mod_injective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.fiveAdicChordX_mod_injective
+
+/--
+info: 'PiDisjunctivity.sum_chordSlopeCollisionCount_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.sum_chordSlopeCollisionCount_le
+
+/--
+info: 'PiDisjunctivity.sq_sub_mean_le_sum_sq_sub_mean' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.sq_sub_mean_le_sum_sq_sub_mean
+
+end CollisionVisitationBridgeAudit

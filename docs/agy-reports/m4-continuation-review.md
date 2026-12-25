@@ -12434,3 +12434,712 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 - **I7 (Exact dictionary/tuple regression assertions in checker and dipole docstring wording) — Deferred to Research Cycle 5 (pointer recorded in [m4-handoff.md](../m4-handoff.md)):** Deferred from the Cycle 4 commit so the accepted frozen `checker_v2.py` (`2508bbc2...`) and `receipt_v2.txt` (`6b5f9792...`) in `docs/m4-accelerated-5adic-shadows.md` remain untouched; triggered on the Cycle 5 exact rational checker (which asserts exact tuple/dictionary values on all diagnostics).
 
 **Cycle 4 acceptance review summary.** Two complete independent acceptance-review passes (`01a2ab7a-195b-7be2-bf66-5b887fd967eb`, `01a2ab89-8ac0-7e70-9d0f-2833bd0976c6`). Six defects (`D1–D6`) fixed (`0` remaining defects, `0` Lean defects across both passes), four prior nonblocking improvements (`I1–I4`) implemented, three new forward-looking nonblocking improvements (`I5–I7`) deferred with explicit pointers to Research Cycle 5, and two open evidence questions (`Q1–Q2`) resolved (`0` acceptance-blocking questions remaining). Subsequent edits record this final review outcome only (updating the Blueprint row to `**Kernel checked and independently reviewed**` and recording the final review summary and `I5–I7` Cycle 5 pointers in `docs/research-log.md` and `docs/m4-handoff.md`). `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+---
+
+## Research cycle 5 — 2026-12-25
+
+Baseline is local commit `0cf1354` (`origin/feature/attempt-11`).
+The nine-path Cycle 5 scope is:
+- `PiDisjunctivity/BBP/CollisionVisitationBridge.lean` (`7` `@[expose]` definitions + `20` public theorems),
+- `PiDisjunctivity.lean` (root export of `CollisionVisitationBridge`),
+- `Test.lean` (`CollisionVisitationBridgeAudit` + `20` `#print axioms` guards = `363` repo-wide),
+- `docs/m4-collision-visitation-bridge.md` (Cycle 5 mathematical owner with embedded `checker.py` & `receipt.txt`),
+- `docs/proof-blueprint.md`,
+- `docs/proof-plan.md`,
+- `docs/m4-handoff.md`,
+- `docs/research-log.md`, and
+- `docs/agy-reports/m4-continuation-review.md`.
+
+### Pre-recorded Carbon provisional plan and advisory `gpt-6.3-astra` exploration (`01a2ab92`)
+
+Before consulting `gpt-6.3-astra`, Carbon recorded its provisional Cycle 5 plan in `scratch/cycle5_carbon_provisional.md` (SHA-256 `faf5b0810dcbe73c1d0e90738a3537a5c1e0d62e97860391d43e5308d767b54c`), covering (1) Lean 4 formalization of the `∀ ε > 0` collision-to-`V` sufficiency theorem (`I6`), (2) Lean 4 formalization of linear-form top-octave `{1, 5} mod 8` pole survival, the `(33, 16, 257)` half-order sporadic cancellation witness, and Gate-1 `4 C` top-octave local isomorphism + `100%` collision collapse (`I5`), and (3) the pole-cancelling Euler–Beta step identity `R_{N, k+1} - R_{N, k}` + strict alternating `π` brackets.
+
+Carbon then ran an unprimed read-only `gpt-6.3-astra` exploration pass (`01a2ab92-9f32-7023-8aa7-adc07a03c270`, packet `/tmp/pi-m4-cycle5-astra-explore-20261225/explore_packet.md` SHA-256 `adeee8a3e16e5574ad8ea4bc42ba193348b1ce29a7ac7bfe75ca12c1d9c9b603`, response `/tmp/pi-m4-cycle5-astra-explore-20261225/explore_response.md` SHA-256 `ba882ede1529e826cf2b98d9329a7029e35910490b165b15104dcd0dbc6bb89d`, `23,851` tokens, `6m33s`; OpenAI meter `33%` immediately post-call and `31%` at pre-review checkpoint `2026-12-25T16:43:13.038038Z`, `credit_balance: "31793.4978140000"` unchanged). Astra contributed (a) the finite-scale irrational-sum rational-forcing twist $R_B(m) = 4C(m) + 16^{-B}(A(m) - 4C(m))$ (`100%` collisions on $[1953, 2343)$ at $B = 2347$, ruling out a uniform nontrivial single-anchor collision saving over the unrestricted-height family $4C + 16^{-B}(A - 4C)$ from shared `{1, 5} mod 8` top-octave poles, degree, and sum irrationality alone), and (b) the `5^(2r-1)` chord-slope incidence decomposition $M \cdot 16^i Z_N = \lfloor M \cdot 16^i Y_N \rfloor + 4 x_i + \theta_i$ with unconditional `O(L log L)` slope-averaged first moment, synthesized into Part 4 of `CollisionVisitationBridge.lean` and §4–§5 of [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md).
+
+This advisory exploration session (`01a2ab92-9f32-7023-8aa7-adc07a03c270`) is strictly excluded from changed-file acceptance review; a fresh, uninvolved read-only `gpt-6.3-astra` session performs the Cycle 5 acceptance review below.
+
+
+### Independent Astra changed-file acceptance review — Cycle 5
+
+- **Initial review pass (`01a2ae17-94da-7523-931e-23576e3f17cb`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`133,463` tokens, `4m45s` wall time, exit `0`).
+  - Reviewed baseline & 9-file staged diff: baseline `0cf1354f2dc0e1f61286809bdde389bb4796f128`, staged diff `/tmp/pi-m4-cycle5-review-20261225/diff.patch` (`203,938` bytes, SHA-256 `4fc6fddcafaa203951b1db26ec4951460487336890d511daaca06fa806e9df31`), inline packet `/tmp/pi-m4-cycle5-review-20261225/full_packet.md` (`331,239` bytes, SHA-256 `dcc02f8dcfdcec2a0d259c23f1ff34c66bf1341f786858f2b7268a67ec6feca5`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (`196eaccb19baf890bd66b9c6ba9a440d7d61f58fbae9ea111b4f9066829fef77`),
+    - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+  - OpenAI meter before & after: `31%` remaining (`2026-12-25T16:43:13.038038Z`) -> `31%` remaining (`2026-12-25T16:50:07.179239Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-cycle5-review-20261225/review_response.md`, SHA-256 `0bfe681f522df0a06bc18a5fc9e11e0a1aa374111c830a063cd8c4cdcd2fe3d8` (retained in `/tmp` only for the local session lifetime; preserved durably below).
+
+> ## 1. Verdict
+>
+> **Changes required before acceptance.** The supplied Lean proofs establish a sound conditional reduction to `V`, the intended pole-survival and null-model results, the adjacent-order integral identity, and the unconditional slope first moment. I found no Lean correctness or trust defect in the supplied changes.
+>
+> The paper-level two-sided collision bridge is mathematically recoverable with a small correction. The principal acceptance blockers are an unsupported claim about eventual dispersion of the irrational twist, inaccurate statements about the numerical checker, and several mathematical and status overstatements.
+>
+> Reviewed baseline `0cf1354f2dc0e1f61286809bdde389bb4796f128`, nine-path index diff identified by SHA-256 `4fc6fddcafaa203951b1db26ec4951460487336890d511daaca06fa806e9df31`.
+>
+> | Critical obligation | Assessment | Downstream consequence |
+> |---|---|---|
+> | Cofinal \(L^{1+\varepsilon}\) collision control implies `V` | Sound Lean reduction | Cycle 4 I6 substantively resolved |
+> | Actual and null BBP share top-octave poles despite null-model collapse | Sound under stated hypotheses | Cycle 4 I5 substantively resolved |
+> | Adjacent-order integral and Pochhammer formula | Sound | Retain, subject to D7 |
+> | Direction-\(4\) comparison with both collision counts | Sound after D2 | Conditional variance route remains available |
+> | Exact six-model regression evidence | Incomplete | Cycle 4 I7 remains partially outstanding |
+> | Actual initialized BBP directional concentration | Open | `V`, `Hπ`, M4 and the conjecture remain open |
+>
+> ## 2. Defects
+>
+> ### D1 — High severity · Unsupported eventual dispersion of the irrational twist
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:48–52`, `docs/proof-plan.md:586`, `docs/research-log.md:9596–9598`, `docs/agy-reports/m4-continuation-review.md`, Cycle 5 advisory paragraph.
+>
+> The finite-scale construction is valid. Linearity gives the irrational sum \(16^{-B}\pi\), and multiplication by \(16^{-B}\) preserves the required local integrality at every relevant odd prime.
+>
+> The subsequent assertion that fixed \(B\) eventually restores dispersion and therefore precludes persistent interval avoidance is unsupported. For \(N\ge B\),
+>
+> \[
+> \operatorname{fract}(16^N16^{-B}\pi)
+> =\operatorname{fract}(16^{N-B}\pi).
+> \]
+>
+> Universal late interval visitation of this exact orbit is precisely the unresolved visitation problem for π, with a finite index shift. Vanishing recurrence-tail errors allow transfer through interior intervals. Irrationality alone supplies no such dispersion theorem.
+>
+> The conclusion that *any* valid proof must take \(N\to\infty\) at fixed coefficient height also exceeds the counterexample. A proof could exploit additional BBP-specific structure that excludes the twist.
+>
+> **Repair:** Retain the finite-scale obstruction. State that the construction rules out uniform collision estimates based solely on the shared pole information and irrationality over the indicated unrestricted-height family. For fixed \(B\), state the shifted-orbit identity and leave its dispersion open. Correct every affected strategic summary.
+>
+> There is an additional scale qualification. \(B=N+L+4\) gives a largest shifted leading contribution of approximately \(\pi/16^5\), which does not tend to zero relative to \(1/H\) as \(H\) grows. If asserting complete collapse at arbitrarily large chosen anchors, allow the extra offset to grow with \(\lceil\log_{16}H\rceil\).
+>
+> **Confidence:** High. The proposed repair follows directly from the identity above.
+>
+> ### D2 — Medium severity · False terminal-denominator coprimality in the paper bridge
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:87–92`, §4.2.
+>
+> The text asserts \(\gcd(8N+r_0,5)=1\) for \(r_0\in\{4,5,6\}\). At every specified anchor,
+>
+> \[
+> 8N+6=5^{2r}+5=5(5^{2r-1}+1),
+> \]
+>
+> so its valuation is exactly one. At \(r=3\), the denominator is \(15630\).
+>
+> The needed conclusion survives. After removing \(4/5^{2r}\), all earlier denominators have valuation at most \(2r-1\). The remaining terminal denominators have valuations \(0,0,1\), respectively, and the rounding correction is dyadic. Consequently \(M Y_N\) has reduced denominator coprime to \(5\).
+>
+> **Repair:** Replace the incorrect coprimality assertion by these valuations. Retain the decomposition and transfer.
+>
+> **Independent verification of the remaining estimates:** Write \(M=8L+5\) and \(N=5L+3\). The rounding and tail estimate follows from \(16^{T-L+1}\ge256M\). For the accelerated error, the exceptional smallest case satisfies
+>
+> \[
+> 125\cdot16^{14}(4/15)^{40}<10^{-4}.
+> \]
+>
+> For \(r\ge3\), \(L\ge390\), and
+>
+> \[
+> M16^{L-1}(4/15)^{k+1}
+> \le\frac{8L+5}{16}\left(16(4/15)^{5/2}\right)^L
+> <\frac{8L+5}{16}(3/5)^L<10^{-4}.
+> \]
+>
+> The difference of the two rounding residuals lies in \((-1,1)\). The resulting integer displacement satisfies \(|d|<M/H+51/50\), hence \(|d|\le\lceil M/H\rceil+1\). The cases \(r=2,3\) give \(K=126,14\), and \(16M/L\le128+80/390<128.3\) for \(r\ge3\).
+>
+> Thus the stated two-sided estimate holds for **each** of the π and accelerated-shadow collision counts.
+>
+> **Confidence:** High.
+>
+> ### D3 — Medium severity · The checker does not verify the claimed actual collision count
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:446–449`, embedded `checker.py` final bridge assertion, §5 table, `docs/research-log.md` Cycle 5 result 2.
+>
+> The assertion
+>
+> ```python
+> assert res_A[1] <= 608 <= (2 * K3 + 1) * (res_A[1] + L3 // 2)
+> ```
+>
+> checks a hard-coded integer against computed endpoints. It never computes the collision count of `RA_map[3]` or certifies the π comparison.
+>
+> For example, replacing `608` by `609` would also pass. The assertion establishes the arithmetic consistency of a supplied number with the bounds.
+>
+> **Repair:** Compute the accelerated-shadow collision count directly and assert its expected value. For π, either identify `608` explicitly as inherited Cycle 4 evidence or certify the threshold decisions using the uniform error
+>
+> \[
+> \Delta=2\cdot16^{389}(4/15)^{977}.
+> \]
+>
+> For each pair, the rational shadow distance plus \(\Delta\) at most \(1/256\) certifies inclusion, while distance minus \(\Delta\) greater than \(1/256\) certifies exclusion. Report any undecided pairs and resolve them with tighter bounds if necessary.
+>
+> Use computed collision totals in the two-sided comparison. Regenerate the embedded checker, receipt and hashes.
+>
+> **Confidence:** High on the defect. The proposed margin check is unrun.
+>
+> ### D4 — Medium severity · I7 is incorrectly recorded as fully discharged
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:137–138, 324–325, 355–361, 426–449`, `docs/m4-handoff.md:114–132`, `docs/proof-blueprint.md:110`, Cycle 5 research receipt.
+>
+> The checker promises exact equality assertions on all computed diagnostic tuples and dictionaries. Its actual assertions compare `res_A[:5]` and analogous slices. The sixth component, exact variance, is checked only against broad inequalities. The vanishing-event list is checked by length and two memberships.
+>
+> In particular, the supplied receipt does not establish the displayed decimal \(0.56\). It establishes membership in \((0.5,0.6)\). The same limitation applies to more precise countermodel decimal claims. Counting 414 surviving twist primes alone also does not independently establish the denominator of the reported `414/414` fraction.
+>
+> **Repair:** Preserve exact expected values for all six diagnostic tuples, including the variance. An economical representation is the integer
+>
+> \[
+> D=M\sum_c C(c)^2-\left(\sum_c C(c)\right)^2=M\mathcal V.
+> \]
+>
+> Compare the full diagnostic dictionary with expected values. Compare the complete ordered vanishing-event list if retaining its exact-regression claim. Assert equality of eligible and surviving prime sets for the twist and actual BBP at \(r=3\).
+>
+> Internal aggregation dictionaries such as `freq` need no frozen fixture if the stated contract is narrowed to reported diagnostic outputs.
+>
+> **Confidence:** High. Keep I7 partially outstanding until the corrected check passes.
+>
+> ### D5 — Medium severity · Incorrect floor implementation for the null model
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:397–399`, embedded `Z_from_fn`, and §5 rounded-shadow description.
+>
+> The paper defines a mathematical floor. Python's `int(Fraction)` truncates toward zero. The null-model coefficients at the tail indices are negative. For \(m\ge1\), even the positive terms satisfy
+>
+> \[
+> \frac4{8m+1}+\frac1{2(8m+7)}
+> <\frac4{8m+2}+\frac2{8m+3}.
+> \]
+>
+> The remaining negative terms strengthen this inequality. Consequently the null-model truncated tail is negative. Its scaled value is nonintegral, for example because the unique denominator \(16381=8\cdot2047+5\) contributes a surviving prime pole in this tail.
+>
+> Thus the checker constructs a value one rounding unit above the stated floor-based shadow for Gate 1.
+>
+> **Repair:** Use `math.floor((16 ** T3) * tail_T)` or exact integer floor division. Recheck the complete six-model table and document the rounding convention.
+>
+> The reported Gate-1 collision pattern should survive this correction. Its shadow lies extremely close to zero, and the \(4/5\) offset leaves ample distance from the relevant cell boundary. That prediction has not been executed.
+>
+> **Confidence:** High on the implementation mismatch.
+>
+> ### D6 — Medium severity · Finite diagnostics are given an unsupported asymptotic interpretation
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:107–120`, especially the paragraph following the table.
+>
+> One \(r=3\) computation cannot establish that every countermodel concentrates \(\Omega(L^2)\) collisions asymptotically. This is particularly consequential for the Thue–Morse and dipole controls. A fixed finite experiment also supplies limited evidence for the description “near-Poisson” across directions.
+>
+> The analytic uniform first-moment upper bound at this scale is
+>
+> \[
+> 234915/3125=75.1728,
+> \]
+>
+> so the displayed bound \(\overline C\le75.17\) is an incorrect downward rounding. The actual mean is \(76070/3125=24.3424\), which should likewise be marked approximate when displayed as 24.34.
+>
+> **Repair:** Report the observed finite ratios or fractions. Restrict asymptotic statements to separately proved estimates. Present the Poisson comparison as a heuristic unless a quantitative comparison is supplied. Use exact values or upper-safe rounding.
+>
+> **Confidence:** High.
+>
+> ### D7 — Medium severity · Overstatement of Euler–Beta denominator cancellation and bracket domains
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:63–70`, embedded checker §3 description and lines 363–383.
+>
+> The Pochhammer formula is correct. Substitution \(u=x^8\) gives
+>
+> \[
+> \int_0^1x^{8(N-k)+s}(1-x^8)^k\,dx
+> =\frac{8^k k!}{\prod_{m=N-k}^{N}(8m+s+1)}.
+> \]
+>
+> Multiplying by the Lean integral prefactor gives exactly the displayed \(128^k k!/15^{k+1}\) coefficient with sign \((-1)^k\).
+>
+> The statement that \(S_N\) “retains all poles” is unsafe if interpreted as a reduced-denominator claim. For instance, \(S_5\) contains denominator contributions of valuation two at \(3\) from indices \(1,4,5\), but
+>
+> \[
+> 9S_5\equiv4\cdot16^4-16/2-1/5\equiv0\pmod3
+> \]
+>
+> in the local ring. Hence \(9\nmid\operatorname{den}(S_5)\). Also, primes from lower-index denominators can recur in surviving factors or the normalization.
+>
+> The paired bracket requires \(2j+1\le N\). The checker verifies the step identity for every \(k<N\), but tests bracketing only through \(2\lfloor N/3\rfloor\).
+>
+> **Repair:** Describe cancellation as removal of all lower-index **summands** from the step representation. State each parity theorem with \(k\le N\), and the paired bracket with \(2j+1\le N\). Expand the checker bracket loop to `range(N + 1)` if supported by its rational enclosure, or state its actual tested range.
+>
+> **Confidence:** High.
+>
+> ### D8 — Medium severity · Incorrect quantifier scope in the active proof-plan contract
+>
+> **Location:** `docs/proof-plan.md:586`, Priority 2 row.
+>
+> The displayed formula places `→ V` inside the final existential:
+>
+> ```text
+> ∀ ε > 0, ∀ r_0, ∃ r ≥ r_0, E_r ≤ L_r^(1+ε) → V
+> ```
+>
+> The Lean theorem instead places the whole quantified hypothesis to the left of the implication. The distinction is substantive. With \(\varepsilon=1\), the collision inequality is automatically true, so the incorrectly scoped formula would already entail `V`.
+>
+> **Repair:** Write
+>
+> ```text
+> (∀ ε > 0, ∀ r₀, ∃ r ≥ r₀, E_r ≤ L_r^(1+ε)) → V
+> ```
+>
+> The Lean declaration and full-type audit already have the intended scope.
+>
+> **Confidence:** High.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — Prioritize the distinction between slope variance and the active direction
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:93–101`, `docs/proof-plan.md:586`.
+>
+> The directional ordinate satisfies the exact identity
+>
+> \[
+> b_i+4x_i\equiv\left\lfloor M16^i Z_N-\frac45\right\rfloor\pmod M.
+> \]
+>
+> This makes clear that the bridge itself does not exploit the coprimality of \(\operatorname{den}(MY_N)\). Its potential arithmetic leverage must enter through a subsequent estimate.
+>
+> A separating family is \(b_i=-c_*x_i\), with \(4-c_*\) a unit modulo \(M\). Injectivity gives \(C(4)=0\), while \(C(c_*)=\binom L2\). The total variance can therefore be of quadratic-squared order despite perfect active-direction separation.
+>
+> **Recommendation:** During Cycle 6, compare the proposed total-variance estimate with a direct active-direction estimate. Retain the stronger route only where the compatible-chord analysis offers an identifiable advantage. This is a low-cost mathematical test that may prevent substantial unnecessary formalization.
+>
+> ### I2 — Make the cofinal exponent loss explicit
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:99–101`.
+>
+> The last inference is sound with exponent slack. For a requested exponent \(\varepsilon>0\), apply the variance hypothesis with \(\varepsilon/2\), then take the cofinal anchor sufficiently large to absorb the factor \(2K+1\le261\) and the \(L\log L\) term.
+>
+> **Recommendation:** Add this short argument. It records the exact quantifier composition required by the Lean theorem and prevents accidental replacement by a fixed power saving.
+>
+> ### I3 — Strengthen concrete boundary tests for the collision definitions
+>
+> **Location:** `Test.lean`, `CollisionVisitationBridgeAudit`, concrete examples following the 20 full-type checks.
+>
+> The current concrete near-collision example uses \(R=0\), which exercises complete collapse. It would not discriminate several plausible errors involving circular distance or threshold inclusivity.
+>
+> **Recommendation:** Add directly evaluated examples such as
+>
+> \[
+> E(1/16,2,16)=1,\qquad E(1/16,2,17)=0.
+> \]
+>
+> Here the orbit difference is \(15/16\), and the circular distance is exactly \(1/16\). Also check the concrete modular neighbor count for `![0,1,4]` at modulus five and \(K=1\), which is exactly two. Retain the existing direct theorem instantiations.
+>
+> These are unrun proposals with low expected implementation cost.
+>
+> ### I4 — Simplify the duplicated pair-count decomposition
+>
+> **Location:** `CollisionVisitationBridge.lean`, `card_strictPairs_eq` and the `hsum_sq` portion of `two_mul_modNearCollisionCount_le`, Parts 3–4.
+>
+> Both proofs partition ordered pairs into diagonal, ascending and descending pairs and implement the swap bijection.
+>
+> **Recommendation:** Consider a private lemma for a symmetric reflexive relation on `Fin L`, then specialize to the universal relation and equality of images. This would reduce duplicated proof maintenance. Defer if the abstraction increases elaboration complexity.
+>
+> ### I5 — Clarify the historical cell count and terminal-pole explanation
+>
+> **Location:** `docs/m4-handoff.md:109–114`, `docs/m4-collision-visitation-bridge.md:109`.
+>
+> The handoff's “390/390 π cells” could be read as distinct occupancy, which is impossible at \(H=256\). The earlier plan records 190 occupied cells out of 256. Distinguish 390 certified orbit-point cell assignments from distinct-cell occupancy.
+>
+> The telescoping control's terminal denominator is prime to five by its explicit prefix formula. The Gate-2 calculation is separate. The coefficient \(15/8\) multiplying the terminal null-model contribution reduces its valuation by one, and the earlier contributions acquire the same factor of 15 after summation by parts.
+>
+> **Recommendation:** Give the two controls separate sentences and add a direct assertion of `val_p(Z_F.denominator, 5) == 5` if retaining that exact diagnostic.
+>
+> ### I6 — Repair minor checker receipt wording
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md`, embedded checker docstring and receipt.
+>
+> The checker announces five outcomes but numbers four groups. Its receipt writes `F_1=0`, whereas the witnessed coefficient is \(F_{16}(1)=0\).
+>
+> **Recommendation:** Correct both during the checker regeneration already needed for D3–D5.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q1 — Exact corrected diagnostic evidence
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md`, §§5–6 and the corresponding handoff, blueprint and research-log claims.
+>
+> The supplied output does not establish the precise reported variance values, floor-corrected Gate-1 tuple, complete survival-set comparison, or a freshly computed actual collision count.
+>
+> **Smallest caller check:** Run the corrected checker implementing D3–D5, returning its exact source, exit status, complete six-model tuples with integer variance numerators, eligible and surviving prime counts, computed accelerated collision count, and the number of undecided π comparisons if the margin certification is used. Supply updated checker and receipt hashes.
+>
+> This blocks acceptance of the advertised exact-checker coverage and full I7 disposition.
+>
+> ### Q2 — Identification of the two piecewise-model windows
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:401–410`, embedded `Z_TM` and `thD`.
+>
+> The supplied baseline excerpts do not include the original Thue–Morse and decaying-dipole definitions. The checker expressions are inspectable, but their agreement with the previously approved model conventions cannot be independently established from those excerpts.
+>
+> For the dipole, the two terms for each `kk` simplify to \(16^{-10k^2-k-1}\), which gives a straightforward way to check the truncation. The Thue–Morse expression uses `range(T3 + 1)`.
+>
+> **Smallest caller check:** Supply the defining baseline equations and index conventions for these two models, with the short justification that omitted terms and rounding produce the claimed window. No new model search is needed.
+>
+> This affects identification of the two diagnostic controls, without affecting the Lean reduction.
+>
+> ## 5. Coverage and limitations
+>
+> I applied all four supplied guides in full at baseline `0cf1354`:
+>
+> - `AGENTS.md` — `196eaccb…`
+> - `docs/gemini-review.md` — `aa856abb…`
+> - `docs/code-reviews/lean-adversarial-review-prompt.md` — `5e1ed89a…`
+> - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` — `01bfcae9…`
+>
+> **Independent inspection** covered the supplied nine-file diff, new definitions, all 20 public theorem statements and proof structures, root export, full-type examples, guarded audits, supplied surrounding declarations, paper derivations, checker source and receipt, and the strategic and status changes.
+>
+> The main Lean reduction has the correct dependency order. The interval determines a cylinder and exponent before the cofinal anchor is selected. The aligned sub-block reversal produces a single shift \(d=t+rw<L+m\). The shadow and actual BBP tail errors control the same initialized prefix, and the final witness is `bbpRecurrence (N + d + 1)`. The exponent choice yields the needed geometric decay. No hidden visitation premise or witness-offset defect was evident.
+>
+> The first moment is genuinely unconditional for arbitrary ordinates with \(L\le5^s\). The pointwise variance lemma is an elementary single-summand inequality. Neither result supplies an actual-direction saving by itself. No prohibited proof bypass or additional direct Lean dependency appeared in the changed source.
+>
+> **Caller-only evidence** includes all compilation, build, axiom-audit execution, import-closure enumeration, documentation validation, unit tests, Git checks and checker execution. I ran no commands, builds, probes, tools or external checks. I did not independently recompute file hashes or authenticate the supplied index state.
+>
+> **Acceptance recommendation:** Resolve D1–D8 and the evidence questions, then obtain a focused independent recheck of the substantive corrections. Retain the Lean results and the corrected conditional chord-slope route. Cycle 4 I5 and I6 are substantively resolved. I7 remains incomplete in this snapshot. `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+**Caller dispositions on initial review (`01a2ae17-94da-7523-931e-23576e3f17cb`):**
+
+- **D1 (High — Unsupported eventual dispersion of irrational twist $R_B(m)$ and scale offset) — Implemented:** Removed the unsupported claim that $R_B(m)$ eventually disperses for $N \ge B$, stated the shifted-orbit identity $\operatorname{fract}(16^N \cdot 16^{-B}\pi) = \operatorname{fract}(16^{N-B}\pi)$ explicitly as the open M4 visitation problem for $\pi$ shifted by $B$, parameterized $B = N + L + \lceil \log_{16} H \rceil + 2$ ($2347$ at $r = 3, H = 256$), and scoped the strategic conclusion across [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §2.3, [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md) to uniform single-anchor bounds based solely on shared `(1, 5) mod 8` poles, bounded rational-function degree, and sum irrationality over unrestricted-height coefficients.
+- **D2 (Medium — Terminal denominator $8N + 6 = 5^{2r} + 5$ has $v_5 = 1$, not $\gcd = 1$) — Implemented:** Corrected [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §4.2 to state the exact terminal valuations $v_5(8N + 4) = 0$, $v_5(8N + 5) = 0$, and $v_5(8N + 6) = 1 \le 2r - 1$ alongside the explicit $r = 2$ and $r \ge 3$ bounds on $M \cdot 16^{L-1}(4/15)^{k+1} < 10^{-4}$.
+- **D3 (Medium — Checker compared hard-coded `608` instead of freshly computing $E_A$ and certifying $E_\pi$) — Implemented:** Updated `/tmp/pi-m4-cycle5-dispersion-20261225/checker_v2.py` (SHA-256 `12b9173f36063aab8abdc25023dc5b7baf05448bf57fd6021dc472bbff5ed94a`, `receipt_v2.txt` SHA-256 `665d147c277923de584a20ccdd9a035fb08d7d4be7df4dfa8b4dd5695f8ae690`, exit `0`) to compute `(EA_r3, occA_r3) = (608, 190)` directly on `RA_map[3]`, certify all $75{,}855$ $\pi$ pairs against $1/256$ under $\Delta = 2 \cdot 16^{389}(4/15)^{977}$ with `(E_pi_r3, undecided_pi_r3) == (608, 0)`, and assert `C4_A <= EA_r3 == E_pi_r3 <= (2 * K3 + 1) * (C4_A + L3 // 2)`.
+- **D4 (Medium — Incomplete `I7` exact tuple/variance/prime-set assertions) — Implemented:** `checker_v2.py` now asserts exact equality on the complete ordered `20`-element `EXPECTED_VANISH_EVENTS` list, exact list equality `surv_A_r3 == surv_4C_r3 == surv_RB_r3 == elig_r3` (`len(elig_r3) == 414`), `EXPECTED_V5_DEN_Z`, and all six components `(c_act, C(c_act), (max_C, argmax_c), sum_C, occ_M, M_3 * V_1953)` (with exact integer $M_3 \mathcal{V}_{1953}$) inside `EXPECTED_CHORD_DIAGNOSTICS`, fully discharging Cycle 4 `I7`.
+- **D5 (Medium — `int(...)` truncation toward zero vs. mathematical floor on negative null-model tail) — Implemented:** Replaced `int(...)` with `math.floor(...)` in `Z_from_fn` and `Z_D` (and aligned `Z_TM` to `range(T3)`, the exact $T_3$-hex-digit floor of $\operatorname{fract}(16^{N_3}\tau_{\mathrm{TM}})$), confirming the reviewer's prediction that Gate-1 `4C` retains `(4, 75855, (75855, 4), 234915, 1, 21306914708400)`.
+- **D6 (Medium — Unsupported asymptotic/Poisson interpretation of finite $r = 3$ table and rounded `75.17`) — Implemented:** Updated [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §5, [proof-plan.md](../proof-plan.md), [proof-blueprint.md](../proof-blueprint.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) to report exact means ($234{,}915 / 3125 = 75.1728$, $76{,}070 / 3125 = 24.3424$) and exact integer variance numerators $M_3 \mathcal{V}_{1953}$, keeping the $r = 3$ comparison strictly finite-scale without claiming unproved asymptotic $\Omega(L^2)$ concentration on $\tau_{\mathrm{TM}}$ or $D$.
+- **D7 (Medium — Lower-index summand removal vs. reduced-denominator wording and bracket range) — Implemented:** Clarified in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §3 that $R_{N, k+1} - R_{N, k}$ removes lower-index **summands** $m < N - k$ (noting $9 \nmid \operatorname{den}(S_5)$), stated parity bounds with explicit $2j \le N$ and $2j + 1 \le N$ domains, and expanded `checker_v2.py` §3 to verify alternating $\pi$ brackets across **all** $0 \le k \le N$ (`range(N + 1)`) using a 60-term BBP tail enclosure.
+- **D8 (Medium — Parenthesize implication premise in `docs/proof-plan.md` & `docs/proof-blueprint.md`) — Implemented:** Added explicit outer parentheses `(∀ ε > 0, ∀ r_0, ∃ r ≥ r_0, ratHexNearCollisionCount (R_{N_r, k_r}) L_r H_r ≤ L_r^(1+ε)) → V` in [proof-plan.md](../proof-plan.md), [proof-blueprint.md](../proof-blueprint.md), and [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §1.3.
+- **I1 (Distinguish total slope variance $\mathcal{V}_N$ from active-direction $C(4)$ via $b_i = -c_* x_i$) — Implemented:** Recorded both $u_i \equiv \lfloor M \cdot 16^i Z_N - 4/5 \rfloor \pmod M$ and the $b_i = -c_* x_i$ separating family ($C(4) = 0, \mathcal{V}_N = \Theta(L^4)$) in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §4.2 and [proof-plan.md](../proof-plan.md), prioritizing direct active-direction vs. total-variance comparison in Cycle 6.
+- **I2 (Explicit $\varepsilon \mapsto \varepsilon / 2$ cofinal exponent-absorption argument) — Implemented:** Added the explicit $\varepsilon' = \varepsilon / 2$ and $2K_r + 1 \le 261$ absorption chain in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §4.2.
+- **I3 (Concrete circular-distance & neighbor-shift boundary tests in `Test.lean`) — Implemented:** Added `modNearCollisionCount 5 3 1 ![0, 1, 4] = 2`, `ratHexNearCollisionCount (1 / 16) 2 16 = 1`, and `ratHexNearCollisionCount (1 / 16) 2 17 = 0` in [Test.lean](../../Test.lean).
+- **I4 (Deduplicate reflexive-symmetric pair partition in `CollisionVisitationBridge.lean`) — Implemented:** Factored out `private lemma card_refl_symm_eq_add_two_mul_lt` in [CollisionVisitationBridge.lean](../../PiDisjunctivity/BBP/CollisionVisitationBridge.lean), removing `37` net lines of duplicated pair-partition proof across `card_strictPairs_eq` and `two_mul_modNearCollisionCount_le`.
+- **I5 (Separate `A_*` vs. `F` terminal valuation explanations, assert `v_5(den(Z))`, and clarify `390` cell assignments in `docs/m4-handoff.md`) — Implemented:** Separated the `A_*` ($8N_3 + 9$ prime to $5$) and Gate-2 `F` ($15/8$ summation-by-parts factor) explanations in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §5, asserted `EXPECTED_V5_DEN_Z` in `checker_v2.py`, and clarified `390` certified orbit-point cell assignments (`190 / 256` distinct cells) in [m4-handoff.md](../m4-handoff.md).
+- **I6 (Checker docstring outcome count & receipt `F_16(1)=0` wording) — Implemented:** Fixed both in `checker_v2.py` and `receipt_v2.txt` embedded in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §6.
+- **Q1 (Run corrected `checker_v2.py` with full exact regression evidence) — Resolved:** Executed `/tmp/pi-m4-cycle5-dispersion-20261225/checker_v2.py` (`12b9173f...`) -> `receipt_v2.txt` (`665d147c...`, exit `0`) and embedded both verbatim in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §6.
+- **Q2 (Baseline equations and index conventions for Thue–Morse and Decaying Dipole controls) — Resolved:** Documented the exact baseline series $\tau_{\mathrm{TM}}$ and $\theta_D$ from [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) and why $Z_{\mathrm{TM}}$ (`range(T3)`) and $Z_D$ ($k \le 17$, omitted tail starting at hex index $3259 > 2347$) equal the exact $T_3$-hex-digit floors on $[1953, 2343)$ in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §5.
+
+
+- **Focused follow-up recheck 1 (`01a2ae26-5e62-7753-9ff4-26d3b79de928`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`141,416` tokens, `2m38s` wall time, exit `0`).
+  - Reviewed baseline & 9-file staged diff: baseline `0cf1354f2dc0e1f61286809bdde389bb4796f128`, staged diff `/tmp/pi-m4-cycle5-recheck-20261225/diff.patch` (`244,958` bytes, SHA-256 `0ccd1944a498282d33a6505be1b02bbcdc79bc98854fe0aaa2245ac007ec2a3a`), inline packet `/tmp/pi-m4-cycle5-recheck-20261225/recheck_packet.md` (`381,882` bytes, SHA-256 `ef7f30b336002e651b719ff80feaad8b692c57180b7815e254a087a3d9ce51d5`).
+  - OpenAI meter before & after: `30%` remaining (`2026-12-25T17:01:01.929766Z`) -> `30%` remaining (`2026-12-25T17:04:07.246865Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-cycle5-recheck-20261225/recheck_response.md`, SHA-256 `c8feaab8f8f8b0b014396712708d311822c7204d079159f730af3f06d7c5c9ab`.
+
+> ## 1. Verdict
+>
+> **Changes required before acceptance.** The Lean reduction, new boundary tests, shared pair-count lemma, and corrected exact-arithmetic checker withstand this recheck. Seven prior defects are resolved. D1 remains partially unresolved, and the revised mathematical explanation introduces an unsupported equivalence between visitation and collision dispersion.
+>
+> Reviewed baseline `0cf1354f2dc0e1f61286809bdde389bb4796f128`, nine-file index diff supplied as SHA-256 `0ccd1944a498282d33a6505be1b02bbcdc79bc98854fe0aaa2245ac007ec2a3a`.
+>
+> | Critical obligation | Assessment |
+> |---|---|
+> | Cofinal arbitrarily-small-exponent collision control implies `V` | Sound conditional Lean reduction |
+> | Gate-1 pole sharing and complete collision collapse | Sound under the stated hypotheses |
+> | Euler–Beta step and alternating brackets | Resolved |
+> | Two-sided direction-4 collision bridge | Sound paper reduction |
+> | Exact numerical regression evidence | Substantially resolved, subject to Q2 |
+> | Actual initialized BBP directional concentration | Open |
+>
+> `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> | ID | Recheck result |
+> |---|---|
+> | **D2** | §4.2 correctly gives terminal valuations \(0,0,1\). The denominator conclusion and accelerated-error estimates survive. |
+> | **D3** | `rational_collision_count` computes the actual accelerated count. `certify_pi_collision_count` correctly uses the circular-distance error margin, inclusive inclusion test, strict exclusion test and explicit undecided count. The final comparison consumes computed values. |
+> | **D4** | The checker compares all six complete tuples, both diagnostic dictionaries, the ordered 20-event list and all three survival lists against the eligible list. The integer variance formula \(M\sum C^2-(\sum C)^2\) is correct. |
+> | **D5** | `Z_from_fn` uses mathematical floor on exact fractions, including negative tails. The supplied receipt confirms the unchanged Gate-1 diagnostic tuple. |
+> | **D6** | §5 limits its interpretation to the finite experiment. Both exact means and the displayed normalized variance approximations agree with the supplied integer numerators. |
+> | **D7** | §3 distinguishes summand removal from reduced-denominator cancellation, gives the appropriate parity domains and uses the correct Pochhammer coefficient. The checker covers every \(0\le k\le N\) for its three stated anchors. |
+> | **D8** | The proof plan, blueprint and mathematical owner correctly parenthesize the quantified premise. The resulting implication agrees with the Lean theorem and full-type audit. |
+>
+> ### Remaining
+>
+> #### D1 — High severity · The irrational-twist conclusion is still overstated
+>
+> **Locations:** `docs/m4-collision-visitation-bridge.md:51–52`, `docs/agy-reports/m4-continuation-review.md:12458`.
+>
+> The revised choice \(B=N+L+\lceil\log_{16}H\rceil+2\) is appropriate. The shifted-orbit identity is also correct.
+>
+> Two problems remain.
+>
+> 1. The advisory summary still says the example proves that **any valid proof must pass \(N\to\infty\) using fixed coefficient height**. This is the original objection, retained in newly added narrative outside the verbatim initial-review quotation. The mathematical owner also presents an unnecessarily exhaustive dichotomy about what any valid proof must exploit.
+> 2. The scale explanation gives \(16^{L-1-B}\pi\) as the relevant leading contribution. The accelerated shadow approximates \(16^N\pi\), so this expression omits \(16^N\).
+>
+> The corrected estimate follows directly from the two shadow bounds. Writing \(\lambda=16^{-B}\), for \(i<L\),
+>
+> \[
+> \begin{aligned}
+> |16^iR_{N,k}^{(R_B)}|
+> &\le \pi16^{N+L-1-B}\\
+> &\quad+16^{L-1}\left[
+>   \frac{1-\lambda}{2}(4/15)^k+
+>   \lambda(4/15)^{k+1}\right].
+> \end{aligned}
+> \]
+>
+> The leading term is at most \(\pi/(4096H)\), and the remaining terms are \(o(1/H)\) along the specified anchors. This establishes complete collapse for sufficiently large chosen anchors with the revised scale.
+>
+> **Repair:** Correct the exponent and limit the conclusion to ruling out a **uniform nontrivial single-anchor collision saving** over the stated unrestricted-height family using only the shared information. Correct the advisory narrative while preserving the original review quotation.
+>
+> **Confidence:** High. The finite \(r=3\) checker result remains valid.
+>
+> ### New
+>
+> #### D9 — Medium severity · Collision dispersion is incorrectly identified with visitation
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md:52`, §2.3.
+>
+> The revised passage states that universal late open-interval visitation **“(and asymptotic collision dispersion)”** is precisely the shifted M4 visitation problem.
+>
+> The shifted-orbit identity establishes the equivalence for universal late visitation. The new Lean theorem establishes a sufficient collision bound for visitation. No converse has been established.
+>
+> A separating example illustrates the distinction. Construct a hexadecimal expansion containing arbitrarily late occurrences of every finite word, while reserving sufficiently long zero blocks covering every sufficiently large designated anchor window. The exponentially separated anchors leave ample gaps for the required words. At each reserved window all its orbit points can lie in the same \(1/H_r\)-cell, giving maximal collision count despite universal late visitation.
+>
+> This example concerns general hexadecimal orbits. It demonstrates why the claimed identification requires additional mathematics for π.
+>
+> **Repair:** Delete the parenthetical identification. State separately that the shifted visitation problem is equivalent to M4 visitation and that the proposed collision-dispersion estimates remain open as stronger sufficient conditions.
+>
+> **Confidence:** High. No Lean change is required.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> | ID | Independent assessment |
+> |---|---|
+> | **I1** | The direct floor identity is correct. The synthetic family \(b_i=-c_*x_i\) separates active-direction control from total variance. The revised Cycle 6 comparison is justified. |
+> | **I2** | The exponent-slack argument works with the universal quantification over positive exponents. The uniform factor \(261\) and the mean contribution can be absorbed along sufficiently large cofinal anchors. |
+> | **I3** | Both rational threshold tests exercise the actual definition. Their orbit difference is \(15/16\), with circular norm \(1/16\). The modular example correctly counts the two neighboring pairs and explicitly invokes the domination theorem. |
+> | **I4** | `card_refl_symm_eq_add_two_mul_lt` correctly partitions diagonal and strict pairs, including the empty case. Both specializations preserve the original counting contracts. |
+> | **I5** | The handoff distinguishes 390 assignments from 190 occupied cells. The telescoping and Gate-2 explanations are separated correctly, and `EXPECTED_V5_DEN_Z` checks the reported valuations. |
+> | **I6** | The checker describes four outcome groups and correctly identifies \(F_{16}(1)=0\). |
+>
+> ### Remaining
+>
+> None of the original six nonblocking improvements remains outstanding.
+>
+> ### New
+>
+> #### I7 — Prevent optimized Python execution from printing an unchecked PASS
+>
+> **Location:** `docs/m4-collision-visitation-bridge.md`, §6, embedded `checker_v2.py`, entry point.
+>
+> The regression checks use Python `assert`. An optimized Python invocation can remove these checks while retaining the final PASS print, including its hard-coded summary values.
+>
+> A small fail-closed safeguard would improve reproducibility:
+>
+> ```python
+> if __name__ == "__main__":
+>     if not __debug__:
+>         raise RuntimeError("Verification requires enabled assertions")
+>     main()
+> ```
+>
+> **Benefit:** Prevents a future optimized invocation from producing a misleading verification receipt.
+>
+> **Cost:** Minimal code change, followed by regenerated hashes and a caller check that ordinary execution succeeds and optimized execution refuses verification.
+>
+> **Scope:** Current checker or next checker revision. Untested proposal. There is no evidence that the supplied execution used disabled assertions.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Resolved
+>
+> **Q1 — Corrected diagnostic evidence.** The supplied source and successful receipt establish the requested regression coverage, including computed shadow occupancy, certified π collision count, zero undecided comparisons, full variance numerators and eligible/surviving prime equality.
+>
+> I consider the exact-output regression portion of Cycle 4 I7 discharged.
+>
+> ### Remaining
+>
+> #### Q2 — Partial resolution of the dipole baseline identification
+>
+> **Locations:** Supplied `docs/m4-multishift-noncollapse.md:181–189`, `docs/m4-collision-visitation-bridge.md` §5, `checker_v2.py` `thD`.
+>
+> The Thue–Morse indexing and truncation agree with the supplied baseline convention. The dipole pair simplification is also correct:
+>
+> \[
+> \frac{16^{-10k^2}+16^{-10k^2-k-1}}{16^{k+1}+1}
+> =16^{-10k^2-k-1}.
+> \]
+>
+> However, the supplied baseline implementation explicitly uses `range(1, 12)`. The revised checker uses `range(1, 18)`, and the mathematical owner specifies an infinite series. The excerpt does not establish that the baseline cutoff was merely a computational truncation of that infinite model.
+>
+> This distinction affects the diagnostic materially. The \(k=14,15\) contributions occur at hexadecimal indices 1975 and 2266, both inside the relevant window. Under the literal finite baseline implementation, the earlier dipoles contribute integers after multiplication by \(16^{1953}\), leaving the fractional part \(1/5\). The resulting floor-rounded direction-zero ordinate is constant throughout the window, giving \(75{,}855\) collisions instead of \(50{,}514\).
+>
+> For the infinite-series interpretation, the revised truncation is justified. After scaling by \(16^{2347}\), the \(1/5\) term has fractional part \(1/5\), and all contributions beginning with \(k=16\) have total magnitude below \(16^{-229}/15\). There is ample margin against an integer carry.
+>
+> **Smallest caller evidence:** Supply the existing baseline definition of the infinite dipole series, or the baseline passage explaining why `range(1, 12)` was sufficient for its earlier experiment. No new numerical search is needed.
+>
+> This affects identification of the historical Gate-4 control. The revised checker correctly implements the infinite model stated in its mathematical owner.
+>
+> ### New
+>
+> None.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full at baseline `0cf1354`:
+>
+> - `AGENTS.md` — `196eaccb…`
+> - `docs/gemini-review.md` — `aa856abb…`
+> - `docs/code-reviews/lean-adversarial-review-prompt.md` — `5e1ed89a…`
+> - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` — `01bfcae9…`
+>
+> **Independent inspection** covered the supplied nine-file diff, the prior review and dispositions, root export, theorem contracts, new I3/I4 proofs, guarded audits, mathematical derivations, diagnostic source and receipt, baseline excerpts, and strategic summaries.
+>
+> The principal Lean reduction preserves the intended witness dependencies and recurrence indexing. The shared pair-count lemma introduces no new mathematical premise into the public results. The first-moment bound remains unconditional for arbitrary ordinates with \(L\le5^s\). No prohibited proof bypass or direct external dependency appeared in the supplied changes.
+>
+> **Caller-only evidence** includes the 7,621-job build, Lean test execution and axiom guards, declaration and line-length checks, documentation validation, 39 unit tests, Git checks, checker execution and artifact hashes. I ran no commands, tools, builds, probes or external checks. I did not independently authenticate the index or recompute hashes.
+>
+> **Acceptance recommendation:** Retain the Lean results and corrected numerical checker. Resolve D1, D9 and the remaining Q2 provenance question before acceptance. The six original improvements are implemented, with one new nonblocking checker safeguard suggested. The central BBP-specific collision estimate remains an open mathematical obligation.
+
+**Caller dispositions on focused recheck 1 (`01a2ae26-5e62-7753-9ff4-26d3b79de928`):**
+
+- **D1 (Remaining — Overstated $R_B(m)$ conclusion in `docs/agy-reports/m4-continuation-review.md` & `docs/m4-collision-visitation-bridge.md` §2.3 + missing $16^N$ factor) — Implemented:** Replaced the missing-$16^N$ expression with the explicit two-shadow estimate $|16^i R_{N,k}^{(R_B)}| \le \pi \cdot 16^{N + L - 1 - B} + 16^{L-1}[\frac{1-\lambda}{2}(4/15)^k + \lambda(4/15)^{k+1}] \le \frac{\pi}{4096 H} + o(1/H) \le \frac{1}{2H}$ ($\lambda = 16^{-B}$, $B = N + L + \lceil \log_{16} H \rceil + 2$) and narrowed both narrative summaries strictly to ruling out a uniform nontrivial single-anchor collision saving over the unrestricted-height family $4C + 16^{-B}(A - 4C)$ from shared `{1, 5} mod 8` top-octave pole survival, bounded rational-function degree, and sum irrationality alone.
+- **D9 (New — Parenthetical identification of visitation with collision dispersion) — Implemented:** Removed `\"(and asymptotic collision dispersion)\"` in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §2.3 and stated separately that universal late open-interval visitation of $\operatorname{fract}(16^N \cdot 16^{-B}\pi) = \operatorname{fract}(16^{N-B}\pi)$ ($N \ge B$) is equivalent to M4 visitation for $\pi$, whereas cofinal collision-dispersion bounds remain open as stronger sufficient conditions.
+- **I7 (New — Fail-closed `if not __debug__: raise RuntimeError(...)` guard in checker entry point) — Implemented:** Added the `__debug__` check to `/tmp/pi-m4-cycle5-dispersion-20261225/checker_v3.py` (SHA-256 `ee84ddb57dee4c7aa4256af25afa7ee624b88531801213ef1b6a72e01ef0ed08`, `receipt_v3.txt` SHA-256 `665d147c277923de584a20ccdd9a035fb08d7d4be7df4dfa8b4dd5695f8ae690`), verified ordinary `python3 checker_v3.py` passes (`exit 0`) while `python3 -O checker_v3.py` fails closed with `RuntimeError`, and embedded `checker_v3.py` & `receipt_v3.txt` verbatim in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §6.
+- **Q2 (Remaining — Infinite-series baseline definition of Gate-4 Decaying Dipole $D(n)$ vs. Cycle 3 `range(1, 12)`) — Resolved:** Documented and supplied [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) §3.2 (`lines 35..60`, defining the infinite sequence $D(0) = 1/5$, $D(10k^2) = D(10k^2+k+1) = 1/(16^{k+1}+1) \to 0$ for all $k \ge 1$ and its infinite sum $1/5 + \sum_{k=1}^\infty 16^{-(10k^2+k+1)}$, truncated to `range(1, 12)` in Cycle 3 solely for $0 \le n \le 114 < 10 \cdot 11^2$) and [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md) §6 (`lines 475..510`, Cycle 4's $r = 3$ `[1953, 2343)` baseline using `range(1, 18)`).
+
+- **Focused follow-up recheck 2 (`01a2ae2b-e08e-70f3-9531-63bd79c705ed`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`139,480` tokens, `1m7s` wall time, exit `0`).
+  - Reviewed baseline & 9-file staged diff: baseline `0cf1354f2dc0e1f61286809bdde389bb4796f128`, staged diff `/tmp/pi-m4-cycle5-recheck2-20261225/diff.patch` (`262,370` bytes, SHA-256 `52a49edea173577bf08993f09c036968178097589414cca66bb994e8840fb932`), inline packet `/tmp/pi-m4-cycle5-recheck2-20261225/recheck2_packet.md` (`388,114` bytes, SHA-256 `84ca5b0f40ff153218334478e82fca656653b2955c895a6dbe0960a6996be609`).
+  - OpenAI meter before & after: `30%` remaining (`2026-12-25T17:07:04.305177Z`) -> `29%` remaining (`2026-12-25T17:08:38.895210Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-cycle5-recheck2-20261225/recheck2_response.md`, SHA-256 `2ef365bef9b2f5ad018f76a772ab54c4cfe49502586a19fabe5f9eb6c8514d96`.
+
+> ## 1. Verdict
+>
+> **Recommend acceptance of Research Cycle 5.** D1 and D9 are resolved, I7 is implemented, and the additional baseline evidence resolves Q2. No remaining acceptance-blocking defects or questions were identified.
+>
+> Reviewed baseline `0cf1354f2dc0e1f61286809bdde389bb4796f128`, nine-file index diff supplied as SHA-256 `52a49edea173577bf08993f09c036968178097589414cca66bb994e8840fb932`.
+>
+> | Critical obligation | Assessment |
+> |---|---|
+> | Cofinal arbitrarily-small-exponent collision control implies `V` | Sound conditional Lean reduction |
+> | Gate-1 pole sharing and complete collision collapse | Sound under stated hypotheses |
+> | Irrational-twist obstruction | Correctly scoped paper result |
+> | Two-sided direction-4 collision bridge | Sound paper reduction |
+> | Exact numerical regression and control identification | Resolved |
+> | Actual initialized BBP directional concentration | Open |
+>
+> **`V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.**
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> **D1 — Irrational-twist scale and strategic conclusion. High confidence.**
+>
+> Locations include `docs/m4-collision-visitation-bridge.md` §2.3 and `docs/agy-reports/m4-continuation-review.md:12458`.
+>
+> The corrected estimate follows from linearity and the two shadow-error bounds. In particular,
+>
+> \[
+> 16^{N+L-1-B}
+> =16^{-3-\lceil\log_{16}H\rceil}
+> \le \frac1{4096H}.
+> \]
+>
+> The remaining terms are \(o(1/H)\), since \(H\le L\), \(k=\lfloor N/2\rfloor\), and \(16(4/15)^{5/2}<1\) along the specified anchors. Thus every window point has absolute value at most \(1/(2H)\) for sufficiently large chosen anchors. The triangle inequality gives complete pair collision.
+>
+> The revised mathematical owner and advisory narrative correctly restrict the obstruction to uniform nontrivial single-anchor savings over the unrestricted-height family using only the designated shared information. Neither asserts an exhaustive constraint on possible proofs.
+>
+> **D9 — Visitation versus collision dispersion. High confidence.**
+>
+> Location is `docs/m4-collision-visitation-bridge.md` §2.3.
+>
+> The shifted-orbit identity establishes equivalence of universal late visitation after a finite index shift. The revised passage correctly treats cofinal collision dispersion as a stronger sufficient condition whose necessity fails for general hexadecimal orbits. It makes no unsupported converse claim for π.
+>
+> **D2–D8** remain resolved. The supplied changes preserve the preceding corrections.
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> None.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> **I7 — Fail-closed optimized Python execution.**
+>
+> The embedded `checker_v3.py` in §6 contains the requested `__debug__` guard before `main()`. Optimized direct execution therefore raises `RuntimeError` before reaching the assertion-dependent verification and PASS output. The caller reports successful ordinary execution and the expected optimized refusal.
+>
+> **I1–I6** remain implemented.
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> **I8 — Align active checker references with the embedded version.**
+>
+> Location is `docs/m4-collision-visitation-bridge.md` §§2.1–2.2, 3.2, 4.2 and 5.
+>
+> Several active explanatory passages still refer to `checker_v2.py`, although §6 embeds `checker_v3.py`. Both versions reportedly produce the same receipt, and the relevant calculations are present in v3.
+>
+> Update these active references to `checker_v3.py` for reproducibility while preserving historical references in the review record. This is a low-cost documentation improvement with no mathematical consequence.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Resolved
+>
+> **Q2 — Infinite dipole baseline and computational truncations. High confidence.**
+>
+> The supplied baseline `docs/m4-multishift-noncollapse.md:54–57` explicitly defines the infinite sequence and its sum. The earlier `range(1, 12)` covers its tested prefix through index 114. The supplied `docs/m4-accelerated-5adic-shadows.md:478–485` independently confirms the `range(1, 18)` convention for the later window.
+>
+> The pair simplification gives
+>
+> \[
+> \theta_D=\frac15+\sum_{k\ge1}16^{-(10k^2+k+1)}.
+> \]
+>
+> At scale \(16^{2347}\), the first contribution beyond \(k=15\) begins at index 2577. Its entire remaining tail is smaller than \(16^{-229}/15\), leaving ample margin against a carry from the fractional part \(1/5\).
+>
+> I also independently reconstructed the reported direction-zero collision count. The two relevant dipoles occur at offsets 22 and 313. With the specified floor rounding and \(M=3125\), the four occupied residue cells have multiplicities \(309,77,2,2\). Consequently,
+>
+> \[
+> \binom{309}{2}+\binom{77}{2}
+> +2\binom{2}{2}=50\,514.
+> \]
+>
+> This confirms the Gate-4 diagnostic against the infinite baseline model.
+>
+> **Q1** remains resolved.
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> None.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full at baseline `0cf1354`.
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `196eaccb` |
+> | `docs/gemini-review.md` | `aa856abb` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae9` |
+>
+> **Independent inspection** covered the supplied nine-file diff, prior review dispositions, Lean contracts and proof structures, root export, guarded audits, mathematical estimates, checker source, baseline definitions, and strategic summaries. I independently derived the corrected twist scale, dipole truncation justification and Gate-4 active-direction collision count.
+>
+> No prohibited proof bypass, additional direct external Lean dependency or hidden visitation premise was evident in the supplied changes.
+>
+> **Caller-only evidence** includes the 7,621-job build, Lean test execution and 363 axiom guards, ordinary and optimized checker execution, documentation validation, 39 unit tests, Git checks and artifact hashes. I ran no tools, commands, builds, probes or external checks. I did not independently authenticate the index or recompute hashes.
+>
+> **Final review-cycle assessment:** Nine defects resolved, zero remaining defects, seven improvements implemented, one new nonblocking documentation improvement, and both evidence questions resolved. The Cycle 5 results are suitable for acceptance within their stated mathematical scope.
+
+**Caller dispositions on focused recheck 2 (`01a2ae2b-e08e-70f3-9531-63bd79c705ed`):**
+
+- **I8 (Align active checker references in `docs/m4-collision-visitation-bridge.md` with embedded `checker_v3.py`) — Implemented:** Updated all active prose references in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §§2–5 to `checker_v3.py` while preserving historical `checker_v2.py` references in this review record.
+
+**Cycle 5 acceptance review summary.** Three complete independent acceptance-review passes (`01a2ae17-94da-7523-931e-23576e3f17cb`, `01a2ae26-5e62-7753-9ff4-26d3b79de928`, `01a2ae2b-e08e-70f3-9531-63bd79c705ed`, all strictly separate from advisory exploration session `01a2ab92-9f32-7023-8aa7-adc07a03c270`). Nine defects (`D1–D9`) fixed (`0` remaining defects, `0` Lean defects across all passes), eight nonblocking improvements (`I1–I8`) implemented (`0` deferred), and two evidence questions (`Q1–Q2`) resolved (`0` acceptance-blocking questions remaining). Subsequent edits record this final review outcome and the non-substantive `I8` filename alignment only (updating the Blueprint row to `**Kernel checked and independently reviewed**` and recording the final review receipt in `docs/research-log.md` and `docs/m4-handoff.md`). `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
