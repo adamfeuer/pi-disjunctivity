@@ -3408,3 +3408,290 @@ these sampled grid cutoffs; arbitrary grid-sample interval hits do not give
 its placement. Full build/root audits and independent review are complete;
 I1 analytic-status/specific-endpoint wording was clarified and rechecked.
 V/M4 remain incomplete.
+
+
+### Exact sparse-window equivalence, irrational-sum countermodels, and Wall-C dyadic rigidity
+
+Research cycle 1 (2026-12-25) resolves three open structural questions on the
+[checked dyadic comparison](../PiDisjunctivity/BBP/DyadicComparison.lean) and
+the 13-pole avoiding model `F` (`wallCFModelRat` in
+[WallCAvoidingModels.lean](../PiDisjunctivity/BBP/WallCAvoidingModels.lean)),
+combining a kernel-checked Lean equivalence with two paper-level irrational-sum
+countermodels and a Wall-C dyadic-anchor rigidity theorem. Universal late
+visitation `V` and `PiHexadecimalDisjunctivity` remain open.
+
+#### 1. Kernel-checked equivalence between permitted-shift prefix placement and ultra-sparse dyadic-window visitation
+
+Write `N_s = 2^s`, `e_s = dyadicShadowError s = 2^(-s/4) + 1/(64 * (2^s)^2)`, and
+`J_s = {h*(s+3) + v : 1 <= h <= floor(s / (16 * log_2(s+2))), 0 <= v <= floor(s/16)}`.
+In [DyadicComparison.lean](../PiDisjunctivity/BBP/DyadicComparison.lean), six
+new unconditional theorems (exported through the library root and guarded in
+[Test.lean](../Test.lean) with standard axioms `[propext, Classical.choice, Quot.sound]`)
+complete the bidirectional bridge:
+
+- `dyadic_pi_orbit_hit_of_frozen_prefix`: a frozen-prefix placement
+  `fract(16^j * bbpPartialSumRat(2^s)) in (a + e_s, b)` (`j in J_s`, `s >= 32`)
+  transfers directly to `fract(16^(2^s + j) * pi) in (a, b)`.
+- `dyadic_frozen_prefix_hit_of_recurrence_margin` and
+  `dyadic_frozen_prefix_hit_of_pi_orbit_margin`: reverse pointwise transfers
+  from `bbpRecurrence(2^s + j + 1) in (a + e_s, b - e_s)` and
+  `fract(16^(2^s + j) * pi) in (a + e_s, b - 2^(-s/4))` back to
+  `fract(16^j * bbpPartialSumRat(2^s)) in (a + e_s, b)`.
+- `dyadic_frozen_prefix_placement_iff_sparse_recurrence` and
+  `dyadic_frozen_prefix_placement_iff_sparse_pi_orbit`: cofinal permitted-shift
+  placement of `bbpPartialSumRat(2^s)` with interior margin `e_s` is logically
+  equivalent (`<->`) to cofinal visitation of `bbpRecurrence(2^s + j + 1)` on
+  `j in J_s`, and logically equivalent (`<->`) to cofinal visitation of the pure
+  hexadecimal orbit `fract(16^(2^s + j) * pi)` on `j in J_s`.
+- `bbpRecurrence_hitsOpenIntervals_late_of_dyadic_prefix_placement`: cofinal
+  permitted-shift placement unconditionally implies the full M4 contract `V`
+  (retaining `n + 1` at `n = 2^s + j >= s > N`).
+
+Because `|J_s| = Theta(s^2 / log s)` while `log Q_(2^s) = 6 * 2^s + o(2^s)` for
+`Q_n = den(bbpPartialSumRat n)`, the union `W = union_(s>=32) (2^s + J_s)` has
+counting density `O((log M)^3 / (M log log M)) -> 0`, and each window length is
+`|J_s| = Theta((log log Q_(2^s))^2 / log log log Q_(2^s))`. Proving cofinal
+permitted-shift placement of `S_(2^s)` is therefore strictly equivalent to
+proving visitation of `pi` inside `W`. On general base-16 orbits, sparse
+visitation on `W` strictly implies unrestricted late visitation `V`, while
+sparse visitation on `W` and global base-16 normality are **logically
+incomparable**: zeroing out `W` in a normal expansion preserves normality while
+destroying `W`-visitation (above, §`Generic late visitation does not imply these sparse selected hits`),
+whereas inserting every finite word at widely spaced anchors `2^s + s + 4` and
+zeroing all other digits yields an irrational non-normal number (digit-zero
+frequency `1`) with cofinal `W`-visitation. In particular, even full global
+normality cannot by itself supply the selected-time premise.
+
+#### 2. Closing the rational-sum loophole (`C = 32/21 in Q`) with exact-denominator and odd-polynomial-dipole models
+
+The earlier 13-pole comparison `F` (§`Both resources alone do not supply selected target hits`)
+had rational sum `C = 32/21`, leaving open whether irrationality of the weighted
+sum together with `(DS)` (`16^j * E(2^s) = z - epsilon` with `0 < epsilon < 2^(-s/4)`
+for all `s >= 32` and `j in J_s`), `(17-Grid)` (complete-period `Ico` discrepancy
+`< 17^(-d)` at arbitrarily large nearby dyadic anchors `17^(r+d) <= 8 * 2^s < 2 * 17^(r+d)`
+with `r = 1 mod bbpCoverLcm(d+1)`), zero initialization, strict positivity, and
+denominator bounds forces permitted-shift hits. Two paper-level countermodels
+(independently corroborated by Astra's sparse signed-pair construction
+`delta(3*2^k) = 1/(16^(L_k)-1)`, `delta(3*2^k + L_k) = -1/(16^(L_k)-1)`) close
+this loophole completely:
+
+1. **Exact-BBP-denominator interpolation (Model I):** Let `Q_n = den(bbpPartialSumRat n)`
+   (`log Q_n = 6n + o(n)`, `omega(Q_n) <= pi(8n+5) = O(n / log n)`). By elementary
+   inclusion-exclusion, every real interval of length
+   `H_n = 3 * 2^(omega(Q_n)) * (Q_n / phi(Q_n)) = exp(O(n / log n))` contains an
+   integer `p_n` coprime to `Q_n`. Also recall that for actual BBP, the moment
+   measure `dmu_A(u)` on `[9/8, 2]` is positive, so pairing consecutive alternating
+   Taylor terms of `(2^s + u)^(-2)` at odd order `K_h = 4h - 1` gives
+   `epsilon_A(2^s, j) = 16^j * (correction K_h (2^s) - bbpTail(2^s)) >= c_A * 4^(-s)`
+   uniformly for all `s >= 32` and `j in J_s` (for an explicit constant `c_A > 0`).
+   - *Threshold and initial segment:* Fix `s_1 >= 32` and `N_0 = 2^(s_1)` large
+     enough that for all `n >= N_0`, `17 * H_(n-1) / Q_(n-1) < A(n) / 4`, and for
+     all `s >= s_1`, `16^(s^2) * H_(2^s) / Q_(2^s) < (c_A / 2) * 4^(-s)`. Set
+     `W_n = bbpPartialSumRat n` for all `0 <= n < N_0`.
+   - *Target selection (separating interpolation threshold `N_0` from digit-restriction threshold `M_1 > N_0`):*
+     Put `tau := min(A(N_0) / (4 * 16^(N_0)), (c_A / 2) * 4^(-s_1) * 16^(-N_0 - s_1^2)) > 0`.
+     Because `(pi, pi + tau)` is a nonempty open interval, choose `M_1 > N_0` and
+     an integer `m` such that the closed sub-cylinder
+     `[m / 16^(M_1), (m + 1/2) / 16^(M_1)]` lies strictly inside `(pi, pi + tau)`,
+     and choose `s_2 > s_1` with `2^(s_2) > M_1 + 2`. Set digit `M_1 + 1` (1-indexed
+     fractional hex position after the integer part, i.e., weight `16^(-M_1 - 1)`)
+     to `1`, so every real `xi*` with prefix `m / 16^(M_1) + 1 / 16^(M_1 + 1)` and
+     subsequent digits in `{0, ..., 15}` satisfies
+     `xi* in [m / 16^(M_1) + 1 / 16^(M_1 + 1), m / 16^(M_1) + 2 / 16^(M_1 + 1)] subset (pi, pi + tau)`
+     unconditionally! Now prescribe digits for positions `>= M_1 + 2` in two ways:
+     either restrict all 0-based fractional digits `d_n` for `n >= M_1 + 1` (weight
+     `16^(-n-1)`) to `{1, 2}` following the aperiodic Thue-Morse sequence
+     (canonical expansion, irrational, `fract(16^n * xi*) in [1/15, 2/15]` for all
+     `n >= M_1`, so `fract(16^j * W_(2^s)) = fract(16^(2^s + j) * xi*) + epsilon* < 1/4`
+     misses `(3/4, 7/8)` at all permitted shifts for `s >= s_2`), or set `d_n = 1`
+     for all `n in union_(s>=s_2) [2^s, 2^s + s^2]` while concatenating all finite
+     hex words infinitely often in the growing complementary gaps `n >= M_1 + 1`
+     (canonical expansion via infinitely many `1`s, irrational and hexadecimally
+     disjunctive so `V` holds via `E*(n) -> 0`, while `d_(2^s + j) = 1` keeps
+     `fract(16^j * W_(2^s)) in (1/16, 1/8 + 2^(-s/4)) subset (0, 1/4)`, missing
+     `(3/4, 7/8)` on `J_s` for every `s >= s_2`).
+   - *One-sided coprime interpolation for `n >= N_0`:* Choose `p_n in Z` with
+     `gcd(p_n, Q_n) = 1` on the strict lower side of `16^n * xi* - bbpTail n`, so
+     `W_n = p_n / Q_n` satisfies `E*(n) := 16^n * xi* - W_n = bbpTail n + delta_n`
+     with `0 < delta_n <= H_n / Q_n`.
+   - *Verified conjunction:*
+     - **Positivity at every `n >= 0`:** For `n < N_0`, `c_n* = A(n) > 0`; at
+       `n = N_0`, `c_(N_0)* = A(N_0) + 16^(N_0)*(xi* - pi) - delta_(N_0) > (3/4)*A(N_0) > 0`
+       (using `delta_(N_0) <= H_(N_0)/Q_(N_0) < A(N_0 + 1)/68 < A(N_0)/4`);
+       for `n > N_0`, `c_n* = A(n) + 16*delta_(n-1) - delta_n > A(n)/2 > 0`.
+     - **Exact `(DS)` for every `s >= 32`:** At `N = 2^s`, `0 < delta_(2^s)`
+       (noting `delta_(2^s) = 16^(2^s)*(xi* - pi)` for `32 <= s < s_1`) satisfies
+       `0 < 16^j * delta_(2^s) < (c_A / 2) * 4^(-s) <= epsilon_A(2^s, j) / 2`, so
+       `16^j * E*(2^s) = z - (epsilon_A(2^s, j) - 16^j * delta_(2^s))` keeps
+       strict error in `(0, 2^(-s/4))` at every anchor `s >= 32` and `j in J_s`.
+     - **Exact `(17-Grid)` and identical denominators:** Because `W_n > 0` has
+       reduced denominator `den(W_n) = Q_n` and `gcd(num(W_n), Q_n) = 1` at every
+       `n >= 0`, `RationalHexOrbit.rational_period_grid_contract` applies with
+       the exact same decomposition `Q_(2^s) = 17^(d+r) * M` (`gcd(M, 34) = 1`,
+       `v_17(p - 1) <= r - 1` for `p | M`) and period `orderOf(16 : ZMod Q_(2^s))`
+       as in [DyadicGrid.lean](../PiDisjunctivity/BBP/DyadicGrid.lean), giving
+       complete-period `Ico` discrepancy `< 17^(-d)` at the exact same cofinal
+       nearby dyadic anchors while missing `(3/4, 7/8)` on `J_s` for all `s >= s_2`
+       (refuting cofinal permitted-shift placement).
+
+2. **Mid-block positive cancelling-dipole hybrid (Model II):** Fix any smoothness
+   order `K >= 1`. Build on the 13-pole completely monotone model
+   `F(n) = wallCFModelRat n` by adding positive cancelling dipoles with a
+   **block-constant span** `r_s := ceil((2K + 4) * (s + 1) / 4)`: for each block
+   `s >= s_0(K)` and active endpoint `m` satisfying
+   `2^s + 2^(s-1) + r_s <= m <= 2^(s+1) - 2`, add `w_m / (16^(r_s) + 1)` at
+   indices `m - r_s` and `m`
+   ([CancellingDipoleCountermodel.lean](../PiDisjunctivity/BBP/CancellingDipoleCountermodel.lean)).
+   - **Single-span odd polynomial denominators `O(n^(13 + 2K + 4))`:** Both
+     `m - r_s` and `m` lie strictly inside `[2^s + 2^(s-1), 2^(s+1) - 2]`, so
+     any index `n` in `[2^s, 2^(s+1))` receives dipole terms only with the
+     **single** odd denominator `16^(r_s) + 1 = Theta((2^s)^(2K + 4)) = Theta(n^(2K + 4))`.
+     Since `den(F(n)) = O(n^13)` is odd, `den(c_n^hyb) = O(n^(13 + 2K + 4))` is
+     odd for every `n >= 0`.
+   - **Exact integer collapse and `(17-Grid)` inheritance at every `N = 2^s`:**
+     Every dipole from `s' < s` has `m <= 2^s - 2` and contributes
+     `w_m * 16^(2^s - m) in Z` to `W_(2^s)^hyb`, while no dipole from `s' >= s`
+     has started (`m - r_(s') >= 2^s + 2^(s-1)`). Thus `W_(2^s)^hyb - W_(2^s)^F in Z`
+     at **every** `s >= 0`, preserving `den(W_(2^s)^hyb) = den(W_(2^s)^F)`, the
+     multiplicative period, all shifted fractional phases
+     `fract(16^t * W_(2^s)^hyb) = fract(16^t * W_(2^s)^F)`, and `F`'s nearby-anchor
+     `(17-Grid)` discrepancy (§`Both resources alone do not supply selected target hits`)
+     verbatim.
+   - **Quantitative `(DS)` for every `s >= 32` and strict `K`-monotonicity:**
+     From §`Both resources alone do not supply selected target hits`,
+     `E_F(N) = integral_(9/8)^infty (N + u)^(-2) dmu_F(u)` with `mu_F >= 0` and
+     `16 w(t) >= 14` on `[1, 9]`, so `mu_F([9/8, 2]) >= 49/8192 > 0`. For
+     `u in [9/8, 2]` and `N = 2^s >= 4` (`u/N <= 1/2`), pairing consecutive terms
+     of the alternating Taylor tail after `K_h = 4h - 1` gives
+     `d_(4h-1)^F(2^s) >= 2h * (9/8)^(4h) * (2^s)^(-4h - 2) * mu_F([9/8, 2]) >= (49/4096) * (2^s)^(-4h - 2)`,
+     hence `epsilon_F(2^s, j) = 16^j * d_(4h-1)^F(2^s) >= (49/4096) * 4^(-s)` for
+     all `s >= 32` and `j in J_s`. Meanwhile, for `w_m in {0, ..., 15}`, future
+     dipoles add `0 < R_s <= 16^(-max(2^(s-1), 2^(s_0 - 1)))` to `E_F(2^s)`;
+     choosing `s_0(K) >= 64` ensures `0 < 16^j * R_s < (49/8192) * 4^(-max(s, s_0)) <= epsilon_F(2^s, j) / 2`
+     for **every** `s >= 32` (both `32 <= s < s_0` and `s >= s_0`), preserving
+     `0 < epsilon_F(2^s, j) - 16^j * R_s < 2^(-s/4)`. Likewise, from
+     `(-1)^i Delta^i F(n) = integral_0^1 z^(8n) (1 - z^8)^i K_F(z) dz` with
+     `K_F(z) >= (15/16)*(1 - z)` (`m4-rational-forcing.md`), Beta-integral bounds
+     give `(-1)^i Delta^i F(n) >= c_K * (n + 1)^(-K - 2)` for `0 <= i <= K`, while
+     `|Delta^i(c^hyb - F)(n)| <= 2^i * 30 / (16^(r_s) + 1) = O(n^(-2K - 4))`;
+     increasing `s_0(K)` makes `(-1)^i Delta^i c_n^hyb > 0` for all `0 <= i <= K`
+     and all `n >= 0`.
+   - **Branch 1 (Irrational permanent avoidance):** Place one unit weight
+     `w_(m_s) = 1` at `m_s = 2^s + 2^(s-1) + r_s` for each `s >= s_0(K)` (`0`
+     elsewhere). Then `C^hyb = 32/21 + sum_(s>=s_0) 16^(-m_s)` is irrational by
+     unbounded zero-run gaps `m_(s+1) - m_s > 2^s`. At every `n >= 0`, active
+     dipoles (`m_s > n`) contribute `0 <= sigma_n < sum_(t>=1) 16^(-t) = 1/15`;
+     combining with `31/350 < y_(n+1)^F < 11/21` (`m4-rational-forcing.md`) gives
+     `y_(n+1)^hyb = y_(n+1)^F + sigma_n in (31/350, 62/105) subset (0, 3/4)`
+     with no wrap across `1`, permanently avoiding `(3/4, 7/8)` at all `n >= 0`.
+   - **Branch 2 (`V`-true universal visitation with 0 dyadic permitted-shift hits):**
+     Choose weights `w_m in {0, ..., 15}` on `[2^s + 2^(s-1) + r_s, 2^(s+1) - 2]`
+     (`s >= s_0(K)`) concatenating every finite hexadecimal word infinitely often
+     (zeros outside those windows prevent `15`-tails). Then `Delta = sum w_m * 16^(-m)`
+     is hexadecimally disjunctive, so `fract(16^n * Delta)` visits every open
+     subinterval of `[0, 1]` arbitrarily late. By rational-affine invariance
+     (`AffineOrbit.hitsOpenIntervals_late_rat_affine_iff` with `r = 1`, `s = 32/21`),
+     `C^hyb = 32/21 + Delta` also has universal late open-interval visitation,
+     and since `E^hyb(n) -> 0`, `y_(n+1)^hyb = fract(16^n * C^hyb - E^hyb(n))`
+     satisfies the full contract `V` (`hitsOpenIntervals_late_fract_add_iff_of_tendsto_zero`)
+     while still missing `(3/4, 7/8)` at 100% of permitted shifts `j in J_s` at
+     every dyadic anchor `N = 2^s` (`s >= 64`).
+
+#### 3. Wall-C dyadic-anchor rigidity (resolving Astra's rational-perturbation test)
+
+Both Model II and Astra's sparse pair construction rely on `W_(2^s)^G - W_(2^s)^F in Z`
+via piecewise/sparse perturbations outside `Q(n)`. Testing Astra's proposed
+Wall-C restriction—whether a fixed finite-pole rational perturbation
+`R(n) = sum_(r=1)^(8B) c_r / (8n + r)` (`c_r in Q`) can achieve
+`W_(2^s)^R = sum_(n=0)^(2^s) 16^(2^s - n) R(n) in Z` for infinitely many `s`
+while having irrational sum—yields an unconditional rigidity theorem:
+
+**Theorem (Wall-C Dyadic-Anchor Rigidity for `8n + r` Simple-Pole Forcing, paper proof).** *Let
+`R(n) = sum_(r=1)^(8B) c_r / (8n + r)` (`c_r in Q`, `B >= 1`). If
+`log den(W_(2^s)^R) = o(2^s)` along any infinite sequence of dyadic exponents
+`s -> infinity`, then every shift-orbit invariant
+`rho_r := sum_(k=0)^(B-1) 16^k c_(r + 8k)` (`1 <= r <= 8`) vanishes, so
+`R(n) = 16 T(n) - T(n+1)` telescopes rationally and
+`sum_(n>=0) 16^(-n) R(n) = 16 T(0) in Q`. If in addition `den(W_(2^s)^R) = O(1)`
+(in particular if `W_(2^s)^R in Z`) for infinitely many `s`, then `R = 0` identically.*
+
+*Proof.* Partition `{1, ..., 8B}` into exactly four strata indexed by
+`a := min(v_2(r), 3) in {0, 1, 2, 3}`:
+- `a = 0`: `r` odd (`r_0 in {1, 3, 5, 7}`),
+- `a = 1`: `r = 2, 6 mod 8` (`r_0 in {2, 6}`),
+- `a = 2`: `r = 4 mod 8` (`r_0 = 4`),
+- `a = 3`: `r = 0 mod 8` (`r_0 = 8`).
+
+Note that for each base offset `r_0 in {1, ..., 8}`, setting `t_(B-1) = 0` and
+solving backwards via `t_(k-1) = 16 t_k - c_(r_0 + 8k)` (`1 <= k <= B - 1`) gives
+`sum_(k=0)^(B-1) c_(r_0 + 8k) / (8n + r_0 + 8k) = 16 T_(r_0)(n) - T_(r_0)(n+1) + rho_(r_0) / (8n + r_0)`
+with `T_(r_0)(n) = sum_(k=0)^(B-2) t_k / (8n + r_0 + 8k)` (supported on offsets
+`<= 8(B - 1)`). Thus whenever `rho_(r_0) = 0`, that entire orbit telescopes at
+`N = 2^s` into `16^(N+1) T_(r_0)(0) - T_(r_0)(N+1)`, whose denominator primes are
+confined to a fixed finite set (from `t_k` and `T_(r_0)(0)`) together with
+divisors of `prod_(u=1)^(8B) (8N + u)`—at most `O(B s)` primes of total
+logarithmic weight `O(B s^2) = o(2^s)`.
+
+Induct on `a = 0, 1, 2, 3`. Assume `rho_(r_0) = 0` for all orbits with stratum
+`< a`, and let `m_a := ceil(8B / 2^a) + 2`. For large `s`, consider odd primes
+`p` in the band `I_(s,a) := (2^(s - a + 2) + m_a, 2^(s - a + 3) - m_a]`:
+1. *Higher strata `a' > a` do not interfere:* Here `a <= 2` and `a' in {a+1, ..., 3}`,
+   so `2^(a') | 8` and `2^(a') | r`, hence `2^(a') | (8n + r)`. If an odd prime
+   `p in I_(s,a)` divided `8n + r`, then `8n + r >= 2^(a') p >= 2^(a+1) p > 8 * 2^s + 8B`,
+   impossible for `0 <= n <= 2^s` and `1 <= r <= 8B`.
+2. *Unique pole isolation in stratum `a`:* For `r` in stratum `a`, `2^a | gcd(8, r)`
+   and `(8n + r) / 2^a = 2^(3-a) n + (r / 2^a) <= 2^(3-a) * 2^s + (8B / 2^a) < 2 p`.
+   Thus an odd prime `p in I_(s,a)` divides `8n + r` iff `2^(3-a) n + (r / 2^a) = p`,
+   i.e., `8n + r = 2^a p`. Fixing the progression `p mod 2^(3-a)` (odd mod `8` for
+   `a = 0`, odd mod `4` for `a = 1`, all odd `p` for `a = 2, 3`) selects a unique
+   base offset `r_0 in {1, ..., 8}` of stratum `a`; setting
+   `n_0 := (2^a p - r_0) / 8` and `n_k := n_0 - k` (`0 <= k <= B - 1`), the band
+   margins ensure `0 <= n_k <= 2^s` for every `0 <= k <= B - 1`, and
+   `16^(2^s - n_k) = 16^(2^s - n_0) * 16^k`.
+3. *Compression congruence:* Excluding the `O(B s)` boundary/coefficient primes
+   from strata `< a` and `c_r` denominators, multiplying `W_(2^s)^R` by `2^a p` gives
+   `2^a p * W_(2^s)^R = 16^(2^s - n_0) * rho_(r_0) (mod p)`.
+   By PNT in progressions mod `8`, each selected progression in `I_(s,a)` has
+   `sum log p = Theta(2^s)`, whereas excluded primes have weight `O(B s^2) = o(2^s)`.
+   Under `log den(W_(2^s)^R) = o(2^s)` along an infinite subsequence `s_i -> infinity`,
+   infinitely many primes `p` cannot divide `den(W_(2^(s_i))^R)`, forcing `rho_(r_0) = 0`.
+
+Once all eight `rho_(r_0) = 0`, `W_(2^s)^R = 16^(2^s + 1) T(0) - T(2^s + 1)` with
+`T(infty) = 0`. Suppose `den(W_(2^s)^R) <= D_0` along an infinite subsequence of
+`s` and `T != 0`. Put `q_s := den(W_(2^s)^R) <= D_0` and `d := den(T(0))`. Then
+`T(2^s + 1) = 16^(2^s + 1) T(0) - W_(2^s)^R in (1 / (d * q_s)) * Z`. Because a
+nonzero rational function has only finitely many zeros, `T(2^s + 1) != 0` for all
+sufficiently large `s`, forcing `|T(2^s + 1)| >= 1 / (d * q_s) >= 1 / (d * D_0)`
+along that subsequence, contradicting `T(2^s + 1) -> 0`. Hence `T = 0` and
+`R = 0`. QED.
+
+#### 4. Receipts and verification limits
+
+- Frozen Carbon rational checker `/tmp/pi-m4-cycle1-carbon-20261225/checker.py`
+  (SHA-256 `91d3086467b983285832cd0aac1aa29728d26f62a9925acd4e88c677392bcddd`)
+  and `receipt.txt` (SHA-256 `130468aab8b34f53c698565378b72ea723a32f3131b3bf815f3405db133352a5`,
+  exit 0): verifies 40 exact 13-pole `wallCFModelRat` identities, 61 exact
+  BBP-denominator coprime-numerator checks (`n = 0..60`, target near `1/8`,
+  largest observed search offset `max_gap = 64` for those targets),
+  257 positivity/odd-denominator/Branch-1 avoidance checks on miniature
+  block-constant spans `r = max(2, s - 2)` (`s = 3..7`), 4 mid-block
+  `(3/4, 7/8)` visits in Branch 2 alongside 240 exact dyadic-anchor integer-collapse
+  and fractional-orbit identities (`s = 3..8`, `t = 0..39`), and 747 single-dipole
+  `K`-monotonicity checks (`K = 0, 1, 2` at `m = 224, r = 16`). Note: `checker.py`
+  exercises finite algebraic/rational fixtures only; the asymptotic `N_0` / `s_0(K)`
+  thresholds, overlapping-dipole `O(n^(-2K-4))` bounds, and two-way Lean margin
+  theorems are established by the proofs above and in `DyadicComparison.lean`
+  respectively.
+- Frozen Wall-C dyadic rigidity checker `/tmp/pi-m4-cycle1-synthesis-20261225/verify_wallc_rigidity.py`
+  (SHA-256 `139b4b7ea06bd0a758cc171aef8b76b0a0e963f32104a7ea511b158502d8b266`)
+  and `receipt.txt` (SHA-256 `c8c612c93493a8bc4a5ba7d668f91635a20f0c7beaa4a64b685a96497bbbd476`,
+  exit 0): verifies 37 exact 4-stratum prime-survival divisibilities at `N = 64`,
+  7/7 multi-stratum Stratum-3 prime survivals at `N = 128`, and 4 exact rational
+  telescoper non-integrality checks.
+- Independent Astra exploration packet `/tmp/pi-m4-cycle1-astra-20261225/`
+  (`assignment.md` `f3813e81...`, `full_packet.md` `39da8577...`, `response.md`
+  `a17648d1...`, session `01a2aacd-a1ae-76c0-9ea9-d964d33fc5fa`, `gpt-6.3-astra`).
+- Models I & II and the Wall-C dyadic rigidity theorem are paper arguments with
+  finite exact rational fixtures, not Lean declarations; the six new
+  equivalences/transfers in `DyadicComparison.lean` are kernel-checked in Lean.
+  Neither discharges `V` or selected-time placement for `pi`.

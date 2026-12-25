@@ -13,6 +13,40 @@ At the next authorized strategy checkpoint compare provisional choices with
 actual decisions. Evaluate the added cost and benefit at process review.
 V, its indexing and all theorem contracts remain unchanged.
 
+### Active M4 session checkpoint — 2026-12-25 (Research cycle 1)
+
+- **Checkout & cycle count:** `feature/attempt-11` from baseline `3900280`.
+  Completed **Research cycle 1** under the 2026-12-24 unified research process
+  ([log receipt](research-log.md#research-cycle-1--2026-12-25--dyadic-permitted-shift-equivalence-irrational-sum-countermodels-and-wall-c-anchor-rigidity);
+  [mathematical owner](m4-fourier-windows.md#exact-sparse-window-equivalence-irrational-sum-countermodels-and-wall-c-dyadic-rigidity)).
+  Next scheduled strategy review: **cycle 3**; process review: **cycle 9**.
+- **OpenAI usage baseline & checkpoints (first-block 5-point ceiling; Carbon tracked separately):**
+  Account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, plan `prolite`, weekly window
+  (`604800`s) `reset_at: 2026-12-27T00:55:01.000000Z`, credit balance
+  `31793.4978140000` unchanged across all readings (schema 1, exit 0, nonstale):
+  - Session start `2026-12-25T01:07:21.277381Z`: `38%` remaining (`62%` used).
+  - Pre-Astra `2026-12-25T01:17:57.824582Z` and post-Astra exploration
+    `2026-12-25T01:26:53.533847Z`: `37%` remaining; pre-review
+    `2026-12-25T01:35:58.438498Z` and post-initial-review
+    `2026-12-25T01:39:51.699070Z`: `36%` remaining (`2` percentage points charged
+    conservatively against the 5-point first-block ceiling; `3` points remaining
+    before hard stop at `33%`).
+- **Mathematical status (`V` / M4 remain open):**
+  `DyadicComparison.lean` now exports six kernel-checked bidirectional/reduction
+  theorems (`301` repo-wide `#print axioms` guards in `Test.lean`, strictly
+  `[propext, Classical.choice, Quot.sound]`), proving that cofinal permitted-shift
+  placement of `bbpPartialSumRat (2^s)` is equivalent (`↔`) to visitation of
+  `bbpRecurrence (2^s + j + 1)` and `fract(16^(2^s + j) * pi)` on the ultra-sparse
+  windows `2^s + J_s` (`|J_s| = Θ(s² / log s) = Θ((log log Q)² / log log log Q)`).
+  Models I & II eliminate the `C = 32/21 ∈ ℚ` loophole of `F` (even when `V`
+  holds!), while Wall-C dyadic anchor rigidity proves no nonzero
+  `R(n) = ∑_{r=1}^{8B} c_r/(8n+r)` can satisfy `log den(W_{2^s}^R) = o(2^s)`
+  without rational telescoping (`R = 0` if `W_{2^s}^R ∈ ℤ`). Searches relying
+  solely on those shared `J_s` invariants are suspended; Cycle 2 investigates
+  whether Wall-C rational-forcing structure (e.g. on `log 2` / `A(n)` via
+  multi-anchor differences or one-sided positivity/anti-clustering) yields an
+  independently justified bridge to unrestricted cofinal visitation `V`.
+
 ## Research process transition — 2026-12-24
 
 Use the [operating summary](meta-proof-plan.md#operating-summary) and

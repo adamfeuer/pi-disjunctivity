@@ -10123,3 +10123,614 @@ Full response follows.
 implemented and rechecked, no open questions affecting acceptance. Elapsed
 times unmeasured. The model designation records the caller's explicit selection.
 No Carbon invocation or end-to-end cross-provider trial took place.
+
+## Research cycle 1 — 2026-12-25
+
+2026-12-25 · Mixed Lean + mathematical paper/strategy update for Research Cycle 1
+on `feature/attempt-11` (`DyadicComparison.lean` bidirectional equivalences and
+`V` reduction; Models I & II and 4-stratum Wall-C dyadic-anchor rigidity in
+`m4-fourier-windows.md`; route/status updates). `V` and `PiHexadecimalDisjunctivity`
+remain open.
+
+**Independent reviewer.** Fresh, uninvolved `gpt-6.3-astra` contexts
+(initial review `01a2aad8-2af1-7b31-ab9a-096d6a862dc2`, duration 2m39s; first
+focused recheck `01a2aae0-5adf-74c1-9785-eff2271bf74c`, duration 1m24s; both
+ephemeral read-only sessions distinct from exploration helper
+`01a2aacd-a1ae-76c0-9ea9-d964d33fc5fa`). Baseline
+`390028096217bf402e9f297d81bef661b782f8d3` on `feature/attempt-11`. All four
+guides supplied in full at `3900280`: `AGENTS.md` (`196eaccb...`),
+`docs/gemini-review.md`,
+[Lean proof guide](../code-reviews/lean-adversarial-review-prompt.md)
+(`5e1ed89a...`), and
+[strategy/tooling guide](../code-reviews/lean-proof-strategy-and-tooling-review.md)
+(`01bfcae9...`). Initial 7-file index patch
+`/tmp/pi-m4-cycle1-review-20261225/diff.patch`
+(SHA-256 `1b34b7774333af87a1f99c04f972ef8acf40f6c93ad391cdeed0eb8f7c422f7a`,
+53,696 bytes).
+
+**Initial review completed.** Verbatim full response follows
+(`/tmp/pi-m4-cycle1-review-20261225/review_response.md`).
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** The six Lean declarations establish the advertised transfers, cofinal equivalences and conditional reduction to `V`. I found no defect in their mathematical contracts, indexing, endpoint handling or supplied axiom audits.
+>
+> The paper-level results have substantial value, including a repairable Wall-C rigidity argument. However, the patch contains incorrect strength comparisons, unsupported countermodel claims, and a defective denominator estimate. These affect the recorded research conclusions and route decision. M4, `V`, `Hπ` and `PiHexadecimalDisjunctivity` correctly remain open.
+>
+> ## 2. Defects
+>
+> ### D1 — High. Sparse visitation and normality are incomparable
+>
+> **Location:** `docs/m4-fourier-windows.md`, §1, final paragraph. Also `docs/proof-plan.md:585` and `docs/research-log.md`, Cycle 1, After and Decision.
+>
+> The assertion that sparse-window visitation is strictly stronger than global normality is false for general base-16 orbits.
+>
+> The proposed normal-number construction establishes that normality need not imply sparse visitation. The converse fails as well.
+>
+> Enumerate every finite hexadecimal word infinitely often. Choose successively larger admissible anchors with \(h=1,v=0\), and insert each word starting at digit \(2^s+s+3+1\). Choose the anchors sufficiently far apart that the inserted digits have density zero. Set all remaining digits to zero.
+>
+> This produces an irrational number with cofinal sparse-window visitation and zero-digit frequency one. It is disjunctive and nonnormal.
+>
+> The correct general relationship is
+>
+> - Sparse visitation strictly implies unrestricted late visitation.
+> - Normality implies unrestricted late visitation.
+> - Sparse visitation and normality are incomparable.
+>
+> No separation for the fixed number π follows from these constructions.
+>
+> **Repair:** Correct all three records and retain the justified strategic conclusion that global normality alone cannot supply the selected-time premise. The mathematical counterexample above requires no computational assumption.
+>
+> ### D2 — High. Model II's claimed forcing-denominator exponent fails under overlapping dipoles
+>
+> **Location:** `docs/m4-fourier-windows.md`, §2, Model II, second bullet. Also `docs/research-log.md`, Cycle 1, After 2.
+>
+> Write \(d=2K+4\) and \(r(m)=\lceil d\log_{16}(m+2)\rceil\). The claimed denominator bound \(O(n^{13+d})\) accounts for one dipole denominator per forcing index. An index can receive contributions with two different spans.
+>
+> In particular, choose \(K=14\), so \(d=32\), and take
+>
+> \[
+> n=\lfloor16^{\ell+7/32}\rfloor-2,\qquad r=32\ell+7.
+> \]
+>
+> For sufficiently large \(\ell\), these indices lie strictly inside the permitted second halves of dyadic blocks. We have \(r(n)=r\) and \(r(n+r+1)=r+1\).
+>
+> Assign weight one at both endpoints \(m=n\) and \(m=n+r+1\), with other nearby weights zero. The perturbation at index \(n\) is
+>
+> \[
+> \frac1{16^r+1}+\frac1{16^{r+1}+1}.
+> \]
+>
+> The two denominators are coprime, since their gcd divides 15 and \(16^r+1\equiv2\pmod{15}\). Their sum therefore has reduced denominator \(\Theta(n^{64})\).
+>
+> Adding \(F(n)\), whose denominator is \(O(n^{13})\), leaves a reduced denominator at least \(\Omega(n^{51})\). This contradicts the advertised \(O(n^{45})\) bound. Such local choices can coexist with the Branch 2 word construction at other indices.
+>
+> Oddness and a weaker polynomial bound survive.
+>
+> **Repair:** Use a constant span throughout each dyadic block, for example \(\lceil d\log_{16}(2^{s+1}+2)\rceil\), and retain the interior support restriction. This gives one dipole denominator per affected index and preserves the intended decay scale. Recheck both branches and monotonicity with the revised span. This repair is untested.
+>
+> ### D3 — High. Model II's transcendence and irrationality-exponent claims lack a proof
+>
+> **Location:** `docs/m4-fourier-windows.md`, §2, Model II, Branch 1. Also `docs/research-log.md`, After 2.
+>
+> The restricted Thue–Morse digit stream has arbitrarily long zero runs and infinitely many nonzero digits, which establishes irrationality. The text additionally asserts transcendence and \(\mu(C^{\mathrm{hyb}})=2\) on the strength of a bounded active-gap ratio.
+>
+> That inference is unsupported. Bounded ratios of successive nonzero digit positions do not control arbitrary rational approximations. For example, a nonperiodic digit stream consisting of ones with isolated changes to twos at factorial positions has bounded active-gap ratio and admits Liouville approximations by eventually constant truncations.
+>
+> Moreover, the restriction to blocks with logarithmically varying endpoints requires justification before applying any theorem about the ordinary Thue–Morse constant.
+>
+> **Repair:** Retain irrationality and remove transcendence and the exact exponent from the accepted claims, unless an applicable theorem or complete proof is supplied. The irrational-sum counterexample does not require those strengthenings.
+>
+> ### D4 — High. Model I's interpolation estimate does not imply positivity at every index
+>
+> **Location:** `docs/m4-fourier-windows.md`, §2, Model I. Also `docs/research-log.md`, After 2.
+>
+> Writing the interpolation error as \(u_n\) gives
+>
+> \[
+> c_n^*=A(n)+u_n-16u_{n-1}.
+> \]
+>
+> The asymptotic estimate establishes eventual positivity. It does not establish the stated positivity for every \(n\ge1\).
+>
+> A separating example already occurs at initialization. We have \(Q_0=15\). Take \(p_0=49\), which is coprime to 15 and satisfies the very loose stated interpolation bound at zero. For a target near \(3+1/15\), an accurate permitted choice at index one has \(W_1<50\), whereas \(16W_0=784/15>52\). Consequently \(c_1^*<0\).
+>
+> This refutes the sufficiency of the given numerator-selection rule. It does not refute existence of a suitable sequence.
+>
+> **Repair:** Give an explicit compatible construction for the finite initial segment, followed by a quantitative threshold beyond which the interpolation bounds force positivity. Verify the transition coefficient and preserve the exact denominators. The existing checker does not perform this check.
+>
+> ### D5 — High. Model I omits the signed error argument required for exact `(DS)`
+>
+> **Location:** `docs/m4-fourier-windows.md`, §2, Model I.
+>
+> The perturbed tail is \(E_N^*=E_N-u_N\). Hence its shifted shadow error is
+>
+> \[
+> \epsilon^*=\epsilon+16^ju_N.
+> \]
+>
+> The supplied comparison against \((8N)^{-4h}\) establishes a small perturbation. To obtain the original strict `(DS)` contract one needs both
+>
+> \[
+> 0<\epsilon+16^ju_N<2^{-s/4}.
+> \]
+>
+> The original strict inequalities alone give neither a quantitative lower bound on \(\epsilon\) nor a quantitative gap below the upper bound. The proof supplies no directional selection of \(u_N\) or uniform slack estimate that closes this step.
+>
+> **Repair:** Choose coprime numerators on a specified side of the target and prove the corresponding remaining margin uniformly over all admissible \(h,v\). Alternatively, supply explicit two-sided slack estimates. Address any finite exceptional anchors if claiming the original contract for every \(s\ge32\).
+>
+> ### D6 — Medium. The Wall-C proof contains false divisibility statements and an inconsistent stratum partition
+>
+> **Location:** `docs/m4-fourier-windows.md`, §3, proof, first two bullets and introductory partition.
+>
+> A denominator belonging to stratum \(a'>a\) is divisible by \(2^{a'}\). The text incorrectly asserts divisibility by \(2^{a'+1}\). For example, \(8n+2\) is never divisible by four.
+>
+> The preliminary split of the multiples of eight into higher strata also contradicts the subsequent correct observation that all such offsets belong to the single shift orbit of eight. The statement that \(n+u\) is always in \((2^{s-1},2^s]\) is false, including at \(n=0,u=1\).
+>
+> **The rigidity theorem itself survives these errors.** Use exactly four strata indexed by \(\min(v_2(r),3)\). For a higher stratum, divisibility by \(p\) would imply
+>
+> \[
+> 8n+r\ge 2^{a+1}p>8N+8B
+> \]
+>
+> with the stated band margin. For stratum three only the selected equation \(n+u=p\) needs to lie in the permitted index range.
+>
+> **Repair:** Replace the inconsistent preliminary discussion with that four-stratum argument. Explicitly set \(n_0=(2^ap-r_0)/8\) and \(n_k=n_0-k\), which explains the factor \(16^k\) in the invariant. This is a paper-proof correction, independently reconstructed here.
+>
+> ### D7 — Medium. The strategy record overgeneralizes rigidity and misstates sparse-window size
+>
+> **Location:** `docs/proof-plan.md:585`, `docs/research-log.md`, Repair or synthesis and Decision.
+>
+> The rigidity proof concerns the finite simple-pole family
+>
+> \[
+> R(n)=\sum_{r=1}^{8B}\frac{c_r}{8n+r}.
+> \]
+>
+> The plan says it rules out integer anchor sums for nonzero \(R\in\mathbb Q(n)\). Literally that is false. The constant rational function \(R=1\) has integer weighted partial sums at every anchor. Arbitrary rational functions are outside the proved family.
+>
+> The plan and log also replace the correctly derived window size by \(\Theta((\log\log Q)^2)\), losing an unbounded divisor. The correct expression is
+>
+> \[
+> \Theta\!\left(\frac{(\log\log Q)^2}{\log\log\log Q}\right).
+> \]
+>
+> Finally, linear-length windows alone do not imply equivalence with unrestricted visitation. For example, dyadic windows of length \(N/2\) leave arbitrarily long complementary gaps in which all required words could occur.
+>
+> **Repair:** Restrict rigidity claims to the proved pole family, restore the missing divisor, and make coverage of sufficiently late indices or another independently proved visitation bridge an explicit requirement of the Cycle 2 proposal.
+>
+> ### D8 — Medium. Model II omits the argument connecting its word weights to the claimed conclusions
+>
+> **Location:** `docs/m4-fourier-windows.md`, §2, Model II, both branches.
+>
+> The integer-collapse identity is correct. Additional steps are needed for the advertised global properties.
+>
+> - Branch 1 needs a uniform bound on the sum of all simultaneously active dipoles. Each contributes less than \(16^{n-m}\) at index \(n<m\), giving a total below \(1/15\) for binary weights. Combine this with the actual uniform bounds on the fractional phases of \(F\).
+> - Branch 2 needs to account for addition of \(32/21\) to the digit stream, including carries. A direct remedy is to prescribe sufficiently long interior digit cylinders after translating the target by the appropriate rational orbit phase. Alternatively, justify preservation of disjunctivity under rational translation.
+> - Strict \(K\)-monotonicity needs a lower bound for the alternating differences of \(F\), together with an upper bound for the overlapping perturbations. The finite single-dipole check does not provide this argument.
+>
+> **Repair:** Include these estimates and the quantifier order for choosing the support threshold for each fixed \(K\). The constructions appear repairable, but the complete conjunction of properties is not established as written.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — Add a discriminating forward orbit boundary audit
+>
+> **Location:** `Test.lean:2382–2492`.
+>
+> The two concrete examples correctly instantiate the reverse transfers. Add a corresponding application of `dyadic_pi_orbit_hit_of_frozen_prefix` at \(s=128,h=1,v=8,j=139\), with target \((0,1)\).
+>
+> This would exercise the forward subtraction sign, inclusive admissibility endpoint and pure-orbit index directly. The full-type check already protects the signature. This is a low-cost additional interface check, unrun here.
+>
+> ### I2 — Make the telescoping and exceptional-prime steps explicit
+>
+> **Location:** `docs/m4-fourier-windows.md`, §3.
+>
+> For each orbit write \(c_k=c_{r+8k}\). Define \(t_{B-1}=0\) and solve backwards using \(t_{k-1}=16t_k-c_k\). The remaining first equation \(c_0=16t_0\) is exactly the vanishing invariant.
+>
+> This produces \(T\) with offsets at most \(8(B-1)\), which makes the claimed support of the boundary denominators transparent. Also state that the excluded \(O(Bs)\) primes have total logarithmic weight \(O(Bs^2)=o(2^s)\) for fixed \(B\). Both additions make the prime-compression argument easier to audit.
+>
+> ### I3 — Align the checker descriptions with their actual coverage
+>
+> **Location:** `docs/m4-fourier-windows.md`, §4, and the supplied frozen checker descriptions.
+>
+> Checker 1 uses \(n=0,\ldots,60\), a single target near \(1/8\), miniature blockwise spans, and an isolated monotonicity fixture. Its introductory text describes broader coverage, including a margin check absent from `main()`.
+>
+> The numerical receipt in §4 is substantially more accurate. Preserve the frozen evidence and explicitly record the fixture limitations, especially that `max_gap=64` is the largest observed search offset for the chosen targets.
+>
+> ### I4 — Retain the sparse equivalence while narrowing the strategic suspension
+>
+> **Location:** `docs/proof-plan.md:585`.
+>
+> Suspending searches relying only on the shared comparison properties is reasonable once the countermodels are repaired. The evidence does not establish that every useful new distinguishing mechanism must belong to the Wall-C family.
+>
+> Use the discovery of an independently justified property distinguishing the actual BBP prefix from the countermodels as the reopening criterion. Wall-C is a reasonable candidate. This avoids prematurely excluding other mechanisms without requiring another research cycle now.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q1 — Exact inherited `(17-Grid)` contract and its distribution across anchors
+>
+> **Location:** `docs/m4-fourier-windows.md`, §2, Models I and II.
+>
+> The supplied Lean context establishes existence of arbitrarily large compatible anchors for actual BBP prefixes. The full inherited paper definitions and corresponding statements for \(F\) are absent.
+>
+> For Model I, equal reduced denominators preserve the multiplicative order. The translated-grid conclusion also needs the appropriate unit argument for the changed numerator. For Model II, exact integer collapse immediately preserves the full fractional orbit at each anchor.
+>
+> **Smallest check:** Supply the precise earlier `(17-Grid)` proposition and its denominator-only or numerator-dependent hypotheses, together with the inherited result for \(F\). This determines whether the claimed quantifier strength is justified. Acceptance of the complete countermodel claim depends on it.
+>
+> ### Q2 — Quantitative inherited shadow and avoidance bounds for \(F\)
+>
+> **Location:** `docs/m4-fourier-windows.md`, §2, Model II.
+>
+> The paper invokes \(\mu_F([9/8,2])>0\) and a positive uniform remainder bound without supplying the relevant preceding argument. The exact estimate required for the finitely many earlier anchors also depends on the original strict shadow margins.
+>
+> **Smallest check:** Supply the earlier remainder representation, the uniform phase bounds for \(F\), and the strict `(DS)` statement being inherited. Confirm that the support threshold works simultaneously for all affected anchors and admissible shifts. This affects the claimed permanent avoidance and full `(DS)` inheritance.
+>
+> ### Q3 — Model I's selected Cantor target with irrationality exponent two
+>
+> **Location:** `docs/m4-fourier-windows.md`, §2, Model I.
+>
+> If the text means that an appropriate target of exponent two exists in the indicated Cantor set, it needs an existence result or construction. If it means every irrational member has exponent two, that assertion is false by sparse modifications of a constant permitted digit sequence.
+>
+> **Smallest check:** Identify the intended existential statement and supply an applicable result, or remove the exponent claim. Irrationality alone suffices for the stated primary separation.
+>
+> ## 5. Coverage and limitations
+>
+> ### Independent mathematical checks
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Forward pure-orbit transfer | Sound. Subtracting \(\epsilon\) preserves both strict endpoints because \(0<\epsilon<e_s\). |
+> | Reverse recurrence transfer | Sound. The displacement is \(\eta=\epsilon+E_{N+j}\), with \(0<\eta<e_s\). |
+> | Reverse pure-orbit transfer | Sound. The upper margin \(2^{-s/4}\) suffices for adding \(\epsilon\). |
+> | Fractional-part wrap-around | Sound. Each proposed representative is proved in \([0,1)\) before applying `Int.fract_eq_iff`. |
+> | Cofinal equivalences | Sound. The interval and lower threshold precede the common witnesses \(s,h,v\). The middle-third argument supplies the required strict margins. |
+> | Reduction to `V` | Sound. The witness is \(n=2^s+j\ge N\), and the recurrence is evaluated at \(n+1\). The placement premise remains open. |
+> | Model I | Coprime interpolation and asymptotic approximation are credible. D4–D5 and Q1–Q3 limit the complete claim. |
+> | Model II | Exact integer collapse is sound. D2–D3 and D8 prevent acceptance of all advertised properties. |
+> | Wall-C rigidity | The central four-stratum argument is mathematically sound after D6. The bounded-denominator conclusion follows from the rational separation bound and eventual nonvanishing of a nonzero rational function tending to zero. |
+>
+> I independently checked the prime-band isolation mechanism, the sign and factor \(16^k\) in the residue invariant, the finite boundary support, the use of PNT in fixed progressions, and the final rational separation argument. The finite fixtures support examples of the mechanism. They do not establish its asymptotic conclusion.
+>
+> ### Scope and guides
+>
+> Reviewed the supplied seven-file index patch against baseline `390028096217bf402e9f297d81bef661b782f8d3`, branch `feature/attempt-11`, identified by the caller as 53,696 bytes with SHA-256
+>
+> `1b34b7774333af87a1f99c04f972ef8acf40f6c93ad391cdeed0eb8f7c422f7a`.
+>
+> Read and applied all four supplied guides in full at baseline `3900280`:
+>
+> - `AGENTS.md`
+> - `docs/gemini-review.md`
+> - `docs/code-reviews/lean-adversarial-review-prompt.md`
+> - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md`
+>
+> Applied the Lean guide to both Lean files and both guides to the mathematical arguments and strategic records.
+>
+> ### Verification limits
+>
+> This was a read-only review of the supplied packet. I inspected the complete post-change Lean module, changed tests, documentation diff, both Python scripts and their receipts. I performed independent mathematical reconstruction and counterexample analysis.
+>
+> I did not execute commands, recompute hashes, inspect the checkout, run Lean or Python, access meters, contact services, modify files or mutate Git. The reported build, guarded axioms, documentation checks, unit tests, whitespace checks and exact rational executions remain caller receipts. Proposed repairs have not been executed.
+>
+> **Disposition:** The Lean results are supported within the supplied evidence. Acceptance of the combined Cycle 1 patch should remain blocked pending correction and focused re-review of the substantive paper and strategy findings. The review establishes no new proof of `V` or π disjunctivity.
+
+**Caller dispositions after initial review (`D1–D8`, `I1–I4`, `Q1–Q3`):**
+
+- **D1 — Implemented:** Corrected the general relationship (sparse `W`-visitation strictly implies `V` and is logically incomparable with global base-16 normality, with both separating directions explicit) in `docs/m4-fourier-windows.md` §1, `docs/proof-plan.md`, and `docs/research-log.md`.
+- **D2 — Implemented:** Switched Model II in `docs/m4-fourier-windows.md` §2 and `docs/research-log.md` to the block-constant span `r_s = ⌈(2K + 4)(s + 1)/4⌉`, giving a single odd dipole denominator `16^(r_s) + 1 = Θ(n^(2K+4))` per index `n` and `den(c_n^hyb) = O(n^(13 + 2K + 4))`.
+- **D3 — Implemented:** Replaced the unproved transcendence/`μ = 2` claim in Model II Branch 1 (`docs/m4-fourier-windows.md` §2, `docs/research-log.md`) with one sparse unit weight `w_(m_s) = 1` per block `s >= s_0(K)` (`m_(s+1) - m_s > 2^s -> infty`), giving irrationality of `32/21 + sum 16^(-m_s)`.
+- **D4 — Implemented (refined under D9 below):** Set `W_n = bbpPartialSumRat n` for `0 <= n < N_0 = 2^(s_1)` with explicit quantitative bounds on `0 < xi* - pi` and `17 H_(n-1) / Q_(n-1) < A(n)/4`, establishing `c_n* > 0` for every `n >= 0`.
+- **D5 — Implemented (refined under D9 below):** Specified one-sided lower coprime interpolation (`0 < delta_n <= H_n / Q_n`) and `0 < xi* - pi` bounded below `(c_A / 2) * 4^(-s_1) * 16^(-N_0 - s_1^2)` against `epsilon_A(2^s, j) >= c_A * 4^(-s)` across all `s >= 32`.
+- **D6 — Implemented:** Rewrote the Wall-C rigidity proof in `docs/m4-fourier-windows.md` §3 directly over the four strata `a = min(v_2(r), 3) in (0, 1, 2, 3)` with explicit `n_0 = (2^a p - r_0)/8`, `n_k = n_0 - k`.
+- **D7 — Implemented:** Restricted all rigidity summaries (`docs/proof-plan.md`, `docs/m4-handoff.md`, `docs/research-log.md`, `docs/m4-fourier-windows.md` §3) to `R(n) = ∑_{r=1}^{8B} c_r/(8n+r)`, restored `Θ((log log Q)² / log log log Q)`, and phrased Cycle 2 around unrestricted cofinal tail visitation `V`.
+- **D8 — Implemented:** Added `0 <= sigma_n < 1/15` -> `y_(n+1)^hyb in (31/350, 62/105) subset (0, 3/4)` (Branch 1), `AffineOrbit.hitsOpenIntervals_late_rat_affine_iff` + `hitsOpenIntervals_late_fract_add_iff_of_tendsto_zero` (Branch 2), and `(-1)^i Delta^i F(n) >= c_K (n+1)^(-K-2)` vs. `O(n^(-2K-4))` (`docs/m4-fourier-windows.md` §2).
+- **I1 — Implemented:** Added the concrete forward boundary instantiation of `dyadic_pi_orbit_hit_of_frozen_prefix` at `s = 128, h = 1, v = 8, j = 139`, target `(0, 1)` in `Test.lean`, verified by `lake env lean Test.lean` (exit 0).
+- **I2 — Implemented:** Added the explicit backward recurrence `t_(B-1) = 0, t_(k-1) = 16 t_k - c_(r_0+8k)` and `O(B s^2) = o(2^s)` excluded-prime logarithmic weight bound to `docs/m4-fourier-windows.md` §3.
+- **I3 — Implemented:** Recorded exact finite-fixture boundaries of `checker.py` in `docs/m4-fourier-windows.md` §4.
+- **I4 — Implemented:** Updated `docs/proof-plan.md` and `docs/research-log.md` to reopen upon any independently justified property distinguishing actual BBP prefixes from Models I & II (naming Wall-C as a candidate).
+- **Q1 — Implemented:** Cited `RationalHexOrbit.rational_period_grid_contract` on reduced `p_n / Q_n` for Model I and exact integer-collapse fractional-orbit equality with `F` for Model II (`docs/m4-fourier-windows.md` §2).
+- **Q2 — Implemented:** Added `mu_F([9/8, 2]) >= 49/8192` -> `epsilon_F(2^s, j) >= (49/4096) * 4^(-s)` and `s_0(K) >= 64` simultaneous `(DS)` verification alongside `31/350 < y_(n+1)^F < 11/21` (`docs/m4-fourier-windows.md` §2).
+- **Q3 — Implemented:** Removed the `mu = 2` Cantor-exponent parenthetical in Model I (`docs/m4-fourier-windows.md` §2).
+
+**First focused recheck completed.** Revised 8-file index patch
+`/tmp/pi-m4-cycle1-recheck-20261225/diff.patch` (SHA-256
+`b8d409ed939b58b1533493d73f63d62929ba0e42b7cceca70357398b1b2b9863`,
+74,546 bytes; session `01a2aae0-5adf-74c1-9785-eff2271bf74c`). Verbatim full
+response follows (`/tmp/pi-m4-cycle1-recheck-20261225/recheck_response.md`).
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance of the combined Cycle 1 patch.**
+>
+> The six Lean declarations remain mathematically sound within the supplied evidence. The new forward boundary audit correctly exercises the intended theorem. Model II's substantive repairs succeed, and the Wall-C rigidity theorem remains valid after a small correction to its final argument.
+>
+> Three defects remain in the revised packet. The most consequential is an unsupported compatibility condition in Model I's repaired target construction.
+>
+> | Prior items | Recheck result |
+> |---|---|
+> | D1–D3 | Resolved |
+> | D4–D5 | Local estimates repaired. The complete Model I construction remains blocked by D9. |
+> | D6–D8 | Resolved, with a separate Wall-C proof defect recorded as D10 |
+> | I1–I4 | Implemented |
+> | Q1–Q3 | Resolved for their stated questions |
+>
+> `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open. The corrected strategic conclusion about the insufficiency of shared comparison invariants is supported by Model II independently of Model I.
+>
+> ## 2. Defects
+>
+> ### D9 — High. Model I's target selection imposes incompatible or unproved digit constraints
+>
+> **Location** — `docs/m4-fourier-windows.md`, §2, Model I, Target selection and Verified conjunction. Also the D4–D5 dispositions in `docs/agy-reports/m4-continuation-review.md` and the Model I conclusion in `docs/research-log.md`.
+>
+> The repair requires an irrational target satisfying
+>
+> \[
+> 0<\xi^*-\pi<
+> \frac{c_A}{2}4^{-s_1}16^{-N_0-s_1^2},
+> \qquad N_0=2^{s_1}.
+> \]
+>
+> It simultaneously claims that the restricted tail avoids the target interval at every \(n\ge N_0\), or that the specified dyadic digit blocks can be prescribed starting at \(s_1\).
+>
+> Matching an arbitrarily long finite prefix of π establishes the required approximation. It does not establish either digit restriction starting at the already fixed \(N_0\).
+>
+> Indeed, writing \(x=\operatorname{fract}(16^{N_0}\pi)\), the construction requires
+>
+> \[
+> \operatorname{fract}(16^{N_0}\xi^*)
+>  =\operatorname{fract}(x+\eta),\qquad
+> 0<\eta<\frac{c_A}{2}4^{-s_1}16^{-s_1^2}.
+> \]
+>
+> A tail consisting entirely of digits \(1,2\) has fractional value in \([1/15,2/15]\). No supplied argument puts \(x\) sufficiently close to this interval. Prescribing the initial dyadic block of ones creates an analogous constraint.
+>
+> This is a missing existence argument for the actual fixed π. I do not claim that π violates the required condition.
+>
+> **What survives.** The one-sided interpolation sign is correct. The transition formula is correct, and the threshold suffices for the stated positivity estimates, using the next-index inequality to bound \(\delta_n\). The earlier-anchor shadow estimates also work for any target satisfying the closeness requirement.
+>
+> **Proposed repair, untested.** Separate the interpolation threshold from the digit-restriction threshold.
+>
+> 1. Fix \(s_1,N_0\) and the required approximation tolerance as written.
+> 2. Choose a sufficiently long hexadecimal cylinder contained in the required right-hand neighborhood of π.
+> 3. Start the restricted tail after that cylinder. For the dyadic-block version choose \(s_2>s_1\) sufficiently large that all prescribed blocks begin after the cylinder.
+> 4. Claim avoidance and failure of selected placement only from the resulting later threshold onward. Preserve strict `(DS)` at every original anchor and positivity at every index.
+>
+> Eventual failure suffices to refute cofinal placement. Update the corresponding research and review records consistently.
+>
+> ### D10 — Medium. The final Wall-C argument uses a false lattice inclusion
+>
+> **Location** — `docs/m4-fourier-windows.md`, §3, final proof paragraph.
+>
+> The text infers from \(\operatorname{den}(W_N^R)\le D_0\) that
+>
+> \[
+> T(N+1)\in\frac{1}{D_0\operatorname{den}(T(0))}\mathbb Z.
+> \]
+>
+> A bounded denominator need not divide its upper bound. For example, a rational of denominator two has denominator at most three but need not belong to \(\frac13\mathbb Z\).
+>
+> The rigidity conclusion nevertheless follows from the existing identity. Set \(q_N=\operatorname{den}(W_N^R)\) and \(d=\operatorname{den}(T(0))\). Then
+>
+> \[
+> T(N+1)\in\frac1{dq_N}\mathbb Z,
+> \]
+>
+> so whenever nonzero,
+>
+> \[
+> |T(N+1)|\ge\frac1{dq_N}\ge\frac1{dD_0}.
+> \]
+>
+> This contradicts eventual nonvanishing and convergence to zero for a nonzero rational function \(T\).
+>
+> **Repair.** Replace the fixed-lattice assertion with the variable-denominator separation argument above. The rest of the four-stratum proof survives. This repair was independently reconstructed mathematically and has not been executed.
+>
+> ### D11 — Medium. The durable record misidentifies an abridged review as the full response
+>
+> **Location** — `docs/agy-reports/m4-continuation-review.md`, Research cycle 1, “Initial review completed. Full response follows.”
+>
+> The supplied original review and the inserted blockquote differ materially. The blockquote summarizes findings, omits supporting arguments and introduces repair details absent from the original response.
+>
+> For example, the original Q2 requests the inherited quantitative evidence. The recorded Q2 attributes the specific \(49/8192\) and \(49/4096\) bounds to the initial reviewer. Similarly, the recorded D5 includes the caller's subsequent construction.
+>
+> This violates the supplied review procedure's full-response retention requirement and obscures the distinction between reviewer recommendations and author repairs.
+>
+> **Repair.** Preserve the actual full initial response verbatim in the durable review record. Keep the item summaries and caller dispositions separately identified. Record the focused recheck and subsequent dispositions under the same procedure. Remove the premature assertion that all 15 items are resolved until the remaining defects are addressed.
+>
+> ## 3. Nonblocking improvements
+>
+> **None remaining or newly introduced.**
+>
+> All four earlier improvements are implemented.
+>
+> | ID | Verification |
+> |---|---|
+> | I1 | `Test.lean` explicitly applies `dyadic_pi_orbit_hit_of_frozen_prefix 128 1 8 139` with target `(0,1)` and the intended hypothesis. |
+> | I2 | The backward telescoper recurrence, boundary support and exceptional-prime logarithmic weight are explicit and correct. |
+> | I3 | §4 accurately limits the checker claims to the reported finite fixtures, including the observed search offset and isolated monotonicity fixture. |
+> | I4 | The plan and log permit reopening through any independently justified distinguishing mechanism. Wall-C remains a candidate. |
+>
+> ## 4. Open questions or missing evidence
+>
+> **None remaining among Q1–Q3.** The separate Model I existence failure is recorded as D9.
+>
+> - **Q1 resolved.** The supplied denominator-grid context establishes the unit-numerator requirement. Model I preserves the relevant reduced denominator and coprimality, conditional on its construction. Model II preserves every shifted fractional phase at dyadic anchors by exact integer collapse, which directly transfers the inherited grid.
+> - **Q2 resolved.** The positive-measure representation and phase bounds supply the previously missing evidence. The initial seven unit intervals give mass at least \(7\cdot14/(64\cdot16\cdot16)=49/8192\). The alternating-remainder estimate supports the displayed uniform lower bound. The delayed support controls earlier as well as later anchors.
+> - **Q3 resolved.** The unsupported irrationality-exponent claim has been removed. An aperiodic Thue–Morse tail supplies irrationality once the target-selection issue in D9 is repaired.
+>
+> ## 5. Coverage and limitations
+>
+> ### Independent mathematical and strategic checks
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Three Lean pointwise transfers | Correct signs, margins, fractional-part representatives and recurrence index offset. |
+> | Two cofinal equivalences | Correct common witnesses and quantifier order. The middle-third argument supplies the required margins. |
+> | Reduction to `V` | Correct conditional implication. Cofinal placement remains unproved. |
+> | D1 | Both separating constructions establish incomparability with normality for general orbits. |
+> | D2 | Block-constant spans prevent the earlier overlapping-denominator counterexample. At most two contributions share one dipole denominator at each affected index. |
+> | D3 | Sparse unit weights give an irrational perturbation through unbounded zero runs and infinitely many nonzero digits. |
+> | D4–D5 | Positivity and directional shadow estimates work conditional on the target. D9 prevents acceptance of the complete construction. |
+> | D6 | Four-stratum isolation, progression selection, \(16^k\) factor and compression congruence are correct. D10 affects the final separation argument only. |
+> | D7 | The finite-pole restriction, triple-logarithm divisor and unrestricted-visitation requirement are restored. |
+> | D8 | Active-dipole bound, rational translation, vanishing-tail transfer and fixed-\(K\) difference comparison support both branches. |
+> | Strategy | Model II alone justifies suspending searches relying solely on its shared invariants. No proof of actual BBP placement follows. |
+>
+> In particular, Branch 1's upper bound is consistent with
+>
+> \[
+> \frac{11}{21}+\frac1{15}=\frac{62}{105}<\frac34.
+> \]
+>
+> Branch 2's rational translation is directly supported by the supplied `AffineOrbit` theorem. The Beta-integral lower bound dominates the overlapping perturbations for each fixed \(K\) after increasing the support threshold.
+>
+> ### Scope and guides
+>
+> Examined the supplied eight-file index patch on `feature/attempt-11`, baseline `390028096217bf402e9f297d81bef661b782f8d3`, identified by the caller as 74,546 bytes with SHA-256
+>
+> `b8d409ed939b58b1533493d73f63d62929ba0e42b7cceca70357398b1b2b9863`.
+>
+> Read and applied all four supplied guides in full at baseline `3900280`.
+>
+> - `AGENTS.md`
+> - `docs/gemini-review.md`
+> - `docs/code-reviews/lean-adversarial-review-prompt.md`
+> - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md`
+>
+> Compared all 15 original items against the revised patch and recorded dispositions, including the supplied inherited evidence.
+>
+> ### Verification limits
+>
+> This was an independent, read-only mathematical and textual recheck. I did not invoke tools, inspect the checkout, recompute hashes, run Lean or Python, access meters, contact services, modify files or mutate Git.
+>
+> The successful Lean test, earlier unchanged-module build, guarded axiom checks, documentation validation, 39 unit tests, whitespace checks and frozen checker executions remain caller receipts. The actual checker scripts were outside this recheck packet.
+>
+> **Acceptance disposition:** The Lean component and Model II are supported. Combined Cycle 1 acceptance remains blocked by D9–D11 pending correction and focused verification. No unconditional π visitation result has been established.
+
+**Caller dispositions after first focused recheck (`D9–D11`):**
+
+- **D9 — Implemented:** Decoupled Model I's interpolation threshold `N_0 = 2^(s_1)` from its digit-restriction threshold by choosing `M_1 > N_0`, integer `m` with `[m / 16^(M_1), (m + 1/2) / 16^(M_1)] subset (pi, pi + tau)`, `s_2 > s_1` with `2^(s_2) > M_1 + 2`, setting digit `d_(M_1) = 1`, and prescribing canonical avoiding (`(1, 2)` Thue-Morse) or disjunctive (`1` on `union_(s>=s_2) [2^s, 2^s + s^2]` + all words in gaps) digits for `n >= M_1 + 1`, refuting cofinal `J_s` placement for all `s >= s_2` while keeping `c_n* > 0` for all `n >= 0` and strict `(DS)` for all `s >= 32` (`docs/m4-fourier-windows.md` §2, `docs/research-log.md`).
+- **D10 — Implemented:** Replaced the fixed-lattice phrasing at the end of `docs/m4-fourier-windows.md` §3 with `q_s = den(W_(2^s)^R) <= D_0` and `d = den(T(0))`, giving `T(2^s + 1) in (1 / (d * q_s)) * Z` and `|T(2^s + 1)| >= 1 / (d * q_s) >= 1 / (d * D_0)` for all large `s` when `T != 0`.
+- **D11 — Implemented:** Replaced the abridged summary in `docs/agy-reports/m4-continuation-review.md` with verbatim full responses for both `01a2aad8-2af1-7b31-ab9a-096d6a862dc2` and `01a2aae0-5adf-74c1-9785-eff2271bf74c`, keeping caller dispositions explicitly separate.
+
+**Second focused recheck completed (`D9–D11`).** Revised 8-file index patch
+`/tmp/pi-m4-cycle1-recheck2-20261225/diff.patch` (SHA-256
+`9dc1dc25496eb03574935b952007f1f7df17d7c4a2b3760ae41ee54868d2a2c8`,
+102,083 bytes; session `01a2aae4-5719-7983-a45b-80ef7cbde84b`, duration 40s).
+Verbatim full response follows (`/tmp/pi-m4-cycle1-recheck2-20261225/recheck2_response.md`).
+
+> ## 1. Verdict
+>
+> **D9 and D10 resolved. D11 substantially repaired, with exact preservation unverified.** Combined Cycle 1 acceptance remains pending the evidence identified in Q4.
+>
+> The revised Model I construction establishes the required compatibility between approximation and digit restrictions. The Wall-C variable-denominator separation argument is valid. No new mathematical defect was found in these repairs.
+>
+> `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+>
+> | Item | Recheck result |
+> |---|---|
+> | D9 | Resolved |
+> | D10 | Resolved |
+> | D11 | Structural correction verified. Byte-for-byte preservation pending Q4. |
+>
+> ## 2. Defects
+>
+> **None remaining or newly established.**
+>
+> ### D9 — Resolved
+>
+> **Location:** `docs/m4-fourier-windows.md`, §2, Model I, Target selection and Verified conjunction.
+>
+> The revised quantifier order works. Fix \(N_0\) and \(\tau>0\), then choose \(M_1>N_0\) sufficiently large that a half-cylinder lies strictly inside \((\pi,\pi+\tau)\).
+>
+> The fixed digit and arbitrary subsequent digits contribute between
+>
+> \[
+> 16^{-M_1-1}
+> \quad\text{and}\quad
+> 2\cdot16^{-M_1-1},
+> \]
+>
+> which fits strictly inside the selected half-cylinder. Both prescribed tails therefore satisfy the approximation requirement independently of π's unknown subsequent digits.
+>
+> Choosing \(2^{s_2}>M_1+2\) separates the dyadic block prescriptions from the fixed prefix. Since \(j\le s^2\) for permitted shifts, every selected digit lies inside the prescribed block. The complementary gaps grow without bound, permitting the disjunctive construction.
+>
+> The earlier positivity and strict shadow estimates remain applicable. Eventual avoidance for every \(s\ge s_2\) suffices to refute cofinal placement. The corresponding research-log and caller-disposition updates agree with this construction.
+>
+> ### D10 — Resolved
+>
+> **Location:** `docs/m4-fourier-windows.md`, §3, final proof paragraph.
+>
+> Writing \(d=\operatorname{den}(T(0))\) and \(q_s=\operatorname{den}(W_{2^s}^R)\), the telescoping identity gives
+>
+> \[
+> dq_sT(2^s+1)\in\mathbb Z.
+> \]
+>
+> Consequently, whenever \(T(2^s+1)\ne0\) along the bounded-denominator subsequence,
+>
+> \[
+> |T(2^s+1)|\ge\frac1{dq_s}\ge\frac1{dD_0}.
+> \]
+>
+> Eventual nonvanishing of a nonzero rational function contradicts convergence to zero. The argument requires no divisibility relation between \(q_s\) and \(D_0\).
+>
+> ### D11 — Structural correction verified
+>
+> **Location:** `docs/agy-reports/m4-continuation-review.md`, Research cycle 1.
+>
+> Both recorded responses now contain substantive findings, supporting arguments, original recommendations, coverage and verification limits. Caller dispositions are separately identified. The previous attribution problems in D5 and Q2 are corrected in the displayed text.
+>
+> Exact preservation remains subject to Q4.
+>
+> ## 3. Nonblocking improvements
+>
+> **None.**
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q4 — Exact preservation of both original responses
+>
+> **Location:** `docs/agy-reports/m4-continuation-review.md`, Research cycle 1, initial review and first focused recheck blockquotes.
+>
+> The supplied packet contains both responses within the revised patch. I could not identify separately supplied original response bodies against which to compare those blockquotes independently.
+>
+> The displayed records support substantive completeness, but cannot establish byte-for-byte identity with their own source captures.
+>
+> **Smallest check:** The caller should compare each original response file against its extracted Markdown blockquote after reversing only the blockquote prefixes. Report both comparison results, preserving whitespace, Unicode and terminal newlines. Alternatively, supply the two independently captured originals for comparison.
+>
+> This question blocks certification of D11's explicitly requested byte-for-byte preservation. It does not undermine D9 or D10.
+>
+> ## 5. Coverage and limitations
+>
+> Reviewed the supplied eight-file index patch on `feature/attempt-11`, baseline `390028096217bf402e9f297d81bef661b782f8d3`, identified by the caller as 102,083 bytes with SHA-256
+>
+> `9dc1dc25496eb03574935b952007f1f7df17d7c4a2b3760ae41ee54868d2a2c8`.
+>
+> Read and applied all four supplied guides in full at baseline `3900280`.
+>
+> - `AGENTS.md`
+> - `docs/gemini-review.md`
+> - `docs/code-reviews/lean-adversarial-review-prompt.md`
+> - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md`
+>
+> **Independent checks:** Mathematical reconstruction of D9 and D10, inspection of the revised review record, and consistency checks against the associated research and strategy records.
+>
+> **Caller receipts:** Successful documentation validation, 39/39 unit tests, both whitespace checks, and previous successful Lean build and test results for the unchanged Lean files.
+>
+> I did not invoke tools, recompute hashes, inspect the checkout, execute builds or tests, access meters, contact services, modify files or mutate Git.
+>
+> **Acceptance disposition:** The focused mathematical repairs are supported. The sole outstanding acceptance issue is Q4, concerning independent evidence of exact review-response retention.
+
+**Caller disposition after second focused recheck (`Q4`):**
+
+- **Q4 — Implemented:** Executed exact byte-for-byte extraction and unquoting (`l[2:]` for `"> "` lines, `""` for `">"` blank lines, joined with `"\n"`, accounting for Codex `-o` omitting a trailing newline byte on all three raw capture files) from `docs/agy-reports/m4-continuation-review.md` against the three original raw files:
+  1. Initial review `/tmp/pi-m4-cycle1-review-20261225/review_response.md` (`01a2aad8-2af1-7b31-ab9a-096d6a862dc2`): `18,922` bytes, `ends_with_nl=False`, `has_cr=False`, extracted == raw `True`, SHA-256 `6129794f22ff7752cc9fc0fc77870a1f02be73ddfde8db4c04dddd4413fd11b1`.
+  2. First focused recheck `/tmp/pi-m4-cycle1-recheck-20261225/recheck_response.md` (`01a2aae0-5adf-74c1-9785-eff2271bf74c`): `10,775` bytes, `ends_with_nl=False`, `has_cr=False`, extracted == raw `True`, SHA-256 `b0372c743fb67d258619b5eb2599d7bb110d4e50db53c4ac2d69134d70f3580f`.
+  3. Second focused recheck `/tmp/pi-m4-cycle1-recheck2-20261225/recheck2_response.md` (`01a2aae4-5719-7983-a45b-80ef7cbde84b`): `5,058` bytes, `ends_with_nl=False`, `has_cr=False`, extracted == raw `True`, SHA-256 `e4109e9b62268544c0d803f69cb3b80d7ab961625e82d992b1c50bf5999e9483`.
+
+**Cycle summary.** Three complete responses (`01a2aad8`, `01a2aae0`, `01a2aae4`).
+Eleven defects (`D1–D11`) fixed and rechecked (`0` remaining defects), four
+nonblocking improvements (`I1–I4`) implemented and rechecked, four open
+questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
+`V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.

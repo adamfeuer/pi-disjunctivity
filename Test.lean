@@ -2379,6 +2379,127 @@ example
     0 1 (by norm_num) (by norm_num) (by norm_num)
   simpa only [zero_add] using hvisit
 
+example : ∀ (s h v j : ℕ)
+    (_hs : 32 ≤ s) (_hh : 1 ≤ h)
+    (_hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊)
+    (_hv : v ≤ s / 16) (_hj : j = h * (s + 3) + v)
+    (a b : ℝ) (_ha : 0 ≤ a) (_hab : a < b) (_hb : b ≤ 1)
+    (_hvisit : Int.fract ((16 : ℝ) ^ j * (bbpPartialSumRat (2 ^ s) : ℝ)) ∈
+      Set.Ioo (a + dyadicShadowError s) b),
+    Int.fract ((16 : ℝ) ^ (2 ^ s + j) * Real.pi) ∈ Set.Ioo a b :=
+  @PiDisjunctivity.BBPAsymptotics.dyadic_pi_orbit_hit_of_frozen_prefix
+
+example : ∀ (s h v j : ℕ)
+    (_hs : 32 ≤ s) (_hh : 1 ≤ h)
+    (_hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊)
+    (_hv : v ≤ s / 16) (_hj : j = h * (s + 3) + v)
+    (a b : ℝ) (_ha : 0 ≤ a) (_hb : b ≤ 1)
+    (_hrec : bbpRecurrence (2 ^ s + j + 1) ∈
+      Set.Ioo (a + dyadicShadowError s) (b - dyadicShadowError s)),
+    Int.fract ((16 : ℝ) ^ j * (bbpPartialSumRat (2 ^ s) : ℝ)) ∈
+      Set.Ioo (a + dyadicShadowError s) b :=
+  @PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_hit_of_recurrence_margin
+
+example : ∀ (s h v j : ℕ)
+    (_hs : 32 ≤ s) (_hh : 1 ≤ h)
+    (_hsize : h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊)
+    (_hv : v ≤ s / 16) (_hj : j = h * (s + 3) + v)
+    (a b : ℝ) (_ha : 0 ≤ a) (_hb : b ≤ 1)
+    (_horbit : Int.fract ((16 : ℝ) ^ (2 ^ s + j) * Real.pi) ∈
+      Set.Ioo (a + dyadicShadowError s) (b - (2 : ℝ) ^ (-(s : ℝ) / 4))),
+    Int.fract ((16 : ℝ) ^ j * (bbpPartialSumRat (2 ^ s) : ℝ)) ∈
+      Set.Ioo (a + dyadicShadowError s) b :=
+  @PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_hit_of_pi_orbit_margin
+
+example :
+    ((∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ B : ℕ, ∃ s h v : ℕ, B < s ∧ 32 ≤ s ∧ 1 ≤ h ∧
+        h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊ ∧ v ≤ s / 16 ∧
+        Int.fract ((16 : ℝ) ^ (h * (s + 3) + v) * (bbpPartialSumRat (2 ^ s) : ℝ)) ∈
+          Set.Ioo (a + dyadicShadowError s) b) ↔
+    (∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ B : ℕ, ∃ s h v : ℕ, B < s ∧ 32 ≤ s ∧ 1 ≤ h ∧
+        h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊ ∧ v ≤ s / 16 ∧
+        bbpRecurrence (2 ^ s + (h * (s + 3) + v) + 1) ∈ Set.Ioo a b)) :=
+  @PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_placement_iff_sparse_recurrence
+
+example :
+    ((∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ B : ℕ, ∃ s h v : ℕ, B < s ∧ 32 ≤ s ∧ 1 ≤ h ∧
+        h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊ ∧ v ≤ s / 16 ∧
+        Int.fract ((16 : ℝ) ^ (h * (s + 3) + v) * (bbpPartialSumRat (2 ^ s) : ℝ)) ∈
+          Set.Ioo (a + dyadicShadowError s) b) ↔
+    (∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ B : ℕ, ∃ s h v : ℕ, B < s ∧ 32 ≤ s ∧ 1 ≤ h ∧
+        h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊ ∧ v ≤ s / 16 ∧
+        Int.fract ((16 : ℝ) ^ (2 ^ s + (h * (s + 3) + v)) * Real.pi) ∈ Set.Ioo a b)) :=
+  @PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_placement_iff_sparse_pi_orbit
+
+example :
+    (∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ B : ℕ, ∃ s h v : ℕ, B < s ∧ 32 ≤ s ∧ 1 ≤ h ∧
+        h ≤ ⌊(s : ℝ) / (16 * Real.logb 2 ((s : ℝ) + 2))⌋₊ ∧ v ≤ s / 16 ∧
+        Int.fract ((16 : ℝ) ^ (h * (s + 3) + v) * (bbpPartialSumRat (2 ^ s) : ℝ)) ∈
+          Set.Ioo (a + dyadicShadowError s) b) →
+    (∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ N : ℕ, ∃ n ≥ N, bbpRecurrence (n + 1) ∈ Set.Ioo a b) :=
+  @PiDisjunctivity.BBPAsymptotics.bbpRecurrence_hitsOpenIntervals_late_of_dyadic_prefix_placement
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.dyadic_pi_orbit_hit_of_frozen_prefix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.dyadic_pi_orbit_hit_of_frozen_prefix
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_hit_of_recurrence_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_hit_of_recurrence_margin
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_hit_of_pi_orbit_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_hit_of_pi_orbit_margin
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_placement_iff_sparse_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_placement_iff_sparse_recurrence
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_placement_iff_sparse_pi_orbit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.dyadic_frozen_prefix_placement_iff_sparse_pi_orbit
+
+/-- info: 'PiDisjunctivity.BBPAsymptotics.bbpRecurrence_hitsOpenIntervals_late_of_dyadic_prefix_placement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.BBPAsymptotics.bbpRecurrence_hitsOpenIntervals_late_of_dyadic_prefix_placement
+
+-- Concrete boundary instantiations for the forward pure-orbit and reverse pointwise transfers
+-- at s = 128, h = 1, v = 8, j = 139, including endpoint targets (0, 1) and explicit
+-- recurrence/orbit index offset n + 1 vs. n.
+example
+    (hvisit : Int.fract ((16 : ℝ) ^ 139 * (bbpPartialSumRat (2 ^ 128) : ℝ)) ∈
+      Set.Ioo (dyadicShadowError 128) 1) :
+    Int.fract ((16 : ℝ) ^ (2 ^ 128 + 139) * Real.pi) ∈ Set.Ioo (0 : ℝ) 1 := by
+  apply dyadic_pi_orbit_hit_of_frozen_prefix 128 1 8 139 (by decide) (by decide)
+    (dyadic_shadow_h_one_admissible 128 (by decide)) (by decide) (by decide)
+    0 1 (by norm_num) (by norm_num) (by norm_num)
+  simpa only [zero_add] using hvisit
+
+example
+    (hrec : bbpRecurrence (2 ^ 128 + 139 + 1) ∈
+      Set.Ioo (dyadicShadowError 128) (1 - dyadicShadowError 128)) :
+    Int.fract ((16 : ℝ) ^ 139 * (bbpPartialSumRat (2 ^ 128) : ℝ)) ∈
+      Set.Ioo (dyadicShadowError 128) 1 := by
+  simpa only [zero_add] using
+    dyadic_frozen_prefix_hit_of_recurrence_margin 128 1 8 139 (by decide) (by decide)
+      (dyadic_shadow_h_one_admissible 128 (by decide)) (by decide) (by decide)
+      0 1 (by norm_num) (by norm_num) (by simpa only [zero_add] using hrec)
+
+example
+    (horb : Int.fract ((16 : ℝ) ^ (2 ^ 128 + 139) * Real.pi) ∈
+      Set.Ioo ((1 : ℝ) / 4 + dyadicShadowError 128) (3 / 4 - (2 : ℝ) ^ (-(128 : ℝ) / 4))) :
+    Int.fract ((16 : ℝ) ^ 139 * (bbpPartialSumRat (2 ^ 128) : ℝ)) ∈
+      Set.Ioo ((1 : ℝ) / 4 + dyadicShadowError 128) (3 / 4) :=
+  dyadic_frozen_prefix_hit_of_pi_orbit_margin 128 1 8 139 (by decide) (by decide)
+    (dyadic_shadow_h_one_admissible 128 (by decide)) (by decide) (by decide)
+    (1 / 4) (3 / 4) (by norm_num) (by norm_num) horb
+
 end DyadicComparisonAudit
 
 
