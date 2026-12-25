@@ -301,6 +301,14 @@ uv run --locked --offline python tools/check_docs.py
 
 See [process tools](docs/process-tools.md) for scope and limitations.
 
+Pushes to `main` publish the [Lean API documentation](https://adamfeuer.github.io/pi-disjunctivity/docs/)
+after the Lean build and axiom audit pass. Manual CI runs leave Pages unchanged
+by default. To rebuild and publish from `main`, run:
+
+```sh
+gh workflow run lean_action_ci.yml --ref main -f publish_docs=true
+```
+
 To build selected modules explicitly:
 
 ```sh
