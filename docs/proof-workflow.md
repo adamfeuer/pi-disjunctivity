@@ -371,6 +371,34 @@ have also been tested; the [capability record](b2-tool-evaluation.md#persistent-
 owns their availability and remaining limits. Preserve the shell fallback.
 CI retains the Lean build and axiom audit alongside offline process checks.
 
+## Branch and worktree naming
+
+Stay on the currently checked-out branch during a session unless the user
+explicitly asks to create or switch branches. Do not create a new branch per
+research cycle: record individual cycles as reviewed commits along the active
+multi-cycle branch. Keep historical `feature/attempt-*` references intact as
+dated snapshots; use this two-tier naming scheme prospectively when creating
+new branches or parallel worktrees:
+
+- **`m4/<basis-slug>`** (or `m<N>/<basis-slug>` for later milestones) —
+  long-lived primary proof-campaign trunk across multiple cycles (for example,
+  `m4/bbp-5adic` or `m4/pade-wronskian`), merged into `main` via pull request
+  at milestone or major review boundaries (such as Cycle 9).
+- **`scout/<id>-<slug>`** — isolated parallel-worktree branch for bounded
+  `Gate 0`–`Gate 2` orthogonal-basis scouts (for example,
+  `scout/s1-pade-wronskian` or `scout/s2-multiradix-circle`).
+- **`meta/<slug>`** — process, handbook, or offline-tooling updates in a
+  parallel worktree (for example, `meta/basis-point-audits`).
+- **`paper/<slug>`** — standalone paper or companion-artifact work (for
+  example, `paper/barrier-filter`).
+
+When integrating a parallel worktree branch (`scout/*` or `meta/*`) back into
+the active `m4/*` trunk, merge the latest `m4/*` trunk into the parallel branch
+locally first, reconcile shared tracking records, run the required local checks
+(`tools/check_docs.py`, process unit tests, `git diff --check`, and
+`lake build` + `lake env lean Test.lean` when `.lean` files changed), push the
+parallel branch, and open a conflict-free pull request targeting `m4/*`.
+
 ## Regular remote publication
 
 The user's standing instruction in [AGENTS.md](../AGENTS.md#remote-publication-cadence)

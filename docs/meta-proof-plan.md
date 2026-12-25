@@ -127,7 +127,10 @@ thrashing. Balance persistence and basis diversity with five rules:
    **provisional, unmeasured allocation to be evaluated at the Cycle 9 process
    review**, maintain at most **`K = 2` active mathematical tracks** in steady
    state (~75–80% Primary track + ~20–25% Orthogonal-Basis Scout, time-sliced
-   or via one bounded Astra scout). Use `K = 3` only for a one-cycle
+   or via one bounded Astra scout; when run in a separate worktree, use
+   `scout/<id>-<slug>` branches per
+   [branch and worktree naming](proof-workflow.md#branch-and-worktree-naming)).
+   Use `K = 3` only for a one-cycle
    `Gate 0`–`Gate 1` paper/exact-arithmetic scout tournament at a strategy
    review to pick the single `#2` scout; never run multiple unscreened Lean
    formalization tracks in parallel. Do not interrupt a high-`VoI` binary test

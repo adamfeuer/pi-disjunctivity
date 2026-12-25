@@ -37,6 +37,17 @@ For Lean changes, run `lake build`, `lake env lean Test.lean`, and
 MIT SPDX headers, and enabled linters. Copyright and author attribution must
 use only Adam Feuer.
 
+## Branch and worktree naming
+
+Work on the currently checked-out branch unless the user explicitly asks to
+create or switch branches; do not rotate branches per research cycle. When
+creating a new branch or parallel worktree, follow
+[branch and worktree naming](docs/proof-workflow.md#branch-and-worktree-naming)
+prospectively (`m4/<basis-slug>` for the multi-cycle primary trunk,
+`scout/<id>-<slug>` for parallel basis scouts, `meta/<slug>` for process or
+tooling updates, and `paper/<slug>` for standalone paper work) while leaving
+historical `feature/attempt-*` references untouched.
+
 ## Remote publication cadence
 
 The user authorizes regular pushes of reviewed, task-owned commits to the
