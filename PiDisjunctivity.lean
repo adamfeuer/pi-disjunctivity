@@ -48,6 +48,7 @@ public import PiDisjunctivity.Moments.HausdorffLeibnizCollapse
 public import PiDisjunctivity.BBP.AlteredSeedCountermodel
 public import PiDisjunctivity.BBP.FiveAdicNonCancellation
 public import PiDisjunctivity.BBP.WallCAvoidingModels
+public import PiDisjunctivity.BBP.MultiShiftNonCollapse
 public import PiDisjunctivity.BBP.CancellingDipoleCountermodel
 public import PiDisjunctivity.BBP.TwoAdicSmoothCountermodel
 public import PiDisjunctivity.Stoneham.Normality

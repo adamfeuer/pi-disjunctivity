@@ -11149,3 +11149,957 @@ Nine defects (`D1–D9`) fixed (`0` remaining defects, `0` Lean defects across a
 three passes), five nonblocking improvements (`I1–I5`) implemented, four open
 questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+## Research cycle 3 and strategy review — 2026-12-25
+
+### Advisory independent Astra strategy review (`01a2ab2d-4598-7132-a631-c8a2e91a8359` — separate from changed-file acceptance review)
+
+- **Role & separation:** Advisory scheduled Cycle 3 Strategy Review under `docs/meta-proof-plan.md#strategy-review` (`gpt-6.3-astra`, fresh read-only context `01a2ab2d-4598-7132-a631-c8a2e91a8359`, `20,395` tokens, `5m46s`, exit `0`; OpenAI meter `35% → 35%`, credit balance `31793.4978140000` unchanged; packet `/tmp/pi-m4-cycle3-strategy-astra-20261225/strategy_packet.md`, SHA-256 `785f05e7356fd9732a2906f48c76c5d513ef2c59f3ff720254ff8a9402c0ddeb`). Carbon recorded its provisional portfolio ranking beforehand (`scratch/cycle3_provisional_strategy_ranking.md`, `5457` bytes, SHA-256 `71a869f67daa2fdfb5b1bf975a0d31005a8002a8c27ec61fb599952add0e81ae`). Per `docs/gemini-review.md#current-user-directed-reviewer-replacement`, this advisory strategy pass is **not** a changed-file acceptance review; a separate uninvolved `gpt-6.3-astra` acceptance reviewer audits the Cycle 3 changed-file patch below.
+- **Verbatim advisory response (`/tmp/pi-m4-cycle3-strategy-astra-20261225/strategy_response.md`, `18001` bytes, `ends_with_nl=False`, `has_cr=False`, byte-identical unquoted SHA-256 `f4abb7f4d20770ba6f146cb8cc481d12604da8e0ad5935ace48f6ad5ed2f645a`):**
+
+> # Independent M4 Strategy Review — Cycle 3
+>
+> ## Executive recommendation
+>
+> **Reopen initialized comparison through a higher-order rational approximation to the BBP tail.** The most promising join connects Cycle 1's rational shadows, Cycle 2's prime-power covering mechanism, and Cycle 3's integer multi-shift operators.
+>
+> There is a concrete construction that appears to give both an exponentially accurate rational approximation to the initialized orbit and an exponentially large prime-power grid in its complete period. It also admits an instructive rational telescoping control. This would provide a substantially sharper setting in which to investigate the remaining arithmetic obstruction.
+>
+> I would keep the existing suspensions on unguided short-window searches, forcing-blind perturbation estimates, and further Stoneham normality extensions.
+>
+> I also find a mathematical issue with the reported second Markov point in Cycle 3 that deserves correction.
+>
+> All new arguments below are independent paper-level assessments from the supplied evidence. They have not been kernel-checked.
+>
+> ## 1. Bottleneck reconstruction
+>
+> ### The shortest credible chain
+>
+> I would organize the next phase around the following implications.
+>
+> \[
+> \begin{aligned}
+> &\text{Arithmetic dispersion of initialized rational shadows}\\
+> &\quad\Longrightarrow
+> \text{near-maximal distinct-block growth on selected windows}\\
+> &\quad\Longrightarrow
+> \text{absence of an eventually forbidden word}\\
+> &\quad\Longrightarrow V.
+> \end{aligned}
+> \]
+>
+> The middle implication is elementary and considerably weaker in its ultimate objective than a normality theorem.
+>
+> Suppose a hexadecimal word of length \(w\) is eventually absent. Then the number of distinct length-\(k\) words occurring sufficiently late satisfies
+>
+> \[
+> p(k)\le
+> 16^{k\bmod w}(16^w-1)^{\lfloor k/w\rfloor}.
+> \]
+>
+> Consequently, it suffices to establish, on any sequence of windows escaping to infinity,
+>
+> \[
+> \limsup_{k\to\infty}\frac{\log p_{\mathrm{window}}(k)}
+> {k\log16}=1.
+> \]
+>
+> This permits irregular windows, sparse subsequences of scales and highly nonuniform word frequencies. It also gives a quantitative hierarchy of intermediate results, beginning with positive exponential complexity.
+>
+> The existing shared-residual collision work is particularly relevant here.
+>
+> ### The single sharpest recurring obstacle
+>
+> **The missing information is arithmetic control of the initialized real phase over a growing, dynamically relevant range of shifts.**
+>
+> The previous cycles isolate different aspects of this same obstruction.
+>
+> | Available information | Remaining freedom |
+> |---|---|
+> | Large reduced denominators and prime support | The numerator can occupy exceptional real phases. |
+> | Complete-period discrepancy | The initialized segment can lie entirely inside an exceptional portion of the period. |
+> | Small or regular forcing | Accumulated perturbations can cancel frozen visits. |
+> | Irrationality of every nonzero integer multiple | Different multipliers obtain their cofinal visits at unrelated times. |
+> | Rational Wall-C rigidity | Exponential denominator growth does not determine real placement. |
+> | Finite irrationality exponent | Low-complexity and missing-word orbits remain possible. |
+>
+> The decaying-dipole mirror pair makes this especially clear. Even substantial changes in prime support can coexist with essentially unchanged real prefix behavior.
+>
+> Cycle 3 supplies a useful exclusion of rational collapse. The next advance needs to distinguish the initialized BBP phase from **irrational, noncollapsing, digit-restricted phases**.
+>
+> ## 2. Overlooked join — accelerated initialized rational shadows
+>
+> Let
+>
+> \[
+> S_N=\operatorname{bbpPartialSumRat}(N),\qquad
+> \nabla S_N=S_N-S_{N-1}.
+> \]
+>
+> For \(0\le k\le N\), define
+>
+> \[
+> \boxed{
+> R_{N,k}=\left(\frac{16}{15}\right)^k\nabla^k S_N.
+> }
+> \]
+>
+> This is a rationally normalized version of a Cycle 3 multi-shift operator. Its normalization is chosen to preserve the initialized exponential component exactly.
+>
+> ### A. Exponentially accurate shadow
+>
+> The BBP coefficient has the moment representation
+>
+> \[
+> A(n)=\int_0^1x^{8n}P(x)\,dx,
+> \qquad
+> P(x)=4-2x^3-x^4-x^5,
+> \]
+>
+> with \(0\le P(x)\le4\). Consequently,
+>
+> \[
+> 16^N\pi-S_N
+> =\int_0^1\frac{x^{8N}P(x)}{16x^{-8}-1}\,dx.
+> \]
+>
+> Applying the normalized backward difference gives the exact remainder
+>
+> \[
+> 16^N\pi-R_{N,k}
+> =
+> \left(-\frac{16}{15}\right)^k
+> \int_0^1
+> \frac{x^{8(N-k)}(1-x^8)^kP(x)}
+> {16x^{-8}-1}\,dx.
+> \]
+>
+> For \(k=\lfloor N/2\rfloor\), the elementary bound
+> \(y(1-y)\le1/4\) yields
+>
+> \[
+> \boxed{
+> |16^N\pi-R_{N,k}|
+> \le\frac4{15}\left(\frac4{15}\right)^k.
+> }
+> \]
+>
+> In particular, for all \(0\le t\le N/5\),
+>
+> \[
+> |16^{N+t}\pi-16^tR_{N,k}|
+> \le e^{-\Omega(N)}.
+> \]
+>
+> This produces a single rational anchor that tracks a **linear-length initialized window**, with exponentially small error.
+>
+> It removes the need for a separate \(B_{N,t}\bmod1\) estimate over that window.
+>
+> ### B. A new prime-power covering mechanism
+>
+> Choose
+>
+> \[
+> N=\frac{5^{2r}-1}{8},\qquad k=\lfloor N/2\rfloor.
+> \]
+>
+> Among all BBP coefficient denominators through \(N\), the unique denominator divisible by \(5^{2r}\) is \(8N+1\). Its coefficient is \(4\).
+>
+> Therefore the terminal term in \(\nabla^k S_N\) has strictly dominant \(5\)-adic denominator, giving
+>
+> \[
+> v_5(\nabla^k S_N)=-2r,
+> \qquad
+> v_5(R_{N,k})=-(2r+k).
+> \]
+>
+> Write the reduced denominator of \(R_{N,k}\) as
+>
+> \[
+> 5^{2r+k}D,\qquad 5\nmid D.
+> \]
+>
+> The non-\(5\) part divides an appropriate product of \(3^k\) and the ordinary BBP denominator lcm. Thus
+>
+> \[
+> v_5(\operatorname{ord}_D(16))=O(\log N).
+> \]
+>
+> On the other hand,
+>
+> \[
+> \operatorname{ord}_{5^{2r+k}}(16)=5^{2r+k-1}.
+> \]
+>
+> The complete orbit consequently contains, while holding its non-\(5\) CRT component fixed, a translated uniform grid of size
+>
+> \[
+> G_N=5^{k-O(\log N)}.
+> \]
+>
+> For \(L=\lfloor N/5\rfloor\),
+>
+> \[
+> G_N\gg16^L
+> \]
+>
+> exponentially.
+>
+> This joins the long real shadow and the prime-power covering mechanism at compatible scales.
+>
+> ### C. The precise limitation
+>
+> Fix a word of length \(w\). The fraction of points in that conditional grid whose first \(L\) digits avoid the word is at most
+>
+> \[
+> \left(1+\frac{16^L}{G_N}\right)
+> (1-16^{-w})^{\lfloor L/w\rfloor}.
+> \]
+>
+> For fixed \(w\), this is exponentially small in \(N\).
+>
+> The initialized numerator is one particular point of that grid. The counting estimate alone gives no guarantee about that point.
+>
+> There is an explicit control demonstrating the problem. Consider the telescoping Wall-C forcing
+>
+> \[
+> A_*(n)=\frac{16}{8n+1}-\frac1{8n+9}.
+> \]
+>
+> Its prefix is
+>
+> \[
+> S_N^*=16^{N+1}-\frac1{8N+9}.
+> \]
+>
+> At the same anchors, the \(j=1\) term of the backward difference has the unique maximal \(5\)-power denominator, with coefficient proportional to \(k\), which is a \(5\)-adic unit. The accelerated control therefore acquires the same large \(5\)-power mechanism while shadowing a rational orbit.
+>
+> **The proposed construction identifies a much smaller exceptional set, but still requires a theorem excluding the actual initialized numerator from persistent membership in it.**
+>
+> That distinction should be part of the milestone contract from the outset.
+>
+> ## 3. Ranked next investigations
+>
+> | Rank | Investigation | Expected value | Estimated cost |
+> |---|---|---|---|
+> | **1** | Accelerated rational shadows and conditional prime-power grids | High probability of a substantive new reduction | 1–2 cycles |
+> | **2** | Initialized modular collision growth on accelerated windows | Highest direct proof impact, substantial mathematical uncertainty | 2–4 bounded cycles |
+> | **3** | Correct the irrational survivor threshold and investigate substitution rigidity | High-confidence mathematical clarification, limited direct reach toward \(V\) | ½–1 cycle initially |
+>
+> ### Rank 1 — Accelerated shadow and exceptional-set theorem
+>
+> **Exact candidate.** Prove the construction in Section 2, including the simultaneous conclusions
+>
+> \[
+> \begin{gathered}
+> \sup_{0\le t\le N/5}
+> |16^{N+t}\pi-16^tR_{N,k}|
+> \le e^{-cN},\\
+> G_N\ge 5^{N/2-O(\log N)},\\
+> \frac{\#\{\text{conditional grid starts avoiding }u
+> \text{ for }L\text{ digits}\}}{G_N}
+> \le e^{-c_uN}
+> \end{gathered}
+> \]
+>
+> for every fixed word \(u\) and sufficiently large specified anchors.
+>
+> Include the telescoping control as a required negative result.
+>
+> **Countermodel gates.**
+>
+> - **Gate 1 and Gate 2.** The control explicitly tests how much of this mechanism survives rational telescoping and phase cancellation.
+> - **Gate 3.** The construction uses the exact BBP moment identity and a specified terminal pole. Automaticity and irrationality measure alone cannot supply these identities.
+> - **Gate 4.** The initialized moment identity fixes the exponential component. Arbitrary altered seeds introduce an uncontrolled exponential term. Piecewise dipoles do not automatically satisfy the same global moment identity.
+>
+> The candidate survives as a reduction. Its prime-power conclusion alone fails as a sufficient condition for visitation.
+>
+> **Cost.** Approximately 1–2 paper/checker cycles, modest exact-integer computation, and an estimated 500–1,200 Lean LOC if the integral, difference, and order-lifting infrastructure is reusable.
+>
+> **Main uncertainty.** The exact CRT interface and the cost of formalizing the order estimates. The tail estimate itself looks comparatively straightforward.
+>
+> **Suspension condition.** If the real shadow and grid cannot coexist at a common linear scale, reassess the normalization and anchor choice. Once the simultaneous theorem and control are established, suspend further grid enlargement unless it produces new information about the initialized point.
+>
+> ---
+>
+> ### Rank 2 — Initialized modular collisions and complexity growth
+>
+> This is the principal mathematical research direction I would pursue after the first reduction.
+>
+> Write the accelerated anchor in reduced form as \(P_N/Q_N\), and put
+>
+> \[
+> L=\lfloor N/5\rfloor,\qquad
+> H=16^{\lfloor\log_{16}L\rfloor}.
+> \]
+>
+> Define the initialized near-collision count
+>
+> \[
+> E_N(H)=
+> \#\left\{0\le i<j<L:
+> \left\|
+> \frac{16^i(16^{j-i}-1)P_N}{Q_N}
+> \right\|\le H^{-1}
+> \right\}.
+> \]
+>
+> **Exact candidate.** For every \(\varepsilon>0\), are there arbitrarily large specified anchors satisfying
+>
+> \[
+> \boxed{E_N(H)\le L^{1+\varepsilon}?}
+> \]
+>
+> A positive answer implies \(V\).
+>
+> Indeed, Cauchy–Schwarz gives at least
+>
+> \[
+> \frac{L^2}{L+2E_N(H)}
+> \]
+>
+> occupied \(H\)-adic cells of the rational window. Exponentially accurate shadowing loses at most a constant factor in occupied-cell counts. This yields the near-maximal complexity exponent required in Section 1.
+>
+> The criterion is sufficient and may impose stronger distributional behavior than strictly necessary. It provides a concrete starting point for weakening the hypothesis if needed.
+>
+> **First bounded intermediate question.** Can one prove any fixed power saving
+>
+> \[
+> E_N(H)\le L^{2-\eta},
+> \qquad \eta>0,
+> \]
+>
+> cofinally, using an identity specific to the actual BBP numerator?
+>
+> Even this would establish positive exponential word complexity on the selected windows, a meaningful advance beyond irrational non-collapse.
+>
+> **Countermodel gates.**
+>
+> - **Gate 1 and Gate 2.** Accelerated shadows of rational limiting orbits have quadratic collision counts at sufficiently fine scales.
+> - **Gate 3.** Automatic examples with linear subword complexity cannot satisfy the full criterion. The Kempner example also fails the required complexity growth.
+> - **Gate 4.** The digit-restricted dipole models fail the full exponent criterion. The supplied new desert model offers a particularly strong test of whether a proposed estimate genuinely uses initialized arithmetic.
+>
+> The weaker power-saving pilot will not exclude every possible digit-restricted countermodel. Its status must remain explicitly intermediate.
+>
+> **Recommended first experiment.** Decompose the collision count by lag,
+>
+> \[
+> E_N(H)=\sum_{h=1}^{L-1}
+> \#\left\{i<L-h:
+> \left\|16^i(16^h-1)P_N/Q_N\right\|
+> \le H^{-1}\right\}.
+> \]
+>
+> Compare the actual numerator against the telescoping control and the existing cancellation models. Investigate whether the BBP pole structure yields a usable bound on the aggregate of the exceptional lags.
+>
+> This gives Cycle 3's nonzero multiplier theorem a quantitative successor. The existing theorem treats each fixed \(16^h-1\) qualitatively. The collision criterion requires uniform information across a growing family of multipliers.
+>
+> **Cost.** Approximately 2–4 bounded research cycles, moderate exact modular computation, and perhaps 250–600 Lean LOC for the abstract collision-to-visitation implication. The arithmetic estimate should remain paper-first.
+>
+> **Main uncertainty.** A successful initialized numerator estimate could be comparably difficult to known digit-distribution problems for explicit constants.
+>
+> **Reversal condition.** If candidate bounds use only denominator size, local unit conditions, complete-period cancellation or irrationality measure, test them immediately against rational and digit-restricted controls. Suspend each refuted estimate. If no BBP-specific arithmetic distinction emerges after two substantive attempts, redirect toward the numerator identities themselves.
+>
+> ---
+>
+> ### Rank 3 — Correct the irrational survivor threshold
+>
+> The supplied evidence identifies
+>
+> \[
+> \frac{271}{4352}
+> \]
+>
+> as the second Markov point from the periodic family \((0F)^L0\).
+>
+> **That interpretation appears incorrect for unrestricted irrational orbits.** The family identifies a particular accumulation value.
+>
+> Let \(t=0110100110010110\ldots\) be the Thue–Morse sequence, and replace \(1\) by hexadecimal \(F\). Define
+>
+> \[
+> \tau=0.0FF0F00FF00F0FF0\ldots_{16}.
+> \]
+>
+> Then
+>
+> \[
+> \frac1{17}
+> <
+> \frac{16}{257}
+> <
+> \tau
+> <
+> \frac{271}{4352}.
+> \]
+>
+> The periodic orbit \((00FF)^\infty\) already realizes the intermediate value \(16/257\). More importantly, the irrational Thue–Morse orbit supplies a counterexample to the claimed irrational threshold.
+>
+> **Exact candidate.** Establish
+>
+> \[
+> \inf_{\beta\notin\mathbb Q}
+> \limsup_{n\to\infty}\|16^n\beta\|=\tau.
+> \]
+>
+> There is a promising elementary desubstitution argument.
+>
+> 1. Below \(\tau\), an eventually surviving orbit has only digits \(0,F\).
+> 2. Normalize complementary digit strings so that comparisons begin with \(0\).
+> 3. The forbidden prefixes \(0111\), \(011011\), and \(0110101\), in binary notation, force consecutive equal-digit pairs to occur at a common parity.
+> 4. An aperiodic surviving tail therefore admits Thue–Morse desubstitution \(0\mapsto01,\ 1\mapsto10\).
+> 5. Iteration forces arbitrarily long normalized Thue–Morse prefixes, contradicting any fixed threshold strictly below \(\tau\).
+>
+> Conversely, aligned Thue–Morse suffixes reduce recursively by the same substitution. Unaligned normalized suffixes begin with \(00\) or \(010\), hence are smaller than \(011\ldots\). This supplies the proposed matching upper bound.
+>
+> **Countermodel gates.** This investigation deliberately tests Gate 3 at its exact extremal boundary. Gates 1 and 2 are excluded by irrationality. Gate 4 remains capable of producing restricted irrational survivors. The result would sharpen Cycle 3's unconditional theorem without resolving those broader countermodels.
+>
+> **Cost.** Approximately half to one paper/checker cycle. A complete Lean development of the substitution and survivor arguments could require 600–1,500 LOC.
+>
+> **Main uncertainty.** Endpoint classification and the treatment of eventually aligned tails.
+>
+> **Suspension condition.** Once the sharp threshold and counterexample are established, stop extending the survivor spectrum unless a subsequent argument connects the resulting rigid substitution classes to an independent arithmetic exclusion for \(\pi\).
+>
+> This correction is worthwhile even if the broader route remains suspended.
+>
+> ## 4. Recommended portfolio disposition
+>
+> | Existing direction | Recommendation |
+> |---|---|
+> | Dyadic initialized comparison | Reopen specifically through normalized high-order differences and long rational shadows. |
+> | Cycle 2 prime-power cover | Retain and adapt to the newly manufactured \(5\)-power denominator. |
+> | Unguided joint prefix/block searches | Keep suspended. |
+> | Multi-shift non-collapse | Retain as an unconditional baseline and develop its quantitative aggregate counterpart. |
+> | Shared-residual collision criterion | Promote to the principal downstream interface for initialized arithmetic. |
+> | Wall-C rigidity | Retain as a structural filter and source of explicit controls. |
+> | Hybrid exponential–Mahler B1 | Reconsider if survivor analysis produces a sufficiently narrow arithmetic class. |
+> | B2 and dense smooth–rough A1 | Keep suspended pending an independently motivated new estimate. |
+> | Further simplified-model normality | Keep frozen on the direct \(\pi\) track. |
+>
+> ## 5. Suggested Cycle 4 endpoint
+>
+> I recommend the following bounded research contract.
+>
+> > Establish or refute simultaneous exponential initialized shadowing and conditional prime-power covering for the normalized backward-difference BBP anchor. Derive the corresponding exceptional-set estimate, test it against the explicit telescoping control, and formulate the exact additional initialized numerator estimate needed for collision-based complexity growth.
+>
+> The acceptance record should distinguish four outcomes.
+>
+> 1. Exponential initialized shadowing.
+> 2. Conditional prime-power covering at a compatible scale.
+> 3. Exponentially small exceptional-set proportion.
+> 4. Actual exclusion of persistent exceptional membership for the initialized BBP numerator.
+>
+> The first three appear accessible. The fourth remains the central open mathematical obligation.
+>
+> **Overall assessment.** Cycle 3 has materially improved the unconditional baseline and clarified why individual multiplier non-collapse is insufficient. The highest-value next move is to combine its operators with the earlier arithmetic covering machinery in a way that preserves initialization over a substantially longer interval. That would isolate a concrete numerator-distribution problem and provide a measurable progression toward \(V\), while preserving the unchanged target and all four countermodel gates.
+### Independent Astra changed-file acceptance review — Cycle 3
+
+#### Initial changed-file acceptance review (`01a2ab3d-51ac-7532-862c-6ff4f5506bde`)
+
+- **Reviewer identity & separation:** Fresh, uninvolved `gpt-6.3-astra` session `01a2ab3d-51ac-7532-862c-6ff4f5506bde` (`codex exec -m gpt-6.3-astra --disable code_mode_host --web-search disabled --ephemeral -s read-only`, `2m43s`, `90,881` tokens, exit `0`; OpenAI meter `35% → 35%`, credit balance `31793.4978140000` unchanged). Completely separate from the advisory Cycle 3 Strategy Review session `01a2ab2d-4598-7132-a631-c8a2e91a8359`.
+- **Reviewed baseline, scope & exact hashes:** Baseline `abab035240db82c2dbfa8d22d7ee93783feedd9b`; 9 task-owned paths (`PiDisjunctivity.lean`, `PiDisjunctivity/BBP/MultiShiftNonCollapse.lean` [10 public theorems including `tendsto_bbpMultiShiftTail`, 13-module recursive `PiDisjunctivity.*` import closure], `Test.lean`, `docs/agy-reports/m4-continuation-review.md`, `docs/m4-handoff.md`, `docs/m4-multishift-noncollapse.md`, `docs/proof-blueprint.md`, `docs/proof-plan.md`, `docs/research-log.md`); `prepare_review.py` initial staged diff `/tmp/pi-m4-cycle3-review-20261225/diff.patch` (`104,695` bytes, SHA-256 `545b61dbbf47942fb66a59684b6ae2028ab124e42674c920d4c15602fa7a6b2c`); inline packet `/tmp/pi-m4-cycle3-review-20261225/full_packet.md` (`266,756` bytes, SHA-256 `f1698f44fe7eda5a8e709d2431628ee6f853e176aa894a215ab1c82f54144674`).
+- **Full guides supplied at baseline `abab035`:**
+  - `AGENTS.md` (SHA-256 `196eaccb19baf890bd66b9c6ba9a440d7d61f58fbae9ea111b4f9066829fef77`)
+  - `docs/gemini-review.md` (SHA-256 `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`)
+  - `docs/code-reviews/lean-adversarial-review-prompt.md` (SHA-256 `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`)
+  - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (SHA-256 `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`)
+  - `docs/meta-proof-plan.md` (SHA-256 `cf67cd0688e4baee386a7c359abb5a1bd908e4d989dcfdec79d683a45ddaf37e`)
+- **Verbatim response (`/tmp/pi-m4-cycle3-review-20261225/review_response.md`, `14639` bytes, `ends_with_nl=False`, `has_cr=False`, byte-identical unquoted SHA-256 `30ed8b258febe2990dbd98ad41d7378bc99ea492ec01c4d1221c6401e28c444f`):**
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** The ten Lean theorems support the intended visitation equivalence, unconditional non-collapse bound, and two specific Wall-C separations. I found no Lean statement, indexing, or trust defect in the supplied patch.
+>
+> The mathematical documentation overstates several conclusions. In particular, the mirror countermodel has a narrower scope than claimed, and the accelerated-shadow argument needs a boundary correction before it transfers word avoidance to the rational grid. The proposed strategy remains promising. **V, Hπ, M4, and π disjunctivity remain open.**
+>
+> ## 2. Defects
+>
+> ### D1 — The irrational threshold is incorrectly described as sharp
+> **Severity:** Major mathematical-meaning defect. High confidence.
+>
+> **Locations:** `PiDisjunctivity/BBP/MultiShiftNonCollapse.lean:18–29,119–121`, `docs/m4-multishift-noncollapse.md:1,28–34`, `docs/proof-blueprint.md:108`, `docs/m4-handoff.md:68–73`, `docs/research-log.md:9563`.
+>
+> The irrational theorem establishes cofinal visits for every \(\delta<1/17\). The rational two-cycle demonstrates failure at equality for a different class of inputs. It cannot establish optimality among irrational inputs.
+>
+> Indeed, there is an elementary strict improvement for irrational inputs. Suppose an orbit eventually stays within \(3/50\) of the integers. Choose signed nearest-integer errors \(e_n\) with
+> \[
+> |e_n|\le 3/50,\qquad e_{n+1}=16e_n-j_n,\quad j_n\in\{-1,0,1\}.
+> \]
+> A nonzero \(j_n\) forces a sign change and \(|e_{n+1}|\ge1/25\). Subsequently every step must change sign, since multiplication by 16 without an integer correction would leave the permitted range. The resulting magnitudes satisfy \(a_{n+1}=1-16a_n\). Boundedness forces \(a_n=1/17\), hence rationality. If no correction ever occurs, boundedness forces zero error, again giving rationality.
+>
+> Thus even \(\delta=3/50>1/17\) works for irrational inputs.
+>
+> **Repair:** Describe the checked result as a sufficient irrational non-collapse bound. Describe \(1/17\) as the sharp uniform boundary for orbits that never become integral, with the rational two-cycle witnessing the endpoint failure. Keep the unrestricted irrational extremal problem separate. No Lean theorem statement needs weakening or replacement.
+>
+> ### D2 — The periodic starting values have the wrong stated limit
+> **Severity:** Major factual defect. High confidence.
+>
+> **Locations:** `docs/m4-multishift-noncollapse.md:46–49` and embedded checker description in §5.
+>
+> The displayed starting values satisfy
+> \[
+> x_L=\frac{16^{2L+1}-16}{17(16^{2L+1}-1)}
+> \longrightarrow\frac1{17}.
+> \]
+> The checker instead compares the **maximum distance to an integer over the periodic orbit** with \(271/4352\).
+>
+> In fact, the maximizing rotation starts with the final \(F0\) followed by the original periodic expansion. Its distance is
+> \[
+> \frac1{16}-\frac{x_L}{256}
+> \longrightarrow\frac{271}{4352}.
+> \]
+>
+> **Repair:** Introduce \(m_L=\max_{0\le n<2L+1}\|16^nx_L\|\) and attribute the accumulation value to \(m_L\). Correct the embedded checker description and any associated source hash if its source changes. The finite arithmetic test itself compares the appropriate quantity.
+>
+> ### D3 — The mirror countermodel does not establish unrestricted coprime top-octave pairing
+> **Severity:** Major countermodel-scope defect. High confidence.
+>
+> **Locations:** `docs/m4-multishift-noncollapse.md:5,50–55`, `docs/proof-plan.md:586`, `docs/m4-handoff.md:49–55`, `docs/research-log.md:9560–9568`.
+>
+> The checker deliberately tests denominator separation only at desert indices. The proposed pair fails the stronger all-index property.
+>
+> Take \(n=40\), the first active index for \(k=2\). Then
+> \[
+> 16^3+1=4097=17\cdot241,\qquad 241\in(163,327].
+> \]
+> The dipole contribution makes \(241\mid\operatorname{den}(S_{40}^{(D)})\). For \(4C\), the unique pole divisible by 241 occurs at \(8\cdot30+1=241\). In the local residue calculation,
+> \[
+> 241S_{40}^{(D)}\equiv17^{-1}\equiv156,\qquad
+> 241S_{40}^{(4C)}\equiv4\cdot16^{10}\equiv177\pmod{241}.
+> \]
+> Their difference is nonzero modulo 241. Consequently, **both** mirror denominators contain 241.
+>
+> Even on desert indices, the dipole side has no top-octave primes. This does not reproduce the actual BBP pair’s complementary residue-class allocation.
+>
+> **Repair:** State the precise refuted implication using cofinal desert indices, or another explicitly justified index set. Preserve all-index coprimality and the actual residue-class partition as untested stronger hypotheses. Add the \(n=40,p=241\) negative control to the caller’s checker. Reassess the associated suspension wording against that narrower result.
+>
+> ### D4 — Exponential shadowing alone does not transfer exact digit avoidance
+> **Severity:** Major gap in the advertised paper reduction. High confidence.
+>
+> **Locations:** `docs/m4-multishift-noncollapse.md:64–69`, `docs/proof-plan.md:585`, `docs/m4-handoff.md:73–76`, `docs/research-log.md:9567–9570`.
+>
+> The grid count in the advisory response bounds rational starting points whose own first \(L\) digits avoid a word. A nearby real orbit can have different digits across a cylinder boundary.
+>
+> The supplied telescoping control illustrates the issue directly. For even \(k\),
+> \[
+> R^*_{N,k}=16^{N+1}-
+> (16/15)^k\int_0^1 x^{8(N-k)+8}(1-x^8)^k\,dx.
+> \]
+> The rational shadow lies strictly below an integer. For sufficiently large such anchors its first hexadecimal digit is \(F\), whereas the exact integer orbit has digit \(0\). The specified anchors include even \(k\), for example \(r=3\).
+>
+> **Repair:** Enlarge the avoiding cylinders by the real approximation error on the circle. With \(b_N=(4/15)^{k+1}\), a sufficient bound for the proportion of rational grid starts compatible with actual avoidance is
+> \[
+> \left(1+2\cdot16^L b_N+\frac{16^L}{G_N}\right)
+> (1-16^{-w})^{\lfloor L/w\rfloor}.
+> \]
+> This follows by covering each avoiding length-\(L\) cylinder by its \(b_N\)-neighborhood and using the translated-grid count. Both added losses decay exponentially at the proposed scales. State this distinction in the Cycle 4 contract and verify the control’s boundary behavior. The repair is a paper argument, untested in Lean.
+>
+> ### D5 — The blueprint overstates the interval range of the checked separations
+> **Severity:** Moderate status defect. High confidence.
+>
+> **Location:** `docs/proof-blueprint.md:108`, with related shorthand in `docs/research-log.md:9561–9565`.
+>
+> The status column claims separation on \((\delta,1-\delta)\) for \(\delta<1/17\). The two avoidance declarations establish avoidance of the particular interval \((1/18,17/18)\), under their respective index bounds.
+>
+> For negative \(\delta\), every fractional part belongs to \((\delta,1-\delta)\), so the stated general separation is impossible. The broader BBP visitation theorem remains correct.
+>
+> **Repair:** State the two separations at \(\delta=1/18\), retaining \(n\ge1\) and \(n\ge15\). If desired, interval inclusion also gives separation for \(1/18\le\delta<1/17\). Keep the full range exclusively on the positive visitation result.
+>
+> ### D6 — The revised Priority 1 table row contains unescaped Markdown separators
+> **Severity:** Moderate documentation defect. High confidence.
+>
+> **Location:** `docs/proof-plan.md:585`.
+>
+> The inline absolute-value expression contains literal `|` characters inside a Markdown table cell. GitHub-flavored Markdown requires these to be escaped even inside code spans. The new row can split into unintended columns and obscure its decision and trigger.
+>
+> **Repair:** Use `abs(...)` or escaped pipes. Have the caller inspect the rendered three-column row. The supplied documentation-check receipt does not establish rendering correctness.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — Make the Thue–Morse evidence self-contained
+>
+> **Location:** `docs/m4-multishift-noncollapse.md:46–49,329`.
+>
+> The 60-digit enclosure establishes the numerical hierarchy. The 40 sampled suffixes do not establish the all-shifts survivor inequality or irrationality. The advisory response supplies the beginnings of a suitable argument.
+>
+> Add a short paper proof using the normalized suffixes. Even-start suffixes reduce under the order-preserving Thue–Morse substitution. Odd-start normalized suffixes begin with \(00\) or \(010\), hence lie below the reference prefix \(011\). Include the usual aperiodicity argument from \(t_{2n}=t_n\), \(t_{2n+1}=1-t_n\).
+>
+> This would substantiate the counterexample independently of finite sampling while leaving the proposed matching infimum theorem open.
+>
+> ### I2 — Distinguish the denominator modulus from the conditional grid cardinality
+>
+> **Locations:** `docs/m4-multishift-noncollapse.md:67–69`, `docs/m4-handoff.md:73–76`, `docs/research-log.md:9570`.
+>
+> Write \(Q=5^aD\), \(a=2r+k\), and explicitly establish that \(D\) is odd and coprime to 5. The conditional grid size is
+> \[
+> G=5^{\max(0,a-1-v_5(\operatorname{ord}_D(16)))}.
+> \]
+> The modulus \(5^a\) and grid cardinality differ. Likewise, \(v_5(\operatorname{den}R)=43\) means \(v_5(R)=-43\).
+>
+> This gives Cycle 4 an exact testable interface and removes ambiguity from the handoff’s shorthand.
+>
+> ### I3 — Use a discriminating collision pilot
+>
+> **Locations:** `docs/proof-plan.md:586`, `docs/m4-multishift-noncollapse.md:64–69`, advisory Rank 2.
+>
+> The existing \(N=78\) pilot gives \(L=15\) and \(H=1\). Every pair qualifies as a near collision, so this anchor cannot discriminate between candidate numerator-distribution mechanisms.
+>
+> For the later collision investigation, use \(r=3\), giving \(N=1953\), \(L=390\), \(H=256\). Record exact lag counts against the telescoping control. Require a justified shadow estimate before interpreting accelerated windows for other countermodels.
+>
+> This is a later-scope recommendation. Its cost is modest relative to developing a formal collision theory, and its effect on the open arithmetic estimate is uncertain.
+>
+> ### I4 — Extend the boundary audit to nonempty zero and negative multipliers
+>
+> **Location:** `Test.lean:4745–4780`.
+>
+> The current concrete cases exercise the empty multiplier and two positive multipliers. Add \(u=(-16,1)\), which is nonempty with \(M_u=0\), and a negative multiplier such as \(u=(-1)\). Explicitly instantiate the visitation equivalence or non-collapse theorem in the latter case.
+>
+> This tests the actual nonzero-polynomial condition and signed scaling. The existing proofs already appear to support these cases.
+>
+> ### I5 — Reconcile the public names and pre-acceptance status
+>
+> **Locations:** `PiDisjunctivity/BBP/MultiShiftNonCollapse.lean:79`, `docs/proof-blueprint.md:108`, review request’s intended contracts and exclusions.
+>
+> The declaration is `tendsto_bbpMultiShiftTail`, whereas the request uses `bbpMultiShiftTail_tendsto_zero`. The supplied blueprint row says **Kernel checked** and links to an advisory record. The request describes an explicit pending-review marker that is absent from this diff.
+>
+> Use the actual declaration name in the review record and make the pending acceptance state explicit until the findings are resolved. Neither discrepancy indicates a failed Lean proof.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q1 — What exact mirror-pair hypothesis was the investigation intended to retire?
+>
+> **Locations:** `docs/research-log.md:9561`, `docs/proof-plan.md:586`, `docs/m4-multishift-noncollapse.md:54`.
+>
+> The distinction matters for D3. Was the test intended to require coprimality at every sufficiently large index, at cofinally many indices, or on a specified anchor family with the actual BBP residue-class allocation?
+>
+> **Smallest check:** State the quantified candidate explicitly and compare it with the desert-index theorem and the \(n=40\) calculation. The broad retirement decision remains unsupported until this is resolved.
+>
+> ### Q2 — Exact review-packet identity remains caller-supplied
+>
+> **Locations:** Review scope header, `docs/agy-reports/m4-continuation-review.md:11153–11158`.
+>
+> The read-only shell host was unavailable. I therefore used the authorized inline packet. I could not independently compare the live index with the supplied diff or recompute the advisory-response and checker hashes.
+>
+> **Smallest check:** Retain the caller’s scoped-diff and byte-preservation receipts against the reviewed revision, and regenerate the scoped hash for the follow-up patch. This is an evidence limitation, independent of the mathematical findings.
+>
+> ## 5. Coverage and limitations
+>
+> I reviewed the nine-file inline diff against baseline `abab035240db82c2dbfa8d22d7ee93783feedd9b`, supplied SHA-256 `545b61dbbf47942fb66a59684b6ae2028ab124e42674c920d4c15602fa7a6b2c`. I applied the full supplied `AGENTS.md`, `docs/gemini-review.md`, both adversarial guides, and `docs/meta-proof-plan.md` at the stated revisions.
+>
+> | Obligation | Independent assessment |
+> |---|---|
+> | Multi-shift split and decay | Correct inclusive indexing, integer weights, and fixed finite-vector quantification. |
+> | Visitation equivalence | Correct signed-error transfer and nonzero rational-affine invariance. The recurrence uses \(n+1\) throughout. |
+> | Irrational non-collapse | Correct sufficient bound, including nonpositive \(\delta\). Sharpness terminology requires D1. |
+> | Gate 1 and Gate 2 | Correct specific differences, index bounds, and integer term \(390\cdot16^{n+1}\). |
+> | Lean audits | All ten public declarations have explicit full-type applications and guarded standard-axiom audits in the patch. |
+> | Accelerated shadow | The moment identity, difference normalization, terminal-pole argument and telescoping-control valuation are mathematically credible. D4 affects the avoidance transfer. |
+> | Collision criterion | The proposed near-linear collision bound would yield the requisite complexity exponent. The initialized numerator estimate remains open. |
+> | Strategy reconciliation | The recorded priorities accurately reflect the advisory ranking and its departure from Carbon’s provisional ranking, subject to D3 and D4. The advisory session is correctly distinguished from acceptance review. |
+>
+> I independently inspected the supplied source, definitions, proof dependencies, arithmetic-checker logic, strategy assessments, and mathematical arguments. I did not execute Lean, the checker, documentation tests, or other probes. The build, 323 guarded audits, documentation checks, 39 tests, diff checks and exact arithmetic execution remain **caller receipts**.
+>
+> **Acceptance disposition:** Six defects, five nonblocking improvements, and two evidence questions. A focused follow-up is required for the substantive mathematical corrections. The Lean results themselves are worth retaining.
+
+**Caller dispositions on initial acceptance review (`01a2ab3d-51ac-7532-862c-6ff4f5506bde`):**
+
+- **D1 (Irrational non-collapse bound vs. never-eventually-integral threshold sharpness) — Implemented:** Updated module/declaration docstrings in [MultiShiftNonCollapse.lean](../../PiDisjunctivity/BBP/MultiShiftNonCollapse.lean) and all prose in [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-blueprint.md](../proof-blueprint.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) to describe $\delta < 1/17$ (`irrational_cofinal_fract_mem_Ioo`) as a *sufficient* irrational non-collapse bound and $1/17$ as the sharp uniform boundary across never-eventually-integral real orbits ($\beta \notin \mathbb{Z}[1/2]$, witnessed by the rational two-cycle `rat_one_div_seventeen_fract_not_mem_Ioo`), explicitly noting $\delta = 3/50 > 1/17$ and keeping the unrestricted irrational extremal problem ($\tau_{\mathrm{TM}}$) separate.
+- **D2 (Periodic `(0F)^L 0` starting value limit vs. maximum orbit distance $m_L$) — Implemented:** Updated [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) (§3.1 and embedded `checker_v3.py`, SHA-256 `30b14a4a415656da46489825d3b6ca94b5edb1a63a61b30517f6cc874df452b3`) to distinguish $x_L \to 1/17$ from $m_L = \max_{0 \le n < 2L+1} \operatorname{dist}(16^n x_L, \mathbb{Z}) = \frac{1}{16} - \frac{x_L}{256} \to \frac{271}{4352}$, asserting both identities in `checker_v3.py`.
+- **D3 (Mirror countermodel scope: desert-index coprimality vs. active $n = 40, p = 241$ shared prime) — Implemented:** Narrowed the retired implication across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) to *cofinal desert-index top-octave denominator coprimality without global $c_n \in \mathbb{Q}(n)$ or complementary top-octave residue-class allocation*, explicitly retaining all-index top-octave coprimality and actual BBP's $\{1, 5\}$ vs. $\{3, 7\} \pmod 8$ top-octave residue-class partition (corrected per Recheck 1 `D7` below) as stronger untested hypotheses, and added the exact non-desert $n = 40, p = 241 \in (163, 327]$ check ($\gcd(\operatorname{den}(S_{40}^{(D)}), \operatorname{den}(S_{40}^{(D - 4C)})) = 20485 = 5 \cdot 17 \cdot 241$) to `checker_v3.py`.
+- **D4 (Boundary-thickened cylinder transfer for exponential shadows & even-$k$ `A_*` control) — Implemented:** Added the $b_N$-thickened ($b_N = (4/15)^{k+1}$) cylinder-neighborhood bound $(1 + 2 \cdot 16^L b_N + 16^L / G_N)(1 - 16^{-w})^{\lfloor L/w \rfloor}$ (noting exponential decay of both $16^L b_N = O((262144/759375)^{N/10})$ and $16^L / G_N = O((256/3125)^{N/10} N^{O(1)})$ at $L = \lfloor N/5 \rfloor, k = \lfloor N/2 \rfloor$) across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md), and verified even-$k$ leading-digit `F` vs. `0` cylinder-boundary crossing on $R_{N,k}^*$ for $(N, k) \in \{(4, 2), (8, 4), (12, 6)\}$ in `checker_v3.py`.
+- **D5 (Separation interval range in Blueprint and research log) — Implemented:** Updated [proof-blueprint.md](../proof-blueprint.md) and [research-log.md](../research-log.md) so `nullBBPFour_shift1_not_mem_Ioo` ($n \ge 1$) and `wallCF_shift3_not_mem_Ioo` ($n \ge 15$) are stated specifically on $(1/18, 17/18)$ (and hence $(\delta, 1 - \delta)$ for $1/18 \le \delta < 1/17$), keeping universal $\delta < 1/17$ exclusively on the positive BBP/irrational visitation theorems.
+- **D6 (Unescaped Markdown pipe separators in Priority 1 table cell) — Implemented:** Replaced literal `|...|` inside the Priority 1 Markdown table cell in [proof-plan.md](../proof-plan.md) with `abs(16^(N+t) π - 16^t R_{N,k})` and verified zero unescaped ASCII `|` separators inside every cell of the priority table.
+- **I1 (Self-contained Thue–Morse irrationality and all-shifts upper-bound proof) — Implemented:** Added a complete elementary proof in [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#3-4-gate-boundary-analysis-thuemorse-irrational-threshold-and-decaying-dipole-mirror-pair) proving aperiodicity/irrationality of $\tau_{\mathrm{TM}}$ and $\operatorname{dist}(16^n \tau_{\mathrm{TM}}, \mathbb{Z}) = \sigma(n) \le \tau_{\mathrm{TM}}$ for all $n \in \mathbb{N}$ via strong induction $w^{(n)} \le_{\mathrm{lex}} w^{(0)}$ under $\Phi(0) = 01, \Phi(1) = 10$ (even $n$) and $(w^{(2k+1)}(0), w^{(2k+1)}(1), w^{(2k+1)}(2)) \in \{001, 010\} <_{\mathrm{lex}} 011$ (odd $n$).
+- **I2 (Denominator modulus $5^a$ vs. odd coprime cofactor $D_N$ and conditional grid cardinality $G_N$) — Implemented:** Proved $Q_N = \operatorname{den}(R_{N,k}) = 5^a D_N$ ($a = 2r + k = v_5(Q_N) = -v_5(R_{N,k})$, $\gcd(D_N, 10) = 1$ for $k \ge 1$) and stated the exact conditional grid cardinality $G_N = 5^{\max(0, a - 1 - v_5(\operatorname{ord}_{D_N}(16)))}$ across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md), verifying $Q_{78} = 5^{43} D_{78}$, $\gcd(D_{78}, 10) = 1$, $v_5(\operatorname{ord}_{D_{78}}(16)) = 2$, and $G_{78} = 5^{40} > 16^{15}$ in `checker_v3.py`.
+- **I3 (Discriminating $r \ge 3$ anchor for downstream Rank-2 collision pilot $E_N(H)$) — Implemented (and scheduled for downstream Priority 2):** Explicitly recorded in [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) and [proof-plan.md](../proof-plan.md) that $r = 2$ ($N = 78, L = 15$) has $H = 16^{\lfloor \log_{16} 15 \rfloor} = 1$, so $r \ge 3$ ($N = 1953, k = 976, L = 390, H = 256$) is the first discriminating anchor for lag-decomposed collision counts $E_N(H)$.
+- **I4 (Extend `Test.lean` boundary audit to nonempty zero and negative multipliers) — Implemented:** Added `u = ![-16, 1]` ($d = 2, M_u = 0$) and `u = ![-1]` ($d = 1, M_u = -1$) to `MultiShiftNonCollapseAudit` in [Test.lean](../../Test.lean), explicitly instantiating both `bbpMultiShift_hitsOpenIntervals_late_iff` and `bbpMultiShiftPrefix_cofinal_mem_Ioo` at $u = ![-1]$.
+- **I5 (Reconcile `tendsto_bbpMultiShiftTail` declaration name and pre-acceptance Blueprint status) — Implemented:** Recorded the exact Lean declaration name `tendsto_bbpMultiShiftTail` in this review record and follow-up packet, and marked the Blueprint row in [proof-blueprint.md](../proof-blueprint.md) explicitly `*Kernel checked; pending independent review*` pending completion of the focused follow-up recheck.
+- **Q1 (Exact mirror-pair hypothesis retired vs. stronger untested hypotheses) — Resolved:** Explicitly quantified the retired hypothesis (cofinal desert-index top-octave denominator coprimality without global $c_n \in \mathbb{Q}(n)$ or complementary top-octave residue-class allocation) and contrasted it with the $n = 40, p = 241$ shared-prime calculation and untested all-index / residue-partitioned hypotheses (see **D3** above).
+- **Q2 (Caller-supplied packet & scoped-diff receipts) — Resolved (with inherent inline-mode limitation retained):** Retained the initial `prepare_review.py` scoped-diff receipt (`545b61dbbf47942fb66a59684b6ae2028ab124e42674c920d4c15602fa7a6b2c`), byte-identical `strategy_response.md` (`f4abb7f4d20770ba6f146cb8cc481d12604da8e0ad5935ace48f6ad5ed2f645a`) and `checker_v3.py` (`30b14a4a415656da46489825d3b6ca94b5edb1a63a61b30517f6cc874df452b3`) hashes, and regenerated the exact `prepare_review.py` scoped diff hash for the focused follow-up recheck below.
+#### Focused follow-up recheck 1 (`01a2ab4c-9dab-7b92-8520-1376eff3f3b7`)
+
+- **Reviewer identity & scope:** Fresh read-only `gpt-6.3-astra` session `01a2ab4c-9dab-7b92-8520-1376eff3f3b7` (`2m20s`, `97,411` tokens, exit `0`; OpenAI meter `35% → 35%`, credit balance `31793.4978140000` unchanged). Inspected the 9-file updated staged diff `/tmp/pi-m4-cycle3-recheck-20261225/diff.patch` (`143,989` bytes, SHA-256 `e1e9cd280a7d1878588eca54ce70436e9433369d01c5169f2f31293d7feda4c4`, inline packet `/tmp/pi-m4-cycle3-recheck-20261225/recheck_packet.md`, `283,856` bytes, SHA-256 `9df2211d96c69f4f77bc385bbb39b1aaa1141770a222eca3b48f61cf36b26eeb`) against baseline `abab035240db82c2dbfa8d22d7ee93783feedd9b` with all 5 full guides at unchanged hashes.
+- **Verbatim response (`/tmp/pi-m4-cycle3-recheck-20261225/recheck_response.md`, `12259` bytes, `ends_with_nl=False`, `has_cr=False`, byte-identical unquoted SHA-256 `f21db3a645067dfdfa56f9f8be15aa19808ebc7a439c8ec94087331e7a32853b`):**
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** The ten Lean theorems and their expanded audits withstand the focused recheck. The Thue–Morse proof, exact conditional grid cardinality, and boundary-thickened cylinder argument are mathematically sound.
+>
+> Five original defects are resolved. D3 has a remaining endpoint error, and I found three additional documentation or mathematical-meaning defects. None invalidates the Lean results or requires abandoning the proposed Cycle 4 strategy.
+>
+> **V, Hπ, M4, and π disjunctivity remain open.**
+>
+> ## 2. Defects
+>
+> ### Remaining D3 — The desert-index statement incorrectly includes zero
+>
+> **Severity:** Moderate mathematical defect. High confidence.
+>
+> **Location:** `docs/m4-multishift-noncollapse.md`, §3.2, especially the third bullet.
+>
+> The revised statement quantifies over every desert index outside the active intervals. This includes \(n=0\), where
+>
+> \[
+> S_0^{(D)}=\frac15,\qquad
+> S_0^{(4C)}=\frac4{105},\qquad
+> S_0^{(D_{\rm mir})}=\frac{17}{105}.
+> \]
+>
+> The prime \(5\in(3,7]\) divides both reduced denominators. Moreover, \(17/105<1/6\).
+>
+> The checker correctly starts at \(n=1\). The paper statement needs the same restriction.
+>
+> **Repair:** Explicitly restrict the desert-index denominator statement and the common \((1/6,4/15)\) containment to \(n\ge1\). Permanent avoidance of \([1/3,1)\) remains true, including zero.
+>
+> The intended cofinal counterexample survives this correction. The \(n=40\) negative control also checks out.
+>
+> ### New D7 — Incorrect complementary BBP residue classes
+>
+> **Severity:** Major mathematical-meaning defect. High confidence.
+>
+> **Locations:** `docs/m4-multishift-noncollapse.md`, §3.2, and the D3 caller disposition in `docs/agy-reports/m4-continuation-review.md`.
+>
+> The updated text describes the actual BBP allocation as \(1\bmod8\) versus \(5,7\bmod8\). The supplied coefficient definitions give a different partition.
+>
+> For an odd prime \(4n+3<p\le8n+7\), no multiple \(2p\) can occur among the relevant denominators. Consequently, the odd denominator classes give the following allocation.
+>
+> | Prefix | Top-octave prime classes modulo 8 |
+> |---|---|
+> | \(A\) | \(1,5\) |
+> | \(A-4C\) | \(3,7\) |
+>
+> For example, at \(n=1\), \(p=13\) occurs in the original BBP coefficient through \(-1/13\), and \(p=11\) occurs in the mirror through \(2/11\).
+>
+> **Repair:** Correct the partition to \(\{1,5\}\) versus \(\{3,7\}\) wherever the current mathematical assessment specifies it. Preserve historical verbatim reviewer responses.
+>
+> This matters because the corrected partition is precisely the stronger arithmetic structure that the decaying-dipole countermodel does not reproduce.
+>
+> ### New D8 — The asserted prime-power bound on \(D_N\) is false
+>
+> **Severity:** Major defect in the paper derivation. High confidence. The intended grid-growth conclusion remains valid.
+>
+> **Location:** `docs/m4-multishift-noncollapse.md`, §4.2, final paragraph.
+>
+> The text claims that non-\(5\) prime-power divisors of \(D_N\) are bounded by \(8N+7\). The normalization \(15^{-k}\) introduces additional powers of \(3\), so this assertion does not follow from the BBP denominator bound.
+>
+> There is an explicit counterexample at the supplied anchor \(N=78,\ k=39\).
+>
+> Write
+>
+> \[
+> F_t=[x^t]\frac{(1-x)^{39}}{1-16x},
+> \qquad
+> \nabla^{39}S_{78}=\sum_{m=0}^{78}F_{78-m}A(m).
+> \]
+>
+> Modulo \(3\), the generating function reduces to \((1-x)^{38}\). Modulo \(9\), it reduces to
+> \[
+> (1-x)^{38}+15x(1-x)^{37}.
+> \]
+>
+> These give
+>
+> \[
+> F_{18}\equiv6\pmod9,\quad
+> F_{38}\equiv1\pmod3,\quad
+> F_{28}\equiv2\pmod3,\quad
+> F_{68}\equiv0\pmod3.
+> \]
+>
+> The only relevant coefficient denominators divisible by \(81\) are \(81,324,405,486\). Therefore
+>
+> \[
+> 81\nabla^{39}S_{78}
+> \equiv
+> -\frac{F_{38}}2-\frac{F_{28}}5-\frac{F_{18}}6
+> \equiv2\pmod3.
+> \]
+>
+> Thus \(v_3(\nabla^{39}S_{78})=-4\), giving \(v_3(D_{78})=43\). In particular, \(3^{43}>631=8N+7\).
+>
+> **Repair:** Bound the underlying primes instead. Every prime \(p\mid D_N\) satisfies \(p\le8N+7\), including the normalization prime \(3\). For every \(p^e\parallel D_N\),
+>
+> \[
+> \operatorname{ord}_{p^e}(16)\mid p^{e-1}(p-1),
+> \]
+>
+> and \(p\ne5\). Hence
+>
+> \[
+> v_5(\operatorname{ord}_{D_N}(16))
+> \le \max_{p\mid D_N}v_5(p-1)
+> \le\log_5(8N+7).
+> \]
+>
+> This establishes the intended growth estimate without requiring a bound on the prime powers.
+>
+> The repair is a paper argument. I did not execute it. The smallest caller check for the explicit counterexample is to evaluate the exponent of \(3\) in the existing checker’s `D_78`.
+>
+> ### New D9 — The closing kernel-status statement is too broad
+>
+> **Severity:** Moderate status defect. High confidence.
+>
+> **Location:** `docs/m4-multishift-noncollapse.md`, final paragraph of §5.
+>
+> The statement that all universal theorems in §§1–2 are kernel-checked includes mathematical extensions absent from the ten audited declarations.
+>
+> In particular, §2 discusses both the uniform positive result for never-eventually-integral real orbits and the improved irrational bound \(\delta=3/50\). The supplied Lean module establishes the sufficient irrational bound below \(1/17\) and the rational endpoint counterexample. It contains neither of those additional universal statements.
+>
+> Both extensions have credible elementary arguments. Their evidence level needs to remain explicit.
+>
+> **Repair:** Attribute kernel checking specifically to the ten named Lean declarations. Identify the general non-dyadic extension and the \(3/50\) observation as paper-level consequences.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Remaining I3 — Preserve the shadow prerequisite in the collision pilot
+>
+> **Location:** `docs/proof-plan.md:586`, Priority 2.
+>
+> The discriminating anchor and scale are correctly recorded. The later pilot should also retain the original review’s qualification that comparisons with further accelerated countermodels require justified shadow estimates for those models.
+>
+> This matters especially for the piecewise dipole pair, whose ordinary decaying tails do not automatically provide a growing-order backward-difference estimate.
+>
+> **Recommendation:** Add that qualification to the active Priority 2 contract. Exact lag-count execution can remain scheduled for the later investigation.
+>
+> ### New I6 — State the asymptotic quantifiers on the exceptional-set bound
+>
+> **Locations:** `docs/proof-plan.md:585` and `docs/m4-multishift-noncollapse.md`, §4.3.
+>
+> The corrected proportion bound is valid. Its exponential-decay conclusion requires a fixed positive word length \(w\) and sufficiently large anchors. When \(L<w\), the displayed product can exceed one.
+>
+> **Recommendation:** State explicitly that for every fixed \(w\ge1\), some \(c_w>0\) gives the claimed exponential bound for all sufficiently large \(r\). The empty word is trivial and requires no counting estimate.
+>
+> This is a small clarification of the intended asymptotic contract.
+>
+> ## 4. Open questions or missing evidence
+>
+> **No remaining acceptance-blocking questions beyond the confirmed defects.**
+>
+> - **Q1 resolved.** The investigation now identifies the intended cofinal desert-index hypothesis and retains the stronger alternatives. D3 and D7 concern factual details of that corrected scope.
+> - **Q2 resolved with the stated evidence limitation.** The packet supplies the initial and updated diff identities and the relevant preservation receipts. Independent byte-level verification remains outside this inline review.
+>
+> ## 5. Coverage and limitations
+>
+> ### Prior-item disposition
+>
+> | ID | Status | Independent assessment |
+> |---|---|---|
+> | D1 | Resolved | Sufficient irrational bound distinguished from sharpness across non-dyadic real orbits. |
+> | D2 | Resolved | Correct limits for \(x_L\) and \(m_L\), including the maximizing rotation. |
+> | D3 | Partially resolved | Correct narrowing and active-index counterexample. Desert statement still includes zero. |
+> | D4 | Resolved | Thickened-cylinder bound and exponential losses are correct. |
+> | D5 | Resolved | Both checked separations have the correct interval and index restrictions. |
+> | D6 | Resolved | Priority table uses `abs(...)` and preserves three-column structure. |
+> | I1 | Implemented | Irrationality and all-shifts Thue–Morse proof are sound. |
+> | I2 | Implemented, with new D8 | Odd cofactor and exact grid cardinality are correct. The growth justification needs repair. |
+> | I3 | Partially implemented | Correct discriminating anchor recorded. Preserve the additional shadow prerequisite. |
+> | I4 | Implemented | Nonempty zero and negative multipliers explicitly exercised. |
+> | I5 | Implemented | Correct declaration name and pending-review blueprint status. |
+> | Q1 | Resolved | Intended retirement is now identifiable. |
+> | Q2 | Resolved with limitation | Supplied receipts retained as caller evidence. |
+>
+> ### Independent mathematical recheck
+>
+> **Lean contracts.** I inspected the three definitions, ten public theorem statements and proofs, root export, full-type applications, concrete boundary examples, and ten new guarded axiom audits. The fixed-vector quantification, signed scaling, inclusive prefix indexing, recurrence index \(n+1\), and two Wall-C differences agree with the stated contracts. No additional Lean or trust defect was found.
+>
+> **Thue–Morse proof.** The minimal eventual period argument works for both parities. The normalized even suffix is exactly the order-preserving substitution of the smaller-index normalized suffix. An odd suffix begins with \(001\) or \(010\), strictly below \(011\). Complementation correctly converts the leading hexadecimal \(F\) case to distance from the nearest integer. This establishes the claimed upper bound for every shift. The matching irrational infimum remains open.
+>
+> **Denominator and conditional grid.** The \(2\)-adic denominator argument works because each BBP coefficient has denominator valuation at most one at \(2\), and \(16^k\) clears that factor for \(k\ge1\). The unique terminal \(5^{2r}\) pole gives the stated valuation. Writing \(m=\operatorname{ord}_{D_N}(16)\), the conditional subgroup has cardinality
+>
+> \[
+> \frac{\operatorname{lcm}(5^{a-1},m)}m
+> =5^{\max(0,a-1-v_5(m))}.
+> \]
+>
+> The principal-unit subgroup modulo \(5^a\), combined with the fixed CRT component, yields the required translated uniform grid. D8 affects the subsequent growth justification.
+>
+> **Boundary thickening.** There are at most
+> \[
+> 16^L(1-16^{-w})^{\lfloor L/w\rfloor}
+> \]
+> avoiding cylinders. Each enlarged circular interval has length at most \(16^{-L}+2b_N\) and contains at most \(G_N(16^{-L}+2b_N)+1\) grid points. Summing and dividing by \(G_N\) gives exactly the proposed bound. Both additional losses decay exponentially at the stated scales after D8’s correction. The even-\(k\) telescoping control correctly demonstrates why this enlargement is needed.
+>
+> **Strategy.** The scheduled portfolio reconciliation and separation of advisory and acceptance roles appear sound. The accelerated-shadow direction remains a justified investigation. The initialized numerator’s persistent exceptional-set exclusion and the proposed collision estimates remain unsupported mathematical obligations. The \(r=3\) pilot has the correct parameters \(N=1953,\ k=976,\ L=390,\ H=256\).
+>
+> ### Evidence scope
+>
+> I reviewed the supplied nine-file diff against baseline `abab035240db82c2dbfa8d22d7ee93783feedd9b`, identified by caller-supplied SHA-256 `e1e9cd280a7d1878588eca54ce70436e9433369d01c5169f2f31293d7feda4c4`.
+>
+> I applied all five guides supplied in full at their stated baseline revisions, including both adversarial review guides and the strategy-review provisions of `docs/meta-proof-plan.md`.
+>
+> I independently inspected the inline source, checker logic, mathematical derivations, prior findings, dispositions, and strategy records. I performed no shell operations, builds, probes, file changes, delegation, or network access. The successful Lean builds, 323 guarded audits, documentation validation, 39 tests, diff checks, checker execution, and hashes remain **caller-provided evidence**.
+>
+> **Acceptance disposition:** Five original defects resolved, one partially resolved, three new defects, one remaining improvement, one new improvement, and no outstanding evidence questions that independently block acceptance. A focused recheck of the mathematical and status corrections is required before acceptance.
+
+**Caller dispositions on focused follow-up recheck 1 (`01a2ab4c-9dab-7b92-8520-1376eff3f3b7`):**
+
+- **Remaining D3 ($n = 0$ endpoint excluded from desert-index denominator separation and $(1/6, 4/15)$ containment) — Implemented:** Explicitly separated $n = 0$ ($S_0^{(D)} = 1/5$, $S_0^{(D_{\mathrm{mir}} )} = 17/105 < 1/6 < 1/3$, sharing prime $5$ while avoiding $[1/3, 1)$) and restricted both common $(1/6, 4/15)$ containment and desert-index denominator separation ($\operatorname{den}(S_n^{(D)}) = 5$) to positive indices $n \ge 1$ across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#3-4-gate-boundary-analysis-thuemorse-irrational-threshold-and-decaying-dipole-mirror-pair), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and `checker_v4.py` (SHA-256 `2970399045ecdc86dd242d0a774e8cabfe3ed81179b017d1f96579738c497209`).
+- **New D7 (Actual BBP top-octave prime partition is $\{1, 5\}$ vs. $\{3, 7\} \pmod 8$) — Implemented:** Corrected the actual BBP top-octave $(4n + 3, 8n + 7]$ prime residue partition to $p \equiv 1, 5 \pmod 8$ dividing $\operatorname{den}(S_n^{(A)})$ versus $p \equiv 3, 7 \pmod 8$ dividing $\operatorname{den}(S_n^{(A - 4C)})$ across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and the `D3` caller disposition note above (preserving all verbatim reviewer quotes unchanged), and added an explicit exact rational check verifying this $\{1, 5\}$ vs. $\{3, 7\} \pmod 8$ partition across $1 \le n \le 30$ in `checker_v4.py`.
+- **New D8 (Bound underlying primes $p \mid D_N$ rather than prime powers $p^e \parallel D_N$) — Implemented:** Replaced the false prime-power bound in [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#4-cycle-3-strategy-review-synthesis-accelerated-5-adic-initialized-shadows-paper-pilot-for-cycle-4) §4.2 with the exact prime bound ($p \le 8N + 7 = 5^{2r} + 6$, $p \notin \{2, 5\}$; explicitly recording and asserting the $r = 2$ counterexample $v_3(D_{78}) = 43$, $3^{43} > 631$ in `checker_v4.py`): because $\operatorname{ord}_{p^e}(16) \mid p^{e-1}(p - 1)$ with $p \neq 5$, $v_5(\operatorname{ord}_{p^e}(16)) \le v_5(p - 1)$ is independent of $e$, and since no odd prime $p \le 5^{2r} + 6$ satisfies $5^{2r} \mid (p - 1)$ ($p - 1$ even would force $p \ge 2 \cdot 5^{2r} + 1 > 5^{2r} + 6$ for $r \ge 1$), $v_5(\operatorname{ord}_{D_N}(16)) \le 2r - 1 \le \log_5(8N + 7)$ and therefore $G_N \ge 5^k$ unconditionally for every $r \ge 1$.
+- **New D9 (Closing kernel-status attribution in `m4-multishift-noncollapse.md` §5) — Implemented:** Updated the closing scope paragraph of [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#5-reproducible-exact-arithmetic-checker-and-receipt) so Lean kernel certification is attributed specifically to the ten named public declarations in `PiDisjunctivity/BBP/MultiShiftNonCollapse.lean`, while explicitly identifying the general non-dyadic real-orbit $1/17$ observation and the $\delta = 3/50$ irrational bound in §2.1 as paper-level consequences.
+- **Remaining I3 (Preserve justified-shadow prerequisite before comparing accelerated windows on other countermodels) — Implemented:** Added the explicit qualification in [proof-plan.md](../proof-plan.md#current-m4-priorities) (Priority 2), [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) §4.3, and [research-log.md](../research-log.md) that comparing accelerated-window lag-collision counts $E_N(H)$ against piecewise dipole or other countermodels requires first establishing a justified growing-order shadow estimate for each such model.
+- **New I6 (Explicit asymptotic quantifiers $w \ge 1$ and sufficiently large $r$ on the $e^{-c_w N}$ bound) — Implemented:** Explicitly stated in [proof-plan.md](../proof-plan.md#current-m4-priorities) (Priority 1), [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) §4.3, [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) that for every fixed positive word length $w \ge 1$, there exists $c_w > 0$ bounding $(1 + 2 \cdot 16^L b_N + 16^L / G_N)(1 - 16^{-w})^{\lfloor L/w \rfloor} \le e^{-c_w N}$ for all sufficiently large $r$ (noting $L < w$ can exceed $1$ and $w = 0$ is trivial).
+#### Focused follow-up recheck 2 (`01a2ab56-ae9b-7950-9192-f58933565559`)
+
+- **Reviewer identity & scope:** Fresh read-only `gpt-6.3-astra` session `01a2ab56-ae9b-7950-9192-f58933565559` (`46s`, `99,656` tokens, exit `0`; OpenAI meter `35% → 35%`, credit balance `31793.4978140000` unchanged). Inspected the 9-file updated staged diff `/tmp/pi-m4-cycle3-recheck2-20261225/diff.patch` (`165,999` bytes, SHA-256 `a5dbb741b6512efb6d408ceceaa46aef004aca5d88bd76cfbf9a31da6fef6418`, inline packet `/tmp/pi-m4-cycle3-recheck2-20261225/recheck2_packet.md`, `305,138` bytes, SHA-256 `9692d92f9d9f0680f96f590f4b94ca32dea7c12f58a1a2fd3b3f590885ecacb9`) against baseline `abab035240db82c2dbfa8d22d7ee93783feedd9b` with all 5 full guides at unchanged hashes.
+- **Verbatim response (`/tmp/pi-m4-cycle3-recheck2-20261225/recheck2_response.md`, `3148` bytes, `ends_with_nl=False`, `has_cr=False`, byte-identical unquoted SHA-256 `9295903e906e7ea6440b5399b78e9ab955770e694b4271923d38bd552d333899`):**
+
+> ## 1. Verdict
+>
+> **Accept the focused corrections.** All four outstanding defects (D3, D7, D8, D9) are resolved, and both improvements (I3, I6) are implemented. I found no new defect.
+>
+> The accelerated-shadow construction remains a sound paper-level reduction. Excluding persistent exceptional membership of the initialized numerator remains open. **V, Hπ, M4, and π disjunctivity remain open.**
+>
+> ## 2. Defects
+>
+> **None remaining or newly identified.**
+>
+> | ID | Status | Independent assessment |
+> |---|---|---|
+> | D3 | Resolved | §3.2 correctly separates zero, including the shared prime 5 and \(17/105<1/6\). Positive desert indices and the active \(n=40\) counterexample have the correct scope. |
+> | D7 | Resolved | The unique top-octave poles give precisely \(\{1,5\}\) for \(A\) and \(\{3,7\}\) for \(A-4C\) modulo 8. |
+> | D8 | Resolved | The underlying-prime bound and strengthened unconditional grid estimate are valid. |
+> | D9 | Resolved | §5 correctly limits kernel certification to the ten named public theorems and identifies the additional threshold observations as paper-level mathematics. |
+>
+> **D8 independent derivation.** In `docs/m4-multishift-noncollapse.md` §4.2, every \(p^e\parallel D_N\) satisfies \(p\ne2,5\) and \(p\le5^{2r}+6\). Euler’s theorem gives
+>
+> \[
+> v_5(\operatorname{ord}_{p^e}(16))
+> \le v_5(p-1).
+> \]
+>
+> If \(5^{2r}\mid p-1\), parity forces \(p\ge2\cdot5^{2r}+1>5^{2r}+6\) for every \(r\ge1\). Taking the least common multiple of the local orders therefore gives
+>
+> \[
+> v_5(\operatorname{ord}_{D_N}(16))\le2r-1.
+> \]
+>
+> Substitution into the exact grid formula yields
+>
+> \[
+> G_N\ge5^{(2r+k)-1-(2r-1)}=5^k.
+> \]
+>
+> The argument accommodates arbitrarily large prime-power divisors, including the reported \(3^{43}\mid D_{78}\).
+>
+> ## 3. Nonblocking improvements
+>
+> **None remaining or newly identified.**
+>
+> - **I3 implemented.** Priority 2, §4.3 and the research log preserve the model-specific shadow prerequisite.
+> - **I6 implemented.** The fixed \(w\ge1\), sufficiently large \(r\) quantifiers are correct. Both boundary losses decay exponentially, and the avoidance factor contributes a strictly negative exponential rate for each fixed positive \(w\).
+>
+> ## 4. Open questions or missing evidence
+>
+> **None blocking acceptance of this focused recheck.** Q1 and Q2 retain their previously resolved dispositions and stated evidence limitations.
+>
+> ## 5. Coverage and limitations
+>
+> I inspected the supplied nine-file diff against baseline `abab035240db82c2dbfa8d22d7ee93783feedd9b`, identified by caller-supplied SHA-256 `a5dbb741b6512efb6d408ceceaa46aef004aca5d88bd76cfbf9a31da6fef6418`.
+>
+> I applied all five supplied guides at their stated revisions, including both adversarial guides. I independently assessed the mathematical derivations, checker logic, Lean declaration scope, prior dispositions and corresponding strategy records.
+>
+> I performed no tool calls, builds, probes, edits, delegation or network access. Execution results, hashes and live-index identity remain caller-provided evidence.
+>
+> **Review-cycle disposition:** Nine defects resolved, six improvements implemented, two questions resolved, zero remaining acceptance-blocking findings.
+
+**Cycle 3 acceptance review summary.** Three complete acceptance-review passes (`01a2ab3d-51ac-7532-862c-6ff4f5506bde`, `01a2ab4c-9dab-7b92-8520-1376eff3f3b7`, `01a2ab56-ae9b-7950-9192-f58933565559`, separate from advisory Strategy Review `01a2ab2d-4598-7132-a631-c8a2e91a8359`). Nine defects (`D1–D9`) fixed (`0` remaining defects, `0` Lean defects across all three passes), six nonblocking improvements (`I1–I6`) implemented, two open questions (`Q1–Q2`) resolved (`0` acceptance-blocking questions remaining). Subsequent edits record this final review outcome only (updating the Blueprint row to `**Kernel checked and independently reviewed**` and recording the final review summary in `docs/research-log.md` and `docs/m4-handoff.md`). `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.

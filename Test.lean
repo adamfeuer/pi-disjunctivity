@@ -4684,3 +4684,175 @@ info: 'PiDisjunctivity.not_isNormalInBase_dipole17BBPConst' depends on axioms:
 #print axioms PiDisjunctivity.not_isNormalInBase_dipole17BBPConst
 
 end OneSidedBBPDisjunctivityAudit
+
+namespace MultiShiftNonCollapseAudit
+
+open PiDisjunctivity
+
+-- Full theorem-type audits for MultiShiftNonCollapse (10 declarations).
+
+example (d : ℕ) (u : Fin d → ℤ) (n : ℕ) :
+    (16 : ℝ) ^ n * ((bbpMultiShiftMultiplier d u : ℝ) * Real.pi) =
+      bbpMultiShiftPrefix d u n + bbpMultiShiftTail d u n :=
+  bbpMultiShift_split d u n
+
+example (d : ℕ) (u : Fin d → ℤ) :
+    Filter.Tendsto (bbpMultiShiftTail d u) Filter.atTop (nhds 0) :=
+  tendsto_bbpMultiShiftTail d u
+
+example (d : ℕ) (u : Fin d → ℤ) (hM : bbpMultiShiftMultiplier d u ≠ 0) :
+    (∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ N : ℕ, ∃ n ≥ N, Int.fract (bbpMultiShiftPrefix d u n) ∈ Set.Ioo a b) ↔
+    (∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ N : ℕ, ∃ n ≥ N, bbpRecurrence (n + 1) ∈ Set.Ioo a b) :=
+  bbpMultiShift_hitsOpenIntervals_late_iff d u hM
+
+example (β : ℝ) (hβ : Irrational β) (δ : ℝ) (hδ : δ < 1 / 17) (N : ℕ) :
+    ∃ n ≥ N, Int.fract ((16 : ℝ) ^ n * β) ∈ Set.Ioo δ (1 - δ) :=
+  irrational_cofinal_fract_mem_Ioo β hβ δ hδ N
+
+example (n : ℕ) :
+    Int.fract ((16 : ℝ) ^ n * (1 / 17 : ℝ)) ∉ Set.Ioo (1 / 17 : ℝ) (16 / 17) :=
+  rat_one_div_seventeen_fract_not_mem_Ioo n
+
+example (d : ℕ) (u : Fin d → ℤ) (hM : bbpMultiShiftMultiplier d u ≠ 0)
+    (δ : ℝ) (hδ : δ < 1 / 17) (N : ℕ) :
+    ∃ n ≥ N, Int.fract (bbpMultiShiftPrefix d u n) ∈ Set.Ioo δ (1 - δ) :=
+  bbpMultiShiftPrefix_cofinal_mem_Ioo d u hM δ hδ N
+
+example (δ : ℝ) (hδ : δ < 1 / 17) (N : ℕ) :
+    ∃ n ≥ N, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈ Set.Ioo δ (1 - δ) :=
+  pi_orbit_cofinal_mem_Ioo δ hδ N
+
+example (δ : ℝ) (hδ : δ < 1 / 17) (N : ℕ) :
+    ∃ n ≥ N, bbpRecurrence (n + 1) ∈ Set.Ioo δ (1 - δ) :=
+  bbpRecurrence_cofinal_mem_Ioo δ hδ N
+
+example (n : ℕ) (hn : 1 ≤ n) :
+    Int.fract ((nullBBPFourPartialSumRat (n + 1) : ℝ) - (nullBBPFourPartialSumRat n : ℝ)) ∉
+      Set.Ioo (1 / 18 : ℝ) (17 / 18) :=
+  nullBBPFour_shift1_not_mem_Ioo n hn
+
+example (n : ℕ) (hn : 15 ≤ n) :
+    Int.fract ((wallCFPartialSumRat (n + 3) : ℝ) - (wallCFPartialSumRat n : ℝ)) ∉
+      Set.Ioo (1 / 18 : ℝ) (17 / 18) :=
+  wallCF_shift3_not_mem_Ioo n hn
+
+-- Concrete boundary instantiations: `d = 0` empty zero multiplier, nonempty zero multiplier
+-- `u = (-16, 1)` (`M_u = 0`), negative multiplier `u = (-1)` (`M_u = -1`), and positive
+-- multipliers `u = (-1, 1)` (`M_u = 15`) and `u = (-1, 0, 0, 1)` (`M_u = 4095`).
+
+example : bbpMultiShiftMultiplier 0 Fin.elim0 = 0 := rfl
+
+example : bbpMultiShiftMultiplier 2 ![(-16 : ℤ), 1] = 0 ∧
+    bbpMultiShiftMultiplier 1 ![(-1 : ℤ)] = -1 ∧
+    bbpMultiShiftMultiplier 2 ![(-1 : ℤ), 1] = 15 ∧
+    bbpMultiShiftMultiplier 4 ![(-1 : ℤ), 0, 0, 1] = 4095 := by
+  decide
+
+example :
+    (∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ N : ℕ, ∃ n ≥ N, Int.fract (bbpMultiShiftPrefix 1 ![(-1 : ℤ)] n) ∈ Set.Ioo a b) ↔
+    (∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
+      ∀ N : ℕ, ∃ n ≥ N, bbpRecurrence (n + 1) ∈ Set.Ioo a b) :=
+  bbpMultiShift_hitsOpenIntervals_late_iff 1 ![(-1 : ℤ)] (by decide)
+
+example (N : ℕ) :
+    (∃ n ≥ N, bbpRecurrence (n + 1) ∈ Set.Ioo (1 / 18 : ℝ) (17 / 18)) ∧
+    (∃ n ≥ N, Int.fract (bbpMultiShiftPrefix 1 ![(-1 : ℤ)] n) ∈
+      Set.Ioo (1 / 18 : ℝ) (17 / 18)) ∧
+    (∃ n ≥ N, Int.fract (bbpMultiShiftPrefix 2 ![(-1 : ℤ), 1] n) ∈
+      Set.Ioo (1 / 18 : ℝ) (17 / 18)) ∧
+    (∃ n ≥ N, Int.fract (bbpMultiShiftPrefix 4 ![(-1 : ℤ), 0, 0, 1] n) ∈
+      Set.Ioo (1 / 18 : ℝ) (17 / 18)) := by
+  rw [show (17 / 18 : ℝ) = 1 - 1 / 18 by norm_num]
+  exact ⟨bbpRecurrence_cofinal_mem_Ioo (1 / 18) (by norm_num) N,
+    bbpMultiShiftPrefix_cofinal_mem_Ioo 1 ![(-1 : ℤ)] (by decide) (1 / 18) (by norm_num) N,
+    bbpMultiShiftPrefix_cofinal_mem_Ioo 2 ![(-1 : ℤ), 1] (by decide) (1 / 18) (by norm_num) N,
+    bbpMultiShiftPrefix_cofinal_mem_Ioo 4 ![(-1 : ℤ), 0, 0, 1] (by decide)
+      (1 / 18) (by norm_num) N⟩
+
+example : Int.fract ((16 : ℝ) ^ 0 * (1 / 17 : ℝ)) ∉ Set.Ioo (1 / 17 : ℝ) (16 / 17) ∧
+    Int.fract ((16 : ℝ) ^ 1 * (1 / 17 : ℝ)) ∉ Set.Ioo (1 / 17 : ℝ) (16 / 17) ∧
+    Int.fract ((nullBBPFourPartialSumRat 2 : ℝ) - (nullBBPFourPartialSumRat 1 : ℝ)) ∉
+      Set.Ioo (1 / 18 : ℝ) (17 / 18) ∧
+    Int.fract ((wallCFPartialSumRat 18 : ℝ) - (wallCFPartialSumRat 15 : ℝ)) ∉
+      Set.Ioo (1 / 18 : ℝ) (17 / 18) :=
+  ⟨rat_one_div_seventeen_fract_not_mem_Ioo 0,
+    rat_one_div_seventeen_fract_not_mem_Ioo 1,
+    nullBBPFour_shift1_not_mem_Ioo 1 le_rfl,
+    wallCF_shift3_not_mem_Ioo 15 le_rfl⟩
+
+-- Guarded axiom audits for MultiShiftNonCollapse (10 declarations).
+
+/--
+info: 'PiDisjunctivity.bbpMultiShift_split' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpMultiShift_split
+
+/--
+info: 'PiDisjunctivity.tendsto_bbpMultiShiftTail' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.tendsto_bbpMultiShiftTail
+
+/--
+info: 'PiDisjunctivity.bbpMultiShift_hitsOpenIntervals_late_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpMultiShift_hitsOpenIntervals_late_iff
+
+/--
+info: 'PiDisjunctivity.irrational_cofinal_fract_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_cofinal_fract_mem_Ioo
+
+/--
+info: 'PiDisjunctivity.rat_one_div_seventeen_fract_not_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.rat_one_div_seventeen_fract_not_mem_Ioo
+
+/--
+info: 'PiDisjunctivity.bbpMultiShiftPrefix_cofinal_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpMultiShiftPrefix_cofinal_mem_Ioo
+
+/--
+info: 'PiDisjunctivity.pi_orbit_cofinal_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_cofinal_mem_Ioo
+
+/--
+info: 'PiDisjunctivity.bbpRecurrence_cofinal_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpRecurrence_cofinal_mem_Ioo
+
+/--
+info: 'PiDisjunctivity.nullBBPFour_shift1_not_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.nullBBPFour_shift1_not_mem_Ioo
+
+/--
+info: 'PiDisjunctivity.wallCF_shift3_not_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.wallCF_shift3_not_mem_Ioo
+
+end MultiShiftNonCollapseAudit
