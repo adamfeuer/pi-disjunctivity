@@ -13143,3 +13143,706 @@ This advisory exploration session (`01a2ab92-9f32-7023-8aa7-adc07a03c270`) is st
 - **I8 (Align active checker references in `docs/m4-collision-visitation-bridge.md` with embedded `checker_v3.py`) — Implemented:** Updated all active prose references in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §§2–5 to `checker_v3.py` while preserving historical `checker_v2.py` references in this review record.
 
 **Cycle 5 acceptance review summary.** Three complete independent acceptance-review passes (`01a2ae17-94da-7523-931e-23576e3f17cb`, `01a2ae26-5e62-7753-9ff4-26d3b79de928`, `01a2ae2b-e08e-70f3-9531-63bd79c705ed`, all strictly separate from advisory exploration session `01a2ab92-9f32-7023-8aa7-adc07a03c270`). Nine defects (`D1–D9`) fixed (`0` remaining defects, `0` Lean defects across all passes), eight nonblocking improvements (`I1–I8`) implemented (`0` deferred), and two evidence questions (`Q1–Q2`) resolved (`0` acceptance-blocking questions remaining). Subsequent edits record this final review outcome and the non-substantive `I8` filename alignment only (updating the Blueprint row to `**Kernel checked and independently reviewed**` and recording the final review receipt in `docs/research-log.md` and `docs/m4-handoff.md`). `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+---
+
+## Meta-proving & basis-audit update — 2026-12-25
+
+Baseline is local commit `1cdb2942336666ca5bd3dd1d6ab036dc81111d8f` (`feature/attempt-11-parallel`).
+The 11-path scope (10 initial paths plus this review record) is:
+- `AGENTS.md`,
+- `docs/handoff-template.md`,
+- `docs/m4-handoff.md`,
+- `docs/meta-proof-plan.md`,
+- `docs/proof-attempt-session-prompt.md`,
+- `docs/proof-plan.md`,
+- `docs/proof-workflow.md`,
+- `docs/research-log.md`,
+- `docs/session-prompts.md`,
+- `docs/standalone-paper-draft.md`, and
+- `docs/agy-reports/m4-continuation-review.md`.
+
+### Independent Astra changed-file acceptance review — Meta-proving & basis-audit update
+
+- **Initial review pass (`01a2af2a-6228-7bc3-aff0-6d5689bbc9fa`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`160,179` input tokens [`115,619` cached] + `4,490` output tokens, `1m49s` wall time, exit `0`).
+  - Reviewed baseline & 10-file staged diff: baseline `1cdb2942336666ca5bd3dd1d6ab036dc81111d8f`, staged diff `/tmp/pi-m4-basis-audit-review-20261225/diff.patch` (`50,977` bytes, SHA-256 `42b390fb2ff09df63685ee6c3995c9d6c824966aab4b77c2254d332744779108`), inline packet `/tmp/pi-m4-basis-audit-review-20261225/full_packet.md` (`150,711` bytes, SHA-256 `fcb42aae18a416749d729a7b14a02dbe8368e80c495351f47fcf277d785d5115`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (staged version `a2a12f4e7ff3723c7acbe59e1176660dff41f36a6e20951e95a4b2756014e739`),
+    - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+  - OpenAI meter before & after: `21%` remaining (`2026-12-25T21:44:55.593080Z`) -> `21%` remaining (`2026-12-25T21:48:00.796594Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-basis-audit-review-20261225/review_response.md` (`11,235` bytes, SHA-256 `4fcb69fb366fc6f20a607237c82d0fb1f630df467d0b8f87f2dea70c94edbdba`).
+
+> ## 1. Brief verdict
+>
+> **Request changes before acceptance.** The mathematical basis for admitting non-BBP routes into M4 is sound. The proposed portfolio is worth piloting, but three documentation defects should be resolved before adoption.
+>
+> Reviewed the supplied ten-file patch against baseline `1cdb294`, scoped diff SHA-256 `42b390fb2ff09df63685ee6c3995c9d6c824966aab4b77c2254d332744779108`.
+>
+> ### Mathematical obligations
+>
+> Write \(H(x)\) for the proposition
+> \[
+> \forall\,0\le a<b\le1,\quad
+> \forall N\in\mathbb N,\quad
+> \exists n\ge N,\quad a<\{16^nx\}<b.
+> \]
+>
+> | Claim | Assessment | Evidence |
+> |---|---|---|
+> | \(V\iff H(\pi)\) | Supported | BBP orbit identity, recurrence range, tail convergence and bidirectional vanishing-error transfer |
+> | \(H(r\pi+s)\iff H(\pi)\) | Supported for fixed \(r,s\in\mathbb Q,\ r\ne0\) | `hitsOpenIntervals_late_rat_affine_iff` |
+> | \(H(\pi)\Rightarrow\) hexadecimal disjunctivity | Supported | Open-interval-to-cylinder transfer and `Real.pi_pos.le` |
+> | Hexadecimal disjunctivity \(\Rightarrow H(\pi)\) | Mathematically sound | Every open interval contains a hexadecimal cylinder. Prepending arbitrarily many digits forces arbitrarily late occurrences. |
+> | Unconditional visitation | **Open** | No supplied result establishes the missing hypothesis. |
+>
+> The B2–B4 composition preserves index `n+1`. Instantiate `hitsOpenIntervals_late_fract_add_iff_of_tendsto_zero` with `u n = bbpRecurrence (n + 1)` and `r = bbpTail`. Rewrite the left side using the BBP orbit identity and the right side using `bbpRecurrence_mem_Ico` and `Int.fract_eq_self`. This establishes the advertised equivalence without assuming visitation.
+>
+> The M4/M5 separation remains coherent. A non-BBP proof can discharge M4's mathematical obligation through these interfaces while reserving final conjecture assembly for M5.
+>
+> ## 2. Defects
+>
+> ### D1 — Medium severity. The scout funnel risks excluding mandatory independent reviews
+>
+> **Location:** `docs/meta-proof-plan.md`, approximately lines 143–150, Gate 2 and Gate 3.
+>
+> The statement that only Gate 2 survivors earn “Lean implementation and changed-file acceptance review” conflicts with the existing review procedure if interpreted literally. A rejected scout can still produce a substantive mathematical argument, countermodel or roadmap change requiring independent review.
+>
+> The Gate 2 adversarial critic also need not satisfy acceptance-review independence requirements.
+>
+> **Proposed repair:** Restrict the survivor requirement to Lean investment. Explicitly preserve every applicable changed-file review gate, including documentation-only mathematical arguments, regardless of scout disposition. State that exploratory criticism cannot substitute for independent acceptance review.
+>
+> **Verification:** Trace a rejected scout producing a publishable countermodel through the revised procedure.
+>
+> **Confidence:** High in the ambiguity and proposed clarification. Current scope.
+>
+> ### D2 — Medium severity. Active prompts leave the affine translation unrestricted
+>
+> **Location:** `docs/proof-attempt-session-prompt.md:20–26`, `docs/session-prompts.md:30–38`, and corresponding shorthand in `docs/meta-proof-plan.md`.
+>
+> The checked theorem requires **both** coefficients to be rational. The active prompts explicitly constrain only `r`.
+>
+> This matters mathematically. If arbitrary real translations were permitted, taking \(r=1\) and \(s=-\pi\) produces the identically zero orbit. More generally, arbitrary translations can send the same starting point to either a disjunctive or a nondisjunctive real.
+>
+> The full proof-plan paragraph correctly supplies the missing restriction.
+>
+> **Proposed repair:** Use `r s : ℚ` with `r ≠ 0` consistently. Specify that the pair is fixed before quantifying over intervals and thresholds.
+>
+> **Verification:** Compare every new affine equivalence statement against the exact binders of `AffineOrbit.hitsOpenIntervals_late_rat_affine_iff`.
+>
+> **Confidence:** High. Current scope.
+>
+> ### D3 — Low severity. The populated Frame Card violates its advertised contract
+>
+> **Location:** `docs/m4-handoff.md:20–24`, `docs/research-log.md:9642–9647`, and the Frame Card requirements in `docs/meta-proof-plan.md`.
+>
+> The card contains the project variable `N = 1953`, scout identifiers `(S1)` and `(S2)`, and unexplained specialist terminology including “5-adic BBP dispersion statistic,” “single-anchor rational twists” and “local pole structure.” The research log nevertheless records compliance with the zero-variable-name requirement.
+>
+> This defeats part of the intended outside-frame check-in.
+>
+> **Proposed repair:** Move technical identifiers and experimental details below the card. For example, the fifth line could read:
+>
+> > Our finite tests distinguish π from five misleading examples, but we still lack a reason that the distinction must persist at every larger scale.
+>
+> **Verification:** Check all five lines against the handoff template and the intended non-specialist audience.
+>
+> **Confidence:** High. Current scope.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — Distinguish genuine countermodels from analogical warnings
+>
+> **Location:** `docs/meta-proof-plan.md`, Gate 0, approximately lines 132–137.
+>
+> A positive-characteristic period analogue cannot automatically refute a real-number implication. Likewise, a model reproducing selected invariants need not satisfy all premises of the proposed theorem.
+>
+> Require Gate 0 receipts to distinguish:
+>
+> - An actual counterexample satisfying every premise in the target domain.
+> - A frame-specific countermodel defeating a specified restricted mechanism.
+> - An analogue motivating further investigation.
+>
+> Only the first two warrant rejection of their corresponding claims. This is a low-cost clarification that prevents premature route elimination.
+>
+> ### I2 — Strengthen the Gate 2 advancement criterion
+>
+> **Location:** `docs/meta-proof-plan.md`, approximately lines 143–148.
+>
+> “At most one” unresolved analytic obligation is insufficient evidence of progress. Several difficult hypotheses can be combined into one conjunction, and an equivalent reformulation of universal visitation can also satisfy that count.
+>
+> Require the surviving obligation to have a separately identifiable source of mathematical leverage, a discriminating next test, or an independently meaningful weaker benchmark. Retain the existing prohibition against counting reformulations as proof progress.
+>
+> This is the highest-value strategic improvement in this review.
+>
+> ### I3 — Treat the portfolio allocation as a reversible pilot
+>
+> **Location:** `docs/meta-proof-plan.md`, approximately lines 120–129, and `docs/proof-plan.md:605`.
+>
+> The bounded scout slot is a reasonable response to representation lock-in. Its effectiveness remains unmeasured. Explicitly label the 75–80% / 20–25% allocation as provisional, just as Gate 0's estimated cost is labeled.
+>
+> At the scheduled Cycle 9 process review, compare cumulative scout cost, genuinely eliminated mechanisms, useful new mathematical constraints and displaced primary work against the previous single-primary strategy. Count unsuccessful investigations as costs.
+>
+> **Investment decision:** Pilot the portfolio through the existing review cadence. No additional tooling or worker capacity is justified by the supplied evidence.
+>
+> ### I4 — Reconcile the dominance-crossover instructions
+>
+> **Location:** `docs/meta-proof-plan.md`, approximately lines 176–179, and `docs/proof-plan.md:605`.
+>
+> The meta-plan recommends a swap, while the priority table directs freezing or demoting BBP upon crossover. Specify who makes the operational decision and distinguish an in-scope resource reallocation from a roadmap change requiring user authorization.
+>
+> This preserves unattended persistence and avoids accidental expansion of authority.
+>
+> ### I5 — Clarify proof-search terminology and maintenance cost
+>
+> **Location:** `docs/meta-proof-plan.md`, approximately lines 101–108 and 162–165.
+>
+> “Logical equivalence is not proof-theoretic equivalence” is unnecessarily strong. A checked biconditional supplies proof transformations in both directions. The intended distinction concerns discovery difficulty, available representations and bounded proof search.
+>
+> Similarly, retained Lean modules have potentially low incremental maintenance costs, but permanent zero-maintenance status is unsupported.
+>
+> Use “logical equivalence does not guarantee equal proof-search tractability” and “retain checked modules for reuse under normal validation.”
+>
+> All five improvements are applicable within the documentation scope. Their proposed revisions and pilot outcomes remain untested.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q1 — Which multiplicative order does the Padé scout optimize?
+>
+> **Location:** `docs/meta-proof-plan.md`, Gate 1, and `docs/proof-plan.md:605`, scout S1.
+>
+> The notation `ord_16(q_odd)` conventionally denotes the multiplicative order of the odd denominator modulo 16. That order is at most four. The likely intended quantity for hexadecimal rational-orbit periods is \(\operatorname{ord}_{q_{\mathrm{odd}}}(16)\), which can grow substantially.
+>
+> **Smallest resolution:** Supply the defining equation for the intended order and its connection to approximation error and usable orbit length. If the latter quantity is intended, reverse the notation consistently.
+>
+> This affects the usefulness of the proposed scout test. It does not undermine the established visitation equivalence.
+>
+> ## 5. Coverage and limitations
+>
+> **Required guides read in full from the supplied packet**
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `a2a12f4e7ff3` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection:** Read all ten supplied diff sections and all five supplied Lean modules. Reconstructed the late-visitation transfer, affine hypotheses, indexing and mathematical scope. Examined portfolio limits, persistence, scout independence, stopping criteria, human check-ins and deferred publication boundaries.
+>
+> The supplied patch preserves the one-active-helper/reviewer ceiling, introduces no Lean dependency or trust-policy change, and leaves Cycle 6 and its strategy review pending. The deferred companion repository does not itself grant publication authority.
+>
+> **Caller receipts only:** The 39 passing tests, documentation validation covering 121 files, whitespace checks and unchanged protected-file comparison. These were not independently executed.
+>
+> **Material limits:** The local command host was disabled. I could not independently verify checkout state, staged bytes, guide hashes, archived-prompt identity or surrounding files outside the supplied packet. No builds, probes, network access, delegation, Git mutations or file changes were performed. The mathematical assessment is source-level, without fresh kernel or axiom-audit execution.
+>
+> **Disposition:** Three defects, five nonblocking improvements and one open question. Resolve D1–D3 and clarify Q1 before relying on the revised process. No mathematical proof progress is established by this patch.
+
+**Caller dispositions on initial review (`01a2af2a-6228-7bc3-aff0-6d5689bbc9fa`):**
+
+- **D1 (Medium — Gate 3 wording risked excluding mandatory changed-file acceptance review on non-Lean scout artifacts, and Gate 2 exploratory critic distinction) — Implemented:** Narrowed `Gate 3` in [meta-proof-plan.md](../meta-proof-plan.md) and [proof-plan.md](../proof-plan.md) strictly to Lean proof implementation investment, explicitly preserving mandatory independent changed-file acceptance review on all committed documentation, countermodel, or roadmap artifacts from any stage (`Gate 0`–`Gate 3`) and stating that exploratory `Gate 2` criticism never substitutes for independent acceptance review.
+- **D2 (Medium — Active prompts left affine translation `s` unconstrained instead of fixed `r s : ℚ` with `r ≠ 0` outside interval/threshold quantifiers) — Implemented:** Specified `(r : ℝ) * Real.pi + (s : ℝ)` for fixed `r s : ℚ` with `r ≠ 0` chosen outside the interval and threshold quantifiers consistently across [meta-proof-plan.md](../meta-proof-plan.md), [proof-plan.md](../proof-plan.md), [proof-workflow.md](../proof-workflow.md), [proof-attempt-session-prompt.md](../proof-attempt-session-prompt.md), [session-prompts.md](../session-prompts.md), and [research-log.md](../research-log.md), matching `AffineOrbit.hitsOpenIntervals_late_rat_affine_iff`.
+- **D3 (Low — Populated Frame Card in `docs/m4-handoff.md` contained internal variable `N = 1953`, label codes `(S1)`/`(S2)`, and specialist terms) — Implemented:** Rewrote lines 2–5 of the Plain-English Frame Card in [m4-handoff.md](../m4-handoff.md) to eliminate `N = 1953`, `(S1)`, `(S2)`, and unexplained specialist jargon, tightened the zero-code/zero-jargon requirement in [handoff-template.md](../handoff-template.md) and [meta-proof-plan.md](../meta-proof-plan.md), and aligned the summary in [research-log.md](../research-log.md).
+- **I1 (Distinguish target-domain counterexamples, frame-specific countermodels, and cross-domain analogical warnings at `Gate 0`) — Implemented:** Updated `Gate 0` in [meta-proof-plan.md](../meta-proof-plan.md) and [proof-plan.md](../proof-plan.md) so `Gate 0` receipts classify (i) target-domain counterexamples, (ii) frame-specific countermodels, and (iii) cross-domain analogues (such as positive-characteristic `Π_q^(-1)`), restricting automatic rejection to (i) and (ii).
+- **I2 (Strengthen `Gate 2` advancement criterion against conjunctive bundling and `↔` reformulations) — Implemented:** Required the surviving `Gate 2` obligation in [meta-proof-plan.md](../meta-proof-plan.md) and [proof-plan.md](../proof-plan.md) to be non-conjunctive and non-reformulative, carrying an identifiable new source of leverage on `π`, a discriminating next test, or an independently meaningful weaker benchmark on `π`.
+- **I3 (Label the ~75–80% / ~20–25% `K = 2` portfolio split as a provisional reversible pilot evaluated at Cycle 9) — Implemented:** Marked the `K = 2` allocation as a provisional, unmeasured reversible pilot in [meta-proof-plan.md](../meta-proof-plan.md), [proof-plan.md](../proof-plan.md), and [m4-handoff.md](../m4-handoff.md), adding cumulative scout cost (including unsuccessful scouts), eliminated mechanisms, new constraints, and displaced primary work against single-primary execution to the Cycle 9 process review.
+- **I4 (Reconcile Dominance-Crossover operational authority and unattended persistence) — Implemented:** Clarified in [meta-proof-plan.md](../meta-proof-plan.md) and [proof-plan.md](../proof-plan.md) that because `H(π) ↔ V` is in M4 scope, Carbon swaps Primary and Scout seats within M4 upon dominance crossover or `R_same = 3` without halting unattended in-scope work, while flagging the swap on the Frame Card for user review at the next check-in (requiring prior user authorization only for changes outside M4's root visitation target, M5 boundary, or budget/trust rules).
+- **I5 (Clarify "proof-search tractability" and retained-module validation wording) — Implemented:** Replaced `"proof-theoretic equivalence / tractability"` with `"logical equivalence does not guarantee equal proof-search tractability"` across [AGENTS.md](../../AGENTS.md), [meta-proof-plan.md](../meta-proof-plan.md), [research-log.md](../research-log.md), and [standalone-paper-draft.md](../standalone-paper-draft.md), and replaced `"permanent zero-maintenance consumers"` with `"retaining all checked Lean modules for reuse under normal build and audit validation"`.
+- **Q1 (Clarify multiplicative-order notation `ord_16(q_odd)` vs. `ord_{q_odd}(16)`) — Resolved:** Corrected the notation in [meta-proof-plan.md](../meta-proof-plan.md), [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md) to `ord_{q_odd}(16)`—explicitly defined as the least `t ≥ 1` with `16^t ≡ 1 (mod q_odd)`, compared against the usable shift window where `|16^t (p_n / q_n - π)| ≪ 16^(-w)`.
+
+- **Focused follow-up recheck 1 (`01a2af31-989e-7b30-ab82-76f1424d16f3`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`119,916` input tokens [`68,822` cached] + `3,800` output tokens, `1m22s` wall time, exit `0`).
+  - Reviewed baseline & 11-file staged diff: baseline `1cdb2942336666ca5bd3dd1d6ab036dc81111d8f`, staged diff `/tmp/pi-m4-basis-audit-recheck1-20261225/diff.patch` (`73,416` bytes, SHA-256 `0213151dbf37bb1b233578e9db460360f9dda6a47a15d130910ee51886d15e0d`), inline packet `/tmp/pi-m4-basis-audit-recheck1-20261225/recheck1_packet.md` (`173,896` bytes, SHA-256 `37bea0d29baf72d7f73595689a9003bb9c8b506bc4fb02ef863bd1a597e8b111`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (staged version `d185b183b2a3fe6c67acdfc9018f5c17fec563ec09b3d65a32c9dc2a5531cf2f`),
+    - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+  - OpenAI meter before & after: `20%` remaining (`2026-12-25T21:52:50.436079Z`) -> `20%` remaining (`2026-12-25T21:54:53.185645Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-basis-audit-recheck1-20261225/recheck1_response.md` (`9,605` bytes, SHA-256 `6b640178d1545f51125b9a245c9ca9fcf6bbd1fe6715bdc28f4248cd37605166`).
+
+> ## 1. Verdict
+>
+> **Request changes before acceptance.** D1 and D2 are resolved. D3 is partially resolved. The revised patch introduces two additional documentation defects concerning Markdown rendering and route-swap rules.
+>
+> The mathematical justification for non-BBP routes remains sound. The provisional portfolio merits a pilot, with effectiveness still unmeasured.
+>
+> Reviewed the supplied 11-file staged diff against baseline `1cdb2942336666ca5bd3dd1d6ab036dc81111d8f`, SHA-256 `0213151dbf37bb1b233578e9db460360f9dda6a47a15d130910ee51886d15e0d`.
+>
+> ### Mathematical assessment
+>
+> Writing \(H(x)\) for arbitrarily late visits of \(\{16^n x\}\) to every open interval inside \([0,1]\):
+>
+> | Obligation | Assessment |
+> |---|---|
+> | \(V\iff H(\pi)\) | Supported by the supplied Lean sources, preserving recurrence index \(n+1\), the vanishing tail and recurrence range. |
+> | \(H(r\pi+s)\iff H(\pi)\) | Supported for fixed \(r,s\in\mathbb Q\), \(r\ne0\), outside the interval and threshold quantifiers. |
+> | \(H(\pi)\Rightarrow\) hexadecimal disjunctivity | Supported by open-interval-to-cylinder transfer and positivity of π. |
+> | Unconditional visitation | **Open.** No revised documentation discharges this obligation. |
+>
+> The M4/M5 boundary remains intact.
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> - **D1 — Medium.** `docs/meta-proof-plan.md:136–172` and `docs/proof-plan.md:607` preserve mandatory independent acceptance review across all stages. A rejected scout producing a committed countermodel still requires review. Exploratory Gate 2 criticism cannot substitute for acceptance review.
+> - **D2 — Medium.** All revised active affine-equivalence statements constrain both coefficients to rational numbers, require a nonzero multiplier and use fixed coefficients. The detailed statements explicitly preserve the quantifier order of `hitsOpenIntervals_late_rat_affine_iff`.
+>
+> ### Remaining
+>
+> **D3 — Low severity. The Frame Card still violates its plain-English contract.**
+>
+> **Location:** `docs/m4-handoff.md:21–24`, `docs/handoff-template.md:9–19`, `docs/meta-proof-plan.md` under “Asynchronous human outside-the-frame check-ins,” and `docs/research-log.md:9652–9658`.
+>
+> The internal variable and scout codes were removed. However, the populated card retains unexplained specialist terms including “modular forms,” “tunable multidimensional integral families,” “determinants,” and “local denominator pattern.” The research log nevertheless records removal of unexplained specialist jargon.
+>
+> The template also retains specialist labels such as “Orthogonal Scout.”
+>
+> **Proposed repair:** Move technical details below the card and simplify its labels and content. For example, the third line could read:
+>
+> > Our current approach leaves out what the geometry of circles tells us about π and other ways of approximating it with fractions.
+>
+> Check all five lines against the intended non-specialist audience. Retain the technical qualifications in the surrounding handoff.
+>
+> **Confidence:** High. Current scope. Proposed wording untested.
+>
+> ### New
+>
+> **D4 — Medium severity. Unescaped vertical bars break the new Markdown priority-table row.**
+>
+> **Location:** `docs/proof-plan.md:607`, Orthogonal non-BBP basis scouts.
+>
+> The expression `` `|16^t (p_n / q_n - π)| ≪ 16^(-w)` `` contains two unescaped table delimiters. GitHub Flavored Markdown requires literal vertical bars in table cells to be escaped, including inside code spans.
+>
+> The three-column table can consequently lose the remainder of its final cell, including the S2/S3 queue and operational swap instructions, when rendered.
+>
+> **Proposed repair:** Use `abs(16^t * (p_n / q_n - π)) ≪ 16^(-w)` in the table, or escape both vertical bars. Verify the rendered row retains all three scout entries and the complete stopping instructions.
+>
+> **Confidence:** High in the source-level defect and repair. Rendering was not executed. Current scope.
+>
+> **D5 — Medium severity. Automatic seat swaps conflict with immediate suspension and scout eligibility.**
+>
+> **Location:** `docs/meta-proof-plan.md:183–203` and `docs/proof-plan.md:607`.
+>
+> The meta-plan requires immediate suspension of a sealed representation and freezing or demotion following a three-cycle stall. The priority table instead directs Carbon to swap seats upon a seal, stall or dominance crossover.
+>
+> Consider a sealed BBP primary and a scout that has failed Gate 0. A literal swap promotes a rejected candidate and assigns continuing scout expenditure to the suspended primary. Neither result follows the stated screening and suspension rules.
+>
+> **Proposed repair:** Distinguish the three operational cases.
+>
+> - A seal suspends the affected route immediately.
+> - A qualifying three-cycle stall freezes or demotes the incumbent. Promote an eligible replacement if available, otherwise select another bounded investigation.
+> - A dominance crossover authorizes the documented swap, provided the outgoing route remains eligible for scout expenditure.
+>
+> Preserve Carbon’s in-scope authority, Frame Card notification and uninterrupted authorized research.
+>
+> **Verification:** Trace each case with an eligible scout, a rejected scout and no active scout.
+>
+> **Confidence:** High in the conflict. High in the proposed distinction, which remains untested. Current scope.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> | ID | Assessment |
+> |---|---|
+> | **I1** | Gate 0 distinguishes target-domain counterexamples, restricted-mechanism countermodels and cross-domain analogues. Automatic rejection is appropriately limited. |
+> | **I2** | Gate 2 excludes conjunctive bundling and equivalent reformulations and requires identifiable leverage, a discriminating test or a weaker benchmark. |
+> | **I3** | The portfolio allocation is explicitly provisional and reversible. Cycle 9 compares it with single-primary execution, counting unsuccessful scouts and displaced primary work. |
+> | **I5** | The revised proof-search terminology and normal build/audit maintenance wording accurately express the intended claims. |
+>
+> ### Remaining
+>
+> **I4 — Partially implemented.** Carbon’s operational authority, unattended persistence and escalation boundaries are now explicit. The remaining inconsistency concerns the conditions under which swapping is appropriate, recorded as D5 above.
+>
+> ### New
+>
+> **I6 — Allow a completed paper argument to pass Gate 2.**
+>
+> `docs/meta-proof-plan.md:160–169` literally requires a *remaining* analytic obligation. A successful paper argument with zero remaining obligations should also qualify for formalization.
+>
+> Restore “at most one” alongside the strengthened anti-bundling requirements. Distinguish an independently valuable weaker benchmark from a sufficient bridge to universal visitation. This prevents an accidentally restrictive investment criterion.
+>
+> **I7 — Make the Gate 1 shift-window comparison operational.**
+>
+> `docs/meta-proof-plan.md:152–159` and `docs/proof-plan.md:607` now identify the correct multiplicative order. For the eventual pilot, record the rational approximation in reduced form, the preperiod contributed by powers of two, and an explicit error margin for the target interval.
+>
+> This would distinguish a long eventual period from useful shifts actually available at the required accuracy. It can be incorporated into the first S1 receipt without adding tooling.
+>
+> Both improvements are current-scope documentation opportunities. Their proposed implementations remain untested.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Resolved
+>
+> **Q1 — Multiplicative-order notation.** The revised definition correctly uses
+>
+> \[
+> \operatorname{ord}_{q_{\mathrm{odd}}}(16)
+> =\min\{t\ge1:16^t\equiv1\pmod{q_{\mathrm{odd}}}\}.
+> \]
+>
+> The intended comparison with approximation error and usable orbit length is now explicit. This resolves the original mathematical ambiguity.
+>
+> ### Remaining
+>
+> None from the initial review.
+>
+> ### New
+>
+> None requiring additional mathematical evidence for this documentation-only change. Portfolio effectiveness remains an acknowledged future empirical question under I3.
+>
+> ## 5. Coverage and limitations
+>
+> **Required guides read in full from the supplied packet**
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` — revised staged version | `d185b183b2a3` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection:** Read all eleven diff sections, the embedded initial review and dispositions, and all five supplied Lean modules. Reconstructed the mathematical transfers and examined review independence, scout screening, portfolio allocation, stopping rules, Frame Card compliance, roadmap boundaries and deferred publication authority.
+>
+> **Caller receipts only:** The 39 passing tests, documentation validation covering 121 files, whitespace checks and unchanged protected-file comparison.
+>
+> **Material limits:** The local command host was disabled. I could not independently verify checkout state, staged bytes, hashes, rendered Markdown or surrounding files outside the packet. No builds, probes, network access, delegation, Git mutations or file changes were performed. The Lean assessment is source-level without fresh kernel or axiom-audit execution.
+>
+> **Review-cycle disposition:** Two prior defects resolved, one partially resolved, two new defects. Four prior improvements implemented, one partially implemented, two new improvements. Q1 resolved. Resolve D3–D5 before acceptance. `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+**Caller dispositions on focused recheck 1 (`01a2af31-989e-7b30-ab82-76f1424d16f3`):**
+
+- **D3 (Remaining — Frame Card and template retained specialist terms such as "modular forms", "tunable multidimensional integral families", "determinants", "local denominator pattern", and "Orthogonal Scout") — Implemented:** Simplified both the template labels in [handoff-template.md](../handoff-template.md) and [meta-proof-plan.md](../meta-proof-plan.md) (*Main Goal*, *Main Approach*, *What This Leaves Out About π*, *Backup Approach*, *Where We Might Be Fooling Ourselves*) and all five lines of the populated Frame Card in [m4-handoff.md](../m4-handoff.md) into everyday plain language, keeping specialist terms below the card.
+- **D4 (New, Medium — Unescaped vertical bars inside code span in `docs/proof-plan.md` priority table cell broke GFM table rendering) — Implemented:** Replaced vertical-bar absolute value syntax with `abs(16^t * (p_n / q_n - π))` in both [proof-plan.md](../proof-plan.md) and [meta-proof-plan.md](../meta-proof-plan.md), eliminating all unescaped `|` characters inside table cells.
+- **D5 & I4 (New, Medium / Partial — Distinguish immediate suspension on impostor seal, freeze/demotion on `R_same = 3` stall, and eligible-route dominance crossover without promoting rejected scouts or funding sealed routes) — Implemented:** Separated the three operational triggers in [meta-proof-plan.md](../meta-proof-plan.md), [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md): a representation seal suspends the sealed route immediately (never placing it in the Scout slot); an `R_same = 3` stall freezes/demotes the incumbent and promotes an eligible unrefuted scout if available (never a rejected candidate); and a `Gate 2` dominance crossover promotes the Scout to Primary within M4 while keeping the outgoing route in the Scout slot only if it remains unsealed/eligible.
+- **I6 (New — Allow a completed paper argument with zero remaining obligations to pass `Gate 2` and distinguish a weaker standalone `π` benchmark from a sufficient visitation bridge) — Implemented:** Restored `"at most one (including zero, when the paper proof is already complete)"` in `Gate 2` across [meta-proof-plan.md](../meta-proof-plan.md), [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md), explicitly separating a sufficient bridge to universal visitation from an independently valuable weaker benchmark on `π`.
+- **I7 (New — Make `Gate 1` shift-window comparison operational with reduced fractions, `2`-adic preperiod, and explicit target-interval interior error margin) — Implemented:** Specified reduced `p_n / q_n` (`gcd(p_n, q_n) = 1`, `q_n = 2^(a_n) * q_{n,odd}` with `q_{n,odd}` odd), the `2`-adic preperiod `⌈a_n / 4⌉`, `ord_{q_{n,odd}}(16)`, and the usable shift window where `abs(16^t * (p_n / q_n - π))` stays within the target interval's interior error margin in [meta-proof-plan.md](../meta-proof-plan.md), [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md).
+
+- **Focused follow-up recheck 2 (`01a2af35-cea8-7803-a92c-63da8a4dcd41`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`128,847` input tokens [`73,311` cached] + `3,716` output tokens, `1m21s` wall time, exit `0`).
+  - Reviewed baseline & 11-file staged diff: baseline `1cdb2942336666ca5bd3dd1d6ab036dc81111d8f`, staged diff `/tmp/pi-m4-basis-audit-recheck2-20261225/diff.patch` (`89,762` bytes, SHA-256 `aaafd7b7cd9f70492672f80fbb389251c0a5847f740d1def21f83357e5b75db6`), inline packet `/tmp/pi-m4-basis-audit-recheck2-20261225/recheck2_packet.md` (`191,071` bytes, SHA-256 `bfd72943290be735ad14bb3c3f2cb7c9d411b14ba750c3070186f0a21cce1735`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (staged version `d185b183b2a3fe6c67acdfc9018f5c17fec563ec09b3d65a32c9dc2a5531cf2f`),
+    - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+  - OpenAI meter before & after: `20%` remaining (`2026-12-25T21:57:30.958153Z`) -> `20%` remaining (`2026-12-25T21:59:23.788305Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-basis-audit-recheck2-20261225/recheck2_response.md` (`9,408` bytes, SHA-256 `dec1a0a40601dec92c3b85ff2a191fbded02df1180af2f02191eb5911c4ad0c4`).
+
+> ## 1. Verdict
+>
+> **Request one minor documentation correction before acceptance.** D1, D2, D4 and D5 are resolved. D3 remains narrowly outstanding. All seven previously identified improvements are implemented, and Q1 is resolved.
+>
+> The mathematical justification for admitting non-BBP routes into M4 is sound. The revised portfolio merits its proposed reversible pilot. Its effectiveness remains unmeasured.
+>
+> Reviewed the supplied 11-file staged diff against baseline `1cdb2942336666ca5bd3dd1d6ab036dc81111d8f`, supplied SHA-256 `aaafd7b7cd9f70492672f80fbb389251c0a5847f740d1def21f83357e5b75db6`.
+>
+> ### Mathematical assessment
+>
+> Write \(H(x)\) for arbitrarily late visits of \(\{16^n x\}\) to every open interval inside \([0,1]\).
+>
+> | Obligation | Assessment |
+> |---|---|
+> | \(V\iff H(\pi)\) | Supported by the supplied Lean sources, preserving recurrence index \(n+1\), recurrence range and vanishing tail. |
+> | \(H(r\pi+s)\iff H(\pi)\) | Supported for fixed \(r,s\in\mathbb Q\), \(r\ne0\), chosen before interval and threshold quantification. |
+> | \(H(\pi)\Rightarrow\) hexadecimal disjunctivity | Supported by the open-interval-to-cylinder transfer and positivity of π. |
+> | Unconditional universal visitation | **Open.** No documentation change discharges this obligation. |
+>
+> The M4/M5 separation remains intact.
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> **D1 — Medium. Mandatory independent review.**
+>
+> `docs/meta-proof-plan.md`, Gates 2–3, and `docs/proof-plan.md:607` preserve independent changed-file acceptance review across all scout stages. A rejected scout producing a committed countermodel remains subject to review. Exploratory criticism cannot substitute for acceptance review.
+>
+> **D2 — Medium. Affine coefficient restrictions.**
+>
+> The revised active prompts, plans, workflow and research log consistently require fixed rational coefficients with a nonzero multiplier. The detailed statements preserve the quantifier order required by `AffineOrbit.hitsOpenIntervals_late_rat_affine_iff`.
+>
+> **D4 — Medium. Markdown table delimiters.**
+>
+> `docs/proof-plan.md:607` now uses `abs(16^t * (p_n / q_n - π))`. Independent inspection of the supplied source identifies four pipe delimiters in that row and four in `docs/proof-workflow.md:211`, consistent with their three-column tables. The S2/S3 entries and stopping instructions remain inside the intended final cell.
+>
+> Rendered Markdown was not independently inspected.
+>
+> **D5 — Medium. Route suspension and promotion rules.**
+>
+> `docs/meta-proof-plan.md`, symmetric stopping criteria, `docs/proof-plan.md:607`, and `docs/research-log.md`, meta-proving update item 3, now distinguish the operational cases coherently.
+>
+> | Trigger | Eligible replacement | Rejected or absent replacement |
+> |---|---|---|
+> | Representation seal | Suspend sealed route immediately and promote eligible scout | Suspend sealed route and open a fresh bounded investigation |
+> | Three-cycle qualifying stall | Freeze or demote incumbent and promote eligible scout | Select another bounded investigation |
+> | Dominance crossover | Promote qualifying scout and retain outgoing route only if eligible | Crossover prerequisites are unsatisfied |
+>
+> The earlier separating example involving a sealed BBP primary and rejected Gate 0 scout no longer produces an instruction to promote the rejected scout or fund the sealed route.
+>
+> ### Remaining
+>
+> **D3 — Low severity. The Frame Card retains one unexplained technical detail.**
+>
+> **Location** — `docs/m4-handoff.md:22`, `docs/handoff-template.md:9–19`, `docs/meta-proof-plan.md` under “Asynchronous human outside-the-frame check-ins,” and the corresponding compliance statement in `docs/research-log.md`.
+>
+> The revised headings and populated card remove the previously identified internal codes and specialist terminology. The third line still contains:
+>
+> > Euler's exponential formula (`e^(iπ) + 1 = 0`)
+>
+> The equation introduces unexplained mathematical notation into a card whose explicit contract requires everyday language and places technical details below the card. A reader unfamiliar with complex numbers cannot recover the intended connection from the equation alone.
+>
+> **Proposed repair** — Move the equation into the surrounding technical handoff. The third line could read:
+>
+> > Our current approach leaves out what circles and waves tell us about π, as well as other ways of approximating π with fractions.
+>
+> This preserves the intended outside perspective without requiring familiarity with complex exponentials.
+>
+> **Verification** — Read the five populated lines against the revised template, confirming that the mathematical equation remains available below the card if needed.
+>
+> High confidence in the narrow contract discrepancy. Proposed wording is untested. Current documentation scope only.
+>
+> ### New
+>
+> None.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> | ID | Assessment |
+> |---|---|
+> | **I1** | Gate 0 distinguishes target-domain counterexamples, restricted-mechanism countermodels and cross-domain analogues. Rejection is appropriately scoped. |
+> | **I2** | Gate 2 excludes bundled old gaps and equivalent reformulations, requiring identifiable leverage and a discriminating next test for a surviving obligation. |
+> | **I3** | The portfolio allocation is explicitly provisional and reversible. Cycle 9 evaluates cumulative cost, unsuccessful scouts, eliminated mechanisms, new constraints and displaced primary work against single-primary execution. |
+> | **I4** | Carbon’s authority, eligibility conditions, in-scope reallocation, Frame Card notification and escalation boundaries are consistent with the repaired D5 rules. |
+> | **I5** | Proof-search tractability and ordinary build/audit maintenance are accurately distinguished from logical equivalence and sunk formalization. |
+> | **I6** | Gate 2 permits zero remaining obligations when the paper proof is complete and separates weaker π benchmarks from sufficient universal-visitation bridges. |
+> | **I7** | Gate 1 specifies reduced fractions, denominator decomposition, preperiod, multiplicative order and the target interval's interior error margin. |
+>
+> For I7, the arithmetic is consistent. In reduced form, multiplication by \(16^t=2^{4t}\) removes the denominator's entire power-of-two component precisely when \(4t\ge a_n\). The preperiod is therefore \(\lceil a_n/4\rceil\), followed by the period determined by \(\operatorname{ord}_{q_{n,\mathrm{odd}}}(16)\).
+>
+> The approximation must remain sufficiently accurate at the same shift used for the interval witness. A long eventual period alone supplies no visitation conclusion. The revised Gate 1 comparison captures that distinction.
+>
+> **Investment decision under I3** — Pilot the bounded portfolio through the scheduled process review. The supplied evidence supports the screening design, with its effectiveness and resource savings still unknown.
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> None.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Resolved
+>
+> **Q1 — Multiplicative-order notation.**
+>
+> The revised definition uses
+>
+> \[
+> \operatorname{ord}_{q_{n,\mathrm{odd}}}(16)
+> =\min\{t\ge1:16^t\equiv1\pmod{q_{n,\mathrm{odd}}}\}.
+> \]
+>
+> The relationship to the power-of-two preperiod and usable approximation window is explicit. The original ambiguity is resolved.
+>
+> ### Remaining
+>
+> None from either prior review.
+>
+> ### New
+>
+> None requiring additional mathematical evidence for this documentation-only update. The portfolio's empirical effectiveness remains an acknowledged future evaluation under I3.
+>
+> ## 5. Coverage and limitations
+>
+> ### Required guides read in full
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` — staged version | `d185b183b2a3` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection** — Read all eleven supplied diff sections, both embedded prior reviews and their dispositions, and all five supplied Lean reference modules. Reconstructed the mathematical transfers, inspected the two changed table rows, traced route-selection cases, and examined scout eligibility, review independence, Frame Card compliance, research cadence, milestone boundaries and deferred publication scope.
+>
+> The patch preserves the one-active-helper/reviewer ceiling and introduces no Lean dependency or trust-policy change. Cycle 5 remains the last completed research cycle.
+>
+> **Caller receipts only** — The 39 passing tests, documentation validation covering 121 tracked Markdown files, Python pipe-count assertions, both whitespace checks and unchanged protected-file comparison. These commands were not independently executed.
+>
+> **Material limits** — The local command host was disabled. I could not independently verify the live checkout, staged bytes, supplied hashes, rendered Markdown or surrounding files outside the packet. No builds, probes, network access, delegation, Git mutations or file changes were performed. Mathematical verification was source-level, without fresh kernel or axiom-audit execution.
+>
+> **Review-cycle disposition** — Four defects resolved, one low-severity documentation defect remaining, zero new defects. All seven improvements implemented. Q1 resolved, with no new evidence questions.
+>
+> Resolve the remaining D3 wording discrepancy before acceptance. `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+**Caller dispositions on focused recheck 2 (`01a2af35-cea8-7803-a92c-63da8a4dcd41`):**
+
+- **D3 (Remaining, Low — Line 3 of populated Frame Card in `docs/m4-handoff.md` retained `Euler's exponential formula (e^(iπ) + 1 = 0)`) — Implemented:** Removed the complex-exponential equation and remaining proper-noun/tool names from the five populated lines in [m4-handoff.md](../m4-handoff.md) (line 3 now reads: *"Our current approach leaves out what circles and waves tell us about π, as well as other ways of approximating π with flexible families of fractions—relying only on that one four-term fraction formula and the single fact that π is not a fraction."*), keeping technical equation references in the surrounding documentation and roadmap.
+
+- **Focused follow-up recheck 3 (`01a2af39-038c-7f43-8205-37ffe1448ab2`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`134,550` input tokens [`76,140` cached] + `2,513` output tokens, `58s` wall time, exit `0`).
+  - Reviewed baseline & 11-file staged diff: baseline `1cdb2942336666ca5bd3dd1d6ab036dc81111d8f`, staged diff `/tmp/pi-m4-basis-audit-recheck3-20261225/diff.patch` (`100,567` bytes, SHA-256 `6901bfd764fae93bf4de93074c3e61ef2afe011f14e70ec0c22bda4f6a65fb85`), inline packet `/tmp/pi-m4-basis-audit-recheck3-20261225/recheck3_packet.md` (`201,875` bytes, SHA-256 `69cd55d748d092c812a109960b25f8fe4955ada0a243158a7600c19b177c990b`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (staged version `d185b183b2a3fe6c67acdfc9018f5c17fec563ec09b3d65a32c9dc2a5531cf2f`),
+    - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+  - OpenAI meter before & after: `20%` remaining (`2026-12-25T22:00:56.649240Z`) -> `20%` remaining (`2026-12-25T22:02:28.146272Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-basis-audit-recheck3-20261225/recheck3_response.md` (`9,000` bytes, SHA-256 `21521057c7e03e63c0efc2a527b31382d47dbf36f170e58f1f9140078f6f5654`).
+
+> ## 1. Verdict
+>
+> **Approve the documentation-only update.** D3 is resolved. D1, D2, D4 and D5 remain resolved, all seven improvements remain implemented, and Q1 remains resolved. No new acceptance-blocking findings.
+>
+> Reviewed the supplied 11-file staged diff against baseline `1cdb2942336666ca5bd3dd1d6ab036dc81111d8f`, supplied SHA-256 `6901bfd764fae93bf4de93074c3e61ef2afe011f14e70ec0c22bda4f6a65fb85`.
+>
+> The mathematical justification for admitting non-BBP routes into M4 remains sound. The proposed portfolio merits its reversible pilot, with effectiveness still unmeasured.
+>
+> ### Mathematical assessment
+>
+> Write \(H(x)\) for arbitrarily late visits of \(\{16^n x\}\) to every nonempty open interval inside \([0,1]\).
+>
+> | Obligation | Assessment |
+> |---|---|
+> | \(V\iff H(\pi)\) | Supported by the supplied Lean sources, preserving recurrence index \(n+1\), recurrence range and vanishing tail. |
+> | \(H(r\pi+s)\iff H(\pi)\) | Supported for fixed \(r,s\in\mathbb Q\), \(r\ne0\), chosen before interval and threshold quantification. |
+> | \(H(\pi)\Rightarrow\) hexadecimal disjunctivity | Supported by open-interval-to-cylinder transfer and positivity of π. |
+> | Unconditional universal visitation | **Open.** The documentation update discharges no new mathematical obligation. |
+>
+> The M4/M5 boundary remains intact.
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> **D3 — Low. Plain-English Frame Card.**
+>
+> `docs/m4-handoff.md:20–24`, `docs/handoff-template.md:9–19`, `docs/meta-proof-plan.md` under “Asynchronous human outside-the-frame check-ins,” and the corresponding research-log entry.
+>
+> I independently checked each populated line against the revised contract.
+>
+> | Line | Assessment |
+> |---|---|
+> | 1. Main Goal | Accurately states the finite-word occurrence problem in ordinary language. |
+> | 2. Main Approach | Describes the fraction-based approach and concentration risk without internal identifiers or unexplained formulas. |
+> | 3. What This Leaves Out About π | Removes the complex-exponential equation and named specialist formula. Circles, waves and alternative fraction approximations convey the intended outside perspective. |
+> | 4. Backup Approach | Describes the queued alternatives without scout codes or specialist names and preserves their preliminary status. |
+> | 5. Where We Might Be Fooling Ourselves | Identifies the finite-to-unbounded inference gap in one sentence without claiming universal separation. |
+>
+> The technical exponential identity remains available in `docs/meta-proof-plan.md` under the five-coordinate menu. Its appearance in the historical review record appropriately preserves the original finding.
+>
+> **D3 is fully resolved.** The research-log compliance statement is consistent with the populated card.
+>
+> **D1 — Medium. Mandatory independent review.**
+>
+> `docs/meta-proof-plan.md`, Gates 2–3, and `docs/proof-plan.md:607` preserve mandatory independent review of committed artifacts from every scout stage. A rejected scout producing a substantive countermodel remains subject to review. Exploratory criticism cannot substitute for acceptance review.
+>
+> **D2 — Medium. Affine coefficient restrictions.**
+>
+> The revised active prompts, plans, workflow and research log retain fixed rational coefficients and a nonzero multiplier. Their substantive formulations preserve the quantifier order of `AffineOrbit.hitsOpenIntervals_late_rat_affine_iff`.
+>
+> **D4 — Medium. Markdown table integrity.**
+>
+> `docs/proof-plan.md:607` retains the `abs(...)` expression. Independent inspection of the supplied source identifies four pipe delimiters in that row and four in `docs/proof-workflow.md:211`, consistent with their three-column tables. The scout queue and stopping instructions remain within the intended cells.
+>
+> **D5 — Medium. Route suspension and promotion.**
+>
+> `docs/meta-proof-plan.md`, symmetric stopping criteria, `docs/proof-plan.md:607`, and `docs/research-log.md`, meta-proving update item 3, retain consistent operational distinctions.
+>
+> | Trigger | Required disposition |
+> |---|---|
+> | Representation seal | Immediately suspend the sealed route. Promote an eligible replacement or open a fresh bounded investigation. |
+> | Qualifying three-cycle stall | Freeze or demote the incumbent. Promote an eligible scout or select another investigation. |
+> | Dominance crossover | Promote a qualifying scout. Retain the outgoing route as scout only while eligible. |
+>
+> The earlier separating case involving a sealed primary and a rejected Gate 0 scout no longer mandates either funding the sealed route or promoting the rejected candidate.
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> None.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> | ID | Independent recheck |
+> |---|---|
+> | **I1** | Gate 0 retains the distinction between target-domain counterexamples, restricted-mechanism countermodels and cross-domain analogues. |
+> | **I2** | Gate 2 retains its prohibition on bundled old gaps and equivalent reformulations, requiring identifiable leverage and a discriminating next test for a surviving obligation. |
+> | **I3** | The allocation remains explicitly provisional and reversible. Cycle 9 evaluates cumulative costs, unsuccessful scouts, eliminated mechanisms, new constraints and displaced primary work against single-primary execution. |
+> | **I4** | Carbon’s operational authority, eligibility restrictions, Frame Card notification and escalation boundaries remain consistent with D5. |
+> | **I5** | The revised proof-search terminology and ordinary build/audit maintenance requirements remain accurate. |
+> | **I6** | Gate 2 accepts completed paper arguments with zero remaining obligations and distinguishes weaker π benchmarks from sufficient visitation bridges. |
+> | **I7** | Gate 1 retains reduced fractions, denominator decomposition, preperiod, multiplicative order and the target interval’s interior error margin. |
+>
+> For I7, the preperiod calculation is consistent. Multiplication by \(16^t=2^{4t}\) removes the denominator’s power-of-two component precisely when \(4t\ge a_n\), giving \(\lceil a_n/4\rceil\). The usable approximation window must cover the shift used for the interval witness.
+>
+> **Investment decision under I3.** Pilot the bounded portfolio through its scheduled process review. Its effectiveness, time savings and resource efficiency remain empirical questions.
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> None.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Resolved
+>
+> **Q1 — Multiplicative-order notation.**
+>
+> The revised definition remains mathematically correct.
+>
+> \[
+> \operatorname{ord}_{q_{n,\mathrm{odd}}}(16)
+> =\min\{t\ge1:16^t\equiv1\pmod{q_{n,\mathrm{odd}}}\}.
+> \]
+>
+> The meta-plan and scout priority entry retain the intended relationship between eventual period, power-of-two preperiod and usable approximation accuracy. A long eventual period alone supplies no visitation conclusion.
+>
+> ### Remaining
+>
+> None from the prior reviews.
+>
+> ### New
+>
+> None requiring additional mathematical evidence for this documentation-only update. The portfolio’s future empirical evaluation remains covered by I3.
+>
+> ## 5. Coverage and limitations
+>
+> ### Required guides read in full
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` — staged version | `d185b183b2a3` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** Read all eleven supplied diff sections, all three embedded previous reviews and their dispositions, and all five supplied Lean reference modules. Reconstructed the mathematical transfers, checked the five populated Frame Card lines, inspected table delimiters, traced route-selection cases, and examined scout eligibility, independent review, research cadence, milestone boundaries and deferred publication scope.
+>
+> The supplied patch preserves the one-active-helper/reviewer ceiling, introduces no Lean dependency or trust-policy change, and leaves Cycle 5 as the last completed research cycle.
+>
+> **Caller receipts only.** The 39 passing tests, documentation validation covering 121 tracked Markdown files, both whitespace checks and unchanged protected-file comparison. I did not execute these checks independently.
+>
+> **Material limits.** The local command host was disabled. I could not independently verify live checkout state, staged bytes, supplied hashes, rendered Markdown or files outside the packet. The complete inline packet supported the requested source-level review. No builds, probes, network access, delegation, Git mutations or file changes were performed. No fresh kernel or axiom-audit verification was performed.
+>
+> **Review-cycle disposition.** Five defects resolved, zero remaining or new defects. Seven improvements implemented, zero remaining or new improvements. Q1 resolved, with zero remaining or new acceptance-blocking questions.
+>
+> **The supplied documentation update is acceptable within its stated scope.** `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+**Meta-proving & basis-audit update acceptance review summary.** Four complete independent acceptance-review passes (`01a2af2a-6228-7bc3-aff0-6d5689bbc9fa`, `01a2af31-989e-7b30-ab82-76f1424d16f3`, `01a2af35-cea8-7803-a92c-63da8a4dcd41`, `01a2af39-038c-7f43-8205-37ffe1448ab2`). Five documentation defects (`D1–D5`) fixed (`0` remaining or new defects), seven nonblocking improvements (`I1–I7`) implemented (`0` remaining or new improvements, `0` deferred), and one open question (`Q1`) resolved (`0` acceptance-blocking questions remaining). Subsequent edits record this final review receipt only in `docs/research-log.md` and `docs/m4-handoff.md`, keeping all other files byte-identical to the approved patch `6901bfd764fae93bf4de93074c3e61ef2afe011f14e70ec0c22bda4f6a65fb85`. `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.

@@ -13,13 +13,24 @@ At the next authorized strategy checkpoint compare provisional choices with
 actual decisions. Evaluate the added cost and benefit at process review.
 V, its indexing and all theorem contracts remain unchanged.
 
-### Active M4 session checkpoint — 2026-12-25 (Research cycles 1–5)
+### Active M4 session checkpoint — 2026-12-25 (Research cycles 1–5 + meta-proving basis-audit update)
 
-- **Checkout & cycle count:** `feature/attempt-11` from baseline `3900280`
-  (Cycle 1 published at `512d71d`, Cycle 2 published at `abab035`, Cycle 3 &
-  Strategy Review published at `4fa7960`, Cycle 4 published at `0cf1354`).
+#### Plain-English Frame Card (updated 2026-12-25)
+
+1. **Main Goal:** Prove that every finite string of base-16 digits appears somewhere in the base-16 expansion of π.
+2. **Main Approach (~80% provisional pilot):** Approximate shifted multiples of π using fractions from a classic 1997 four-term base-16 formula (sped up with powers of 5) and try to prove those consecutive shifts cannot bunch up into a small set of buckets.
+3. **What This Leaves Out About π:** Our current approach leaves out what circles and waves tell us about π, as well as other ways of approximating π with flexible families of fractions—relying only on that one four-term fraction formula and the single fact that π is not a fraction.
+4. **Backup Approach (~20% provisional pilot):** Queued for our next strategy check-in (tested on paper and exact arithmetic first, before writing any formal proof code): building flexible families of fraction approximations to π where neighboring fractions cannot collapse onto one another, ahead of linking base-16 digit shifts with base-3 or base-5 shifts.
+5. **Where We Might Be Fooling Ourselves:** Our finite tests separate π from five misleading examples, but modified formulas can still produce matching fractions at any single scale, and we still lack a reason why π's spread-out behavior must continue at every larger scale.
+
+- **Checkout & cycle count:** `feature/attempt-11-parallel` (branched at Cycle 5 commit `1cdb294` from `feature/attempt-11` baseline `3900280`; Cycle 1 `512d71d`, Cycle 2 `abab035`, Cycle 3 &
+  Strategy Review `4fa7960`, Cycle 4 `0cf1354`, Cycle 5 `1cdb294`).
   Completed **Research cycles 1, 2, 3, 4, and 5** plus the scheduled **Cycle 3
-  Strategy Review** under the 2026-12-24 unified research process
+  Strategy Review** under the 2026-12-24 unified research process; the
+  2026-12-25 meta-proving update adds Basis-Point Audits, framing-bias controls,
+  the `K = 2` `Gate 0`–`Gate 3` multi-basis funnel, symmetric route-stopping
+  criteria, and this Plain-English Frame Card without advancing the research
+  cycle count
   ([Cycle 1 receipt](research-log.md#research-cycle-1--2026-12-25--dyadic-permitted-shift-equivalence-irrational-sum-countermodels-and-wall-c-anchor-rigidity),
   [owner](m4-fourier-windows.md#exact-sparse-window-equivalence-irrational-sum-countermodels-and-wall-c-dyadic-rigidity);
   [Cycle 2 receipt](research-log.md#research-cycle-2--2026-12-25--weyl-free-one-sided-bbp-disjunctivity-and-intermediate-block-transfer-test),
@@ -59,6 +70,22 @@ V, its indexing and all theorem contracts remain unchanged.
     reading `2026-12-25T17:08:38.895210Z`): `29%` remaining (`71%` used; `9` points
     used from `38%` session baseline, `29%` authorized weekly allowance remaining,
     `31793.4978140000` credits unchanged).
+  - Meta-proving process update pre-review baseline (`2026-12-25T21:38:44.469190Z`
+    and `2026-12-25T21:44:55.593080Z`, same account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`,
+    `prolite`, `reset_at: 2026-12-27T00:55:01.000000Z`, `stale: false`): `21%`
+    remaining (`79%` used, reflecting intervening account-wide usage charged
+    conservatively; `credit_balance = 31793.4978140000` unchanged, `0` paid credit
+    spend). Post-initial-review reading (`01a2af2a-6228-7bc3-aff0-6d5689bbc9fa`,
+    `2026-12-25T21:48:00.796594Z`): `21%` remaining (`0` points drop). Pre-recheck-1
+    (`2026-12-25T21:52:50.436079Z`) and post-recheck-1 (`01a2af31-989e-7b30-ab82-76f1424d16f3`,
+    `2026-12-25T21:54:53.185645Z`): `20%` remaining (`1` point charged conservatively
+    across the account window). Pre-recheck-2 (`2026-12-25T21:57:30.958153Z`) and
+    post-recheck-2 (`01a2af35-cea8-7803-a92c-63da8a4dcd41`,
+    `2026-12-25T21:59:23.788305Z`): `20%` remaining (`0` points drop). Pre-recheck-3
+    (`2026-12-25T22:00:56.649240Z`) and post-recheck-3 (`01a2af39-038c-7f43-8205-37ffe1448ab2`,
+    `2026-12-25T22:02:28.146272Z`): `20%` remaining (`0` points drop; `20%`
+    authorized weekly allowance remaining, `credit_balance = 31793.4978140000`
+    unchanged).
 - **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–5:**
   - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
     shared invariants; synthesizing Astra's rational-perturbation test produced
@@ -135,6 +162,11 @@ V, its indexing and all theorem contracts remain unchanged.
     Cycle 6 runs the scheduled **Cycle 6 Strategy Review** alongside comparing
     direct active-direction `C(4)` bounds vs. chord-slope variance `V_{N_r}` and
     orthogonal multi-anchor / Padé routes.
+- **Deferred backlog / to-do (2026-12-25):** Write up the pre-compiled multi-gate
+  barrier filter + Basis-Point Audit methodology and accompanying Lean wrapper
+  into a rigorous paper (developed in-repo, frozen into a separate companion
+  artifact repo at submission); see
+  [Deferred publication and companion artifact plan](standalone-paper-draft.md#deferred-publication-and-companion-artifact-plan).
 
 ## Research process transition — 2026-12-24
 

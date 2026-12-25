@@ -95,7 +95,16 @@ select a cheap test with negligible gain merely because it costs less.
 
 Start authorized cycles with the [operating summary](docs/meta-proof-plan.md#operating-summary).
 Use [path finding](docs/meta-proof-plan.md#5-finding-a-path-through-intermediate-objects)
-to connect known facts to sufficient conditions. Retire refuted claims immediately
+to connect known facts to sufficient conditions. Distinguish root problem
+objects (`Real.pi`, hexadecimal cylinders, `hexadecimalOrbit Real.pi`) from
+coordinate-frame adapters such as the BBP recurrence `V`: logical equivalence
+does not guarantee equal proof-search tractability. Run [basis-point audits and stage-gated scouts](docs/meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration)
+at strategy reviews and same-wall stalls without thrashing or granting sunk-cost
+immunity to the incumbent route. When the user questions a foundational basis or
+proposes an outside angle, evaluate what the current frame discards rather than
+defending sunk formalization. Keep the non-blocking
+[plain-English Frame Card](docs/meta-proof-plan.md#asynchronous-human-outside-the-frame-check-ins)
+updated at strategy reviews and handoffs. Retire refuted claims immediately
 and test substantive repairs as new candidates. Record the next decision and
 [review cadence](docs/meta-proof-plan.md#9-periodic-evaluation-and-strategy-revision)
 in the [cycle receipt](docs/proof-workflow.md#cycle-procedure-and-compact-receipt).

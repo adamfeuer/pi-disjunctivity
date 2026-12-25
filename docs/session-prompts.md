@@ -27,9 +27,16 @@ Read the [operating summary](meta-proof-plan.md#operating-summary) and
 Inspect the branch, HEAD, index, and working tree. Preserve unrelated work.
 Read [the M4 handoff](m4-handoff.md), the latest relevant entries in the
 [research log](research-log.md), and [the V contract](proof-plan.md#5-prove-the-missing-universal-visitation-theorem).
-The goal remains arbitrarily late visits of the fixed initialized BBP
-recurrence to every open interval in `[0,1]`, using recurrence index `n+1`
-for orbit index `n`.
+For the BBP-frame track, the goal is arbitrarily late visits of the fixed
+initialized BBP recurrence to every open interval in `[0,1]`, using recurrence
+index `n+1` for orbit index `n` (`V`). Because `B2–B4` and
+[AffineOrbit.lean](../PiDisjunctivity/AffineOrbit.lean) link `V`
+bidirectionally to arbitrarily late open-interval visits of
+`Int.fract ((16 : ℝ) ^ n * Real.pi)` (and `(r : ℝ) * Real.pi + (s : ℝ)` for
+fixed `r s : ℚ` with `r ≠ 0`, chosen outside the interval and threshold
+quantifiers), bounded non-BBP routes establishing late open-interval visits of
+`Real.pi` (or such a fixed rational-affine transform) are also in scope under the
+[basis-point audit, `K = 2` Core + Scout portfolio, `Gate 0`–`Gate 3` funnel, and symmetric route-stopping rules](meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration).
 
 Start with the [checked dyadic transfer](../PiDisjunctivity/BBP/DyadicComparison.lean)
 and the [avoiding comparison model](m4-fourier-windows.md#both-resources-alone-do-not-supply-selected-target-hits).
@@ -53,8 +60,11 @@ discharge the universal claim.
   at a time. Start fresh for changed questions. Rotate invention and criticism,
   restore the full failure history before integration and test disagreements.
 - Follow the existing [review count](meta-proof-plan.md#9-periodic-evaluation-and-strategy-revision).
-  Seek an independent Astra strategy assessment every third cycle and a process
-  assessment every ninth, combining them when due. If optional consultation is
+  Seek an independent Astra strategy assessment every third cycle (including the
+  [Basis-Point Audit](meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration)
+  and refreshing the [plain-English Frame Card](meta-proof-plan.md#asynchronous-human-outside-the-frame-check-ins))
+  and a process assessment every ninth, combining them when due. Use clean-room
+  prompts when scouting an orthogonal basis. If optional consultation is
   unavailable or unaffordable, record why and perform the assessment locally.
   Consultations never replace mandatory review.
 

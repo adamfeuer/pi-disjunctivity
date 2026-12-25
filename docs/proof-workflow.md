@@ -103,8 +103,8 @@ Test — decisive check and possible decisions for pass / fail / inconclusive
 After — evidence and limits, π obligation before and after, other outcomes
 Repair or synthesis — provisional decision before repair, change, test result and remaining gap
 If consulted — Carbon's prior choice, Astra's contribution, disagreement, evidence and cost
-Decision — reason, cost if known, next bounded question or reopening condition
-Review when due — strategy or process decision, changed record, next review
+Decision — reason, cost if known, next bounded question or reopening condition (track R_same & Traction-Ladder rung)
+Review when due — strategy/basis-point or process decision, Frame Card update, changed record, next review
 ```
 
 Before substantive development, record:
@@ -208,6 +208,7 @@ prompt. Reuse the same research cycle number across passes. No nested delegation
 | Mode | Material to supply | Expected return |
 | --- | --- | --- |
 | Independent exploration | Exact problem, established facts, essential failures and constraints. Omit preferred strategy and proposed solution initially. | A candidate path and its first unsupported step |
+| Clean-room orthogonal-basis scout | Root goal (`closure (hexadecimalOrbit Real.pi) = [0,1]` + fixed rational-affine invariance `(r : ℝ) * Real.pi + (s : ℝ)` for fixed `r s : ℚ`, `r ≠ 0`), representation-free `Gate 0` barriers (distinguishing target-domain Cantor `3 + K_w` counterexamples, frame countermodels, and cross-domain period analogues), and one-line exclusion of the incumbent frame (`bbpRecurrence` / 1D Bailey–Crandall forcing). Omit BBP files/definitions initially; restore full history before `Gate 2`–`Gate 3` investment. | A non-BBP candidate basis, its `Gate 0` survival classification, and a `Gate 1` exact-arithmetic scale/slack check |
 | Collaborative synthesis | Both proposals, full relevant history, inputs, outputs and losses | A connecting lemma or demonstrated mismatch |
 | Adversarial examination | Complete argument, relevant sources, assumptions and evidence | Strongest objection, surviving gap and distinguishing test |
 | Independent reconstruction | Exact claim and permitted inputs with the derivation withheld | Independently derived steps or the point reconstruction fails |

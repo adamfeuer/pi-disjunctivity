@@ -9597,3 +9597,82 @@ receipts. No substantive follow-up was needed.
 - **If consulted** — Pre-recorded Carbon provisional plan (`faf5b081...`), then consulted read-only `gpt-6.3-astra` exploration (`01a2ab92-9f32-7023-8aa7-adc07a03c270`, `23,851` tokens, `6m33s`; OpenAI meter `33%` immediately after call and `31%` at pre-review checkpoint `2026-12-25T16:43:13.038038Z`, credits `31793.4978140000` unchanged).
 - **Decision** — Retire pure `{1, 5} mod 8` top-octave pole survival in [current M4 priorities](proof-plan.md#current-m4-priorities) and proceed into **Research cycle 6** paired with the **scheduled Cycle 6 Strategy Review** (`docs/meta-proof-plan.md#strategy-review`): investigate the compatible-chord-pair second-moment equation for `V_{N_r}` alongside `{1,5}`–`{3,7}` cross-stratum coupling and Euler–Beta steps, while independently evaluating orthogonal multi-anchor `N`-averaging and Padé/Hankel Wronskian routes.
 - **Review when due** — Independent Astra changed-file acceptance review completed across initial pass (`01a2ae17-94da-7523-931e-23576e3f17cb`) and two focused rechecks (`01a2ae26-5e62-7753-9ff4-26d3b79de928`, `01a2ae2b-e08e-70f3-9531-63bd79c705ed`, strictly separate from advisory exploration session `01a2ab92-9f32-7023-8aa7-adc07a03c270`; OpenAI meter `29%` remaining at `2026-12-25T17:08:38.895210Z`, credits `31793.4978140000` unchanged): `0` Lean defects, `9` defects (`D1–D9`) fixed (`0` remaining defects), `8` nonblocking improvements (`I1–I8`) implemented, and `Q1–Q2` resolved with `0` remaining questions ([review record](agy-reports/m4-continuation-review.md#independent-astra-changed-file-acceptance-review--cycle-5)); scheduled Strategy Review due next at **cycle 6** (and Process Review at **cycle 9**).
+
+## 2026-12-25 — M4 meta-proving update: basis-point audits, framing-bias controls, and bounded multi-basis funnel
+
+User-requested meta-proving and roadmap update on `feature/attempt-11-parallel`
+from Cycle 5 baseline `1cdb294`. Documentation only: no Lean file, toolchain
+pin, definition, or theorem contract was changed, and no mathematical proof
+progress on `V`, `Hπ`, or `PiHexadecimalDisjunctivity` is claimed (`V` and M4
+remain open; Cycle 5 remains the last completed research cycle, with
+**Research cycle 6** and the scheduled **Cycle 6 Strategy Review** next).
+
+Updated [AGENTS.md](../AGENTS.md), [meta-proof-plan.md](meta-proof-plan.md),
+[proof-plan.md](proof-plan.md), [proof-workflow.md](proof-workflow.md),
+[proof-attempt-session-prompt.md](proof-attempt-session-prompt.md),
+[session-prompts.md](session-prompts.md), [handoff-template.md](handoff-template.md),
+[m4-handoff.md](m4-handoff.md), and [standalone-paper-draft.md](standalone-paper-draft.md)
+to adopt:
+
+1. **Root-versus-frame distinction and contract clarity:** Explicit separation
+   of BBP-independent root objects (`Real.pi`, hexadecimal cylinders,
+   `hexadecimalOrbit Real.pi`, and fixed rational-affine transforms
+   `(r : ℝ) * Real.pi + (s : ℝ)` for fixed `r s : ℚ` with `r ≠ 0`, chosen
+   outside the interval and threshold quantifiers) from BBP-frame objects
+   (`bbpRecurrence`, `bbpPartialSum`, `R_{N,k}`), clarifying that logical
+   equivalence (`T ↔ V`) does not guarantee equal proof-search tractability and
+   that non-BBP routes establishing late open-interval visits of
+   `Int.fract ((16 : ℝ) ^ n * Real.pi)` (or such a fixed rational-affine
+   transform) are in scope for M4 (leaving M5 final conjecture assembly separate).
+2. **Level 2.5 Basis-Point Audits & framing-bias circuit breakers:** Five-coordinate
+   defining menu of `π`, clean-room orthogonal-basis scout prompts (withholding
+   BBP files/definitions initially before restoring full history at `Gate 2`–`Gate 3`),
+   Frame-Artifact vs. True-Impostor countermodel diagnosis, terminology hygiene,
+   and non-defensive evaluation of outside-frame proposals.
+3. **Provisional `K = 2` Core + Scout portfolio pilot, `Gate 0`–`Gate 3` cost
+   funnel, and symmetric route-stopping criteria:** Provisional ~80/20 split
+   evaluated at the Cycle 9 process review (at most one active helper/reviewer,
+   `K = 3` only for a one-cycle `Gate 0`–`Gate 1` scout tournament), mandatory
+   `Gate 0` (distinguishing target-domain counterexamples, frame countermodels,
+   and cross-domain period analogues) → `Gate 1` (exact-arithmetic scale & slack
+   `Δ` probe comparing `ord_{q_{n,odd}}(16)` and `2`-adic preperiod `⌈a_n / 4⌉`
+   of reduced `p_n / (2^(a_n) * q_{n,odd})` against the usable shift window
+   within the target interval's interior error margin, no Lean) → `Gate 2`
+   (exploratory adversarial paper bridge leaving at most one—including zero—non-conjunctive,
+   non-reformulative obligation with new `π` leverage, distinguishing a
+   visitation bridge from a weaker `π` benchmark and never replacing mandatory
+   changed-file review) screening before `Gate 3` Lean investment (preserving
+   independent changed-file acceptance review on all committed artifacts from
+   any gate), ranked non-BBP scout queue (`(S1)` Padé/Beukers Wronskian families
+   incl. `ℚ(i)/ℚ(ζ_8)` contours, `(S2)` multi-radix `× 16, × p` coupling, `(S3)`
+   differential–Mahler / hybrid `exp`–Mahler), and four symmetric
+   stopping/demotion triggers (`Δ < 0` permanent retirement, representation
+   impostor seal suspending the sealed route immediately, `R_same = 3`
+   premise-renaming stall freezing/demoting the incumbent and promoting an
+   eligible unrefuted scout if available, and in-scope `Gate 2` dominance
+   crossover promoting the Scout to Primary within M4 while retaining the
+   outgoing route as Scout only if unsealed/eligible, flagged on the Frame Card)
+   removing sunk-cost immunity from BBP while retaining checked modules under
+   normal build/audit validation.
+4. **Asynchronous human outside-the-frame check-ins & deferred paper backlog:**
+   Non-blocking five-line plain-English Frame Card (everyday plain language with
+   no project-defined Lean names, internal variable/label codes, or unexplained
+   specialist terminology) templated in
+   [handoff-template.md](handoff-template.md) and populated at the top of
+   [m4-handoff.md](m4-handoff.md), natural check-in touchpoints, five
+   outside-the-frame red-team questions, and the deferred barrier-filter /
+   Basis-Point Audit paper and companion Lean artifact plan in
+   [standalone-paper-draft.md](standalone-paper-draft.md#deferred-publication-and-companion-artifact-plan).
+
+Validation & independent Astra acceptance review: `39` offline process unit
+tests, `121`-file `tools/check_docs.py`, working and staged `git diff --check`,
+and protected-file preservation checks all passed. Independent read-only
+`gpt-6.3-astra` acceptance review completed across four passes
+(`01a2af2a-6228-7bc3-aff0-6d5689bbc9fa`, `01a2af31-989e-7b30-ab82-76f1424d16f3`,
+`01a2af35-cea8-7803-a92c-63da8a4dcd41`, `01a2af39-038c-7f43-8205-37ffe1448ab2`;
+OpenAI meter `21% → 20%` remaining across the review window at
+`2026-12-25T22:02:28.146272Z`, `credit_balance = 31793.4978140000` unchanged):
+`5` documentation defects (`D1–D5`) resolved (`0` remaining defects), `7`
+nonblocking improvements (`I1–I7`) implemented (`0` deferred), and `Q1`
+resolved with `0` remaining questions
+([review record](agy-reports/m4-continuation-review.md#meta-proving--basis-audit-update--2026-12-25)).
