@@ -118,6 +118,13 @@ V, its indexing and all theorem contracts remain unchanged.
     `available_resets: 1`, `confirmed_reset_uses: 3`, and `credit_balance =
     31793.4978140000` unchanged—no banked reset redeemed and `0` paid credit
     spend; take a fresh baseline reading before any new OpenAI session).
+  - `README.md` status & multi-gate filter summary independent acceptance reviews
+    (`01a2af92-6071-7db1-92ba-e4a2567de9f1`, `01a2af97-b3f1-7ce0-a5e3-2d6b3cd33538`,
+    `01a2af9c-572c-7741-8f8f-3bd5d7b0901c`, new window `reset_at:
+    2027-01-01T22:58:06.000000Z`, `2026-12-25T23:37:04.858982Z` →
+    `2026-12-25T23:51:52.555914Z`, `stale: false`): `98%` → `97%` remaining
+    (`1` point observed across three review passes, `credit_balance =
+    31793.4978140000` unchanged, `0` paid credit spend).
 - **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–6:**
   - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
     shared invariants; synthesizing Astra's rational-perturbation test produced

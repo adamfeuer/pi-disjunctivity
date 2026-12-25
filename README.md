@@ -28,61 +28,226 @@ Wikipedia article on general sequences: [Disjunctive sequence](https://en.wikipe
 > [PiDisjunctivity/Conjectures.lean](PiDisjunctivity/Conjectures.lean) and are
 > never assumed as axioms.
 
-**Paper manuscript:** For a self-contained synthesis of all kernel-checked Lean
-4 theorems and the Cycles 1–9 + Wave-3 structural obstruction map, see the
+**Paper manuscript (historical Wave-3 snapshot):** For a self-contained
+synthesis of **18 standalone Lean 4 modules (20,444 LOC)** and the earlier
+Cycles 1–9 + Wave-3 structural obstruction map, see the
 **[Standalone Paper Draft (PDF, 21 pp.)](docs/standalone-paper-draft.pdf)**
 ([Markdown + LaTeX source](docs/standalone-paper-draft.md)) — *Multi-Prime
 Smooth BBP Normality and the Structural Obstruction Map for Bailey–Crandall
 Rational Orbits: A Lean 4 Formalization and Rigidity Analysis*.
 
-Across **57 Lean 4 + Mathlib (`v4.37.0-rc1`) library modules (29,458 LOC)**,
-verified with **zero `sorry`**, **zero custom axioms**, and **295 guarded
-`#print axioms` checks** in [Test.lean](Test.lean) (all strictly
-`[propext, Classical.choice, Quot.sound]`), the repository establishes two
-complementary bodies of work:
+Across **62 Lean 4 + Mathlib (`v4.37.0-rc1`) modules under `PiDisjunctivity/`
+(36,429 LOC)** wired (61 directly plus `Stoneham/PlateauHelpers.lean`
+transitively) by [PiDisjunctivity.lean](PiDisjunctivity.lean), verified
+with **zero `sorry`**, **zero custom axioms**, and **378 guarded `#print axioms`
+checks** in [Test.lean](Test.lean) (the authoritative executable inventory, all
+strictly within `[propext, Classical.choice, Quot.sound]`), the repository
+establishes four complementary bodies of work:
 
-1. **Core BBP & orbit-reduction infrastructure (38 modules, 6,740 LOC):**
-   - Exact equivalence between `IsDisjunctive 16 Real.pi`, hexadecimal orbit
-     closure, and universal open-interval visitation of the zero-initialized BBP
-     recurrence $y_{n+1} = \{16 y_n + A(n)\}$ (`OrbitEquivalence`, `OrbitCriteria`).
-   - Unconditional BBP series identity, exact rational prefix arithmetic, odd
-     denominators, shifted tail asymptotics, dyadic tail shadows, and finite-word
-     discrepancy reductions (`BBP/*`, `PrimeGrid17`, `RationalHexOrbit`,
-     `RationalLock`).
-2. **Standalone positive theorems & BBP obstruction formalizations (Wave-2 Priority 3 + Wave-3 + Wave-4 — 19 modules, 22,718 LOC):**
+1. **Foundations, BBP-free root orbit criteria & core BBP infrastructure (37 modules, 6,636 LOC):**
+   - Root problem formulation and BBP-independent equivalences between
+     `IsDisjunctive 16 Real.pi`, hexadecimal orbit closure, open-interval late
+     visitation $H(\pi)$, and fixed nonzero rational-affine transforms
+     $H((r : \mathbb{R})\pi + (s : \mathbb{R})) \iff H(\pi)$ for fixed
+     $r, s \in \mathbb{Q}, r \neq 0$ ([Definitions.lean](PiDisjunctivity/Definitions.lean),
+     [Conjectures.lean](PiDisjunctivity/Conjectures.lean),
+     [OrbitEquivalence.lean](PiDisjunctivity/OrbitEquivalence.lean),
+     [OrbitCriteria.lean](PiDisjunctivity/OrbitCriteria.lean),
+     [AffineOrbit.lean](PiDisjunctivity/AffineOrbit.lean)).
+   - Unconditional BBP series identity, exact recurrence-to-orbit bridge
+     ($H(\pi) \iff V$, where `V` asserts arbitrarily late visits of the
+     zero-initialized recurrence $y_0 = 0,\; y_{n+1} = \operatorname{fract}(16 y_n + A(n))$
+     at index $n + 1$ to every nonempty open $(a, b) \subseteq [0, 1]$, via
+     `fract_pow_mul_pi_eq_bbpRecurrence_add_bbpTail` and `tendsto_bbpTail`),
+     odd denominators, shifted tail moments/shadows, and conditional
+     rational-grid discrepancy criteria (`BBP/*`, `PrimeGrid17.lean`,
+     `ShiftedGrid.lean`, `RationalHexOrbit.lean`,
+     `FiniteWordDiscrepancy.lean`, `RationalGridDiscrepancy.lean`,
+     `RationalLock.lean`, `Examples.lean`).
+2. **Standalone positive normality & Weyl-free disjunctivity theorems (13 modules, 15,597 LOC):**
    - **Unconditional multi-prime normality, sharp Stoneham dichotomy, infinite-prime growing-$S(N)$ & two-tier $e_p = 1$ squarefree-prime BBP (`PiDisjunctivity/Stoneham/`, 12 modules, 14,913 LOC):**
      Elementary incomplete geometric exponential-sum power saving for all
      $S$-smooth moduli $M$ and lengths $L \ge M^\delta$ (via simultaneous
      Lifting-the-Exponent polynomialization, ultrametric leading-denominator
      bounds, and Vaughan Lemma 2.4 Weyl differencing), proving unconditional
      base-$b$ normality and `IsDisjunctive` for every $S$-smooth BBP constant
-     $\theta_{\mathrm{smooth}}(b; S)$, every finite additive/positive-weighted
+     $\theta_{\mathrm{smooth}}(b; S)$ (for finite nonempty $S$ consisting of
+     primes coprime to $b$), every finite additive/positive-weighted
      sum of Stoneham constants with `PairwiseMultIndep` or dependent prime-power
      bases $c_r = p_r^{a_r}$, **infinite-prime** growing-smoothness BBP
      constants $\theta_{\mathrm{grow}}(b; y)$—both adaptive
-     (`GrowingSmoothBBPNormal.lean`) and with the **explicit computable**
-     threshold $y(m) = \max(\mathrm{minFac}(b+1), \lfloor \log_2\log_2\log_2 m \rfloor)$
-     (`ExplicitGrowingSmoothBBP.lean`)—and **two-tier smooth + $e_p = 1$
-     squarefree-prime BBP** constants (`TwoTierSquarefreeBBPNormal.lean`,
+     ([GrowingSmoothBBPNormal.lean](PiDisjunctivity/Stoneham/GrowingSmoothBBPNormal.lean))
+     and with the **explicit computable** threshold
+     $y(m) = \max(\mathrm{minFac}(b+1), \lfloor \log_2\log_2\log_2 m \rfloor)$
+     ([ExplicitGrowingSmoothBBP.lean](PiDisjunctivity/Stoneham/ExplicitGrowingSmoothBBP.lean))—and
+     **two-tier smooth + $e_p = 1$ squarefree-prime BBP** constants
+     ([TwoTierSquarefreeBBPNormal.lean](PiDisjunctivity/Stoneham/TwoTierSquarefreeBBPNormal.lean),
      crossing the $e_p = 1$ cliff for all $n_j \ge Q_j^{3+\varepsilon}$ via
      AP-splitting + adaptive Weyl degree $d$) in every base $b \ge 2$, together
      with the explicit $b = 2, g = 247 = 13 \cdot 19$ positive 4-term
-     non-normal counterexample (`WeightedStonehamDichotomy.lean`) proving
-     `PairwiseMultIndep` is sharp for composite bases.
-   - **Hausdorff moment rigidity (Cycle 8 Theorems 2.1 & 2.2 — `PiDisjunctivity/Moments/`, 2 modules, 928 LOC):**
-     Chebyshev–Hausdorff width bound $U_m - L_m \le 4^{1-m} c_0$ with finite-prefix
-     finiteness for $\rho < 2$, and the 10-line elementary Leibniz collapse from
-     fixed polynomial denominators $Q(n) c_n \in \mathbb{Z}$ to $c_n \in \mathbb{Q}(n)$.
-   - **Avoiding rational-orbit countermodels & Wall-C arithmetic (Cycles 3, 7, 8, 9 — 5 modules in `PiDisjunctivity/BBP/`, 6,877 LOC):**
-     Uncountable altered-seed Cantor countermodels with exact BBP forcing $A(n)$;
+     non-normal counterexample
+     ([WeightedStonehamDichotomy.lean](PiDisjunctivity/Stoneham/WeightedStonehamDichotomy.lean))
+     proving `PairwiseMultIndep` is sharp for composite bases.
+   - **Weyl-free one-sided BBP disjunctivity without normality ([OneSidedBBPDisjunctivity.lean](PiDisjunctivity/OneSidedBBPDisjunctivity.lean), 684 LOC):**
+     Proves `IsDisjunctive 16 dipole17BBPConst` and
+     `¬ IsNormalInBase 16 dipole17BBPConst` for a positive irrational BBP
+     constant with zero `WeylDifferencing` modules in its transitive project
+     closure.
+3. **Active M4 reductions, accelerated $5$-adic shadows & exceptional-direction lifts (2026-12-25 unified process Cycles 1–6 completed, Cycle 7 queued — 5 modules in `PiDisjunctivity/BBP/`, 6,391 LOC):**
+   - **Permitted dyadic shifts & multi-shift non-collapse ([DyadicComparison.lean](PiDisjunctivity/BBP/DyadicComparison.lean), [MultiShiftNonCollapse.lean](PiDisjunctivity/BBP/MultiShiftNonCollapse.lean)):**
+     Proves `↔` equivalence with `V` on sparse `2^s + J_s` windows and for
+     every finite integer weight vector $u : \operatorname{Fin} d \to \mathbb{Z}$
+     with $M_u = \sum u_j 16^j \neq 0$, establishes unconditional cofinal
+     $(\delta, 1 - \delta)$ visits for all $\delta < 1/17$ via `irrational_pi`,
+     and separates two specific linear combinations from rational-sum avoiding
+     models outside $(1/18, 17/18)$: $S_{n+1}^{(4C)} - S_n^{(4C)}$ ($u = (-1, 1)$,
+     $M_u = 15$, $n \ge 1$) for $4C(n)$ and $S_{n+3}^{(F)} - S_n^{(F)}$
+     ($u = (-1, 0, 0, 1)$, $M_u = 4095$, $n \ge 15$) for $F(n)$.
+   - **Accelerated $5$-adic shadows, collision-to-`V` bridge & uniform $O_I(1)$ exceptional-direction lifts ([AcceleratedFiveAdicShadow.lean](PiDisjunctivity/BBP/AcceleratedFiveAdicShadow.lean), [CollisionVisitationBridge.lean](PiDisjunctivity/BBP/CollisionVisitationBridge.lean), [ExceptionalDirectionLift.lean](PiDisjunctivity/BBP/ExceptionalDirectionLift.lean)):**
+     Formalizes Borel–Laplace integral shadows $R_{N,k}$ with Euler-cover-free
+     denominator factorization $Q_{N_r,k} = \operatorname{den}(R_{N_r,k}) = 5^{2r+k} D_{N_r,k}$
+     ($\gcd(D_{N_r,k}, 10) = 1$) and $< 1/5^k$ complete-period discrepancy at
+     $N_r = (5^{2r} - 1)/8$ for $r \ge 1$ and $2k \le N_r + 1$; conditional
+     sufficiency for `V` of the (still-open) cofinal arbitrarily-small-exponent
+     collision hypothesis ($\forall \varepsilon > 0,\; \forall r_0,\; \exists r \ge r_0,\; \operatorname{ratHexNearCollisionCount}(R_{N_r, k_r}, L_r, H_r) \le L_r^{1+\varepsilon}$
+     at $k_r = \lfloor N_r/2 \rfloor$, $L_r = \lfloor N_r/5 \rfloor$,
+     $H_r = 16^{\lfloor \log_{16} L_r \rfloor}$) plus an unconditional
+     $O(L \log L)$ slope-averaged first-moment bound; closed-form $\mathbb{Q}$
+     Pochhammer steps; and $(r, Y)$-uniform $O_I(1)$ fixed-hole Fourier/Fejér
+     exceptional-direction lists mod $5^{2r}$ paired with the projectively
+     compatible $5$-adic primary direction tower `bbpPrimaryDir`
+     ($a_{r+1} \equiv a_r \pmod{5^{2r}}$), reducing `V` to cofinal
+     non-membership of $a_r$ in the exceptional list of the complementary
+     residual $Y_r = R_{N_r, k_r} - a_r / 5^{2r}$ (translation invariance shows
+     list-size bounds and compatibility alone do not exclude eventual
+     membership; Cycle 7 is queued next to test weighted $(A, 4C)$
+     `25`-decimation identities in
+     [m4-exceptional-direction-lifts.md](docs/m4-exceptional-direction-lifts.md),
+     alongside prioritized orthogonal non-BBP candidate bases `(S1)`–`(S3)` in
+     [m4-non-bbp-candidate-bases.md](docs/m4-non-bbp-candidate-bases.md)).
+4. **Pre-compiled avoiding countermodels & rigidity-collapse formalizations (7 modules, 7,805 LOC):**
+   - **Hausdorff moment rigidity (`PiDisjunctivity/Moments/`, 2 modules, 928 LOC):**
+     Chebyshev–Hausdorff width bound $U_m - L_m \le 4^{1-m} c_0$ with
+     finite-prefix finiteness for $\rho < 2$
+     ([HausdorffChebyshev.lean](PiDisjunctivity/Moments/HausdorffChebyshev.lean)),
+     and elementary Leibniz collapse from fixed polynomial denominators
+     $Q(n) c_n \in \mathbb{Z}$ to $c_n \in \mathbb{Q}(n)$
+     ([HausdorffLeibnizCollapse.lean](PiDisjunctivity/Moments/HausdorffLeibnizCollapse.lean)).
+   - **Avoiding rational-orbit countermodels & Wall-C arithmetic (5 modules in `PiDisjunctivity/BBP/`, 6,877 LOC):**
+     Uncountable altered-seed Cantor countermodels with exact BBP forcing $A(n)$
+     ([AlteredSeedCountermodel.lean](PiDisjunctivity/BBP/AlteredSeedCountermodel.lean));
      arbitrary-$K$-monotone odd-polynomial-denominator ($O(n^{2K+8})/O(n^{2K+6})$)
-     cancelling-dipole countermodels avoiding $>92.4\%$ of $[0, 1)$; global
-     $C^r(\mathbb{Z}_2)$ exact $2$-adic isometries with odd $3$-power polynomial
-     denominators $O(n^{r+K+3})$; unconditional all-$n$ $5$-adic non-cancellation
-     on actual BBP $A(n)$; and avoiding Wall-C rational-forcing models $4 C(n)$
-     (avoiding $>97.5\%$) and $F(n)$ with all-$(h,\ell)$ prime-compression
-     non-vanishing, top-octave primorial divisibility, and the mirror forcing
-     $-A^-(n)$ representing $\pi$ on disjoint $3 \bmod 4$ top-octave primes.
+     cancelling-dipole countermodels avoiding $>92.4\%$ of $[0, 1)$
+     ([CancellingDipoleCountermodel.lean](PiDisjunctivity/BBP/CancellingDipoleCountermodel.lean));
+     global $C^r(\mathbb{Z}_2)$ exact $2$-adic isometries with odd $3$-power
+     polynomial denominators $O(n^{r+K+3})$
+     ([TwoAdicSmoothCountermodel.lean](PiDisjunctivity/BBP/TwoAdicSmoothCountermodel.lean));
+     unconditional all-$n$ $5$-adic non-cancellation on actual BBP $A(n)$
+     ([FiveAdicNonCancellation.lean](PiDisjunctivity/BBP/FiveAdicNonCancellation.lean));
+     and [WallCAvoidingModels.lean](PiDisjunctivity/BBP/WallCAvoidingModels.lean),
+     formalizing null-BBP $4 C(n)$ (avoiding $>97.5\%$, with prime-compression
+     non-vanishing $C_{h,\ell}^{(4C)} \neq 0$ for all $1 \le \ell \le 7$ and for
+     $\ell = 0, h \ge 1$, plus $(4n+3, 8n+7]$ top-octave primorial divisibility),
+     completely monotone $F(n)$ (avoiding outside $(31/350, 11/21)$, with
+     $(\max(7, 4n+7), 8n+7]$ top-octave primorial divisibility), and mirror
+     forcing $-A^-(n) = A(n) - 4C(n)$ (summing to $\pi$ with disjoint
+     $3 \bmod 4$ top-octave prime support).
+
+### Pre-compiled multi-gate countermodel filter & basis-point audits (for $\pi$-disjunctivity and formal/AI proof search)
+
+A recurring risk in open-problem formalization and AI-assisted theorem proving
+is investing thousands of lines of Lean in a plausible intermediate reduction
+before noticing that a countermodel satisfies every retained premise, or
+remaining locked inside one coordinate representation merely because a large
+formal API already exists for it.
+
+To address both risks, this project uses a **two-layer pre-formalization
+screening procedure** (no standalone methodology paper or unifying wrapper
+module has been written yet; see the
+[deferred paper & companion-artifact plan](docs/standalone-paper-draft.md#deferred-publication-and-companion-artifact-plan)):
+
+1. **Pre-compiled 4-Gate Countermodel Filter ([m4-cross-field-discovery-program.md](docs/m4-cross-field-discovery-program.md#2-mandatory-4-gate-countermodel-filter)):**
+   Candidate invariants and proof sketches under the discovery program are
+   required to address four pre-cached negative-control classes on paper (with
+   any inapplicable screen explicitly explained) before Lean formalization:
+   - **Gate 1 (Wall-C & rational-orbit impostors):** Rational-forcing series
+     $4C(n)$ (sum $0$, avoiding $>97.5\%$, identical top-octave $1 \bmod 4$
+     pole-survival behavior) and completely monotone $F(n)$, telescoping
+     $A_*(n)$, altered-seed Cantor orbits, odd-denominator $K$-monotone
+     dipoles, $C^r(\mathbb{Z}_2)$ isometries, finite-scale twists ($R_B$,
+     $\tilde{R}_B$), and carry-free $\mathbb{F}_2((T^{-1}))$ Countermodel **2E**.
+   - **Gate 2 (Generic missing-word Cantor points $\xi \in 3 + K_w$, paper-level external theorems):**
+     Under published metric theorems on self-similar fractal measures
+     (Kleinbock–Lindenstrauss–Weiss, Weiss, Host, Hochman–Shmerkin,
+     Mosquera–Shmerkin; see [m4-non-shadow-obstructions.md](docs/m4-non-shadow-obstructions.md)),
+     $\mu_w$-almost every hex-word-avoiding point $\xi \in 3 + K_w$ has
+     irrationality exponent $\mu(\xi) = 2$, Mahler $S$-number exponents
+     $w_d(\xi) = d$ for all $d \ge 1$, normality in every non-power-of-$2$
+     integer base, and $\xi^2$ normal in every integer base. Separately, for
+     each fixed countable subfield $F \subset \mathbb{C}$ with
+     $\pi \notin \overline{F}^{\,\mathrm{alg}}$, $\mu_w$-almost every
+     $\xi \in 3 + K_w$ also satisfies $\xi \notin \overline{F}^{\,\mathrm{alg}}$—ruling
+     out single-invariant Diophantine or marginal non-power-of-$2$ cross-base
+     normality arguments.
+   - **Gate 3 ($\mu = 2$ automatic & low-complexity models):** $2$-automatic
+     series with $\mu = 2$ (Thue–Morse $\tau_{\mathrm{TM}} \in (1/17, 1/16)$,
+     Kempner, paperfolding, Rudin–Shapiro, Baum–Sweet) and positive-characteristic
+     period analogues ($\Pi_q^{-1}$).
+   - **Gate 4 (Measure-to-point gap):** Atomless fractal measures $\mu_w$ on
+     $3 + K_w$, screening out ergodic/Fourier-decay bounds that hold only
+     $\mu_w$-almost everywhere without pinning the single deterministic point $\pi$.
+2. **Level `2.5` Basis-Point Audits & `Gate 0`–`Gate 3` Cost Funnel ([meta-proof-plan.md](docs/meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration), [m4-non-bbp-candidate-bases.md](docs/m4-non-bbp-candidate-bases.md)):**
+   Separates **logical equivalence** ($T \iff V$) from **proof-search
+   tractability** under bounded compute, pairing a provisional, unmeasured,
+   reversible `K = 2` (~80/20 Primary + Scout) pilot with a four-stage gate
+   funnel:
+   - **`Gate 0` (single-pass paper litmus filter; provisional, unmeasured ~2–5% cycle-cost estimate):**
+     Tests candidate bases against pre-cached impostors while explicitly
+     distinguishing *(i) target-domain counterexamples* satisfying every premise
+     of a claim, *(ii) frame-specific countermodels* defeating a restricted
+     mechanism (such as $4C(n)$ summing to $0$), and *(iii) cross-domain
+     analogues* (such as positive-characteristic $\Pi_q^{-1}$) that motivate
+     scrutiny without automatically refuting a real-number theorem.
+   - **`Gate 1` (exact-arithmetic scale & dispersion probe, zero Lean) $\to$ `Gate 2` (adversarial paper bridge leaving at most one non-conjunctive, non-reformulative obligation with new $\pi$ leverage) $\to$ `Gate 3` (Lean 4 formalization)**,
+     governed by symmetric route-stopping triggers with no sunk-cost immunity
+     for the incumbent frame.
+
+**Intended usefulness beyond $\pi$-disjunctivity (provisional methodology, not benchmarked):**
+- **Early paper-level falsification before Lean spend:** Turns known domain
+  obstructions into structured negative-control substitutions before investing
+  in large formalization layers.
+- **Structured guardrail against framing bias in AI proof search:** Aims to
+  counteract the tendency of autoregressive models and growing formal libraries
+  to over-invest in whichever coordinate representation already has the largest
+  local API—using basis-point audits, clean-room scouts, symmetric demotion
+  triggers, and a plain-English Frame Card ([m4-handoff.md](docs/m4-handoff.md))
+  to balance persistence against alternative representations.
+- **Kernel-checked negative-control benchmark suite in Lean 4:** The core
+  impostor models, rigidity collapses, and non-separation theorems are
+  machine-checked and directly reusable:
+  - *Avoiding orbit countermodels:*
+    [WallCAvoidingModels.lean](PiDisjunctivity/BBP/WallCAvoidingModels.lean),
+    [AlteredSeedCountermodel.lean](PiDisjunctivity/BBP/AlteredSeedCountermodel.lean),
+    [CancellingDipoleCountermodel.lean](PiDisjunctivity/BBP/CancellingDipoleCountermodel.lean),
+    [TwoAdicSmoothCountermodel.lean](PiDisjunctivity/BBP/TwoAdicSmoothCountermodel.lean).
+  - *Wall-A moment-rigidity collapse:*
+    [HausdorffChebyshev.lean](PiDisjunctivity/Moments/HausdorffChebyshev.lean),
+    [HausdorffLeibnizCollapse.lean](PiDisjunctivity/Moments/HausdorffLeibnizCollapse.lean).
+  - *Formalized impostor non-separation & positive discriminators:*
+    [AcceleratedFiveAdicShadow.lean](PiDisjunctivity/BBP/AcceleratedFiveAdicShadow.lean)
+    (telescoping $A_*(n)$ sharing $5$-adic valuation $-(2r + \lfloor N_r/2 \rfloor)$
+    at $r \ge 1$),
+    [CollisionVisitationBridge.lean](PiDisjunctivity/BBP/CollisionVisitationBridge.lean)
+    (`prime_dvd_bbpAccelShadowRat_den_iff_nullBBP` and
+    `nullBBPAccelShadow_all_pairs_collide`, proving that for $N \ge 1, k \le N$,
+    $4C$ has identical top-octave $1 \bmod 4$ ($p > 4N + 3$) prime pole-survival
+    behavior—including simultaneous cancellation—yet collapses to $\binom{L}{2}$
+    near-collisions whenever $2k \le N + 1$ and $16^L (4/15)^k \le 1/H$),
+    [MultiShiftNonCollapse.lean](PiDisjunctivity/BBP/MultiShiftNonCollapse.lean)
+    (separating $\pi$ from $S_{n+1}^{(4C)} - S_n^{(4C)}$ and
+    $S_{n+3}^{(F)} - S_n^{(F)}$ on $(1/18, 17/18)$), and
+    [ExceptionalDirectionLift.lean](PiDisjunctivity/BBP/ExceptionalDirectionLift.lean)
+    (uniform $O_I(1)$ exceptional-direction bounds & compatible $5$-adic lifts).
 
 Use the [proof plan](docs/proof-plan.md) for the mathematical roadmap and exact
 milestone contracts, the [blueprint](docs/proof-blueprint.md) for declarations
@@ -95,9 +260,9 @@ sets the M4 scope when invoked. Gemini Carbon supervises and ChatGPT Astra
 provides [independent research support](docs/meta-proof-plan.md#cross-model-collaboration).
 A fresh Astra reviewer handles independent review before acceptance.
 See [the Carbon entry point](GEMINI.md). Saving the prompt starts no research.
-The [M4 handoff](docs/m4-handoff.md) records
-the full Cycles 1–9 status and Wave-2 Priority 3 formalizations. B3 is accepted;
-universal visitation remains open.
+The [M4 handoff](docs/m4-handoff.md) records the Plain-English Frame Card, the
+active 2026-12-25 unified-process Cycles 1–6 status, and earlier Cycles 1–9 /
+Wave-2–4 formalizations. B3 is accepted; universal visitation remains open.
 The [tooling handoff](docs/b2-improvements-handoff.md) retains its tool limits.
 Read [AGENTS.md](AGENTS.md), the [operating summary](docs/meta-proof-plan.md#operating-summary)
 and the [workflow](docs/proof-workflow.md). The meta-plan explains
@@ -156,28 +321,42 @@ sharp, cleanly isolated open benchmarks (see also
    (adaptive) and
    [ExplicitGrowingSmoothBBP.lean](PiDisjunctivity/Stoneham/ExplicitGrowingSmoothBBP.lean)
    (explicit computable $y(m) = \max(\mathrm{minFac}(b+1), \lfloor \log_2\log_2\log_2 m \rfloor)$).
-4. **Period-specific structure of $\pi$ outside rational orbits:**
-   Identify a genuinely new property of $\pi$ as a Kontsevich–Zagier period
-   (beyond irrationality measure $\mu(\pi)$, transcendence, or the BBP
-   recurrence) capable of bounding $\sum_{n < N} e(h \cdot 16^n \pi)$ or
-   excluding $\pi \in 3 + K_{16, w}$.
+4. **Queued Cycle 7 $5$-adic complementary-sum decimation test & non-BBP defining bases of $\pi$:**
+   On the primary BBP track ([m4-exceptional-direction-lifts.md](docs/m4-exceptional-direction-lifts.md);
+   Cycles 1–6 completed, Cycle 7 queued next), test whether the weighted
+   $(A, 4C)$ joint `25`-decimation inherited/complementary identities yield a
+   quantitative finite-window real-phase constraint on
+   $Y_r = R_{N_r, k_r} - a_r / 5^{2r}$ surviving $4C(n)$'s joint cancellation
+   (before expanding to $F, A_*, \tilde{R}_B$); after that decisive primary
+   test, at the next strategy-review or applicable stall trigger, screen
+   orthogonal non-BBP defining characterizations of $\pi$ (tunable
+   multidimensional period integrals and Padé/Beukers/Wronskian families `(S1)`,
+   multi-radix circle $\omega$-limit coupling `(S2)`, and differential–Mahler
+   separation `(S3)`, specified in
+   [m4-non-bbp-candidate-bases.md](docs/m4-non-bbp-candidate-bases.md))
+   through the `Gate 0`–`Gate 3` funnel.
 
 ## What this repository contains (concise map)
 
 ```text
 pi-disjunctivity/
-├── PiDisjunctivity.lean              # Root export wiring all 57 library modules
-├── Test.lean                         # Executable audit: 295 #print axioms guards + concrete examples
-├── PiDisjunctivity/                  # 57 Lean 4 + Mathlib modules (29,458 LOC, 0 sorry)
+├── PiDisjunctivity.lean              # Root export (61 direct imports + PlateauHelpers transitively)
+├── Test.lean                         # Executable audit: 378 #print axioms guards + concrete examples
+├── PiDisjunctivity/                  # 62 Lean 4 + Mathlib modules (36,429 LOC, 0 sorry)
 │   ├── Definitions.lean              # baseDigit, IsDisjunctive
-│   ├── Conjectures.lean              # Isolated open conjectures (never imported by proofs)
+│   ├── Conjectures.lean              # Open conjecture propositions (defined without axioms)
 │   ├── BlockValue.lean, Digits.lean, Disjunctivity.lean, Cylinders.lean
 │   ├── OrbitEquivalence.lean, OrbitCriteria.lean, AffineOrbit.lean
 │   ├── PrimeGrid17.lean, ShiftedGrid.lean, RationalHexOrbit.lean
 │   ├── FiniteWordDiscrepancy.lean, RationalGridDiscrepancy.lean, RationalLock.lean
+│   ├── OneSidedBBPDisjunctivity.lean # Weyl-free disjunctive non-normal BBP constant (684 LOC)
 │   ├── Examples.lean                 # Concrete hexadecimal digit examples
-│   ├── BBP/                          # BBP series, orbit bridge, tail/dyadic shadows, + Phase A/C:
+│   ├── BBP/                          # BBP series, orbit bridge, 5-adic lifts, & countermodels:
 │   │   ├── Series.lean, Orbit.lean, Tail.lean, TailAsymptotics.lean, ...
+│   │   ├── DyadicComparison.lean, MultiShiftNonCollapse.lean
+│   │   ├── AcceleratedFiveAdicShadow.lean    # Cycle 4 5-adic Borel shadows & 1/5^k grids (1,467 LOC)
+│   │   ├── CollisionVisitationBridge.lean    # Cycle 5 collision-to-V bridge & 4C collapse (2,196 LOC)
+│   │   ├── ExceptionalDirectionLift.lean     # Cycle 6 O_I(1) exceptional lists & 5-adic lifts (1,909 LOC)
 │   │   ├── AlteredSeedCountermodel.lean      # Phase A (Cycle 3 Thm 4.2, 449 LOC)
 │   │   ├── FiveAdicNonCancellation.lean      # Phase A (Cycle 9 Thm 1.1, 676 LOC)
 │   │   ├── WallCAvoidingModels.lean          # Phase C (Cycle 9 Thm 1.2, 1,990 LOC)
@@ -196,9 +375,13 @@ pi-disjunctivity/
 │       └── TwoTierSquarefreeBBPNormal.lean   # Toy A1: two-tier e_p=1 squarefree-prime BBP
 ├── docs/                             # Research records, paper draft, plans, & adversarial reviews
 │   ├── standalone-paper-draft.pdf    # Rendered publication-ready manuscript (PDF, 21 pp.)
-│   ├── standalone-paper-draft.md     # Paper draft Markdown + LaTeX source (18 modules, 20,444 LOC)
-│   ├── m4-handoff.md                 # Authoritative current status & Cycles 1–9 / Wave-2 summary
-│   ├── meta-proof-plan.md            # Current research and strategy review process
+│   ├── standalone-paper-draft.md     # Paper draft Markdown + LaTeX source + deferred filter paper plan
+│   ├── m4-handoff.md                 # Authoritative current status, Frame Card, & Cycles 1–6 summary
+│   ├── meta-proof-plan.md            # Research strategy, Basis-Point Audits, & Gate 0–3 funnel
+│   ├── m4-non-bbp-candidate-bases.md # Ranked non-BBP candidate bases (S1)–(S3) & Gate 0–1 specs
+│   ├── m4-exceptional-direction-lifts.md # Cycle 6 O_I(1) exceptional lists & 25-decimation
+│   ├── m4-collision-visitation-bridge.md # Cycle 5 collision-to-V bridge & 5^(2r-1) chord slopes
+│   ├── m4-accelerated-5adic-shadows.md   # Cycle 4 Borel-Laplace 5-adic shadows & 1/5^k grids
 │   ├── meta/                         # Archived strategy briefs only
 │   ├── research-log.md               # Chronological dated log of all cycles & formalizations
 │   ├── m4-multiprime-bbp-dynamics.md # Cycle 5 Theorems A & B + 5-regime cliff
@@ -218,7 +401,7 @@ pi-disjunctivity/
 │   ├── m4-shared-residuals.md        # Cycles 1–2 17-adic coherence & shadow records
 │   └── agy-reports/m4-continuation-review.md # Independent adversarial review dispositions
 ├── tools/                            # Documentation link & prompt-marker checker (check_docs.py)
-└── tests/                            # Offline Python unit tests for process/doc tooling (38 tests)
+└── tests/                            # Offline Python unit tests for process/doc tooling (39 tests)
 ```
 
 ## Installation
@@ -336,11 +519,18 @@ axiom lists, dependency inspection, validation results, and remaining limitation
 ## Repository guide
 
 - [Standalone paper draft (PDF)](docs/standalone-paper-draft.pdf) and
-  [Markdown + LaTeX source](docs/standalone-paper-draft.md): publication-ready
-  21-page manuscript synthesizing all 18 standalone Lean 4 modules (20,444 LOC)
-  and the Cycles 1–9 + Wave-3 obstruction/rigidity-collapse map.
+  [Markdown + LaTeX source](docs/standalone-paper-draft.md): historical Wave-3
+  21-page manuscript snapshot synthesizing 18 standalone Lean 4 modules
+  (20,444 LOC) and the earlier Cycles 1–9 + Wave-3 obstruction/rigidity-collapse
+  map (plus the deferred multi-gate filter paper plan).
+- [Multi-gate countermodel filter](docs/m4-cross-field-discovery-program.md#2-mandatory-4-gate-countermodel-filter),
+  [basis-point audits & `Gate 0`–`Gate 3` funnel](docs/meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration),
+  and [ranked non-BBP candidate bases](docs/m4-non-bbp-candidate-bases.md):
+  pre-formalization negative-control screening, framing-bias guardrails, and
+  orthogonal basis specifications.
 - [M4 handoff](docs/m4-handoff.md) and [research log](docs/research-log.md):
-  authoritative current status and chronological cycle/formalization records.
+  authoritative current status (including the Plain-English Frame Card and
+  Cycles 1–6) and chronological cycle/formalization records.
 - [Document responsibilities](docs/proof-workflow.md#records-and-project-memory):
   authoritative records, project memory, and handoff conventions.
 - [Session entry point](docs/proof-attempt-session-prompt.md): current instructions

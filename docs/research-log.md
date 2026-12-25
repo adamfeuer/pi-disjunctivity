@@ -9726,3 +9726,26 @@ and `PiHexadecimalDisjunctivity` remain open; Cycle 5 was the last
 completed research cycle on `feature/attempt-11-parallel` before merging Cycle 6 commit `865e5ca`, so Cycle 6 is complete and Cycle 7 is next, with the next scheduled Strategy Review and Process Review at Cycle 9).
 
 **Validation & independent acceptance review:** `uv run --locked --offline python -m unittest discover -s tests -v` (`39` tests OK), `uv run --locked --offline python tools/check_docs.py` (`122` tracked Markdown files OK), and `git diff --check` / `git diff --cached --check` passed. Independent read-only ChatGPT Astra `gpt-6.3-astra` changed-file review completed across four passes (`01a2af46-5fa7-7f72-8033-c07b725a13d7`, `01a2af4c-db6c-7e93-adf5-352b4dccf0c7`, `01a2af55-1bd4-7fb1-90dc-18e149e48c41`, `01a2af63-3d3c-7560-a7f7-44db51d02ad2`; OpenAI meter `19% → 18%` remaining across the `reset_at = 2026-12-27T00:55:01Z` segment through `2026-12-25T22:46:36.241937Z`, followed at `2026-12-25T22:49:34.182550Z` by a rolling `604800`s endpoint window at `100%` remaining with `available_resets = 1`, `confirmed_reset_uses = 3`, and `credit_balance = 31793.4978140000` unchanged): `9` documentation defects (`D1–D9`) fixed (`0` remaining defects), `8` nonblocking improvements (`I1–I8`) implemented (`0` deferred), and `4` questions (`Q1–Q4`) resolved (`0` remaining questions) ([review record](agy-reports/m4-continuation-review.md#orthogonal-non-bbp-candidate-bases-breakdown-note--2026-12-25)).
+
+## 2026-12-25 — README current-state and multi-gate countermodel filter overview
+
+Updated [README.md](../README.md) from baseline `1e58c5c` to bring the top-level
+inventory, active M4 frontier, directory map, and repository guide current with
+Cycle 6 (`62` modules under `PiDisjunctivity/`, `36,429` LOC, `378` `#print axioms`
+guards in [Test.lean](../Test.lean), `39` offline process unit tests) and added
+an overview of the two-layer pre-formalization screening architecture
+(4-Gate Countermodel Filter + Level `2.5` Basis-Point Audits & `Gate 0`–`Gate 3`
+funnel) with direct links to the checked Lean countermodel, rigidity-collapse,
+and discriminator modules (`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity`
+remain open; no formal filter paper or `BarrierGates.lean` wrapper exists yet).
+Validated with `39` unit tests, `123`-file `tools/check_docs.py`, and
+`git diff --check` / `git diff --cached --check`. Independent read-only ChatGPT
+Astra `gpt-6.3-astra` changed-file review completed across three passes
+(`01a2af92-6071-7db1-92ba-e4a2567de9f1`, `01a2af97-b3f1-7ce0-a5e3-2d6b3cd33538`,
+`01a2af9c-572c-7741-8f8f-3bd5d7b0901c`; OpenAI meter `98% → 97%` remaining on
+window `reset_at = 2027-01-01T22:58:06.000000Z` at
+`2026-12-25T23:51:52.555914Z`, `credit_balance = 31793.4978140000` unchanged):
+`6` documentation defects (`D1–D6`) fixed (`0` remaining defects), `6`
+nonblocking improvements (`I1–I6`) implemented (`0` deferred), and `3`
+questions (`Q1–Q3`) resolved (`0` remaining questions)
+([review record](agy-reports/m4-continuation-review.md#readme-current-state-and-multi-gate-filter-summary-update--2026-12-25)).
