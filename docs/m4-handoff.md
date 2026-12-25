@@ -86,6 +86,25 @@ V, its indexing and all theorem contracts remain unchanged.
     `2026-12-25T22:02:28.146272Z`): `20%` remaining (`0` points drop; `20%`
     authorized weekly allowance remaining, `credit_balance = 31793.4978140000`
     unchanged).
+  - Non-BBP candidate-bases note (`docs/m4-non-bbp-candidate-bases.md`) pre-work
+    baseline (`2026-12-25T22:11:45.974110Z` and `2026-12-25T22:15:30.752826Z`,
+    same account/window `reset_at: 2026-12-27T00:55:01.000000Z`): `19%`
+    remaining (`81%` used). Post-initial-review
+    (`01a2af46-5fa7-7f72-8033-c07b725a13d7`, `2026-12-25T22:18:23.085960Z`),
+    pre-recheck-1 (`2026-12-25T22:22:35.920707Z`), and post-recheck-1
+    (`01a2af4c-db6c-7e93-adf5-352b4dccf0c7`, `2026-12-25T22:25:22.098694Z`): `19%`
+    remaining. Pre-recheck-2 (`2026-12-25T22:31:27.677137Z`), post-recheck-2
+    (`01a2af55-1bd4-7fb1-90dc-18e149e48c41`, `2026-12-25T22:34:36.389845Z`), and
+    pre-recheck-3 (`2026-12-25T22:46:36.241937Z`, same `reset_at:
+    2026-12-27T00:55:01.000000Z`): `18%` remaining (`1` point observed across the
+    closed `2026-12-27T00:55:01Z` segment). Post-recheck-3 readings
+    (`01a2af63-3d3c-7560-a7f7-44db51d02ad2`, `2026-12-25T22:49:34.182550Z` and
+    `2026-12-25T22:49:52.251698Z`, `stale: false`): endpoint reported a new
+    rolling `604800`s window (`reset_at: 2027-01-01T22:49:34Z` /
+    `2027-01-01T22:49:52Z`, `remaining_percent: 100%`, `used_percent: 0%`, with
+    `available_resets: 1`, `confirmed_reset_uses: 3`, and `credit_balance =
+    31793.4978140000` unchanged—no banked reset redeemed and `0` paid credit
+    spend; take a fresh baseline reading before any new OpenAI session).
 - **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–5:**
   - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
     shared invariants; synthesizing Astra's rational-perturbation test produced
@@ -161,7 +180,8 @@ V, its indexing and all theorem contracts remain unchanged.
     `/tmp/pi-m4-cycle5-dispersion-20261225/checker_v3.py`, SHA-256 `ee84ddb5...`).
     Cycle 6 runs the scheduled **Cycle 6 Strategy Review** alongside comparing
     direct active-direction `C(4)` bounds vs. chord-slope variance `V_{N_r}` and
-    orthogonal multi-anchor / Padé routes.
+    orthogonal multi-anchor / Padé routes (ranked non-BBP scout specifications
+    preserved in [m4-non-bbp-candidate-bases.md](m4-non-bbp-candidate-bases.md)).
 - **Deferred backlog / to-do (2026-12-25):** Write up the pre-compiled multi-gate
   barrier filter + Basis-Point Audit methodology and accompanying Lean wrapper
   into a rigorous paper (developed in-repo, frozen into a separate companion

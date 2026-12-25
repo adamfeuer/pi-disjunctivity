@@ -9676,3 +9676,40 @@ OpenAI meter `21% → 20%` remaining across the review window at
 nonblocking improvements (`I1–I7`) implemented (`0` deferred), and `Q1`
 resolved with `0` remaining questions
 ([review record](agy-reports/m4-continuation-review.md#meta-proving--basis-audit-update--2026-12-25)).
+Published `b56f6ffc1004727407a8243089b65307eabddf7f` on `origin/feature/attempt-11-parallel`.
+
+## 2026-12-25 — M4 orthogonal scout breakdown note (`docs/m4-non-bbp-candidate-bases.md`)
+
+Follow-up documentation note from baseline `b56f6ff` preserving the full
+mathematical breakdown, prioritization rationale, known boundary exclusions, and
+`Gate 0`–`Gate 1` screening specifications for the orthogonal non-BBP candidate
+bases `((S1)–(S3))` in [m4-non-bbp-candidate-bases.md](m4-non-bbp-candidate-bases.md),
+linked from [proof-plan.md](proof-plan.md#current-m4-priorities),
+[meta-proof-plan.md](meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration),
+and [m4-handoff.md](m4-handoff.md). Records: (1) how `(S1)` non-BBP period
+integrals and Padé/Beukers/Wronskian families for fixed `θ = (r : ℝ) * π + (s : ℝ)`
+(`r, s ∈ ℚ, r ≠ 0`) differ from BBP-series Padé approximants
+([m4-pade-residues.md](m4-pade-residues.md)), distinguishing projective
+non-collapse (`gcd(A_n, B_n) ∣ |W_n|`) from quantitative cell/collision
+dispersion (`ratHexNearCollisionCount`) on the certified post-preperiod shift
+window `J_n(η) = {⌈a_n/4⌉, ..., T_n(η)}` (`A_n ≠ 0`) and folding
+`ℚ(i) / ℚ(ζ_8)` contour splitting inside `(S1)` rather than standalone (noting
+the specific Gaussian norm-5 dynamical observations in
+[Prop. 3.1](m4-non-shadow-obstructions.md#33-exact-non-binary-algebraic-integer-bbp-formulas-for-pi-norm-5-and-norm-13));
+(2) why `(S2)` multi-radix topological coupling selects `× p`-invariance of the
+circle hexadecimal accumulation set `Ω_16(π) ⊆ ℝ/ℤ` itself (retaining
+integer-carry and coprime-cofactor obstacles such as `D_N` when `D_N > 1` in
+`Q_N = 5^(2r+k) D_N`, while noting that marginal non-power-of-`2` cross-base
+normality and Shmerkin–Wu dimension bounds used alone are retired in
+[m4-non-shadow-obstructions.md](m4-non-shadow-obstructions.md#32-base-independence-and-nonlinear-image-normality-barriers));
+and (3) why `(S3)` strictly separates `2`-automatic (`16`-automatic) numbers
+from the larger `2`-Mahler value class `𝓜_2` (e.g., `√2/2 ∈ 𝓜_2` via `f(z) = z`)
+and from non-`2^r`-uniform substitutions or general `X_w`, distinguishing
+genuine weaker consequences of disjunctivity (non-`2`-automaticity and
+`{0, F}`-tail exclusions toward `δ = 1/16`, equivalent for irrational `π` to
+infinitely many hex digits outside `{0, F}`) from the separate stronger target
+`π ∉ 𝓜_2`. Zero Lean changes and zero proof progress claimed (`V`, `Hπ`, M4,
+and `PiHexadecimalDisjunctivity` remain open; Cycle 5 remains the last
+completed research cycle, with Cycle 6 and its scheduled Strategy Review next).
+
+**Validation & independent acceptance review:** `uv run --locked --offline python -m unittest discover -s tests -v` (`39` tests OK), `uv run --locked --offline python tools/check_docs.py` (`122` tracked Markdown files OK), and `git diff --check` / `git diff --cached --check` passed. Independent read-only ChatGPT Astra `gpt-6.3-astra` changed-file review completed across four passes (`01a2af46-5fa7-7f72-8033-c07b725a13d7`, `01a2af4c-db6c-7e93-adf5-352b4dccf0c7`, `01a2af55-1bd4-7fb1-90dc-18e149e48c41`, `01a2af63-3d3c-7560-a7f7-44db51d02ad2`; OpenAI meter `19% → 18%` remaining across the `reset_at = 2026-12-27T00:55:01Z` segment through `2026-12-25T22:46:36.241937Z`, followed at `2026-12-25T22:49:34.182550Z` by a rolling `604800`s endpoint window at `100%` remaining with `available_resets = 1`, `confirmed_reset_uses = 3`, and `credit_balance = 31793.4978140000` unchanged): `9` documentation defects (`D1–D9`) fixed (`0` remaining defects), `8` nonblocking improvements (`I1–I8`) implemented (`0` deferred), and `4` questions (`Q1–Q4`) resolved (`0` remaining questions) ([review record](agy-reports/m4-continuation-review.md#orthogonal-non-bbp-candidate-bases-breakdown-note--2026-12-25)).

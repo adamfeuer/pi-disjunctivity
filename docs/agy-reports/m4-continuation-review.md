@@ -13846,3 +13846,772 @@ The 11-path scope (10 initial paths plus this review record) is:
 > **The supplied documentation update is acceptable within its stated scope.** `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
 
 **Meta-proving & basis-audit update acceptance review summary.** Four complete independent acceptance-review passes (`01a2af2a-6228-7bc3-aff0-6d5689bbc9fa`, `01a2af31-989e-7b30-ab82-76f1424d16f3`, `01a2af35-cea8-7803-a92c-63da8a4dcd41`, `01a2af39-038c-7f43-8205-37ffe1448ab2`). Five documentation defects (`D1–D5`) fixed (`0` remaining or new defects), seven nonblocking improvements (`I1–I7`) implemented (`0` remaining or new improvements, `0` deferred), and one open question (`Q1`) resolved (`0` acceptance-blocking questions remaining). Subsequent edits record this final review receipt only in `docs/research-log.md` and `docs/m4-handoff.md`, keeping all other files byte-identical to the approved patch `6901bfd764fae93bf4de93074c3e61ef2afe011f14e70ec0c22bda4f6a65fb85`. `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+---
+
+## Orthogonal non-BBP candidate-bases breakdown note — 2026-12-25
+
+Baseline is local commit `b56f6ffc1004727407a8243089b65307eabddf7f` (`origin/feature/attempt-11-parallel`).
+The 6-path scope (5 initial paths plus this review record) is:
+- `docs/m4-non-bbp-candidate-bases.md`,
+- `docs/proof-plan.md`,
+- `docs/meta-proof-plan.md`,
+- `docs/m4-handoff.md`,
+- `docs/research-log.md`, and
+- `docs/agy-reports/m4-continuation-review.md`.
+
+### Independent Astra changed-file acceptance review — Non-BBP candidate-bases breakdown note
+
+- **Initial review pass (`01a2af46-5fa7-7f72-8033-c07b725a13d7`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`203,754` input tokens [`144,624` cached] + `5,912` output tokens, `2m15s` wall time, exit `0`).
+  - Reviewed baseline & 5-file staged diff: baseline `b56f6ffc1004727407a8243089b65307eabddf7f`, staged diff `/tmp/pi-m4-nonbbp-note-review-20261225/diff.patch` (`23,037` bytes, SHA-256 `88393aac27c7b51117c8a4c6126898174c2e2c3ea6d8c3db419548bea94a2350`), inline packet `/tmp/pi-m4-nonbbp-note-review-20261225/full_packet.md` (`180,986` bytes, SHA-256 `919d12e2cbe863d9c53f97b87ef27c5783aa42e72862aa609b7047c8153d1a3e`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (`d185b183b2a3fe6c67acdfc9018f5c17fec563ec09b3d65a32c9dc2a5531cf2f`),
+    - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+  - OpenAI meter before & after: `19%` remaining (`2026-12-25T22:15:30.752826Z`) -> `19%` remaining (`2026-12-25T22:18:23.085960Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded verbatim below with `6` two-space Markdown line-break suffixes trimmed for `git diff --check`): `/tmp/pi-m4-nonbbp-note-review-20261225/review_response.md` (`13,485` bytes, SHA-256 `f6f1201beed462cfbd9132698918e4c6d41bceab658f340decc068a0b91b96f2`).
+
+> ## 1. Brief verdict
+>
+> **Changes requested before acceptance.** The root Lean interfaces, recurrence indexing, fixed rational-affine quantifiers, and open research status are correctly represented. The proposed ranking is defensible as a provisional research strategy. However, several mathematical exclusions exceed their supporting evidence, and the advertised Gate 1 contracts need greater precision.
+>
+> The review covers the supplied five-file patch against `b56f6ffc1004727407a8243089b65307eabddf7f`, identified by SHA-256 `88393aac27c7b51117c8a4c6126898174c2e2c3ea6d8c3db419548bea94a2350`.
+>
+> ## 2. Defects
+>
+> ### D1 — High — Cantor typicality is overextended into a universal exclusion
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md:92–106`, especially §2.2 items 2 and the mandatory corollary.
+>
+> Algebraic independence over a fixed countable field follows almost everywhere for a nonatomic measure. It does not establish that those points satisfy Schanuel's conjecture or the Grothendieck/André period conjectures. Moreover, if the designated field contains the ordinary periods, it contains π itself. Transcendence over that field is then a property distinguishing typical points from π.
+>
+> The conclusion concerning normality in “another base” is also false without qualification. Base-2 normality implies base-16 normality.
+>
+> Finally, countermodels sharing particular Diophantine properties exclude implications using those properties alone. They do not establish the impossibility of every application of Subspace, Vojta, or effective-`abc` estimates, or that every successful proof must use a defining equation directly.
+>
+> **Repair** — Restrict the exclusion to explicitly shared properties and multiplicatively independent bases. Separate countability-based algebraic independence from conjectural period statements. Present direct identity coupling as the scout-selection requirement or strategic preference. Recheck the summary language in `docs/proof-plan.md:607`.
+>
+> **Confidence** — High. Current-task correction.
+>
+> ### D2 — High — The algebraic-integer BBP exclusion exceeds Proposition 3.1
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md:151–166,287` and `docs/research-log.md:9690–9694`.
+>
+> The cited proposition establishes two particular logarithmic identities. Its surrounding discussion analyzes their limitations. It does not establish the asserted universal dichotomy for standalone algebraic-integer BBP series or an identical split-prime density for every such construction.
+>
+> The description of the four real progressions becoming degree-one prime ideals is also too broad. For example, the rational prime 3 is inert in \(\mathbb Q(i)\), with residue degree two. The displayed factorization of 2 establishes ramification information at 2 only.
+>
+> **Repair** — Attribute the observed limitations to the specific Gaussian and Eisenstein constructions. Describe the proposed contour splitting and prime-ideal analysis as hypotheses requiring a construction-specific calculation. Retain the decision to fold these ideas into S1 on grounds of overlapping research mechanisms.
+>
+> **Confidence** — High. Current-task correction.
+>
+> ### D3 — High — The S2 exclusion overstates cross-base rigidity results
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md:209–230,285`, `docs/proof-plan.md:607`, and `docs/research-log.md:9694–9697`.
+>
+> Host and Hochman–Shmerkin provide counterexamples to an inference from independent-base normality alone. Shmerkin–Wu provide an intersection-dimension upper bound. Neither rules out every argument involving \(F_p(\pi)\), including one using additional π-specific joint information.
+>
+> There is also a strict-inequality error. For the one-digit exclusion with dimension \(\log_{16}(15)\), choosing the complementary dimension \(1-\log_{16}(15)\) makes the sum minus one equal to zero. The stated strict positivity requires a strict lower bound on the second dimension.
+>
+> **Repair** — Narrow the retired mechanism to marginal cross-base normality and the cited dimension estimate used alone. State exact odd-prime invariance of an infinite closed hexadecimal invariant set as the sufficient Furstenberg mechanism selected for S2. Correct the equality boundary throughout the affected summaries.
+>
+> **Confidence** — High. Current-task correction.
+>
+> ### D4 — Medium — Accelerated denominator description omits the cofactor
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md:223–229`.
+>
+> The claim of “pure \(5^{-(2r+k)}\) denominators” conflicts with the accompanying proof-plan statement
+> \[
+> Q_N=5^{2r+k}D_N,\qquad \gcd(D_N,10)=1.
+> \]
+>
+> The remaining cofactor is consequential for the proposed carry and correspondence analysis.
+>
+> **Repair** — State that the accelerated denominator has an exact \(5\)-primary component \(5^{2r+k}\), retaining the coprime cofactor. If referring to a separately projected component, identify that projection explicitly.
+>
+> **Confidence** — High. Current-task correction.
+>
+> ### D5 — High — S3 conflates substitutions with automatic sequences
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md:253–260`.
+>
+> General substitution-generated sequences need not satisfy finite-rank base-16 Mahler equations. Linear subword complexity is insufficient.
+>
+> A separating example is the characteristic sequence of powers of 3, generated by a 3-uniform substitution. Its generating series is
+> \[
+> D(z)=\sum_{k\ge0}z^{3^k}.
+> \]
+> A polynomial-coefficient relation among finitely many \(D(z^{16^j})\) is impossible. Distinct supports \(16^j3^k\), even after finitely many bounded polynomial shifts, eventually separate by divisibility by arbitrarily large powers of 3 and multiplicative independence of 3 and 16.
+>
+> Likewise, \(K_w\) contains periodic and automatic sequences. Exponential complexity describes available language growth or appropriate typical sequences, rather than every individual member.
+>
+> **Repair** — Restrict the positive assertion to 2-automatic sequences, equivalently 16-automatic sequences, including appropriately coded uniform substitutions. State that arbitrary missing-word membership supplies no finite-rank Mahler equation.
+>
+> **Confidence** — High. Current-task correction.
+>
+> ### D6 — Medium — The S1 Gate 1 contract is mathematically incomplete
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md:174–193,284`.
+>
+> Three issues affect execution of the promised comparison.
+>
+> - \(T_n(\eta)\) is undefined when the approximant already fails the margin at \(t=0\). The maximization also needs integer shifts.
+> - For an approximant to a fixed affine transform, the error must use that same transform or first convert the approximant back to π.
+> - The proposed asymptotic slack \(\Delta\) has no specified statistic, normalization, or decision criterion. A finite scan cannot establish asymptotic slack by itself.
+>
+> Multiplicative order counts distinct periodic states. It does not certify interval coverage. For example, \(1/(16^m-1)\) has order \(m\), while its orbit consists of rotations of a single nonzero hexadecimal digit and misses a fixed central interval for arbitrarily large \(m\).
+>
+> **Repair** — Define the empty-window convention, common target, certified error bounds, finite window length, and measured coverage or dispersion statistic. Distinguish observed scale trends from proven asymptotics. For multi-weight families, retain individual reduced denominators or specify a justified common denominator.
+>
+> **Confidence** — High in the defect. The proposed operational refinement remains untested. Current-task correction.
+>
+> ### D7 — Medium — The decimal motivation asserts an unsupported proof-existence implication
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md:63–67`.
+>
+> Truth of decimal disjunctivity would not by itself establish the existence of an accessible proof mechanism. The quoted nonexistence result also concerns a specified degree-one Machin-type formula class, so it cannot exclude every base-dependent BBP-like representation.
+>
+> **Repair** — Present the conjectured generality and the restricted formula nonexistence theorem as motivation for exploring other representations. Remove the proof-existence inference.
+>
+> **Confidence** — High. Current-task correction.
+>
+> ## 3. Nonblocking improvements
+>
+> **I1 — Strengthen the determinant discussion.**
+> At `docs/m4-non-bbp-candidate-bases.md:140–150`, the gcd divisibility statement is correct. Explicitly distinguish consecutive projective noncollapse from quantitative dispersion. The pairs \((A_n,B_n)=(n,1)\) have determinant \(-1\), yet their approximants converge to zero. Require nonvanishing to be established for the selected family. This would sharpen the impostor screen at negligible documentation cost.
+>
+> **I2 — Specify the S2 limiting argument.**
+> At `docs/m4-non-bbp-candidate-bases.md:232–238`, distinguish ordinary orbit closure from the accumulation set. A useful paper contract would require, for every limit point \(x\), a sequence of hexadecimal iterates converging to \(px\bmod1\) within the same closed infinite invariant set. This makes the carry-survival test discriminating.
+>
+> **I3 — Make the weaker S3 benchmark more concrete.**
+> At `docs/m4-non-bbp-candidate-bases.md:265–276`, for irrational π, cofinal visits to \((1/16,15/16)\) are equivalent to infinitely many hexadecimal digits outside \(\{0,F\}\). This identifies the exact weaker target and helps explain why excluding Thue–Morse alone cannot settle it.
+>
+> **I4 — Distinguish candidate descriptions from executable Gate 1 contracts.**
+> At §3.2–§4 and the linking summaries, S2 and S3 presently identify research questions and negative controls. A future bounded scout should specify its candidate identity, observable, scale range, and demotion criterion before execution. The present note could identify these as outstanding specifications.
+>
+> All four suggestions are unexecuted. I1–I3 are small documentation improvements. I4 concerns preparation for the later authorized scout.
+>
+> ## 4. Open questions or missing evidence
+>
+> **Q1 — Meaning of \(\mathcal M_2\).**
+> `docs/m4-non-bbp-candidate-bases.md:273,286` and `docs/research-log.md:9698` identify non-2-automaticity with exclusion from \(\mathcal M_2\). The supplied material does not define this class. If it denotes general Mahler values, the equivalence requires justification. Define it explicitly as the intended automatic-digit class or separate the two benchmarks. This affects acceptance of the stated S3 benchmark.
+>
+> **Q2 — Exact support for the metric and conjectural exclusion package.**
+> At §2.2, the supplied obstruction excerpts establish the cross-base and nonlinear-normality rationale, but omit the detailed source arguments for all polynomial approximation exponents and the Schanuel/GPC/Vojta/`abc` exclusions. Supply the relevant theorem statements or narrow the prose as in D1. The broad exclusion package remains unverified.
+>
+> ## 5. Coverage and limitations
+>
+> ### Mathematical and strategic coverage
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Root conjecture and orbit closure | Correctly represented by the supplied declarations. |
+> | \(H(\pi)\iff V\) | Valid composition using the signed vanishing-tail equivalence, recurrence range, and index \(n+1\). |
+> | Fixed rational-affine transfer | Correct, including negative nonzero rational multipliers and fixed rational translations. |
+> | S1 | Provisional first scout is reasonable. Reduced-denominator arithmetic and actual short-window dispersion remain open. |
+> | S2 | Furstenberg's sufficient invariance principle is applicable in principle. The π-specific correspondence remains open. |
+> | S3 | Appropriate as a weaker research direction after correcting D5 and resolving Q1. |
+> | Status and linking edits | No proof or Gate 1 execution claimed. Cycle 5 remains completed, Cycle 6 remains next, and the supplied diff leaves the Frame Card unchanged. |
+>
+> `RationalLock.lean` supplies conditional spacing and chain results only. The note establishes none of their arithmetic hypotheses for S1.
+>
+> ### Guides read in full
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `d185b183b2a3` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection** — I reviewed the full inline five-file diff, all seven supplied Lean modules, the four supplied prior-note excerpts, and all four guides. I independently assessed the mathematical implications and separating examples above.
+>
+> **Caller receipts** — I relied on the reported 39 passing tests, documentation validation of 122 tracked Markdown files, delimiter assertions, and both whitespace checks. I did not rerun them.
+>
+> **Material limits** — The local execution host was disabled, so I could not independently authenticate checkout state, patch bytes, hashes, or remote publication. The hashes above are supplied identifiers. No builds, probes, network access, file modifications, Git mutations, or delegation occurred. External literature was assessed through the supplied evidence and mathematical reasoning, without independent source retrieval.
+>
+> **Acceptance disposition** — Hold this documentation change pending correction of D1–D7 and resolution of Q1–Q2. The research ranking can be retained provisionally. No M4 mathematical obligation has been discharged by this patch.
+
+**Caller dispositions on initial review (`01a2af46-5fa7-7f72-8033-c07b725a13d7`):**
+
+- **D1 & Q2 (High — Scope of Cantor `3 + K_w` exclusions, countable subfields vs. conjectural period reductions, non-power-of-`2` bases, and scout-selection rationale) — Implemented & Resolved:** Narrowed §2.2 of [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) and line `607` of [proof-plan.md](../proof-plan.md) strictly to the explicitly shared single-invariant properties (distinguishing transcendence over fixed countable subfields—noting that transcendence over a field containing `π` distinguishes `ξ` from `π`—from the specific audited black-box reductions in [m4-2026-playbook-audit.md](../m4-2026-playbook-audit.md), restricting cross-base normality exclusions explicitly to **non-power-of-`2`** bases since base-`2^k` normality implies base-`16` normality, and stating direct defining-identity coupling as a strategic scout-selection rule rather than a universal impossibility theorem). Supplied the full `m4-non-shadow-obstructions.md` §2.1 and `m4-2026-playbook-audit.md` §§Track 1–3 excerpts in the focused recheck packet (`Q2`).
+- **D2 (High — Scope of Proposition 3.1 on algebraic-integer BBP series and prime-ideal splitting in `ℚ(i)` / `ℚ(ζ_8)`) — Implemented:** Restricted the Proposition 3.1 discussion in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.1/§4 and [research-log.md](../research-log.md) strictly to the two tested Gaussian norm-`5` (`1 + 2i`) and Eisenstein norm-`13` (`1 + 2i√3`) series, noted explicitly that `3` is inert of residue degree `2` in `ℚ(i)` (with only `2` ramifying and `1 mod 4` primes splitting in `ℚ(i)`, or `1 mod 8` splitting completely in `ℚ(ζ_8)`), and framed contour/logarithm splitting as construction-specific choices inside `(S1)`.
+- **D3 & I2 (High — Narrow `(S2)` cross-base exclusions, fix Shmerkin–Wu strict inequality boundary, and distinguish the hexadecimal accumulation set `F'_16(π)` from full orbit closure) — Implemented:** Narrowed §3.2 of [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md), [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md) to retiring marginal non-power-of-`2` cross-base normality and Shmerkin–Wu dimension bounds used alone, corrected the boundary to strict positivity when `dim_H(F_p) > 1 - log_16(15)` (equal to `0` at `1 - log_16(15)`), and targeted `(S2)` specifically at showing `p x mod 1 ∈ F'_16(π)` for every accumulation point `x ∈ F'_16(π) = ⋂_{N ≥ 0} closure({fract(16^n π) : n ≥ N})`.
+- **D4 (Medium — Retain coprime cofactor `D_N` alongside `5^(2r+k)` in accelerated shadow denominators) — Implemented:** Replaced `"pure 5^(-(2r+k)) denominators"` in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.2/§4 (and noted in [research-log.md](../research-log.md)) with the exact factorization `Q_N = 5^(2r+k) D_N` (`gcd(D_N, 10) = 1`), retaining both integer carries and non-`5` cofactors as `(S2)` obstacles.
+- **D5 & Q1 (High — Distinguish `2`-automatic / `16`-automatic numbers from non-`2^r`-uniform substitutions, general missing-word sequences, and the larger `2`-Mahler value class `𝓜_2`) — Implemented & Resolved:** Defined both `2`-automatic (`16`-automatic) numbers and the strictly larger `2`-Mahler value class `𝓜_2` explicitly in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.3 (and [research-log.md](../research-log.md)), included the `D(z) = ∑ z^(3^k)` separating example showing non-`2^r`-uniform linear-complexity substitutions need not satisfy `σ_16`-Mahler equations, and noted that `K_w` contains periodic/automatic sequences while arbitrary `X_w` membership supplies no finite-rank Mahler equation.
+- **D6, I1, & I4 (Medium — Well-defined `(S1)` `Gate 1` empty-window convention, affine target `θ`, dispersion vs. order/projective non-collapse, and `(S2)`/`(S3)` pre-scout specification status) — Implemented:** Defined `W_n(η)` and `T_n(η) = -1` when `0 ∉ W_n(η)` against the exact affine target `θ = (r : ℝ) * π + (s : ℝ)` using certified rational enclosures, added the `(A_n, B_n) = (n, 1)` (`I1`) and `1/(16^m - 1)` (`D6`) examples separating projective non-collapse and multiplicative order from interval dispersion, specified occupied `16^w`-cells and near-collision measurements on `J_n(η) = {⌈a_n/4⌉, ..., T_n(η)}` (distinguishing empirical scale trends from `Gate 2` asymptotic slack `Δ > 0` and qualifying `RationalLock.lean`'s conditional hypotheses), and explicitly labeled `(S2)` and `(S3)`'s `Gate 1` items as pre-scout templates requiring a chosen identity/functional, observable, scale range, and demotion criterion before execution (`I4`).
+- **D7 (Medium — Present decimal generality and restricted Machin-type nonexistence strictly as motivation, without inferring proof existence) — Implemented:** Rewrote §2.1(1) of [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) to remove the proof-existence inference and note the restricted scope of Borwein–Borwein–Galway (2004).
+- **I3 (Concrete hexadecimal digit meaning of `δ = 1/16` benchmark for irrational `π`) — Implemented:** Noted in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.3 and [research-log.md](../research-log.md) that for irrational `π`, cofinal visits of `fract(16^n π)` to `(1/16, 15/16)` are equivalent to infinitely many hexadecimal digits lying outside `{0, F}`, explaining why ruling out `τ_TM` alone does not settle `δ = 1/16`.
+
+- **Focused follow-up recheck 1 (`01a2af4c-db6c-7e93-adf5-352b4dccf0c7`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`167,781` input tokens [`92,701` cached] + `5,576` output tokens, `2m5s` wall time, exit `0`).
+  - Reviewed baseline & 6-file staged diff: baseline `b56f6ffc1004727407a8243089b65307eabddf7f`, staged diff `/tmp/pi-m4-nonbbp-note-recheck1b-20261225/diff.patch` (`47,470` bytes, SHA-256 `446c6b71ccc6b94a49090f1457955fc96322031bb1fa8989172ce7eee0bc8097`), inline packet `/tmp/pi-m4-nonbbp-note-recheck1b-20261225/recheck1_packet.md` (`232,537` bytes, SHA-256 `240d26ab339085fd92ca00211bd72450b756c0d5c8266261f20c22a94ef91eea`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (`d185b183b2a3fe6c67acdfc9018f5c17fec563ec09b3d65a32c9dc2a5531cf2f`),
+    - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+  - OpenAI meter before & after: `19%` remaining (`2026-12-25T22:22:35.920707Z`) -> `19%` remaining (`2026-12-25T22:25:22.098694Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-nonbbp-note-recheck1b-20261225/recheck1_response.md` (`11,591` bytes, SHA-256 `08c60708248f398221f426aac941a80ab3e57152a6ac0d24b9835c372e2854f6`).
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** The revised six-file patch substantially improves the mathematical scope and screening criteria. The root Lean interfaces and provisional scout ranking remain sound. Five prior defects still have residual issues, and two new mathematical inaccuracies require correction.
+>
+> The patch establishes a research strategy only. `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> - **D4 — Accelerated denominator factorization.** §3.2 and the linking summaries now retain \(Q_N=5^{2r+k}D_N\), with \(\gcd(D_N,10)=1\). The omitted-cofactor defect is resolved. See Q3 concerning the additional nontriviality assertion.
+> - **D7 — Decimal motivation.** §2.1 correctly presents conjectured base generality and the restricted degree-one Machin-type nonexistence result as motivation. The unsupported proof-existence inference is removed.
+>
+> ### Remaining
+>
+> **D1 — High — Countable-field qualification remains insufficient.**
+>
+> `docs/m4-non-bbp-candidate-bases.md:103–106`
+>
+> The revised assertion that transcendence is shared whenever \(F\) is a “π-free countable subfield” is false if π-free means \(\pi\notin F\).
+>
+> Take \(F=\mathbb Q(\pi^2)\). This field is countable and does not contain π, since π is transcendental. Nevertheless, π is algebraic over \(F\), satisfying \(X^2-\pi^2=0\).
+>
+> **Repair:** Require explicitly that \(\pi\notin\overline F^{\,\mathrm{alg}}\), and state the almost-everywhere assertion separately for each fixed \(F\). The revised non-power-of-two restriction, audited-reduction scope, and strategic identity-coupling language are satisfactory.
+>
+> **D2 — High — The Eisenstein construction is still assigned the Gaussian torus analysis.**
+>
+> `docs/m4-non-bbp-candidate-bases.md:183–192,363`
+>
+> Proposition 3.1 supplies both logarithmic identities, but the cited recurrence and altered-seed discussion explicitly treats the Gaussian example. Multiplication by \(1+2i\sqrt3\) does not preserve \(\mathbb Z[i]\), since it sends \(1\) outside that lattice. Consequently it does not induce the claimed multiplication map on \(\mathbb C/\mathbb Z[i]\).
+>
+> The supplied real-tail discussion likewise explicitly analyzes norm 5.
+>
+> **Repair:** Attribute the demonstrated dynamical limitations to the Gaussian construction. Present the corresponding Eisenstein analysis as outstanding, or supply the construction-specific argument using an appropriate invariant lattice. Correct the comparison table accordingly. The revised prime-splitting statements are sound.
+>
+> **D3 — Medium — The accumulation-set formulation needs endpoint precision.**
+>
+> `docs/m4-non-bbp-candidate-bases.md:267–278`
+>
+> The strict dimension boundary and narrowed marginal-normality exclusion are corrected. However, the displayed accumulation set lives in the real interval \([0,1]\), while the dynamical theorem operates on the circle.
+>
+> An irrational hexadecimal expansion using only `E` and `F`, with increasingly long runs of `F`, can have \(1\) as an accumulation point and exclude \(0\). Its real accumulation set therefore need not be forward invariant under the canonical fractional-part map, which sends \(1\) to \(0\).
+>
+> **Repair:** Define the accumulation set directly on \(\mathbb R/\mathbb Z\), or explicitly take the quotient image of the real accumulation set. Require witnessing subsequence indices tending to infinity. State the Shmerkin–Wu hypotheses on the invariant sets and nonzero affine multiplier at their local invocation.
+>
+> The proposed odd-prime invariance remains a valid sufficient mechanism with this clarification.
+>
+> **D5 — Medium — The comparison table reintroduces the universal substitution claim.**
+>
+> `docs/m4-non-bbp-candidate-bases.md:305–308,321–325,362`; `docs/agy-reports/m4-continuation-review.md`, initial D5 disposition.
+>
+> The main discussion correctly says general substitutions *need not* satisfy Mahler equations. The table instead says arbitrary \(X_w\) sequences and non-\(2^r\)-uniform substitutions “lack” these equations.
+>
+> Periodic sequences provide counterexamples. A 3-uniform substitution can generate a constant sequence whose generating function is rational and satisfies a Mahler equation.
+>
+> **Repair:** Use “membership or substitution type alone does not guarantee a finite-rank equation” consistently, including in the caller disposition. Retain the powers-of-three example.
+>
+> **D6 — Medium — The advertised executable collision statistic remains underspecified.**
+>
+> `docs/m4-non-bbp-candidate-bases.md:194–238,360`
+>
+> The affine target, empty-window convention, integer shifts, reduced denominators and distinction between empirical trends and asymptotic slack are substantially improved.
+>
+> However, the near-collision count lacks a specified distance, threshold, pair convention and diagonal convention. These affect the claimed uniform benchmark. For example, independent uniform same-cell occupancy gives expected unordered distinct-pair count
+> \[
+> \binom{L}{2}16^{-w},
+> \]
+> whereas the ordered count including diagonal terms has expectation
+> \[
+> L+L(L-1)16^{-w}.
+> \]
+>
+> **Repair:** Define the exact statistic, normalization and scale selection, require \(A_n\ne0\) for each evaluated approximant, and state the finite-screen demotion criterion. Alternatively, label S1 a parameterized pre-scout contract pending these choices. No computation is required to correct the specification.
+>
+> ### New
+>
+> **D8 — Medium — The multiplicative-order counterexample incorrectly describes dyadic fractions.**
+>
+> `docs/m4-non-bbp-candidate-bases.md:218–221`
+>
+> The nonzero orbit points of \(1/(16^m-1)\) have reduced denominator \(16^m-1\), which is odd and greater than one. They are not dyadic fractions.
+>
+> **Repair:** Replace “sparse dyadic fractions” with “rational points having periodically repeated hexadecimal blocks containing one nonzero digit.” The order-\(m\) counterexample itself is valid.
+>
+> **D9 — Medium — General Mahler-value exclusion is classified as a weaker consequence without justification.**
+>
+> `docs/m4-non-bbp-candidate-bases.md:331–350,362`; `docs/proof-plan.md:607`; `docs/research-log.md`, new S3 summary.
+>
+> Disjunctivity excludes automatic digit expansions by their low subword complexity. The supplied evidence establishes no corresponding implication from disjunctivity to exclusion from the general Mahler-value class.
+>
+> Indeed, the stated class contains algebraic irrationals by taking \(f(z)=z\) at an algebraic irrational argument inside the convergence disk. The classification would therefore involve substantially different mathematical questions.
+>
+> **Repair:** Retain nonautomaticity and the \(1/16\) digit benchmark as weaker consequences. Describe \(\pi\notin\mathcal M_2\) as a separate, stronger-than-nonautomaticity research target whose logical relationship to disjunctivity is unestablished here.
+>
+> All remaining and new defects concern the current documentation scope. Confidence is high in the mathematical discrepancies. Proposed repairs are untested.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> - **I1:** The determinant example \((A_n,B_n)=(n,1)\) correctly separates projective non-collapse from dispersion.
+> - **I2:** The note now distinguishes accumulation points from ordinary orbit closure. D3 records the remaining endpoint qualification.
+> - **I3:** The \(1/16\) benchmark accurately corresponds to infinitely many hexadecimal digits outside \(\{0,F\}\) for irrational π. Excluding Thue–Morse alone is insufficient.
+> - **I4:** S2 and S3 are explicitly identified as pre-scout templates with outstanding execution choices.
+>
+> ### Remaining
+>
+> None beyond the defects identified above.
+>
+> ### New
+>
+> **I5 — Make strict class inclusion self-contained.**
+>
+> `docs/m4-non-bbp-candidate-bases.md:309–313`
+>
+> The strict inclusion of automatic numbers in the stated Mahler-value class is defensible. A short explanation using \(f(z)=z\), an algebraic irrational argument in \((0,1)\), and the cited nonautomaticity theorem for algebraic irrationals would establish the distinction directly. This is a low-cost documentation improvement within scope.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Resolved
+>
+> - **Q1:** The two classes are now explicitly defined, and automaticity is distinguished from general Mahler-value membership. D9 concerns the separate ordering of research benchmarks.
+> - **Q2:** The additional obstruction and playbook excerpts supply the previously missing rationale for the narrowed metric and audited black-box claims. They support the restricted assessment, subject to D1. No universal impossibility conclusion follows.
+>
+> ### Remaining
+>
+> None from the initial questions.
+>
+> ### New
+>
+> **Q3 — Is the accelerated cofactor proved nontrivial throughout the intended range?**
+>
+> `docs/m4-non-bbp-candidate-bases.md:279–283`
+>
+> The cited factorization and coprimality conditions alone permit \(D_N=1\). The note additionally asserts that the cofactor is nontrivial.
+>
+> The smallest resolution is to supply the relevant theorem or paper argument with its anchor and parameter restrictions, or remove “nontrivial.” This affects the stronger cofactor assertion, leaving the corrected factorization intact.
+>
+> ## 5. Coverage and limitations
+>
+> ### Mathematical and strategic coverage
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Root conjecture and orbit closure | Correctly represented. |
+> | \(H(\pi)\iff V\) | Valid composition using the signed vanishing-tail equivalence, recurrence range and index \(n+1\). |
+> | Fixed rational-affine transfer | Correct for fixed rational \(r\ne0,s\), including negative multipliers. |
+> | S1 | Defensible provisional first priority. Quantitative dispersion and a complete measurement contract remain outstanding. |
+> | S2 | Valid sufficient circle-invariance mechanism in principle. The π-specific correspondence remains open. |
+> | S3 | Useful separate research targets, subject to D5 and D9. |
+> | Status and workflow | No Lean change, Gate 1 execution or proof progress claimed. Cycle 5 remains completed and Cycle 6 remains next. |
+>
+> `RationalLock.lean` is correctly described as conditional arithmetic support. Its spacing and denominator hypotheses remain undischarged for S1.
+>
+> ### Guides read in full
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `d185b183b2a3` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I reviewed the full inline six-file diff against supplied baseline `b56f6ffc1004727407a8243089b65307eabddf7f`, identified by SHA-256 `446c6b71ccc6b94a49090f1457955fc96322031bb1fa8989172ce7eee0bc8097`, all seven supplied Lean modules, the referenced note excerpts, and every initial finding and disposition.
+>
+> **Caller receipts.** I relied on the reported 39 passing tests, validation of 122 Markdown files, delimiter assertions and both whitespace checks. I did not rerun them.
+>
+> **Material limits.** The local execution host was disabled, preventing independent authentication of the checkout, staged bytes, hashes, and publication state. External literature was assessed through the supplied excerpts and mathematical reasoning. No builds, probes, file modifications, Git mutations, network access, or delegation occurred.
+>
+> **Acceptance disposition:** Hold the documentation patch pending correction of D1–D3, D5–D6, D8–D9 and resolution of Q3. The provisional scout ranking remains defensible. No M4 mathematical obligation has been discharged.
+
+**Caller dispositions on focused recheck 1 (`01a2af4c-db6c-7e93-adf5-352b4dccf0c7`):**
+
+- **D1 (Remaining, High — Require `π ∉ F^alg` rather than `π ∉ F` for countable subfields `F`, since `π` is algebraic over `ℚ(π^2)`) — Implemented:** Replaced `"π-free countable subfield"` in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §2.2(2) with the exact algebraic-closure condition `π ∉ F^alg` (stated separately for each fixed countable `F`, explicitly contrasting `F = ℚ(π^2)` where `π ∈ F^alg` against fixed `F` with `π ∉ F^alg`).
+- **D2 (Remaining, High — Attribute the explicit 1D tail and `ℂ/ℤ[i]` altered-seed analysis in Prop. 3.1 specifically to the Gaussian norm-`5` construction) — Implemented:** Updated [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.1/§4 and [research-log.md](../research-log.md) to attribute the 1D `Im((1 - 2i)^k)` tail and 2D `ℂ/ℤ[i]` seed-avoidance analysis strictly to the Gaussian norm-`5` series, noting that the corresponding Eisenstein lattice analysis on `ℂ/ℤ[(1 + √-3)/2]` was not separately expanded.
+- **D3 (Remaining, Medium — Define the hexadecimal accumulation set directly on `ℝ/ℤ` to preserve continuity/invariance across `1 ~ 0`, require index subsequences `n_k → ∞`, and state Shmerkin–Wu hypotheses locally) — Implemented:** Replaced the `[0, 1]` accumulation set in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.2/§4, [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md) with the circle `ω`-limit set `Ω_16(π) = ⋂_{N ≥ 0} closure({(16^n π mod 1) ∈ ℝ/ℤ : n ≥ N})` (`AddCircle (1 : ℝ)`), explicitly requiring witnessing indices `n_k → ∞` for `(16^(n_k) π mod 1) → p z` and stating Shmerkin–Wu's closed invariance, multiplicative-independence, and `u ≠ 0` hypotheses locally.
+- **D5 (Remaining, Medium — Comparison table and disposition wording on substitutions and `X_w`) — Implemented:** Updated §3.3 and §4 of [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) and the initial `D5` disposition above to state consistently that membership in `X_w` or a non-`2^r`-uniform substitution class alone does not guarantee a finite-rank `σ_16`-Mahler equation (noting periodic `3`-uniform substitutions have rational Mahler series while `∑ z^(3^k)` does not).
+- **D6 (Remaining, Medium — Specify exact unordered pair collision statistics, `A_n ≠ 0`, and parameterized pre-scout status for `(S1)`) — Implemented:** Specified `A_n ≠ 0`, exact unordered strict-pair same-cell collision count `C_{n,w} = ∑_c C(m_c, 2)` and unordered circular near-collision count matching `ratHexNearCollisionCount` (`d_{ℝ/ℤ} ≤ 1/(2·16^w)`, both with uniform independent expectation `C(L_n(η), 2) · 16^(-w)`), and labeled `(S1)` a parameterized pre-scout contract whose kernel, scales, `w`, `η`, and finite demotion threshold are fixed before execution.
+- **D8 (New, Medium — `1/(16^m - 1)` orbit points have odd denominator `16^m - 1` and are not dyadic fractions) — Implemented:** Replaced `"sparse dyadic fractions"` in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.1 with `"rational points with periodically repeated hexadecimal blocks containing a single nonzero digit per block"`.
+- **D9 & I5 (New, Medium / Improvement — Separate weaker consequences of disjunctivity from `π ∉ 𝓜_2`, and give the self-contained `f(z) = z` at `z_0 = √2/2` strict-inclusion witness) — Implemented:** Added the explicit witness `f(z) = z` at `z_0 = √2/2 ∈ (0, 1) ∩ Q̄` (`√2/2 ∈ 𝓜_2`, non-`2`-automatic by Adamczewski–Bugeaud 2007, yet conjectured base-`16` disjunctive) in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.3 (`I5`), and separated genuine weaker consequences of `IsDisjunctive 16 Real.pi` (non-`2`-automaticity and `δ = 1/16`) from the separate stronger target `π ∉ 𝓜_2` across [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md), [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md) (`D9`).
+- **Q3 (New — Cofactor `D_N` in `Q_N = 5^(2r+k) D_N` need not be asserted nontrivial everywhere) — Resolved:** Removed `"nontrivial"` before `"odd cofactor D_N"` in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.2/§4 and [research-log.md](../research-log.md), qualifying the cofactor obstacle specifically by `"whenever D_N > 1"`.
+
+- **Focused follow-up recheck 2 (`01a2af55-1bd4-7fb1-90dc-18e149e48c41`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`192,335` input tokens [`101,377` cached] + `6,303` output tokens, `2m14s` wall time, exit `0`).
+  - Reviewed baseline & 6-file staged diff: baseline `b56f6ffc1004727407a8243089b65307eabddf7f`, staged diff `/tmp/pi-m4-nonbbp-note-recheck2-20261225/diff.patch` (`91,496` bytes, SHA-256 `a82471bea4e56a6f4867dbd03ca6ad56487f7c5e0f8aab2fa71de9c88e8603ec`), inline packet `/tmp/pi-m4-nonbbp-note-recheck2-20261225/recheck2_packet.md` (`270,794` bytes, SHA-256 `f5901b7f5360c199057cd3cb742339374a1b2665214a81e45da32607d0c033da`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (`d185b183b2a3fe6c67acdfc9018f5c17fec563ec09b3d65a32c9dc2a5531cf2f`),
+    - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+  - OpenAI meter before & after: `18%` remaining (`2026-12-25T22:31:27.677137Z`) -> `18%` remaining (`2026-12-25T22:34:36.389845Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-nonbbp-note-recheck2-20261225/recheck2_response.md` (`10,373` bytes, SHA-256 `a26d8fc89a8c00845557e444cde8b234ea67a7f5b7f7b3aa9c324e4defbbfff8`).
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** The revised documentation resolves eight of the nine prior defects. D9 remains partially unresolved because §3.3 asserts a mathematical non-implication that its example does not establish. One new evidence question concerns the exact Lean collision-count convention.
+>
+> The provisional scout ranking remains defensible. The patch establishes a research strategy only. `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> Locations below refer to `docs/m4-non-bbp-candidate-bases.md` unless otherwise indicated.
+>
+> | ID | Location | Independent assessment |
+> |---|---|---|
+> | D1 | §2.2 | The fixed-field quantifiers and condition \(\pi\notin F^{\mathrm{alg}}\) are correct. The \(\mathbb Q(\pi^2)\) example correctly distinguishes field membership from algebraicity. The restricted normality and audited-reduction claims are satisfactory. |
+> | D2 | §3.1, §4 | The dynamical observations are attributed to the Gaussian construction. The Eisenstein lattice analysis is explicitly identified as outstanding. The prime-splitting qualifications are correct. |
+> | D3 | §3.2, §4 | The circle \(\omega\)-limit formulation resolves the endpoint problem. The witnessing indices tend to infinity, and the stated Shmerkin–Wu hypotheses and strict dimension boundary are appropriate. |
+> | D4 | §3.2, §4 | The exact \(5\)-primary factor and coprime cofactor are retained. |
+> | D5 | §3.3, §4, initial D5 disposition | The revised assertion concerns lack of a guarantee. Periodic substitutions and the powers-of-three example correctly distinguish the possibilities. |
+> | D6 | §3.1, §4 | The mathematical statistics, strict-pair conventions, nonzero denominator coefficient, affine target and parameterized pre-scout status are sufficiently specified. Exact agreement with the named Lean function remains subject to Q4. |
+> | D7 | §2.1 | Decimal generality and restricted formula nonexistence are presented as motivation without inferring proof existence. |
+> | D8 | §3.1 | The periodic-block description is correct. For \(m\ge1\), the denominator \(16^m-1\) is odd, and the order-\(m\) example still demonstrates failure of coverage. |
+>
+> ### Remaining
+>
+> **D9 — Medium — The strict-inclusion witness does not establish the asserted non-implication.**
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md`, §3.3, paragraph defining general \(2\)-Mahler values, immediately after the Adamczewski–Bugeaud citation.
+>
+> The revised paragraph states:
+>
+> > Crucially, because algebraic irrationals such as \(\sqrt{2}/2\) are themselves conjectured to be base-\(16\) normal and disjunctive, **hexadecimal disjunctivity of \(\pi\) does NOT imply \(\pi\notin\mathcal M_2\)**
+>
+> The witness establishes strict inclusion of automatic numbers in the specified Mahler-value class. It does not establish the subsequent assertion.
+>
+> - Disjunctivity of \(\sqrt2/2\) remains conjectural.
+> - Even a proved disjunctive member of \(\mathcal M_2\) would refute the corresponding universal implication for real numbers. It would not exclude a separate implication using additional properties specific to π.
+>
+> The later wording in §3.3, “with no established implication from hexadecimal disjunctivity,” correctly expresses the supported conclusion.
+>
+> **Proposed repair:** Replace the quoted inference with:
+>
+> > No implication from hexadecimal disjunctivity of \(\pi\) to \(\pi\notin\mathcal M_2\) is established here. The example \(\sqrt2/2\) illustrates why exclusion from the general Mahler-value class is a separate research target, strictly stronger than nonautomaticity.
+>
+> The comparison table, `docs/proof-plan.md:607`, and the new research-log entry otherwise preserve the intended separation.
+>
+> **Confidence:** High in the finding and proposed mathematical correction. Current documentation scope. Repair untested.
+>
+> ### New
+>
+> No new confirmed defects.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> | ID | Assessment |
+> |---|---|
+> | I1 | The determinant example correctly distinguishes consecutive projective noncollapse from dispersion. |
+> | I2 | The circle accumulation set and subsequence requirement now specify the limiting argument adequately. |
+> | I3 | For irrational π, the \(1/16\) benchmark correctly corresponds to infinitely many hexadecimal digits outside \(\{0,F\}\). |
+> | I4 | All three candidates are distinguished from fully instantiated, executable scouts. |
+> | I5 | The explicit \(f(z)=z\), \(z_0=\sqrt2/2\) witness establishes strict class inclusion using the cited nonautomaticity theorem. D9 concerns the additional inference drawn from it. |
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> **I6 — Clarify the distinction between fixed-depth collision measurements and asymptotic collision bounds.**
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md`, §3.1, Gate 1 items 2–3.
+>
+> For fixed \(w\), the specified same-cell count necessarily satisfies
+>
+> \[
+> C_{n,w}
+> =\frac12\left(\sum_c m_c^2-L_n\right)
+> \ge \frac12\left(\frac{L_n^2}{16^w}-L_n\right).
+> \]
+>
+> Consequently, fixed-depth same-cell measurements become quadratic as \(L_n\to\infty\). They cannot directly furnish an arbitrarily-small-exponent collision bound of the form used in the existing accelerated-shadow bridge.
+>
+> **Suggested improvement:** Add one sentence explaining that fixed \(w\) serves the finite comparison, while any subsequent asymptotic collision proposal must specify the growth of resolution with window length or a different normalization.
+>
+> This is a low-cost clarification within the documentation scope. The displayed bound follows directly from Cauchy–Schwarz. No experiment was run.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Resolved
+>
+> - **Q1 — Mahler-value class.** The two classes are explicitly defined, and their strict inclusion is justified.
+> - **Q2 — Metric and conjectural exclusions.** The supplied obstruction and playbook excerpts support the narrowed assessment. The revised note avoids the earlier universal impossibility claims.
+> - **Q3 — Cofactor nontriviality.** The unconditional nontriviality assertion has been removed. The qualification \(D_N>1\) appropriately limits the cofactor obstacle.
+>
+> ### Remaining
+>
+> None from the prior questions.
+>
+> ### New
+>
+> **Q4 — Does the stated circular threshold exactly match `ratHexNearCollisionCount`?**
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md`, §3.1, Gate 1 item 2, and §4.
+>
+> The proposed statistic uses unordered distinct pairs and circular distance at most
+>
+> \[
+> \frac{1}{2\cdot16^w}.
+> \]
+>
+> Its independent uniform reference expectation is correctly computed as
+>
+> \[
+> \binom{L_n}{2}16^{-w}.
+> \]
+>
+> However, the supplied `CollisionVisitationBridge.lean` excerpt ends before the relevant definition. Its introductory summary does not determine whether the Lean parameter \(H\) corresponds to distance \(1/H\), \(1/(2H)\), or another normalization.
+>
+> **Smallest investigation:** Supply the actual definition and any underlying distance predicate, together with the intended instantiation of its rational starting value, window length and resolution parameter. The starting rational should account for the post-preperiod offset \(t_{0,n}\).
+>
+> This affects acceptance of the explicit API-match assertion. It leaves the independently specified paper statistic and its expectation intact. No discrepancy is established without the definition.
+>
+> ## 5. Coverage and limitations
+>
+> ### Mathematical and strategic coverage
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Root conjecture and orbit closure | Correctly represented by the supplied Lean declarations. |
+> | \(H(\pi)\iff V\) | Valid composition using the signed vanishing-tail equivalence, recurrence range and index \(n+1\). |
+> | Rational-affine transfer | Correct for fixed rational \(r\ne0,s\), including negative multipliers. |
+> | S1 | Reasonable provisional first scout. Actual dispersion and asymptotic leverage remain open. |
+> | S2 | Correct sufficient circle-invariance mechanism. The π-specific correspondence remains open. |
+> | S3 | The weaker benchmarks and stronger nonautomaticity-related target are appropriately separated except for D9. |
+> | Status and workflow | No Gate 1 execution, Lean change or proof progress is claimed. Cycle 5 remains completed and Cycle 6 remains next. |
+>
+> For S2, infinitude of the circle \(\omega\)-limit set is justified by irrationality together with the expanding multiplication-by-sixteen dynamics. A finite limit set would force the orbit eventually onto a periodic cycle. Full circle accumulation would supply the required dense range and hence the existing late-visit consumer.
+>
+> `RationalLock.lean` remains conditional arithmetic support. No required spacing or denominator-chain hypotheses have been discharged for S1.
+>
+> ### Guides read in full
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `d185b183b2a3` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I reviewed the full inline six-file diff, both embedded prior reviews and their caller dispositions, all seven supplied Lean modules, and the supplied supporting excerpts. The reviewed packet identifies branch `feature/attempt-11-parallel`, baseline `b56f6ffc1004727407a8243089b65307eabddf7f`, and the 91,496-byte patch with SHA-256 `a82471bea4e56a6f4867dbd03ca6ad56487f7c5e0f8aab2fa71de9c88e8603ec`.
+>
+> **Caller receipts.** I relied on the reported 39 passing tests, documentation validation covering 122 tracked Markdown files, table-delimiter assertions and both whitespace checks. I did not rerun them.
+>
+> **Material limits.** The local execution host was disabled, preventing independent authentication of checkout state, staged bytes, hashes and publication state. The hashes are supplied identifiers. External literature was assessed through the supplied evidence and mathematical reasoning. No builds, probes, file modifications, Git mutations, network access or delegation occurred.
+>
+> **Acceptance disposition:** Hold documentation acceptance pending D9 correction and Q4 verification or removal of the unverified API-match assertion. Eight prior defects are resolved, five prior improvements are implemented, and three prior questions are resolved. I6 is nonblocking. No M4 mathematical obligation has been discharged.
+
+**Caller dispositions on focused recheck 2 (`01a2af55-1bd4-7fb1-90dc-18e149e48c41`):**
+
+- **D9 (Remaining, Medium — Do not assert that `√2/2 ∈ 𝓜_2` disproves `Disjunctive_16(π) ⇒ π ∉ 𝓜_2`, since disjunctivity of `√2/2` is conjectural and would not exclude a `π`-specific implication) — Implemented:** Replaced `"hexadecimal disjunctivity of π does NOT imply π ∉ 𝓜_2"` in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.3 with the exact supported statement that no implication from hexadecimal disjunctivity of `π` to `π ∉ 𝓜_2` is established here, using `√2/2 ∈ 𝓜_2` specifically to illustrate why excluding `π` from `𝓜_2` is a separate transcendence/independence target strictly stronger than non-`2`-automaticity (`D1–D8` confirmed resolved).
+- **Q4 (New — Verify the exact `ratHexNearCollisionCount` definition, threshold `≤ 1 / H`, post-preperiod starting rational `R_n`, and uniform independent expectation) — Verified & Corrected:** Inspected `ratCircleNorm`, `ratHexNearCollisionCount`, and `strictCollisionCount_cell_le_ratHexNearCollisionCount` in [CollisionVisitationBridge.lean](../../PiDisjunctivity/BBP/CollisionVisitationBridge.lean) (lines `253–269`, supplied inline in full in Recheck 3). Because `ratHexNearCollisionCount R L H` counts strict pairs `0 ≤ i < j < L` with `ratCircleNorm ((16 : ℚ)^j * R - (16 : ℚ)^i * R) ≤ 1 / (H : ℚ)` (so that every `1/H`-cell collision satisfies `< 1/H ≤ 1/H`), instantiating at `R_n := 16^(t_{0,n}) * (p_n / q_n) ∈ ℚ`, `L_n := L_n(η)`, and `H := 16^w` (`w ≥ 1`) uses circular threshold `≤ 1 / 16^w` (arc measure `2 · 16^(-w)` on `ℝ/ℤ`) and therefore has uniform independent reference expectation `2 · C(L_n(η), 2) · 16^(-w)` (twice the same-cell reference expectation `C(L_n(η), 2) · 16^(-w)` of `C_{n,w}`). Updated §3.1 of [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) with the exact `R_n`, `L_n`, `H = 16^w` instantiation, threshold `≤ 1/16^w`, `strictCollisionCount_cell_le_ratHexNearCollisionCount` domination, and `2 · C(L_n(η), 2) · 16^(-w)` expectation, and updated §4's compact summary table with the matching instantiation, threshold, and expectations.
+- **I6 (New — Distinguish fixed-depth `w` finite comparisons from growing-resolution `H_n` asymptotic subquadratic collision bounds) — Implemented:** Added the explicit Cauchy–Schwarz lower bound `C_{n,w} ≥ (1/2) * (L_n(η)^2 / 16^w - L_n(η))` in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.1 (`Gate 1` item 3), clarifying that fixed `w` serves finite comparisons against impostors while any asymptotic subquadratic collision bound (`≤ L_n(η)^(1+ε)`) must grow the resolution `H_n = 16^(w_n)` with `L_n(η)`, and noted the growing-`H_n` option in §4's compact summary table.
+
+- **Focused follow-up recheck 3 (`01a2af63-3d3c-7560-a7f7-44db51d02ad2`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`208,253` input tokens [`112,991` cached] + `5,129` output tokens, `1m51s` wall time, exit `0`).
+  - Reviewed baseline & 6-file staged diff: baseline `b56f6ffc1004727407a8243089b65307eabddf7f`, staged diff `/tmp/pi-m4-nonbbp-note-recheck3-20261225/diff.patch` (`108,004` bytes, SHA-256 `7c37a697f6f79c66f7052145dec15cdd9c1e3adcf22d5a1cfd4effd3fca8a940`), inline packet `/tmp/pi-m4-nonbbp-note-recheck3-20261225/recheck3_packet.md` (`295,214` bytes, SHA-256 `e7c3690d36a1a7311d354910a2c09fb582e0b4d30f904ca2b33cea259bbbb228`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (`d185b183b2a3fe6c67acdfc9018f5c17fec563ec09b3d65a32c9dc2a5531cf2f`),
+    - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+  - OpenAI meter before & after: `18%` remaining at `2026-12-25T22:46:36.241937Z` (`reset_at: 2026-12-27T00:55:01.000000Z`), followed at `2026-12-25T22:49:34.182550Z` and `2026-12-25T22:49:52.251698Z` by a rolling `604800`s endpoint window (`reset_at: 2027-01-01T22:49:34Z` / `2027-01-01T22:49:52Z`, `100%` remaining, `available_resets: 1`, `confirmed_reset_uses: 3`, `credit_balance: "31793.4978140000"` unchanged; closed the `2026-12-27T00:55:01Z` segment at `19% -> 18%`).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-nonbbp-note-recheck3-20261225/recheck3_response.md` (`10,651` bytes, SHA-256 `b6ecd45b5c2b36375fb7aa6c8e893116f50c8d3f465ad28f93ea081baa64d5f0`).
+
+> ## 1. Verdict
+>
+> **Accept the six-file documentation change within its stated strategy-only scope.** All nine prior defects are resolved, all six prior improvements are implemented, and all four evidence questions are resolved. Two minor documentation improvements remain nonblocking.
+>
+> The provisional ranking of S1–S3 is defensible. No mathematical obligation for `V`, `Hπ`, M4, or `PiHexadecimalDisjunctivity` has been discharged.
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> Locations refer to `docs/m4-non-bbp-candidate-bases.md` unless otherwise indicated.
+>
+> | ID | Location | Independent assessment |
+> |---|---|---|
+> | D1 | §2.2 | Correct fixed-field quantifiers and algebraic-closure condition. The restricted typicality and audited-reduction conclusions are supported. |
+> | D2 | §3.1, §4 | The Gaussian dynamical analysis is properly distinguished from the outstanding Eisenstein lattice analysis. Prime-splitting qualifications are correct. |
+> | D3 | §3.2, §4 | The circle ω-limit set, cofinal witnessing subsequences, multiplicative-independence hypotheses and strict dimension boundary are correct. |
+> | D4 | §3.2, §4 | The exact \(5\)-primary factor and coprime cofactor are retained. |
+> | D5 | §3.3, §4 | The distinction between automatic sequences, general substitutions and arbitrary missing-word sequences is preserved. |
+> | D6 | §3.1, §4 | The affine target, usable window, preperiod, reduced denominators, collision conventions and parameterized screening contract are sufficiently specified. Q4 establishes the API correspondence. |
+> | D7 | §2.1 | Decimal generality and the restricted formula-nonexistence result are appropriately presented as motivation. |
+> | D8 | §3.1 | The multiplicative-order example correctly describes periodically repeated hexadecimal blocks with odd reduced denominators. |
+> | D9 | §3.3, §4 | The unsupported non-implication has been removed. The revised statement accurately limits what is established. |
+>
+> **D9 — Focused verification.** The revised §3.3 explicitly states that no implication from hexadecimal disjunctivity of π to \(\pi\notin\mathcal M_2\) is established here.
+>
+> The witness \(f(z)=z\), evaluated at \(z_0=\sqrt2/2\), establishes membership in the defined Mahler-value class. The cited algebraic-irrational nonautomaticity theorem establishes strict class inclusion. Its conjectural disjunctivity is correctly identified as conjectural and supplies no premise in the argument.
+>
+> The comparison table, `docs/proof-plan.md:607`, and new research-log entry preserve the separation between genuine weaker consequences of disjunctivity and the separate Mahler-value exclusion target.
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> No new confirmed defects.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> | ID | Assessment |
+> |---|---|
+> | I1 | The determinant example distinguishes projective noncollapse from quantitative dispersion. |
+> | I2 | The circle accumulation set and cofinal subsequence requirement specify the proposed limiting argument. |
+> | I3 | The \(1/16\) benchmark correctly characterizes infinitely many hexadecimal digits outside \(\{0,F\}\) for irrational π. |
+> | I4 | All three candidates are identified as requiring further parameter choices before execution. |
+> | I5 | The algebraic-irrational witness establishes strict inclusion of automatic numbers in the defined Mahler-value class. |
+> | I6 | §3.1 now supplies the correct Cauchy–Schwarz lower bound and distinguishes finite fixed-depth measurements from growing-resolution asymptotics. |
+>
+> **I6 — Focused verification.** Writing \(L=L_n(\eta)\) and \(H=16^w\), the cell multiplicities satisfy
+>
+> \[
+> 2C_{n,w}+L=\sum_{c=0}^{H-1}m_c^2
+> \geq\frac{(\sum_c m_c)^2}{H}
+> =\frac{L^2}{H}.
+> \]
+>
+> Consequently,
+>
+> \[
+> C_{n,w}\geq\frac12\left(\frac{L^2}{16^w}-L\right).
+> \]
+>
+> This proves the stated obstruction to fixed-resolution subquadratic raw collision bounds. The same obstruction applies to the circular count through the verified domination inequality.
+>
+> ### Remaining
+>
+> None from I1–I6.
+>
+> ### New
+>
+> **I7 — Clarify the normalized alternative.**
+>
+> **Location** — §3.1, Gate 1 item 3.
+>
+> The suggestion to grow the resolution or normalize the statistic would benefit from explicitly identifying normalization as a different asymptotic objective. Dividing by \(L^2 16^{-w}\) does not discharge the existing raw near-collision hypothesis.
+>
+> For example, complete collapse gives
+>
+> \[
+> \frac{\binom L2}{L^2 16^{-w}}
+> =\frac{16^w}{2}(1-1/L),
+> \]
+>
+> which remains bounded for every fixed \(w\). A bounded normalized statistic alone therefore has no discriminatory force at fixed resolution.
+>
+> **Suggested change** — State that a normalized proposal requires its own quantitative separation criterion and downstream visitation argument. This is a small, untested documentation clarification within scope.
+>
+> **I8 — Correct the review-record location attribution.**
+>
+> **Location** — `docs/agy-reports/m4-continuation-review.md`, focused recheck 2 dispositions for Q4 and I6.
+>
+> The supplied §4 table contains the corrected starting rational, threshold, expectations and growing-resolution option. The explicit Cauchy–Schwarz bound and named domination theorem appear in §3.1. The dispositions imply that these details also appear explicitly in §4.
+>
+> **Suggested change** — Attribute the detailed derivation and theorem correspondence to §3.1 and describe §4 as the compact summary. The substantive corrections are already present. This is a low-cost evidence-record clarification.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Resolved
+>
+> - **Q1 — Mahler-value class.** Both classes are explicitly defined, and strict inclusion is justified.
+> - **Q2 — Metric and conjectural exclusions.** The supplied supporting excerpts substantiate the narrowed assessment, without establishing universal impossibility results.
+> - **Q3 — Cofactor nontriviality.** The qualification \(D_N>1\) correctly limits the additional cofactor obstacle.
+> - **Q4 — Exact Lean collision-count convention.** Resolved by direct inspection of the supplied definitions and theorem in `PiDisjunctivity/BBP/CollisionVisitationBridge.lean:253–269` and its accompanying proof.
+>
+> ### Q4 — Detailed API verification
+>
+> The Lean definition counts exactly the pairs
+>
+> \[
+> 0\leq i<j<L,\qquad
+> \operatorname{ratCircleNorm}(16^jR-16^iR)\leq 1/H.
+> \]
+>
+> The revised instantiation is correct.
+>
+> | Parameter | Verified correspondence |
+> |---|---|
+> | \(R\) | \(16^{t_{0,n}}p_n/q_n\in\mathbb Q\) |
+> | \(L\) | \(T_n(\eta)-t_{0,n}+1\), for a nonempty post-preperiod window |
+> | \(H\) | \(16^w>0\), with \(w\geq1\) |
+> | Pair convention | Strict unordered pairs, excluding the diagonal |
+> | Circular threshold | Inclusive distance \(\leq16^{-w}\) |
+> | Same-cell domination | \(C_{n,w}\leq\texttt{ratHexNearCollisionCount}\ R_n\ L_n\ (16^w)\) |
+>
+> Indeed, \(16^iR_n=16^{t_{0,n}+i}p_n/q_n\), so the Lean indices enumerate exactly the intended window. Equal half-open cells imply ordinary distance strictly below \(1/H\), which suffices for the inclusive circular predicate.
+>
+> For independent uniform circle points, their difference is uniform modulo one. Since \(H\geq16\), the circular arc has measure \(2/H\). Hence the correct expectations are
+>
+> \[
+> \mathbb E[C_{n,w}]=\binom L2/H,
+> \qquad
+> \mathbb E[E(R,L,H)]=2\binom L2/H.
+> \]
+>
+> The revised text correctly labels these as independent uniform reference expectations. No independence assumption about the actual deterministic rational orbit is established or needed for that comparison.
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> No new acceptance-blocking questions or missing mathematical evidence within the documentation scope.
+>
+> ## 5. Coverage and limitations
+>
+> ### Mathematical and strategic coverage
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Root conjecture and orbit equivalence | Correctly represented by the supplied Lean declarations. |
+> | \(H(\pi)\iff V\) | Valid composition using the signed vanishing-tail equivalence, recurrence range and index \(n+1\). |
+> | Fixed rational-affine transfer | Correct for fixed rational \(r\ne0,s\), including negative multipliers. |
+> | S1 | Defensible provisional first scout. The collision interface is correctly specified. Actual numerator dispersion and asymptotic leverage remain open. |
+> | S2 | The proposed odd-prime invariance of the infinite circle accumulation set is sufficient under Furstenberg's theorem. The π-specific correspondence remains open. |
+> | S3 | The weaker consequences and separate Mahler-value exclusion target are appropriately distinguished. |
+> | Status and workflow | No Gate 1 execution, Lean change or proof progress is claimed. Cycle 5 remains completed and Cycle 6 remains next. |
+>
+> `RationalLock.lean` remains conditional arithmetic support. Its required spacing and denominator-chain hypotheses have not been discharged for S1.
+>
+> ### Required guides read in full
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `d185b183b2a3` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I reviewed the full inline six-file diff, all three embedded prior reviews and caller dispositions, the seven supplied Lean modules, both additional Lean excerpts, and the supporting research-note excerpts. I independently checked the collision-count correspondence, expectations, lower bound, Mahler-class argument and earlier mathematical corrections.
+>
+> The supplied packet identifies branch `feature/attempt-11-parallel`, baseline `b56f6ffc1004727407a8243089b65307eabddf7f`, and the 108,004-byte patch with SHA-256 `7c37a697f6f79c66f7052145dec15cdd9c1e3adcf22d5a1cfd4effd3fca8a940`.
+>
+> **Caller receipts.** I relied on the reported 39 passing tests, documentation validation covering 122 tracked Markdown files, table-delimiter assertions and both whitespace checks. I did not rerun them.
+>
+> **Material limits.** The local execution host was disabled, preventing independent authentication of checkout state, staged bytes, hashes and publication state. The hashes are supplied identifiers. External literature was assessed through the supplied evidence and mathematical reasoning. No builds, probes, file modifications, Git mutations, network access or delegation occurred.
+>
+> **Acceptance disposition.** Nine prior defects resolved, six prior improvements implemented, four prior questions resolved, and two new nonblocking documentation improvements identified. No remaining defects or acceptance-blocking questions. The supplied documentation is acceptable within its stated scope. `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+**Caller dispositions on focused recheck 3 (`01a2af63-3d3c-7560-a7f7-44db51d02ad2`):**
+
+- **D1–D9, I1–I6, & Q1–Q4:** Confirmed resolved/implemented with zero remaining or new defects and zero remaining or new acceptance-blocking questions (**Verdict: Accept the six-file documentation change within its stated strategy-only scope**).
+- **I7 (New, Nonblocking — Note that fixed-`w` normalization by `L_n(η)^2 · 16^(-w)` defines a separate asymptotic objective requiring its own separation criterion and visitation argument) — Implemented:** Added a brief clarifying clause in [m4-non-bbp-candidate-bases.md](../m4-non-bbp-candidate-bases.md) §3.1 (`Gate 1` item 3) noting that dividing fixed-`w` counts by `L_n(η)^2 · 16^(-w)` defines a separate normalized objective (bounded by `(16^w / 2) * (1 - 1 / L_n(η))` even under total collapse) requiring its own quantitative separation criterion and downstream visitation argument.
+- **I8 (New, Nonblocking — Attribute the named domination theorem and explicit Cauchy–Schwarz bound to §3.1 and describe §4 as the compact summary table in the Recheck 2 `Q4`/`I6` dispositions) — Implemented:** Clarified the section attribution in the Recheck 2 `Q4` and `I6` dispositions above.
+
+**Non-BBP candidate-bases note acceptance review summary.** Four complete independent acceptance-review passes (`01a2af46-5fa7-7f72-8033-c07b725a13d7`, `01a2af4c-db6c-7e93-adf5-352b4dccf0c7`, `01a2af55-1bd4-7fb1-90dc-18e149e48c41`, `01a2af63-3d3c-7560-a7f7-44db51d02ad2`). Nine documentation defects (`D1–D9`) fixed (`0` remaining or new defects), eight nonblocking improvements (`I1–I8`) implemented (`0` remaining or deferred improvements), and four questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining). `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.

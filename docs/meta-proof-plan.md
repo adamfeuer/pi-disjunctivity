@@ -111,7 +111,9 @@ thrashing. Balance persistence and basis diversity with five rules:
 
 1. **Five-coordinate defining menu of π.** At strategy reviews and basis audits,
    check whether active work sits inside a single characterization of `π` and
-   whether another coordinate supplies the missing constraint:
+   whether another coordinate supplies the missing constraint (see
+   [candidate non-BBP bases](m4-non-bbp-candidate-bases.md) for prioritized
+   mechanisms, boundary exclusions, and `Gate 0`–`Gate 1` contracts):
    (i) radix series (BBP `∑ A(j) 16^(-j)`),
    (ii) exponential group kernel (`e^(iπ) + 1 = 0`),
    (iii) tunable multidimensional period integrals and Padé/Beukers families
