@@ -49,6 +49,7 @@ public import PiDisjunctivity.BBP.AlteredSeedCountermodel
 public import PiDisjunctivity.BBP.FiveAdicNonCancellation
 public import PiDisjunctivity.BBP.AcceleratedFiveAdicShadow
 public import PiDisjunctivity.BBP.CollisionVisitationBridge
+public import PiDisjunctivity.BBP.ExceptionalDirectionLift
 public import PiDisjunctivity.BBP.WallCAvoidingModels
 public import PiDisjunctivity.BBP.MultiShiftNonCollapse
 public import PiDisjunctivity.BBP.CancellingDipoleCountermodel
