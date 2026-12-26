@@ -19695,3 +19695,957 @@ The 4-path scope (3 initial paths plus this review record) is:
 - **I9 (Nonblocking — Replace `"tested for fixed"` with `"to be tested for fixed"` in `docs/research-log.md` "After" item 2(b) so the compact receipt unambiguously marks the `(S2)` + `(S1-D)` single-return test as queued for Cycle 10) — Implemented:** Updated `"tested for fixed"` to `"to be tested for fixed"` in [research-log.md](../research-log.md) "After" item 2(b).
 
 **Whole-cycle Cycle 9 review summary:** Across `4` independent read-only `gpt-6.3-astra` review passes (`01a2b0fb-49c9-75a1-987c-ea08840a9c06`, `01a2b10b-49b1-7bf1-9a89-d56241b3c052`, `01a2b11f-6cd7-73d2-b475-1cb55e064d6e`, and `01a2b127-514c-7151-a9c0-25ee93d02c5c`), `14` defects (`D1–D14`) were found and fixed (`0` remaining defects), `9` nonblocking improvements (`I1–I9`) were implemented, and `3` evidence questions (`Q1–Q3`) were resolved within the supplied evidence (`0` acceptance-blocking questions remaining).
+
+
+---
+
+## Research cycle 10 — 2026-12-26 UTC
+
+### Pre-review validation & 7-point evidence reconciliation pass
+
+- **Baseline commit:** `e240e83d429480ab9e05ef4bb24cb31a0de9cf3a` (`origin/m4/bbp-5adic`).
+- **Changed files in Cycle 10 scope (`11` files, including this review record):**
+  - `PiDisjunctivity/BBP/ThueMorseThreshold.lean` (new module, `1,785` LOC after `D12` cleanup, `4` `@[expose]` definitions + `17` public theorems + `9` private definitions + `56` private lemmas, `0` unreachable private declarations under directed call-graph walk excluding self-references, `0` `WeylDifferencing` or `Stoneham` modules across its `19`-module transitive project closure)
+  - `PiDisjunctivity.lean` (`+1` root export `public import PiDisjunctivity.BBP.ThueMorseThreshold`, `64` direct imports + `Stoneham/PlateauHelpers.lean` transitively = `65` modules, `44,397` LOC)
+  - `Test.lean` (`ThueMorseThresholdAudit`: `4` definition checks, `17` full-type signature checks, `5` concrete multi-clause boundary instantiations, and `17` `#print axioms` guards = `430` repo-wide)
+  - `docs/m4-thuemorse-threshold.md` (new Cycle 10 owner document; initial-review snapshot embedded `/tmp/pi-m4-cycle10-probes-20261226/cycle10_probe.py` `23,473` bytes SHA-256 `211b4c4e6972dcb3323a38e127fedf28f9cee76395021f26cb3afaf0f4a47169` and `/tmp/pi-m4-cycle10-probes-20261226/receipt.txt` `3,669` bytes SHA-256 `a5dd9ef3e4c32bbd5684c58533fa944a0fba0ae2c39a3282488da1a93c2e3979` verbatim, superseded across review passes by current `/tmp/pi-m4-cycle10-probes-20261226/cycle10_probe_v4.py` `27,705` bytes SHA-256 `eb4587b86a7bb4057f7a5c5f5cf06577c151e9c56880dd014708ce1c9da87d03` and `/tmp/pi-m4-cycle10-probes-20261226/receipt_v4.txt` `4,068` bytes SHA-256 `22fc8c28ed64401468abb841fc6ce92fb205c025bfd1f1683d310e2a8b75bcbc`)
+  - `docs/m4-non-bbp-candidate-bases.md` (§6 recording `(S2) + (S1-D)` single-return `Gate 1` refutation/parking and Cycle 11 `(S3)` symbolic subshift / growing-offset `S_k` `Gate 0`–`Gate 1` queue)
+  - `docs/proof-blueprint.md`, `docs/proof-plan.md`, `docs/m4-handoff.md`, `docs/research-log.md` (pure append after `e240e83`), `README.md`, and `docs/agy-reports/m4-continuation-review.md`.
+- **Carbon 7-point Pre-Review Evidence Reconciliation Pass (timed for Cycle 12 evaluation):**
+  Completed in **`~2.5` minutes** wall time (`< 5` min rollback ceiling). Caught and resolved `3` pre-review discrepancies before preparing the initial Astra review packet:
+  1. *(Point 3 — docstring vs. called expression):* Updated `certified_global_cross_anchor_interval` docstring in `cycle10_probe.py` from `tail_M < (14/15) * 16^-M` to the actual `0 <= m <= M + 2 < 390` sum and `tail_{M+2} < (14/15) * 16^-(M + 2) < 16^-M` bound.
+  2. *(Point 4 — exact integer decimal rounding enclosure):* Added `assert (10**5205) < (step23**200) < (10**5207)` to certify `log10(|W_tilde_23| / g_23) ≈ 26.03` to 2 decimal places in exact integer arithmetic alongside `(10**26, 10**27)`.
+  3. *(Point 2 & Point 6 — exhaustive vs. sampled display rows & row-specific `IMP-2` parity brackets):* Separated exhaustive `1 ≤ n ≤ 23` verification (`W_n ≠ 0` on `1 ≤ n ≤ 24`) from the `8` printed display rows `n ∈ {1, 2, 4, 8, 12, 16, 20, 23}` and `3` sampled `IMP-2` pairs `(20, 12), (40, 25), (75, 40)`, adding row-specific `t_t = 0` vs. `t_{25} = 1` upper/lower `Fraction` brackets in `cycle10_probe.py`.
+- **Initial independent changed-file acceptance review (`gpt-6.3-astra`):**
+  - **Reviewer model & session:** `gpt-6.3-astra` via `codex exec --ephemeral -s read-only --no-subagents --web-search disabled`, thread ID `01a2b157-35ea-7352-884a-8d82eeb47649` (`input_tokens: 122,434`, `output_tokens: 12,035`, `reasoning_output_tokens: 8,203`, duration `4m36s`, exit `0`).
+  - **Reviewed packet:** `/tmp/pi-m4-cycle10-review-20261226/diff.patch` (`239,630` bytes, SHA-256 `04927830b488168bb9e1113db0a3f1e5631b795dc4c1cb627e7937afb3c083aa` against baseline `e240e83d429480ab9e05ef4bb24cb31a0de9cf3a`), supplied inline with full guides `AGENTS.md` (`aa0b5e94a46b...`), `docs/gemini-review.md` (`aa856abbedc3...`), `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548...`), and `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73...`).
+  - **OpenAI usage checkpoints:** Pre-review `2026-12-26T07:52:52.327235Z` at `95%` remaining (`stale: false`) → post-review `2026-12-26T07:58:26.026144Z` at `95%` remaining (`0` points drop, `credit_balance = 31793.4978140000` unchanged).
+
+#### Verbatim initial review (`01a2b157-35ea-7352-884a-8d82eeb47649`)
+
+> ## 1. Verdict
+>
+> **Acceptance blocked pending corrections and focused recheck.** The supplied Lean source supports the sharp universal irrational threshold, its unconditional subcritical BBP transfers, and the conditional critical-endpoint criteria. I found no defect in those Lean theorem statements or their mathematical proof structure. The accompanying mathematical exposition and exact-arithmetic evidence contain consequential discrepancies.
+>
+> The strongest strategic conclusion supported is to park the tested two-denominator construction at `Gate 1` on the observed modular obstruction. The evidence does not establish an asymptotic obstruction to all subsequent denominator pairs.
+>
+> `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open. Retaining `R_same = 2` is appropriate.
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Sharp universal irrational threshold | Supported by the supplied Lean source and caller's kernel-check receipts |
+> | Irrational extremizer and endpoint avoidance | Supported |
+> | Unconditional subcritical BBP transfers | Supported, with the nonzero multiplier hypothesis preserved |
+> | Critical aligned carry bound | Supported for irrational inputs |
+> | Critical crossing for π | Conditional on cofinal violations in every alignment class at one fixed depth |
+> | Two-denominator scout | Finite modular rejection supported, subject to D2–D6 |
+> | Universal visitation | Remains unproved |
+>
+> ## 2. Defects
+>
+> ### D1 — High — Missing irrationality hypothesis produces a false stated criterion
+>
+> **Locations:** `docs/m4-thuemorse-threshold.md:34–37`, `docs/proof-plan.md:604`, `README.md:110–116`, `docs/research-log.md:9822`.
+>
+> The Lean carry theorem and real contrapositive require `Irrational x`. The owner's description of the contrapositive omits this hypothesis. Several summaries also state the forward implication using `A(x)` alone, previously defined as eventual avoidance.
+>
+> A separating example is \(x=1/17\). Its orbit alternates between \(1/17\) and \(16/17\), so it permanently avoids the critical interval. At depth \(k=2\), however,
+>
+> \[
+> \left\|257\cdot16^s/17\right\|_{\mathbb R/\mathbb Z}
+> =\frac{2}{17}>\frac1{256}
+> \]
+>
+> for **every** \(s\). Consequently, every residue class admits cofinal violations while the critical interval is never visited.
+>
+> **Repair:** Restore `Irrational x` explicitly in both directions wherever `A(x)` denotes avoidance alone. Alternatively, introduce an explicitly named conjunction containing irrationality and avoidance. Preserve the existing Lean signatures.
+>
+> **Confidence:** High. Mathematical counterexample checked independently. Documentation repair untested.
+>
+> ### D2 — High — Incorrect first two reduced contour denominators
+>
+> **Locations:** `docs/m4-thuemorse-threshold.md:71,300–354`, `docs/m4-non-bbp-candidate-bases.md:1287`.
+>
+> Both documents claim \(q_1=2,\ q_2=30\). Direct evaluation of the embedded contour polynomial gives
+>
+> \[
+> \begin{aligned}
+> A_1&=-28,& B_1&=-22,& u_1/q_1&=11/14,\\
+> A_2&=1936,& B_2&=22808/15,& u_2/q_2&=2851/3630.
+> \end{aligned}
+> \]
+>
+> For example, the first polynomial has coefficients
+> \((4,-16,28,-28,17,-6,1)\), yielding the stated first row by the checker's own integration formula.
+>
+> The corrected values give
+>
+> \[
+> \gcd(14,3630)=2,\qquad
+> |14\cdot2851-3630\cdot11|/2=8.
+> \]
+>
+> This agrees with the displayed \(0.90\) logarithm. The modular rejection survives, but the documented input data are incorrect.
+>
+> **Repair:** Correct both denominator claims and add exact assertions for the first two reduced fractions. Regenerate the frozen checker and receipt.
+>
+> **Confidence:** High. Independently calculated by hand. Proposed assertions unrun.
+>
+> ### D3 — High — Consecutive Wronskian coverage overstated
+>
+> **Locations:** `docs/m4-thuemorse-threshold.md:65,349–353,551–553,705`, `docs/m4-non-bbp-candidate-bases.md:1284`, `docs/proof-plan.md:608`, `docs/research-log.md:9827`, `docs/agy-reports/m4-continuation-review.md:19717–19718`.
+>
+> The checker constructs 24 approximants and evaluates consecutive determinants with `range(len(rows) - 1)`. This checks exactly 23 pairs, indexed \(1\le n\le23\).
+>
+> The printed receipt nevertheless claims \(W_n\ne0\) through \(n=24\). The twenty-fifth approximant needed for \(W_{24}\) is absent.
+>
+> **Repair:** Generate 25 approximants for the determinant audit while retaining the 23-pair solvability screen, or correct the printed and documented determinant range to \(1\le n\le23\). Regenerate and reconcile all affected evidence.
+>
+> **Confidence:** High. Direct loop inspection.
+>
+> ### D4 — Medium — Part A does not cover every advertised shift
+>
+> **Locations:** `docs/m4-thuemorse-threshold.md:50–57,447–463,698–699`, `docs/research-log.md:9827`.
+>
+> The checker uses `j_count = 260 // period`, followed by the same number of samples in every class.
+>
+> | Depth | Actual tested shifts |
+> |---|---|
+> | 1 | 0–259 |
+> | 2 | 0–259 |
+> | 3 | 0–255 |
+> | 4 | 0–255 |
+>
+> The four shifts \(256,\ldots,259\) are omitted at depths 3 and 4. The reported per-class denominators are internally consistent with the shorter ranges.
+>
+> **Repair:** Either disclose the balanced truncated ranges explicitly or iterate over `range(r, max_shift, period)` and report the resulting class-specific sample counts. The rational-prefix screens at depths 1 and 2 are unaffected.
+>
+> **Confidence:** High. Direct enumeration of the loop domains.
+>
+> ### D5 — High — Finite control observations are used to assert infinite behavior
+>
+> **Locations:** `docs/m4-thuemorse-threshold.md:59–61,482–520`, `docs/research-log.md:9827`.
+>
+> The checker establishes finite alignment sensitivity. It does not establish that `globalCrossAnchorReal` fails permanent critical avoidance, nor that the sampled violations alone prove the necessity of depth-dependent offsets.
+>
+> An arbitrary finite collection of strict carry comparisons for π can also be satisfied by a sufficiently close irrational with an eventually Thue–Morse hexadecimal tail. Such a number satisfies eventual critical avoidance. This separates the finite diagnostic from the infinite conclusion.
+>
+> The additional assertion that the control lies within \(10^{-5}\) of an integer throughout the selected window is also stronger than the implemented \(1/16\) carry comparison.
+>
+> **Repair:** Describe the observations as finite control diagnostics. Remove the permanent-avoidance conclusion unless supported by a separate argument, and add the claimed \(10^{-5}\) comparison explicitly if retained.
+>
+> For the shifted Thue–Morse control, a direct paper repair is available. Fix any proposed common \(S\), put \(m=S+1\), and choose \(\ell=2^a>m\). The tails starting at \(m\) and \(m+\ell\) agree under complementation for their first \(\ell-m\) symbols, but their next symbols are both `1` since \(t_\ell=t_{2\ell}=1\). Consequently their summed fractional parts exceed 1 by at least \(14/16^{\ell-m+1}>16^{-\ell}\), while remaining within \(1/2\) of 1. This rules out a common offset already at \(j=0\).
+>
+> **Confidence:** High for the evidentiary defect. The proposed paper argument is independently derived and unformalized.
+>
+> ### D6 — High — The second demotion trigger lacks the claimed support
+>
+> **Locations:** `docs/m4-thuemorse-threshold.md:69,74–76,668–670`, `docs/m4-non-bbp-candidate-bases.md:1290–1293`, `docs/m4-handoff.md:23`, `docs/proof-plan.md:608`.
+>
+> The integer power comparison correctly certifies the reported two-decimal logarithm at \(n=23\). It does not establish exponential growth as an asymptotic theorem or a negative coefficient-versus-error exponent budget.
+>
+> Moreover, the homogeneous vector's weighted norm lower bound controls the separation between lattice solutions. It does not lower-bound the minimum weighted cost of an arbitrary affine solution set. A large homogeneous step can coexist with a small particular solution.
+>
+> The assertion that **both** precommitted demotion triggers fire therefore exceeds the supplied evidence. The persistent modular obstruction among the tested rows independently supports parking.
+>
+> **Repair:** Record the modular trigger as the decisive one. Describe the Wronskian results as finite observed growth and a homogeneous separation diagnostic. Remove the assertion that negative exponent slack has been established unless a separate quantitative argument is supplied. Likewise qualify the claimed linear growth of the finite horizons.
+>
+> **Confidence:** High. This changes the stated justification, while preserving the parking decision.
+>
+> ### D7 — Medium — Rounded decimal intervals in the receipt are false enclosures
+>
+> **Locations:** `docs/m4-thuemorse-threshold.md:661–665,717–719`.
+>
+> The checker prints both endpoints using nearest six-decimal rounding and labels the result `in [lo, hi]`.
+>
+> For the first `IMP-2` row, the receipt claims membership in \([0.124540,0.124540]\), while the mathematical lower bound gives
+>
+> \[
+> 2\tau_{\rm TM}>0.1245403363.
+> \]
+>
+> The displayed interval excludes the actual value. The exact `Fraction` assertions underlying the wider rational brackets remain useful.
+>
+> **Repair:** Use exact outward rounding, with floors for lower endpoints and ceilings for upper endpoints, or label the decimal figures as approximations without interval notation. Preserve the exact rational assertions.
+>
+> **Confidence:** High. Direct contradiction with the supplied Lean decimal enclosure.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — Simplify the Cycle 11 nonautomaticity scout before investing in computation
+>
+> **Locations:** `docs/m4-non-bbp-candidate-bases.md:1295–1299`, `docs/proof-plan.md:608`.
+>
+> The Thue–Morse orbit closure offers a considerably simpler initial test. The lexicographic avoidance condition is closed and shift-invariant. An infinite minimal Thue–Morse subshift is perfect and uncountable. Removing the countably many automatic words and algebraic real values still leaves uncountably many nonautomatic transcendental examples.
+>
+> Also, merely requiring increasing offsets does not discriminate between words. A valid \(\mu^k\)-tiling can always be shortened by discarding whole blocks, making its offset arbitrarily large.
+>
+> **Proposal:** First establish the closure argument on paper. For a genuinely stronger offset question, specify minimal admissible offsets or the absence of any bounded selection, and distinguish those from unnecessarily enlarged witnesses.
+>
+> **Benefit:** Potentially resolves the basic nonautomaticity question before substantial enumeration. Reserve computation for the stronger distinction. Expected cost is low, with the mathematical details still requiring verification.
+>
+> **Scope:** Cycle 11, untested paper proposal.
+>
+> ### I2 — Strengthen definition and boundary audits
+>
+> **Location:** `Test.lean:6702–6707,6822–6843`.
+>
+> The four definition checks verify only types. The negative-\(\delta\) boundary instantiates the generic theorem on `thueMorseHexConst`, while the associated comment suggests broader negative-boundary coverage.
+>
+> **Proposal:** Add definitional `rfl` checks for the four exposed bodies and either narrow the negative-boundary comment or instantiate the BBP transfer directly at \(\delta=-1\). The latter exercises the `max δ 0` transfer logic.
+>
+> **Benefit:** Detects semantic definition drift and exercises a meaningful signed boundary.
+>
+> **Scope:** Current task, untested Lean additions.
+>
+> ### I3 — Harden the exact checker against receipt transcription errors
+>
+> **Location:** `docs/m4-thuemorse-threshold.md:586–625,637–665`.
+>
+> **Proposal:** Assert the total `1480` count explicitly, derive printed Wronskian bounds from the actual row count, assert both claimed exceptional divisibility failures at \(n=16,17\), and add signed-error interval checks for the sampled continued-fraction rows before computing absolute lower bounds.
+>
+> **Benefit:** Makes the frozen evidence easier to replay and less dependent on manually reconciled prose. Setup and maintenance costs appear small. No performance benefit is claimed.
+>
+> **Scope:** Current checker, untested.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q1 — Does the Python cross-anchor reconstruction exactly reproduce the Lean control?
+>
+> **Location:** `docs/m4-thuemorse-threshold.md:50,145–222`.
+>
+> The supplied packet omits the definitions of `solvePrefixLcm`, `globalCrossAnchorCoeff`, the actual steering parameters, and the relevant Mathlib `Nat.xgcdAux` implementation. The Python arithmetic is inspectable, but exact correspondence with the named Lean control cannot be independently established from these excerpts.
+>
+> **Smallest check:** Supply the pertinent upstream definitions and a caller-verified comparison of the \(r=2\) steering vector or all sixteen modified rational coefficients.
+>
+> **Effect:** Blocks acceptance of the claimed exact cross-language identity until resolved. It does not undermine the generic Thue–Morse Lean theorem.
+>
+> ### Q2 — Was the previously specified additional continued-fraction control intentionally omitted?
+>
+> **Location:** `docs/proof-plan.md:608`, removed baseline scout specification, and `docs/m4-thuemorse-threshold.md:634–665`.
+>
+> The baseline specification includes both \(\tau_{\rm TM}\) and \(3+K_w\) continued-fraction controls. The new checker contains only the former.
+>
+> **Smallest check:** Record whether the modular demotion trigger made the additional control unnecessary, or supply the omitted comparison if it remains part of the acceptance contract.
+>
+> **Effect:** A scope-accounting question. The modular rejection itself does not depend on the missing control.
+>
+> ### Q3 — What establishes the pre-delegation usage reading?
+>
+> **Location:** `docs/m4-handoff.md:221–230`, `docs/research-log.md:9830`.
+>
+> The supplied reading is timestamped `07:35:51Z`, while packet preparation is timestamped `07:52:01Z`. The recorded one-point conservative charge is internally consistent. The packet does not establish whether a further fresh pre-delegation reading exists.
+>
+> **Smallest check:** Supervisor records the applicable pre-delegation reading and subsequent review checkpoint under the existing monitoring procedure. No reviewer meter access is required.
+>
+> **Effect:** Supervisor accounting and publication readiness only.
+>
+> ## 5. Coverage and limitations
+>
+> **Reviewed scope:** The eleven supplied staged file diffs against `e240e83d429480ab9e05ef4bb24cb31a0de9cf3a`, identified by supplied SHA-256 `04927830b488168bb9e1113db0a3f1e5631b795dc4c1cb627e7937afb3c083aa`.
+>
+> **Guides supplied and read in full:**
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I examined the four exposed definitions, seventeen public theorem statements, private proof chain, root export, signature checks, boundary applications and guarded axiom declarations. In particular, I traced the no-triple and doublet-spacing argument, iterated desubstitution, preservation of aperiodicity, complementary-block factorization, alignment-class arithmetic, and the strict tail-margin transfer. I also inspected both embedded checker parts and the receipt, independently reconstructed the first two contour approximants, and evaluated the strategy and status changes.
+>
+> **Caller-only evidence.** The Lean builds, axiom outcomes, import closure, repository-wide counts, protected-file checks, Python executions, optimization-mode rejection, unit tests, Markdown validation, Git whitespace checks, hashes and usage readings are supplied receipts. I did not execute or independently authenticate them. The supplied `Orbit.lean` and `Tail.lean` excerpts are empty reversed line ranges, limiting direct upstream inspection.
+>
+> **Host boundary.** In accordance with the explicit runner instruction, I invoked no shell, external verification, network, file-modification, meter or subagent tools. No checkout, staged bytes, executable output or external source was independently accessed. The hashes above identify the submitted evidence and were not recomputed.
+>
+> **Disposition:** Seven defects, three nonblocking improvements and three evidence questions. The Lean benchmark is mathematically supported within the stated verification boundary. Cycle 10 acceptance and publication remain pending correction and focused independent recheck.
+
+#### Caller disposition on initial review (`01a2b157-35ea-7352-884a-8d82eeb47649`)
+
+- **D1 (High — Retain `Irrational x` explicitly in both forward and contrapositive prose summaries of the critical carry-block theorems; rational `x = 1/17` permanently avoids `(τ_TM, 1 - τ_TM)` while violating `≤ 1/256` in all classes at `k = 2`) — Fixed:** Restored `Irrational x` (`(Irrational x ∧ A(x)) ⟹ ...` and `for irrational x ∉ ℚ` in the contrapositive, explicitly recording `x = 1/17` as the separating rational witness and noting that `pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_all_classes_bbpPrefix_gt` discharges `Irrational Real.pi` internally via `irrational_pi`) across [`m4-thuemorse-threshold.md`](../m4-thuemorse-threshold.md), [`proof-blueprint.md`](../proof-blueprint.md), [`proof-plan.md`](../proof-plan.md), [`README.md`](../../README.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **D2 (High — Correct first two reduced `(S1-D)` contour denominators from `q_1 = 2, q_2 = 30` to `u_1 / q_1 = 11 / 14` and `u_2 / q_2 = 2851 / 3630`, which give `g_1 = gcd(14, 3630) = 2` and `|14 · 2851 - 3630 · 11| / 2 = 8`) — Fixed:** Corrected `u_1 / q_1 = 11 / 14` and `u_2 / q_2 = 2851 / 3630` across [`m4-thuemorse-threshold.md`](../m4-thuemorse-threshold.md), [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md), and added explicit exact assertions `rows[0]["u_n"] == 11 and rows[0]["q_n"] == 14`, `rows[1]["u_n"] == 2851 and rows[1]["q_n"] == 3630`, and `g_1 == 2 and lattice_step == 8` in `cycle10_probe_v2.py` (`58e44552ab747a5d1140d14111b0ce5382021085be7ce2db006403d4fe6e107b`).
+- **D3 (High — Generate `25` `(S1-D)` approximants so `W_n ≠ 0` is verified across `1 ≤ n ≤ 24` while retaining the `23`-pair `1 ≤ n ≤ 23` solvability screen) — Fixed:** Updated `hata_s1d_approximants(25)` in `cycle10_probe_v2.py` (`len(rows) == 25`, `wronskian_max_n = len(rows) - 1 == 24`, printing `1 <= n <= 24` dynamically from `wronskian_max_n`) while keeping the `23`-pair (`1 ≤ n ≤ 23`, `1,480` triples) solvability screen and documenting both ranges explicitly across all summaries.
+- **D4 (Medium — Disclose balanced complete-period shift ranges `0 ≤ s ≤ 259` at `k = 1, 2` vs. `0 ≤ s ≤ 255` at `k = 3, 4` in Part A) — Fixed:** Updated `cycle10_probe_v2.py` (`receipt_v2.txt`), [`m4-thuemorse-threshold.md`](../m4-thuemorse-threshold.md) §2.1, [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) to state the exact balanced complete-period shift range `0 ≤ s < J · 2^k` (`0..259` at `k = 1, 2` and `0..255` at `k = 3, 4`).
+- **D5 (High — Separate finite Part A control diagnostics from infinite conclusions on `globalCrossAnchorReal` and `16 τ_TM`, and assert `< 10^{-5}` integer proximity on `[78, 92]` explicitly) — Fixed:** Added `assert raw_hi < Fraction(1, 10**5)` across `78 ≤ s ≤ 92` in `cycle10_probe_v2.py`, scoped the `globalCrossAnchorReal` `[57, 67]` observation strictly as a finite `[0, 159]` diagnostic (removing any claim about infinite eventual critical avoidance `A(θ')`), and added the self-contained 6-line paper proof (`m = S + 1`, `ℓ = 2^{k-1} > m` giving `realCircleNorm ((16^ℓ + 1) 16^S (16 τ_TM)) ≥ 14 / 16^{ℓ-m+1} ≥ 14 / 16^ℓ > 1 / 16^ℓ` at `j = 0`) in [`m4-thuemorse-threshold.md`](../m4-thuemorse-threshold.md) §2.1 separately from the finite `k ∈ {1, 2, 3, 4}` table.
+- **D6 (High — Record the observed `1 ≤ n ≤ 23` modular `gcd` obstruction as the decisive `Gate 1` parking trigger, describe `|W̃_n| / g_n` strictly as a finite homogeneous-lattice separation diagnostic rather than an asymptotic negative affine exponent budget, and remove unproved asymptotic linear-growth phrasing on `T_max`) — Fixed:** Updated `cycle10_probe_v2.py` (`receipt_v2.txt`), [`m4-thuemorse-threshold.md`](../m4-thuemorse-threshold.md), [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §6.1, [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **D7 (Medium — Replace nearest-rounded `[0.124540, 0.124540]` floats on `IMP-2` with exact outward 6-d.p. rational decimal enclosures) — Fixed:** Implemented `outward_decimal_6dp(lo, hi)` in `cycle10_probe_v2.py` verifying `Fraction(lo_int, 10**6) <= lo <= hi <= Fraction(hi_int, 10**6)` in exact `Fraction` arithmetic (`[0.124540, 0.124541]` & `[0.249080, 0.249081]` at `t ∈ {12, 40}`, `[0.190487, 0.190488]` & `[0.315028, 0.315029]` at `t = 25`).
+- **I1 (Nonblocking — Simplify the Cycle 11 `(S3)` `#2` Scout to establish the `Ω_TM` closure/uncountability non-automaticity argument on paper first, and formulate offset growth using minimal admissible offsets `S_k^min(u)`) — Implemented:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §6.2, [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md) (Frame Card lines 4–5 and Cycle 10 summary), [`README.md`](../../README.md), and [`research-log.md`](../research-log.md).
+- **I2 (Nonblocking — Add definitional `rfl` checks for all 4 exposed definitions and instantiate BBP transfers directly at negative `δ = -1` in `Test.lean`) — Implemented & verified:** Added `4` definitional `rfl` checks (`thueMorseBit`, `thueMorseHexTerm`, `thueMorseHexConst`, `realCircleNorm`) and explicit `δ = -1` boundary instantiations of `bbpRecurrence_cofinal_mem_Ioo_thueMorse (-1)` and `bbpMultiShiftPrefix_cofinal_mem_Ioo_thueMorse 2 ![1, 1] hM17 (-1)` in [`Test.lean`](../../Test.lean) (`lake env lean Test.lean` passed with `0` errors and `0` warnings).
+- **I3 (Nonblocking — Harden `cycle10_probe_v2.py` with `total_pairs_p3_p5 == 1480`, dynamic Wronskian upper bound, biconditional `3 ∣ g_n` and `17 ∣ g_n` checks including `n = 16, 17`, and non-straddling signed-residual checks on `IMP-2`) — Implemented & verified:** Added all four assertion groups in `cycle10_probe_v2.py` (`receipt_v2.txt` SHA-256 `ab101a078b2f55bca4c40bff43e1100c0c41ad2920ec602b7e18aeb97f1f3fb8`).
+- **Q1 (Verify exact cross-language identity between Python `certified_global_cross_anchor_interval` and Lean `CrossAnchorObstruction.globalCrossAnchorCoeff`) — Resolved:** Verified via `lake env lean --stdin` `#eval` that `solvePrefixLcm d a 15 (-m_near)` equals `[1, 11, 3, 80, 137, 6, 117, 84, 30, 185, 18, 0, 141, 149, 33, 30]` and `[globalCrossAnchorCoeff (15 + i) - bbpCoeffRat (15 + i)]` equals `[5, 55/133, 5/47, 400/149, 685/157, 10/11, 585/173, 420/181, 50/63, 925/197, 90/41, 0, 705/221, 745/229, 55/79, 150/49]`, asserted both lists explicitly inside `cycle10_probe_v2.py`, and supplied the full upstream definitions (`CrossAnchorObstruction.lean` lines `1465–1660`, full `Orbit.lean` lines `1–109`, and full `Tail.lean` lines `1–86`) in the Focused Recheck 1 packet.
+- **Q2 (Scope accounting for omitting an extra `3 + K_w` continued-fraction control sweep) — Resolved:** Recorded explicitly in [`m4-thuemorse-threshold.md`](../m4-thuemorse-threshold.md) §2.2, [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §6.1, and [`proof-plan.md`](../proof-plan.md) that because the pre-committed `Gate 1` modular `gcd` trigger rejected `1,480 / 1,480` `(S1-D)` `(n, t, p)` triples (`0` solvable `(S1-D)` candidates to compare against controls), `IMP-2` (`τ_TM` continued-fraction convergents) sufficed to validate the `min_two_denom_error` convex solver without an additional `3 + K_w` continued-fraction sweep.
+- **Q3 (Pre-delegation and post-review OpenAI `m4-usage` readings) — Resolved:** Recorded both the fresh pre-delegation reading (`2026-12-26T07:52:52.327235Z`, `95%` remaining, `stale: false`, `credit_balance = 31793.4978140000`) and post-initial-review reading (`2026-12-26T07:58:26.026144Z`, `95%` remaining, `0` points drop, `credit_balance = 31793.4978140000` unchanged) in [`m4-handoff.md`](../m4-handoff.md), [`research-log.md`](../research-log.md), and above.
+
+### Focused Recheck 1 (`01a2b165-dd18-7730-8400-c167434629dd`)
+
+- **Reviewer model & session:** `gpt-6.3-astra` via `codex exec --ephemeral -s read-only --no-subagents --web-search disabled`, thread ID `01a2b165-dd18-7730-8400-c167434629dd` (`input_tokens: 145,281`, `output_tokens: 7,742`, `reasoning_output_tokens: 4,030`, duration `3m33s`, exit `0`).
+- **Reviewed packet:** `/tmp/pi-m4-cycle10-recheck1-20261226/diff.patch` (`278,103` bytes, SHA-256 `5277c682f44805a263904c41f6b26f91f5c015a33de1e426762efa4934063f56` against baseline `e240e83d429480ab9e05ef4bb24cb31a0de9cf3a`).
+- **OpenAI usage checkpoints:** Pre-recheck-1 `2026-12-26T08:08:59.720530Z` at `95%` remaining (`stale: false`) → post-recheck-1 `2026-12-26T08:13:26.451661Z` at `95%` remaining (`0` points drop, `credit_balance = 31793.4978140000` unchanged).
+
+#### Verbatim Focused Recheck 1 (`01a2b165-dd18-7730-8400-c167434629dd`)
+
+> ## 1. Verdict
+>
+> **Acceptance remains blocked pending focused corrections.** The supplied Lean source supports the sharp universal irrational threshold, unconditional subcritical BBP transfers, and conditional critical-endpoint criteria. I found no defect in the Lean theorem contracts or proof structure.
+>
+> The modular obstruction supports parking the tested two-denominator construction at `Gate 1`. The revised evidence correctly distinguishes finite homogeneous lattice spacing from an asymptotic obstruction.
+>
+> Several mathematical and evidence-description discrepancies remain. `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.
+>
+> ### Verification of initial findings
+>
+> | ID | Status | Independent assessment |
+> |---|---|---|
+> | D1 | Resolved | Irrationality restored in both real carry implications. The rational \(1/17\) counterexample is correct. |
+> | D2 | Resolved | Correct reduced fractions \(11/14,\ 2851/3630\), gcd \(2\), and reduced determinant step \(8\). Exact assertions added. |
+> | D3 | Resolved | Twenty-five approximants produce exactly 24 consecutive determinants. The solvability loop separately covers 23 pairs. |
+> | D4 | Resolved | Balanced shift ranges correctly reported as \(0..259\) and \(0..255\). |
+> | D5 | **Remaining** | The control diagnostic and shifted-Thue–Morse paper proof are repaired. A new fixed-shift assertion overstates finite-prefix matching. |
+> | D6 | Resolved | Modular rejection is decisive. The Wronskian calculation is appropriately limited to finite homogeneous spacing. |
+> | D7 | **Remaining** | The actual outward decimal enclosures are correct. Two summary records incorrectly attach the analytical lower bound to the rounded intervals themselves. |
+> | I1 | Resolved | Closure-first investigation and minimal admissible offsets adopted. A new quantifier ambiguity is addressed in D10. |
+> | I2 | Resolved | All four definitional `rfl` checks and both negative-\(\delta\) BBP applications are present. |
+> | I3 | Resolved | All four requested checker-hardening measures are implemented. |
+> | Q1 | Resolved | Supplied definitions and matching sixteen-entry Lean evaluations support the specific cross-anchor reconstruction. The broader helper-equivalence claim has a separate defect, D8. |
+> | Q2 | Resolved | The omitted additional control is explicitly accounted for. Modular rejection leaves no solvable target candidates requiring that comparison. |
+> | Q3 | Resolved | The initial review’s fresh pre-delegation and post-review readings are recorded consistently. |
+>
+> ### Mathematical obligation assessment
+>
+> | Obligation | Status | Remaining burden |
+> |---|---|---|
+> | Universal irrational \(\delta<\tau_{\rm TM}\) visitation | Supported | None for this benchmark |
+> | Irrational extremizer and endpoint avoidance | Supported | None |
+> | BBP subcritical transfers | Supported | Nonzero multiplier retained |
+> | Critical aligned carry implication | Supported | Irrationality and eventual avoidance retained |
+> | Critical crossing for π | Conditional | One fixed depth and positive margin with cofinal violations in every alignment class |
+> | Two-denominator scout | Finite rejection supported | No conclusion about untested denominator pairs |
+> | Universal visitation | Open | No BBP-specific universal visitation mechanism established |
+>
+> ## 2. Defects
+>
+> ### D5 — High — Fixed shift 300 does not support the unrestricted finite-prefix assertion
+>
+> **Location:** `docs/m4-thuemorse-threshold.md` §2.1, `globalCrossAnchorReal` finite-control paragraph.
+>
+> The revised text asserts that *any finite prefix* of π carry violations can be matched by an irrational whose hexadecimal tail after shift `300` equals the Thue–Morse word.
+>
+> The general approximation argument requires a cutoff depending on the finite collection of comparisons. Fixing the cutoff at 300 removes that freedom.
+>
+> Indeed, every such modified number \(x\) satisfies
+>
+> \[
+> \{16^{300}x\}=\tau_{\rm TM}.
+> \]
+>
+> Consequently, at every even \(s\ge300\), its depth-one carry norm satisfies
+>
+> \[
+> \|17\cdot16^s x\|_{\mathbb R/\mathbb Z}\le 1/16
+> \]
+>
+> by the aligned Thue–Morse digit pairs. The fixed tail therefore imposes infinitely many prescribed comparisons. Continuity alone cannot establish the advertised unrestricted matching assertion.
+>
+> **Repair:** Replace the fixed cutoff with a sufficiently large cutoff depending on the finite collection. For strict comparisons, continuity gives a neighborhood preserving all their signs, and numbers with an eventually Thue–Morse tail occur in every such neighborhood.
+>
+> If retaining `300` specifically for the tested shifts, directly check the modified number
+>
+> \[
+> x_{300}=\frac{\lfloor16^{300}\pi\rfloor+\tau_{\rm TM}}{16^{300}}
+> \]
+>
+> against every advertised comparison using the existing rational enclosures.
+>
+> **Assessment of other D5 repairs:** The added `< 10^{-5}` comparison covers all 15 intended shifts. The 14 interior carry checks and surrounding parity counts are correctly scoped. The new paper proof for \(16\tau_{\rm TM}\) is sound, including the upper bound keeping the relevant sum below \(3/2\).
+>
+> **Confidence:** High. Proposed additional numerical check unrun.
+>
+> ### D8 — Medium — Python extended-GCD helper is not an exact replica on natural inputs
+>
+> **Locations:** `docs/m4-thuemorse-threshold.md` §3.1, `lean_nat_xgcd_aux`, `lean_gcd_ab`, and `solve_prefix_lcm_lean`; supplied `Mathlib/Data/Int/GCD.lean:43–71`; `CrossAnchorObstruction.lean:1472–1481`.
+>
+> The pinned Lean implementation divides the second remainder by the first and terminates when the first remainder is zero. Python performs the reversed Euclidean iteration.
+>
+> For distinct positive initial remainders, the initial zero-quotient swap reconciles the two algorithms. Equal positive arguments expose a difference.
+>
+> | Input | Lean `(gcdA, gcdB)` | Python `(s, t)` |
+> |---|---|---|
+> | `(2, 2)` | `(1, 0)` | `(0, 1)` |
+>
+> This difference propagates through the claimed exact prefix solver. Take
+>
+> \[
+> d=[2,2],\qquad a=[1,1],\qquad K=1,\qquad z=1.
+> \]
+>
+> Lean returns `[2, 1]`, while the embedded Python implementation returns `[3, 0]`. Both satisfy the modular specification, but the vectors differ.
+>
+> The actual \(r=2\) reconstruction remains supported. Its supplied sixteen steering entries and sixteen coefficient differences agree with the Lean evaluations, and the relevant positive GCD arguments avoid this equal-input case.
+>
+> **Repair:** Mirror the pinned `Nat.xgcdAux` transition and termination literally, or narrow the helper documentation to the specific verified input domain. Add the equal-input and two-denominator examples as regression cases if preserving the general replica claim. Regenerate the frozen source and receipt if changed.
+>
+> **Confidence:** High. Counterexample derived directly from the supplied implementations. Repair unrun.
+>
+> ### D9 — Medium — The Frame Card describes a false strict endpoint guarantee
+>
+> **Location:** `docs/m4-handoff.md:21`, Frame Card item 2.
+>
+> The phrase “the exact sharp middle-interval distance every irrational number must repeatedly beat (`τ_TM`)” asserts strict exceedance of the endpoint.
+>
+> The checked theorem guarantees repeated exceedance of every strictly smaller cutoff. Its own irrational extremizer satisfies
+>
+> \[
+> \forall n,\quad \|16^n\tau_{\rm TM}\|_{\mathbb R/\mathbb Z}
+> \le \tau_{\rm TM}.
+> \]
+>
+> Thus the endpoint itself need never be beaten.
+>
+> **Repair:** State that every irrational repeatedly beats every distance strictly below \(\tau_{\rm TM}\), and that the project is investigating whether π also beats the exact cutoff cofinally.
+>
+> **Confidence:** High. Direct separating example from the reviewed Lean theorem.
+>
+> ### D10 — Medium — Depthwise offset bounds are conflated with absence of offset growth
+>
+> **Locations:** `docs/m4-non-bbp-candidate-bases.md` §6.2 item 1; `docs/proof-plan.md:608`; `docs/m4-handoff.md:23`.
+>
+> The revised scout correctly introduces minimal admissible offsets, but describes uncountably many examples satisfying \(S_k^{\min}<2^k\) as existing “even without offset growth.”
+>
+> The bound \(S_k^{\min}<2^k\) still permits unbounded offset growth. In fact, uniformly bounded minimal offsets are impossible for uncountably many distinct binary words.
+>
+> Suppose \(S_k^{\min}(u)\le C\) for infinitely many unbounded depths \(k\). Some fixed \(S\le C\) then occurs at infinitely many depths. The suffix beginning at \(S\) has arbitrarily long prefixes equal to the Thue–Morse word or its complement, determined by its first symbol. That suffix must therefore equal one of the two infinite words.
+>
+> There are only countably many words with such a finite prefix and eventual suffix. Consequently, uncountably many examples in the proposed closure argument necessarily have unbounded minimal offsets.
+>
+> **Repair:** Distinguish explicitly between
+>
+> - a uniform bound \(\sup_k S_k^{\min}<\infty\),
+> - the subshift alignment bound \(S_k^{\min}<2^k\), and
+> - unbounded excess \(\sup_k(S_k^{\min}-2^k)=\infty\).
+>
+> Use the second condition for the closure-first scout. Remove “even without offset growth” and clarify the Frame Card accordingly.
+>
+> **Confidence:** High. The countability argument is independently derived and unformalized.
+>
+> ### D7 — Medium — Rounded interval summaries overstate their lower endpoints
+>
+> **Locations:** `docs/m4-handoff.md`, Cycle 10 mathematical-status paragraph; `docs/research-log.md:9827`.
+>
+> The actual checker and receipt now correctly give outward decimal enclosures. However, the summaries describe the certified decimal *intervals* as satisfying
+>
+> \[
+> \ge(p-1)\tau_{\rm TM}.
+> \]
+>
+> For \(t=12,40\), their lower endpoints instead satisfy
+>
+> \[
+> 0.124540<2\tau_{\rm TM},\qquad
+> 0.249080<4\tau_{\rm TM},
+> \]
+>
+> using the checked decimal enclosure for \(\tau_{\rm TM}\).
+>
+> The underlying minima satisfy the analytical lower bounds. For \(p=3,5\), critical avoidance and the circle triangle inequality give
+>
+> \[
+> \|(16^t-p)\tau_{\rm TM}\|
+> \ge \|p\tau_{\rm TM}\|-\|16^t\tau_{\rm TM}\|
+> \ge(p-1)\tau_{\rm TM}.
+> \]
+>
+> **Repair:** Attribute the inequality to the exact minima, separately reporting the outward decimal enclosures. The existing six numerical intervals can remain unchanged.
+>
+> **Confidence:** High.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I4 — Clarify the terminal modular-obstruction message
+>
+> **Location:** `docs/m4-thuemorse-threshold.md` §§3.1–3.2, final strategic-outcome message.
+>
+> The combined wording can be read as applying the \(t\ge0\) obstruction to \(g_1=2\) as well.
+>
+> At \(t=0\), \(1-p\) is even for both target primes. The first-row parity obstruction applies to \(t\ge1\). The factor-five obstruction for rows \(2..23\) applies to \(t\ge0\).
+>
+> The detailed exposition already makes this distinction correctly.
+>
+> **Proposal:** Print the two ranges separately. This removes ambiguity without changing the tested horizon.
+>
+> ### I5 — Preserve the positive-margin quantifier in compact summaries
+>
+> **Locations:** `docs/proof-plan.md:604`; `docs/research-log.md:9826`.
+>
+> The compact rational-prefix reduction displays an \(\varepsilon\) without explicitly specifying its positivity and common dependence across alignment classes.
+>
+> **Proposal:** Write “at one fixed \(k\ge1\) and one fixed \(\varepsilon>0\), across every residue class.” This preserves the strict tail-margin transfer directly in the active research records.
+>
+> ### I6 — Make outward-decimal formatting safe at the upper boundary
+>
+> **Location:** `docs/m4-thuemorse-threshold.md` §3.1, `outward_decimal_6dp`.
+>
+> For an admissible upper endpoint sufficiently close to \(1\), `hi_int` can equal `1000000`. The current expression formats that integer as `0.1000000` instead of `1.000000`.
+>
+> For example, the input \(0.9999999\) requires upper endpoint \(1.000000\).
+>
+> None of the six current receipt intervals approaches this boundary.
+>
+> **Proposal:** Format the integer and fractional parts using `divmod(value, scale)`, or assert that the helper's intended input range excludes rounding to one. Add one boundary example.
+>
+> **Scope:** Current checker hardening. Untested.
+>
+> ### I7 — Distinguish signed contour coefficients from normalized stored coefficients
+>
+> **Location:** `docs/m4-thuemorse-threshold.md` §3.1, `hata_s1d_approximants`.
+>
+> The docstring gives the signed integral identity \(A_n\pi/4-B_n\), while the stored coefficients are sign-normalized whenever \(A_n<0\).
+>
+> For \(n=1\), the integral coefficients are \((-28,-22)\), whereas the returned pair is \((28,22)\). The reduced fraction and determinant nonvanishing checks remain correct.
+>
+> **Proposal:** Document the sign normalization explicitly so later consumers do not substitute the returned coefficients directly into the original signed integral identity.
+>
+> ## 4. Open questions or missing evidence
+>
+> **None remaining from Q1–Q3 within the supplied evidence.**
+>
+> The specific cross-language control comparison is resolved by the supplied definitions and caller evaluations. The additional continued-fraction control omission is adequately explained. The initial review’s usage readings are documented.
+>
+> The outstanding mathematical and evidence-description defects above independently block acceptance.
+>
+> ## 5. Coverage and limitations
+>
+> **Reviewed revision:** The eleven supplied staged file diffs on `m4/bbp-5adic` against baseline `e240e83d429480ab9e05ef4bb24cb31a0de9cf3a`, identified by supplied SHA-256 `5277c682f44805a263904c41f6b26f91f5c015a33de1e426762efa4934063f56`.
+>
+> **Guides supplied and read in full**
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I examined the four exposed definitions, seventeen public theorem contracts, private proof chain, root export, test signatures, definitional checks, boundary applications, and guarded axiom declarations. I traced the desubstitution argument, aperiodicity, complementary half-block factorization, alignment-class quantifiers, BBP index conventions, and strict tail-margin transfer against the supplied upstream material.
+>
+> I also examined both parts of `cycle10_probe_v2.py` (`58e44552ab74`), `receipt_v2.txt` (`ab101a078b2f`), the initial review and its dispositions, and the mathematical and strategic summaries. This included independent reasoning about the contour fractions, modular obstruction, convex minimization, shift ranges, decimal rounding, offset quantifiers, and pinned extended-GCD implementation.
+>
+> **Caller-only evidence.** The successful builds, 430 axiom-guard outcomes, Lean evaluations, Python executions, optimization-mode rejection, 39 unit tests, Markdown validation, repository-wide counts, import closure, Git checks, usage readings, file sizes, and hashes are supplied evidence. I did not independently execute or authenticate them.
+>
+> **Host boundary.** In accordance with the explicit host instruction, I invoked no shell, external verification, file-modification, network, meter, or subagent tools. I did not access the checkout, staged bytes, package files, or external literature independently. All hashes identify the submitted material and were not recomputed.
+>
+> **Review-cycle disposition:** Five original defects resolved, two partially remaining, three new defects, all three original improvements implemented, four additional nonblocking improvements, and all three original evidence questions resolved. The Lean benchmark and finite modular parking decision are supported. Cycle 10 acceptance and publication remain pending correction and focused recheck.
+
+#### Caller disposition on Focused Recheck 1 (`01a2b165-dd18-7730-8400-c167434629dd`)
+
+- **D5 (Remaining sub-point — Replace fixed shift `300` in the unrestricted finite-prefix remark in `docs/m4-thuemorse-threshold.md` §2.1 with a sufficiently large cutoff `M` depending on the finite collection of strict carry comparisons) — Fixed:** Updated [`m4-thuemorse-threshold.md`](../m4-thuemorse-threshold.md) §2.1 to specify an irrational `(⌊16^M π⌋ + τ_TM) / 16^M` with a sufficiently large cutoff `M` depending on the finite collection of strict comparisons.
+- **D7 (Remaining summary wording — Attribute `min_err ≥ (p - 1) τ_TM > (p - 1)(16/257)` to the exact minima rather than to the floored 6-d.p. decimal intervals `[0.124540, 0.124541]` / `[0.249080, 0.249081]`) — Fixed:** Updated `cycle10_probe_v3.py` (`receipt_v3.txt`), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) to attribute `min_err ≥ (p - 1) τ_TM > (p - 1)(16/257)` explicitly to the exact real minima (enclosed by certified rational bounds) while separately reporting the certified outward 6-d.p. decimal enclosures.
+- **D8 (Medium — Mirror Mathlib `Nat.xgcdAux` literally in `lean_nat_xgcd_aux` so equal positive arguments such as `(2, 2)` and `solve_prefix_lcm_lean([2, 2], [1, 1], 1, 1)` match Lean `#eval` `[2, 1]`) — Fixed:** Updated `lean_nat_xgcd_aux` and `lean_gcd_ab` in `cycle10_probe_v3.py` (`1817a2977e42a9be85b9d97b0b818c2f7247782b2a59549852d777b2668ff709`) to mirror `Mathlib/Data/Int/GCD.lean` (`xgcdAux 0 s t r' s' t' = (r', s', t')`, `xgcdAux r s t r' s' t' = xgcdAux (r' % r) (s' - (r' // r)*s) (t' - (r' // r)*t) r s t`), verified `(Nat.gcdA 2 2, Nat.gcdB 2 2) = (1, 0)` and `solvePrefixLcm (fun _ => 2) (fun _ => 1) 1 1 = [2, 1]` via `lake env lean --stdin` `#eval`, and asserted `lean_gcd_ab(0, 5) == (0, 1)`, `lean_gcd_ab(2, 2) == (1, 0)`, and `solve_prefix_lcm_lean([2, 2], [1, 1], 1, 1) == [2, 1]` as regression checks.
+- **D9 (Medium — Frame Card item 2 in `docs/m4-handoff.md` must state that every irrational repeatedly beats every distance strictly below `τ_TM`, not `τ_TM` itself) — Fixed:** Updated Frame Card item 2 in [`m4-handoff.md`](../m4-handoff.md) to state that every irrational repeatedly beats every middle-interval distance strictly below `τ_TM ≈ 0.0622701682` (while `τ_TM` itself never beats that exact cutoff).
+- **D10 (Medium — Distinguish uniform offset boundedness `sup_k S_k^min < ∞`, subshift alignment `S_k^min < 2^k`, and unbounded excess `sup_k (S_k^min - 2^k) = ∞`) — Fixed:** Updated the full specifications in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §6.2, [`proof-plan.md`](../proof-plan.md), and [`research-log.md`](../research-log.md) to separate all three regimes explicitly (with aligned abbreviated summaries in [`m4-handoff.md`](../m4-handoff.md) and [`README.md`](../../README.md)) (noting that `sup_k S_k^min < ∞` holds for only countably many eventual shifts of `t` or `t̄`, whereas every word in `Ω_TM` satisfies `S_k^min < 2^k` and uncountably many non-automatic transcendental examples in `Ω_TM` necessarily have `sup_k S_k^min = ∞` while keeping `S_k^min < 2^k`).
+- **I4 (Nonblocking — Separate `t ≥ 1` for `2 ∣ g_1` from `t ≥ 0` for `5 ∣ g_n` in the terminal strategic-outcome message of `cycle10_probe_v3.py`) — Implemented:** Updated both the exhaustive summary line and terminal outcome message in `cycle10_probe_v3.py` (`receipt_v3.txt`).
+- **I5 (Nonblocking — Preserve `at one fixed k ≥ 1 and one fixed ε > 0, across every residue class r < 2^k` in compact rational-prefix summaries) — Implemented:** Updated [`proof-blueprint.md`](../proof-blueprint.md), [`proof-plan.md`](../proof-plan.md), and [`research-log.md`](../research-log.md) with the explicit fixed-depth, fixed-positive-margin quantifier (retaining the theorem reference in [`m4-handoff.md`](../m4-handoff.md)).
+- **I6 (Nonblocking — Format `outward_decimal_6dp` via `divmod(val, scale)` so upper boundary `1.000000` formats cleanly and add boundary test `0.9999999`) — Implemented & verified:** Updated `outward_decimal_6dp` in `cycle10_probe_v3.py` and added `assert outward_decimal_6dp(Fraction(9999999, 10**7), Fraction(9999999, 10**7)) == ("0.999999", "1.000000")`.
+- **I7 (Nonblocking — Distinguish signed contour coefficients `(A_n_signed, B_n_signed)` from sign-normalized `(A_n > 0, B_n)` stored coefficients in `hata_s1d_approximants`) — Implemented & verified:** Stored both `("A_n_signed", "B_n_signed")` (`(-28, -22)` at `n = 1`) and sign-normalized `("A_n", "B_n")` (`(28, 22)` at `n = 1`) in `hata_s1d_approximants` in `cycle10_probe_v3.py` with explicit assertions and docstring documentation.
+
+### Focused Recheck 2 (`01a2b16f-a1a1-7db2-a66a-f7ee5e346020`)
+
+- **Reviewer model & session:** `gpt-6.3-astra` via `codex exec --ephemeral -s read-only --no-subagents --web-search disabled`, thread ID `01a2b16f-a1a1-7db2-a66a-f7ee5e346020` (`input_tokens: 150,665`, `output_tokens: 6,280`, `reasoning_output_tokens: 3,087`, duration `2m34s`, exit `0`).
+- **Reviewed packet:** `/tmp/pi-m4-cycle10-recheck2-20261226/diff.patch` (`303,066` bytes, SHA-256 `9a3239a4f9c525051fea726e6950e0d161cd0179ade4167cd23f864aa440000c` against baseline `e240e83d429480ab9e05ef4bb24cb31a0de9cf3a`).
+- **OpenAI usage checkpoints:** Pre-recheck-2 `2026-12-26T08:19:49.854647Z` at `95%` remaining (`stale: false`) → post-recheck-2 `2026-12-26T08:23:54.745244Z` at `95%` remaining (`0` points drop, `credit_balance = 31793.4978140000` unchanged).
+
+#### Verbatim Focused Recheck 2 (`01a2b16f-a1a1-7db2-a66a-f7ee5e346020`)
+
+> ## 1. Verdict
+>
+> **Acceptance remains blocked pending focused corrections.** The supplied Lean source supports the sharp universal irrational Thue–Morse threshold, the unconditional subcritical BBP transfers, and the conditional critical-endpoint criteria. I found no defect in the Lean theorem contracts or their mathematical proof structure.
+>
+> The finite modular obstruction justifies parking the tested two-denominator construction at `Gate 1`. The revised evidence appropriately limits that conclusion to the tested denominator pairs.
+>
+> D8 remains partially unresolved. Two additional reporting defects and one scope-accounting question require disposition. `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.
+>
+> ### Verification of prior findings
+>
+> | ID | Status | Independent assessment |
+> |---|---|---|
+> | D1 | Resolved | Both real carry implications retain irrationality. The rational \(1/17\) separating example is correct. |
+> | D2 | Resolved | Correct reduced fractions \(11/14,\ 2851/3630\), gcd \(2\), determinant step \(8\), and explicit assertions. |
+> | D3 | Resolved | Twenty-five approximants support 24 consecutive determinants. The separate solvability screen covers 23 pairs. |
+> | D4 | Resolved | The balanced shift ranges \(0..259\) and \(0..255\) match the implemented loops. |
+> | D5 | Resolved | The cutoff \(M\) now depends on the finite collection of strict comparisons. The shifted-Thue–Morse paper argument and finite cross-anchor diagnostics are sound. |
+> | D6 | Resolved | The modular trigger is decisive. Homogeneous spacing remains a finite diagnostic, with no unsupported affine-minimum or asymptotic conclusion. |
+> | D7 | Resolved | The analytical inequality is correctly attributed to the exact minima, separately from the outward decimal enclosures. A new description error appears in D11. |
+> | D8 | **Remaining** | The extended-GCD transition and equal-input cases are repaired. The prefix solver still incorrectly claims equivalence across all natural inputs. |
+> | D9 | Resolved | Frame Card item 2 correctly distinguishes strict subcritical exceedance from the unattained universal endpoint guarantee. |
+> | D10 | Resolved | The substantive scout specification distinguishes uniformly bounded offsets, depthwise alignment, and unbounded excess. |
+> | I1 | Resolved | The closure-first scout and minimal-offset formulation are retained. |
+> | I2 | Resolved | Four definitional `rfl` checks and both negative-\(\delta\) BBP applications are present. |
+> | I3 | Resolved | The total-count, dynamic determinant-range, exceptional-divisibility, and signed-residual checks are retained. |
+> | I4 | Resolved | Both terminal messages distinguish \(t\ge1\) for the first pair from \(t\ge0\) for the factor-five obstruction. |
+> | I5 | Resolved | The proof plan, blueprint, and research log explicitly preserve one common positive margin at one fixed depth across every class. |
+> | I6 | Resolved | `divmod` formatting correctly handles the `1.000000` boundary, with a regression assertion. |
+> | I7 | Resolved | Signed and normalized contour coefficients are separately stored and checked. |
+> | Q1 | Resolved | The supplied upstream definitions and matching sixteen-entry evaluations support the specific cross-anchor reconstruction. |
+> | Q2 | Resolved | The omitted additional continued-fraction control is explicitly accounted for following complete modular rejection. |
+> | Q3 | Resolved | The initial and first-recheck delegation readings are recorded consistently with the supplied receipts. |
+>
+> ### Mathematical obligations
+>
+> | Obligation | Assessment | Remaining burden |
+> |---|---|---|
+> | Universal irrational \(\delta<\tau_{\rm TM}\) visitation | Supported | None for this benchmark |
+> | Irrational extremizer and endpoint avoidance | Supported | None |
+> | BBP subcritical transfers | Supported | Nonzero multiplier retained where required |
+> | Critical aligned carry bound | Supported | Irrationality and eventual avoidance retained |
+> | Critical crossing for π | Conditional | Cofinal violations in every alignment class at one fixed depth, with a common positive margin for the rational-prefix criterion |
+> | Two-denominator scout | Finite rejection supported | No conclusion about untested denominator pairs |
+> | Universal visitation | Open | No BBP-specific universal visitation mechanism established |
+>
+> ## 2. Defects
+>
+> ### D8 — Medium — Prefix solver still overstates its input domain
+>
+> **Location** — `docs/m4-thuemorse-threshold.md` §3.1, `solve_prefix_lcm_lean`, compared with `CrossAnchorObstruction.lean:1468–1481`.
+>
+> The revised `lean_nat_xgcd_aux` faithfully implements the supplied Mathlib recurrence, including termination at zero first remainder. The equal-input regression now agrees with Lean.
+>
+> However, `solve_prefix_lcm_lean` claims to be an exact replica “across all natural inputs.” Its Python implementation uses `% d0` and `% dk` without excluding zero denominators.
+>
+> A separating input is
+>
+> ```python
+> solve_prefix_lcm_lean([0], [1], 0, 1)
+> ```
+>
+> Python raises `ZeroDivisionError`. The Lean definition is total. Here `Nat.gcdA 1 0 = 1`, integer remainder modulo zero returns the dividend, and the resulting entry at index zero is `1`.
+>
+> **Consequence.** The general replica claim remains false. The actual \(r=2\) reconstruction uses positive denominators and remains supported.
+>
+> **Repair.** Restrict the docstring to positive denominators and sufficiently long input lists, preferably asserting those preconditions. Alternatively, implement Lean's zero-modulus and `Int.toNat` semantics explicitly if general equivalence is required.
+>
+> **Confidence:** High. Counterexample derived by source inspection. Repair untested.
+>
+> ### D11 — Medium — The exact continued-fraction minima are incorrectly described as rational
+>
+> **Location** — `docs/agy-reports/m4-continuation-review.md`, caller disposition on Focused Recheck 1, D7.
+>
+> The disposition says the analytical inequality applies to “the exact rational minima.”
+>
+> For the actual Thue–Morse control, every attainable weighted cost is of the form
+>
+> \[
+> |h|\,|q_0\tau_{\rm TM}-u_0|
+> +
+> |k|\,|q_1\tau_{\rm TM}-u_1|
+> =a\tau_{\rm TM}+b,\qquad a,b\in\mathbb Z.
+> \]
+>
+> Because \(\tau_{\rm TM}\) is irrational, such a cost can be rational only when \(a=0\), in which case it is an integer.
+>
+> The positive residual weights ensure the minimum is attained. All six supplied enclosures place the corresponding minima strictly between zero and one. Consequently, **all six actual minima are irrational**.
+>
+> The checker computes rational lower and upper bounds for these real minima. Its use of rational arithmetic is sound.
+>
+> **Repair.** Replace “exact rational minima” with “exact real minima, enclosed by certified rational bounds.” Preserve the existing analytical inequalities and numerical enclosures.
+>
+> **Confidence:** High. Direct mathematical argument. Documentation repair untested.
+>
+> ### D12 — Low — The zero-unused-private-declarations inventory is incorrect
+>
+> **Locations** — `PiDisjunctivity/BBP/ThueMorseThreshold.lean`, private lemmas `isBinWord_mu` and `isBinWord_wordMu_iter`; `docs/m4-thuemorse-threshold.md:4`, `docs/m4-handoff.md` Cycle 10 mathematical status, `docs/research-log.md:9826`, and the review record's pre-review inventory.
+>
+> The supplied module contains a recursive lemma `isBinWord_wordMu_iter` with no downstream reference outside its own implementation. Its supporting lemma `isBinWord_mu` is used only by that recursive lemma.
+>
+> Thus the module contains an unused private proof branch despite the repeated claim of zero unused private declarations. A reference-counting check that counts recursive self-references could miss this case.
+>
+> **Consequence.** The theorem contracts and proof validity are unaffected. The reported declaration-use inventory is inaccurate.
+>
+> **Repair.** Correct the inventory or remove the two unused lemmas and reconcile the affected counts. If retaining a zero-unused claim, verify reachability from the exported results while excluding recursive self-references.
+>
+> **Confidence:** High from inspection of the complete supplied module. Removal and subsequent validation unrun.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I8 — State the aperiodicity domain of the minimal-offset scout explicitly
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md` §6.2, especially item 2.
+>
+> The minimum defining \(S_k^{\min}(u)\) requires a nonempty set of admissible offsets. The reviewed Lean desubstitution theorem establishes that existence under binary-word, aperiodicity, and lexicographic-bound hypotheses.
+>
+> `SatisfiesTMLexBound` alone does not suffice. The periodic word \(010101\ldots\) satisfies that bound, yet has no suffix tiled by \(\mu^2\), whose blocks are `0110` and `1001`.
+>
+> **Proposal.** Specify that the scout concerns aperiodic binary words satisfying the lexicographic bound, as obtained from irrational critical avoidance. Alternatively, define the minimum as infinity when no admissible offset exists.
+>
+> **Benefit.** Prevents periodic examples from producing undefined offsets or misleading rigidity conclusions in Cycle 11. Low-cost documentation clarification, untested.
+>
+> ### I9 — Reconcile disposition descriptions with compact summaries
+>
+> **Location** — `docs/agy-reports/m4-continuation-review.md`, Focused Recheck 1 dispositions D10 and I5.
+>
+> The substantive mathematical repairs are present. However, the dispositions describe every listed summary as explicitly recording all three offset regimes and the fixed positive-margin quantifier. The supplied README and handoff use shorter descriptions that omit some of those details.
+>
+> **Proposal.** Narrow the implementation-location descriptions to distinguish the complete specifications from abbreviated summaries.
+>
+> **Benefit.** Makes future evidence reconciliation more accurate without expanding the compact summaries.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q4 — Was the cross-anchor control intentionally restricted to depth one?
+>
+> **Locations** — `docs/research-log.md:9824`, Cycle 10 “Test” entry; `docs/m4-thuemorse-threshold.md` §§2.1 and 3.1, `run_part_a`.
+>
+> The research log's test description associates the four depths \(k\in\{1,2,3,4\}\) with π versus all three controls, including `globalCrossAnchorReal`.
+>
+> The checker evaluates π, \(\tau_{\rm TM}\), and \(16\tau_{\rm TM}\) at all four depths. The independent cross-anchor loop evaluates only \(k=1\), using multiplier `17` and threshold `1/16`.
+>
+> The actual outcome summaries correctly report this narrower cross-anchor diagnostic.
+>
+> **Smallest investigation.** Reconcile the intended acceptance scope with the recorded test. If the depth-one cross-anchor control was the intended diagnostic, document that distinction explicitly. If all four depths were required, supply the omitted checks and corresponding receipt.
+>
+> **Effect.** This affects completeness of the recorded control experiment. It does not undermine the Lean threshold theorem or the modular parking decision.
+>
+> No prior Q1–Q3 question remains unresolved within the supplied evidence.
+>
+> ## 5. Coverage and limitations
+>
+> **Reviewed scope.** All eleven supplied staged file diffs on `m4/bbp-5adic` against baseline `e240e83d429480ab9e05ef4bb24cb31a0de9cf3a`.
+>
+> | Supplied artifact | Bytes | SHA-256 prefix |
+> |---|---:|---|
+> | `diff.patch` | 303,066 | `9a3239a4f9c5` |
+> | `cycle10_probe_v3.py` | 26,931 | `1817a2977e42` |
+> | `receipt_v3.txt` | 4,068 | `5765b8852883` |
+>
+> **Guides supplied and read in full**
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I examined the exposed definitions, seventeen public theorem statements, private proof dependencies, root export, definitional and signature audits, boundary applications, and guarded axiom declarations. I traced the extremizer argument, iterated desubstitution, complementary half-block factorization, alignment-class quantifiers, and BBP tail-margin transfer against the supplied upstream material.
+>
+> I also inspected both embedded checker parts, the v3 receipt, both prior reviews and their caller dispositions, and the matching strategic and status records. This included independent reasoning about the variable-cutoff approximation, shifted-Thue–Morse obstruction, modular arithmetic, weighted minimization, outward rounding, extended-GCD transitions, zero-denominator behavior, and minimal-offset domains.
+>
+> **Caller-only evidence.** The successful Lean build, 430 axiom-guard outcomes, Lean evaluations, Python executions and optimization-mode rejection, 39 unit tests, 128-file Markdown validation, repository-wide counts, transitive import inventory, Git checks, usage readings, artifact lengths, and hashes are supplied receipts. I did not independently execute or authenticate them.
+>
+> **Host boundary.** As explicitly instructed, I invoked no shell, external verification, file-modification, network, meter, or subagent tools. I did not independently access the checkout, staged bytes, installed package files, or external literature. All hashes identify the supplied material and were not recomputed.
+>
+> **Review-cycle disposition.** Nine prior defects resolved, one partially remaining, two new reporting defects, all seven prior improvements implemented substantively, two new nonblocking improvements, three prior evidence questions resolved, and one new scope-accounting question.
+>
+> The Lean benchmark and finite modular parking decision are supported. Cycle 10 acceptance and publication remain pending disposition of D8, D11, D12, and Q4.
+
+#### Caller disposition on Focused Recheck 2 (`01a2b16f-a1a1-7db2-a66a-f7ee5e346020`)
+
+- **D8 (Remaining zero-denominator / list-length precondition on `solve_prefix_lcm_lean`) — Fixed:** Implemented Lean's exact zero-modulus and `Int.toNat` semantics via `lean_int_emod_tonat(w, d)` (`max(w, 0)` when `d == 0`, Euclidean `w % d` when `d > 0`) in `cycle10_probe_v4.py` (`eb4587b86a7bb4057f7a5c5f5cf06577c151e9c56880dd014708ce1c9da87d03`), narrowed and asserted the explicit list-length precondition `len(d_list) > K and len(a_list) > K` with natural entries `>= 0`, verified `(solvePrefixLcm (fun _ => 0) (fun _ => 1) 0 1, solvePrefixLcm (fun _ => 0) (fun _ => 1) 0 (-3), solvePrefixLcm [2, 0] [1, 1] 1 1) = ([1], [0], [2, 1])` via `lake env lean --stdin` `#eval`, and asserted all three zero-denominator regression cases in `cycle10_probe_v4.py`.
+- **D11 (Medium — Replace `"exact rational minima"` with `"exact real minima (enclosed by certified rational bounds)"` in Focused Recheck 1 disposition D7) — Fixed:** Updated Focused Recheck 1 disposition D7 above (preserving the verbatim reviewer quote untouched) to state `"exact real minima (enclosed by certified rational bounds)"`.
+- **D12 (Low — Remove unreachable recursive private lemma `isBinWord_wordMu_iter` and its sole helper `isBinWord_mu` from `ThueMorseThreshold.lean` and verify directed call-graph reachability from exported declarations) — Fixed:** Removed `isBinWord_mu` and `isBinWord_wordMu_iter` from [`ThueMorseThreshold.lean`](../../PiDisjunctivity/BBP/ThueMorseThreshold.lean) (`1,785` LOC, `9` private defs + `56` private lemmas), ran a directed call-graph reachability walk from the `21` exported declarations (`4` `@[expose]` defs + `17` public theorems) with self-edges excluded confirming `0` unreachable private declarations, rebuilt `lake build` and `lake env lean Test.lean` (`0` errors, `0` warnings), and reconciled the `1,785` module LOC (`44,397` repo LOC, `14,359` active M4 BBP LOC) and `56` private-lemma count across all documents.
+- **I8 (Nonblocking — State the aperiodic binary-word domain of `S_k^min(u)` explicitly in `docs/m4-non-bbp-candidate-bases.md` §6.2) — Implemented:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §6.2 to scope `S_k^min(u)` explicitly to aperiodic binary words `u ∈ {0, 1}^ℕ` satisfying `SatisfiesTMLexBound u` (noting that periodic `(01)^∞` satisfies `SatisfiesTMLexBound` without admitting a `μ^2`-tiling).
+- **I9 (Nonblocking — Distinguish full specifications from abbreviated summaries in Focused Recheck 1 dispositions D10 and I5) — Implemented:** Narrowed the Focused Recheck 1 disposition descriptions for `D10` and `I5` above to distinguish the full specification records from the abbreviated overview summaries in [`README.md`](../../README.md) and [`m4-handoff.md`](../m4-handoff.md).
+- **Q4 (Reconcile `docs/research-log.md` "Test" entry with the intentional depth-`k = 1` `globalCrossAnchorReal` control diagnostic) — Resolved:** Updated the Cycle 10 `"Test"` bullet in [`research-log.md`](../research-log.md) to state explicitly that `π`, `τ_TM`, and `16 τ_TM` are evaluated across `k ∈ {1, 2, 3, 4}` while `globalCrossAnchorReal` is evaluated at depth `k = 1` (`ℓ = 1`, matching `r = 2`'s `H_2 = 1` / `(1/16, 15/16)` single-digit avoiding scale).
+
+### Focused Recheck 3 (`01a2b179-bbe5-7771-bfb2-b3de38b31b1a`) — 2026-12-26 UTC (Accepted)
+
+- **Reviewer model & session:** `gpt-6.3-astra` via `codex exec --ephemeral -s read-only --no-subagents --web-search disabled`, thread ID `01a2b179-bbe5-7771-bfb2-b3de38b31b1a` (`input_tokens: 156,763`, `output_tokens: 6,913`, `reasoning_output_tokens: 3,622`, duration `2m43s`, exit `0`).
+- **Reviewed packet:** `/tmp/pi-m4-cycle10-recheck3-20261226/diff.patch` (`323,568` bytes, SHA-256 `b9680987f099bf1d6c25e9c38ed196df2293460e49aefbda67de23cc250e68fd` against baseline `e240e83d429480ab9e05ef4bb24cb31a0de9cf3a`), supplied inline with full guides `AGENTS.md` (`aa0b5e94a46b...`), `docs/gemini-review.md` (`aa856abbedc3...`), `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548...`), and `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73...`).
+- **OpenAI usage checkpoints:** Pre-recheck-3 `2026-12-26T08:30:44.542406Z` at `94%` remaining (`stale: false`) → post-recheck-3 `2026-12-26T08:34:20.046847Z` at `94%` remaining (`0` points drop during Recheck 3; `1` account-wide point between `08:23Z` and `08:30Z` charged conservatively; `credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed).
+
+#### Verbatim Focused Recheck 3 (`01a2b179-bbe5-7771-bfb2-b3de38b31b1a`)
+
+> ## 1. Verdict
+>
+> **Cycle 10 is supported for acceptance within the supplied verification boundary.** All twelve prior defects are resolved, all nine prior improvements are implemented, and all four prior evidence questions are resolved. I found no new acceptance-blocking defect or question.
+>
+> The Lean development establishes the sharp universal irrational threshold \(\delta<\tau_{\mathrm{TM}}\), its unconditional subcritical BBP transfers, and the conditional critical-endpoint criteria. The finite modular obstruction justifies parking the tested two-denominator construction at `Gate 1`.
+>
+> The cofinal critical-endpoint hypothesis for π, `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open. Preserving `R_same = 2` is appropriate.
+>
+> ### Verification of prior findings
+>
+> | ID | Status | Independent assessment |
+> |---|---|---|
+> | D1 | Resolved | Both real carry implications retain irrationality. The rational \(1/17\) counterexample correctly demonstrates its necessity. |
+> | D2 | Resolved | The reduced fractions \(11/14\) and \(2851/3630\), gcd \(2\), and reduced determinant step \(8\) are correct and explicitly asserted. |
+> | D3 | Resolved | Twenty-five approximants support 24 consecutive determinant checks. The separate solvability screen covers 23 pairs. |
+> | D4 | Resolved | The balanced shift ranges `0..259` and `0..255` agree with the actual loops. |
+> | D5 | Resolved | The approximation cutoff depends on the finite collection of strict comparisons. The shifted-Thue–Morse paper proof and finite cross-anchor diagnostics are sound. |
+> | D6 | Resolved | The modular obstruction is decisive. Homogeneous lattice spacing is appropriately restricted to a finite diagnostic. |
+> | D7 | Resolved | Outward decimal enclosures are distinguished from the analytical lower bounds on the exact minima. |
+> | D8 | Resolved | The extended-GCD recurrence, equal-input behavior, zero-modulus remainder, `Int.toNat` conversion, and list-length preconditions agree with the supplied Lean definitions. |
+> | D9 | Resolved | The Frame Card correctly states strict exceedance of every subcritical cutoff and distinguishes the endpoint. |
+> | D10 | Resolved | The substantive specifications distinguish uniformly bounded offsets, depthwise subshift alignment, and unbounded excess. See I10 for an additional distinction relevant to the queued investigation. |
+> | D11 | Resolved | The corrected caller disposition identifies exact real minima enclosed by rational bounds. The historical reviewer quotation is preserved. |
+> | D12 | Resolved | Both unreachable helpers have been removed. I independently counted nine private definitions and 56 private lemmas and found no remaining isolated proof branch. |
+> | I1 | Resolved | The queued scout adopts the closure-first argument and minimal admissible offsets. |
+> | I2 | Resolved | All four definitional `rfl` checks and both negative-\(\delta\) BBP applications are present. |
+> | I3 | Resolved | The total-count assertion, dynamic determinant range, exceptional-divisibility biconditionals, and signed-residual checks remain present. |
+> | I4 | Resolved | The terminal messages distinguish \(t\ge1\) for the first pair from \(t\ge0\) for the factor-five obstruction. |
+> | I5 | Resolved | The blueprint, proof plan, and research log preserve one common positive margin at one fixed depth across every residue class. |
+> | I6 | Resolved | `divmod` formatting correctly accommodates `1.000000`, with the requested boundary assertion. |
+> | I7 | Resolved | Signed contour coefficients and normalized stored coefficients are separately represented and checked. |
+> | I8 | Resolved | The minimal-offset definition explicitly requires an aperiodic binary word satisfying the lexicographic bound. The periodic counterexample is correct. |
+> | I9 | Resolved | The revised dispositions distinguish complete specifications from abbreviated summaries. |
+> | Q1 | Resolved | The supplied upstream definitions and matching sixteen-entry steering-vector and coefficient-delta receipts support the specific cross-anchor reconstruction. |
+> | Q2 | Resolved | The additional continued-fraction control omission is explicitly justified by complete modular rejection of the target candidates. |
+> | Q3 | Resolved | The initial review and first two recheck delegation readings are consistently recorded in the supplied evidence. |
+> | Q4 | Resolved | The research-log test now explicitly distinguishes the four-depth π and Thue–Morse screens from the intentional depth-one cross-anchor diagnostic. |
+>
+> ### Focused mathematical and implementation checks
+>
+> **D8 — Prefix-solver correspondence.** The repaired Python transition uses the second remainder divided by the first and terminates when the first remainder vanishes, matching the supplied `Nat.xgcdAux` equations.
+>
+> For natural \(d\), the supplied Lean core definitions give
+>
+> \[
+> ((w\bmod d):\mathbb Z).\mathrm{toNat}
+> =
+> \begin{cases}
+> \max(w,0),&d=0,\\
+> w\bmod d,&d>0.
+> \end{cases}
+> \]
+>
+> The Python helper implements precisely these cases. Both the base and successor branches of `solve_prefix_lcm_lean` use it.
+>
+> I independently derived the following regression outcomes from the supplied equations.
+>
+> | `d_list` | `a_list` | \(K\) | \(z\) | Expected result |
+> |---|---|---:|---:|---|
+> | `[0]` | `[1]` | 0 | 1 | `[1]` |
+> | `[0]` | `[1]` | 0 | −3 | `[0]` |
+> | `[2, 0]` | `[1, 1]` | 1 | 1 | `[2, 1]` |
+> | `[2, 2]` | `[1, 1]` | 1 | 1 | `[2, 1]` |
+> | `[6, 9, 15]` | `[5, 2, 7]` | 2 | −17 | `[7, 5, 4]` |
+>
+> The distinction between total evaluation of `solvePrefixLcm` and the positive-denominator hypotheses of `solvePrefixLcm_spec` is preserved.
+>
+> **D11 — Exact minima.** The corrected terminology is mathematically accurate. Each attained weighted cost for the Thue–Morse control is an integer-affine expression in irrational \(\tau_{\mathrm{TM}}\). A rational such cost must therefore be an integer. The six certified enclosures lie strictly between zero and one, establishing that their actual minima are irrational. Rational enclosure computation remains valid.
+>
+> **D12 — Lean proof reachability.** The removed declarations are absent. The remaining `wordMu_iter_succ_half_complement` lemma is consumed directly by `irrational_critical_avoidance_aligned_carry_le`, which in turn supports both critical criteria. The deletion leaves the mathematical interfaces intact.
+>
+> ### Critical obligations
+>
+> | Obligation | Assessment | Remaining burden |
+> |---|---|---|
+> | Universal irrational subcritical visitation | Supported | None for this benchmark |
+> | Irrational extremizer and endpoint avoidance | Supported | None |
+> | BBP subcritical transfers | Supported | Nonzero multiplier retained where required |
+> | Critical aligned carry implication | Supported | Irrationality and eventual avoidance retained |
+> | Critical crossing for π | Conditional | Cofinal violations in every class at one fixed depth, with a common positive margin for the rational-prefix criterion |
+> | Two-denominator scout | Finite rejection supported | No conclusion about untested denominator pairs |
+> | Universal visitation | Open | No unconditional π-specific universal visitation mechanism established |
+>
+> ## 2. Defects
+>
+> **None remaining. No new confirmed defects.**
+>
+> In particular, I found no discrepancy between the reviewed public Lean theorem contracts and their stated mathematical scope, no introduced proof bypass, and no remaining finite-to-infinite inference in the Cycle 10 acceptance claims.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I10 — Separate finite transient length from unbounded excess within one word
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md` §6.2 item 2 and `docs/proof-plan.md:608`.
+>
+> The queued Cycle 11 investigation can eliminate one proposed universal bound immediately with a small separating example.
+>
+> Let \(t\) denote the infinite Thue–Morse word and take
+>
+> \[
+> u=(01)^3t.
+> \]
+>
+> This is an aperiodic binary word satisfying `SatisfiesTMLexBound`. Every suffix beginning in the added prefix starts, after normalization by complementation when necessary, with `010`, strictly below the Thue–Morse prefix `011`. Subsequent suffixes inherit the established Thue–Morse bound.
+>
+> Its initial constant run has length \(S_{\mathrm{init}}=1\). At depth two, every admissible tiling must begin with `0110` or `1001`. Starts \(0,\ldots,4\) give alternating four-letter blocks, and start \(5\) gives `1011`. Start \(6\) succeeds because \(\mu^2(t)=t\). Hence
+>
+> \[
+> S_2^{\min}(u)=6>1+2^2.
+> \]
+>
+> Nevertheless, \(S_k^{\min}(u)\le6\) for every depth, since the suffix beginning at position six is \(t\) itself.
+>
+> Thus failure of the proposed initial-run bound can coexist with uniformly bounded minimal offsets. The family \((01)^m t\) also allows arbitrarily long finite transients across different words.
+>
+> **Proposal.** Record this paper counterexample when opening Cycle 11 and distinguish arbitrarily long transients across a family from unbounded excess within a single word. The latter remains a separate investigation.
+>
+> **Benefit.** This removes an already refutable candidate before investing in enumeration or Lean formalization.
+>
+> **Scope and confidence.** Cycle 11 strategy clarification. High confidence in the independent paper argument, which is unformalized. It does not undermine the Cycle 10 results.
+>
+> ### I11 — Make the frozen checker's introductory depth ranges explicit
+>
+> **Location** — `docs/m4-thuemorse-threshold.md` §3.1, `cycle10_probe_v4.py` opening docstring.
+>
+> The opening description associates the four-depth screen with a combined list of controls. The implementations, printed receipt, detailed exposition, and corrected research-log test distinguish their actual ranges.
+>
+> **Proposal.** At the next checker revision, state the three ranges separately.
+>
+> - π, \(\tau_{\mathrm{TM}}\), and \(16\tau_{\mathrm{TM}}\) use depths 1–4.
+> - `globalCrossAnchorReal` uses depth 1.
+> - Rational BBP prefixes use depths 1–2.
+>
+> **Benefit.** Prevents recurrence of the Q4 ambiguity when the checker is extracted independently of its owner document.
+>
+> **Scope.** Documentation hardening. The existing execution evidence is sufficient, so regeneration solely for this clarification is unnecessary.
+>
+> ### I12 — Label the original probe inventory as historical
+>
+> **Location** — `docs/agy-reports/m4-continuation-review.md`, Cycle 10 “Pre-review validation & 7-point evidence reconciliation pass,” changed-files inventory.
+>
+> That inventory incorporates the current post-D12 Lean counts while retaining the original `cycle10_probe.py` and `receipt.txt` embedding description. The supplied owner document now embeds v4.
+>
+> **Proposal.** Explicitly label the original probe and receipt as the initial-review snapshot and cross-reference the v4 replacement.
+>
+> **Benefit.** Preserves the review chronology while preventing readers from interpreting the mixed inventory as the current artifact manifest.
+>
+> **Scope.** Current review-record clarification. The subsequent dispositions and current owner document already identify the correct v4 artifacts.
+>
+> ## 4. Open questions or missing evidence
+>
+> **None remaining within the supplied acceptance scope.**
+>
+> Q1–Q4 are resolved by the supplied definitions, caller receipts, scope clarification, and recorded dispositions.
+>
+> The unresolved mathematical objectives listed in the obligation table are acknowledged research obligations. They do not prevent acceptance of the narrower Cycle 10 benchmark.
+>
+> ## 5. Coverage and limitations
+>
+> **Reviewed revision.** All eleven supplied staged file diffs on `m4/bbp-5adic` against baseline `e240e83d429480ab9e05ef4bb24cb31a0de9cf3a`.
+>
+> | Supplied artifact | Bytes | SHA-256 prefix |
+> |---|---:|---|
+> | `diff.patch` | 323,568 | `b9680987f099` |
+> | `cycle10_probe_v4.py` | 27,705 | `eb4587b86a7b` |
+> | `receipt_v4.txt` | 4,068 | `22fc8c28ed64` |
+>
+> **Guides supplied and read in full**
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I examined the four exposed definitions, seventeen public theorem contracts, private proof dependencies, root export, definitional and signature checks, boundary applications, and guarded axiom declarations. I traced the extremizer argument, iterated desubstitution, complementary half-block factorization, alignment-class quantifiers, and BBP tail-margin transfer against the supplied upstream material.
+>
+> I also examined both embedded checker parts, the v4 receipt, the three prior reviews and their dispositions, and the changed strategic and status records. This included independent reasoning about zero-modulus semantics, the extended-GCD and prefix-solver recurrences, declaration reachability, real-minimum terminology, modular obstruction, finite control scope, outward rounding, and minimal-offset quantifiers.
+>
+> **Caller-only evidence.** The successful 7,631-job Lean build, 430 axiom-guard outcomes, directed call-graph execution, Lean evaluations, Python execution and optimization-mode rejection, 39 unit tests, 128-file Markdown validation, repository-wide counts, transitive import inventory, Git checks, usage readings, artifact lengths, and hashes are supplied receipts. I did not independently execute or authenticate them.
+>
+> **Host shell and external verification boundary.** As explicitly instructed, I invoked no shell, external verification, file-modification, network, meter, or subagent tools. I did not independently access the checkout, staged bytes, installed package files, or external literature. All hashes identify the supplied material and were not recomputed. No files or Git state were changed.
+>
+> **Review-cycle disposition.** Twelve prior defects resolved, nine prior improvements implemented, four prior evidence questions resolved, three new nonblocking improvements, zero remaining defects, and zero acceptance-blocking questions.
+>
+> **Final recommendation — accept Cycle 10 within the reviewed scope**, subject to the supervisor's ordinary disposition and publication checks. The sharp universal irrational benchmark and finite `Gate 1` parking decision are supported. M4 remains incomplete.
+
+#### Caller disposition on Focused Recheck 3 (`01a2b179-bbe5-7771-bfb2-b3de38b31b1a`) & Whole-Cycle Review Summary
+
+- **D1–D12, I1–I9, Q1–Q4:** All `12` prior defects, `9` prior improvements, and `4` prior evidence questions verified resolved (`0` remaining defects, `0` remaining open questions).
+- **I10 (Nonblocking — Record paper counterexample `u = (01)^3 t` refuting `S_k^min(u) < S_init + 2^k` and separate finite transients across `(01)^m t` from single-word unbounded excess) — Implemented:** Recorded `u = (01)^3 t` (`S_init = 1`, `S_2^min(u) = 6 > 1 + 2^2`, `S_k^min(u) ≤ 6` for all `k ≥ 1`) and the `(01)^m t` family in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §6.2, [`proof-plan.md`](../proof-plan.md), and [`research-log.md`](../research-log.md), eliminating the `S_init + 2^k` hypothesis before Cycle 11 computation.
+- **I11 (Nonblocking — State separate Part A depth ranges `1–4` vs. `1` vs. `1–2` explicitly) — Clarified in owner prose (frozen `cycle10_probe_v4.py` bytes preserved):** Added an explicit prose note right above §3.1 in [`m4-thuemorse-threshold.md`](../m4-thuemorse-threshold.md) stating the three separate Part A depth ranges (`k ∈ {1, 2, 3, 4}` for `Real.pi`, `τ_TM`, and `16 τ_TM`; `k = 1` for `globalCrossAnchorReal`; `k ∈ {1, 2}` for rational BBP prefixes), leaving the frozen `cycle10_probe_v4.py` bytes untouched (`eb4587b86a7bb4057f7a5c5f5cf06577c151e9c56880dd014708ce1c9da87d03`) as recommended by the reviewer (`"regeneration solely for this clarification is unnecessary"`).
+- **I12 (Nonblocking — Label original `cycle10_probe.py` / `receipt.txt` entry in the initial pre-review inventory as historical snapshot superseded by `v4`) — Implemented:** Updated the initial pre-review changed-files inventory above to label `cycle10_probe.py` (`211b4c4e...`) and `receipt.txt` (`a5dd9ef3...`) as the initial-review snapshot superseded by `cycle10_probe_v4.py` (`eb4587b8...`) and `receipt_v4.txt` (`22fc8c28...`).
+- **Cycle 10 review metrics for Cycle 12 pre-review reconciliation evaluation:** `4` total review passes (`1` initial + `3` focused rechecks vs. the Cycle 7–8 `4.5` total-pass / `3.5` focused-recheck baseline; Carbon's 7-point pre-review reconciliation pass took `~2.5` min `< 5` min ceiling and caught `3` pre-review discrepancies, while `0` Lean proof/contract defects occurred). Only factual post-review status updates and nonblocking `I10`–`I12` clarifications follow Focused Recheck 3.

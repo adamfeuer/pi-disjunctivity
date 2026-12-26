@@ -13,26 +13,27 @@ At the next authorized strategy checkpoint compare provisional choices with
 actual decisions. Evaluate the added cost and benefit at process review.
 V, its indexing and all theorem contracts remain unchanged.
 
-### Active M4 session checkpoint — 2026-12-25 / 2026-12-26 UTC (Research cycles 1–8 accepted & pushed through `51ba6c2`; Cycle 9 Strategy, Basis-Point & 9-Cycle Process Review complete, independently accepted across 4 `gpt-6.3-astra` passes)
+### Active M4 session checkpoint — 2026-12-25 / 2026-12-26 UTC (Research cycles 1–9 accepted & pushed through `e240e83`; Research cycle 10 `ThueMorseThreshold.lean` + `(S2) + (S1-D)` `Gate 1` probe independently accepted)
 
-#### Plain-English Frame Card (updated 2026-12-26 — Cycle 9 Strategy & Basis-Point Review; active focus shifted)
+#### Plain-English Frame Card (updated 2026-12-26 — Cycle 10 Core `Rung 2` & `#2` Scout checkpoint)
 
 1. **Main Goal:** Prove that every finite string of base-16 digits appears somewhere in the base-16 expansion of π.
-2. **Main Approach (~80% provisional pilot):** Find how close every irrational number must repeatedly come to the middle of the unit interval, and test whether the paired opposite-digit blocks required to stay outside that middle range at the exact cutoff are compatible with π's classic 1997 four-term base-16 formula.
-3. **What This Leaves Out About π:** Up to that exact cutoff, the guaranteed middle-interval visit argument uses only the fact that π is not a fraction—leaving out circles, waves, and integral formulas for π until we test the boundary digit pattern itself.
-4. **Backup Approach (~20% provisional pilot):** Test on paper and exact arithmetic whether combining pairs of integral-based fraction approximations to π/4 can make a large power-of-16 multiple of π/4 land arbitrarily close to 3 or 5 times π/4 modulo whole numbers, which would force full base-16 digit coverage without needing uniform frequencies.
-5. **Where We Might Be Fooling Ourselves:** A modified positive formula passes our local checks yet repeatedly avoids a wide middle range during the stretches those checks examine—prompting our shift away from standalone local tweaks of the 1997 formula—and even ruling out the paired opposite-digit boundary pattern for π would still leave other digit strings to prove.
+2. **Main Approach (~80% provisional pilot):** Having machine-checked that every irrational number repeatedly beats every middle-interval distance strictly below the sharp cutoff `τ_TM ≈ 0.0622701682` (while `τ_TM` itself never beats that exact cutoff), test whether π also beats the exact cutoff by studying what the paired opposite-digit boundary blocks force on limit digit patterns and on sums of adjacent prefixes of π's 1997 base-16 formula.
+3. **What This Leaves Out About π:** Strictly below that exact cutoff, the checked middle-interval theorem uses only the fact that π is not a fraction—leaving out circles, waves, and integral formulas for π until we rule out the paired opposite-digit boundary pattern itself.
+4. **Backup Approach (~20% provisional pilot):** After exact arithmetic showed our tested consecutive pairs of integral-based π/4 denominators hit an even gcd at the first step and a persistent factor of 5 across steps 2 through 23, check on paper whether the perfect uncountable Thue–Morse subshift already supplies non-automatic transcendental boundary impostors (with depthwise alignment offsets `< 2^k` despite unbounded offset growth across `k`) and whether any boundary pattern can exceed `< 2^k` alignment after discarding its initial constant run.
+5. **Where We Might Be Fooling Ourselves:** Crossing the exact irrational middle-interval cutoff for π would eliminate one concrete boundary pattern yet still fall far short of proving every finite digit string occurs, and uncountably many non-automatic numbers inside the Thue–Morse subshift hull can stay outside that middle range too.
 
 - **Checkout & cycle count:** `m4/bbp-5adic` branched from `main` at `ce37b5a`
   (incorporating `feature/attempt-11` Cycles 1–6 at `512d71d`, `abab035`,
   `4fa7960`, `0cf1354`, `1cdb294`, `865e5ca` and `feature/attempt-11-parallel`
   meta-proving / non-BBP scout / briefing updates at `b56f6ff`, `03bcfc0`,
-  `1e58c5c`, `35a4e30`, `992e08b`). Completed **Research cycles 1–8** (committed
-  and pushed through `1c39dc2` and `51ba6c2`) plus the scheduled **Cycle 3 and
-  Cycle 6 Strategy Reviews**, and completed **Research cycle 9** (scheduled
-  Strategy Review, Level 2.5 Basis-Point Audit, Carbon-executed `(S1)` `Gate 0`–`Gate 1`
-  probe, and 9-Cycle Process Review; independently accepted across 4 `gpt-6.3-astra`
-  review passes) under the 2026-12-24 unified research process (with the 2026-12-25 Basis-Point
+  `1e58c5c`, `35a4e30`, `992e08b`). Completed **Research cycles 1–9** (committed
+  and pushed through `1c39dc2`, `51ba6c2`, and `e240e83`, including the scheduled
+  **Cycle 3, Cycle 6, and Cycle 9 Strategy Reviews** and **Cycle 9 Basis-Point &
+  9-Cycle Process Review**), and completed **Research cycle 10** (`ThueMorseThreshold.lean`
+  Core `Rung 2` formalization + `A(π)` carry-block alignment probe + `#2` Scout
+  `(S2) + (S1-D)` single-return `Gate 1` refutation, independently accepted across
+  four `gpt-6.3-astra` review passes) under the 2026-12-24 unified research process (with the 2026-12-25 Basis-Point
   Audit, framing-bias controls, `K = 2` `Gate 0`–`Gate 3` multi-basis funnel,
   symmetric route-stopping criteria, Plain-English Frame Card, and
   [m4-non-bbp-candidate-bases.md](m4-non-bbp-candidate-bases.md) active)
@@ -54,7 +55,10 @@ V, its indexing and all theorem contracts remain unchanged.
   [owner](m4-cross-anchor-obstruction.md);
   [Cycle 9 Strategy, Basis-Point & Process Review receipt](research-log.md#research-cycle-9--scheduled-strategy-basis-point-and-process-review--2026-12-26--s1-gate-1-period-integral-screen-sharp-irrational-thuemorse-threshold-and-single-return-furstenberg-hybrid),
   [scout owner](m4-non-bbp-candidate-bases.md#5-research-cycle-9-level-25-basis-point-audit-executed-s1-gate-1-probe-and-narrowed-s2--s3-queue-2026-12-26-utc),
-  [retrospective](retrospectives/retrospective-2026-12-26-m4-cycle9.md)).
+  [retrospective](retrospectives/retrospective-2026-12-26-m4-cycle9.md);
+  [Cycle 10 receipt](research-log.md#research-cycle-10--2026-12-26--sharp-universal-irrational-thuemorse-central-interval-threshold-quantified-critical-carry-block-contrapositives-and-s2--s1-d-single-return-gate-1-refutation),
+  [owner](m4-thuemorse-threshold.md),
+  [scout §6](m4-non-bbp-candidate-bases.md#6-research-cycle-10-s2--s1-d-single-return-gate-1-refutation-and-cycle-11-s3-subshift-scout-queue-2026-12-26-utc)).
   Next scheduled Strategy Review, Level 2.5 Basis-Point Audit, and pre-review
   reconciliation check: **cycle 12** (`R_same = 2` preserved on BBP direct-`V`
   phase selection); next scheduled 9-Cycle Process Review: **cycle 18**.
@@ -213,8 +217,29 @@ V, its indexing and all theorem contracts remain unchanged.
     `2026-12-26T07:04:02.778426Z`, `stale: false`): `96%` remaining (`4` points
     observed from `100%` baseline on window `reset_at: 2027-01-02T04:13:57.000000Z`,
     `credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed by
-    supervisor; Cycle 9 accepted).
-- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–9:**
+    supervisor; Cycle 9 accepted and pushed as `e240e83`).
+  - Research Cycle 10 Carbon-only implementation & acceptance-review readings
+    (same account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, `prolite`, `reset_at:
+    2027-01-02T04:13:57.000000Z`, `stale: false`, `available_resets: 0`,
+    `confirmed_reset_uses: 4`, `credit_balance = 31793.4978140000` unchanged):
+    mid-cycle checkpoint (`2026-12-26T07:35:51.709445Z`): `95%` remaining (`5%`
+    used; `0` advisory Astra calls in Cycle 10, `1` account-wide point observed
+    between `07:04Z` and `07:35Z` charged conservatively); pre-initial-review
+    delegation reading (`2026-12-26T07:52:52.327235Z`): `95%` remaining;
+    post-initial-review reading (`01a2b157-35ea-7352-884a-8d82eeb47649`,
+    `2026-12-26T07:58:26.026144Z`): `95%` remaining (`0` points drop);
+    pre-recheck-1 reading (`2026-12-26T08:08:59.720530Z`) and post-recheck-1
+    reading (`01a2b165-dd18-7730-8400-c167434629dd`,
+    `2026-12-26T08:13:26.451661Z`): `95%` remaining; pre-recheck-2 reading
+    (`2026-12-26T08:19:49.854647Z`) and post-recheck-2 reading
+    (`01a2b16f-a1a1-7db2-a66a-f7ee5e346020`, `2026-12-26T08:23:54.745244Z`):
+    `95%` remaining; pre-recheck-3 reading (`2026-12-26T08:30:44.542406Z`) and
+    post-recheck-3 reading (`01a2b179-bbe5-7771-bfb2-b3de38b31b1a`,
+    `2026-12-26T08:34:20.046847Z`): `94%` remaining (`1` account-wide point
+    observed between `08:23Z` and `08:30Z` charged conservatively; `94%`
+    authorized weekly allowance remaining, `credit_balance = 31793.4978140000`
+    unchanged, `0` banked resets redeemed; Cycle 10 accepted).
+- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–10:**
   - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
     shared invariants; synthesizing Astra's rational-perturbation test produced
     Wall-C Dyadic-Anchor Rigidity, sharpening reopening triggers to global `ℚ(n)`.
@@ -323,6 +348,29 @@ V, its indexing and all theorem contracts remain unchanged.
     baseline metrics reconciled across [m4-non-bbp-candidate-bases.md](m4-non-bbp-candidate-bases.md),
     [retrospective-2026-12-26-m4-cycle9.md](retrospectives/retrospective-2026-12-26-m4-cycle9.md),
     and [m4-continuation-review.md](agy-reports/m4-continuation-review.md).
+  - *Cycle 10 (`K = 2` Core `Rung 2` formalization & `#2` Scout `Gate 1` screen):*
+    Because Cycle 9's Strategy & Basis-Point Review (`45ec3a72...` + `01a2b0df`
+    `13b0b08d...`) already supplied the complete self-contained paper proof of
+    the sharp irrational $\delta < \tau_{\mathrm{TM}}$ theorem, the quantified
+    aligned carry-block implication, and the `(S2) + (S1-D)` single-return test
+    contract, Carbon executed Cycle 10 directly (`0` advisory Astra spend, reserving
+    OpenAI allowance for acceptance review and Cycle 11 discovery), kernel-checking
+    `ThueMorseThreshold.lean` (`1,785` LOC, `4` `@[expose]` defs + `17` public
+    theorems, `0` `WeylDifferencing` imports) together with the contrapositive
+    rational BBP-prefix criterion `pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_all_classes_bbpPrefix_gt`,
+    and freezing `cycle10_probe_v4.py` (`eb4587b8...`), which refuted two-denominator
+    `(S2) + (S1-D)` single-return solvability across `1 ≤ n ≤ 23` (`0 / 1,480`
+    triples via `g_1 = gcd(14, 3630) = 2` for `t ≥ 1` and `5 ∣ g_n` for `2 ≤ n ≤ 23`
+    + `16 ≡ 1 mod 5` for `t ≥ 0`, with finite homogeneous lattice step
+    $|\widetilde{W}_{23}| / g_{23} \in (10^{26}, 10^{27})$ recorded as a diagnostic)
+    and parked that two-denominator sub-route at `Gate 1` on the decisive modular
+    `gcd` trigger. Initial Cycle 10 acceptance review (`01a2b157-35ea-7352-884a-8d82eeb47649`),
+    Focused Recheck 1 (`01a2b165-dd18-7730-8400-c167434629dd`), and Focused Recheck 2
+    (`01a2b16f-a1a1-7db2-a66a-f7ee5e346020`) found `0` Lean proof or theorem-contract
+    defects and surfaced `D1–D12`, `I1–I9`, and `Q1–Q4`, all resolved in
+    `ThueMorseThreshold.lean` (`D12` unreachable-helper removal), `cycle10_probe_v4.py`
+    (total zero-modulus `solve_prefix_lcm_lean` + literal `Nat.xgcdAux`), `Test.lean`,
+    and the Cycle 10 documents.
 - **Mathematical status (`V` / M4 remain open):**
   - *Cycle 1 (`DyadicComparison.lean`, `6` public theorems):* Sparse `2^s + J_s`
     equivalence (`↔`), irrational-sum Models I & II, Wall-C dyadic anchor rigidity.
@@ -475,6 +523,51 @@ V, its indexing and all theorem contracts remain unchanged.
     irrational central-interval visits + quantified aligned carry-block test, distinct
     from `V`) alongside the `#2` Scout (`(S2)` + `(S1-D)` single-return
     period-denominator test).
+  - *Cycle 10 (`ThueMorseThreshold.lean`, `1,785` LOC, `4` `@[expose]` defs + `17`
+    public theorems + `9` private defs + `56` private lemmas, `0` unreachable private
+    declarations under directed call-graph audit, zero `WeylDifferencing` or `Stoneham` modules in its `19`-module
+    transitive project closure, `430` repo-wide `#print axioms` guards in
+    `Test.lean`, independently accepted;
+    [m4-thuemorse-threshold.md](m4-thuemorse-threshold.md),
+    [m4-non-bbp-candidate-bases.md §6](m4-non-bbp-candidate-bases.md#6-research-cycle-10-s2--s1-d-single-return-gate-1-refutation-and-cycle-11-s3-subshift-scout-queue-2026-12-26-utc)):*
+    Kernel-checks binary popcount parity `thueMorseBit` (`t_0 = 0`, `t_n ≤ 1`,
+    `t_(2n) = t_n`, `t_(2n+1) = 1 - t_n`) and `thueMorseHexConst`
+    (`hasSum_thueMorseHexTerm`), rational and 10-d.p. decimal brackets
+    `1/17 < 255/4096 < 16/257 < thueMorseHexConst < 271/4352 < 1/16` and
+    `6227016815 / 10^11 < thueMorseHexConst < 6227016825 / 10^11`, sharpness among
+    irrationals (`irrational_thueMorseHexConst`, `thueMorseHexConst_orbit_not_mem_Ioo`),
+    the sharp universal irrational threshold `irrational_cofinal_fract_mem_Ioo_thueMorse`
+    (`∀ β, Irrational β → ∀ δ < thueMorseHexConst, ∀ N, ∃ n ≥ N, Int.fract (16^n * β) ∈ Ioo δ (1 - δ)`)
+    with unconditional BBP transfers `bbpMultiShiftPrefix_cofinal_mem_Ioo_thueMorse`,
+    `pi_orbit_cofinal_mem_Ioo_thueMorse`, and `bbpRecurrence_cofinal_mem_Ioo_thueMorse`
+    (`Traction-Ladder Rung 2`, explicitly distinct from `V`; `R_same = 2` preserved
+    on BBP direct-`V` phase selection), and `realCircleNorm`
+    (`realCircleNorm_ratCast`) with the quantified critical carry-block bound
+    `irrational_critical_avoidance_aligned_carry_le` (for `Irrational x`) and
+    contrapositives `irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_all_classes_carry_gt`
+    (for `Irrational x`) and `pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_all_classes_bbpPrefix_gt`.
+    Frozen checker `/tmp/pi-m4-cycle10-probes-20261226/cycle10_probe_v4.py` (`27,705`
+    bytes, SHA-256 `eb4587b8...`, receipt `4,068` bytes, SHA-256 `22fc8c28...`)
+    certifies finite `π` carry-block violations in every residue class across
+    `k ∈ {1, 2, 3, 4}` (`[118, 119]/130` on `0..259`, `[65, 65, 64, 65]/65` on
+    `0..259`, `32/32` on `0..255`, `16/16` on `0..255`) vs. `0` in the aligned
+    classes of `τ_TM` (`r = 0`) and `16 τ_TM` (`r = 2^k - 1`), `< 10^{-5}` integer
+    proximity on `[78, 92]` and `0/14` carry violations on `[78, 91]` vs. `[57, 67]`
+    finite parity violations across `[0, 159]` on `globalCrossAnchorReal` (literal
+    `Nat.xgcdAux` replica verified on equal-input `(2, 2)` and all `16` `r = 2`
+    entries against Lean `#eval`), `[108, 109]` (`k = 1`) and `[57, 62, 60, 61]`
+    (`k = 2`) finite rational BBP-prefix hits `≥ 1/16^ℓ + 1/100` on `13 ≤ s ≤ 259`,
+    and refutes two-denominator `(S2) + (S1-D)` single-return solvability across
+    `1 ≤ n ≤ 23, 1 ≤ t ≤ T_max(n, 1/2)` (`25` approximants with `W_n ≠ 0` on
+    `1 ≤ n ≤ 24`; `0 / 1,480` triples for `p ∈ {3, 5}` via `g_1 = gcd(14, 3630) = 2`
+    for `t ≥ 1` and `5 ∣ g_n` for `2 ≤ n ≤ 23` + `16 ≡ 1 mod 5` for `t ≥ 0`; `0`
+    solvable for `p ∈ {31, 241, 271}` on `4 ≤ n ≤ 23`; finite homogeneous step
+    `|W̃_23|/g_23 ∈ (10^26, 10^27)` diagnostic vs. `IMP-2` exact minima satisfying
+    `min_err ≥ (p - 1) τ_TM > (p - 1)(16/257)`, reported with certified outward
+    6-d.p. decimal enclosures), parking two-denominator `(S2) + (S1-D)` at `Gate 1`
+    on the decisive modular `gcd` trigger and queueing Cycle 11's balanced-pair /
+    `Ω_TM` subshift Core + `(S3)` `Ω_TM` subshift-alignment (`S_k^min < 2^k` vs.
+    excess `sup_k (S_k^min - 2^k)`) `#2` Scout.
 - **Deferred backlog / to-do (2026-12-25):** Write up the pre-compiled multi-gate
   barrier filter + Basis-Point Audit methodology and accompanying Lean wrapper
   into a rigorous paper (developed in-repo, frozen into a separate companion

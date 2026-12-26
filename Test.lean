@@ -6694,3 +6694,347 @@ info: 'PiDisjunctivity.globalCrossAnchorReal_window_not_mem_Ioo' depends on axio
 #print axioms PiDisjunctivity.globalCrossAnchorReal_window_not_mem_Ioo
 
 end CrossAnchorObstructionAudit
+
+section ThueMorseThresholdAudit
+
+open PiDisjunctivity
+
+-- Full-type signature and definitional `rfl` audits for all 4 public definitions, plus full-type
+-- signature audits for all 17 public theorems in `PiDisjunctivity.BBP.ThueMorseThreshold`.
+example : ℕ → ℕ := @PiDisjunctivity.thueMorseBit
+noncomputable example : ℕ → ℝ := @PiDisjunctivity.thueMorseHexTerm
+noncomputable example : ℝ := @PiDisjunctivity.thueMorseHexConst
+noncomputable example : ℝ → ℝ := @PiDisjunctivity.realCircleNorm
+
+example (n : ℕ) : thueMorseBit n = (Nat.digits 2 n).sum % 2 := rfl
+example (j : ℕ) : thueMorseHexTerm j = (15 * (thueMorseBit j : ℝ)) / (16 : ℝ) ^ (j + 1) := rfl
+example : thueMorseHexConst = ∑' j : ℕ, thueMorseHexTerm j := rfl
+example (x : ℝ) : realCircleNorm x = min (Int.fract x) (1 - Int.fract x) := rfl
+
+example : thueMorseBit 0 = 0 :=
+  @PiDisjunctivity.thueMorseBit_zero
+
+example : ∀ (n : ℕ), thueMorseBit n ≤ 1 :=
+  @PiDisjunctivity.thueMorseBit_le_one
+
+example : ∀ (n : ℕ), thueMorseBit (2 * n) = thueMorseBit n :=
+  @PiDisjunctivity.thueMorseBit_two_mul
+
+example : ∀ (n : ℕ), thueMorseBit (2 * n + 1) = 1 - thueMorseBit n :=
+  @PiDisjunctivity.thueMorseBit_two_mul_add_one
+
+example : HasSum thueMorseHexTerm thueMorseHexConst :=
+  @PiDisjunctivity.hasSum_thueMorseHexTerm
+
+example :
+    (1 : ℝ) / 17 < 255 / 4096 ∧
+      (255 : ℝ) / 4096 < 16 / 257 ∧
+      (16 : ℝ) / 257 < thueMorseHexConst ∧
+      thueMorseHexConst < 271 / 4352 ∧
+      (271 : ℝ) / 4352 < 1 / 16 :=
+  @PiDisjunctivity.thueMorseHexConst_rational_brackets
+
+example :
+    (6227016815 : ℝ) / 10 ^ 11 < thueMorseHexConst ∧
+      thueMorseHexConst < (6227016825 : ℝ) / 10 ^ 11 :=
+  @PiDisjunctivity.thueMorseHexConst_decimal_enclosure
+
+example : Irrational thueMorseHexConst :=
+  @PiDisjunctivity.irrational_thueMorseHexConst
+
+example : ∀ (n : ℕ),
+    Int.fract ((16 : ℝ) ^ n * thueMorseHexConst) ∉
+      Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.thueMorseHexConst_orbit_not_mem_Ioo
+
+example : ∀ (β : ℝ), Irrational β → ∀ (δ : ℝ), δ < thueMorseHexConst → ∀ (N : ℕ),
+    ∃ n ≥ N, Int.fract ((16 : ℝ) ^ n * β) ∈ Set.Ioo δ (1 - δ) :=
+  @PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_thueMorse
+
+example : ∀ (d : ℕ) (u : Fin d → ℤ), bbpMultiShiftMultiplier d u ≠ 0 →
+    ∀ (δ : ℝ), δ < thueMorseHexConst → ∀ (N : ℕ),
+      ∃ n ≥ N, Int.fract (bbpMultiShiftPrefix d u n) ∈ Set.Ioo δ (1 - δ) :=
+  @PiDisjunctivity.bbpMultiShiftPrefix_cofinal_mem_Ioo_thueMorse
+
+example : ∀ (δ : ℝ), δ < thueMorseHexConst → ∀ (N : ℕ),
+    ∃ n ≥ N, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈ Set.Ioo δ (1 - δ) :=
+  @PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_thueMorse
+
+example : ∀ (δ : ℝ), δ < thueMorseHexConst → ∀ (N : ℕ),
+    ∃ n ≥ N, bbpRecurrence (n + 1) ∈ Set.Ioo δ (1 - δ) :=
+  @PiDisjunctivity.bbpRecurrence_cofinal_mem_Ioo_thueMorse
+
+example : ∀ (q : ℚ), realCircleNorm (q : ℝ) = (ratCircleNorm q : ℝ) :=
+  @PiDisjunctivity.realCircleNorm_ratCast
+
+example : ∀ (x : ℝ), Irrational x →
+    (∃ N₀ : ℕ, ∀ n ≥ N₀,
+      Int.fract ((16 : ℝ) ^ n * x) ∉
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst)) →
+    ∀ (k : ℕ), 1 ≤ k →
+      ∃ S : ℕ, ∀ j : ℕ,
+        realCircleNorm (((16 : ℝ) ^ (2 ^ (k - 1)) + 1) * (16 : ℝ) ^ (S + j * 2 ^ k) * x) ≤
+          1 / (16 : ℝ) ^ (2 ^ (k - 1)) :=
+  @PiDisjunctivity.irrational_critical_avoidance_aligned_carry_le
+
+example : ∀ (x : ℝ), Irrational x → ∀ (k : ℕ), 1 ≤ k →
+    (∀ r < 2 ^ k, ∀ J : ℕ, ∃ j ≥ J,
+      1 / (16 : ℝ) ^ (2 ^ (k - 1)) <
+        realCircleNorm (((16 : ℝ) ^ (2 ^ (k - 1)) + 1) * (16 : ℝ) ^ (r + j * 2 ^ k) * x)) →
+    ∀ (N : ℕ),
+      ∃ n ≥ N, Int.fract ((16 : ℝ) ^ n * x) ∈
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_all_classes_carry_gt
+
+example : ∀ (k : ℕ), 1 ≤ k → ∀ (ε : ℝ), 0 < ε →
+    (∀ r < 2 ^ k, ∀ J : ℕ, ∃ j ≥ J,
+      1 / (16 : ℝ) ^ (2 ^ (k - 1)) + ε ≤
+        (ratCircleNorm (bbpPartialSumRat (r + j * 2 ^ k + 2 ^ (k - 1)) +
+          bbpPartialSumRat (r + j * 2 ^ k)) : ℝ)) →
+    ∀ (N : ℕ),
+      ∃ n ≥ N, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_all_classes_bbpPrefix_gt
+
+-- Concrete theorem-instantiating boundary checks.
+-- 1. `n = 0` and odd/even parity boundaries on `thueMorseBit`.
+example :
+    thueMorseBit 0 = 0 ∧
+      thueMorseBit 1 = 1 ∧
+      thueMorseBit 2 = 1 ∧
+      thueMorseBit 3 = 0 ∧
+      thueMorseBit 7 = 1 ∧
+      thueMorseBit (2 * 0) = thueMorseBit 0 ∧
+      thueMorseBit (2 * 3 + 1) = 1 - thueMorseBit 3 ∧
+      thueMorseBit 7 ≤ 1 :=
+  ⟨thueMorseBit_zero, by decide, by decide, by decide, by decide,
+    thueMorseBit_two_mul 0, thueMorseBit_two_mul_add_one 3, thueMorseBit_le_one 7⟩
+
+-- 2. Sharpness and bracket boundaries: `1 / 17 < 16 / 257 < τ_TM < 1 / 16` and `τ_TM` avoidance
+-- at `n = 0` and `n = 1`.
+example :
+    (1 : ℝ) / 17 < 16 / 257 ∧
+      (16 : ℝ) / 257 < thueMorseHexConst ∧
+      thueMorseHexConst < 1 / 16 ∧
+      Int.fract ((16 : ℝ) ^ (0 : ℕ) * thueMorseHexConst) ∉
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) ∧
+      Int.fract ((16 : ℝ) ^ (1 : ℕ) * thueMorseHexConst) ∉
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) := by
+  have hb := thueMorseHexConst_rational_brackets
+  refine ⟨by linarith [hb.1, hb.2.1], hb.2.2.1, by linarith [hb.2.2.2.1, hb.2.2.2.2],
+    thueMorseHexConst_orbit_not_mem_Ioo 0, thueMorseHexConst_orbit_not_mem_Ioo 1⟩
+
+-- 3. Explicit instantiation past the rational `1 / 17` and `255 / 4096` thresholds (`δ = 16 / 257`)
+-- as well as negative `δ = -1` boundary on both generic irrational orbits (`thueMorseHexConst`) and
+-- the `max δ 0` BBP transfers (`bbpRecurrence`, `M_u = 17` multi-shift).
+example :
+    (∃ n ≥ 10, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+      Set.Ioo ((16 : ℝ) / 257) (1 - (16 : ℝ) / 257)) ∧
+    (∃ n ≥ 0, Int.fract ((16 : ℝ) ^ n * thueMorseHexConst) ∈ Set.Ioo (-1 : ℝ) 2) ∧
+    (∃ n ≥ 10, bbpRecurrence (n + 1) ∈ Set.Ioo ((16 : ℝ) / 257) (1 - (16 : ℝ) / 257)) ∧
+    (∃ n ≥ 0, bbpRecurrence (n + 1) ∈ Set.Ioo (-1 : ℝ) 2) ∧
+    (∃ n ≥ 5, Int.fract (bbpMultiShiftPrefix 2 ![1, 1] n) ∈
+      Set.Ioo ((16 : ℝ) / 257) (1 - (16 : ℝ) / 257)) ∧
+    (∃ n ≥ 0, Int.fract (bbpMultiShiftPrefix 2 ![1, 1] n) ∈ Set.Ioo (-1 : ℝ) 2) := by
+  have h16_257 : (16 : ℝ) / 257 < thueMorseHexConst :=
+    thueMorseHexConst_rational_brackets.2.2.1
+  have hneg1 : (-1 : ℝ) < thueMorseHexConst := by linarith
+  have hM17 : bbpMultiShiftMultiplier 2 ![1, 1] ≠ 0 := by decide
+  refine ⟨pi_orbit_cofinal_mem_Ioo_thueMorse (16 / 257) h16_257 10, ?_,
+    bbpRecurrence_cofinal_mem_Ioo_thueMorse (16 / 257) h16_257 10, ?_,
+    bbpMultiShiftPrefix_cofinal_mem_Ioo_thueMorse 2 ![1, 1] hM17 (16 / 257) h16_257 5, ?_⟩
+  · obtain ⟨n, hn, hmem⟩ :=
+      irrational_cofinal_fract_mem_Ioo_thueMorse thueMorseHexConst
+        irrational_thueMorseHexConst (-1) hneg1 0
+    exact ⟨n, hn, ⟨by linarith [hmem.1], by linarith [hmem.2]⟩⟩
+  · obtain ⟨n, hn, hmem⟩ :=
+      bbpRecurrence_cofinal_mem_Ioo_thueMorse (-1) hneg1 0
+    exact ⟨n, hn, ⟨by linarith [hmem.1], by linarith [hmem.2]⟩⟩
+  · obtain ⟨n, hn, hmem⟩ :=
+      bbpMultiShiftPrefix_cofinal_mem_Ioo_thueMorse 2 ![1, 1] hM17 (-1) hneg1 0
+    exact ⟨n, hn, ⟨by linarith [hmem.1], by linarith [hmem.2]⟩⟩
+
+-- 4. `realCircleNorm_ratCast` boundaries (`0`, `1/2`, `-3/4`) and end-to-end instantiation of
+-- `irrational_critical_avoidance_aligned_carry_le` on the extremal irrational `thueMorseHexConst`
+-- at minimal depth `k = 1` (`ℓ = 1`) and `k = 2` (`ℓ = 2`).
+example :
+    realCircleNorm ((0 : ℚ) : ℝ) = 0 ∧
+      realCircleNorm ((1 / 2 : ℚ) : ℝ) = 1 / 2 ∧
+      realCircleNorm ((-3 / 4 : ℚ) : ℝ) = 1 / 4 ∧
+      (∃ S : ℕ, ∀ j : ℕ,
+        realCircleNorm (17 * (16 : ℝ) ^ (S + j * 2) * thueMorseHexConst) ≤ 1 / 16) ∧
+      (∃ S : ℕ, ∀ j : ℕ,
+        realCircleNorm (257 * (16 : ℝ) ^ (S + j * 4) * thueMorseHexConst) ≤ 1 / 256) := by
+  have havoid : ∃ N₀ : ℕ, ∀ n ≥ N₀,
+      Int.fract ((16 : ℝ) ^ n * thueMorseHexConst) ∉
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+    ⟨0, fun n _ => thueMorseHexConst_orbit_not_mem_Ioo n⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [realCircleNorm_ratCast]; norm_num [ratCircleNorm, Int.fract]
+  · rw [realCircleNorm_ratCast]
+    have hfr : Int.fract (1 / 2 : ℚ) = 1 / 2 :=
+      Int.fract_eq_self.mpr ⟨by norm_num, by norm_num⟩
+    rw [ratCircleNorm, hfr]
+    norm_num
+  · rw [realCircleNorm_ratCast]
+    have hfr : Int.fract (-3 / 4 : ℚ) = 1 / 4 := by
+      apply Int.fract_eq_iff.mpr
+      exact ⟨by norm_num, by norm_num, -1, by norm_num⟩
+    rw [ratCircleNorm, hfr]
+    norm_num
+  · obtain ⟨S, hS⟩ := irrational_critical_avoidance_aligned_carry_le
+      thueMorseHexConst irrational_thueMorseHexConst havoid 1 le_rfl
+    refine ⟨S, fun j => ?_⟩
+    have hj := hS j
+    norm_num at hj ⊢
+    exact hj
+  · obtain ⟨S, hS⟩ := irrational_critical_avoidance_aligned_carry_le
+      thueMorseHexConst irrational_thueMorseHexConst havoid 2 (by decide)
+    refine ⟨S, fun j => ?_⟩
+    have hj := hS j
+    norm_num at hj ⊢
+    exact hj
+
+-- 5. Minimal depth `k = 1` (`ℓ = 1`) boundary instantiation of the two contrapositive criteria.
+example (x : ℝ) (hx : Irrational x)
+    (hall_real : ∀ r < 2, ∀ J : ℕ, ∃ j ≥ J,
+      (1 : ℝ) / 16 < realCircleNorm (17 * (16 : ℝ) ^ (r + j * 2) * x)) :
+    ∃ n ≥ 0, Int.fract ((16 : ℝ) ^ n * x) ∈
+      Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) := by
+  apply irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_all_classes_carry_gt
+    x hx 1 le_rfl _ 0
+  intro r hr J
+  obtain ⟨j, hj, hgt⟩ := hall_real r (by omega) J
+  refine ⟨j, hj, ?_⟩
+  norm_num at hgt ⊢
+  exact hgt
+
+example
+    (hall_rat : ∀ r < 2, ∀ J : ℕ, ∃ j ≥ J,
+      (1 : ℝ) / 16 + 1 / 1000 ≤
+        (ratCircleNorm (bbpPartialSumRat (r + j * 2 + 1) +
+          bbpPartialSumRat (r + j * 2)) : ℝ)) :
+    ∃ n ≥ 0, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+      Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) := by
+  simpa using pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_all_classes_bbpPrefix_gt
+    1 le_rfl (1 / 1000) (by norm_num) (by simpa using hall_rat) 0
+
+/--
+info: 'PiDisjunctivity.thueMorseBit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.thueMorseBit_zero
+
+/--
+info: 'PiDisjunctivity.thueMorseBit_le_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.thueMorseBit_le_one
+
+/--
+info: 'PiDisjunctivity.thueMorseBit_two_mul' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.thueMorseBit_two_mul
+
+/--
+info: 'PiDisjunctivity.thueMorseBit_two_mul_add_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.thueMorseBit_two_mul_add_one
+
+/--
+info: 'PiDisjunctivity.hasSum_thueMorseHexTerm' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.hasSum_thueMorseHexTerm
+
+/--
+info: 'PiDisjunctivity.thueMorseHexConst_rational_brackets' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.thueMorseHexConst_rational_brackets
+
+/--
+info: 'PiDisjunctivity.thueMorseHexConst_decimal_enclosure' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.thueMorseHexConst_decimal_enclosure
+
+/--
+info: 'PiDisjunctivity.irrational_thueMorseHexConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_thueMorseHexConst
+
+/--
+info: 'PiDisjunctivity.thueMorseHexConst_orbit_not_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.thueMorseHexConst_orbit_not_mem_Ioo
+
+/--
+info: 'PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_thueMorse' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_thueMorse
+
+/--
+info: 'PiDisjunctivity.bbpMultiShiftPrefix_cofinal_mem_Ioo_thueMorse' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpMultiShiftPrefix_cofinal_mem_Ioo_thueMorse
+
+/--
+info: 'PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_thueMorse' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_thueMorse
+
+/--
+info: 'PiDisjunctivity.bbpRecurrence_cofinal_mem_Ioo_thueMorse' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpRecurrence_cofinal_mem_Ioo_thueMorse
+
+/--
+info: 'PiDisjunctivity.realCircleNorm_ratCast' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.realCircleNorm_ratCast
+
+/--
+info: 'PiDisjunctivity.irrational_critical_avoidance_aligned_carry_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_critical_avoidance_aligned_carry_le
+
+/--
+info: 'PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_all_classes_carry_gt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_all_classes_carry_gt
+
+/--
+info: 'PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_all_classes_bbpPrefix_gt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_all_classes_bbpPrefix_gt
+
+end ThueMorseThresholdAudit
