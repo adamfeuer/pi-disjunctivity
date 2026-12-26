@@ -13,6 +13,10 @@ Reports prepared on 2026-11-24 for the hexadecimal formulation in
   implementation receipts, deterministic Scout `(S1)` evolutionary pilot summary,
   offline validation, and independent ChatGPT Astra acceptance review record for
   Multipliers 1, 2, 3, 4, 5A, and 6 on `meta/process` (2026-12-25).
+- [M4 Research Cycles 7–14 negative-knowledge obstruction index backfill and review](2026-12-26-m4-cycles-7-14-obstructions-backfill.md):
+  backfill of six retired M4 Cycles 7–14 obstructions into `docs/obstructions-index.json`
+  and `tools/query_obstructions.py` following PR #4 merge into `m4/bbp-5adic`,
+  with offline validation receipts and independent ChatGPT Astra acceptance review record (2026-12-26).
 
 The closest external proof source covers the same general equivalence as this
 project's milestones A and B, with arbitrary bases and a circle-valued orbit.

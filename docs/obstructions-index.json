@@ -182,6 +182,60 @@
       "missing_invariant": "Weighted 25-decimation inherited/complementary archimedean phase constraints or prime-ideal norm separation (e.g. 101-adic decimated factors) sensitive to coefficient height.",
       "source": "docs/m4-exceptional-direction-lifts.md#4-countermodel-gate-and-archimedean-decimation-preview-for-cycles-78 (Research Cycle 6)",
       "reopening_trigger": "Combine projective 5-adic ray compatibility a_{r+1} == a_r mod 5^(2r) with height-sensitive 25-decimation complementary sum bounds."
+    },
+    {
+      "id": "OBS-BBP-C7-DECIMATION-AND-GROWING-TWIST",
+      "basis": "bbp",
+      "mechanism": "Extract window-scale L_r real-phase bounds from weighted (A, 4C) 5^(2s)-decimation logarithmic valuation matrices, or eliminate unrestricted-height twists in span{4C, A - 4C} using all-order mod 5^(2r+1) normalized shadow measurements without a height bound such as 2H < 5^(s-1).",
+      "killed_by": "[Structural Barrier / Frame Countermodel] Recombining inherited and complementary 5^(2s)-decimation cutoffs cancels the logarithmic null direction while leaving a two-sided Theta(5^(-2r)) complementary boundary shift that scales as 16^(L_r) / 5^(2r) -> infinity across L_r, and growing-height twist 4C + 3^(-4 * 5^(2r-1))(A - 4C) matches all-order mod 5^(2r+1) normalized measurements while keeping |16^i R_{N_r, k_r}| < 1/4 across 0 <= i < L_r (r >= 2).",
+      "missing_invariant": "Independent complementary real-phase correlation or fixed coefficient-height coupling across cofinal scales s -> infinity (where two-order (34, 35) * 5^(2r-4) determinant v_5(Delta_r) = 1 forces (u, w) = (1, 1) for height-H 5-integral pairs matching both normalized measurements mod 5^s when 2H < 5^(s-1), sharp at r in {2, 3}, s = 3, H = 13 via (1, -12/13)).",
+      "source": "docs/m4-two-order-height-rigidity.md#3-linear-precision-growing-height-twist-obstruction-and-archimedean-pochhammer-step-0-sign-separation (Research Cycle 7)",
+      "reopening_trigger": "Supply an independent archimedean estimate on the complementary 5^(2s)-decimation phase or exploit fixed bounded height of A(n) across cofinal orders."
+    },
+    {
+      "id": "OBS-BBP-C8-CROSS-ANCHOR-BLOCK-STEERING",
+      "basis": "bbp",
+      "mechanism": "Force non-exceptional window phases on R_{N_r, k_r}^(A) from the coherent single-series cross-anchor relaxation (S'_0 = 47/15, S'_{n+1} = 16 S'_n + M(n+1), X_0 = S'_{N_r}, matching 0 <= k < N_r - 2 L_r Pochhammer steps, all-order mod 5^(2r+1) measurement differences, bbpPrimaryDir r, and D'_{N_r, k} | 3^k U_{N_r}), or via literal X_0 = S_{N_r}^(A) with 0 <= k < k_r Pochhammer steps or fixed-degree P(m)/Q(m) in Q(m) (Q(m) != 0) cofinal N >= 1 step-0 agreement alone.",
+      "killed_by": "[Frame Countermodel / Tautology] Literal X_0 = S_{N_r}^(A) with 0 <= k < k_r Pochhammer step agreement reconstructs X_{k_r} = R_{N_r, k_r}^(A), and fixed-degree P(m)/Q(m) in Q(m) (Q(m) != 0 for all m in N) with cofinal N >= 1 step-0 agreement reconstructs P(m)/Q(m) = A(m), both tautologically with zero bound on dist(16^i R_{N_r, k_r}^(A), Z); meanwhile PNT-free block modulus growth B_L > max(145, 8L) * 16^L (L >= 15) on disjoint blocks [L_r, 2 L_r] enables one global positive series globalCrossAnchorCoeff (0 < M(m) < 14) satisfying the coherent relaxation and avoiding (1/16, 15/16) across 0 <= i < L_r for all r >= 2.",
+      "missing_invariant": "Quantitative numerator or archimedean exponential-sum leverage specifically consuming global fixed-degree A(m) in Q(m) across L_r in the presence of log U_{N_r} = 6 N_r + o(N_r).",
+      "source": "docs/m4-cross-anchor-obstruction.md#32-recursive-disjoint-block-steering-and-kernel-checked-properties-of-globalcrossanchorcoeff (Research Cycle 8)",
+      "reopening_trigger": "Establish an archimedean phase or Fourier cancellation estimate on R_{N_r, k_r}^(A) that fails on block-steered high-degree rational sequences."
+    },
+    {
+      "id": "OBS-PADE-S1-COMMON-WINDOW-AND-SINGLE-RETURN",
+      "basis": "pade",
+      "mechanism": "Force interval dispersion across multi-weight linear combinations on a common certified error window J_n(eta), solve two-denominator single-return relations 16^t - p = h q_n + k q_{n+1} (p in {3, 5}) with |h||e_n| + |k||e_{n+1}| -> 0 on tested simplified Hata (S1-D) Q(i) contour integrals, or exclude primitive restricted-digit C_256 carries in dyadic windows [T, 2T] (0 < kappa < 1, T >= 2^17) from prescribed odd divisors M | Q (M <= c_kappa T^(1-kappa)) alone.",
+      "killed_by": "[Target Counterexample / Gate 1-2 Barrier] Triangle inequality traps any two eta-certified approximants within 2*eta across a common shift window while avoiding Thue-Morse convergents achieve W_k = +-1, a_k = 0, and observed L_k / log_16(q_{k,odd}) > 1.95 on 4/256 cells (k = 75, 76); tested (S1-D) denominators satisfy 5 | gcd(q_n, q_{n+1}) for 2 <= n <= 23 (0/1480 solvable for p in {3, 5}) while (S1-D) unconditionally guarantees only 0 < sigma < sigma_star ~= 0.068047 (extra asymptotic odd-gcd gain delta_n open; finite sigma_n < 1/8 at n in {50, 64, 65}); and for 0 < kappa < 1, T >= 2^17, single-digit flips x_h = 1/17 + 225/256^h in C_256 give odd multiples Q = M * L_tilde in [T, 2T] (M <= c_kappa T^(1-kappa)) with coprime P achieving |Q W - 256^k P| < (18/17) Q < 2 Q at depth k = ceil((1 + kappa) log_256(Q)).",
+      "missing_invariant": "Sequence-specific reduced-denominator structure beyond prescribed odd divisors establishing both |e_n| << Q_n^(-sigma) (sigma > kappa) and primitive depth-k carry exclusion along the same Q_n -> infinity subsequence.",
+      "source": "docs/m4-non-bbp-candidate-bases.md#102-2-scout-20-gate-1--gate-2-s1-d-guaranteed-exponent-range-0--sigma--sigma_-controlled-2-adic-subsequence-finite-sigma_n--18-samples-and-dyadic-window-prescribed-divisor-gate-2-obstruction (Research Cycles 9-14)",
+      "reopening_trigger": "Construct an explicit higher-sigma period-integral family for pi/4 with sequence-specific cofactor control proving |e_n| << Q_n^(-sigma) and primitive carry exclusion on one shared Q_n -> infinity subsequence."
+    },
+    {
+      "id": "OBS-MAHLER-S3-TM-SUBSHIFT-AND-EXCESS-OFFSETS",
+      "basis": "mahler",
+      "mechanism": "Exclude critical or supercritical central-interval avoidance on pi via standalone or joint non-2-automaticity, non-2-Mahler membership, prefix-square stammering, mu(pi) < 7.10321, and either subshift desubstitution alignment S_k^min < 2^k or unbounded single-word excess sup_k (S_k^min - 2^k) = infinity.",
+      "killed_by": "[Target Counterexample] Both the minimal Thue-Morse subshift Omega_TM (S_k^min < 2^k, uniform mu(H(u)) <= 6 < 7.10321) and the run-bounded unbounded-excess family u_*(m) = prod_{k>=0} (mu^k(0))^(m_k) (m_0 = 1, m_2 = 3, m_i in {2, 3} for i >= 1, i != 2, sup_k (S_k^min - 2^k) = infinity, uniform mu(H(u_*(m))) <= 5 < 7.10321) contain 2^(aleph_0) non-2-automatic, non-2-Mahler transcendental critical avoiders.",
+      "missing_invariant": "A pi-specific recurrent-word complexity lower bound: either a single-length witness exists N >= 1, p_rec(N; pi) > 4 * 2^(ceil(log_2 N)) (< 8N, refuting actual critical avoidance) or the asymptotic divergence limsup_{N -> infinity} log p_rec(N; pi) / (log_2 N)^2 > log 3 (refuting the unrestricted 16-digit carry system).",
+      "source": "docs/m4-non-bbp-candidate-bases.md#72-gate-1-finite-prefix-verification-stammering--diophantine-screen-and-parking-decision (Research Cycles 11 & 14)",
+      "reopening_trigger": "Prove either exists N >= 1, p_rec(N; pi) > 4 * 2^(ceil(log_2 N)) against actual critical avoidance or limsup_{N -> infinity} log p_rec(N; pi) / (log_2 N)^2 > log 3 against the unrestricted 16-digit carry system."
+    },
+    {
+      "id": "OBS-BBP-C12-C13-Z13-STEERING-AND-UNBOUNDED-HAUSDORFF",
+      "basis": "bbp",
+      "mechanism": "Establish cofinal supercritical visitation criteria on mixed-prefix norms D_s = ratCircleNorm(17 S_s + M(s+1)) (two-parity D_s >= 15/256, or parity-free gap [15/256, 1/16] / upper wall D_s >= 271/4096) using odd polynomial denominators, finite-K monotonicity, exact non-3 prime-valuation agreement v_p(den)_M = v_p(den)_A on coefficients, prefixes, and 17 S_s + M(s+1) (p != 3, with liminf s^(-1) log den(17 S_s^(M_3) + M_3(s+1)) >= 2), or all-order Hausdorff complete monotonicity without a polynomial denominator bound, or clear diagonal [m-1/m] Pade denominators on A(n) at z = 1/16.",
+      "killed_by": "[Frame Countermodel / Scale Barrier] Smooth Z[1/3] perturbation M_3 matches M_3(0) = 47/15, finite-K monotonicity, odd polynomial denominators, and v_p(den) for all p != 3 while targeting an irrational critical avoider (locking D_s >= 15/256 to one parity and avoiding [15/256, 1/16] U [271/4096, 1/2]); shifted-Jacobi Rodrigues series M_CM likewise achieves all-order strict Hausdorff complete monotonicity, 15/(64 n^2) decay, odd denominators, and irrational critical-avoiding sum in the unrestricted (no polynomial denominator bound) regime; and diagonal [m-1/m] Pade errors H_m 16^m |Q_m(1/16) pi - R_m(1/16)| >= exp((6 - log 256 + o(1)) m) -> infinity.",
+      "missing_invariant": "Simultaneous exploitation of both all-order Hausdorff complete monotonicity and polynomially bounded denominators den(M(n)) <= C(n+1)^D (collapsing M(n) to U(n)/V(n) in Q(n) for n >= 1) at the archimedean phase level without z = 1/16 clearing blowup.",
+      "source": "docs/m4-non-bbp-candidate-bases.md#91-core-80-gate-0gate-1-all-order-hausdorff-denominator-degree-dichotomy-and-coordinate-i-linear-elimination-scale-barriers-at-z--1--16 (Research Cycles 12-13)",
+      "reopening_trigger": "Combine A(n) in Q(n) bounded-degree rigidity with a non-clearing multi-scale phase or recurrent-complexity functional."
+    },
+    {
+      "id": "OBS-BBP-C14-ANSATZ-FREE-HERMITE-PADE-INTERPOLATION",
+      "basis": "bbp",
+      "mechanism": "Assert a universal ansatz-free post-evaluation reduced-denominator divergence barrier |Q_red pi - P_red| -> infinity across all 8-channel Type I Hermite-Pade relations sum_{r=1}^8 Q_r(z) Phi_r(z) - R(z) = O(z^(9m-1)) on (16 - x^8)^(-1) at z = 1/16.",
+      "killed_by": "[Algebraic Counterexample] Period-preserving Cauchy interpolation P(x) = a E(x) + (1 - x^8/16) T(x) (E(x) = (1 - x^8/16)/(x^2 - 2x + 2), deg T <= 8m - 1) embeds every rational pair (a, b) in Q^2 into order-(9m - 1) 8-channel Type I relations with exact post-evaluation value L_P(1/16) = a*(pi/4) + b (so (a, b) = (q, -u) embeds any rational approximation u/q to pi/4 and recovers 4u/q for pi in reduced form).",
+      "missing_invariant": "Explicit restriction to a structured canonical Pade ansatz (such as 4-channel Type II Simultaneous Pade or 2-channel pure-pi (F_A, F_B)) paired with a mechanism overcoming its z = 1/16 denominator-clearing growth.",
+      "source": "docs/m4-non-bbp-candidate-bases.md#101-core-80-gate-0gate-2-8-channel-bbp-pure-pi-subspace-canonical-hermite-pade-finite-evaluations-vs-unrestricted-8-channel-interpolation-and-quasipolynomial-carry-complexity-bound (Research Cycle 14)",
+      "reopening_trigger": "Do not claim ansatz-free 8-channel Type I barriers; analyze specific restricted Pade subsystems or non-BBP contour integrals directly."
     }
   ]
 }

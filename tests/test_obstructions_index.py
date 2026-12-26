@@ -469,6 +469,94 @@ class ObstructionsIndexUnitTest(unittest.TestCase):
         finally:
             PI_BLIND_PROJECTIONS["OBS-ROOT-CANTOR-DIOPHANTINE"] = orig_proj
 
+    def test_m4_cycles_7_14_backfill_contracts_and_pi_blind_semantics(self) -> None:
+        payload = load_index(self.index_path)
+        by_id = {e["id"]: e for e in payload["entries"]}
+        c7_14_ids = (
+            "OBS-BBP-C7-DECIMATION-AND-GROWING-TWIST",
+            "OBS-BBP-C8-CROSS-ANCHOR-BLOCK-STEERING",
+            "OBS-PADE-S1-COMMON-WINDOW-AND-SINGLE-RETURN",
+            "OBS-MAHLER-S3-TM-SUBSHIFT-AND-EXCESS-OFFSETS",
+            "OBS-BBP-C12-C13-Z13-STEERING-AND-UNBOUNDED-HAUSDORFF",
+            "OBS-BBP-C14-ANSATZ-FREE-HERMITE-PADE-INTERPOLATION",
+        )
+        for cid in c7_14_ids:
+            self.assertIn(cid, by_id)
+
+        # D5: Two-order uniqueness stated as sufficiency (`when 2H < 5^(s-1)`), not universal necessity.
+        c7_miss = by_id["OBS-BBP-C7-DECIMATION-AND-GROWING-TWIST"]["missing_invariant"]
+        self.assertIn("when 2H < 5^(s-1)", c7_miss)
+        self.assertNotIn("only under 2H < 5^(s-1)", c7_miss)
+
+        # D1: Cross-anchor Outcome (c) retains both Pochhammer step agreement and cofinal step-0 agreement.
+        c8_kill = by_id["OBS-BBP-C8-CROSS-ANCHOR-BLOCK-STEERING"]["killed_by"]
+        self.assertIn("with 0 <= k < k_r Pochhammer step agreement", c8_kill)
+        self.assertIn("cofinal N >= 1 step-0 agreement", c8_kill)
+
+        # D7 & I2: Mixed-prefix denominator argument and exact supercritical visitation criteria in Cycle 12-13 entry.
+        c12_mech = by_id["OBS-BBP-C12-C13-Z13-STEERING-AND-UNBOUNDED-HAUSDORFF"]["mechanism"]
+        self.assertIn("den(17 S_s^(M_3) + M_3(s+1))", c12_mech)
+        self.assertIn("two-parity D_s >= 15/256", c12_mech)
+        self.assertIn("[15/256, 1/16]", c12_mech)
+        self.assertIn("271/4096", c12_mech)
+        self.assertNotIn("past tau_TM", c12_mech)
+
+        # I5: Interpolation normalization clarifies (a, b) = (q, -u) embeds u/q -> pi/4 and recovers 4u/q for pi.
+        c14_kill = by_id["OBS-BBP-C14-ANSATZ-FREE-HERMITE-PADE-INTERPOLATION"]["killed_by"]
+        self.assertIn("(a, b) = (q, -u)", c14_kill)
+        self.assertIn("recovers 4u/q for pi", c14_kill)
+
+        # D2, D4, D6, D8, I3: Pade Cycle 9-14 entry & blind projection preserve quantified domain, tested
+        # coprime multipliers p in {3, 5} with incompatible mod-5 residue, explicit carry depth k in both
+        # entries, finite-witness qualifiers, and guaranteed exponent direction.
+        pade_entry = by_id["OBS-PADE-S1-COMMON-WINDOW-AND-SINGLE-RETURN"]
+        pade_proj = PI_BLIND_PROJECTIONS["OBS-PADE-S1-COMMON-WINDOW-AND-SINGLE-RETURN"]
+        self.assertIn("0 < kappa < 1, T >= 2^17", pade_entry["mechanism"])
+        self.assertIn("0 < kappa < 1, T >= 2^17", pade_entry["killed_by"])
+        self.assertIn("k = ceil((1 + kappa) log_256(Q))", pade_entry["killed_by"])
+        self.assertIn("0 < kappa < 1, T >= 2^17", pade_proj["mechanism"])
+        self.assertIn("tested coprime multipliers p in {3, 5}", pade_proj["mechanism"])
+        self.assertIn("0 < kappa < 1, T >= 2^17", pade_proj["killed_by"])
+        self.assertIn("p != 1 mod 5 for the tested multipliers p in {3, 5}", pade_proj["killed_by"])
+        self.assertIn("k = ceil((1 + kappa) log_{b_0^2}(Q))", pade_proj["killed_by"])
+        self.assertIn("observed finite witnesses", pade_proj["killed_by"])
+        self.assertIn("guarantees the positive reduced exponent range 0 < sigma < sigma_star", pade_proj["killed_by"])
+        self.assertIn("delta_n open", pade_proj["killed_by"])
+        self.assertNotIn("limits the unconditional reduced exponent", pade_proj["killed_by"])
+        self.assertNotIn("for b >= 4", pade_proj["killed_by"])
+        self.assertNotIn("(p coprime to b_0)", pade_proj["mechanism"])
+
+        # D3, I1, Q3: Mahler Cycle 11 & 14 entry & blind projection distinguish single-length vs. asymptotic
+        # complexity witnesses, scope the blind projection to the tested fixed radix, and omit 7.11.
+        mahler_entry = by_id["OBS-MAHLER-S3-TM-SUBSHIFT-AND-EXCESS-OFFSETS"]
+        mahler_proj = PI_BLIND_PROJECTIONS["OBS-MAHLER-S3-TM-SUBSHIFT-AND-EXCESS-OFFSETS"]
+        for rec in (mahler_entry, mahler_proj):
+            self.assertIn("exists N >= 1", rec["missing_invariant"])
+            self.assertIn("4 * 2^(ceil(log_2 N))", rec["missing_invariant"])
+            self.assertIn("limsup_{N -> infinity}", rec["missing_invariant"])
+        self.assertIn("tested fixed power-of-two radix b_0", mahler_proj["mechanism"])
+        self.assertNotIn("k >= 2", mahler_proj["mechanism"])
+        self.assertNotIn("7.11", " ".join(mahler_proj.values()))
+
+        # Q3 & I4: Both non-BBP compact modes render the exact expected 12 non-BBP entry IDs in 37 < 40 lines with zero truncation.
+        expected_non_bbp_ids = [e["id"] for e in payload["entries"] if e["basis"] != "bbp"]
+        self.assertEqual(len(expected_non_bbp_ids), 12)
+        for flag_args in (["--exclude-basis", "bbp"], ["--pi-blind"]):
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = query_main(["--root", str(self.repo_root), *flag_args])
+            self.assertEqual(rc, 0)
+            rendered = buf.getvalue().strip("\n")
+            lines = rendered.splitlines()
+            self.assertEqual(len(lines), 37)
+            self.assertNotIn("more matched entries omitted", rendered)
+            rendered_ids = [
+                ln.split("]", 1)[0][len("- [") :]
+                for ln in lines
+                if ln.startswith("- [")
+            ]
+            self.assertEqual(rendered_ids, expected_non_bbp_ids)
+
 
 if __name__ == "__main__":
     unittest.main()
