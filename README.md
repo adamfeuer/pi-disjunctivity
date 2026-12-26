@@ -36,10 +36,10 @@ Cycles 1–9 + Wave-3 structural obstruction map, see the
 Smooth BBP Normality and the Structural Obstruction Map for Bailey–Crandall
 Rational Orbits: A Lean 4 Formalization and Rigidity Analysis*.
 
-Across **63 Lean 4 + Mathlib (`v4.37.0-rc1`) modules under `PiDisjunctivity/`
-(39,249 LOC)** wired (62 directly plus `Stoneham/PlateauHelpers.lean`
+Across **64 Lean 4 + Mathlib (`v4.37.0-rc1`) modules under `PiDisjunctivity/`
+(42,612 LOC)** wired (63 directly plus `Stoneham/PlateauHelpers.lean`
 transitively) by [PiDisjunctivity.lean](PiDisjunctivity.lean), verified
-with **zero `sorry`**, **zero custom axioms**, and **395 guarded `#print axioms`
+with **zero `sorry`**, **zero custom axioms**, and **413 guarded `#print axioms`
 checks** in [Test.lean](Test.lean) (the authoritative executable inventory, all
 strictly within `[propext, Classical.choice, Quot.sound]`), the repository
 establishes four complementary bodies of work:
@@ -93,7 +93,7 @@ establishes four complementary bodies of work:
      `¬ IsNormalInBase 16 dipole17BBPConst` for a positive irrational BBP
      constant with zero `WeylDifferencing` modules in its transitive project
      closure.
-3. **Active M4 reductions, accelerated $5$-adic shadows, exceptional-direction lifts & two-order height rigidity (2026-12-25 unified process Cycles 1–7 completed & independently reviewed, Cycle 8 queued — 6 modules in `PiDisjunctivity/BBP/`, 9,211 LOC):**
+3. **Active M4 reductions, accelerated $5$-adic shadows, exceptional-direction lifts, two-order height rigidity & cross-anchor block-steering obstruction (2026-12-25 / 2026-12-26 unified process Cycles 1–8 completed & independently reviewed; Cycle 9 Strategy Review & Basis-Point Audit queued — 7 modules in `PiDisjunctivity/BBP/`, 12,574 LOC):**
    - **Permitted dyadic shifts & multi-shift non-collapse ([DyadicComparison.lean](PiDisjunctivity/BBP/DyadicComparison.lean), [MultiShiftNonCollapse.lean](PiDisjunctivity/BBP/MultiShiftNonCollapse.lean)):**
      Proves `↔` equivalence with `V` on sparse `2^s + J_s` windows and for
      every finite integer weight vector $u : \operatorname{Fin} d \to \mathbb{Z}$
@@ -103,7 +103,7 @@ establishes four complementary bodies of work:
      models outside $(1/18, 17/18)$: $S_{n+1}^{(4C)} - S_n^{(4C)}$ ($u = (-1, 1)$,
      $M_u = 15$, $n \ge 1$) for $4C(n)$ and $S_{n+3}^{(F)} - S_n^{(F)}$
      ($u = (-1, 0, 0, 1)$, $M_u = 4095$, $n \ge 15$) for $F(n)$.
-   - **Accelerated $5$-adic shadows, collision-to-`V` bridge, uniform $O_I(1)$ exceptional-direction lifts & two-order height rigidity ([AcceleratedFiveAdicShadow.lean](PiDisjunctivity/BBP/AcceleratedFiveAdicShadow.lean), [CollisionVisitationBridge.lean](PiDisjunctivity/BBP/CollisionVisitationBridge.lean), [ExceptionalDirectionLift.lean](PiDisjunctivity/BBP/ExceptionalDirectionLift.lean), [TwoOrderHeightRigidity.lean](PiDisjunctivity/BBP/TwoOrderHeightRigidity.lean)):**
+   - **Accelerated $5$-adic shadows, collision-to-`V` bridge, uniform $O_I(1)$ exceptional-direction lifts, two-order height rigidity & cross-anchor block-steering obstruction ([AcceleratedFiveAdicShadow.lean](PiDisjunctivity/BBP/AcceleratedFiveAdicShadow.lean), [CollisionVisitationBridge.lean](PiDisjunctivity/BBP/CollisionVisitationBridge.lean), [ExceptionalDirectionLift.lean](PiDisjunctivity/BBP/ExceptionalDirectionLift.lean), [TwoOrderHeightRigidity.lean](PiDisjunctivity/BBP/TwoOrderHeightRigidity.lean), [CrossAnchorObstruction.lean](PiDisjunctivity/BBP/CrossAnchorObstruction.lean)):**
      Formalizes Borel–Laplace integral shadows $R_{N,k}$ with Euler-cover-free
      denominator factorization $Q_{N_r,k} = \operatorname{den}(R_{N_r,k}) = 5^{2r+k} D_{N_r,k}$
      ($\gcd(D_{N_r,k}, 10) = 1$) and $< 1/5^k$ complete-period discrepancy at
@@ -118,7 +118,7 @@ establishes four complementary bodies of work:
      compatible $5$-adic primary direction tower `bbpPrimaryDir`
      ($a_{r+1} \equiv a_r \pmod{5^{2r}}$), reducing `V` to cofinal
      non-membership of $a_r$ in the exceptional list of the complementary
-     residual $Y_r = R_{N_r, k_r} - a_r / 5^{2r}$; and Cycle 7's two-kernel
+     residual $Y_r = R_{N_r, k_r} - a_r / 5^{2r}$; Cycle 7's two-kernel
      $(A, 4C)$ integral split plus actual-BBP inherited and complementary
      $5^{2s}$-decimation finite-cutoff upper bounds (closing and suspending the
      5-model logarithmic valuation-matrix pilot), window-accurate two-order
@@ -129,10 +129,21 @@ establishes four complementary bodies of work:
      under $2 H < 5^{s - 1}$, and the all-order $\bmod\,5^{2r+1}$
      normalized-measurement growing-height twist obstruction
      $4C + 3^{-4 \cdot 5^{2r-1}}(A - 4C)$
-     ([m4-two-order-height-rigidity.md](docs/m4-two-order-height-rigidity.md),
-     with Cycle 8 queued next on initial-prefix pinning + cross-anchor shift
-     coupling beyond `I1`/`I5` ahead of Cycle 9's Strategy Review
-     and prioritized non-BBP candidate bases `(S1)`–`(S3)` in
+     ([m4-two-order-height-rigidity.md](docs/m4-two-order-height-rigidity.md));
+     and Cycle 8's Pascal shift/order tautology, $1\mathrm{D}$ homogeneous
+     kernel reconstruction + fixed-degree $\mathbb{Q}(m)$ step-$0$ uniqueness,
+     PNT-free partial-fraction block modulus bound $B_L > \max(145, 8 L) \cdot 16^L$
+     ($L \ge 15$), and single-series global multi-anchor block-steering
+     obstruction `globalCrossAnchorCoeff` / `globalCrossAnchorReal` refuting the
+     coherent single-series relaxation ($S'_0 = 47/15$, $S'_{n+1} = 16 S'_n + M(n + 1)$,
+     $X_0 = S'_{N_r}$, matching $0 \le k < N_r - 2 L_r$ Pochhammer steps,
+     all-order $\bmod\,5^{2r+1}$ measurement-difference congruences,
+     `bbpPrimaryDir r`, and $D' \mid 3^k U_{N_r}$ while avoiding $(1/16, 15/16)$
+     across $0 \le i < L_r$ at every $r \ge 2$;
+     [m4-cross-anchor-obstruction.md](docs/m4-cross-anchor-obstruction.md);
+     suspending Priority 3
+     ahead of Cycle 9's Strategy Review, Basis-Point Audit, and prioritized
+     non-BBP candidate bases `(S1)`–`(S3)` in
      [m4-non-bbp-candidate-bases.md](docs/m4-non-bbp-candidate-bases.md)).
 4. **Pre-compiled avoiding countermodels & rigidity-collapse formalizations (7 modules, 7,805 LOC):**
    - **Hausdorff moment rigidity (`PiDisjunctivity/Moments/`, 2 modules, 928 LOC):**
@@ -260,10 +271,14 @@ wrapper module has been written yet; see the
     $S_{n+3}^{(F)} - S_n^{(F)}$ on $(1/18, 17/18)$),
     [ExceptionalDirectionLift.lean](PiDisjunctivity/BBP/ExceptionalDirectionLift.lean)
     (uniform $O_I(1)$ exceptional-direction bounds & compatible $5$-adic lifts),
-    and [TwoOrderHeightRigidity.lean](PiDisjunctivity/BBP/TwoOrderHeightRigidity.lean)
+    [TwoOrderHeightRigidity.lean](PiDisjunctivity/BBP/TwoOrderHeightRigidity.lean)
     (two-order $5$-adic conditional bounded-height rigidity under $2 H < 5^{s-1}$
     vs. all-order $\bmod\,5^{2r+1}$ normalized-measurement growing-height twist
-    collapse).
+    collapse), and
+    [CrossAnchorObstruction.lean](PiDisjunctivity/BBP/CrossAnchorObstruction.lean)
+    (shift/order tautology, $1\mathrm{D}$ homogeneous kernel reconstruction, and
+    single-series global multi-anchor block-steering $(1/16, 15/16)$ window
+    collapse, pending Cycle 8 independent changed-file review).
 
 Use the [proof plan](docs/proof-plan.md) for the mathematical roadmap and exact
 milestone contracts, the [blueprint](docs/proof-blueprint.md) for declarations
@@ -277,8 +292,9 @@ provides [independent research support](docs/meta-proof-plan.md#cross-model-coll
 A fresh Astra reviewer handles independent review before acceptance.
 See [the Carbon entry point](GEMINI.md). Saving the prompt starts no research.
 The [M4 handoff](docs/m4-handoff.md) records the Plain-English Frame Card, the
-active 2026-12-25 unified-process Cycles 1–7 status, and earlier Cycles 1–9 /
-Wave-2–4 formalizations. B3 is accepted; universal visitation remains open.
+active 2026-12-25 / 2026-12-26 unified-process Cycles 1–8 status (Cycles 1–7
+accepted, Cycle 8 pending independent changed-file review), and earlier Cycles
+1–9 / Wave-2–4 formalizations. B3 is accepted; universal visitation remains open.
 The [tooling handoff](docs/b2-improvements-handoff.md) retains its tool limits.
 Read [AGENTS.md](AGENTS.md), the [operating summary](docs/meta-proof-plan.md#operating-summary)
 and the [workflow](docs/proof-workflow.md). The meta-plan explains

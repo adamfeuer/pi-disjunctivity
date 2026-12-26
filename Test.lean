@@ -6291,3 +6291,406 @@ info: 'PiDisjunctivity.nullBBPAccelShadowRat_step_zero_neg' depends on axioms:
 #print axioms PiDisjunctivity.nullBBPAccelShadowRat_step_zero_neg
 
 end TwoOrderHeightRigidityAudit
+
+
+namespace CrossAnchorObstructionAudit
+open PiDisjunctivity
+
+-- Definitional transparency (`@[expose]`) checks for all 14 public definitions.
+example (n : ℕ) : seqPrefixFromCoeff bbpCoeffRat n = bbpPartialSumRat n := rfl
+example (N k : ℕ) : seqAccelShadowRat bbpPartialSumRat N k = bbpAccelShadowRat N k := rfl
+example : stripFiveAux 2 25 = 1 := rfl
+example : stripFiveNat 45 = 9 := rfl
+example : bbpCommonPrimeToFiveLcm 0 = 3 := rfl
+example : bbpBlockFiveFiveLcm 0 = 1 := rfl
+example (r : ℕ) : seqCutoffPrefixRat bbpCoeffRat r = bbpCutoffPrefixRat r := rfl
+example (r : ℕ) : seqPrimaryDir bbpCoeffRat r = bbpPrimaryDir r := rfl
+example (d : ℕ → ℕ) : prefixLcm d 0 = d 0 := rfl
+example (d a : ℕ → ℕ) (z : ℤ) : solvePrefixLcm d a 0 z 1 = 0 := rfl
+example (M : ℕ → ℚ) : blockStepPerturb 2 M 0 = 0 := rfl
+example (m : ℕ) : stagePerturb 0 m = 0 := rfl
+example : globalCrossAnchorCoeff 0 = bbpCoeffRat 0 + stagePerturb 0 0 := rfl
+example : globalCrossAnchorReal = ∑' m : ℕ, (globalCrossAnchorCoeff m : ℝ) / (16 : ℝ) ^ m := rfl
+
+-- Full `@` signature checks for all 18 public theorems.
+example : ∀ (M : ℕ → ℚ) (n : ℕ),
+    seqPrefixFromCoeff M (n + 1) = 16 * seqPrefixFromCoeff M n + M (n + 1) :=
+  @seqPrefixFromCoeff_succ
+
+example : ∀ (S : ℕ → ℚ) (N k : ℕ),
+    seqAccelShadowRat S (N + 1) k - 16 * seqAccelShadowRat S N k =
+      15 * (seqAccelShadowRat S (N + 1) (k + 1) - seqAccelShadowRat S (N + 1) k) :=
+  @seqAccelShadowRat_succ_sub_sixteen_mul
+
+example : ∀ (M : ℕ → ℚ) (N : ℕ), 1 ≤ N →
+    seqAccelShadowRat (seqPrefixFromCoeff M) N 1 -
+      seqAccelShadowRat (seqPrefixFromCoeff M) N 0 = M N / 15 :=
+  @seqAccelShadowRat_step_zero_eq
+
+example : ∀ (S₁ S₂ : ℕ → ℚ) (N : ℕ),
+    (∀ k < N,
+      seqAccelShadowRat S₁ N (k + 1) - seqAccelShadowRat S₁ N k =
+        seqAccelShadowRat S₂ N (k + 1) - seqAccelShadowRat S₂ N k) ↔
+    ∀ n ≤ N, S₁ n - S₂ n = (16 : ℚ) ^ n * (S₁ 0 - S₂ 0) :=
+  @seqAccelShadowRat_steps_eq_iff_hom_shift
+
+example : ∀ (S : ℕ → ℚ) (N : ℕ),
+    S 0 = bbpPartialSumRat 0 →
+    (∀ k < N,
+      seqAccelShadowRat S N (k + 1) - seqAccelShadowRat S N k =
+        bbpAccelShadowRat N (k + 1) - bbpAccelShadowRat N k) →
+    ∀ n ≤ N, S n = bbpPartialSumRat n :=
+  @seqPrefix_eq_bbp_of_all_steps_and_init
+
+example : ∀ (P Q : Polynomial ℚ),
+    (∀ m : ℕ, Q.eval (m : ℚ) ≠ 0) →
+    (∀ N₀ : ℕ, ∃ N ≥ N₀, 1 ≤ N ∧
+      seqAccelShadowRat (seqPrefixFromCoeff (fun m => P.eval (m : ℚ) / Q.eval (m : ℚ))) N 1 -
+        seqAccelShadowRat (seqPrefixFromCoeff (fun m => P.eval (m : ℚ) / Q.eval (m : ℚ))) N 0 =
+      bbpAccelShadowRat N 1 - bbpAccelShadowRat N 0) →
+    ∀ m : ℕ, P.eval (m : ℚ) / Q.eval (m : ℚ) = bbpCoeffRat m :=
+  @ratFunc_eq_bbpCoeffRat_of_cofinal_step_zero
+
+example : ∀ (N k : ℕ), k ≤ N →
+    stripFiveNat (bbpAccelShadowRat N k).den ∣ 3 ^ k * bbpCommonPrimeToFiveLcm N :=
+  @bbpAccelShadowRat_oddCofactor_dvd_commonLcm
+
+example : ∀ (L N : ℕ), 2 * L ≤ N →
+    bbpBlockFiveFiveLcm L ∣ bbpCommonPrimeToFiveLcm N :=
+  @bbpBlockFiveFiveLcm_dvd_commonLcm
+
+example : ∀ (L : ℕ), 16 ^ L < 2 * bbpBlockFiveFiveLcm L :=
+  @sixteen_pow_lt_two_mul_bbpBlockFiveFiveLcm
+
+example : ∀ (L : ℕ), 15 ≤ L →
+    145 * 16 ^ L < bbpBlockFiveFiveLcm L ∧ 8 * L * 16 ^ L < bbpBlockFiveFiveLcm L :=
+  @bbpBlockFiveFiveLcm_gt_window_scale
+
+example :
+    globalCrossAnchorCoeff 0 = bbpCoeffRat 0 ∧
+      (∀ m : ℕ, 0 < globalCrossAnchorCoeff m ∧ globalCrossAnchorCoeff m < 14) ∧
+      (∀ N ≥ 1,
+        0 < seqAccelShadowRat (seqPrefixFromCoeff globalCrossAnchorCoeff) N 1 -
+          seqAccelShadowRat (seqPrefixFromCoeff globalCrossAnchorCoeff) N 0) ∧
+      (∀ r ≥ 2,
+        let L := ((5 ^ (2 * r) - 1) / 8) / 5
+        bbpCoeffRat L + 5 ≤ globalCrossAnchorCoeff L) :=
+  @globalCrossAnchorCoeff_bounds_and_ne_bbp
+
+example : ∀ (r : ℕ), 2 ≤ r →
+    let N := (5 ^ (2 * r) - 1) / 8
+    let L := N / 5
+    let S' := seqPrefixFromCoeff globalCrossAnchorCoeff
+    ∀ k < N - 2 * L,
+      seqAccelShadowRat S' N (k + 1) - seqAccelShadowRat S' N k =
+        bbpAccelShadowRat N (k + 1) - bbpAccelShadowRat N k :=
+  @globalCrossAnchor_pochhammer_steps_eq
+
+example : ∀ (r k : ℕ),
+    (let diff :=
+        fiveAdicShadowMeas (seqPrefixFromCoeff globalCrossAnchorCoeff) r k -
+          fiveAdicShadowMeas bbpPartialSumRat r k;
+      ¬ 5 ∣ diff.den ∧ ((5 : ℤ) ^ (2 * r + 1)) ∣ diff.num) ∧
+      seqPrimaryDir globalCrossAnchorCoeff r = bbpPrimaryDir r :=
+  @globalCrossAnchor_shadowMeas_congruence_and_primaryDir
+
+example : ∀ (r k : ℕ), 1 ≤ r → k ≤ (5 ^ (2 * r) - 1) / 8 →
+    let N := (5 ^ (2 * r) - 1) / 8
+    let R' := seqAccelShadowRat (seqPrefixFromCoeff globalCrossAnchorCoeff) N k
+    ∃ D' : ℕ,
+      R'.den = 5 ^ (2 * r + k) * D' ∧
+        D'.Coprime 10 ∧
+        D' ∣ 3 ^ k * bbpCommonPrimeToFiveLcm N :=
+  @globalCrossAnchor_den_decomposition5
+
+example : ∀ (r : ℕ), 2 ≤ r →
+    let N := (5 ^ (2 * r) - 1) / 8
+    let k := N / 2
+    let L := N / 5
+    let H := 16 ^ Nat.log 16 L
+    let R' := seqAccelShadowRat (seqPrefixFromCoeff globalCrossAnchorCoeff) N k
+    let Y' : ℝ := (R' : ℝ) - (bbpPrimaryDir r : ℝ) / (5 : ℝ) ^ (2 * r)
+    (∀ i < L, Int.fract ((16 : ℝ) ^ i * (R' : ℝ)) ∉ Set.Ioo (1 / 16 : ℝ) (15 / 16)) ∧
+      ratHexNearCollisionCount R' L H = L * (L - 1) / 2 ∧
+      bbpPrimaryDir r ∈
+        (Finset.range (5 ^ (2 * r))).filter
+          (fun c : ℕ => ∀ i < L,
+            Int.fract ((16 : ℝ) ^ i * (Y' + (c : ℝ) / (5 : ℝ) ^ (2 * r))) ∉
+              Set.Ioo (1 / 4 : ℝ) (3 / 4)) :=
+  @globalCrossAnchor_shadow_window_avoidance_and_collisions
+
+example : ∀ (r : ℕ), 2 ≤ r → ∀ (h : ℤ),
+    let N := (5 ^ (2 * r) - 1) / 8
+    let k := N / 2
+    let L := N / 5
+    let R' := seqAccelShadowRat (seqPrefixFromCoeff globalCrossAnchorCoeff) N k
+    let Y' : ℝ := (R' : ℝ) - (bbpPrimaryDir r : ℝ) / (5 : ℝ) ^ (2 * r)
+    ‖fiveAdicWindowExpSum r L h Y' (bbpPrimaryDir r) - 1‖ ≤
+      7 * |(h : ℝ)| / (4350 * (L : ℝ)) :=
+  @globalCrossAnchor_windowExpSum_sub_one_le
+
+example :
+    HasSum (fun m : ℕ => (globalCrossAnchorCoeff m : ℝ) / (16 : ℝ) ^ m) globalCrossAnchorReal :=
+  @hasSum_globalCrossAnchorCoeff
+
+example : ∀ (r : ℕ), 2 ≤ r →
+    let N := (5 ^ (2 * r) - 1) / 8
+    let L := N / 5
+    ∀ i < L,
+      Int.fract ((16 : ℝ) ^ (N + i) * globalCrossAnchorReal) ∉ Set.Ioo (1 / 16 : ℝ) (15 / 16) :=
+  @globalCrossAnchorReal_window_not_mem_Ioo
+
+-- Concrete theorem-instantiating boundary checks.
+-- 1. Nat.sub saturation boundary N = 0, k = 1 on shift/order tautology.
+example (S : ℕ → ℚ) :
+    seqAccelShadowRat S 1 1 - 16 * seqAccelShadowRat S 0 1 =
+      15 * (seqAccelShadowRat S 1 2 - seqAccelShadowRat S 1 1) :=
+  seqAccelShadowRat_succ_sub_sixteen_mul S 0 1
+
+-- 2. Minimal N = 1 step-0 boundary and N = 2 homogeneous shift reconstruction.
+example :
+    seqAccelShadowRat bbpPartialSumRat 1 1 - seqAccelShadowRat bbpPartialSumRat 1 0 =
+      bbpCoeffRat 1 / 15 :=
+  seqAccelShadowRat_step_zero_eq bbpCoeffRat 1 le_rfl
+
+example (c₀ : ℚ) :
+    ∀ k < 2,
+      seqAccelShadowRat (fun n => bbpPartialSumRat n + (16 : ℚ) ^ n * c₀) 2 (k + 1) -
+          seqAccelShadowRat (fun n => bbpPartialSumRat n + (16 : ℚ) ^ n * c₀) 2 k =
+        bbpAccelShadowRat 2 (k + 1) - bbpAccelShadowRat 2 k := by
+  exact (seqAccelShadowRat_steps_eq_iff_hom_shift
+    (fun n => bbpPartialSumRat n + (16 : ℚ) ^ n * c₀) bbpPartialSumRat 2).mpr
+    (fun n _ => by ring)
+
+-- 3. Exact equality thresholds L = 0, L = 15, 2 * L = N, and k = N.
+example : 1 < 2 * bbpBlockFiveFiveLcm 0 ∧
+    145 * 16 ^ 15 < bbpBlockFiveFiveLcm 15 ∧
+    120 * 16 ^ 15 < bbpBlockFiveFiveLcm 15 ∧
+    bbpBlockFiveFiveLcm 15 ∣ bbpCommonPrimeToFiveLcm 30 ∧
+    stripFiveNat (bbpAccelShadowRat 3 3).den ∣ 27 * bbpCommonPrimeToFiveLcm 3 :=
+  ⟨sixteen_pow_lt_two_mul_bbpBlockFiveFiveLcm 0,
+    (bbpBlockFiveFiveLcm_gt_window_scale 15 le_rfl).1,
+    by simpa using (bbpBlockFiveFiveLcm_gt_window_scale 15 le_rfl).2,
+    bbpBlockFiveFiveLcm_dvd_commonLcm 15 30 (by decide),
+    by simpa using bbpAccelShadowRat_oddCofactor_dvd_commonLcm 3 3 le_rfl⟩
+
+-- 4. Anchor r = 2 (N_2 = 78, L_2 = 15, k_2 = 39) concrete multi-anchor obstruction instantiation.
+example :
+    let S' := seqPrefixFromCoeff globalCrossAnchorCoeff
+    let R' := seqAccelShadowRat S' 78 39
+    bbpCoeffRat 15 + 5 ≤ globalCrossAnchorCoeff 15 ∧
+      (∀ k < 48,
+        seqAccelShadowRat S' 78 (k + 1) - seqAccelShadowRat S' 78 k =
+          bbpAccelShadowRat 78 (k + 1) - bbpAccelShadowRat 78 k) ∧
+      seqPrimaryDir globalCrossAnchorCoeff 2 = bbpPrimaryDir 2 ∧
+      (∃ D' : ℕ, R'.den = 5 ^ 43 * D' ∧ D'.Coprime 10 ∧ D' ∣ 3 ^ 39 * bbpCommonPrimeToFiveLcm 78) ∧
+      ratHexNearCollisionCount R' 15 1 = 105 ∧
+      (∀ i < 15,
+        Int.fract ((16 : ℝ) ^ (78 + i) * globalCrossAnchorReal) ∉
+          Set.Ioo (1 / 16 : ℝ) (15 / 16)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa using globalCrossAnchorCoeff_bounds_and_ne_bbp.2.2.2 2 le_rfl
+  · intro k hk
+    simpa using globalCrossAnchor_pochhammer_steps_eq 2 le_rfl k (by simpa using hk)
+  · exact (globalCrossAnchor_shadowMeas_congruence_and_primaryDir 2 39).2
+  · simpa using globalCrossAnchor_den_decomposition5 2 39 (by decide) (by decide)
+  · have hcoll := (globalCrossAnchor_shadow_window_avoidance_and_collisions 2 le_rfl).2.1
+    have hlog : Nat.log 16 15 = 0 := by decide
+    simpa [hlog] using hcoll
+  · intro i hi
+    simpa using globalCrossAnchorReal_window_not_mem_Ioo 2 le_rfl i (by simpa using hi)
+
+-- 5. Discriminating r = 3 (N_3 = 1953, L_3 = 390, H_3 = 256, 75855 collisions) instantiation (I2),
+-- equality-threshold ratHexNearCollisionCount check (D8), and non-coprime-moduli solvePrefixLcm
+-- correspondence check against checker_v2.py (Q1).
+example :
+    let R₃ := seqAccelShadowRat (seqPrefixFromCoeff globalCrossAnchorCoeff) 1953 976
+    let d_nc : ℕ → ℕ := fun i => if i = 0 then 6 else if i = 1 then 9 else 15
+    let a_nc : ℕ → ℕ := fun i => if i = 0 then 5 else if i = 1 then 2 else 7
+    ratHexNearCollisionCount R₃ 390 256 = 75855 ∧
+      ratHexNearCollisionCount (1 / 240 : ℚ) 2 16 = 1 ∧
+      (solvePrefixLcm d_nc a_nc 2 (-17) 0 = 7 ∧
+        solvePrefixLcm d_nc a_nc 2 (-17) 1 = 5 ∧
+        solvePrefixLcm d_nc a_nc 2 (-17) 2 = 4) := by
+  refine ⟨?_, ?_, ?_⟩
+  · have hcoll := (globalCrossAnchor_shadow_window_avoidance_and_collisions 3 (by decide)).2.1
+    have hlog : Nat.log 16 390 = 2 := by decide
+    simpa [hlog] using hcoll
+  · have hfr : Int.fract ((16 : ℚ) ^ (1 : ℕ) * (1 / 240 : ℚ) -
+        (16 : ℚ) ^ (0 : ℕ) * (1 / 240 : ℚ)) = 1 / 16 := by
+      have heq : (16 : ℚ) ^ (1 : ℕ) * (1 / 240 : ℚ) - (16 : ℚ) ^ (0 : ℕ) * (1 / 240 : ℚ) =
+          1 / 16 := by norm_num
+      rw [heq]
+      exact Int.fract_eq_self.mpr ⟨by norm_num, by norm_num⟩
+    unfold ratHexNearCollisionCount
+    push_cast
+    have hfilt :
+        Finset.univ.filter (fun p : Fin 2 × Fin 2 =>
+          p.1 < p.2 ∧ ratCircleNorm ((16 : ℚ) ^ (p.2 : ℕ) * (1 / 240 : ℚ) -
+            (16 : ℚ) ^ (p.1 : ℕ) * (1 / 240 : ℚ)) ≤ 1 / (16 : ℚ)) = {(0, 1)} := by
+      ext ⟨i, j⟩
+      fin_cases i <;> fin_cases j
+      · simp
+      · simp [ratCircleNorm] at hfr ⊢
+        rw [hfr]
+        norm_num
+      · simp
+      · simp
+    rw [hfilt]
+    rfl
+  · have ha56 : Nat.gcdA 5 6 = -1 := by
+      unfold Nat.gcdA Nat.xgcd
+      rw [Nat.xgcdAux_rec (by norm_num), Nat.xgcdAux_rec (by norm_num), Nat.xgcd_zero_left]
+      norm_num
+    have ha29 : Nat.gcdA 2 9 = -4 := by
+      unfold Nat.gcdA Nat.xgcd
+      rw [Nat.xgcdAux_rec (by norm_num), Nat.xgcdAux_rec (by norm_num), Nat.xgcd_zero_left]
+      norm_num
+    have ha715 : Nat.gcdA 7 15 = -2 := by
+      unfold Nat.gcdA Nat.xgcd
+      rw [Nat.xgcdAux_rec (by norm_num), Nat.xgcdAux_rec (by norm_num), Nat.xgcd_zero_left]
+      norm_num
+    have ha69 : Nat.gcdA 6 9 = -1 ∧ Nat.gcdB 6 9 = 1 := by
+      unfold Nat.gcdA Nat.gcdB Nat.xgcd
+      rw [Nat.xgcdAux_rec (by norm_num), Nat.xgcdAux_rec (by norm_num), Nat.xgcd_zero_left]
+      norm_num
+    have ha1815 : Nat.gcdA 18 15 = 1 ∧ Nat.gcdB 18 15 = -1 := by
+      unfold Nat.gcdA Nat.gcdB Nat.xgcd
+      rw [Nat.xgcdAux_rec (by norm_num), Nat.xgcdAux_rec (by norm_num),
+        Nat.xgcdAux_rec (by norm_num), Nat.xgcd_zero_left]
+      norm_num
+    have hlcm1 : prefixLcm (fun i => if i = 0 then 6 else if i = 1 then 9 else 15) 1 = 18 := by
+      decide
+    have hlcm0 : prefixLcm (fun i => if i = 0 then 6 else if i = 1 then 9 else 15) 0 = 6 := rfl
+    dsimp only [solvePrefixLcm]
+    norm_num [hlcm1, hlcm0, ha1815.1, ha1815.2, ha69.1, ha69.2, ha56, ha29, ha715]
+
+-- Guarded axiom audits for CrossAnchorObstruction (18 declarations).
+
+/--
+info: 'PiDisjunctivity.seqPrefixFromCoeff_succ' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.seqPrefixFromCoeff_succ
+
+/--
+info: 'PiDisjunctivity.seqAccelShadowRat_succ_sub_sixteen_mul' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.seqAccelShadowRat_succ_sub_sixteen_mul
+
+/--
+info: 'PiDisjunctivity.seqAccelShadowRat_step_zero_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.seqAccelShadowRat_step_zero_eq
+
+/--
+info: 'PiDisjunctivity.seqAccelShadowRat_steps_eq_iff_hom_shift' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.seqAccelShadowRat_steps_eq_iff_hom_shift
+
+/--
+info: 'PiDisjunctivity.seqPrefix_eq_bbp_of_all_steps_and_init' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.seqPrefix_eq_bbp_of_all_steps_and_init
+
+/--
+info: 'PiDisjunctivity.ratFunc_eq_bbpCoeffRat_of_cofinal_step_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ratFunc_eq_bbpCoeffRat_of_cofinal_step_zero
+
+/--
+info: 'PiDisjunctivity.bbpAccelShadowRat_oddCofactor_dvd_commonLcm' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAccelShadowRat_oddCofactor_dvd_commonLcm
+
+/--
+info: 'PiDisjunctivity.bbpBlockFiveFiveLcm_dvd_commonLcm' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpBlockFiveFiveLcm_dvd_commonLcm
+
+/--
+info: 'PiDisjunctivity.sixteen_pow_lt_two_mul_bbpBlockFiveFiveLcm' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.sixteen_pow_lt_two_mul_bbpBlockFiveFiveLcm
+
+/--
+info: 'PiDisjunctivity.bbpBlockFiveFiveLcm_gt_window_scale' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpBlockFiveFiveLcm_gt_window_scale
+
+/--
+info: 'PiDisjunctivity.globalCrossAnchorCoeff_bounds_and_ne_bbp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.globalCrossAnchorCoeff_bounds_and_ne_bbp
+
+/--
+info: 'PiDisjunctivity.globalCrossAnchor_pochhammer_steps_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.globalCrossAnchor_pochhammer_steps_eq
+
+/--
+info: 'PiDisjunctivity.globalCrossAnchor_shadowMeas_congruence_and_primaryDir' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.globalCrossAnchor_shadowMeas_congruence_and_primaryDir
+
+/--
+info: 'PiDisjunctivity.globalCrossAnchor_den_decomposition5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.globalCrossAnchor_den_decomposition5
+
+/--
+info: 'PiDisjunctivity.globalCrossAnchor_shadow_window_avoidance_and_collisions' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.globalCrossAnchor_shadow_window_avoidance_and_collisions
+
+/--
+info: 'PiDisjunctivity.globalCrossAnchor_windowExpSum_sub_one_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.globalCrossAnchor_windowExpSum_sub_one_le
+
+/--
+info: 'PiDisjunctivity.hasSum_globalCrossAnchorCoeff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.hasSum_globalCrossAnchorCoeff
+
+/--
+info: 'PiDisjunctivity.globalCrossAnchorReal_window_not_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.globalCrossAnchorReal_window_not_mem_Ioo
+
+end CrossAnchorObstructionAudit

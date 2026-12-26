@@ -17944,3 +17944,704 @@ The 4-path scope (3 initial paths plus this review record) is:
 - **D1–D14, I1–I10, & Q1–Q2:** All `14` documentation/checker defects (`D1–D14`), `10` earlier improvements (`I1–I10`), and `2` evidence questions (`Q1–Q2`) confirmed resolved/implemented (`0` remaining defects, `0` remaining questions).
 - **I11 (Nonblocking — Preserve the explicit quantified near-linear collision exponent `∀ ε > 0, E_r ≤ L_r^(1 + ε)` in `docs/proof-plan.md:606` alongside `bbpRecurrence_hitsOpenIntervals_late_of_subquadratic_collisions`) — Implemented:** Updated [proof-plan.md](../proof-plan.md) line 606 to state the cofinal near-linear collision hypothesis (`∀ ε > 0, ∀ r_0, ∃ r ≥ r_0, E_r ≤ L_r^(1 + ε)`) explicitly alongside `bbpRecurrence_hitsOpenIntervals_late_of_subquadratic_collisions`.
 - **Whole-cycle acceptance summary (Research Cycle 7, baseline `ce37b5a88cb2db5dca5700ac7979546a734388cd` on `m4/bbp-5adic`):** `6` independent read-only ChatGPT Astra `gpt-6.3-astra` review passes (`01a2b02f-3abc-7ab0-8987-ceb1aafda024`, `01a2b040-3cd6-7f42-b496-ccb27dfac166`, `01a2b04b-17f0-7230-94b2-7b3ed56888c2`, `01a2b053-ef21-7df2-80b2-611d1cc88f3b`, `01a2b058-ff61-7831-83c1-b2b0891ea9d1`, `01a2b05e-ab53-7af1-85c2-3a5c9605a73d`, strictly separate from advisory exploration `01a2ae8d-e06b-7ac1-95fc-d59c7dca2639`), `0` Lean proof or contract defects, `14` documentation/checker defects (`D1–D14`) fixed (`0` remaining defects), `11` nonblocking improvements (`I1–I11`) implemented (`0` deferred), and `2` evidence questions (`Q1–Q2`) resolved (`0` remaining questions). Subsequent edits record final acceptance status, `I11` wording hygiene, and usage checkpoints only (`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open).
+
+---
+
+## Research cycle 8 — 2026-12-26 UTC
+
+- **Branch & baseline:** `m4/bbp-5adic`, baseline commit `1c39dc2565e9db93b079111986e8bf4d84f90c25` (Cycle 7 accepted & pushed).
+- **Pre-consultation Carbon provisional analysis (recorded before launching advisory Astra exploration):** `/Users/adam/.gemini/antigravity-cli/brain/acda0c9c-4cd9-40eb-81e3-666d1b96e001/scratch/cycle8_carbon_provisional.md` (`6,697` bytes, SHA-256 `3367d20628dd432b9ed3bf0c53a1881085470a5e7231e4006d6e2686c097e734`).
+- **Independent advisory Astra exploration (strictly non-reviewing; barred from acting as Cycle 8 acceptance reviewer):** Read-only `codex exec -m gpt-6.3-astra --ephemeral` (`thread_id`: `01a2b06d-14ac-70f3-abd6-104a579361b2`, wall time `3m04s`, exit `0`, `97,562` input tokens / `7,720` output tokens, `/tmp/pi-m4-cycle8-explore-20261226/explore_packet.md` → `explore_response.md`, `11,994` bytes, SHA-256 `24bae5d4dcd0b1fb6a27ca295e56eb1900ee23103b15b02ff037d4efa957096f`; OpenAI `m4-usage` readings before `2026-12-26T03:36:59.938571Z` and after `2026-12-26T03:42:15.846872Z` both `90%` remaining on `reset_at = 2027-01-01T22:58:06.000000Z`, `credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed).
+### Independent Astra changed-file acceptance review — Cycle 8
+
+#### Initial Review (`01a2b09d-57c9-7b72-947f-a24489758ea1`) — 2026-12-26 UTC
+
+- **Packet & exact 10-file staged diff:** `/tmp/pi-m4-cycle8-review-20261226/`, baseline `1c39dc2565e9db93b079111986e8bf4d84f90c25`, diff SHA-256 `d359d93801982a31cc8541bf60eb8e3c7e2445a3acfe9148b8ca30dbc85c0d35` (`286,889` bytes across `PiDisjunctivity.lean`, `PiDisjunctivity/BBP/CrossAnchorObstruction.lean`, `Test.lean`, `README.md`, `docs/m4-cross-anchor-obstruction.md`, `docs/proof-plan.md`, `docs/proof-blueprint.md`, `docs/m4-handoff.md`, `docs/research-log.md`, `docs/agy-reports/m4-continuation-review.md`), packet SHA-256 `36b6de5fad2a1d4ddac2c9163aed7d00ec19394a6183811a5935c2582070736f` (`358,966` bytes, supplying all four guides `AGENTS.md` `aa0b5e94a46bb193`, `docs/gemini-review.md` `aa856abbedc38d74`, `docs/code-reviews/lean-adversarial-review-prompt.md` `5e1ed89a95480691`, `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` `01bfcae91c73174f` verbatim).
+- **Invocation & usage telemetry:** Fresh read-only `codex exec -m gpt-6.3-astra --ephemeral -s read-only --no-subagents --web-search disabled` (`thread_id`: `01a2b09d-57c9-7b72-947f-a24489758ea1`, strictly separate from advisory exploration `01a2b06d-14ac-70f3-abd6-104a579361b2`), wall time `6m28s`, exit `0`, `560,501` input tokens (`428,749` cached), `8,388` output tokens (`3,992` reasoning). Raw event log `/tmp/pi-m4-cycle8-review-20261226/review_events.jsonl`; verbatim response `/tmp/pi-m4-cycle8-review-20261226/review_response.md` (`16,424` bytes, SHA-256 `937087d2a51df8e739b004db0c2382baaf97979b03e8b380166c3ad11af6fc1f`). OpenAI `m4-usage` readings before (`2026-12-26T04:29:27.017586Z`) and after (`2026-12-26T04:38:14.288678Z`) on the new rolling `604800`s window `reset_at = 2027-01-02T04:13:57.000000Z` (closing the prior `2027-01-01T22:58:06.000000Z` segment at `95% → 90%`): `100% → 100%` remaining (`0` points drop, `credit_balance = 31793.4978140000` unchanged).
+
+**Verbatim Initial Review response (`01a2b09d-57c9-7b72-947f-a24489758ea1`):**
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** The Lean development supports a substantial and mathematically sound obstruction result. One globally defined positive rational coefficient sequence preserves the specified local invariants simultaneously at every anchor \(r\ge2\), while its accelerated shadows and convergent real sum avoid the stated observation windows. The full-order reconstruction and fixed-rational-function rigidity results also withstand scrutiny.
+>
+> I found no defect in the eighteen public Lean theorem propositions or their proof arguments. I found several discrepancies in the mathematical exposition and checker specification, including an important distinction between the original anchor-prefix pinning condition and the relaxation actually refuted.
+>
+> **Suspending Priority 3 is strategically justified under the predeclared gate**, subject to correcting the description of that relaxation. Neither outcome establishes universal visitation, its impossibility, or a counterexample to the π conjecture.
+>
+> ## 2. Defects
+>
+> ### D1 — High · The original anchor-prefix pinning condition is not preserved
+>
+> **Locations:** `docs/m4-cross-anchor-obstruction.md` §§1, 3, 4, particularly lines 57–72; `docs/proof-plan.md:606`; `docs/research-log.md:9793–9799`; `docs/m4-handoff.md:251–262,364–376`.
+>
+> The original Cycle 7 test explicitly identified the condition
+> \[
+> X_0=S_{N_r}^{(A)}.
+> \]
+> The constructed sequence instead satisfies
+> \[
+> S'_0=S_0^{(A)},\qquad X_0=S'_{N_r}.
+> \]
+>
+> These conditions are different. Indeed, the construction proves nonnegative perturbations everywhere and a perturbation of at least five at \(L_r\). Consequently,
+> \[
+> S'_{N_r}-S_{N_r}^{(A)}
+> \ge 5\cdot16^{N_r-L_r}>0.
+> \]
+>
+> Thus the model violates the original anchor-prefix pin at **every** tested anchor. Its recurrence also uses \(M(n+1)\), whereas the original actual-BBP recurrence uses \(A(n+1)\).
+>
+> This distinction is consequential. If \(X_0=S_{N_r}^{(A)}\) and the order differences agree through order \(k_r-1\), telescoping immediately gives \(X_{k_r}=R^{(A)}_{N_r,k_r}\). Full-order inversion is unnecessary for that particular conclusion.
+>
+> **Repair:** Explicitly distinguish the original anchor pin, the global initialization pin, and the relaxed coefficient recurrence throughout the status records. State that Outcome (b) refutes the relaxation retaining global initialization, one coherent series, admissible steps and the listed arithmetic invariants. Record the short telescoping argument for the original pin. The predeclared gate expressly permits a counterexample to a precisely specified relaxation, so this correction preserves the suspension decision.
+>
+> ### D2 — Medium · False block-geometry inequality
+>
+> **Location:** `docs/m4-cross-anchor-obstruction.md` §3.1, lines 136–140.
+>
+> The displayed inequality includes
+> \[
+> 2L_r+(L_r+2)\le N_r-k_r.
+> \]
+> At \(r=2\), this asserts \(47\le39\), which is false.
+>
+> The Lean lemma `two_mul_windowLen5_lt_anchor5_sub_half` uses the correct weaker inequality.
+>
+> **Repair:** Replace the displayed chain with
+> \[
+> 15\le L_r<2L_r<N_r-k_r
+> =\left\lceil\frac{5L_r+3}{2}\right\rceil
+> <N_r<5N_r=L_{r+1}.
+> \]
+> No Lean change is required.
+>
+> ### D3 — Medium · Off-by-one error in the annihilation argument
+>
+> **Location:** `docs/m4-cross-anchor-obstruction.md` §3.1, lines 143–147.
+>
+> The prose allows \(k\le N_r-2L_r\) when describing annihilation by the order difference \(R(N_r,k+1)-R(N_r,k)\). At equality, the order-\((k+1)\) stencil reaches \(2L_r-1\), outside the homogeneous region.
+>
+> For example, a coefficient perturbation supported only at \(2L_r\) changes the step at \(k=N_r-2L_r\) by
+> \[
+> \frac{(-1)^k}{15}\left(\frac{16}{15}\right)^k
+> \]
+> when its coefficient is one. This is nonzero.
+>
+> The public Lean theorem correctly uses the strict bound.
+>
+> **Repair:** Distinguish the shadow-translation identity for \(k\le N_r-2L_r\) from order-step agreement for \(k<N_r-2L_r\).
+>
+> ### D4 — Medium · Admissibility alone does not guarantee window accuracy
+>
+> **Locations:** `docs/m4-cross-anchor-obstruction.md` §§1 and 3, lines 64–66 and 126–130; embedded checker introductory description, approximately lines 290–299.
+>
+> The condition \(2k\le N_r+1\) permits application of the upstream approximation theorem. It does not guarantee a small error over the entire window.
+>
+> For instance, \(k=0\) is admissible. At \(r=2\), the shifted error at \(i=14\) is at least
+> \[
+> 16^{13} A(79)>1,
+> \]
+> by positivity of the omitted BBP tail. Also, the checker's sampled \(k=1172\) at \(r=3\) fails \(2k\le1954\), although it belongs to the larger step-agreement range.
+>
+> **Repair:** Use “admissible for the accelerated-shadow estimate” for the condition \(2k\le N_r+1\). Reserve “window-accurate” for orders with a suitable additional error bound, including the established \(k_-,k_+,k_r\). Describe the sampled orders as lying in the extended step-agreement range.
+>
+> ### D5 — Medium · Incorrect support description for the earlier-stage sequence
+>
+> **Location:** `docs/m4-cross-anchor-obstruction.md` §3.2, lines 171–175.
+>
+> The parenthetical description following
+> \[
+> M_{\rm prev}(m)=A(m)+\mathrm{stagePerturb}(t,m)
+> \]
+> states that it is supported strictly below \(2L_{r-1}\) and zero for \(t=0\).
+>
+> The sequence \(M_{\rm prev}\) is positive everywhere. At \(t=0\) it equals \(A\). The perturbation alone is zero initially, and its support is contained in the **inclusive** union of earlier blocks.
+>
+> **Repair:** State that `stagePerturb t` is zero for \(t=0\) and supported in \(\bigcup_{s=2}^{r-1}[L_s,2L_s]\) otherwise. In particular, its support lies strictly below \(L_r\).
+>
+> ### D6 — Medium · The reduced cofactor asymptotic is unsupported
+>
+> **Location:** `docs/m4-cross-anchor-obstruction.md` §4, approximately lines 248–253.
+>
+> The reopening condition describes the actual reduced cofactor \(D^{(A)}_{N_r,k_r}\) as \(e^{6N_r+o(N_r)}\).
+>
+> The supplied Cycle 7 evidence gives
+> \[
+> \log U_N=6N+o(N)
+> \]
+> and the new theorem proves \(D^{(A)}_{N,k}\mid3^kU_N\). Those facts give only
+> \[
+> \log D^{(A)}_{N_r,k_r}
+> \le\left(6+\tfrac12\log3\right)N_r+o(N_r).
+> \]
+> They supply no corresponding lower bound or equality.
+>
+> **Repair:** Attribute the \(6N+o(N)\) asymptotic to \(U_N\), retain the divisibility statement for the reduced cofactor, and remove the unsupported asymptotic for \(D^{(A)}\) unless independently established.
+>
+> ### D7 — Medium · The measurement theorem's docstring overstates its conclusion
+>
+> **Location:** `PiDisjunctivity/BBP/CrossAnchorObstruction.lean`, docstring immediately preceding `globalCrossAnchor_shadowMeas_congruence_and_primaryDir`, Part 3.
+>
+> The docstring says the normalized measurement itself is 5-integral for every \(r,k\). The theorem establishes that the **difference** of the two measurements is 5-integral with the indicated numerator divisibility.
+>
+> There is a separating boundary case. For \(r=k=0\),
+> \[
+> F_0(S';0)=S'_0=47/15,
+> \]
+> which is not 5-integral. The difference is zero, as the proved proposition requires.
+>
+> **Repair:** Describe the difference as 5-integral and divisible by \(5^{2r+1}\) in the localized sense. Retain the unrestricted quantifiers of the actual theorem. Any separate individual-integrality assertion needs its own range and justification.
+>
+> ### D8 — Low · The checker uses a different collision predicate
+>
+> **Location:** `docs/m4-cross-anchor-obstruction.md` §5.1, `rat_hex_near_collision_count`, approximately lines 470–480.
+>
+> The Python checker uses strict `< thresh`. The supplied Lean definition uses `≤ 1/H`.
+>
+> These predicates differ at equality. For \(R=1/240,\ H=16\), the positions \(0,1\) have circular separation exactly \(1/16\). Lean includes this pair and the checker excludes it.
+>
+> The reported maximal counts for the constructed models remain valid because their stronger strict bounds imply the weak bounds.
+>
+> **Repair:** Change the comparison to `<=` and add an equality-threshold regression case. Regenerate the frozen source, hashes and execution evidence. The proposal is untested.
+>
+> ### D9 — Low · Frozen checker documentation overstates several finite checks
+>
+> **Location:** `docs/m4-cross-anchor-obstruction.md` §5.1, checker docstring and Passes 2–3, particularly the recurrence loop, denominator loop and Fourier-bound assertions.
+>
+> The following discrepancies are independently visible in the supplied source.
+>
+> - The recurrence loop checks \(0\le n<1953\), ending at the equation for \(S'_{1953}\). Its docstring says \(n\le1953\).
+> - The checker directly verifies \(B_{L_r}\mid U_{N_r}\). It does not independently compute the intermediate \(U_{2L_r}\) divisibility chain advertised in the docstring.
+> - The denominator assertions run only on sampled congruence orders that also satisfy \(2k\le N_r+1\). At \(r=3\), those orders are \(0,1,850,875,976\).
+> - The checker verifies an arithmetic majorant with denominator \(2175L\). The Lean theorem proves the sharper \(4350L\) bound. The docstring's strict frequency-dependent inequality also requires \(h\ne0\).
+>
+> **Repair:** State the exact executed ranges and distinguish arithmetic majorant checks from the Lean Fourier theorem. Alternatively, add the missing arithmetic assertions and regenerate the receipt. Neither approach requires changing the mathematical results.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — Simplify homogeneous-kernel reconstruction
+>
+> **Location:** `CrossAnchorObstruction.lean`, Part 1, `binomial_inv_seqBackDiff` and `seqAccelShadowRat_steps_eq_iff_hom_shift`.
+>
+> The forward implication admits a considerably shorter argument using the new shift identity itself. Set \(D=S_1-S_2\). Equal steps imply \(R_D(N,k)=D(N)\) for \(k\le N\). Pascal's identity then gives
+> \[
+> R_D(N-1,k)=D(N)/16
+> \qquad(k<N).
+> \]
+> Induction on \(N\) reconstructs the homogeneous prefix.
+>
+> **Benefit:** This could remove much of the triangular-sum inversion machinery while exposing the direct relationship between the two principal results.
+>
+> **Proposal:** Consider the induction proof in a later maintenance pass, retaining the current public type and audits. Untested. The existing inversion proof is valid.
+>
+> ### I2 — Add a discriminating collision instantiation
+>
+> **Location:** `Test.lean`, `CrossAnchorObstructionAudit`, concrete \(r=2\) example.
+>
+> At \(r=2\), \(H=1\), so every pair satisfies the collision threshold for every rational shadow. The example correctly instantiates the theorem, but its collision component cannot distinguish the constructed model from an arbitrary sequence.
+>
+> **Proposal:** Add a direct theorem application at \(r=3\), with \(L=390,\ H=256\), yielding \(75{,}855\) collisions. Avoid evaluating the global coefficient construction. The existing Python receipt already exercises this nontrivial case.
+>
+> This is an untested, low-cost audit improvement.
+>
+> ### I3 — Document the public computational helpers' validity conditions
+>
+> **Location:** `CrossAnchorObstruction.lean`, `solvePrefixLcm` and `seqPrimaryDir` docstrings.
+>
+> The grid solver's specification requires positive moduli and coprime multipliers. The direction's arithmetic interpretation requires the reduced scaled cutoff denominator to be a unit modulo \(5^{2r}\). The definitions are total outside these domains.
+>
+> **Proposal:** State the relevant conditions in the public documentation and point to the private specification or public preservation theorem. This reduces the risk of future callers assuming unconditional arithmetic semantics.
+>
+> ### I4 — Preserve the checker as bounded diagnostic evidence
+>
+> **Location:** `docs/m4-cross-anchor-obstruction.md` §5.
+>
+> The checker earns its place through its independent direct Pochhammer formula, joint two-anchor construction and discriminating \(H=256\) collision calculation. The kernel theorem already supplies the universal result.
+>
+> **Proposal:** Retain the bounded checker with the D8–D9 corrections. Defer further checker infrastructure or larger-anchor computation unless a specific new candidate changes the strategic decision. No measured benefit currently supports additional investment.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q1 — Does the Python solver reproduce the exact Lean coefficient choices?
+>
+> **Location:** `CrossAnchorObstruction.lean`, `solvePrefixLcm`; `docs/m4-cross-anchor-obstruction.md` §5.1, `ext_gcd` and `solve_lcm_grid_residues`.
+>
+> The Python construction uses its own extended Euclidean algorithm. Lean uses `Nat.gcdA` and `Nat.gcdB`. The Bézout property alone does not imply equality of the resulting residue vectors. Different valid Bézout coefficients can produce different coefficient sequences when successive moduli have common factors.
+>
+> Both constructions establish the relevant grid property. The supplied evidence does not independently establish coefficient-by-coefficient identity between the implementations.
+>
+> **Smallest resolution:** Either supply the correspondence between the pinned Mathlib extended-GCD algorithm and the Python implementation on the invoked inputs, or describe the checker as an independent realization of the same construction and invariant specification. The latter is sufficient for the mathematical acceptance claim.
+>
+> This uncertainty affects the stronger claim of exact implementation correspondence. It does not undermine the Lean existence result.
+>
+> ## 5. Coverage and limitations
+>
+> ### Mathematical and strategic assessment
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Shift/order identity, including saturated subtraction | Correct for unrestricted \(N,k\). |
+> | Homogeneous kernel and reconstruction | Correct on the finite prefix, including \(N=0\). |
+> | Rational-function rigidity | Correct for fixed \(P,Q\), nonvanishing denominator on naturals, and cofinal positive step-zero agreement. |
+> | Common denominator and block modulus | The partial-fraction, odd-product cancellation and central-binomial arguments support the claimed bounds. |
+> | One global sequence | The stage stabilization and disjointness arguments establish a common witness across anchors. |
+> | Shadow and real-window avoidance | The steering estimate and three-error decomposition support the stated bounds. |
+> | Priority 3 | Suspension is justified for the specified relaxation and reconstruction results, subject to D1. |
+> | Actual π visitation | Open. The model only establishes avoidance on the selected windows for a modified series. |
+>
+> The real-window argument correctly combines \(1/4640\), \(1/128\), and \(1/384\), whose sum is strictly smaller than \(1/16\). The normalized Fourier estimate correctly retains the factor \(1/(2B_L)\), yielding \(7|h|/(4350L)\). The Pochhammer agreement theorem has the correct strict endpoint.
+>
+> I inspected the supplied ten-file patch against the stated baseline `1c39dc2565e9db93b079111986e8bf4d84f90c25`, identified by supplied SHA-256 `d359d93801982a31…`, including the library export, definitions, private proof dependencies, public statements, signature checks, concrete applications, guarded axiom expectations, checker source and status changes.
+>
+> All four supplied guides were read in full and applied.
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a95480691` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f` |
+>
+> **Independent inspection limits:** Read-only shell session opening timed out. I therefore relied on the complete inline patch, guides and upstream interfaces. I could not independently confirm the live branch, index contents, byte hashes, or elaborated environment. References to newly added source sections identify declarations and approximate line ranges where appropriate.
+>
+> **Caller-only verification:** The successful Lake build, `Test.lean` execution and 413 axiom guards, import-closure and helper scans, checker execution and optimization guard, 39 Python tests, documentation validation, whitespace checks and protected-file checks are supplied receipts. I did not execute those checks, modify files, mutate Git, contact services, access usage meters or delegate.
+>
+> **Acceptance disposition:** Nine documentation or checker defects, four nonblocking improvements, and one implementation-correspondence question. No identified Lean proof or public theorem contract defect. Focused reinspection of the corrections and updated caller evidence is warranted before Cycle 8 acceptance and publication.
+
+**Caller dispositions on Initial Review (`01a2b09d-57c9-7b72-947f-a24489758ea1`):**
+
+- **D1 (High — Distinguish literal anchor-prefix pinning `X_0 = S_(N_r)^(A)` from global initialization + coherent single-series recurrence `S'_0 = S_0^(A) = 47/15, S'_(n+1) = 16*S'_n + M(n + 1), X_0 = S'_(N_r)`) — Implemented:** Updated [m4-cross-anchor-obstruction.md](../m4-cross-anchor-obstruction.md) §§1, 2.1, 3, 4, [proof-plan.md](../proof-plan.md) line 606, [proof-blueprint.md](../proof-blueprint.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and [README.md](../../README.md) (plus Pass 1 of `checker_v2.py`) to record explicitly both (i) the direct order-`k_r` telescoping argument (`X_0 = S_(N_r)^(A)` + Pochhammer steps `0 ≤ k < k_r` forces `X_(k_r) = R_(N_r, k_r)^(A)` under Outcome `(c)`, without needing full-order inversion) and (ii) the precise coherent single-series relaxation (`S'_0 = 47/15, S'_(n+1) = 16*S'_n + M(n + 1), X_0 = S'_(N_r)` with `S'_(N_r) - S_(N_r)^(A) ≥ 5*16^(N_r - L_r) > 0`) refuted by Outcome `(b)`.
+- **D2 (Medium — Fix displayed block-geometry inequality in `docs/m4-cross-anchor-obstruction.md` §3.1) — Implemented:** Replaced `2 L_r + (L_r + 2) ≤ N_r - k_r` with the exact chain `15 ≤ L_r < 2 L_r < N_r - k_r = ⌈(5 L_r + 3)/2⌉ < N_r < 5 N_r = L_(r+1)`.
+- **D3 (Medium — Distinguish `0 ≤ k ≤ N_r - 2 L_r` shadow-translation constancy from `0 ≤ k < N_r - 2 L_r` step annihilation in `docs/m4-cross-anchor-obstruction.md` §3.1) — Implemented:** Separated the `0 ≤ k ≤ N_r - 2 L_r` stencil constancy `R_(S')(N_r, k) - R_(N_r, k)^(A) = S'_(N_r) - S_(N_r)^(A)` from the strict `0 ≤ k < N_r - 2 L_r` order-step cancellation (noting that at `k = N_r - 2 L_r`, order `k + 1` reaches `2 L_r - 1` inside `I_r`).
+- **D4 (Medium — Separate `2 k ≤ N_r + 1` shadow-estimate admissibility from window accuracy and extended step-agreement range `0 ≤ k < N_r - 2 L_r`) — Implemented:** Replaced "admissible window-accurate orders" across [m4-cross-anchor-obstruction.md](../m4-cross-anchor-obstruction.md), `checker_v2.py`, and status summaries with "orders `2 k ≤ N_r + 1` admissible for the accelerated-shadow estimate (including the window-accurate orders `k_-(r), k_+(r), k_r`)" and described `k = 1172` at `r = 3` accurately as lying in the extended step-agreement range `0 ≤ k < N_3 - 2 L_3 = 1173`.
+- **D5 (Medium — Clarify `stagePerturb(t, ·)` support vs. `M_prev` positivity in `docs/m4-cross-anchor-obstruction.md` §3.2) — Implemented:** Updated §3.2 to state that `M_prev` is positive everywhere while `stagePerturb(t, ·)` is identically zero for `t = 0` and supported in `⋃_(s=2)^(r-1) [L_s, 2 L_s] ⊆ [0, 2 L_(r-1)]` (strictly below `L_r`) for `t ≥ 1`.
+- **D6 (Medium — Attribute `6 N_r + o(N_r)` strictly to `log U_(N_r)` and `D_(N_r, k_r)^(A) ∣ 3^(k_r) * U_(N_r)` to the reduced cofactor) — Implemented:** Updated [m4-cross-anchor-obstruction.md](../m4-cross-anchor-obstruction.md) §4, [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md) to state `log U_(N_r) = 6 N_r + o(N_r)` and `D_(N_r, k_r)^(A) ∣ 3^(k_r) * U_(N_r)` (`log D_(N_r, k_r)^(A) ≤ (6 + (1/2)*log 3)*N_r + o(N_r)`), removing the unsupported asymptotic equality on `D_(N_r, k_r)^(A)`.
+- **D7 (Medium — Fix docstring on `globalCrossAnchor_shadowMeas_congruence_and_primaryDir` in `CrossAnchorObstruction.lean`) — Implemented:** Updated the docstring to state accurately that the **difference** `fiveAdicShadowMeas (seqPrefixFromCoeff globalCrossAnchorCoeff) r k - fiveAdicShadowMeas bbpPartialSumRat r k` is `5`-integral with reduced numerator divisible by `5^(2r + 1)` across all `r, k : ℕ` (including `r = k = 0`, where each term is `47/15` and their difference is `0`).
+- **D8 & D9 (Low — Match Lean's weak `≤ 1/H` collision predicate with equality-threshold regression and state exact executed checker ranges / Fourier majorant) — Implemented:** Created immutable `/tmp/pi-m4-cycle8-crossanchor-20261226/checker_v2.py` (`20,208` bytes, SHA-256 `4a14431d84a825fd92b75594ee1c990af61ceff46382de687e1a462ffbdcb0c0`) and `/tmp/pi-m4-cycle8-crossanchor-20261226/receipt_v2.txt` (`1,184` bytes, SHA-256 `366ddbb915783bbfb551428f30e8ba0ebd060ab4c2612474443b47024bb3d13e`, `python3 -O` verified fail-closed with `RuntimeError`), switching `rat_hex_near_collision_count` to `<= thresh` with explicit equality regression `rat_hex_near_collision_count(1/240, 2, 16) == 1` (also checked in [Test.lean](../../Test.lean)), explicitly verifying `B_(L_r) ∣ U_(2 L_r) ∣ U_(N_r)`, checking the Lean Fourier majorant `7*(16^L - 1)/(30*L*B_L) < 7/(4350*L)`, and documenting the exact executed ranges (`0 ≤ n < 1953` recurrence; denominator checks on `0..39` at `r = 2` and `[0, 1, 850, 875, 976]` at `r = 3`); embedded verbatim in [m4-cross-anchor-obstruction.md](../m4-cross-anchor-obstruction.md) §5.
+- **I1 (Nonblocking — Inductive homogeneous-kernel proof alternative) — Deferred:** Retained the existing verified `binomial_inv_seqBackDiff` proof of `seqAccelShadowRat_steps_eq_iff_hom_shift` (a kernel-checked theorem whose existing proof received a favorable initial assessment) to avoid unnecessary proof churn during focused recheck; reconsider the Pascal-induction alternative if `seqAccelShadowRat_steps_eq_iff_hom_shift` next requires substantive maintenance or if proof simplification becomes helpful for downstream reuse.
+- **I2 (Nonblocking — Add discriminating `r = 3` `L = 390, H = 256` `75,855`-collision instantiation in `Test.lean`) — Implemented:** Added a non-evaluating theorem instantiation of `globalCrossAnchor_shadow_window_avoidance_and_collisions 3` in [Test.lean](../../Test.lean) proving `ratHexNearCollisionCount R_3 390 256 = 75855` alongside `ratHexNearCollisionCount (1/240) 2 16 = 1`.
+- **I3 (Nonblocking — Document arithmetic domain conditions on public `seqPrimaryDir` and `solvePrefixLcm` docstrings) — Implemented:** Updated both docstrings in [CrossAnchorObstruction.lean](../../PiDisjunctivity/BBP/CrossAnchorObstruction.lean) to document totality alongside their arithmetic preconditions (`¬ 5 ∣ den(5^(2r)*T_r(M))` and `∀ i ≤ K, 0 < d i ∧ Coprime (a i) (d i)`).
+- **I4 (Nonblocking — Retain bounded checker without expanding to larger anchors) — Implemented:** Preserved `checker_v2.py` at the bounded `r = 2, 3` scope with `D8–D9` and `Q1` fixes.
+- **Q1 (Question — Exact `Nat.gcdA`/`Nat.gcdB` correspondence between `checker_v2.py` and `CrossAnchorObstruction.solvePrefixLcm`) — Resolved:** Replaced `ext_gcd` in `checker_v2.py` with `lean_nat_xgcd(x, y)` implementing Mathlib's exact `Nat.xgcdAux x 1 0 y 0 1` recurrence (`Mathlib/Data/Int/GCD.lean`), and verified coefficient-by-coefficient equality `[7, 5, 4]` on the non-coprime moduli `[6, 9, 15]` (`a = [5, 2, 7], z = -17`, where `gcd(6, 9) = gcd(18, 15) = 3`) in **both** `checker_v2.py` Pass 0 and the Lean kernel in [Test.lean](../../Test.lean).
+
+#### Focused Recheck 1 (`01a2b0b4-74f0-7c51-8399-88e810ab4daf`) — 2026-12-26 UTC
+
+- **Packet & exact 10-file staged diff:** `/tmp/pi-m4-cycle8-recheck1-20261226/`, baseline `1c39dc2565e9db93b079111986e8bf4d84f90c25`, diff SHA-256 `efcc12574484f3214c9fe360a0f95862929e350e6d85a07996f61b7116e27783` (`327,583` bytes across the exact same `10` task-owned paths), packet SHA-256 `4c7349d5b0ce5e75f13780613cc62fcccb59ac84ccb0453cde4ad86bb32ac38a` (`417,938` bytes, supplying all four guides `AGENTS.md` `aa0b5e94a46bb193`, `docs/gemini-review.md` `aa856abbedc38d74`, `docs/code-reviews/lean-adversarial-review-prompt.md` `5e1ed89a95480691`, `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` `01bfcae91c73174f` and the verbatim Initial Review `01a2b09d-57c9-7b72-947f-a24489758ea1` inline).
+- **Invocation & usage telemetry:** Fresh read-only `codex exec -m gpt-6.3-astra --ephemeral -s read-only --no-subagents --web-search disabled` (`thread_id`: `01a2b0b4-74f0-7c51-8399-88e810ab4daf`, strictly separate from advisory exploration `01a2b06d-14ac-70f3-abd6-104a579361b2`), wall time `4m45s`, exit `0`, `473,950` input tokens (`324,746` cached), `6,731` output tokens (`2,857` reasoning). Raw event log `/tmp/pi-m4-cycle8-recheck1-20261226/review_events.jsonl`; verbatim response `/tmp/pi-m4-cycle8-recheck1-20261226/review_response.md` (`15,144` bytes, SHA-256 `e5cacb1ee6f56fd013b2dc550b08524a3274a0c95ae0d983d99acf7628e87d9d`). OpenAI `m4-usage` readings before (`2026-12-26T04:53:58.229118Z`) and after (`2026-12-26T05:02:10.135446Z`) on window `reset_at = 2027-01-02T04:13:57.000000Z`: `100% → 99%` remaining (`1` point observed, `credit_balance = 31793.4978140000` unchanged).
+
+**Verbatim Focused Recheck 1 response (`01a2b0b4-74f0-7c51-8399-88e810ab4daf`):**
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance, limited to checker reporting and review records.** The mathematical obstruction, the eighteen public Lean theorem contracts, and the proof arguments withstand focused reinspection. All nine original substantive corrections are sound. Two new reporting defects and one evidence discrepancy remain.
+>
+> The construction establishes one common positive rational coefficient sequence whose accelerated shadows and convergent real sum avoid the specified windows simultaneously at every anchor \(r\ge2\). It preserves the revised coherent-series conditions while violating literal BBP anchor-prefix pinning.
+>
+> **Suspending Priority 3 is justified under the predeclared investment gate.** The countermodel defeats the specified relaxation, and the stronger reconstruction conditions recover actual BBP without supplying the missing quantitative phase estimate.
+>
+> ## 2. Defects
+>
+> ### D10 — New · Low · Incorrect checker receipt attribution and telescoping coverage
+>
+> **Location:** `docs/m4-cross-anchor-obstruction.md` §§5.1–5.2, embedded `checker_v2.py` introductory docstring, Pass 1 and frozen receipt, particularly the line containing `Nat.xgcdAux=[7,5,4]`.
+>
+> The receipt says:
+>
+> ```text
+> 1D kernel span{16^n}, Nat.xgcdAux=[7,5,4] & <=1/H regression verified.
+> ```
+>
+> The vector `[7,5,4]` is the output of `solve_lcm_grid_residues`, corresponding to Lean's `solvePrefixLcm`. It is not an output of `Nat.xgcdAux`. The latter returns a gcd and two Bézout coefficients.
+>
+> Indeed, no nonnegative inputs \(x,y\) could produce that extended-GCD triple. It would require
+> \[
+> \gcd(x,y)=7,\qquad 5x+4y=7,
+> \]
+> which is impossible because both inputs must be multiples of seven.
+>
+> Additionally, the checker introduction describes order-\(k_r\) telescoping at the literal anchor pin. The actual dedicated telescoping loop executes at \(1\le N\le20\), with \(k=\lfloor N/2\rfloor\). It does not directly execute that telescoping check at \(N_2=78\) or \(N_3=1953\). The research log accurately describes this smaller range.
+>
+> **Consequence:** The underlying calculations and Lean results remain valid. The durable execution receipt misidentifies the tested function, and the introductory coverage description can be read as claiming a stronger test than the executed loop.
+>
+> **Repair:** Change the receipt label to `solvePrefixLcm=[7,5,4]` and explicitly describe the telescoping range as \(1\le N\le20\), \(k=\lfloor N/2\rfloor\). Preserve existing frozen artifacts and regenerate the corrected checker, receipt and corresponding hashes. No additional large-anchor calculation is needed.
+>
+> High confidence in the finding. The proposed reporting repair is untested.
+>
+> ### D11 — New · Low · Checker version chronology and premature acceptance wording
+>
+> **Locations:** `docs/research-log.md:9795`, `docs/agy-reports/m4-continuation-review.md`, Cycle 8 caller dispositions for D8–D9 and I1, near lines 18220–18226.
+>
+> The research log attributes the pre-formalization exact arithmetic investigation to `checker_v2.py`. The review record identifies that version as the artifact created to repair findings from the Initial Review, which already examined the completed Lean formalization.
+>
+> The I1 disposition also describes the retained proof as an “accepted theorem” while the current Cycle 8 acceptance review remains pending.
+>
+> **Consequence:** The historical sequence of evidence and the distinction between kernel verification and acceptance are obscured. Neither issue affects the mathematical validity of the result.
+>
+> **Repair:** Attribute the initial arithmetic investigation to the original checker, identifying its version or hash if available. Record v2 as the post-review correction and revalidation. Replace “accepted theorem” with “kernel-checked theorem whose existing proof received a favorable initial assessment.”
+>
+> These documentation repairs are untested.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — Prior · Deferral justified, reconsideration trigger should be explicit
+>
+> **Location:** `docs/agy-reports/m4-continuation-review.md`, Cycle 8 I1 disposition.
+>
+> Retaining the verified inversion proof is reasonable. The proposed induction remains mathematically credible because constancy of \(R_D(N,k)\) through order \(N\), combined with the Pascal identity, gives
+> \[
+> R_D(N-1,k)=D(N)/16\qquad(k<N).
+> \]
+> Induction then reconstructs the homogeneous prefix.
+>
+> The disposition supplies a reason for deferral but leaves its reconsideration trigger implicit in the quoted original recommendation.
+>
+> **Proposal:** Record that the alternative should be reconsidered when the reconstruction proof next requires substantive maintenance, or if simplification becomes necessary for downstream reuse. No current proof rewrite is warranted. The alternative remains untested in Lean.
+>
+> ### I5 — New · Preserve the hypotheses of Cycle 7's conditional uniqueness result
+>
+> **Location:** `docs/proof-plan.md:606`, revised Priority 3 row.
+>
+> The shortened description retains the height inequality \(2H<5^{s-1}\), but omits the explicit requirement that both normalized measurements match BBP modulo \(5^s\), together with the coefficient-integrality assumptions.
+>
+> Those requirements remain correctly documented in the blueprint and underlying theorem. The height inequality alone cannot establish uniqueness. For example, \(u=w=0\), \(H=1\), \(s=2\) satisfies the height inequality without giving \(u=w=1\).
+>
+> **Proposal:** Restore a short qualification in the Priority 3 summary stating that uniqueness applies to 5-integral coefficients matching both prescribed measurements. This preserves the mathematical meaning when the roadmap is read independently. Documentation only, untested.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q2 — New · Conflicting byte counts for the Initial Review diff
+>
+> **Location:** Supplied scope metadata versus `docs/agy-reports/m4-continuation-review.md`, Cycle 8 Initial Review packet record, near line 17959.
+>
+> The same SHA-256 digest is associated with two different byte counts.
+>
+> | Evidence | Reported bytes |
+> |---|---:|
+> | Supplied Initial Review scope metadata | 286,889 |
+> | Staged review record | 236,881 |
+>
+> Both identify digest `d359d93801982a31cc8541bf60eb8e3c7e2445a3acfe9148b8ca30dbc85c0d35`.
+>
+> These cannot both describe the exact same byte sequence. The discrepancy does not establish that the wrong patch was reviewed.
+>
+> **Smallest resolution:** Have the supervisor inspect the retained initial `diff.patch` using `wc -c` and `shasum -a 256`, then reconcile the record against the original capture. If the artifact is unavailable, identify the unresolved byte-count discrepancy explicitly instead of asserting an independently verified size.
+>
+> This affects exact review provenance. It does not undermine the mathematical proof assessment.
+>
+> ## 5. Coverage and limitations
+>
+> ### Prior finding dispositions
+>
+> | Item | Assessment | Independent basis |
+> |---|---|---|
+> | D1 | Resolved | Literal anchor pinning, global initialization and the modified recurrence are distinguished. The telescoping proof and positive anchor separation are correct. |
+> | D2 | Resolved | The corrected geometry gives \(15<30<39<78<390\) at \(r=2\), and the general chain follows from \(N_r=5L_r+3\). |
+> | D3 | Resolved | Shadow translation is constant through \(k=N_r-2L_r\). Step agreement has the necessary strict endpoint. |
+> | D4 | Resolved | Estimate admissibility and window accuracy are separated. The sampled \(k=1172\) belongs to the extended step range only. |
+> | D5 | Resolved | Earlier perturbations have inclusive block support. \(M_{\mathrm{prev}}\) remains positive and equals \(A\) initially. |
+> | D6 | Resolved | The \(6N+o(N)\) asymptotic is attached to \(\log U_N\). The reduced cofactor retains divisibility and the justified upper bound. |
+> | D7 | Resolved | The docstring correctly states integrality and divisibility of the measurement difference, including \(r=k=0\). |
+> | D8 | Resolved | Both implementations use the weak collision threshold. The equality regression exercises the separating case. |
+> | D9 | Resolved for all four original discrepancies | Recurrence bounds, intermediate LCM divisibility, sampled denominator orders and Fourier majorant agree with the revised implementation. D10 concerns additional reporting issues. |
+> | I1 | Soundly deferred | Existing proof remains valid. Explicit trigger recommended above. |
+> | I2 | Implemented | The \(r=3\) audit directly instantiates the universal theorem at a discriminating collision threshold. |
+> | I3 | Implemented | Both helper docstrings state the arithmetic validity conditions alongside totality. |
+> | I4 | Implemented | The checker remains bounded to its demonstrated diagnostic purpose. |
+> | Q1 | Resolved | The extended-GCD recurrence, recursive target propagation and residue calculations correspond to the supplied Lean definitions. |
+>
+> ### Mathematical and proof-audit assessment
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Shift/order identity and reconstruction | Correct, including saturated subtraction and the \(N=0\) boundary. |
+> | Fixed rational-function rigidity | Correct for one fixed polynomial pair with denominator nonzero on all naturals and cofinal positive step-zero agreement. |
+> | Common denominator and block modulus | The denominator splitting, arithmetic-progression identity, odd-product cancellation, and central-binomial estimates support the stated bounds. |
+> | Common global witness | Disjoint blocks and stage stabilization establish one coefficient sequence independent of the observation anchor. |
+> | Measurement and direction preservation | The localized difference argument and unit-denominator cancellation support the unrestricted measurement quantifiers. |
+> | Exact denominator exponent | The perturbation has insufficient 5-adic denominator valuation to cancel the leading BBP contribution for \(r\ge1,\ k\le N_r\). |
+> | Rational and real avoidance | The steering bound and three-error decomposition justify simultaneous window avoidance. |
+> | Actual BBP visitation | Open. The modified series does not establish an avoidance result for π. |
+>
+> The full-type checks correspond to the eighteen public propositions. The fourteen definitional checks, root export and eighteen new guarded axiom expectations are present. I found no proof bypass, additional external library dependency, or hidden visitation assumption in the supplied Lean changes.
+>
+> The real-window argument correctly uses
+> \[
+> \frac1{4640}+\frac1{128}+\frac1{384}<\frac1{16}.
+> \]
+> The Fourier argument retains the steering factor \(1/(2B_L)\), giving the arithmetic majorant
+> \[
+> \frac{7(16^L-1)}{30LB_L}<\frac7{4350L}.
+> \]
+> Multiplication by \(|h|\) gives the stated weak bound for every integer frequency, including zero.
+>
+> ### New boundary audits and checker correspondence
+>
+> **Discriminating collision example.** At \(r=3\),
+> \[
+> N_3=1953,\quad k_3=976,\quad L_3=390,\quad H_3=256,
+> \]
+> and
+> \[
+> \binom{390}{2}=75{,}855.
+> \]
+> The audit obtains the collision equality from `globalCrossAnchor_shadow_window_avoidance_and_collisions 3` and resolves the logarithm separately. It exercises the intended theorem without evaluating the global construction.
+>
+> **Equality threshold.** The only increasing pair in `Fin 2 × Fin 2` is \((0,1)\). Its separation is
+> \[
+> (16-1)/240=1/16.
+> \]
+> The explicit filter proof and Python regression both include that pair.
+>
+> **Non-coprime solver.** The supplied Mathlib recurrence and Python simultaneous assignment use the same six-state update and termination convention. For the new regression, the successive Bézout pairs are
+> \[
+> (\alpha,\beta)_{6,9}=(-1,1),\qquad
+> (\alpha,\beta)_{18,15}=(1,-1).
+> \]
+> The multiplier inverses represented by `Nat.gcdA` are \(-1,-4,-2\). Propagating \(z=-17\) gives
+> \[
+> u_0=6+(-17\bmod6)=7,\qquad
+> u_1=68\bmod9=5,\qquad
+> u_2=34\bmod15=4.
+> \]
+> The resulting weighted sum differs from the target by exactly nine:
+> \[
+> \frac{35}{6}+\frac{10}{9}+\frac{28}{15}
+> -\frac{-17}{90}=9.
+> \]
+>
+> The algorithmic correspondence rests on the identical extended-GCD recurrence, positive-modulus remainder semantics, prefix LCM recursion, and propagation of \(z\beta\) and \(z\alpha\). The concrete regression independently discriminates between possible Bézout choices. Together these resolve Q1 at the source-inspection level. No general cross-language equivalence theorem is claimed.
+>
+> **Executed ranges inferred from checker source**
+>
+> | Check | \(r=2\) | \(r=3\) |
+> |---|---|---|
+> | Pochhammer steps | \(0..47\) | \(0,1,850,875,975,976,1172\) |
+> | Measurement congruences | \(0..78\) | \(0,1,850,875,976,1500,1953\) |
+> | Exact denominator checks | \(0..39\) | \(0,1,850,875,976\) |
+> | Observation offsets | \(0..14\) | \(0..389\) |
+> | LCM chain | \(B_{15}\mid U_{30}\mid U_{78}\) | \(B_{390}\mid U_{780}\mid U_{1953}\) |
+>
+> The common recurrence loop checks \(0\le n<1953\), ending at \(S'_{1953}\). The Fourier arithmetic majorant runs at \(15\le L\le40\) and \(L=390\). The near-collision calculation counts increasing pairs with the correct weak threshold.
+>
+> The bounded checker remains useful as independent arithmetic evidence. Further infrastructure or larger-anchor evaluation has no demonstrated decision-changing benefit under the present suspension gate.
+>
+> ### Guides and verification limits
+>
+> I read and applied all four supplied guides in full.
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a95480691` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f` |
+>
+> **Independent inspection:** I examined the complete supplied ten-file diff against stated baseline `1c39dc2565e9db93b079111986e8bf4d84f90c25`, identified by supplied SHA-256 `efcc12574484f3214c9fe360a0f95862929e350e6d85a07996f61b7116e27783`. I also inspected the supplied upstream interfaces, previous review, dispositions, embedded checker and receipt, and reconstructed the relevant mathematical calculations.
+>
+> Both read-only shell session openings timed out. I could not independently verify the live branch, index, byte counts, hashes, temporary artifacts or elaborated environment. Line references to the new checker and review record are approximate where indicated.
+>
+> **Caller-only verification:** The successful Lake build, `Test.lean` execution with 413 guarded axiom checks, import-closure and helper scans, ordinary and optimized checker runs, 39 Python tests, documentation validation, whitespace checks and protected-file checks are caller-supplied receipts. I did not execute those checks, modify files, mutate Git, access usage meters, contact services or delegate.
+>
+> **Acceptance disposition:** All nine original defects have been addressed. Three original improvements were implemented and one was soundly deferred. Q1 is resolved. Two new low-severity reporting defects and one provenance question remain. No Lean proof or public theorem contract defect was identified. Focused correction and verification of those remaining records are warranted before acceptance and publication.
+>
+> **`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.**
+
+**Caller dispositions on Focused Recheck 1 (`01a2b0b4-74f0-7c51-8399-88e810ab4daf`):**
+
+- **Prior items `D1–D9`, `I2–I4`, `Q1`:** Confirmed resolved by Focused Recheck 1 (`0` Lean proof or public theorem contract defects).
+- **D10 (New · Low — Checker receipt function attribution `solvePrefixLcm=[7,5,4]` and explicit `1 ≤ N ≤ 20, k = ⌊N/2⌋` telescoping loop range) — Implemented:** Preserved `checker.py` (`a32decd5...`) and `checker_v2.py` (`4a14431d...`) untouched and created immutable `/tmp/pi-m4-cycle8-crossanchor-20261226/checker_v3.py` (`20270` bytes, SHA-256 `c09214c468c6ffd07b58207c405091b929eae04e180192b10b0f985d9f6235c2`) and `/tmp/pi-m4-cycle8-crossanchor-20261226/receipt_v3.txt` (`1214` bytes, SHA-256 `3e4986f9e5e88971beb49deab7955ae93873238be973583df7da744d5c14c246`, `python3 -O` verified fail-closed with `RuntimeError`), changing the Pass 1 receipt label from `Nat.xgcdAux=[7,5,4]` to `solvePrefixLcm=[7,5,4]`, stating the exact executed telescoping loop range `1 ≤ N ≤ 20, k = ⌊N/2⌋` in both the introductory docstring and the header of [m4-cross-anchor-obstruction.md](../m4-cross-anchor-obstruction.md), and embedding `checker_v3.py` + `receipt_v3.txt` verbatim in [m4-cross-anchor-obstruction.md](../m4-cross-anchor-obstruction.md) §5.
+- **D11 (New · Low — Checker version chronology in `docs/research-log.md` and non-premature acceptance wording in `I1` disposition) — Implemented:** Updated `Choice` in [research-log.md](../research-log.md) to attribute the pre-formalization arithmetic check to the original `/tmp/pi-m4-cycle8-crossanchor-20261226/checker.py` (SHA-256 `a32decd5545c684c5e5fb81479e205bb6b57a1fd72245a95ab9220bb1bb0ff91`, receipt SHA-256 `8637fbf93a0123a6154e4f228bbbd002f6655e667943d93193b0d929b0b8ab59`) while recording `checker_v2.py` / `checker_v3.py` in `After` bullet 2 and `Repair or synthesis` as post-review corrections and revalidations; replaced "accepted theorem" in the `I1` disposition above with "kernel-checked theorem whose existing proof received a favorable initial assessment".
+- **I1 (Prior · Nonblocking — Explicit reconsideration trigger for inductive homogeneous-kernel alternative) — Implemented:** Added the explicit reconsideration trigger to the `I1` disposition above (reconsider when `seqAccelShadowRat_steps_eq_iff_hom_shift` next requires substantive maintenance or if proof simplification becomes helpful for downstream reuse).
+- **I5 (New · Nonblocking — Preserve `5`-integrality and `mod 5^s` measurement-matching hypotheses in Cycle 7 uniqueness summary) — Implemented:** Restored the explicit qualification "for `5`-integral `(u, w)` matching actual BBP on both normalized order-`(k_-, k_+)` measurements mod `5^s`" in [proof-plan.md](../proof-plan.md) line 606 and [research-log.md](../research-log.md) Cycle 8 `Before`.
+- **Q2 (New · Question — Reconcile Initial Review `diff.patch` byte count `286,889` vs. `236,881`) — Resolved:** Re-inspected the retained original file `/tmp/pi-m4-cycle8-review-20261226/diff.patch` and `/tmp/pi-m4-cycle8-review-20261226/scope.json` with `wc -c` and `shasum -a 256`, confirming `286,889` bytes and SHA-256 `d359d93801982a31cc8541bf60eb8e3c7e2445a3acfe9148b8ca30dbc85c0d35` (`236,881` in the Initial Review bullet above was a transcription typo, now corrected to `286,889`).
+
+#### Focused Recheck 2 (`01a2b0cd-41cb-7760-a1e0-112cd49f0550`) — 2026-12-26 UTC
+
+- **Packet & exact 10-file staged diff:** `/tmp/pi-m4-cycle8-recheck2-20261226/`, baseline `1c39dc2565e9db93b079111986e8bf4d84f90c25`, diff SHA-256 `27104f3e5ec55ae0f11a99021269f09943638f1b346f2c7fbaa40e49f253b06f` (`350,070` bytes across the exact same `10` task-owned paths), packet SHA-256 `4da99d8455c054f34d32fec2f9586d1f853f18d1f122275e32a3deacb82c7704` (`439,833` bytes, supplying all four guides `AGENTS.md` `aa0b5e94a46bb193`, `docs/gemini-review.md` `aa856abbedc38d74`, `docs/code-reviews/lean-adversarial-review-prompt.md` `5e1ed89a95480691`, `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` `01bfcae91c73174f` and the verbatim Focused Recheck 1 `01a2b0b4-74f0-7c51-8399-88e810ab4daf` inline).
+- **Invocation & usage telemetry:** Fresh read-only `codex exec -m gpt-6.3-astra --ephemeral -s read-only --no-subagents --web-search disabled` (`thread_id`: `01a2b0cd-41cb-7760-a1e0-112cd49f0550`, strictly separate from advisory exploration `01a2b06d-14ac-70f3-abd6-104a579361b2`), wall time `4m13s`, exit `0`, `493,081` input tokens (`337,317` cached), `5,441` output tokens (`2,005` reasoning). Raw event log `/tmp/pi-m4-cycle8-recheck2-20261226/review_events.jsonl`; verbatim response `/tmp/pi-m4-cycle8-recheck2-20261226/review_response.md` (`13,395` bytes, SHA-256 `50549e4b97ac6fd0dcf7942ad38045fbed70bec58733ff09ea04510e3b8b8a8e`). OpenAI `m4-usage` readings before (`2026-12-26T05:22:22.604711Z`) and after (`2026-12-26T05:29:04.610686Z`) on window `reset_at = 2027-01-02T04:13:57.000000Z`: `99% → 98%` remaining (`credit_balance = 31793.4978140000` unchanged).
+
+**Verbatim Focused Recheck 2 response (`01a2b0cd-41cb-7760-a1e0-112cd49f0550`):**
+
+> ## 1. Verdict
+>
+> **Acceptance supported for Research Cycle 8.** All eleven prior defects are resolved, four improvements are implemented, one is soundly deferred with an explicit reconsideration trigger, and both evidence questions are resolved. I identified no remaining or new defects.
+>
+> The mathematical construction establishes one global positive rational coefficient sequence whose accelerated shadows and convergent real sum simultaneously avoid the specified windows at every anchor \(r\ge2\). The construction preserves the stated relaxed arithmetic and recurrence conditions while violating literal BBP anchor-prefix pinning.
+>
+> The eighteen public Lean theorem contracts and their proof arguments withstand independent source inspection. The revised checker and review records accurately address the outstanding Focused Recheck 1 findings.
+>
+> **Suspending Priority 3 is justified under the predeclared investment gate.** The countermodel defeats the specified relaxation, while the stronger reconstruction conditions recover actual BBP without supplying the missing quantitative phase estimate.
+>
+> ## 2. Defects
+>
+> None.
+>
+> ## 3. Nonblocking improvements
+>
+> None outstanding for this acceptance pass.
+>
+> The previously proposed I1 proof simplification remains appropriately deferred. Its reconsideration trigger is now explicit.
+>
+> ## 4. Open questions or missing evidence
+>
+> None affecting acceptance of the supplied revision.
+>
+> The independent execution limitations are recorded below.
+>
+> ## 5. Coverage and limitations
+>
+> ### Focused Recheck 1 dispositions
+>
+> | Item | Assessment | Independent inspection |
+> |---|---|---|
+> | D10 | **Resolved** | The checker introduction, Pass 1 loop, printed output, frozen receipt and research log consistently identify order-\(\lfloor N/2\rfloor\) telescoping for \(1\le N\le20\). The vector `[7,5,4]` is correctly attributed to `solvePrefixLcm`. |
+> | D11 | **Resolved** | The research log identifies the original `checker.py` as the pre-formalization investigation and v2/v3 as subsequent corrections and revalidations. The I1 disposition accurately describes kernel verification and the favorable initial assessment without prematurely claiming acceptance. |
+> | I1 | **Trigger implemented, proof alternative deferred** | The review record explicitly identifies substantive maintenance of `seqAccelShadowRat_steps_eq_iff_hom_shift` or downstream simplification needs as reconsideration triggers. The existing inversion proof is valid. The proposed induction alternative remains untested in Lean. |
+> | I5 | **Implemented** | `docs/proof-plan.md:606` and the Cycle 8 `Before` entry restore both coefficient 5-integrality and congruence with BBP at both prescribed normalized measurements modulo \(5^s\), alongside the height inequality. |
+> | Q2 | **Resolved on caller evidence** | The corrected Initial Review record and supplied retained-artifact receipt agree on 286,889 bytes and SHA-256 `d359d93801982a31cc8541bf60eb8e3c7e2445a3acfe9148b8ca30dbc85c0d35`. The obsolete count survives appropriately in the historical finding and its disposition. |
+>
+> The v3 checker and receipt identifiers are consistent throughout the supplied current-status records.
+>
+> | Artifact | Supplied bytes | Supplied SHA-256 prefix |
+> |---|---:|---|
+> | Original checker | — | `a32decd5545c684c` |
+> | Checker v2 | 20,208 | `4a14431d84a825fd` |
+> | Checker v3 | 20,270 | `c09214c468c6ffd0` |
+> | Receipt v3 | 1,214 | `3e4986f9e5e88971` |
+>
+> ### Earlier finding dispositions
+>
+> | Item | Assessment | Independent basis |
+> |---|---|---|
+> | D1 | Resolved | Literal anchor pinning, global initialization and the modified forcing recurrence are distinguished. The telescoping argument and positive anchor separation are mathematically sound. |
+> | D2 | Resolved | The corrected block geometry follows from \(N_r=5L_r+3\) and \(L_{r+1}=5N_r\). |
+> | D3 | Resolved | Shadow translation holds through \(k=N_r-2L_r\), while step agreement has the necessary strict endpoint. |
+> | D4 | Resolved | Estimate admissibility and window accuracy are distinguished. The sampled \(k=1172\) belongs to the extended step range. |
+> | D5 | Resolved | Earlier perturbations have inclusive block support. The previous coefficient sequence remains positive and initially equals BBP. |
+> | D6 | Resolved | The asymptotic equality concerns \(\log U_N\). The reduced cofactor retains the divisibility statement and consequent upper bound. |
+> | D7 | Resolved | The measurement theorem and docstring correctly attribute integrality and divisibility to the difference, including \(r=k=0\). |
+> | D8 | Resolved | The checker uses the weak collision threshold and exercises equality explicitly. |
+> | D9 | Resolved | Recurrence bounds, intermediate LCM divisibility, denominator sampling and the Fourier arithmetic majorant match the implementation. |
+> | I2 | Implemented | The discriminating \(r=3\) audit directly instantiates the universal collision theorem. |
+> | I3 | Implemented | Both computational helper docstrings identify their arithmetic validity conditions alongside totality. |
+> | I4 | Implemented | The checker remains bounded to the demonstrated diagnostic purpose. |
+> | Q1 | Resolved | The supplied Mathlib recurrence and Python implementation agree on the extended-GCD state update, recursive target propagation and positive-modulus remainder semantics. |
+>
+> ### Mathematical and proof-audit assessment
+>
+> | Obligation | Assessment | Consequence |
+> |---|---|---|
+> | Shift/order identity | Correct for unrestricted natural indices, including saturated subtraction. | Cross-index shift residuals supply the corresponding order-step equations. |
+> | Homogeneous kernel | Correct finite-prefix equivalence, including \(N=0\). | Global initialization plus all \(N\) matching steps reconstructs the actual BBP prefix. |
+> | Fixed rational-function rigidity | Correct for fixed polynomials, nonvanishing denominator on naturals and cofinal positive step-zero agreement. | Polynomial root counting recovers the actual coefficient law. |
+> | Common denominator envelope | Correct coefficient decomposition and denominator closure. | The prime-to-5 cofactor divides \(3^kU_N\) on the stated domain. |
+> | Block modulus | The arithmetic-progression identity, odd-product cancellation and central-binomial estimates support both bounds. | The steering grid is sufficiently fine throughout the observation windows. |
+> | Global witness | Disjoint blocks and stage stabilization establish a single coefficient sequence independent of the observation anchor. | The obstruction is simultaneous across every \(r\ge2\). |
+> | Measurement and direction preservation | The localized divisibility and unit-denominator arguments support the stated quantifiers. | The modified sequence preserves the specified arithmetic data. |
+> | Exact denominator exponent | The scaled perturbation cannot cancel the leading BBP denominator contribution for \(r\ge1,\ k\le N_r\). | The exact exponent \(2r+k\) survives reduction. |
+> | Rational and real avoidance | The steering estimate and three-error decomposition support the claimed windows. | Outcome (b) holds for the specified relaxation. |
+> | Actual BBP phase selection | Open. | Neither reconstruction nor the modified-series obstruction discharges universal visitation. |
+>
+> **The decisive distinction for D1 remains intact.** Literal pinning and matching the first \(k_r\) order steps imply
+>
+> \[
+> X_{k_r}
+> =S_{N_r}^{(A)}
+> +\sum_{k<k_r}\left(R_{N_r,k+1}^{(A)}-R_{N_r,k}^{(A)}\right)
+> =R_{N_r,k_r}^{(A)}.
+> \]
+>
+> For the constructed sequence, nonnegative perturbations and the coefficient increase at \(L_r\) instead give
+>
+> \[
+> S'_{N_r}-S_{N_r}^{(A)}
+> \ge 5\cdot16^{N_r-L_r}>0.
+> \]
+>
+> This latter inequality follows directly from the finite prefix definition, the private perturbation bounds and the public coefficient bound. The records correctly distinguish the paper telescoping argument from the formalized reconstruction results.
+>
+> **Window estimates.** The steering bound and \(B_L>145\cdot16^L\) give
+>
+> \[
+> 16^{L-1}|R'-J|<\frac1{4640}.
+> \]
+>
+> The BBP approximation and future perturbation tail contribute at most \(1/128\) and \(1/384\), respectively. Their combined bound satisfies
+>
+> \[
+> \frac1{4640}+\frac1{128}+\frac1{384}<\frac1{16}.
+> \]
+>
+> The Fourier estimate retains the factor \(1/(2B_L)\), yielding the arithmetic majorant
+>
+> \[
+> \frac{7(16^L-1)}{30LB_L}<\frac7{4350L}.
+> \]
+>
+> Multiplication by \(|h|\) gives the stated weak bound for every integer frequency, including zero.
+>
+> ### Lean audits and checker correspondence
+>
+> The supplied patch contains the library-root export, fourteen definitional checks, eighteen full-type checks and eighteen matching guarded axiom expectations. The new Lean source follows the existing module and attribution conventions. I found no proof bypass, additional external Lean dependency or hidden visitation assumption.
+>
+> The concrete audits exercise the intended boundaries, including the following discriminating cases.
+>
+> - At \(r=3\), the collision audit obtains the result from `globalCrossAnchor_shadow_window_avoidance_and_collisions 3`, with \(L=390\), \(H=256\) and \(\binom{390}{2}=75{,}855\).
+> - At \(R=1/240\), the unique increasing pair for \(L=2\) has separation \((16-1)/240=1/16\), exercising equality in the collision predicate.
+> - With moduli \([6,9,15]\), multipliers \([5,2,7]\) and target \(-17\), the successive Bézout pairs are \((-1,1)\) and \((1,-1)\). The resulting solver vector is \([7,5,4]\), satisfying
+>
+> \[
+> \frac{35}{6}+\frac{10}{9}+\frac{28}{15}
+> -\frac{-17}{90}=9.
+> \]
+>
+> The last calculation confirms the corrected D10 attribution and supports Q1 at the source-correspondence level. No general cross-language equivalence theorem is required or claimed.
+>
+> The executed ranges inferred from the embedded v3 source agree with the current documentation.
+>
+> | Check | \(r=2\) | \(r=3\) |
+> |---|---|---|
+> | Pochhammer steps | `0..47` | `0, 1, 850, 875, 975, 976, 1172` |
+> | Measurement congruences | `0..78` | `0, 1, 850, 875, 976, 1500, 1953` |
+> | Exact denominator checks | `0..39` | `0, 1, 850, 875, 976` |
+> | Observation offsets | `0..14` | `0..389` |
+> | LCM chain | \(B_{15}\mid U_{30}\mid U_{78}\) | \(B_{390}\mid U_{780}\mid U_{1953}\) |
+>
+> The dedicated telescoping loop uses `range(1, 21)` and `kh = N // 2`. The shared prefix recurrence loop ends at \(S'_{1953}\). The Fourier arithmetic checks cover \(15\le L\le40\) and \(L=390\).
+>
+> The bounded checker remains justified as diagnostic evidence under I4. Its direct Pochhammer calculation and joint construction exercise meaningful failure modes. The universal mathematical conclusions rest on the Lean development and the accompanying mathematical arguments.
+>
+> ### Strategy assessment
+>
+> The Cycle 7 investment gate explicitly permits suspension upon either a counterexample to a specified relaxation or exact reconstruction without a useful phase estimate. Cycle 8 supplies both outcomes.
+>
+> The outstanding quantitative issue is selecting the actual BBP phase inside the required observation windows. The common denominator bound, arithmetic congruences and reconstruction identities do not establish that selection. The retained cofinal near-linear collision hypothesis also remains unproved.
+>
+> The recorded Priority 3 suspension, reopening criterion and transition to the scheduled Cycle 9 strategy checkpoint are consistent with that evidence. The obstruction makes no general impossibility claim.
+>
+> ### Guides and verification limits
+>
+> I read and applied all four supplied guides in full.
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a95480691` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f` |
+>
+> **Independent inspection.** I examined the supplied ten-file staged diff against baseline `1c39dc2565e9db93b079111986e8bf4d84f90c25`, identified by supplied SHA-256 `27104f3e5ec55ae0f11a99021269f09943638f1b346f2c7fbaa40e49f253b06f` and stated size 350,070 bytes. I inspected the supplied upstream interfaces, both historical reviews and their dispositions, public and private Lean declarations, proof dependencies, audits, embedded checker, receipt and status changes. I independently reconstructed the relevant mathematical and arithmetic arguments.
+>
+> Both read-only shell session openings timed out. Consequently, I could not independently confirm the live branch, index, artifact byte counts, cryptographic digests, retained temporary files or elaborated Lean environment.
+>
+> **Caller-only verification.** The successful Lake build, `Test.lean` execution with 413 guarded axiom checks, retained Initial Review artifact verification, ordinary and optimized checker execution, 39 Python tests, documentation validation, whitespace checks and protected-file checks are caller-supplied receipts. I did not execute those validations, modify files, mutate Git, access usage meters, contact services or delegate.
+>
+> **Whole-cycle acceptance disposition.** Eleven documentation or checker defects fixed, zero remaining defects, four improvements implemented, one improvement soundly deferred with its trigger recorded, two evidence questions resolved, and zero new findings. No Lean proof or public theorem contract defect identified. Acceptance of the supplied Cycle 8 revision is supported within these verification limits.
+>
+> **`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.**
+
+**Caller dispositions & whole-cycle acceptance summary (Research Cycle 8, baseline `1c39dc2565e9db93b079111986e8bf4d84f90c25` on `m4/bbp-5adic`):**
+
+- `3` independent read-only ChatGPT Astra `gpt-6.3-astra` review passes (`01a2b09d-57c9-7b72-947f-a24489758ea1`, `01a2b0b4-74f0-7c51-8399-88e810ab4daf`, `01a2b0cd-41cb-7760-a1e0-112cd49f0550`, strictly separate from advisory exploration `01a2b06d-14ac-70f3-abd6-104a579361b2`): **`0` Lean proof or public theorem contract defects**, `11` documentation/checker defects (`D1–D11`) fixed (`0` remaining defects), `4` nonblocking improvements (`I2–I5`) implemented + `1` (`I1`) soundly deferred with explicit reconsideration trigger, and `2` evidence questions (`Q1–Q2`) resolved (`0` remaining questions).
+- Subsequent edits record final acceptance status, verbatim Focused Recheck 2 evidence, and usage checkpoints only (`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open).
