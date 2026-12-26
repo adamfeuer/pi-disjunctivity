@@ -31,20 +31,33 @@ Reserve a fresh, uninvolved Astra reviewer for [acceptance](gemini-review.md#cur
    Record evidence, remaining obligations, decision, next test and any reopening
    condition. Obtain [independent review](gemini-review.md#current-user-directed-reviewer-replacement)
    at the required gates.
-6. **Reassess and continue.** Review the decision each cycle, the
-   [strategy every three](#9-periodic-evaluation-and-strategy-revision) and the
-   [process every nine](#10-improving-the-proving-process), sooner on decisive
-   evidence. These intervals are provisional. None ends an authorized milestone.
+6. **Reassess, audit the basis, and continue.** Review the decision each cycle,
+   the [strategy and shared basis point every three](#9-periodic-evaluation-and-strategy-revision)
+   (sooner on a repeated same-wall stall or frame-level impostor seal) and the
+   [process every nine](#10-improving-the-proving-process). Update the non-blocking
+   [plain-English Frame Card](#asynchronous-human-outside-the-frame-check-ins) at
+   strategy reviews and handoffs. These intervals are provisional. None ends an
+   authorized milestone.
 
 ## 1. Mission and measures of progress
 
 The target is [hexadecimal disjunctivity of π](../PiDisjunctivity/Conjectures.lean).
 Every finite word, including leading zeros, must occur. Frequencies are unnecessary.
-For the BBP route, [M4 requires](proof-plan.md#5-prove-the-missing-universal-visitation-theorem)
+Keep **root objects** (`Real.pi`, hexadecimal word cylinders, `Int.fract (16^n * Real.pi)`,
+and fixed rational-affine transforms `(r : ℝ) * Real.pi + (s : ℝ)` for fixed
+`r s : ℚ` with `r ≠ 0` via [AffineOrbit.lean](../PiDisjunctivity/AffineOrbit.lean))
+distinct from **frame-specific objects** (`bbpRecurrence`, `bbpPartialSum`, `R_{N,k}`).
+The problem formulation and [OrbitCriteria.lean](../PiDisjunctivity/OrbitCriteria.lean)
+do not depend on BBP. For the BBP-frame route, [M4 requires](proof-plan.md#5-prove-the-missing-universal-visitation-theorem)
 the recurrence initialized at zero, every real interval with 0 ≤ a < b ≤ 1,
-every natural threshold N and some n ≥ N with a < yₙ₊₁ < b. B3 supplies tail
-decay. B4 still needs late visits and P3 needs open-interval visits. V, Hπ, T
-and π disjunctivity remain open. M5 owns final assembly.
+every natural threshold N and some n ≥ N with a < yₙ₊₁ < b (`V`). Because B2–B4
+connect `V` and late open-interval visits of `Int.fract (16^n * Real.pi)`
+bidirectionally, an unconditional non-BBP proof of late open-interval visits for
+`Real.pi` (or for `(r : ℝ) * Real.pi + (s : ℝ)` with fixed `r s : ℚ`, `r ≠ 0`,
+chosen outside the interval and threshold quantifiers) discharges `V` and
+`H(Real.pi)` equally well. B3 supplies tail decay. B4 still needs late visits
+and P3 needs open-interval visits. V, Hπ, T and π disjunctivity remain open.
+M5 owns final conjecture assembly.
 
 Report outcomes separately. State the evidence level and the before/after
 obligation, including unchanged premises.
@@ -66,8 +79,9 @@ counts, rejected ideas and publication work measure other things.
 | --- | --- | --- |
 | 0 · Verification | Does the claimed application check under the stated assumptions? | Repair elaboration locally. Escalate a semantic mismatch to the lemma. |
 | 1 · Discovery | What would establish or refute this claim? | Repeated dependence on the same missing property calls for a different construction. |
-| 2 · Proof architecture | Which chain of implications could reach the target? | When distinct chains need the same unsupported step, reconsider the portfolio. |
-| 3 · Portfolio | Which questions deserve the next block of effort? | Repeated selection of known dead ends calls for process review. |
+| 2 · Proof architecture | Which chain of implications could reach the target? | When distinct chains need the same unsupported step, audit their shared basis point and reconsider the portfolio. |
+| 2.5 · Basis point | Which early reduction or coordinate representation do all active chains share, and what structure of π did it discard? | When countermodels mimic everything visible in the current frame or `R_same ≥ 2`, launch a bounded orthogonal-basis scout without thrashing. |
+| 3 · Portfolio | Which questions and basis tracks deserve the next block of effort? | Repeated selection of known dead ends or monoculture lock-in calls for process review. |
 | 4 · Process | Which habit helped or hindered decisions? | Test one reversible change and use the evidence to guide later choices. |
 
 ## 3. Proof strategy and research portfolio
@@ -83,6 +97,184 @@ Reserve room for a different construction or a synthesis of suspended approaches
 when the likely gain justifies it. Compare proposals by what makes the implication
 true. Two presentations relying on the same missing estimate are one mechanism.
 Keep [current route choices](proof-plan.md#current-m4-priorities) in the proof plan.
+
+### Basis-point audits and bounded multi-basis exploration
+
+Logical equivalence does not guarantee equal proof-search tractability. Even a
+lossless `↔` reduction (such as `PiHexadecimalDisjunctivity ↔ V`) fixes one
+coordinate frame and hides global properties of `π`. In an AI + Lean repository,
+autoregressive context priming, existing module APIs, published literature
+framing (such as 1D Bailey–Crandall rational forcing), and strict scope
+compliance create strong **representation lock-in** and sunk-formalization bias.
+Conversely, switching bases every time a lemma is hard causes unproductive
+thrashing. Balance persistence and basis diversity with five rules:
+
+1. **Five-coordinate defining menu of π.** At strategy reviews and basis audits,
+   check whether active work sits inside a single characterization of `π` and
+   whether another coordinate supplies the missing constraint (see
+   [candidate non-BBP bases](m4-non-bbp-candidate-bases.md) for prioritized
+   mechanisms, boundary exclusions, and `Gate 0`–`Gate 1` contracts):
+   (i) radix series (BBP `∑ A(j) 16^(-j)`),
+   (ii) exponential group kernel (`e^(iπ) + 1 = 0`),
+   (iii) tunable multidimensional period integrals and Padé/Beukers families
+   with nonvanishing Wronskians,
+   (iv) Gaussian/cyclotomic and multi-radix Machin/Euler decompositions
+   coupling `2`-adic and odd-prime scales, and
+   (v) modular, theta, or continued-fraction representations.
+2. **Bounded `K = 2` Core + Scout portfolio (provisional reversible pilot).** On
+   a constrained budget (while preserving the one-active-helper/reviewer
+   ceiling), avoid both `K = 1` monoculture and wide parallel swarms. As a
+   **provisional, unmeasured allocation to be evaluated at the Cycle 9 process
+   review**, maintain at most **`K = 2` active mathematical tracks** in steady
+   state (~75–80% Primary track + ~20–25% Orthogonal-Basis Scout, time-sliced
+   or via one bounded Astra scout; when run in a separate worktree, use
+   `scout/<id>-<slug>` branches per
+   [branch and worktree naming](proof-workflow.md#branch-and-worktree-naming)).
+   Use `K = 3` only for a one-cycle
+   `Gate 0`–`Gate 1` paper/exact-arithmetic scout tournament at a strategy
+   review to pick the single `#2` scout; never run multiple unscreened Lean
+   formalization tracks in parallel. Do not interrupt a high-`VoI` binary test
+   already queued on the Primary track—finish that decisive check first, then
+   run the scout at the review/stall trigger. At Cycle 9 (and subsequent process
+   reviews), compare cumulative scout cost (including unsuccessful scouts),
+   eliminated mechanisms, new constraints, and displaced primary work against
+   single-primary execution.
+3. **Four-stage cost-escalation funnel (`Gate 0`–`Gate 3`) before Lean spend.**
+   Keep orthogonal-basis scouts out of Lean until they earn formalization budget,
+   while **preserving every mandatory independent changed-file acceptance review
+   gate** on any committed documentation, countermodel, or roadmap diff from any
+   stage:
+   - **Gate 0 (Paper Litmus Filter — single-pass check, ~2–5% of a cycle's cost,
+     unmeasured order-of-magnitude estimate):** Black-box symbol-substitution
+     check against pre-cached generic Cantor points (`ξ ∈ 3 + K_w`), frame
+     countermodels (`4C`, `F`), and period analogues (such as `Π_q^(-1)` in
+     `𝔽_q((T^(-1)))`). `Gate 0` receipts must explicitly distinguish:
+     (i) *target-domain counterexamples* satisfying every premise of the claim,
+     (ii) *frame-specific countermodels* defeating a restricted mechanism, and
+     (iii) *cross-domain analogues* (such as positive-characteristic `Π_q^(-1)`)
+     motivating closer scrutiny without automatically refuting a real-number
+     theorem. Only (i) and (ii) warrant immediate rejection of their
+     corresponding claims.
+   - **Gate 1 (Exact-Arithmetic Scale & Slack Probe — paper/Python only, no Lean):**
+     Test downstream-aligned dynamical invariants—such as Wronskian rank and, for
+     reduced rational approximations `p_n / q_n` (`gcd(p_n, q_n) = 1`,
+     `q_n = 2^(a_n) * q_{n,odd}` with `q_{n,odd}` odd), the multiplicative order
+     `ord_{q_{n,odd}}(16)` (the least `t ≥ 1` with `16^t ≡ 1 (mod q_{n,odd})`)
+     and `2`-adic preperiod `⌈a_n / 4⌉` compared against the usable shift window
+     where `abs(16^t * (p_n / q_n - π))` stays within the target interval's
+     explicit interior error margin—across scales against impostors, check
+     simplified carry-free `𝔽_q((T^(-1)))` analogues where informative, and
+     estimate asymptotic exponent slack `Δ = Gain - Loss`.
+   - **Gate 2 (Adversarial Paper Bridge):** Reduce the candidate on paper to
+     root interval hitting ([OrbitCriteria.lean](../PiDisjunctivity/OrbitCriteria.lean)
+     / [AffineOrbit.lean](../PiDisjunctivity/AffineOrbit.lean))—or to a
+     separately stated, strictly weaker open benchmark on `π` itself (kept
+     explicitly distinct from a sufficient bridge to universal visitation)—and
+     subject it to an exploratory adversarial critic pass (which **never**
+     substitutes for independent changed-file acceptance review). Passing
+     `Gate 2` requires surviving with **at most one** (including zero, when the
+     paper proof is already complete) **non-conjunctive, non-reformulative**
+     remaining analytic obligation that supplies an identifiable new source of
+     leverage on `π` and a discriminating next test (`↔` reformulations of `V`
+     or bundled conjunctions of old gaps do not pass).
+   - **Gate 3 (Lean Formalization Investment):** Only `Gate 2` survivors earn
+     Lean proof implementation investment; both `Gate 3` Lean changes and any
+     committed `Gate 0`–`Gate 2` documentation/roadmap artifacts undergo normal
+     independent changed-file acceptance review.
+4. **Portfolio decision metrics (no fake completion percentages).** Compare
+   tracks using: (a) expected Value of Information per total cost (`VoI / Cost`,
+   retaining uncertainty), (b) **Same-Wall Recurrence Count (`R_same`)** —
+   consecutive cycles reducing to the same underlying missing estimate in new
+   notation, (c) **Frame-Artifact vs. True-Impostor diagnosis** — whether a
+   blocking countermodel mimics `π` itself or only what the current frame kept
+   (e.g., `4C(n)` sums to `0` and fools only local-pole frames), (d) asymptotic
+   exponent slack `Δ`, and (e) **Traction-Ladder Rung** (`Rung 0`: `↔`
+   reformulation; `Rung 1`: carry-free/restricted-prime analogue or new
+   countermodel class eliminated; `Rung 2`: new unconditional theorem on `π`,
+   such as pushing `(δ, 1 - δ)` visits past `δ < 1/17` or non-`2`-automaticity).
+5. **Symmetric route-stopping and demotion criteria (no sunk-cost immunity).**
+   Stopping a route freezes active cycle spend while retaining all checked Lean
+   modules for reuse under normal build and audit validation. Incumbent BBP and
+   Scout routes obey the **same four triggers**:
+   - *Hard Asymptotic Refutation (`Δ < 0`):* Minimum method losses provably
+     exceed maximum gain at target scale → **Retire permanently**.
+   - *Representation Sufficiency Seal (Impostor Wall):* Every tractable
+     invariant visible in the frame is shared by an avoiding/collapsing impostor,
+     and separation requires an identity native to another basis → **Suspend
+     immediately** (do not assign scout expenditure to a sealed route; promote an
+     eligible unrefuted scout if available, or open a fresh bounded investigation
+     in the basis housing that identity).
+   - *Three-Cycle Premise-Renaming Stall (`R_same = 3`):* Three consecutive
+     cycles yield only `↔` wrappers or repaired claims hitting the same open
+     estimate, with zero new countermodel class cleared and zero Traction-Ladder
+     advance → **Freeze / Demote from Primary** with an explicit Reopening
+     Condition (promoting an eligible unrefuted scout if one is active, or
+     selecting a new bounded investigation rather than promoting any rejected
+     candidate).
+   - *Portfolio Dominance Crossover:* An eligible Scout clears `Gate 1` +
+     `Gate 2` with higher `VoI / Cost` while Primary stalls → **Carbon promotes
+     the Scout to Primary within M4**, retaining the outgoing Primary in the
+     Scout slot only if it remains unsealed/eligible for scout expenditure (and
+     suspending it otherwise). Carbon records any such in-scope priority change
+     in the log and proof plan and flags it prominently on the Frame Card for
+     review at the next user check-in without halting unattended M4 work; any
+     change extending beyond M4's root visitation target, M5 boundary, or
+     budget/trust rules still requires prior user authorization.
+
+### Framing-bias circuit breakers and clean-room scouts
+
+Minimize autoregressive, API, and literature framing bias with three habits:
+
+- **Clean-room scout prompts.** When consulting a fresh helper on an orthogonal
+  basis, omit BBP files, `bbpRecurrence`, and 1D Bailey–Crandall framing from
+  the initial prompt. Supply only the root goal (`closure (hexadecimalOrbit Real.pi) = [0,1]`
+  and fixed rational-affine invariance `(r : ℝ) * Real.pi + (s : ℝ)` for fixed
+  `r s : ℚ`, `r ≠ 0`), the representation-free `Gate 0` barrier sheet
+  (distinguishing target-domain Cantor `3 + K_w` counterexamples, frame
+  countermodels, and cross-domain period analogues), and a one-line exclusion
+  noting that Track A already covers 1D BBP rational recurrences. Restore full
+  repository history before substantive `Gate 2`–`Gate 3` investment.
+- **Terminology hygiene.** Never label adapter-specific sequences (`y_n`, `S_n`,
+  `H(z)`, `R_{N,k}`) "native problem objects"; call them `<Frame>-frame objects`
+  and reserve `root objects` for `Real.pi`, digits, cylinders, and `hexadecimalOrbit`.
+- **No in-frame defensiveness.** When the user or an independent reviewer
+  questions a foundational basis or proposes an outside angle, do not
+  reflexively defend the incumbent route from sunk formalization. Explicitly
+  list what the incumbent frame discards, test the outside angle fairly at
+  `Gate 0`, and compare both on expected `VoI / Cost`.
+
+### Asynchronous human outside-the-frame check-ins
+
+Human spot-checks from outside day-to-day tactic work are a high-leverage
+antidote to framing bias, provided they **never block unattended autonomous
+persistence** and **never bury the human in internal frame jargon**.
+
+1. **Five-line plain-English Frame Card.** Maintain a five-line card at the top
+   of the active handoff ([m4-handoff.md](m4-handoff.md), templated in
+   [handoff-template.md](handoff-template.md)), updated at every strategy review
+   and session/budget handoff in **everyday plain language (no project-defined
+   Lean names, internal variable/label codes, or unexplained specialist terms)**:
+   (1) *Main Goal*, (2) *Main Approach (~80% provisional pilot)*,
+   (3) *What This Leaves Out About π*, (4) *Backup Approach (~20% provisional
+   pilot)*, and (5) *Where We Might Be Fooling Ourselves* (one blunt sentence
+   naming why the current main approach might be a mirage, plus any pending or
+   executed change of the main approach). Keep technical details in the
+   surrounding handoff below the card.
+2. **Natural non-blocking touchpoints.** Pair human frame reviews with natural
+   session boundaries—allowance/session resets, 9-cycle process reviews, and
+   Primary-basis swap recommendations—never pausing mid-block inside an
+   authorized run.
+3. **Reusable outside-the-frame red-team questions.** At check-ins (or self-audits
+   when operating unattended), test the portfolio against five plain-language prompts:
+   - *Strip away project definitions: what exact properties of π does our current
+     approach actually use, and could a non-π number share all of them?*
+   - *What hidden coordinate assumption do all of our active priorities share?*
+   - *Are we working here because it nears π, or because 30+ Lean files make
+     this neighborhood convenient?*
+   - *If our primary track fails 10 cycles from now, what killed it—and can we
+     test that failure mode on paper today?*
+   - *How would we state our exact bottleneck to a geometer or CS theorist who
+     has never heard of BBP?*
 
 ### Cross-model collaboration
 
@@ -372,17 +564,29 @@ uncertainties and reversal conditions. Reconcile the lists using the
 record the limit and complete the strategy review locally.
 
 1. Reconstruct the shortest credible chain to the exact target. Compare open
-   premises with the previous review. Which obstacles recur across routes?
-2. Inspect partial paths for new joins. Which missing capability could a distant
-   field supply? Consider a synthesis cycle if joining fragments has high value.
-3. Rank the next questions by likely learning, impact, cost, uncertainty and
-   diversity. Decide what to retain, reorder, combine, replace or suspend and
-   what would reopen it. Explain an unchanged strategy too.
-4. Record the decision once in the log. Change [route priorities](proof-plan.md#current-m4-priorities)
+   premises with the previous review. Which obstacles recur across routes (`R_same`)?
+2. **Run the Basis-Point Audit.** Name the coordinate frame or early reduction
+   shared by active tracks, check the five-coordinate defining menu of `π` for
+   discarded structure, test whether blocking countermodels are frame artifacts,
+   and check all active tracks (including BBP) against the four symmetric
+   stopping/demotion criteria. If `R_same ≥ 2`, a frame-level impostor sealed
+   the previous statistic, or no orthogonal scout is active, run or advance a
+   bounded `Gate 0`–`Gate 1` clean-room scout under the `K = 2` portfolio rule.
+3. Inspect partial paths for new joins (including whether an orthogonal scout
+   supplies a missing premise for a checked conditional bridge). Consider a
+   synthesis cycle if joining fragments has high value.
+4. Rank the next questions by likely learning (`VoI / Cost`), impact, cost,
+   uncertainty, Traction-Ladder potential, and basis diversity. Decide what to
+   retain, reorder, combine, replace or suspend and what would reopen it.
+   Explain an unchanged strategy or monoculture retention explicitly.
+5. Record the decision once in the log and refresh the five-line plain-English
+   Frame Card at the top of the handoff. Change [route priorities](proof-plan.md#current-m4-priorities)
    and contracts in the proof plan within authorization, dependencies and open
    hypotheses in the blueprint, execution changes in the workflow and strategy
-   rules here. Link evidence in the handoff. Escalate changes outside scope to
-   the user. Never weaken the target.
+   rules here. Link evidence in the handoff. Flag any in-scope Primary/Scout
+   basis swap prominently on the Frame Card for user review at the next
+   check-in, and escalate changes outside authorized scope to the user. Never
+   weaken the target.
 
 ## 10. Improving the proving process
 
@@ -527,3 +731,9 @@ probes, exact audits, record ownership and capture checks.
 The [Carbon guidance handoff](carbon-review-improvements-handoff.md) records
 adversarial guides and whole-cycle dispositions. The
 [current procedure](gemini-review.md) owns their operational requirements.
+
+Deferred to-do (2026-12-25): write up the pre-compiled multi-gate barrier filter,
+Basis-Point Audit methodology (questioning representation lock-in under bounded
+compute without thrashing), and accompanying Lean barrier-wrapper code as a
+rigorous paper with an extracted frozen companion artifact repo at submission;
+tracked in [standalone-paper-draft.md](standalone-paper-draft.md#deferred-publication-and-companion-artifact-plan).

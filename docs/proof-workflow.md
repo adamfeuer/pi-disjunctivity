@@ -103,8 +103,8 @@ Test — decisive check and possible decisions for pass / fail / inconclusive
 After — evidence and limits, π obligation before and after, other outcomes
 Repair or synthesis — provisional decision before repair, change, test result and remaining gap
 If consulted — Carbon's prior choice, Astra's contribution, disagreement, evidence and cost
-Decision — reason, cost if known, next bounded question or reopening condition
-Review when due — strategy or process decision, changed record, next review
+Decision — reason, cost if known, next bounded question or reopening condition (track R_same & Traction-Ladder rung)
+Review when due — strategy/basis-point or process decision, Frame Card update, changed record, next review
 ```
 
 Before substantive development, record:
@@ -208,6 +208,7 @@ prompt. Reuse the same research cycle number across passes. No nested delegation
 | Mode | Material to supply | Expected return |
 | --- | --- | --- |
 | Independent exploration | Exact problem, established facts, essential failures and constraints. Omit preferred strategy and proposed solution initially. | A candidate path and its first unsupported step |
+| Clean-room orthogonal-basis scout | Root goal (`closure (hexadecimalOrbit Real.pi) = [0,1]` + fixed rational-affine invariance `(r : ℝ) * Real.pi + (s : ℝ)` for fixed `r s : ℚ`, `r ≠ 0`), representation-free `Gate 0` barriers (distinguishing target-domain Cantor `3 + K_w` counterexamples, frame countermodels, and cross-domain period analogues), and one-line exclusion of the incumbent frame (`bbpRecurrence` / 1D Bailey–Crandall forcing). Omit BBP files/definitions initially; restore full history before `Gate 2`–`Gate 3` investment. | A non-BBP candidate basis, its `Gate 0` survival classification, and a `Gate 1` exact-arithmetic scale/slack check |
 | Collaborative synthesis | Both proposals, full relevant history, inputs, outputs and losses | A connecting lemma or demonstrated mismatch |
 | Adversarial examination | Complete argument, relevant sources, assumptions and evidence | Strongest objection, surviving gap and distinguishing test |
 | Independent reconstruction | Exact claim and permitted inputs with the derivation withheld | Independently derived steps or the point reconstruction fails |
@@ -369,6 +370,34 @@ Compiler errors and `trace_state` supply file-based feedback. Native LSP tools
 have also been tested; the [capability record](b2-tool-evaluation.md#persistent-installation-and-native-host-follow-up)
 owns their availability and remaining limits. Preserve the shell fallback.
 CI retains the Lean build and axiom audit alongside offline process checks.
+
+## Branch and worktree naming
+
+Stay on the currently checked-out branch during a session unless the user
+explicitly asks to create or switch branches. Do not create a new branch per
+research cycle: record individual cycles as reviewed commits along the active
+multi-cycle branch. Keep historical `feature/attempt-*` references intact as
+dated snapshots; use this two-tier naming scheme prospectively when creating
+new branches or parallel worktrees:
+
+- **`m4/<basis-slug>`** (or `m<N>/<basis-slug>` for later milestones) —
+  long-lived primary proof-campaign trunk across multiple cycles (for example,
+  `m4/bbp-5adic` or `m4/pade-wronskian`), merged into `main` via pull request
+  at milestone or major review boundaries (such as Cycle 9).
+- **`scout/<id>-<slug>`** — isolated parallel-worktree branch for bounded
+  `Gate 0`–`Gate 2` orthogonal-basis scouts (for example,
+  `scout/s1-pade-wronskian` or `scout/s2-multiradix-circle`).
+- **`meta/<slug>`** — process, handbook, or offline-tooling updates in a
+  parallel worktree (for example, `meta/basis-point-audits`).
+- **`paper/<slug>`** — standalone paper or companion-artifact work (for
+  example, `paper/barrier-filter`).
+
+When integrating a parallel worktree branch (`scout/*` or `meta/*`) back into
+the active `m4/*` trunk, merge the latest `m4/*` trunk into the parallel branch
+locally first, reconcile shared tracking records, run the required local checks
+(`tools/check_docs.py`, process unit tests, `git diff --check`, and
+`lake build` + `lake env lean Test.lean` when `.lean` files changed), push the
+parallel branch, and open a conflict-free pull request targeting `m4/*`.
 
 ## Regular remote publication
 

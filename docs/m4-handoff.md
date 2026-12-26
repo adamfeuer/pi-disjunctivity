@@ -13,6 +13,256 @@ At the next authorized strategy checkpoint compare provisional choices with
 actual decisions. Evaluate the added cost and benefit at process review.
 V, its indexing and all theorem contracts remain unchanged.
 
+### Active M4 session checkpoint — 2026-12-25 (Research cycles 1–6 + meta-proving basis-audit update)
+
+#### Plain-English Frame Card (updated 2026-12-25)
+
+1. **Main Goal:** Prove that every finite string of base-16 digits appears somewhere in the base-16 expansion of π.
+2. **Main Approach (~80% provisional pilot):** Approximate shifted multiples of π using fractions from a classic 1997 four-term base-16 formula (sped up with powers of 5) and try to prove those consecutive shifts cannot bunch up into a small set of buckets.
+3. **What This Leaves Out About π:** Our current approach leaves out what circles and waves tell us about π, as well as other ways of approximating π with flexible families of fractions—relying only on that one four-term fraction formula and the single fact that π is not a fraction.
+4. **Backup Approach (~20% provisional pilot):** Queued for our next strategy check-in (tested on paper and exact arithmetic first, before writing any formal proof code): building flexible families of fraction approximations to π where neighboring fractions cannot collapse onto one another, ahead of linking base-16 digit shifts with base-3 or base-5 shifts.
+5. **Where We Might Be Fooling Ourselves:** Our finite tests separate π from five misleading examples, but modified formulas can still produce matching fractions at any single scale, and we still lack a reason why π's spread-out behavior must continue at every larger scale.
+
+- **Checkout & cycle count:** `feature/attempt-11` / `feature/attempt-11-parallel`
+  from baseline `3900280` (Cycle 1 published at `512d71d`, Cycle 2 published at
+  `abab035`, Cycle 3 & Strategy Review published at `4fa7960`, Cycle 4 published
+  at `0cf1354`, Cycle 5 published at `1cdb294`, Cycle 6 & Strategy Review
+  published at `865e5ca`, and parallel meta-proving / non-BBP scout breakdown
+  published at `b56f6ff` and `03bcfc0`). Completed **Research cycles 1, 2, 3,
+  4, 5, and 6** plus the scheduled **Cycle 3 and Cycle 6 Strategy Reviews**
+  under the 2026-12-24 unified research process (the 2026-12-25 meta-proving &
+  non-BBP candidate-bases updates add Basis-Point Audits, framing-bias controls,
+  the `K = 2` `Gate 0`–`Gate 3` multi-basis funnel, symmetric route-stopping
+  criteria, this Plain-English Frame Card, and [m4-non-bbp-candidate-bases.md](m4-non-bbp-candidate-bases.md)
+  without advancing the research cycle count)
+  ([Cycle 1 receipt](research-log.md#research-cycle-1--2026-12-25--dyadic-permitted-shift-equivalence-irrational-sum-countermodels-and-wall-c-anchor-rigidity),
+  [owner](m4-fourier-windows.md#exact-sparse-window-equivalence-irrational-sum-countermodels-and-wall-c-dyadic-rigidity);
+  [Cycle 2 receipt](research-log.md#research-cycle-2--2026-12-25--weyl-free-one-sided-bbp-disjunctivity-and-intermediate-block-transfer-test),
+  [owner](m4-one-sided-disjunctivity.md);
+  [Cycle 3 & Strategy Review receipt](research-log.md#research-cycle-3--scheduled-strategy-review--2026-12-25--multi-shift-bbp-non-collapse-gate-12-annihilation-and-accelerated-5-adic-shadow-strategy),
+  [owner](m4-multishift-noncollapse.md);
+  [Cycle 4 receipt](research-log.md#research-cycle-4--2026-12-25--accelerated-5-adic-bbp-shadows-unconditional-1--5k-grids-and-r--3-4-gate-collision-separation),
+  [owner](m4-accelerated-5adic-shadows.md);
+  [Cycle 5 receipt](research-log.md#research-cycle-5--2026-12-25--collision-to-visitation-bridge-top-octave-4-c-non-separation-eulerbeta-steps-and-52r-1-chord-slope-incidence),
+  [owner](m4-collision-visitation-bridge.md);
+  [Cycle 6 & Strategy Review receipt](research-log.md#research-cycle-6--scheduled-strategy-review--2026-12-25--uniform-o_i1-fourier-exceptional-direction-lists-projective-5-adic-arithmetic-lifts-and-25-decimation-strategy),
+  [owner](m4-exceptional-direction-lifts.md)).
+  Next scheduled strategy review: **cycle 9**; process review: **cycle 9**.
+- **OpenAI usage baseline, expanded authorization & checkpoints (Carbon tracked separately):**
+  Account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, plan `prolite`, weekly window
+  (`604800`s) `reset_at: 2026-12-27T00:55:01.000000Z`, credit balance
+  `31793.4978140000` unchanged across all readings (`0` paid credit spend;
+  schema 1, exit 0, nonstale):
+  - Session start `2026-12-25T01:07:21.277381Z`: `38%` remaining (`62%` used).
+  - Cycle 1 Astra exploration + acceptance reviews (`01a2aacd`, `01a2aad8`,
+    `01a2aae0`, `01a2aae4`): `36%` remaining (`2` points charged conservatively).
+  - Cycle 2 acceptance reviews (`01a2ab02`, `01a2ab0d`, `01a2ab17`), Cycle 3
+    Strategy Review (`01a2ab2d`), and Cycle 3 acceptance reviews (`01a2ab3d`,
+    `01a2ab4c`, `01a2ab56`, reading `2026-12-25T03:56:11.198151Z`): `35%`
+    remaining (`65%` used; `3` points used from `38%` baseline).
+  - **Expanded user authorization (2026-12-25 UTC / 2026-12-24T20:15-08:00):**
+    User explicitly authorized using the **entire remaining `35%` ChatGPT weekly
+    allowance window (`35% → 0%` remaining) until `2026-12-27T00:55:01Z`**,
+    pausing (or requesting explicit confirmation before using a banked reset) if
+    the weekly window reaches `0%`, while keeping paid spending-credit debits at
+    `0` (`credit_balance = 31793.4978140000`).
+  - Cycle 4 independent acceptance review (`01a2ab7a-195b-7be2-bf66-5b887fd967eb`,
+    `01a2ab89-8ac0-7e70-9d0f-2833bd0976c6`, reading `2026-12-25T04:53:57.554473Z`):
+    `33%` remaining (`67%` used; `5` points used from `38%` session baseline,
+    `33%` authorized weekly allowance remaining).
+  - Cycle 5 independent Astra exploration (`01a2ab92-9f32-7023-8aa7-adc07a03c270`,
+    `33%` remaining) and independent acceptance review (`01a2ae17-94da-7523-931e-23576e3f17cb`,
+    `01a2ae26-5e62-7753-9ff4-26d3b79de928`, `01a2ae2b-e08e-70f3-9531-63bd79c705ed`,
+    reading `2026-12-25T17:08:38.895210Z`): `29%` remaining (`71%` used; `9` points
+    used from `38%` session baseline, `29%` authorized weekly allowance remaining,
+    `31793.4978140000` credits unchanged).
+  - Scheduled Cycle 6 Strategy Review (`01a2ae32-9332-7b31-9d03-66f713e764e0`,
+    reading `2026-12-25T17:24:46.100431Z`): `29%` remaining (`71%` used;
+    `31793.4978140000` credits unchanged); Cycle 6 independent acceptance reviews
+    (`01a2ae64`, `01a2ae75`, `01a2ae7c`, `01a2ae82`, `01a2ae85`, reading
+    `2026-12-25T18:47:20.721867Z`): `24%` remaining (`76%` used; `14` points used
+    from `38%` session baseline, `24%` authorized weekly allowance remaining,
+    `31793.4978140000` credits unchanged; Cycle 6 accepted).
+  - Meta-proving process update pre-review baseline (`2026-12-25T21:38:44.469190Z`
+    and `2026-12-25T21:44:55.593080Z`, same account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`,
+    `prolite`, `reset_at: 2026-12-27T00:55:01.000000Z`, `stale: false`): `21%`
+    remaining (`79%` used, reflecting intervening account-wide usage charged
+    conservatively; `credit_balance = 31793.4978140000` unchanged, `0` paid credit
+    spend). Post-initial-review reading (`01a2af2a-6228-7bc3-aff0-6d5689bbc9fa`,
+    `2026-12-25T21:48:00.796594Z`): `21%` remaining (`0` points drop). Pre-recheck-1
+    (`2026-12-25T21:52:50.436079Z`) and post-recheck-1 (`01a2af31-989e-7b30-ab82-76f1424d16f3`,
+    `2026-12-25T21:54:53.185645Z`): `20%` remaining (`1` point charged conservatively
+    across the account window). Pre-recheck-2 (`2026-12-25T21:57:30.958153Z`) and
+    post-recheck-2 (`01a2af35-cea8-7803-a92c-63da8a4dcd41`,
+    `2026-12-25T21:59:23.788305Z`): `20%` remaining (`0` points drop). Pre-recheck-3
+    (`2026-12-25T22:00:56.649240Z`) and post-recheck-3 (`01a2af39-038c-7f43-8205-37ffe1448ab2`,
+    `2026-12-25T22:02:28.146272Z`): `20%` remaining (`0` points drop; `20%`
+    authorized weekly allowance remaining, `credit_balance = 31793.4978140000`
+    unchanged).
+  - Non-BBP candidate-bases note (`docs/m4-non-bbp-candidate-bases.md`) pre-work
+    baseline (`2026-12-25T22:11:45.974110Z` and `2026-12-25T22:15:30.752826Z`,
+    same account/window `reset_at: 2026-12-27T00:55:01.000000Z`): `19%`
+    remaining (`81%` used). Post-initial-review
+    (`01a2af46-5fa7-7f72-8033-c07b725a13d7`, `2026-12-25T22:18:23.085960Z`),
+    pre-recheck-1 (`2026-12-25T22:22:35.920707Z`), and post-recheck-1
+    (`01a2af4c-db6c-7e93-adf5-352b4dccf0c7`, `2026-12-25T22:25:22.098694Z`): `19%`
+    remaining. Pre-recheck-2 (`2026-12-25T22:31:27.677137Z`), post-recheck-2
+    (`01a2af55-1bd4-7fb1-90dc-18e149e48c41`, `2026-12-25T22:34:36.389845Z`), and
+    pre-recheck-3 (`2026-12-25T22:46:36.241937Z`, same `reset_at:
+    2026-12-27T00:55:01.000000Z`): `18%` remaining (`1` point observed across the
+    closed `2026-12-27T00:55:01Z` segment). Post-recheck-3 readings
+    (`01a2af63-3d3c-7560-a7f7-44db51d02ad2`, `2026-12-25T22:49:34.182550Z` and
+    `2026-12-25T22:49:52.251698Z`, `stale: false`): endpoint reported a new
+    rolling `604800`s window (`reset_at: 2027-01-01T22:49:34Z` /
+    `2027-01-01T22:49:52Z`, `remaining_percent: 100%`, `used_percent: 0%`, with
+    `available_resets: 1`, `confirmed_reset_uses: 3`, and `credit_balance =
+    31793.4978140000` unchanged—no banked reset redeemed and `0` paid credit
+    spend; take a fresh baseline reading before any new OpenAI session).
+  - `README.md` status & multi-gate filter summary independent acceptance reviews
+    (`01a2af92-6071-7db1-92ba-e4a2567de9f1`, `01a2af97-b3f1-7ce0-a5e3-2d6b3cd33538`,
+    `01a2af9c-572c-7741-8f8f-3bd5d7b0901c`, new window `reset_at:
+    2027-01-01T22:58:06.000000Z`, `2026-12-25T23:37:04.858982Z` →
+    `2026-12-25T23:51:52.555914Z`, `stale: false`): `98%` → `97%` remaining
+    (`1` point observed across three review passes, `credit_balance =
+    31793.4978140000` unchanged, `0` paid credit spend).
+  - Standalone multi-gate filter & Basis-Point Audit briefing
+    (`docs/multi-gate-filter-briefing.md`) independent acceptance reviews
+    (`01a2afa8-8a95-7a90-8768-b65c7c3b692d`, `01a2afaf-d227-7100-9e6a-7e7a6c7a864d`,
+    `01a2afb5-3d4a-7251-9d2d-f9201e05e119`, same window `reset_at:
+    2027-01-01T22:58:06.000000Z`, `2026-12-25T23:57:46.975918Z` →
+    `2026-12-26T00:18:35.748821Z`, `stale: false`): `97%` → `96%` remaining
+    (`1` point observed across three review passes, `credit_balance =
+    31793.4978140000` unchanged, `0` paid credit spend).
+- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–6:**
+  - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
+    shared invariants; synthesizing Astra's rational-perturbation test produced
+    Wall-C Dyadic-Anchor Rigidity, sharpening reopening triggers to global `ℚ(n)`.
+  - *Cycle 2:* Pre-review draft over-generalized generic-shift `hblock` small-block
+    failure; review repair (`D3, D7, D8, I2`) measured `0/14` small-block `[12/16, 13/16)`
+    visits at `N = 36` (`1 ≤ t < 240`) and suspended unguided `(hcell, hblock)`
+    searches in favor of multi-shift operators.
+  - *Cycle 3 & Strategy Review:* Countermodel `(D, D - 4C)` retired cofinal
+    positive *desert-index* (`n ≥ 1`) top-octave denominator coprimality without
+    global `c_n ∈ ℚ(n)` or complementary `{1, 5}` vs. `{3, 7} mod 8` residue-class
+    allocation before formalization; Astra's independent Strategy Review (`01a2ab2d`)
+    caught `1/17 < 16/257 < τ_TM < 271/4352` and specialized Carbon's moment-cancelling
+    Rank 1 to `R_{N,k} = (16/15)^k ∇^k S_N` (`N = (5^(2r)-1)/8, k = ⌊N/2⌋`),
+    adopted with `b_N`-thickened cylinder avoidance transfer (`D4`).
+  - *Cycle 4:* Reusing `FiveAdicNonCancellation.lean` eliminated duplicate 5-adic
+    prefix valuation code and showed `16 - 1 = 15` + `p ≤ 5^(2r) + 4` gives an
+    **Euler-cover-free** `< 1/5^k` complete-period grid for every `r ≥ 1` (while
+    `p ≤ 5^(2r) + 8 < 2*5^(2r) + 1` gives the same `G^*_{N,k} ≥ 5^k` grid on
+    `A_*(n)`, substantiating suspension of grid amplification); Cycle 4 review
+    repair (`01a2ab7a`: `D1, D5, Q2`) sharpened the `V`-sufficiency target to
+    `∀ ε > 0, ∀ r_0, ∃ r ≥ r_0, E_{N_r}(H_r) ≤ L_r^(1+ε)` and replaced the naive
+    binomial top-octave pole test with `p ∤ F_{N-m_p}` (`24/24` surviving at
+    `r = 2`, `414/414` at `r = 3`, general cofinal survival open for Cycle 5).
+  - *Cycle 5:* Carbon recorded its provisional plan (`scratch/cycle5_carbon_provisional.md`,
+    SHA-256 `faf5b081...`: formalizing `I5` + `I6` + Euler–Beta step cancellation +
+    testing `{1,5}`–`{3,7}` cross-stratum dispersion) before consulting independent
+    Astra exploration (`01a2ab92-9f32-7023-8aa7-adc07a03c270`). Synthesizing both
+    retired pure `{1, 5} mod 8` top-octave survival (`4 C` local isomorphism +
+    `20/21,625` sporadic half-order vanishings incl. `(33, 16, 257)` + finite-scale
+    irrational twist `R_B(m)`) and converted the Priority 2 collision problem into
+    a `5^(2r-1)` chord-slope incidence graph on `(ZMod (5^(2r-1)))^2`, where the
+    slope-averaged first moment is unconditionally `O(L log L)` (`∑_c C(c) ≤ (2r-1) L^2`)
+    and finite `r = 3` variance `V_1953 / L^2` observes `0.5595` on `A(n)` vs.
+    `> 820.63` across the five tested controls.
+  - *Cycle 6 & Scheduled Strategy Review:* Carbon recorded its pre-consultation
+    provisional ranking (`scratch/cycle6_provisional_strategy_ranking.md`, SHA-256
+    `6ab6c3b8...`: proving vertical shear invariance + complete-period coset
+    realization, formalizing the Pochhammer closed form, suspending unconditioned
+    single-anchor coset reparametrizations, and ranking multi-order Pochhammer/Padé
+    Wronskians + dual-stratum `{1,5}`–`{3,7}` coupling). Independent Astra Strategy
+    Review (`01a2ae32-9332-7b31-9d03-66f713e764e0`) converged on suspending
+    unconditioned chord-slope moment escalation, exposed the sparse-zero normal-number
+    strength mismatch on global collision variance, and contributed fixed-hole `O_I(1)`
+    Fourier exceptional lists, denominator-cutoff projective `5`-adic compatibility
+    `a_{r+1} ≡ a_r mod 5^(2r)`, the `7`-pole power-of-three twist
+    `R~_B = 4C + 3^(-B)*(A - 4C)`, and joint `25`-decimation `101`-adic logarithmic
+    prime-ideal separation; initial Cycle 6 acceptance review (`01a2ae64`, `I2`)
+    then observed that at `j = 1` (`ρ = 1 - i`) both `A` (`16 - 16i`) and `4C` (`32`)
+    have `(101, i - 10)`-unit logarithmic weights, narrowing Cycle 7 to pilot the
+    weighted `(A, 4C)` inherited/complementary decimation identity (with finite-boundary
+    terms) before expanding to a 5-model valuation matrix or any transcendence work.
+- **Mathematical status (`V` / M4 remain open):**
+  - *Cycle 1 (`DyadicComparison.lean`, `6` public theorems):* Sparse `2^s + J_s`
+    equivalence (`↔`), irrational-sum Models I & II, Wall-C dyadic anchor rigidity.
+  - *Cycle 2 (`OneSidedBBPDisjunctivity.lean`, `12` public theorems):* Weyl-free
+    disjunctive non-normal `dipole17BBPConst`, strict quarter-interior `17`-cover
+    prefix hits, joint `(hcell, hblock)` sufficiency on `π`, analytic `4 C` / `F`
+    target-visit cancellation, and `N = 36` `0/6` & `0/14` diagnostic.
+  - *Cycle 3 (`MultiShiftNonCollapse.lean`, `10` public theorems):* `↔` equivalence
+    with `V` for all `M_u ≠ 0`, sufficient `δ < 1/17` irrational non-collapse,
+    unconditional cofinal `(δ, 1 - δ)` visits via `irrational_pi`, and annihilation
+    of `4 C(n)` (`n ≥ 1`) and `F(n)` (`n ≥ 15`) outside `(1/18, 17/18)`.
+  - *Cycle 4 (`AcceleratedFiveAdicShadow.lean`, `20` public theorems, `343`
+    repo-wide `#print axioms` guards in `Test.lean`):* Kernel-checks Borel–Laplace
+    integral representation `bbpTail_eq_integral`, exponential linear-window shadow
+    `abs(16^(N+t)*π - 16^t*R_{N,k}) ≤ 16^t*(4/15)^(k+1)` (`2k ≤ N+1`), Euler-cover-free
+    factorization `den(R_{N,k}) = 5^(2r+k)*D` (`D.Coprime 10`, `(p-1).factorization 5 ≤ 2r-1`)
+    and `< 1/5^k` complete-period discrepancy at `N = (5^(2r)-1)/8` (`r ≥ 1`),
+    `A_*(n)` negative control, wrap-around `b`-thickened single-arc grid count
+    `< m*((v-u)+2b)+1`, and Cauchy–Schwarz `L^2 ≤ card(image f)*(L + 2*strictCollisionCount L f)`,
+    plus certified `r = 3` (`N = 1953, L = 390, H = 256`) `390` two-hex-digit
+    cell assignments of `π` (`190 / 256` distinct cells occupied) and
+    `E_π(256) = E_shadow(256) = 608` 4-Gate separation.
+  - *Cycle 5 (`CollisionVisitationBridge.lean`, `7` `@[expose]` defs + `20` public
+    theorems, `363` repo-wide `#print axioms` guards in `Test.lean`, discharging
+    Cycle 4 `I5–I7`):* Kernel-checks base-`B` digit avoidance `(B - 1)^q`, padded
+    sub-block bound, computable `ratHexNearCollisionCount`, explicit `|bbpTail n| +
+    16^(L+m)*(4/15)^(k+1)` recurrence visit transfer (`I6`), and unconditional
+    asymptotic collision-to-`V` sufficiency `bbpRecurrence_hitsOpenIntervals_late_of_subquadratic_collisions`;
+    exact linear-form top-octave `{1, 5} mod 8` pole criterion `p ∣ den(R_{N,k}) ↔
+    ¬ p ∣ F_k(N - p/8)` and half-order `(33, 16, 257)` cancellation witness;
+    Gate-1 `4 C` top-octave `1 mod 4` local isomorphism + `|R_{N,k}^(4C)| ≤ (1/2)*(4/15)^k`
+    `100%` collision collapse (`I5`, paired with paper irrational-sum twist `R_B(m)`);
+    pole-cancelling Euler–Beta step `bbpAccelShadow_succ_sub_eq_integral` + strict
+    alternating `π` brackets; and `ZMod M` neighbor-shift domination, injective
+    `5`-adic chord abscissae `x_i = (16^i - 1)/5 mod 5^s`, and unconditional
+    first-moment bound `∑_c chordSlopeCollisionCount s L b c ≤ s * L^2` (`I7`
+    full exact tuple/dictionary/integer-variance assertions verified in
+    `/tmp/pi-m4-cycle5-dispersion-20261225/checker_v3.py`, SHA-256 `ee84ddb5...`).
+  - *Cycle 6 (`ExceptionalDirectionLift.lean`, `4` `@[expose]` defs + `15` public
+    theorems, zero `WeylDifferencing` modules in its `14`-module transitive project
+    closure, `378` repo-wide `#print axioms` guards in `Test.lean`):* Kernel-checks
+    modulo-`5^(2r)` character-orthogonality mean-square bound
+    `sum_norm_sq_fiveAdicWindowExpSum_le`, Jordan/Fejér fixed-hole bound
+    `card_fiveAdicExceptionalDirections_le` (`≤ 4*(m - 1)^2*(5^(2r)/L + 5*(m - 1))`)
+    and explicit `(r, Y)`-uniform constant `4*(m - 1)^2*(43 + 5*(m - 1))`
+    (`exists_uniform_bound_fiveAdicExceptionalDirections`, `r ≥ 2`), denominator-cutoff
+    prefix identity `bbpPartialSumRat_sub_bbpCutoffPrefixRat` (giving paper
+    valuation `v_5(S_(N_r) - T_r) = -1` for all `r ≥ 1` via `8*N_r + 6 = 5*(5^(2r-1) + 1)`),
+    `5`-integrality `not_five_dvd_mul_bbpCutoffPrefixRat_den`, projective step
+    divisibility `five_pow_dvd_bbpCutoffPrefixRat_step_num`
+    (`5^(2r + 1) ∣ num(q_(r+1)*T_(r+1) - q_r*T_r)`),
+    compatible primary direction tower `bbpPrimaryDir_succ_mod` (`a_0 = 0, a_1 = 9`,
+    `a_r % 5 = 4` for `r ≥ 1`, `¬ 5 ∣ den(T_r - a_r/5^(2r))`), conditional `V`
+    sufficiency `bbpRecurrence_hitsOpenIntervals_late_of_cofinal_nonExceptional`
+    (under the stated cofinal non-membership hypothesis; translation invariance shows
+    bounded lists + compatibility alone do not exclude eventual membership), and `ℚ`
+    Pochhammer closed form `bbpAccelShadowRat_succ_sub_eq_pochhammer`; paired with
+    frozen exact rational checker `/tmp/pi-m4-cycle6-exceptional-20261225/checker_v3.py`
+    (SHA-256 `0488ada2...`, confirming `v_5(S_(N_r) - T_r) = -1` at `r = 1, 2, 3`,
+    `a_1..a_4` across `A, 4C, mirror, F, A_*`, `0 / 15,625` BBP exceptional
+    directions across `(1/4, 1/2)`, `(3/4, 7/8)`, and all `16` raw + margin-shrunk
+    hex intervals at `r = 3` vs. tested avoided-interval controls, `7`-pole
+    `R~_200000` twist `[1659, 7909, 11034, 14159] ∋ 14159`, and `25`-decimation
+    `101 ∣ (8191^2 + 1)` vs. `{2, 3, 5}` cleared undecimated norm support). Cycle 7
+    targets Priority 2 by piloting the exact weighted `(A, 4C)` inherited/complementary
+    `25`-decimation identity (`P(t) = (1/25)*P(t^25) + P_comp(t)`, including
+    finite-boundary terms) before expanding to a 5-model valuation matrix (deferred
+    audit pointer `I8`: at the next `Test.lean` audit addition, consider adding the
+    concrete `r = 3, L = 390, (a, b) = (1/8, 7/8), m = 4` `card_fiveAdicExceptionalDirections_le`
+    check proving `≤ 2088 < 15625`; ranked non-BBP scout queue and `Gate 0`–`Gate 1`
+    specifications preserved in [m4-non-bbp-candidate-bases.md](m4-non-bbp-candidate-bases.md)).
+- **Deferred backlog / to-do (2026-12-25):** Write up the pre-compiled multi-gate
+  barrier filter + Basis-Point Audit methodology and accompanying Lean wrapper
+  into a rigorous paper (developed in-repo, frozen into a separate companion
+  artifact repo at submission); see the interim reader-facing technical briefing
+  [multi-gate-filter-briefing.md](multi-gate-filter-briefing.md) and
+  [Deferred publication and companion artifact plan](standalone-paper-draft.md#deferred-publication-and-companion-artifact-plan).
+
 ## Research process transition — 2026-12-24
 
 Use the [operating summary](meta-proof-plan.md#operating-summary) and
