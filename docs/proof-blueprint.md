@@ -16,7 +16,7 @@ checked. Universal visitation remains unproved; B3 acceptance is in its handoff.
 For this index only, put
 
 \[
-t_n(x)=\operatorname{fract}(16^n x),\qquad
+t_n(x)=\mathrm{fract}(16^n x),\qquad
 I(k,m)=[m/16^k,(m+1)/16^k),
 \]
 \[
@@ -66,7 +66,7 @@ S_n=\sum_{j=0}^{n}16^{n-j}A(j),\quad
 R_n=\sum_{r=0}^{\infty}\frac{A(n+r+1)}{16^{r+1}},
 \]
 \[
-y_0=0,\qquad y_{n+1}=\operatorname{fract}(16y_n+A(n)).
+y_0=0,\qquad y_{n+1}=\mathrm{fract}(16y_n+A(n)).
 \]
 
 Here `A(j)`, `S_n`, `R_n`, and `y_n` are implemented as `bbpCoeff`,

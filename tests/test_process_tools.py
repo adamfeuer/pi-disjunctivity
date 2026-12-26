@@ -79,6 +79,19 @@ class DocumentationFixtures(unittest.TestCase):
                    "[Traversal](../../../deepmind-formal-conjectures/../elsewhere/a.md)")
         self.assertEqual(len(self.errors()), 3)
 
+    def test_disallowed_operatorname_macro_rejected_outside_code(self):
+        self.write("docs/math.md",
+                   "Allowed in code: `\\operatorname{den}`\n\n"
+                   "```tex\n\\operatorname{fract}(x)\n```\n")
+        self.assertEqual(self.errors(), [])
+        self.write("docs/math.md",
+                   "Allowed in code: `\\operatorname{den}`\n\n"
+                   "Disallowed in math: $\\operatorname{fract}(x)$\n")
+        errors = self.errors()
+        self.assertEqual(len(errors), 1)
+        self.assertIn("docs/math.md:3:", errors[0])
+        self.assertIn("\\operatorname", errors[0])
+
 
 def capture(response="No findings.", **result_overrides):
     result = {"status": "SUCCESS", "response": response, **result_overrides}

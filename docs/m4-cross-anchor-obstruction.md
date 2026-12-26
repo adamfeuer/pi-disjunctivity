@@ -72,7 +72,7 @@ and violating two structural features of actual BBP:
 
 Cycle 8 tested these couplings against the three pre-declared outcomes (`I8`):
 - **(a)** a quantitative fractional-phase or Fourier non-coherence bound on
-  $\operatorname{fract}(16^i R_{N_r, k_r}^{(A)})$;
+  $\mathrm{fract}(16^i R_{N_r, k_r}^{(A)})$;
 - **(b)** a single-series global multi-anchor countermodel to a **precisely specified relaxation**
   retaining global initialization $S'_0 = S_0^{(A)} = 47/15$, coherent single-series anchor
   initialization $X_0 = S'_{N_r}$ ($S'_{n+1} = 16 S'_n + M(n + 1)$ with $0 < M(m) < 14$ and
@@ -82,7 +82,7 @@ Cycle 8 tested these couplings against the three pre-declared outcomes (`I8`):
   $k_-(r), k_+(r), k_r$), all-order $\bmod\,5^{2r+1}$ measurement-difference congruences, cutoff
   directions `bbpPrimaryDir r`, and $D' \mid 3^k U_{N_r}$ across all $r \ge 2$; or
 - **(c)** exact algebraic reconstruction of $R_{N_r, k_r}^{(A)}$, $S_n^{(A)}$, or $A(m)$ without
-  supplying any quantitative lower bound on $\operatorname{dist}(16^i R_{N_r, k_r}^{(A)}, \mathbb{Z})$.
+  supplying any quantitative lower bound on $\mathrm{dist}(16^i R_{N_r, k_r}^{(A)}, \mathbb{Z})$.
 
 Both **(c)** (under literal anchor-prefix pinning $X_0 = S_{N_r}^{(A)}$ with Pochhammer steps up to
 $k_r - 1$, under global initialization $S'_0 = 47/15$ with all $N$ steps $0 \le k < N$, or under
@@ -104,7 +104,7 @@ $$X_{k_r} = X_0 + \sum_{k=0}^{k_r - 1} (X_{k+1} - X_k) = S_{N_r}^{(A)} + \sum_{k
 (and likewise enforcing the literal BBP recurrence $S'_{n+1} = 16 S'_n + A(n + 1)$ with
 $S'_0 = S_0^{(A)}$ forces $S'_n = S_n^{(A)}$ for all $n$). This collapses identically to actual BBP
 (**Outcome `(c)`**) with zero quantitative lower bound on
-$\operatorname{dist}(16^i R_{N_r, k_r}^{(A)}, \mathbb{Z})$.
+$\mathrm{dist}(16^i R_{N_r, k_r}^{(A)}, \mathbb{Z})$.
 
 ### 2.2 Combinatorial shift-to-order difference tautology
 
@@ -129,7 +129,7 @@ $R_S(N', k + 1) - R_S(N', k)$.
 At any fixed anchor $N \in \mathbb{N}$, binomial inversion of $\nabla^k D_N$ proves
 (`seqAccelShadowRat_steps_eq_iff_hom_shift`) that two prefix sequences $S_1, S_2$ have identical
 order-step differences across all $0 \le k < N$ if and only if their difference on $0 \le n \le N$
-lies in the $1$-dimensional homogeneous shift kernel $\operatorname{span}_{\mathbb{Q}}\{16^n\}$:
+lies in the $1$-dimensional homogeneous shift kernel $\mathrm{span}_{\mathbb{Q}}\{16^n\}$:
 $$\bigl(\forall k < N,\; R_{S_1}(N, k + 1) - R_{S_1}(N, k) = R_{S_2}(N, k + 1) - R_{S_2}(N, k)\bigr) \iff \bigl(\forall n \le N,\; S_1(n) - S_2(n) = 16^n (S_1(0) - S_2(0))\bigr).$$
 
 Three corollaries follow:
@@ -143,7 +143,7 @@ Three corollaries follow:
    Pinning $S(0) = S_0^{(A)} = 47/15$ together with all $N$ BBP Pochhammer steps $0 \le k < N$
    forces $S(n) = S_n^{(A)}$ identically for all $0 \le n \le N$—collapsing any candidate back to
    actual BBP by pure triangular linear algebra with zero quantitative estimate on
-   $\operatorname{dist}(16^i R_{N_r, k_r}^{(A)}, \mathbb{Z})$.
+   $\mathrm{dist}(16^i R_{N_r, k_r}^{(A)}, \mathbb{Z})$.
 3. **Fixed-degree rational-function rigidity (`ratFunc_eq_bbpCoeffRat_of_cofinal_step_zero`):**
    If $M(m) = P(m) / Q(m)$ for fixed polynomials $P, Q \in \mathbb{Q}[X]$ ($Q(m) \neq 0$ for
    all $m \in \mathbb{N}$) matches BBP even at step $0$ across cofinally many positive indices
@@ -183,17 +183,17 @@ Thus:
   boundary $k = N_r - 2 L_r$, order $k + 1$ reaches $2 L_r - 1$ inside $I_r$ and need not cancel).
 
 Define (`stripFiveNat`, `bbpCommonPrimeToFiveLcm`, `bbpBlockFiveFiveLcm`):
-$$U_N := \operatorname{lcm}_{0 \le m \le N}\bigl(\operatorname{no5}(8m + 1),\, \operatorname{no5}(8m + 5),\, \operatorname{no5}(2m + 1),\, \operatorname{no5}(4m + 3)\bigr), \qquad B_L := \operatorname{lcm}_{L \le m \le 2 L} \operatorname{no5}(8m + 5).$$
+$$U_N := \mathrm{lcm}_{0 \le m \le N}\bigl(\mathrm{no5}(8m + 1),\, \mathrm{no5}(8m + 5),\, \mathrm{no5}(2m + 1),\, \mathrm{no5}(4m + 3)\bigr), \qquad B_L := \mathrm{lcm}_{L \le m \le 2 L} \mathrm{no5}(8m + 5).$$
 [`CrossAnchorObstruction.lean`](../PiDisjunctivity/BBP/CrossAnchorObstruction.lean) kernel-checks:
 1. **Actual-BBP common odd-cofactor envelope (`bbpAccelShadowRat_oddCofactor_dvd_commonLcm`):**
-   for all $0 \le k \le N$, $\operatorname{no5}(\operatorname{den}(R_{N, k}^{(A)})) \mid 3^k U_N$;
+   for all $0 \le k \le N$, $\mathrm{no5}(\mathrm{den}(R_{N, k}^{(A)})) \mid 3^k U_N$;
 2. **Block divisibility (`bbpBlockFiveFiveLcm_dvd_commonLcm`):** whenever $2 L \le N$,
    $B_L \mid U_N$;
 3. **PNT-free partial-fraction block modulus bounds (`sixteen_pow_lt_two_mul_bbpBlockFiveFiveLcm`,
    `bbpBlockFiveFiveLcm_gt_window_scale`):** using the exact arithmetic-progression partial-fraction
    identity
    $$\sum_{j=0}^L \frac{(-1)^j \binom{L}{j}}{8 L + 5 + 8 j} = \frac{8^L L!}{\prod_{j=0}^L (8 L + 5 + 8 j)},$$
-   clearing denominators by $T_L = \operatorname{lcm}_{0 \le j \le L}(8 L + 5 + 8 j)$ and
+   clearing denominators by $T_L = \mathrm{lcm}_{0 \le j \le L}(8 L + 5 + 8 j)$ and
    using $\gcd(\prod(8 L + 5 + 8 j), 8^L) = 1$ gives
    $\prod_{j=0}^L (8 L + 5 + 8 j) \le T_L \cdot L!$, hence
    $T_L > (8 L + 5) \cdot 8^L \binom{2 L}{L} \ge (8 L + 5) \cdot 16 \cdot 24^{L - 1}$
@@ -211,7 +211,7 @@ identically zero for $t = 0$ and supported in the inclusive union
 $\bigcup_{s=2}^{r-1} [L_s, 2 L_s] \subseteq [0, 2 L_{r-1}]$, hence strictly below $L_r$, for
 $t \ge 1$). Let $\beta_r := R_{S^{(M_{\mathrm{prev}})}}(N_r, k_r)$ and
 $m_{\mathrm{near}} := \lfloor B_{L_r} \beta_r + 1/2 \rfloor$. Because
-$d_i := \operatorname{no5}(8(L_r + i) + 5) > 0$ is odd and coprime to $5$, it is coprime to
+$d_i := \mathrm{no5}(8(L_r + i) + 5) > 0$ is odd and coprime to $5$, it is coprime to
 $a_i := 5 \cdot 16^{N_r - (L_r + i)}$. Under these positive-modulus and coprimality hypotheses, the
 computable Bézout solver `solvePrefixLcm` (using Mathlib's `Nat.gcdA` / `Nat.gcdB` from
 `Nat.xgcdAux`, replicated identically by `lean_nat_xgcd` in `checker_v3.py`) constructs natural
@@ -220,7 +220,7 @@ $$\sum_{i=0}^{L_r} \frac{a_i u_i}{d_i} \equiv -\frac{m_{\mathrm{near}}}{B_{L_r}}
 Setting $\eta_r(L_r + i) := \frac{5 u_i}{d_i}$ on $0 \le i \le L_r$ (and $0$ outside
 $[L_r, 2 L_r]$, `blockStepPerturb`) satisfies $5 \le \eta_r(L_r) < 10$, $0 \le \eta_r(m) < 5$ for
 $L_r < m \le 2 L_r$, $\eta_r(m) \in 5 \mathbb{Z}_{(5)}$, and
-$\operatorname{no5}(\operatorname{den}(\eta_r(m))) \mid d_{m - L_r} \mid U_m$.
+$\mathrm{no5}(\mathrm{den}(\eta_r(m))) \mid d_{m - L_r} \mid U_m$.
 Because $t < L_{t + 2}$ for all $t \in \mathbb{N}$, the cumulative perturbation stabilizes by
 stage $m$, defining **one single global computable coefficient sequence** and its convergent real
 series (`globalCrossAnchorCoeff`, `globalCrossAnchorReal`):
@@ -250,13 +250,13 @@ Quantifying `globalCrossAnchorCoeff` and `globalCrossAnchorReal` **outside** $\f
    their difference is $0$), and `seqPrimaryDir globalCrossAnchorCoeff r = bbpPrimaryDir r`.
 4. **Exact $5^{2r+k}$ denominator decomposition and $3^k U_{N_r}$ odd-cofactor envelope
    (`globalCrossAnchor_den_decomposition5`):** for every $r \ge 1$ and $0 \le k \le N_r$,
-   $$\operatorname{den}\bigl(R_{S'}(N_r, k)\bigr) = 5^{2r + k} D'_{N_r, k}, \qquad \gcd(D'_{N_r, k}, 10) = 1, \qquad D'_{N_r, k} \mid 3^k U_{N_r}.$$
+   $$\mathrm{den}\bigl(R_{S'}(N_r, k)\bigr) = 5^{2r + k} D'_{N_r, k}, \qquad \gcd(D'_{N_r, k}, 10) = 1, \qquad D'_{N_r, k} \mid 3^k U_{N_r}.$$
 5. **Simultaneous multi-anchor rational shadow avoidance, maximal collisions, exceptional-list
    membership, and Fourier coherence (`globalCrossAnchor_shadow_window_avoidance_and_collisions`,
    `globalCrossAnchor_windowExpSum_sub_one_le`):** at **every** anchor $r \ge 2$, there exists
    $J_r \in \mathbb{Z}$ with $|R_{S'}(N_r, k_r) - J_r| \le 1 / (2 B_{L_r})$, forcing
    $|16^i R_{S'}(N_r, k_r) - 16^i J_r| < 1 / 4640$ across $0 \le i < L_r$, and hence:
-   - $\operatorname{fract}(16^i R_{S'}(N_r, k_r)) \notin (1/16, 15/16)$ for all $0 \le i < L_r$;
+   - $\mathrm{fract}(16^i R_{S'}(N_r, k_r)) \notin (1/16, 15/16)$ for all $0 \le i < L_r$;
    - $\mathrm{ratHexNearCollisionCount}(R_{S'}(N_r, k_r), L_r, 16^{\lfloor \log_{16} L_r \rfloor}) = L_r (L_r - 1) / 2$
      (tested in [`Test.lean`](../Test.lean) both at $r = 2$, $H_2 = 1$, $105$ pairs and at the
      discriminating $r = 3$, $L_3 = 390, H_3 = 256$, $75{,}855$ pairs);
@@ -270,7 +270,7 @@ Quantifying `globalCrossAnchorCoeff` and `globalCrossAnchorReal` **outside** $\f
    post-block gap $(2 L_r, 5 N_r)$ while future blocks $r' \ge r + 1$ start at $L_{r+1} = 5 N_r$
    (contributing at most $(32/3) \cdot 16^{N_r + i - 5 N_r} \le 1 / 384$ at shift $N_r + i$),
    $$\bigl|16^{N_r + i} \theta' - 16^i J_r\bigr| < \frac{1}{4640} + \frac{1}{128} + \frac{1}{384} < \frac{1}{16} \qquad (\forall r \ge 2,\; \forall 0 \le i < L_r),$$
-   proving $\operatorname{fract}(16^{N_r + i} \theta') \notin (1/16, 15/16)$ across the full
+   proving $\mathrm{fract}(16^{N_r + i} \theta') \notin (1/16, 15/16)$ across the full
    window $0 \le i < L_r$ at **every** $r \ge 2$.
 
 ---
@@ -295,7 +295,7 @@ Together, Outcomes `(c)` and `(b)` close the Cycle 8 test on Priority 3:
   enforcing fixed-degree $M \in \mathbb{Q}(m)$ across anchors collapses identically to
   $R_{N_r, k_r}^{(A)}$, $S_n^{(A)}$, or $A(m)$ by telescoping, triangular linear algebra, or
   polynomial root count, yielding zero quantitative lower bound on
-  $\operatorname{dist}(16^i R_{N_r, k_r}^{(A)}, \mathbb{Z})$.
+  $\mathrm{dist}(16^i R_{N_r, k_r}^{(A)}, \mathbb{Z})$.
 
 Per the pre-declared Cycle 7/8 investment gate ([`proof-plan.md`](proof-plan.md#current-m4-priorities)),
 **Priority 3 is suspended** (`R_same = 2` relative to Cycle 6; reopenable only upon a genuinely

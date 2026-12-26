@@ -6,7 +6,12 @@ import argparse
 from pathlib import Path
 import re
 import subprocess
+import sys
 from urllib.parse import unquote, urlsplit
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 from markdown_it import MarkdownIt
 
@@ -14,6 +19,7 @@ PROMPTS = Path("docs/session-prompts.md")
 ENTRY_POINTS = (Path("README.md"), Path("docs/proof-attempt-session-prompt.md"))
 MARKER = "<!-- current-prompt -->"
 MARKDOWN = MarkdownIt("commonmark")
+DISALLOWED_MATH_MACRO = re.compile(r"\\operatorname\b")
 # A dated source review linked a sibling checkout. Do not require that external
 # checkout in CI, or rewrite its historical evidence. No other escape is allowed.
 HISTORICAL_SIBLING = Path("docs/agy-reports/literature-review-report.md")
@@ -70,6 +76,19 @@ def parse(text):
     return anchors, headings, links, marked
 
 
+def disallowed_math_lines(text):
+    """Return 1-indexed block start lines containing disallowed MathJax macros outside code."""
+    lines = []
+    for token in MARKDOWN.parse(text):
+        if token.type != "inline":
+            continue
+        if any(child.type == "text" and DISALLOWED_MATH_MACRO.search(child.content)
+               for child in token.children or []):
+            line = token.map[0] + 1 if token.map else 1
+            lines.append(line)
+    return lines
+
+
 def local_target(root, source, href):
     url = urlsplit(href)
     if url.scheme or url.netloc:
@@ -103,6 +122,8 @@ def check(root, files, entry_points=ENTRY_POINTS):
         if not path.is_file():
             errors.append(f"{relative}: missing document")
             continue
+        for line in disallowed_math_lines(path.read_text(encoding="utf-8")):
+            errors.append(f"{relative}:{line}: disallowed GitHub-MathJax macro \\operatorname (use \\mathrm instead)")
         _, _, links, marked = document(path)
         if relative in entry_points and len(marked) != 1:
             errors.append(f"{relative}: expected one marked current-prompt link")
@@ -126,6 +147,10 @@ def check(root, files, entry_points=ENTRY_POINTS):
         for href in marked:
             if href is None or local_target(root, path, href) != (prompt_path, current_anchor):
                 errors.append(f"{relative}: active entry must select the Current prompt: {href}")
+    obstructions_path = root / "docs/obstructions-index.json"
+    if obstructions_path.is_file():
+        from tools.query_obstructions import validate_obstructions_index
+        errors.extend(validate_obstructions_index(root))
     return errors
 
 

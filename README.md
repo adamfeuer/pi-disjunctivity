@@ -56,7 +56,7 @@ establishes four complementary bodies of work:
      [AffineOrbit.lean](PiDisjunctivity/AffineOrbit.lean)).
    - Unconditional BBP series identity, exact recurrence-to-orbit bridge
      ($H(\pi) \iff V$, where `V` asserts arbitrarily late visits of the
-     zero-initialized recurrence $y_0 = 0,\; y_{n+1} = \operatorname{fract}(16 y_n + A(n))$
+     zero-initialized recurrence $y_0 = 0,\; y_{n+1} = \mathrm{fract}(16 y_n + A(n))$
      at index $n + 1$ to every nonempty open $(a, b) \subseteq [0, 1]$, via
      `fract_pow_mul_pi_eq_bbpRecurrence_add_bbpTail` and `tendsto_bbpTail`),
      odd denominators, shifted tail moments/shadows, and conditional
@@ -96,7 +96,7 @@ establishes four complementary bodies of work:
 3. **Active M4 reductions, sharp irrational Thue–Morse threshold & supercritical `271 / 4352` subshift criteria, accelerated $5$-adic shadows, exceptional-direction lifts, two-order height rigidity & cross-anchor block-steering obstruction (2026-12-25 / 2026-12-26 unified process Cycles 1–11 accepted — 9 modules in `PiDisjunctivity/BBP/`, 17,016 LOC):**
    - **Permitted dyadic shifts, multi-shift non-collapse, sharp irrational Thue–Morse threshold & supercritical `271 / 4352` depth-one criteria ([DyadicComparison.lean](PiDisjunctivity/BBP/DyadicComparison.lean), [MultiShiftNonCollapse.lean](PiDisjunctivity/BBP/MultiShiftNonCollapse.lean), [ThueMorseThreshold.lean](PiDisjunctivity/BBP/ThueMorseThreshold.lean), [ThueMorseSubshift.lean](PiDisjunctivity/BBP/ThueMorseSubshift.lean)):**
      Proves `↔` equivalence with `V` on sparse `2^s + J_s` windows and for
-     every finite integer weight vector $u : \operatorname{Fin} d \to \mathbb{Z}$
+     every finite integer weight vector $u : \mathrm{Fin}\, d \to \mathbb{Z}$
      with $M_u = \sum u_j 16^j \neq 0$; separates two specific linear
      combinations from rational-sum avoiding models outside $(1/18, 17/18)$
      ($S_{n+1}^{(4C)} - S_n^{(4C)}$ for $n \ge 1$ and
@@ -107,7 +107,7 @@ establishes four complementary bodies of work:
      ($1/17 < 255/4096 < 16/257 < \tau_{\mathrm{TM}} < 271/4352 < 1/16$), sharp at
      $\tau_{\mathrm{TM}} \notin \mathbb{Q}$, together with the quantified
      critical carry-block implication
-     $(\operatorname{Irrational}(x) \land A(x)) \implies \forall k \ge 1,\; \exists S_k,\; \forall j,\; \lVert(16^{2^{k-1}} + 1) 16^{S_k + j 2^k} x\rVert_{\mathbb{R}/\mathbb{Z}} \le 16^{-2^{k-1}}$
+     $(\mathrm{Irrational}(x) \land A(x)) \implies \forall k \ge 1,\; \exists S_k,\; \forall j,\; \lVert(16^{2^{k-1}} + 1) 16^{S_k + j 2^k} x\rVert_{\mathbb{R}/\mathbb{Z}} \le 16^{-2^{k-1}}$
      and its contrapositive BBP-prefix criterion; and kernel-checks in Cycle 11
      ([m4-thuemorse-subshift.md](docs/m4-thuemorse-subshift.md)) the minimal
      Thue–Morse subshift $\Omega_{\mathrm{TM}}$ (`isInTMSubshift`, injective
@@ -117,16 +117,16 @@ establishes four complementary bodies of work:
      asymmetric thresholds $(a, 1 - \tau_{\mathrm{TM}})$ and $(\tau_{\mathrm{TM}}, b)$,
      and the **supercritical $\tau' < 271/4352$ depth-one circle-norm dichotomy**
      eliminating both $+\varepsilon$ and the parity quantifier via cofinal hits of
-     $D_s = \operatorname{ratCircleNorm}(17 S_s^{(A)} + A(s + 1))$ in
+     $D_s = \mathrm{ratCircleNorm}(17 S_s^{(A)} + A(s + 1))$ in
      $[15/256, 1/16]$ or $\ge 271/4096$ (`222 / 247` certified BBP hits on
      $13 \le s \le 259$).
    - **Accelerated $5$-adic shadows, collision-to-`V` bridge, uniform $O_I(1)$ exceptional-direction lifts, two-order height rigidity & cross-anchor block-steering obstruction ([AcceleratedFiveAdicShadow.lean](PiDisjunctivity/BBP/AcceleratedFiveAdicShadow.lean), [CollisionVisitationBridge.lean](PiDisjunctivity/BBP/CollisionVisitationBridge.lean), [ExceptionalDirectionLift.lean](PiDisjunctivity/BBP/ExceptionalDirectionLift.lean), [TwoOrderHeightRigidity.lean](PiDisjunctivity/BBP/TwoOrderHeightRigidity.lean), [CrossAnchorObstruction.lean](PiDisjunctivity/BBP/CrossAnchorObstruction.lean)):**
      Formalizes Borel–Laplace integral shadows $R_{N,k}$ with Euler-cover-free
-     denominator factorization $Q_{N_r,k} = \operatorname{den}(R_{N_r,k}) = 5^{2r+k} D_{N_r,k}$
+     denominator factorization $Q_{N_r,k} = \mathrm{den}(R_{N_r,k}) = 5^{2r+k} D_{N_r,k}$
      ($\gcd(D_{N_r,k}, 10) = 1$) and $< 1/5^k$ complete-period discrepancy at
      $N_r = (5^{2r} - 1)/8$ for $r \ge 1$ and $2k \le N_r + 1$; conditional
      sufficiency for `V` of the (still-open) cofinal arbitrarily-small-exponent
-     collision hypothesis ($\forall \varepsilon > 0,\; \forall r_0,\; \exists r \ge r_0,\; \operatorname{ratHexNearCollisionCount}(R_{N_r, k_r}, L_r, H_r) \le L_r^{1+\varepsilon}$
+     collision hypothesis ($\forall \varepsilon > 0,\; \forall r_0,\; \exists r \ge r_0,\; \mathrm{ratHexNearCollisionCount}(R_{N_r, k_r}, L_r, H_r) \le L_r^{1+\varepsilon}$
      at $k_r = \lfloor N_r/2 \rfloor$, $L_r = \lfloor N_r/5 \rfloor$,
      $H_r = 16^{\lfloor \log_{16} L_r \rfloor}$) plus an unconditional
      $O(L \log L)$ slope-averaged first-moment bound; closed-form $\mathbb{Q}$
@@ -141,7 +141,7 @@ establishes four complementary bodies of work:
      5-model logarithmic valuation-matrix pilot), window-accurate two-order
      $(34, 35) \cdot 5^{2r-4}$ $5$-adic determinant ($v_5(\Delta_r) = 1$,
      $\Delta_r / 5 \in \mathbb{Z}_{(5)}^\times$) proving conditional
-     bounded-height coefficient uniqueness on $\operatorname{span}\{4C, A - 4C\}$
+     bounded-height coefficient uniqueness on $\mathrm{span}\{4C, A - 4C\}$
      for $5$-integral $(u, w)$ matching both normalized measurements mod $5^s$
      under $2 H < 5^{s - 1}$, and the all-order $\bmod\,5^{2r+1}$
      normalized-measurement growing-height twist obstruction
@@ -347,7 +347,7 @@ Hypothesis A)**:
 | **Non-autonomous rational-orbit rigidity (Cycle 7)** | **Closed.** Positive odd-polynomial-denominator cancelling dipoles ($O(n^{2K+8})$, $O(n^6)$ buffered) achieve $y_0 = 0$, arbitrary finite $K$-monotonicity, exact BBP decay $\frac{15}{64 n^2}$, transcendental $\mu(\theta) = 2$, and $>92.4\%$ permanent avoidance. | [m4-rational-orbit-rigidity.md](docs/m4-rational-orbit-rigidity.md) |
 | **Wall A ($K = \infty$ complete monotonicity) & Wall B ($2$-adic regularity) (Cycle 8)** | **Collapsed onto Wall C.** Wall B breaks for all finite $C^r(\mathbb{Z}_2)$ (down to $O(n^4)$ odd $3$-power denominators) and super-poly $C^\infty(\mathbb{Z}_2)$, then collapses to piecewise/global rationality past $C^{12D+3}(\mathbb{Z}_2)$ and Tate analyticity. Wall A collapses 100% onto $c_n \in \mathbb{Q}(n)$ for all polynomial and subexponential denominators ($\rho \le 1.0201$), sharp at exponential $O(n^4 \cdot 16^n)$ denominators. | [m4-global-rigidity-collapse.md](docs/m4-global-rigidity-collapse.md) |
 | **Wall C global adelic / height / Sylow probes (Cycle 9)** | **Non-separating.** Avoiding Wall-C rational-forcing models $4 C(n)$ and $F(n)$ strictly *beat* $\pi$'s exponential Weil height ($\log v_{n+1} = 8n + o(n)$ vs. $6n + o(n)$) and match its top-octave Sylow/Rayleigh statistics; the sole surviving invariant separating $A(n)$ from $4 C(n)$ and $F(n)$ is irrationality of $\pi$ itself (Hypothesis A). | [m4-adelic-wall-c.md](docs/m4-adelic-wall-c.md) |
-| **2026 playbook axioms & cross-field translations (Tier-1 audit)** | **Closed.** Schanuel ($\mathbb{C}, \mathbb{C}_2$), GPC/AGPC, effective $abc$ (vacuous via unconditional near-squarefreeness $\operatorname{rad}(v_{n+1}) = v_{n+1}^{1-O(n^{-1/2})}$), Vojta, ERH/GRH, Stepanov/Behrend chains, Carlitz $\mathbb{F}_q((T^{-1}))$ analogs ($\theta_{\log,\mathbb{F}_q}$ reproduces $\rho_{\mathrm{BBP}}=1$), and Shmerkin–Wu / Baker–Banaji fractal rigidity yield zero conditional bridges to $\pi$, $\log 2$, or non-automaticity. | [m4-2026-playbook-audit.md](docs/m4-2026-playbook-audit.md) |
+| **2026 playbook axioms & cross-field translations (Tier-1 audit)** | **Closed.** Schanuel ($\mathbb{C}, \mathbb{C}_2$), GPC/AGPC, effective $abc$ (vacuous via unconditional near-squarefreeness $\mathrm{rad}(v_{n+1}) = v_{n+1}^{1-O(n^{-1/2})}$), Vojta, ERH/GRH, Stepanov/Behrend chains, Carlitz $\mathbb{F}_q((T^{-1}))$ analogs ($\theta_{\log,\mathbb{F}_q}$ reproduces $\rho_{\mathrm{BBP}}=1$), and Shmerkin–Wu / Baker–Banaji fractal rigidity yield zero conditional bridges to $\pi$, $\log 2$, or non-automaticity. | [m4-2026-playbook-audit.md](docs/m4-2026-playbook-audit.md) |
 
 ## Promising ideas and frontier benchmarks for forward progress
 
@@ -470,8 +470,8 @@ pi-disjunctivity/
 │   ├── m4-non-shadow-obstructions.md # Cycles 3–4 altered seeds, rho_BBP, Cantor-proximity
 │   ├── m4-shared-residuals.md        # Cycles 1–2 17-adic coherence & shadow records
 │   └── agy-reports/m4-continuation-review.md # Independent adversarial review dispositions
-├── tools/                            # Documentation link & prompt-marker checker (check_docs.py)
-└── tests/                            # Offline Python unit tests for process/doc tooling (39 tests)
+├── tools/                            # Doc/review tools, Gate 0/1 harness, exact/CAS oracles, obstruction CLI, & evo_search
+└── tests/                            # Offline Python unit tests for process, doc, & discovery tooling (62 tests)
 ```
 
 ## Installation

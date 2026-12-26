@@ -1164,8 +1164,8 @@ process trial are complete and evaluated ([Cycle 1](research-log.md#2026-12-22--
   Track 3A: knockout positive odd-denominator cancelling-dipole countermodel
   **Theorem 1.1** achieving $y_0 = 0$, strictly positive $K$-monotonicity for
   arbitrary $K \ge 1$, exact BBP decay $\frac{15}{64 n^2} + O(n^{-3})$, odd
-  polynomial denominators $\operatorname{den}(c_n) = O(n^{2K+8})$ and
-  $\operatorname{den}(y_n) = O(n^{2K+6})$ [$O(n^6)/O(n^5)$ buffered],
+  polynomial denominators $\mathrm{den}(c_n) = O(n^{2K+8})$ and
+  $\mathrm{den}(y_n) = O(n^{2K+6})$ [$O(n^6)/O(n^5)$ buffered],
   transcendental $\theta \in 3 + K_{16,\{3,4\}}$ with $\mu(\theta) = 2$,
   optional $v_2(c_n - f_n) \to \infty$, and permanent avoidance
   $y_{n+1} \in [\frac{112}{585}, \frac{4}{15})$; Track 3B: literature closure

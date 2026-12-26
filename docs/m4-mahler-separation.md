@@ -94,18 +94,18 @@ for every $j = 1, \dots, 5$. Applying the **$p$-adic Analytic Subgroup Theorem**
 (Fuchs–Pham, *p-Adic Numbers Ultrametric Anal. Appl.* 7 (2015), 143–156,
 `arXiv:1502.00768`; *Glas. Mat.* 51 (2016), `arXiv:1412.1248`, generalizing
 Bertrand 1977/1979 and Wüstholz 1989) to $G = \mathbb{G}_a \times \mathbb{G}_m^5$
-at $u = (1, 4\log_2 \alpha_1, \dots, 4\log_2 \alpha_5) \in \operatorname{Lie}(G)(\mathbb{C}_2)$
+at $u = (1, 4\log_2 \alpha_1, \dots, 4\log_2 \alpha_5) \in \mathrm{Lie}(G)(\mathbb{C}_2)$
 (where $\exp_G(u) = (1, \alpha_1^4, \dots, \alpha_5^4) \in G(\overline{\mathbb{Q}})$):
 if $H(16) = \beta_0 \in \overline{\mathbb{Q}}$, then $u$ lies in the
 $\overline{\mathbb{Q}}$-hyperplane $V = \{-\beta_0 x_0 + \sum_{j=1}^5 \frac{\beta_j}{4} x_j = 0\}$,
-hence in $\operatorname{Lie}(H)(\mathbb{C}_2) \subseteq V$ for a connected
+hence in $\mathrm{Lie}(H)(\mathbb{C}_2) \subseteq V$ for a connected
 algebraic subgroup $H \subsetneq G$ over $\overline{\mathbb{Q}}$. Because
-$\operatorname{Hom}(\mathbb{G}_a, \mathbb{G}_m) = 0$, $H = H_a \times H_m$;
+$\mathrm{Hom}(\mathbb{G}_a, \mathbb{G}_m) = 0$, $H = H_a \times H_m$;
 $x_0 = 1 \neq 0$ forces $H_a = \mathbb{G}_a$, whence
-$(1, 0, \dots, 0) \in \operatorname{Lie}(H) \subseteq V$ gives $\beta_0 = 0$,
-and then $(4\log_2 \alpha_1, \dots, 4\log_2 \alpha_5) \in \operatorname{Lie}(H_m) \subseteq V \cap \{x_0 = 0\}$
+$(1, 0, \dots, 0) \in \mathrm{Lie}(H) \subseteq V$ gives $\beta_0 = 0$,
+and then $(4\log_2 \alpha_1, \dots, 4\log_2 \alpha_5) \in \mathrm{Lie}(H_m) \subseteq V \cap \{x_0 = 0\}$
 contradicts $\mathbb{Q}$-linear independence of $\log_2(\alpha_j)$ (as
-$\operatorname{Lie}(H_m)$ is cut out by $\mathbb{Q}$-linear equations).
+$\mathrm{Lie}(H_m)$ is cut out by $\mathbb{Q}$-linear equations).
 Therefore **$H(16) \in \mathbb{Z}_2^\times$ is transcendental over $\mathbb{Q}$**
 (consistent with degree $1 \dots 5$ $2$-adic LLL screens mod $2^{64}$ failing
 mod $2^{100}$, explicitly asserted in `[1C]`).

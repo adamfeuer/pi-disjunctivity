@@ -1,4 +1,4 @@
-# Weighted $5^{2s}$-decimation closed forms, two-order $5$-adic height rigidity on $\operatorname{span}\{4C, A - 4C\}$, and linear-precision growing-height obstructions
+# Weighted $5^{2s}$-decimation closed forms, two-order $5$-adic height rigidity on $\mathrm{span}\{4C, A - 4C\}$, and linear-precision growing-height obstructions
 
 **Status:** Research Cycle 7 (`2026-12-25` / `2026-12-26 UTC`, branch `m4/bbp-5adic` from baseline
 `ce37b5a`). The four `@[expose]` definitions and seventeen public theorems (with one private
@@ -30,7 +30,7 @@ $r = 2$, full prefix sweep + sampled orders/steps at $r = 3$) by
 **Scope boundary (`V` and M4 remain open):** Completing and suspending the Priority 2 weighted
 $(A, 4C)$ $5^{2s}$-decimation pilot and establishing Priority 3's two-order $5$-adic determinant
 and conditional bounded-height coefficient uniqueness on
-$\operatorname{span}_{\mathbb{Q}}\{4C, A - 4C\}$ do **not** exclude persistent cofinal
+$\mathrm{span}_{\mathbb{Q}}\{4C, A - 4C\}$ do **not** exclude persistent cofinal
 membership of `bbpPrimaryDir r` in the $O_I(1)$ exceptional list of
 $Y_r = R_{N_r, k_r} - a_r / 5^{2r}$ or control the integer/fractional parts of the real shadow
 $R_{N_r, k_r}$. `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.
@@ -155,7 +155,7 @@ under the Cycle 6 Strategy Review investment gate ([`proof-plan.md#current-m4-pr
 
 ---
 
-## 2. Two-Order $5$-Adic Accelerated-Shadow Determinant and Conditional Bounded-Height Rigidity on $\operatorname{span}\{4C, A - 4C\}$
+## 2. Two-Order $5$-Adic Accelerated-Shadow Determinant and Conditional Bounded-Height Rigidity on $\mathrm{span}\{4C, A - 4C\}$
 
 ### 2.1 Window-accurate acceleration-order pair $(k_-(r), k_+(r))$
 
@@ -219,17 +219,17 @@ satisfying `fiveAdicShadowMeas_bbp_eq`
 [`TwoOrderHeightRigidity.lean`](../PiDisjunctivity/BBP/TwoOrderHeightRigidity.lean) kernel-checks:
 - `not_five_dvd_twoOrderDet_div_five`: for every $r \ge 2$, the unscaled two-order determinant
   $$\Delta_r := F_{k_-(r)}(S^{(4C)}; r)\,F_{k_+(r)}(S^{(D)}; r) - F_{k_+(r)}(S^{(4C)}; r)\,F_{k_-(r)}(S^{(D)}; r)$$
-  satisfies $5 \nmid \operatorname{den}(\Delta_r)$, $5 \mid \operatorname{num}(\Delta_r)$,
-  and $25 \nmid \operatorname{num}(\Delta_r)$ (exact valuation $v_5(\Delta_r) = 1$).
+  satisfies $5 \nmid \mathrm{den}(\Delta_r)$, $5 \mid \mathrm{num}(\Delta_r)$,
+  and $25 \nmid \mathrm{num}(\Delta_r)$ (exact valuation $v_5(\Delta_r) = 1$).
 - `twoOrder_coeff_congruence_of_meas_congruence`: for every $r \ge 2$, $s \ge 1$, and $5$-integral
-  $u, w \in \mathbb{Q}$ ($5 \nmid \operatorname{den}(u)$, $5 \nmid \operatorname{den}(w)$),
+  $u, w \in \mathbb{Q}$ ($5 \nmid \mathrm{den}(u)$, $5 \nmid \mathrm{den}(w)$),
   if $u S^{(4C)} + w S^{(D)}$ matches the normalized measurements $F_k(S^{(A)}; r)$ modulo
-  $5^s$ at **both** $k = k_-(r)$ and $k = k_+(r)$, then $5^s \mid \operatorname{num}(u - 1)$ and
-  $5^{s - 1} \mid \operatorname{num}(w - 1)$.
+  $5^s$ at **both** $k = k_-(r)$ and $k = k_+(r)$, then $5^s \mid \mathrm{num}(u - 1)$ and
+  $5^{s - 1} \mid \mathrm{num}(w - 1)$.
 - `twoOrder_eq_bbp_of_height_lt`: under **all three conditions** — (i) $5$-integrality
-  $5 \nmid \operatorname{den}(u), \operatorname{den}(w)$, (ii) matching $F_k(S^{(A)}; r)$
+  $5 \nmid \mathrm{den}(u), \mathrm{den}(w)$, (ii) matching $F_k(S^{(A)}; r)$
   modulo $5^s$ at both $k_-(r)$ and $k_+(r)$ ($r \ge 2, s \ge 1$), and (iii) reduced numerator and
-  denominator heights $|\operatorname{num}(u)|, \operatorname{den}(u), |\operatorname{num}(w)|, \operatorname{den}(w) \le H$
+  denominator heights $|\mathrm{num}(u)|, \mathrm{den}(u), |\mathrm{num}(w)|, \mathrm{den}(w) \le H$
   with strict threshold $2 H < 5^{s - 1}$ — **$u = 1$ and $w = 1$ identically**.
   `checker_v5.py` Pass 3 exhaustively confirms across all $153^2 = 23,409$ reduced $5$-integral
   rational pairs of height $H \le 12$ at precision $s = 3$ ($r = 2, 3$) that $(1, 1)$ is the
@@ -252,7 +252,7 @@ and consider the scale-$r$ twist $\widetilde{R}_{B_r} = 4C + 3^{-B_r}(A - 4C)$:
 1. **All-order modulo-$5^{2r + 1}$ normalized-measurement indistinguishability
    (`growingTwist_shadowMeas_congruence`):**
    By $5$-adic lifting-the-exponent, $5^{2r} \mid (3^{4 \cdot 5^{2r - 1}} - 1)$, and because
-   $5 \mid \operatorname{num}(F_k(S^{(D)}; r))$ for every $k \in \mathbb{N}$, the
+   $5 \mid \mathrm{num}(F_k(S^{(D)}; r))$ for every $k \in \mathbb{N}$, the
    **normalized measurement** difference
    $$F_k\bigl(S^{(4C)} + 3^{-B_r} S^{(D)}; r\bigr) - F_k\bigl(S^{(A)}; r\bigr) = (3^{-B_r} - 1)\,F_k(S^{(D)}; r)$$
    is $5$-integral with numerator divisible by $5^{2r + 1}$ for **every** $r \ge 1$ and **every**
@@ -274,7 +274,7 @@ and consider the scale-$r$ twist $\widetilde{R}_{B_r} = 4C + 3^{-B_r}(A - 4C)$:
    Despite matching actual BBP's normalized measurements $F_k$ modulo $5^{2r + 1}$ at every order
    $k$, for every $r \ge 2$ and every shift $0 \le i < L_r = \lfloor N_r / 5 \rfloor$, the
    half-order accelerated shadow $R_{N_r, k_r}^{(\widetilde{R}_{B_r})}$ satisfies
-   $$\left|16^i R_{N_r, k_r}^{(\widetilde{R}_{B_r})}\right| < \frac{1}{8} + \frac{1}{8} = \frac{1}{4}, \qquad \operatorname{fract}\!\left(16^i R_{N_r, k_r}^{(\widetilde{R}_{B_r})}\right) \notin \left(\frac{1}{4}, \frac{3}{4}\right)$$
+   $$\left|16^i R_{N_r, k_r}^{(\widetilde{R}_{B_r})}\right| < \frac{1}{8} + \frac{1}{8} = \frac{1}{4}, \qquad \mathrm{fract}\!\left(16^i R_{N_r, k_r}^{(\widetilde{R}_{B_r})}\right) \notin \left(\frac{1}{4}, \frac{3}{4}\right)$$
    (using $16^{N_r + i} / 3^{B_r} \le (16 / 81)^{125 \cdot 5^{2r - 4}} \le (16 / 81)^3$).
    Note the exact quantifier scope: $\widetilde{R}_{B_r}$ varies with $r$ (growing $3$-adic
    coefficient denominator $3^{4 \cdot 5^{2r - 1}}$), refuting **single-anchor** normalized
@@ -299,14 +299,14 @@ and consider the scale-$r$ twist $\widetilde{R}_{B_r} = 4C + 3^{-B_r}(A - 4C)$:
 1. **Paper common-denominator odd-cofactor bound $D_{N_r, k}^{(A)} \mid 3^k U_{N_r}$ (including the
    $3^k$ acceleration factor):**
    In [`AcceleratedFiveAdicShadow.lean`](../PiDisjunctivity/BBP/AcceleratedFiveAdicShadow.lean)
-   (`bbpAccelShadowRat_den_decomposition5`), $\operatorname{den}(R_{N_r, k}^{(A)}) = 5^{2r + k} D_{N_r, k}^{(A)}$
+   (`bbpAccelShadowRat_den_decomposition5`), $\mathrm{den}(R_{N_r, k}^{(A)}) = 5^{2r + k} D_{N_r, k}^{(A)}$
    with $\gcd(D_{N_r, k}^{(A)}, 10) = 1$. To bound the common prime-to-$5$ denominator across all
    prefixes $S_0^{(A)}, \dots, S_N^{(A)}$ simultaneously (since a pointwise bound on
-   $\log\operatorname{den}(S_n^{(A)})$ does not by itself bound $\operatorname{lcm}_{n \le N}\operatorname{den}(S_n^{(A)})$),
+   $\log\mathrm{den}(S_n^{(A)})$ does not by itself bound $\mathrm{lcm}_{n \le N}\mathrm{den}(S_n^{(A)})$),
    combine the two even-denominator subterms of $A(m)$ via
    $$-\frac{2}{8m + 4} - \frac{1}{8m + 6} = -\frac{3m + 2}{(2m + 1)(4m + 3)}.$$
    Define $U_N$ to be the prime-to-$5$ part of
-   $$\operatorname{lcm}_{0 \le m \le N}\bigl(8m + 1,\; 8m + 5,\; 2m + 1,\; 4m + 3\bigr).$$
+   $$\mathrm{lcm}_{0 \le m \le N}\bigl(8m + 1,\; 8m + 5,\; 2m + 1,\; 4m + 3\bigr).$$
    Every factor is odd, so $\gcd(U_N, 10) = 1$, and every prefix $S_n^{(A)}$ ($0 \le n \le N$)—and
    hence every integer backward difference $\nabla^k S_N^{(A)}$ ($0 \le k \le N$)—has prime-to-$5$
    reduced denominator dividing $U_N$. Multiplying by $(16 / 15)^k = \frac{16^k}{3^k \cdot 5^k}$
@@ -329,9 +329,9 @@ and consider the scale-$r$ twist $\widetilde{R}_{B_r} = 4C + 3^{-B_r}(A - 4C)$:
    establishing $\log U_N = 6N + o(N)$, and therefore, uniformly for $2k \le N_r + 1$,
    $$\log D_{N_r, k}^{(A)} \le k\log 3 + \log U_{N_r} \le \left(6 + \frac{\log 3}{2}\right) N_r + o(N_r) < 6.55 N_r + o(N_r).$$
    (On the growing twist $\widetilde{R}_{B_r}$, `checker_v5.py` Pass 4a certifies
-   $v_3(\operatorname{den}(R_{N_r, k_r}^{(\widetilde{R}_{B_r})})) = B_r + v_3(\operatorname{den}(R_{N_r, k_r}^{(A)})) \in \{543, 13479\}$
+   $v_3(\mathrm{den}(R_{N_r, k_r}^{(\widetilde{R}_{B_r})})) = B_r + v_3(\mathrm{den}(R_{N_r, k_r}^{(A)})) \in \{543, 13479\}$
    at $r = 2, 3$; general-$r$ non-cancellation of $3^{B_r}$ against
-   $\operatorname{num}(R_{N_r, k_r}^{(\mathrm{mir})})$ is not claimed unconditionally.)
+   $\mathrm{num}(R_{N_r, k_r}^{(\mathrm{mir})})$ is not claimed unconditionally.)
 2. **Paper separating constructions retiring aggregate constraints (`I1`) and single-anchor
    order-difference-only Pochhammer constraints (`I5`):**
    - *Aggregate cofactor-height + cross-order smallness + alternating step signs (`I1`):*
@@ -360,7 +360,7 @@ and consider the scale-$r$ twist $\widetilde{R}_{B_r} = 4C + 3^{-B_r}(A - 4C)$:
      $\{0, 850, 875, 976\}$ and steps $\{0, 975\}$ at $r = 3$—and holding for all sufficiently
      large $r$ since $\log U_N = 6 N_r + o(N_r)$ vs.
      $\log(2 \cdot 16^{L_r - 1}) \le \frac{4\log 2}{5} N_r < 0.56 N_r$),
-     $|16^i (X_{k_r} - J_r)| < 1/4$ forces $\operatorname{fract}(16^i X_{k_r}) \notin [1/4, 3/4]$
+     $|16^i (X_{k_r} - J_r)| < 1/4$ forces $\mathrm{fract}(16^i X_{k_r}) \notin [1/4, 3/4]$
      across $0 \le i < L_r$. Moreover, $5 \le \delta_r < 10$ **unconditionally violates** both the
      initial unaccelerated prefix ($X_0 = S_{N_r}^{(A)} + \delta_r \ne S_{N_r}^{(A)}$) and any
      common cross-anchor BBP recurrence $S'_{n+1} = 16 S'_n + A(n+1)$ across successive anchors
@@ -375,13 +375,13 @@ and consider the scale-$r$ twist $\widetilde{R}_{B_r} = 4C + 3^{-B_r}(A - 4C)$:
    on initial-prefix pinning + cross-anchor shift coupling ($N_{r+1} = 25 N_r + 3$), distinguishing
    three possible outcomes:
    - **(a)** a quantitative fractional-phase or exponential-sum estimate on
-     $\operatorname{fract}(16^i R_{N_r, k_r}^{(A)})$ / $A_h(a_r)$ usable by the Cycle 6
+     $\mathrm{fract}(16^i R_{N_r, k_r}^{(A)})$ / $A_h(a_r)$ usable by the Cycle 6
      exceptional-direction bridge;
    - **(b)** a CRT carry-freedom counterexample to a **precisely specified relaxation or modular/local
      projection** of initial-prefix + cross-anchor coupling that loses real-phase information; or
    - **(c)** an exact-reconstruction saturation result in which the investigated couplings collapse
      only to algebraic recovery of $R_{N_r, k}^{(A)}$ / $A(m)$ without bounding
-     $\operatorname{dist}(16^i R_{N_r, k_r}^{(A)}, \mathbb{Z})$ — justifying **suspending Priority 3
+     $\mathrm{dist}(16^i R_{N_r, k_r}^{(A)}, \mathbb{Z})$ — justifying **suspending Priority 3
      under the strategy gate** as a limitation of the investigated approach (without claiming a
      general impossibility theorem) ahead of the scheduled **Cycle 9 Strategy Review, Level 2.5
      Basis-Point Audit & `(S1)` Padé/Beukers Wronskian clean-room `Gate 0`–`Gate 1` scout, and

@@ -76,7 +76,7 @@ initial-review snapshot `cycle12_audit_probe_v2.py` `29,104` bytes, SHA-256
    multi-denominator combinations (`cycle12_audit_probe_v3.py` Part A):**
    For any $m \ge 2$ rational approximations $(u_0/q_0, \dots, u_{m-1}/q_{m-1})$
    to $\theta = \pi / 4$ with **at least two distinct fractions**
-   ($u_i / q_i \neq u_j / q_j$, so $\operatorname{rank}\binom{q^\top}{u^\top} = 2$),
+   ($u_i / q_i \neq u_j / q_j$, so $\mathrm{rank}\binom{q^\top}{u^\top} = 2$),
    errors $e_j = q_j \theta - u_j$, $g := \gcd_j q_j > 0$, and
    $G := \gcd_{0 \le i < j < m} \lvert q_i u_j - q_j u_i\rvert > 0$, one has
    $e \cdot v = -u \cdot v \in \mathbb{Z}$ for all $v \in \ker_{\mathbb{Z}}(q)$,
@@ -136,14 +136,14 @@ initial-review snapshot `cycle12_audit_probe_v2.py` `29,104` bytes, SHA-256
    - strict positivity and all alternating difference inequalities through
      finite order $K$ (for $C, L$ sufficiently large), and
    - **exact reduced-denominator $p$-adic valuations
-     $v_p(\operatorname{den}(\cdot))_{M_3} = v_p(\operatorname{den}(\cdot))_A$
+     $v_p(\mathrm{den}(\cdot))_{M_3} = v_p(\mathrm{den}(\cdot))_A$
      at every prime $p \neq 3$** for $M_3(n)$, $S_n^{(M_3)} = S_n^{(A)} + R_n$,
      and $17 S_s^{(M_3)} + M_3(s + 1) = 17 S_s^{(A)} + A(s + 1) + R_s + R_{s+1}$
-     (hence $\lvert\log\operatorname{den}(17 S_s^{(M_3)} + M_3(s+1)) - \log\operatorname{den}(17 S_s^{(A)} + A(s+1))\rvert \le \log B_{s+1} = O(\log s)$
+     (hence $\lvert\log\mathrm{den}(17 S_s^{(M_3)} + M_3(s+1)) - \log\mathrm{den}(17 S_s^{(A)} + A(s+1))\rvert \le \log B_{s+1} = O(\log s)$
      elementarily; moreover, for all $s \ge 3$, every prime
      $p \in (4s + 7, 8s + 5]$ with $p \equiv 1 \pmod 4$ divides a unique
-     $\operatorname{den}(A(m))$ on $0 \le m \le s$ with $p > 19 > 17$, giving
-     $\liminf_{s \to \infty} s^{-1}\log\operatorname{den}(17 S_s^{(A)} + A(s+1)) = \liminf_{s \to \infty} s^{-1}\log\operatorname{den}(17 S_s^{(M_3)} + M_3(s+1)) \ge 2 > 0$
+     $\mathrm{den}(A(m))$ on $0 \le m \le s$ with $p > 19 > 17$, giving
+     $\liminf_{s \to \infty} s^{-1}\log\mathrm{den}(17 S_s^{(A)} + A(s+1)) = \liminf_{s \to \infty} s^{-1}\log\mathrm{den}(17 S_s^{(M_3)} + M_3(s+1)) \ge 2 > 0$
      by PNT in arithmetic progressions mod $4$),
    while summing to the critical avoider $X$ (`Part C` verifies a $K = 2, L = 16$
    instance across $0 \le n \le 880$: exact non-$3$ denominator identity on
@@ -152,11 +152,11 @@ initial-review snapshot `cycle12_audit_probe_v2.py` `29,104` bytes, SHA-256
    Conversely (**paper all-order finite-prime-support rigidity**, §3.2), if $M$
    and $A$ are **all-order** completely monotone on $n \ge 0$ with
    $\lim_{n \to \infty} M(n) = 0$ and $M(n) - A(n) \in \mathbb{Z}[S^{-1}]$ for a
-   finite prime set $S$ with $\operatorname{den}(M(n) - A(n)) \le C'(n+1)^D$
+   finite prime set $S$ with $\mathrm{den}(M(n) - A(n)) \le C'(n+1)^D$
    ($D \in \mathbb{N}$), choosing $k = \lvert S\rvert D + 1 \in \mathbb{N}_{\ge 1}$
    gives
    $\lvert\Delta^k(M - A)(n)\rvert \le \lVert\nu\rVert_{\mathrm{TV}} k^k (n+k)^{-k} = O_k(n^{-k})$
-   against $\operatorname{den}(\Delta^k(M - A)(n)) \le (C')^{\lvert S\rvert}(n+k+1)^{\lvert S\rvert D}$,
+   against $\mathrm{den}(\Delta^k(M - A)(n)) \le (C')^{\lvert S\rvert}(n+k+1)^{\lvert S\rvert D}$,
    forcing $\Delta^k(M - A)(n) = 0$ for all $n \ge N_*$, hence $(M - A)(n) = 0$
    for all $n \ge N_*$ (a polynomial tending to $0$), and by Weierstrass
    approximation on the signed Hausdorff measure $u^{N_*} d\nu(u)$ on $[0, 1]$
@@ -257,11 +257,11 @@ initial-review snapshot `cycle12_audit_probe_v2.py` `29,104` bytes, SHA-256
      Test whether **all-order Hausdorff complete monotonicity** or **global
      fixed-degree rational-function structure $A(n) \in \mathbb{Q}(n)$** (beyond
      finite-prime-support $M_3$ uniqueness) imposes a quantitative non-collapse
-     inequality on $D_s = \operatorname{ratCircleNorm}(17 S_s^{(A)} + A(s + 1))$
+     inequality on $D_s = \mathrm{ratCircleNorm}(17 S_s^{(A)} + A(s + 1))$
      (or whether an all-order completely monotone moving-odd-denominator series
      **with irrational weighted sum $X \notin \mathbb{Q}$**, matching BBP leading
      decay $15/(64 n^2)$ or $M(0) = 47/15$ and odd polynomial denominators—unlike
-     the trivial rational-sum base $15 \cdot \operatorname{dipoleBaseFRat}(n)$
+     the trivial rational-sum base $15 \cdot \mathrm{dipoleBaseFRat}(n)$
      summing to $48$, `I2`—can also avoid $(\tau_{\mathrm{TM}}, 1 - \tau_{\mathrm{TM}})$).
   2. **Cycle 13 `#2` Scout (`~20%`, `Gate 0`–`Gate 1` exact interval-tree
      Python probe, `0` Lean spend):** Build a terminating exact branch-and-bound

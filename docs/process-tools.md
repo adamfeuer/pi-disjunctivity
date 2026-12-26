@@ -21,9 +21,10 @@ separate job, preserving the existing Lean build and axiom audit.
 [setup-uv](https://github.com/astral-sh/setup-uv) is pinned to a release commit.
 
 The Python-only dependencies are `markdown-it-py` (Markdown parsing), its
-transitive `mdurl`, and PyYAML (CI structure tests), all MIT licensed according
-to installed package metadata. They are locked in `uv.lock`; they introduce no
-Lean dependency or import. Markdown parsing uses the
+transitive `mdurl`, and PyYAML (CI structure tests), all MIT licensed, plus
+`mpmath` and `sympy` (BSD-3-Clause licensed) for pre-Lean exact-arithmetic and
+symbolic `Gate 0`/`Gate 1` discovery probes. All are locked in `uv.lock`; they
+introduce no Lean dependency or import. Markdown parsing uses the
 [documented token API](https://markdown-it-py.readthedocs.io/en/latest/using.html).
 
 ## Documentation scope and active entries
@@ -56,7 +57,82 @@ its then-inspected sibling `deepmind-formal-conjectures` checkout. All other
 out-of-checkout relative links fail. These exceptions still check in-repository
 target existence and cannot satisfy an active entry marker.
 Fixtures exercise stale valid anchors, missing targets/anchors, multiple current
-sections, valid history, and reference links/fences.
+sections, valid history, and reference links/fences. When
+[obstructions-index.json](obstructions-index.json) is present, `tools/check_docs.py`
+also validates its JSON schema, non-BBP clean-room hygiene, and relative
+Markdown `#anchor` references.
+
+## Pre-Lean discovery and negative-knowledge tools
+
+Three offline utilities support `Gate 0`–`Gate 1` falsification and clean-room
+scouting ([research-multipliers-plan.md](research-multipliers-plan.md)) strictly
+outside the Lean trust boundary:
+
+- **`tools/gate_harness`** (`models.py`, `oracles.py`, `cli.py`): runs candidate
+  invariants or approximant families against the 15-entry pre-compiled
+  countermodel gallery (`uv run --locked --offline python -m tools.gate_harness --probe ...`),
+  preserving four-valued property statuses (`established_true`,
+  `established_false`, `open_conjectured`, `inapplicable`) across all 17
+  standard gallery properties with De Morgan-exact `prop_and` / `prop_or` /
+  `prop_not` helpers, archimedean irrational-domain scoping for Dirichlet
+  exponent properties (with Zeilberger–Zudilin 2020 $\mu(\pi) \le 7.103206 < 7.11$),
+  independently validated `target_conclusion_status`, symmetric `math_domain`
+  separation (`archimedean_real` vs. `positive_characteristic_laurent`),
+  target-relative counterexample classification across non-target same-domain
+  gallery entries (including reference adapters with a demonstrated
+  contradiction), and target/basis-scope compatibility (requiring
+  `positive_characteristic_laurent` under `carlitz` scope while screening all
+  14 `archimedean_real` gallery models under representation-free `root`,
+  `mahler`, and `multiradix` scopes), executable `conclusion_params` contracts
+  (exposing `single_anchor_geometry`, validating target and countermodel reduced
+  partial-fraction naive height $H_{\mathrm{pf}}$, enforcing the $H = 16$
+  circular-distance Turán floor $1/15$, exact finite-anchor witnesses
+  $r \in \{1, 2, 3\}$ reconciled against executable $5$-adic shadow profiles
+  across all six Wall-C models on universal all-anchor contracts, and
+  asymptotic lower-limit certificates such as $1/3$ on `wall_F`, and
+  distinguishing eventual/cofinal-subsequence/finite collapse certificates),
+  strictly increasing positive multi-scale `Gate 1` checks (reporting
+  single-scale Wronskian/growth comparison fields as `None` / `n/a`),
+  `dont_inherit=True` `.pyc`-bypassing byte-compiled custom-script provenance,
+  and replayable exact-arithmetic/SymPy/`mpmath` `OracleReceipt` records
+  (`format_exact_rational` and `format_exact_int` hex serialization above
+  $8{,}192$ bits across rationals, margins `eta`, isolated affine overrides,
+  continued-fraction quotients, Wronskian row GCDs, shift-pattern bases and
+  shifts, multiplicative-order bases, single-anchor contract heights, and
+  window resolutions, explicit `fallback_used=True` routing provenance when
+  oversize continued-fraction inputs bypass optional Pari/GP, plus nonblocking
+  raw-byte/UTF-8 `stdin`/`stdout`/`stderr` streaming process-group subprocess
+  wrappers enforcing remaining deadlines through final exit over the verified
+  pure-Python/SymPy fallback; live `gp`/`z3` binaries are absent on the baseline
+  host and qualified as optional mock-tested adapters).
+- **`tools/query_obstructions.py`**: filters and validates
+  [obstructions-index.json](obstructions-index.json), supporting `--basis`,
+  `--exclude-basis bbp` (`< 40`-line $\pi$-aware clean-room output with shared
+  BBP-frame redaction), `--pi-blind` (`< 40`-line constant-blind `theta` /
+  `base b = 2^k` projection with shared BBP-frame + camelCase/acronym-prefixed
+  `Pi`/`Hex` and Python/TeX `16**n` / `R_{B}` / `A_{*}` lexical guards across
+  all raw unescaped and serialized fields, supplementing manual semantic
+  review), `--query`, `--json`, and `--validate` (enforcing mandatory `#anchor`
+  targets and single-line string fields).
+- **`tools/evo_search`** (`evaluator.py`, `loop.py`): runs deterministic,
+  generation-capped offline MAP-Elites evolutionary searches over parametric
+  Scout `(S1)` period-integral constructions wired to the non-scalarized
+  finite-scale eligibility + `Gate 1` fitness evaluator (counting distinct
+  sampled rational approximant signatures in `unique_eligible_constructions`,
+  with upfront configuration validation including `max_weight_terms` degree
+  compatibility, $O(1)$-memory coefficient mutation, sampled-scale symbolic
+  integral pinning with `format_exact_rational`-safe rejection messages
+  retaining explicit all-scale $A_n \neq 0$ and convergence obligations,
+  iterative sentinel-scale contraction refinement separating `certified_false`
+  `gate0_rejected` outcomes from `inconclusive_numerical` truncation/boundary
+  outcomes and adaptive preperiod shift scans, preserved `evaluation_context`,
+  `sampled_pairs`, and completed `Gate 1`/sentinel evidence across rejections,
+  cooperative post-stage in-process deadline checks vs. `stdin`-framed
+  JSON-config + raw-byte-transported `dont_inherit=True` bounded process-group
+  execution with structured launch-`OSError` accounting checked through parent
+  payload deserialization and `(A_n, B_n, receipt)` + `TARGET_R`/`TARGET_S`
+  parity, and a canonicalized explicit-seed-validated shared-parameter-box
+  random-proposal comparator).
 
 ## Prepare an explicitly scoped review
 

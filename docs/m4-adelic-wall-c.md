@@ -63,7 +63,7 @@ the null-BBP and avoiding completely monotone Wall-C models $C(n), F(n)$
 ([m4-crt-phase.md](m4-crt-phase.md)).
 
 Writing $y_{n+1} = u_{n+1}/v_{n+1} = \{S_n\}$ in lowest terms ($v_{n+1}$ odd),
-$L_n := \operatorname{lcm}_{0 \le j \le n} \operatorname{den}(A(j))$, and
+$L_n := \mathrm{lcm}_{0 \le j \le n} \mathrm{den}(A(j))$, and
 $g_n := L_n / v_{n+1} \in \mathbb{Z}_{\ge 1}$, exact `Fraction` evaluation over
 $n = 0 \dots 150$ (`checker.py` §1) verifies:
 - $0$ failures across all $3{,}507$ top-octave pairs ($p \in (4n+3, 8n+5]$,
@@ -76,7 +76,7 @@ $n = 0 \dots 150$ (`checker.py` §1) verifies:
   $y_{n+1}^{(p)} = \{16 y_n^{(p)} + A^{(p)}(n)\}$, $A^{(p)}(n) = 0$ between
   poles and $\gcd(16, p) = 1$, so cancellations initiate only at pole entries
   (in the single-power regime $p^2 > 8n + 6$, deterministically iff
-  $p \mid \operatorname{num}(C_{h,\sigma,\ell})$) and persist across entire
+  $p \mid \mathrm{num}(C_{h,\sigma,\ell})$) and persist across entire
   inter-pole runs (e.g., $p = 19$ on $[9..15], [35..41]$; $p = 31$ on
   $[108..119]$; $p = 37$ on $[115..128]$; $p = 41$ on $[143..147]$).
 
@@ -152,7 +152,7 @@ $C_{h,\ell}^{(4C)} \ne 0$; applying the fixed-scale prime-compression bound of
 `m4-prime-compression.md` and letting $H \to \infty$ gives
 $\log v_{n+1}^{(4C)} \ge \theta(8n+1) - o(n) = 8n + o(n)$. Conversely, since
 $4 C(j) \in \mathbb{Z}_{(2)}$ (as $-\frac{1}{8j+6} + \frac{1}{2(8j+7)} = \frac{-2(j+1)}{(4j+3)(8j+7)} \in \mathbb{Z}_{(2)}$)
-and every odd prime-power denominator divides $\operatorname{lcm}(1,\dots,8n+7)$,
+and every odd prime-power denominator divides $\mathrm{lcm}(1,\dots,8n+7)$,
 $\log v_{n+1}^{(4C)} \le \psi(8n+7) = 8n + o(n)$. Moreover, the integral bound
 $0 < S_n^{(4C)} < \frac{1}{2(8n+9)}$ gives $< \frac{1}{50} < \frac{1}{40}$ for
 all $n \ge 2$ (hence $y_{n+1}^{(4C)} = S_n^{(4C)}$), while $n = 1$ checks
@@ -165,7 +165,7 @@ denominators $\{8n+9, \dots, 8n+15\}$ of $t_{n+1}$ and $C(n+1)$ (contributing
 $\le 7\log(8n+15) = o(n)$), so $v_p(S_n^{(F)}) = v_p(S_n^{(4C)}) = -1$ for all
 other primes in $(n/(H+1), 8n+1]$, giving $\log v_{n+1}^{(F)} \ge 8n - o(n)$;
 since $v_2(S_n^{(F)}) \ge -3$ and odd denominators divide
-$\operatorname{lcm}(1, \dots, 8n+15)$, $\log v_{n+1}^{(F)} \le \psi(8n+15) + O(1) = 8n + o(n)$.
+$\mathrm{lcm}(1, \dots, 8n+15)$, $\log v_{n+1}^{(F)} \le \psi(8n+15) + O(1) = 8n + o(n)$.
 
 For (3), $A^+ + A^- = 4C$ and $\sum_{n \ge 0} C(n) 16^{-n} = 0$ give
 $\sum_{n \ge 0} (-A^-(n)) 16^{-n} = \pi$. By linearity of $T_p$,

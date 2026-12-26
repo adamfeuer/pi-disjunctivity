@@ -9712,7 +9712,7 @@ were repaired before focused recheck:
 - **D1 (repaired):** Fixed Model 5 contrast benchmark in §1.4 & Table 1.5:
   corrected the reversed inequality ($q_k = 16^{2^k}-1 < n_k^4 \implies s_{n_k} = 1/q_k \sim n_k^{-4}$),
   corrected the false "exponentially growing orbit denominator / `exp. LCM`"
-  to $O(n^6)$ (since $2^k \mid 2^K$ collapses $\operatorname{lcm}_{k \le K}(16^{2^k}-1) = 16^{2^K}-1 < n_K^4$,
+  to $O(n^6)$ (since $2^k \mid 2^K$ collapses $\mathrm{lcm}_{k \le K}(16^{2^k}-1) = 16^{2^K}-1 < n_K^4$,
   now explicitly asserted in `checker.py`), and added the 2-line disjoint
   $2$-adic partition proof of $y_{n+1} \in [\frac{112}{585}, \frac{4}{15})$.
 - **D2 (repaired):** Fixed Variant B's exact negative modulo-$1$ remainder
@@ -10474,11 +10474,11 @@ response follows (`/tmp/pi-m4-cycle1-recheck-20261225/recheck_response.md`).
 >
 > Matching an arbitrarily long finite prefix of π establishes the required approximation. It does not establish either digit restriction starting at the already fixed \(N_0\).
 >
-> Indeed, writing \(x=\operatorname{fract}(16^{N_0}\pi)\), the construction requires
+> Indeed, writing \(x=\mathrm{fract}(16^{N_0}\pi)\), the construction requires
 >
 > \[
-> \operatorname{fract}(16^{N_0}\xi^*)
->  =\operatorname{fract}(x+\eta),\qquad
+> \mathrm{fract}(16^{N_0}\xi^*)
+>  =\mathrm{fract}(x+\eta),\qquad
 > 0<\eta<\frac{c_A}{2}4^{-s_1}16^{-s_1^2}.
 > \]
 >
@@ -10501,15 +10501,15 @@ response follows (`/tmp/pi-m4-cycle1-recheck-20261225/recheck_response.md`).
 >
 > **Location** — `docs/m4-fourier-windows.md`, §3, final proof paragraph.
 >
-> The text infers from \(\operatorname{den}(W_N^R)\le D_0\) that
+> The text infers from \(\mathrm{den}(W_N^R)\le D_0\) that
 >
 > \[
-> T(N+1)\in\frac{1}{D_0\operatorname{den}(T(0))}\mathbb Z.
+> T(N+1)\in\frac{1}{D_0\mathrm{den}(T(0))}\mathbb Z.
 > \]
 >
 > A bounded denominator need not divide its upper bound. For example, a rational of denominator two has denominator at most three but need not belong to \(\frac13\mathbb Z\).
 >
-> The rigidity conclusion nevertheless follows from the existing identity. Set \(q_N=\operatorname{den}(W_N^R)\) and \(d=\operatorname{den}(T(0))\). Then
+> The rigidity conclusion nevertheless follows from the existing identity. Set \(q_N=\mathrm{den}(W_N^R)\) and \(d=\mathrm{den}(T(0))\). Then
 >
 > \[
 > T(N+1)\in\frac1{dq_N}\mathbb Z,
@@ -10661,7 +10661,7 @@ Verbatim full response follows (`/tmp/pi-m4-cycle1-recheck2-20261225/recheck2_re
 >
 > **Location:** `docs/m4-fourier-windows.md`, §3, final proof paragraph.
 >
-> Writing \(d=\operatorname{den}(T(0))\) and \(q_s=\operatorname{den}(W_{2^s}^R)\), the telescoping identity gives
+> Writing \(d=\mathrm{den}(T(0))\) and \(q_s=\mathrm{den}(W_{2^s}^R)\), the telescoping identity gives
 >
 > \[
 > dq_sT(2^s+1)\in\mathbb Z.
@@ -10768,10 +10768,10 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 > **D1 — High. The universal Gate-1 carry identity is false.**
 > `docs/m4-one-sided-disjunctivity.md:70–74`, `docs/research-log.md:9550`.
 >
-> Write \(a=\operatorname{fract}(16^tS_N)\) and \(u=S_{N+t}\) for the null model. Since \(0<u<1\),
+> Write \(a=\mathrm{fract}(16^tS_N)\) and \(u=S_{N+t}\) for the null model. Since \(0<u<1\),
 >
 > \[
-> a+\operatorname{fract}(B_{N,t})=
+> a+\mathrm{fract}(B_{N,t})=
 > \begin{cases}
 > u & a\le u,\\
 > 1+u & a>u.
@@ -10784,7 +10784,7 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 >
 > \[
 > S_1=\frac{1072}{45045},\qquad
-> \operatorname{fract}(16^{14}S_1)=\frac{67}{45045}.
+> \mathrm{fract}(16^{14}S_1)=\frac{67}{45045}.
 > \]
 >
 > Indeed \(16^{15}\equiv1\pmod{45045}\) and \(1072=16\cdot67\). Meanwhile, positivity of \(S_{16}\) gives
@@ -10911,7 +10911,7 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 
 **Caller dispositions after initial review (`D1–D6`, `I1–I4`, `Q1–Q3`):**
 
-- **D1 — Fixed:** Replaced the false universal carry-`1` assertion in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.2 and [research-log.md](../research-log.md) with the exact piecewise Gate-1 carry identity ($a + \operatorname{fract}(B_{N,t}^{(4C)}) = u$ when $a \le u$, and $1 + u$ when $a > u$, for $a = \operatorname{fract}(16^t S_N^{(4C)})$ and $u = S_{N+t}^{(4C)} \in (0, 1)$), added the exact carry-`0` regression $(N = 1, t = 14)$ ($S_1^{(4C)} = 1072/45045$, $a = 67/45045 < S_{15}^{(4C)} < 1/40$) to `checker_v2.py`, and restricted the carry-`1` anti-phase-locking conclusion to target cells above $1/40$ (such as $[49/64, 51/64)$ and $[3/4, 7/8)$ when $N + t \ge 1$).
+- **D1 — Fixed:** Replaced the false universal carry-`1` assertion in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.2 and [research-log.md](../research-log.md) with the exact piecewise Gate-1 carry identity ($a + \mathrm{fract}(B_{N,t}^{(4C)}) = u$ when $a \le u$, and $1 + u$ when $a > u$, for $a = \mathrm{fract}(16^t S_N^{(4C)})$ and $u = S_{N+t}^{(4C)} \in (0, 1)$), added the exact carry-`0` regression $(N = 1, t = 14)$ ($S_1^{(4C)} = 1072/45045$, $a = 67/45045 < S_{15}^{(4C)} < 1/40$) to `checker_v2.py`, and restricted the carry-`1` anti-phase-locking conclusion to target cells above $1/40$ (such as $[49/64, 51/64)$ and $[3/4, 7/8)$ when $N + t \ge 1$).
 - **D2 — Fixed:** Updated `checker_v2.py` (`7dabb282b6503a89042453bce2c13e8befca34b41c48fa565a0bec515e2bea19`), [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §§3.2–3.3, and [research-log.md](../research-log.md) to evaluate the exact digit-`12` quarter-interior $[49/64, 51/64)$ separately from the wider $(3/4, 7/8)$ sub-interval $[49/64, 55/64)$.
 - **D3 — Fixed:** Removed the unsupported biconditional in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §§2.1 & 3.3, [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md); stated accurately that a joint `(hcell, hblock)` witness is sufficient for word occurrence in $\pi$ (so cylinder avoidance excludes joint witnesses by contraposition, while neither `hcell` nor `hblock` is necessary).
 - **D4 — Fixed:** Reframed Barrier A in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.1, [proof-plan.md](../proof-plan.md), and [m4-handoff.md](../m4-handoff.md) accurately: `bbpCover_prefix_quarter_interior_in_period` supplies no short hitting-time bound ($t = O(1)$ or $t \ll N$), while $N = 36$ is labeled explicitly as a non-cover first-$17^2$ finite scale diagnostic ($r + (w + 1) = 2$ violates `hr : 1 < r`, and $P_{36}/T_0 = 1$ means $17 \mid T_0$, fixing the rational phase under $T_0$-steps).
@@ -10995,7 +10995,7 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 > a=\frac{97}{128},\qquad B=\frac1{256}
 > \]
 >
-> gives a frozen point outside the quarter-interior, a combined point inside the digit-12 cylinder, and \(\operatorname{dist}(B,\mathbb Z)<1/128\). This separates the two assertions mathematically.
+> gives a frozen point outside the quarter-interior, a combined point inside the digit-12 cylinder, and \(\mathrm{dist}(B,\mathbb Z)<1/128\). This separates the two assertions mathematically.
 >
 > **Repair.** Count small-block displacements independently among all combined-cylinder hits. Report that count for both models and revise the affected statements accordingly. Alternatively, remove the unmeasured displacement characterization and retain the established frozen-cell distinction.
 >
@@ -11078,9 +11078,9 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 
 **Caller dispositions after first focused recheck (`D1`, `D7–D9`, `I5`, `Q4`):**
 
-- **D1 — Fixed:** Corrected the general carry-`1` inequality in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.2 to $u = S_{N+t}^{(4C)} < \frac{1}{40} \le a$ whenever $a \ge \frac{1}{40}$ ($N + t \ge 1$), added the exact carry-`1`-below-$49/64$ regression $(N = 1, t = 1)$ ($a = 17152/45045 \in (1/40, 49/64)$, $a + \operatorname{fract}(B_{1,1}^{(4C)}) = 1 + S_2^{(4C)}$) to `checker_v3.py`, and stated $a > 3/4 > 1/40 > u$ separately for $[49/64, 51/64)$ and $(3/4, 7/8)$.
-- **D7 — Fixed:** Added `small_block_at_cyl12` directly in `checker_v3.py` (`ecae1e74ec790330084571e0d855bec948032b0c3da6632d14acfdcbeed0c001`), measuring $\operatorname{dist}(B_{36,t}, \mathbb{Z}) < 1/128$ across all `14` `total_cyl12` shifts on `A(n)` (and `4 C(n)`), yielding `0/14` (`stats["A"] == (6, 0, 0, 14, 0, 23)`, `stats["4C"] == (3, 0, 0, 0, 0, 14)`), and updated [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) with that directly measured statistic.
-- **D8 — Fixed:** Removed all generalizations beyond the tested finite window across [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md), [proof-blueprint.md](../proof-blueprint.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md); explicitly recorded and asserted in `checker_v3.py` that small blocks do occur at short shifts ($0 < B_{36,1}^{(A)} = A(37) < 1/128$, while $\operatorname{fract}(16 S_{36}^{(A)}) \notin [49/64, 51/64)$), framed the `0` joint `(hcell, hblock)` count strictly as a finite diagnostic failing to discriminate the models in that window, and retained suspension of unguided joint-witness searches strictly as a research-priority decision.
+- **D1 — Fixed:** Corrected the general carry-`1` inequality in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.2 to $u = S_{N+t}^{(4C)} < \frac{1}{40} \le a$ whenever $a \ge \frac{1}{40}$ ($N + t \ge 1$), added the exact carry-`1`-below-$49/64$ regression $(N = 1, t = 1)$ ($a = 17152/45045 \in (1/40, 49/64)$, $a + \mathrm{fract}(B_{1,1}^{(4C)}) = 1 + S_2^{(4C)}$) to `checker_v3.py`, and stated $a > 3/4 > 1/40 > u$ separately for $[49/64, 51/64)$ and $(3/4, 7/8)$.
+- **D7 — Fixed:** Added `small_block_at_cyl12` directly in `checker_v3.py` (`ecae1e74ec790330084571e0d855bec948032b0c3da6632d14acfdcbeed0c001`), measuring $\mathrm{dist}(B_{36,t}, \mathbb{Z}) < 1/128$ across all `14` `total_cyl12` shifts on `A(n)` (and `4 C(n)`), yielding `0/14` (`stats["A"] == (6, 0, 0, 14, 0, 23)`, `stats["4C"] == (3, 0, 0, 0, 0, 14)`), and updated [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) with that directly measured statistic.
+- **D8 — Fixed:** Removed all generalizations beyond the tested finite window across [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md), [proof-blueprint.md](../proof-blueprint.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md); explicitly recorded and asserted in `checker_v3.py` that small blocks do occur at short shifts ($0 < B_{36,1}^{(A)} = A(37) < 1/128$, while $\mathrm{fract}(16 S_{36}^{(A)}) \notin [49/64, 51/64)$), framed the `0` joint `(hcell, hblock)` count strictly as a finite diagnostic failing to discriminate the models in that window, and retained suspension of unguided joint-witness searches strictly as a research-priority decision.
 - **D9 — Fixed:** Added an explicit executable assertion over the entire open interval `Fraction(3, 4) < f_frozen < Fraction(7, 8)` on `4 C(n)` in `checker_v3.py` so the checker executes every carry-`1` check advertised in its docstring.
 - **I5 — Implemented:** Added exact deterministic fixture assertions `assert stats["A"] == (6, 0, 0, 14, 0, 23)` and `assert stats["4C"] == (3, 0, 0, 0, 0, 14)` in `checker_v3.py` (embedded verbatim in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §4).
 - **Q4 — Resolved:** Replaced the unverified smallest-anchor equality claim in [m4-one-sided-disjunctivity.md](../m4-one-sided-disjunctivity.md) §3.1 with the established lower bound: `hr : 1 < r` alone forces $r + (w + 1) \ge 3$ and hence $N \ge (17^3 - 1)/8 = 614$ for every admissible cover anchor (already excluding $N = 36$ without requiring $2 \equiv 1 \pmod{\mathrm{bbpCoverLcm}(1)}$).
@@ -11232,7 +11232,7 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 > Let
 >
 > \[
-> S_N=\operatorname{bbpPartialSumRat}(N),\qquad
+> S_N=\mathrm{bbpPartialSumRat}(N),\qquad
 > \nabla S_N=S_N-S_{N-1}.
 > \]
 >
@@ -11322,13 +11322,13 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 > The non-\(5\) part divides an appropriate product of \(3^k\) and the ordinary BBP denominator lcm. Thus
 >
 > \[
-> v_5(\operatorname{ord}_D(16))=O(\log N).
+> v_5(\mathrm{ord}_D(16))=O(\log N).
 > \]
 >
 > On the other hand,
 >
 > \[
-> \operatorname{ord}_{5^{2r+k}}(16)=5^{2r+k-1}.
+> \mathrm{ord}_{5^{2r+k}}(16)=5^{2r+k-1}.
 > \]
 >
 > The complete orbit consequently contains, while holding its non-\(5\) CRT component fixed, a translated uniform grid of size
@@ -11661,7 +11661,7 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 > \[
 > 16^3+1=4097=17\cdot241,\qquad 241\in(163,327].
 > \]
-> The dipole contribution makes \(241\mid\operatorname{den}(S_{40}^{(D)})\). For \(4C\), the unique pole divisible by 241 occurs at \(8\cdot30+1=241\). In the local residue calculation,
+> The dipole contribution makes \(241\mid\mathrm{den}(S_{40}^{(D)})\). For \(4C\), the unique pole divisible by 241 occurs at \(8\cdot30+1=241\). In the local residue calculation,
 > \[
 > 241S_{40}^{(D)}\equiv17^{-1}\equiv156,\qquad
 > 241S_{40}^{(4C)}\equiv4\cdot16^{10}\equiv177\pmod{241}.
@@ -11731,9 +11731,9 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 >
 > Write \(Q=5^aD\), \(a=2r+k\), and explicitly establish that \(D\) is odd and coprime to 5. The conditional grid size is
 > \[
-> G=5^{\max(0,a-1-v_5(\operatorname{ord}_D(16)))}.
+> G=5^{\max(0,a-1-v_5(\mathrm{ord}_D(16)))}.
 > \]
-> The modulus \(5^a\) and grid cardinality differ. Likewise, \(v_5(\operatorname{den}R)=43\) means \(v_5(R)=-43\).
+> The modulus \(5^a\) and grid cardinality differ. Likewise, \(v_5(\mathrm{den}\,R)=43\) means \(v_5(R)=-43\).
 >
 > This gives Cycle 4 an exact testable interface and removes ambiguity from the handoff’s shorthand.
 >
@@ -11803,13 +11803,13 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 **Caller dispositions on initial acceptance review (`01a2ab3d-51ac-7532-862c-6ff4f5506bde`):**
 
 - **D1 (Irrational non-collapse bound vs. never-eventually-integral threshold sharpness) — Implemented:** Updated module/declaration docstrings in [MultiShiftNonCollapse.lean](../../PiDisjunctivity/BBP/MultiShiftNonCollapse.lean) and all prose in [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-blueprint.md](../proof-blueprint.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) to describe $\delta < 1/17$ (`irrational_cofinal_fract_mem_Ioo`) as a *sufficient* irrational non-collapse bound and $1/17$ as the sharp uniform boundary across never-eventually-integral real orbits ($\beta \notin \mathbb{Z}[1/2]$, witnessed by the rational two-cycle `rat_one_div_seventeen_fract_not_mem_Ioo`), explicitly noting $\delta = 3/50 > 1/17$ and keeping the unrestricted irrational extremal problem ($\tau_{\mathrm{TM}}$) separate.
-- **D2 (Periodic `(0F)^L 0` starting value limit vs. maximum orbit distance $m_L$) — Implemented:** Updated [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) (§3.1 and embedded `checker_v3.py`, SHA-256 `30b14a4a415656da46489825d3b6ca94b5edb1a63a61b30517f6cc874df452b3`) to distinguish $x_L \to 1/17$ from $m_L = \max_{0 \le n < 2L+1} \operatorname{dist}(16^n x_L, \mathbb{Z}) = \frac{1}{16} - \frac{x_L}{256} \to \frac{271}{4352}$, asserting both identities in `checker_v3.py`.
-- **D3 (Mirror countermodel scope: desert-index coprimality vs. active $n = 40, p = 241$ shared prime) — Implemented:** Narrowed the retired implication across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) to *cofinal desert-index top-octave denominator coprimality without global $c_n \in \mathbb{Q}(n)$ or complementary top-octave residue-class allocation*, explicitly retaining all-index top-octave coprimality and actual BBP's $\{1, 5\}$ vs. $\{3, 7\} \pmod 8$ top-octave residue-class partition (corrected per Recheck 1 `D7` below) as stronger untested hypotheses, and added the exact non-desert $n = 40, p = 241 \in (163, 327]$ check ($\gcd(\operatorname{den}(S_{40}^{(D)}), \operatorname{den}(S_{40}^{(D - 4C)})) = 20485 = 5 \cdot 17 \cdot 241$) to `checker_v3.py`.
+- **D2 (Periodic `(0F)^L 0` starting value limit vs. maximum orbit distance $m_L$) — Implemented:** Updated [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) (§3.1 and embedded `checker_v3.py`, SHA-256 `30b14a4a415656da46489825d3b6ca94b5edb1a63a61b30517f6cc874df452b3`) to distinguish $x_L \to 1/17$ from $m_L = \max_{0 \le n < 2L+1} \mathrm{dist}(16^n x_L, \mathbb{Z}) = \frac{1}{16} - \frac{x_L}{256} \to \frac{271}{4352}$, asserting both identities in `checker_v3.py`.
+- **D3 (Mirror countermodel scope: desert-index coprimality vs. active $n = 40, p = 241$ shared prime) — Implemented:** Narrowed the retired implication across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) to *cofinal desert-index top-octave denominator coprimality without global $c_n \in \mathbb{Q}(n)$ or complementary top-octave residue-class allocation*, explicitly retaining all-index top-octave coprimality and actual BBP's $\{1, 5\}$ vs. $\{3, 7\} \pmod 8$ top-octave residue-class partition (corrected per Recheck 1 `D7` below) as stronger untested hypotheses, and added the exact non-desert $n = 40, p = 241 \in (163, 327]$ check ($\gcd(\mathrm{den}(S_{40}^{(D)}), \mathrm{den}(S_{40}^{(D - 4C)})) = 20485 = 5 \cdot 17 \cdot 241$) to `checker_v3.py`.
 - **D4 (Boundary-thickened cylinder transfer for exponential shadows & even-$k$ `A_*` control) — Implemented:** Added the $b_N$-thickened ($b_N = (4/15)^{k+1}$) cylinder-neighborhood bound $(1 + 2 \cdot 16^L b_N + 16^L / G_N)(1 - 16^{-w})^{\lfloor L/w \rfloor}$ (noting exponential decay of both $16^L b_N = O((262144/759375)^{N/10})$ and $16^L / G_N = O((256/3125)^{N/10} N^{O(1)})$ at $L = \lfloor N/5 \rfloor, k = \lfloor N/2 \rfloor$) across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md), and verified even-$k$ leading-digit `F` vs. `0` cylinder-boundary crossing on $R_{N,k}^*$ for $(N, k) \in \{(4, 2), (8, 4), (12, 6)\}$ in `checker_v3.py`.
 - **D5 (Separation interval range in Blueprint and research log) — Implemented:** Updated [proof-blueprint.md](../proof-blueprint.md) and [research-log.md](../research-log.md) so `nullBBPFour_shift1_not_mem_Ioo` ($n \ge 1$) and `wallCF_shift3_not_mem_Ioo` ($n \ge 15$) are stated specifically on $(1/18, 17/18)$ (and hence $(\delta, 1 - \delta)$ for $1/18 \le \delta < 1/17$), keeping universal $\delta < 1/17$ exclusively on the positive BBP/irrational visitation theorems.
 - **D6 (Unescaped Markdown pipe separators in Priority 1 table cell) — Implemented:** Replaced literal `|...|` inside the Priority 1 Markdown table cell in [proof-plan.md](../proof-plan.md) with `abs(16^(N+t) π - 16^t R_{N,k})` and verified zero unescaped ASCII `|` separators inside every cell of the priority table.
-- **I1 (Self-contained Thue–Morse irrationality and all-shifts upper-bound proof) — Implemented:** Added a complete elementary proof in [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#3-4-gate-boundary-analysis-thuemorse-irrational-threshold-and-decaying-dipole-mirror-pair) proving aperiodicity/irrationality of $\tau_{\mathrm{TM}}$ and $\operatorname{dist}(16^n \tau_{\mathrm{TM}}, \mathbb{Z}) = \sigma(n) \le \tau_{\mathrm{TM}}$ for all $n \in \mathbb{N}$ via strong induction $w^{(n)} \le_{\mathrm{lex}} w^{(0)}$ under $\Phi(0) = 01, \Phi(1) = 10$ (even $n$) and $(w^{(2k+1)}(0), w^{(2k+1)}(1), w^{(2k+1)}(2)) \in \{001, 010\} <_{\mathrm{lex}} 011$ (odd $n$).
-- **I2 (Denominator modulus $5^a$ vs. odd coprime cofactor $D_N$ and conditional grid cardinality $G_N$) — Implemented:** Proved $Q_N = \operatorname{den}(R_{N,k}) = 5^a D_N$ ($a = 2r + k = v_5(Q_N) = -v_5(R_{N,k})$, $\gcd(D_N, 10) = 1$ for $k \ge 1$) and stated the exact conditional grid cardinality $G_N = 5^{\max(0, a - 1 - v_5(\operatorname{ord}_{D_N}(16)))}$ across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md), verifying $Q_{78} = 5^{43} D_{78}$, $\gcd(D_{78}, 10) = 1$, $v_5(\operatorname{ord}_{D_{78}}(16)) = 2$, and $G_{78} = 5^{40} > 16^{15}$ in `checker_v3.py`.
+- **I1 (Self-contained Thue–Morse irrationality and all-shifts upper-bound proof) — Implemented:** Added a complete elementary proof in [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#3-4-gate-boundary-analysis-thuemorse-irrational-threshold-and-decaying-dipole-mirror-pair) proving aperiodicity/irrationality of $\tau_{\mathrm{TM}}$ and $\mathrm{dist}(16^n \tau_{\mathrm{TM}}, \mathbb{Z}) = \sigma(n) \le \tau_{\mathrm{TM}}$ for all $n \in \mathbb{N}$ via strong induction $w^{(n)} \le_{\mathrm{lex}} w^{(0)}$ under $\Phi(0) = 01, \Phi(1) = 10$ (even $n$) and $(w^{(2k+1)}(0), w^{(2k+1)}(1), w^{(2k+1)}(2)) \in \{001, 010\} <_{\mathrm{lex}} 011$ (odd $n$).
+- **I2 (Denominator modulus $5^a$ vs. odd coprime cofactor $D_N$ and conditional grid cardinality $G_N$) — Implemented:** Proved $Q_N = \mathrm{den}(R_{N,k}) = 5^a D_N$ ($a = 2r + k = v_5(Q_N) = -v_5(R_{N,k})$, $\gcd(D_N, 10) = 1$ for $k \ge 1$) and stated the exact conditional grid cardinality $G_N = 5^{\max(0, a - 1 - v_5(\mathrm{ord}_{D_N}(16)))}$ across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md), verifying $Q_{78} = 5^{43} D_{78}$, $\gcd(D_{78}, 10) = 1$, $v_5(\mathrm{ord}_{D_{78}}(16)) = 2$, and $G_{78} = 5^{40} > 16^{15}$ in `checker_v3.py`.
 - **I3 (Discriminating $r \ge 3$ anchor for downstream Rank-2 collision pilot $E_N(H)$) — Implemented (and scheduled for downstream Priority 2):** Explicitly recorded in [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) and [proof-plan.md](../proof-plan.md) that $r = 2$ ($N = 78, L = 15$) has $H = 16^{\lfloor \log_{16} 15 \rfloor} = 1$, so $r \ge 3$ ($N = 1953, k = 976, L = 390, H = 256$) is the first discriminating anchor for lag-decomposed collision counts $E_N(H)$.
 - **I4 (Extend `Test.lean` boundary audit to nonempty zero and negative multipliers) — Implemented:** Added `u = ![-16, 1]` ($d = 2, M_u = 0$) and `u = ![-1]` ($d = 1, M_u = -1$) to `MultiShiftNonCollapseAudit` in [Test.lean](../../Test.lean), explicitly instantiating both `bbpMultiShift_hitsOpenIntervals_late_iff` and `bbpMultiShiftPrefix_cofinal_mem_Ioo` at $u = ![-1]$.
 - **I5 (Reconcile `tendsto_bbpMultiShiftTail` declaration name and pre-acceptance Blueprint status) — Implemented:** Recorded the exact Lean declaration name `tendsto_bbpMultiShiftTail` in this review record and follow-up packet, and marked the Blueprint row in [proof-blueprint.md](../proof-blueprint.md) explicitly `*Kernel checked; pending independent review*` pending completion of the focused follow-up recheck.
@@ -11919,13 +11919,13 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 > **Repair:** Bound the underlying primes instead. Every prime \(p\mid D_N\) satisfies \(p\le8N+7\), including the normalization prime \(3\). For every \(p^e\parallel D_N\),
 >
 > \[
-> \operatorname{ord}_{p^e}(16)\mid p^{e-1}(p-1),
+> \mathrm{ord}_{p^e}(16)\mid p^{e-1}(p-1),
 > \]
 >
 > and \(p\ne5\). Hence
 >
 > \[
-> v_5(\operatorname{ord}_{D_N}(16))
+> v_5(\mathrm{ord}_{D_N}(16))
 > \le \max_{p\mid D_N}v_5(p-1)
 > \le\log_5(8N+7).
 > \]
@@ -12003,10 +12003,10 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 >
 > **Thue–Morse proof.** The minimal eventual period argument works for both parities. The normalized even suffix is exactly the order-preserving substitution of the smaller-index normalized suffix. An odd suffix begins with \(001\) or \(010\), strictly below \(011\). Complementation correctly converts the leading hexadecimal \(F\) case to distance from the nearest integer. This establishes the claimed upper bound for every shift. The matching irrational infimum remains open.
 >
-> **Denominator and conditional grid.** The \(2\)-adic denominator argument works because each BBP coefficient has denominator valuation at most one at \(2\), and \(16^k\) clears that factor for \(k\ge1\). The unique terminal \(5^{2r}\) pole gives the stated valuation. Writing \(m=\operatorname{ord}_{D_N}(16)\), the conditional subgroup has cardinality
+> **Denominator and conditional grid.** The \(2\)-adic denominator argument works because each BBP coefficient has denominator valuation at most one at \(2\), and \(16^k\) clears that factor for \(k\ge1\). The unique terminal \(5^{2r}\) pole gives the stated valuation. Writing \(m=\mathrm{ord}_{D_N}(16)\), the conditional subgroup has cardinality
 >
 > \[
-> \frac{\operatorname{lcm}(5^{a-1},m)}m
+> \frac{\mathrm{lcm}(5^{a-1},m)}m
 > =5^{\max(0,a-1-v_5(m))}.
 > \]
 >
@@ -12032,9 +12032,9 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 
 **Caller dispositions on focused follow-up recheck 1 (`01a2ab4c-9dab-7b92-8520-1376eff3f3b7`):**
 
-- **Remaining D3 ($n = 0$ endpoint excluded from desert-index denominator separation and $(1/6, 4/15)$ containment) — Implemented:** Explicitly separated $n = 0$ ($S_0^{(D)} = 1/5$, $S_0^{(D_{\mathrm{mir}} )} = 17/105 < 1/6 < 1/3$, sharing prime $5$ while avoiding $[1/3, 1)$) and restricted both common $(1/6, 4/15)$ containment and desert-index denominator separation ($\operatorname{den}(S_n^{(D)}) = 5$) to positive indices $n \ge 1$ across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#3-4-gate-boundary-analysis-thuemorse-irrational-threshold-and-decaying-dipole-mirror-pair), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and `checker_v4.py` (SHA-256 `2970399045ecdc86dd242d0a774e8cabfe3ed81179b017d1f96579738c497209`).
-- **New D7 (Actual BBP top-octave prime partition is $\{1, 5\}$ vs. $\{3, 7\} \pmod 8$) — Implemented:** Corrected the actual BBP top-octave $(4n + 3, 8n + 7]$ prime residue partition to $p \equiv 1, 5 \pmod 8$ dividing $\operatorname{den}(S_n^{(A)})$ versus $p \equiv 3, 7 \pmod 8$ dividing $\operatorname{den}(S_n^{(A - 4C)})$ across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and the `D3` caller disposition note above (preserving all verbatim reviewer quotes unchanged), and added an explicit exact rational check verifying this $\{1, 5\}$ vs. $\{3, 7\} \pmod 8$ partition across $1 \le n \le 30$ in `checker_v4.py`.
-- **New D8 (Bound underlying primes $p \mid D_N$ rather than prime powers $p^e \parallel D_N$) — Implemented:** Replaced the false prime-power bound in [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#4-cycle-3-strategy-review-synthesis-accelerated-5-adic-initialized-shadows-paper-pilot-for-cycle-4) §4.2 with the exact prime bound ($p \le 8N + 7 = 5^{2r} + 6$, $p \notin \{2, 5\}$; explicitly recording and asserting the $r = 2$ counterexample $v_3(D_{78}) = 43$, $3^{43} > 631$ in `checker_v4.py`): because $\operatorname{ord}_{p^e}(16) \mid p^{e-1}(p - 1)$ with $p \neq 5$, $v_5(\operatorname{ord}_{p^e}(16)) \le v_5(p - 1)$ is independent of $e$, and since no odd prime $p \le 5^{2r} + 6$ satisfies $5^{2r} \mid (p - 1)$ ($p - 1$ even would force $p \ge 2 \cdot 5^{2r} + 1 > 5^{2r} + 6$ for $r \ge 1$), $v_5(\operatorname{ord}_{D_N}(16)) \le 2r - 1 \le \log_5(8N + 7)$ and therefore $G_N \ge 5^k$ unconditionally for every $r \ge 1$.
+- **Remaining D3 ($n = 0$ endpoint excluded from desert-index denominator separation and $(1/6, 4/15)$ containment) — Implemented:** Explicitly separated $n = 0$ ($S_0^{(D)} = 1/5$, $S_0^{(D_{\mathrm{mir}} )} = 17/105 < 1/6 < 1/3$, sharing prime $5$ while avoiding $[1/3, 1)$) and restricted both common $(1/6, 4/15)$ containment and desert-index denominator separation ($\mathrm{den}(S_n^{(D)}) = 5$) to positive indices $n \ge 1$ across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#3-4-gate-boundary-analysis-thuemorse-irrational-threshold-and-decaying-dipole-mirror-pair), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and `checker_v4.py` (SHA-256 `2970399045ecdc86dd242d0a774e8cabfe3ed81179b017d1f96579738c497209`).
+- **New D7 (Actual BBP top-octave prime partition is $\{1, 5\}$ vs. $\{3, 7\} \pmod 8$) — Implemented:** Corrected the actual BBP top-octave $(4n + 3, 8n + 7]$ prime residue partition to $p \equiv 1, 5 \pmod 8$ dividing $\mathrm{den}(S_n^{(A)})$ versus $p \equiv 3, 7 \pmod 8$ dividing $\mathrm{den}(S_n^{(A - 4C)})$ across [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and the `D3` caller disposition note above (preserving all verbatim reviewer quotes unchanged), and added an explicit exact rational check verifying this $\{1, 5\}$ vs. $\{3, 7\} \pmod 8$ partition across $1 \le n \le 30$ in `checker_v4.py`.
+- **New D8 (Bound underlying primes $p \mid D_N$ rather than prime powers $p^e \parallel D_N$) — Implemented:** Replaced the false prime-power bound in [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#4-cycle-3-strategy-review-synthesis-accelerated-5-adic-initialized-shadows-paper-pilot-for-cycle-4) §4.2 with the exact prime bound ($p \le 8N + 7 = 5^{2r} + 6$, $p \notin \{2, 5\}$; explicitly recording and asserting the $r = 2$ counterexample $v_3(D_{78}) = 43$, $3^{43} > 631$ in `checker_v4.py`): because $\mathrm{ord}_{p^e}(16) \mid p^{e-1}(p - 1)$ with $p \neq 5$, $v_5(\mathrm{ord}_{p^e}(16)) \le v_5(p - 1)$ is independent of $e$, and since no odd prime $p \le 5^{2r} + 6$ satisfies $5^{2r} \mid (p - 1)$ ($p - 1$ even would force $p \ge 2 \cdot 5^{2r} + 1 > 5^{2r} + 6$ for $r \ge 1$), $v_5(\mathrm{ord}_{D_N}(16)) \le 2r - 1 \le \log_5(8N + 7)$ and therefore $G_N \ge 5^k$ unconditionally for every $r \ge 1$.
 - **New D9 (Closing kernel-status attribution in `m4-multishift-noncollapse.md` §5) — Implemented:** Updated the closing scope paragraph of [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md#5-reproducible-exact-arithmetic-checker-and-receipt) so Lean kernel certification is attributed specifically to the ten named public declarations in `PiDisjunctivity/BBP/MultiShiftNonCollapse.lean`, while explicitly identifying the general non-dyadic real-orbit $1/17$ observation and the $\delta = 3/50$ irrational bound in §2.1 as paper-level consequences.
 - **Remaining I3 (Preserve justified-shadow prerequisite before comparing accelerated windows on other countermodels) — Implemented:** Added the explicit qualification in [proof-plan.md](../proof-plan.md#current-m4-priorities) (Priority 2), [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) §4.3, and [research-log.md](../research-log.md) that comparing accelerated-window lag-collision counts $E_N(H)$ against piecewise dipole or other countermodels requires first establishing a justified growing-order shadow estimate for each such model.
 - **New I6 (Explicit asymptotic quantifiers $w \ge 1$ and sufficiently large $r$ on the $e^{-c_w N}$ bound) — Implemented:** Explicitly stated in [proof-plan.md](../proof-plan.md#current-m4-priorities) (Priority 1), [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) §4.3, [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) that for every fixed positive word length $w \ge 1$, there exists $c_w > 0$ bounding $(1 + 2 \cdot 16^L b_N + 16^L / G_N)(1 - 16^{-w})^{\lfloor L/w \rfloor} \le e^{-c_w N}$ for all sufficiently large $r$ (noting $L < w$ can exceed $1$ and $w = 0$ is trivial).
@@ -12063,14 +12063,14 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 > **D8 independent derivation.** In `docs/m4-multishift-noncollapse.md` §4.2, every \(p^e\parallel D_N\) satisfies \(p\ne2,5\) and \(p\le5^{2r}+6\). Euler’s theorem gives
 >
 > \[
-> v_5(\operatorname{ord}_{p^e}(16))
+> v_5(\mathrm{ord}_{p^e}(16))
 > \le v_5(p-1).
 > \]
 >
 > If \(5^{2r}\mid p-1\), parity forces \(p\ge2\cdot5^{2r}+1>5^{2r}+6\) for every \(r\ge1\). Taking the least common multiple of the local orders therefore gives
 >
 > \[
-> v_5(\operatorname{ord}_{D_N}(16))\le2r-1.
+> v_5(\mathrm{ord}_{D_N}(16))\le2r-1.
 > \]
 >
 > Substitution into the exact grid formula yields
@@ -12156,7 +12156,7 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 >
 > \[
 > R^*_{0,0}=16-\frac19,\qquad
-> \left\lfloor16\operatorname{fract}(R^*_{0,0})\right\rfloor=14.
+> \left\lfloor16\mathrm{fract}(R^*_{0,0})\right\rfloor=14.
 > \]
 >
 > The claimed universal digit conclusion is false. The checked inequality and the specific \(r=3\) digit assertion survive.
@@ -12289,7 +12289,7 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 - **I3 (Assert `max_lag` and exact `3 ∣ h` pair characterization for `F` in checker) — Implemented:** Updated `rational_collision_count` and `main` in `checker_v2.py` to assert `(EF, occF, lagF) == (25155, 3, (387, 3))` and verify across all $75{,}855$ pairs $(i, i + h)$ that $R_{1953,976}^{(F)}$ collides at threshold $1/256$ if and only if $3 \mid h$.
 - **I4 (Distinguish $390/390$ cell-wall certification from $75{,}855$-pair collision-threshold certification) — Implemented:** Added the explicit $75{,}855$-pair threshold check $|\|16^j R_{1953,976}^{(A)} - 16^i R_{1953,976}^{(A)}\| - 1/256| > 2 \cdot 16^{390} (4/15)^{977}$ to `checker_v2.py` (passing across all pairs) and separated cell-wall certification from pair-threshold certification ($E_\pi(256) = E_{1953}(256) = 608$) in [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md#4-cauchyschwarz-collision-interface-lean-part-5--discriminating-r--3-4-gate-diagnostic) (§4.2).
 - **Q1 (Corrected finite-check receipt) — Resolved:** Executed `/tmp/pi-m4-cycle4-5adic-20261225/checker_v2.py` (SHA-256 `2508bbc25f8b017e29145a1d27b976b84b798a5cc29fdfe4d7830942336468c3`, exit `0`) producing `/tmp/pi-m4-cycle4-5adic-20261225/receipt_v2.txt` (SHA-256 `6b5f97924e909b8ebf73b853ada7059d96bbb71ea0748d17a9f45347fbef5ed3`) and embedded both verbatim in [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md#6-reproducible-exact-arithmetic-checker-and-receipt) (§6).
-- **Q2 (Modular evaluation of $F_{N - m_p} \bmod p$ at half-order 5-adic anchors $r = 2, 3$) — Resolved (with general cofinal survival retained open):** Added exact modular evaluation across all top-octave primes $p \in (4N + 3, 8N + 5]$ with $p \equiv 1, 5 \pmod 8$ in `checker_v2.py`, verifying $p \mid \operatorname{den}(R_{N,k}) \iff F_{N - m_p} \not\equiv 0 \pmod p$ and finding `24/24` (`100%`) survival at $r = 2$ ($N = 78, k = 39$) and `414/414` (`100%`) survival at $r = 3$ ($N = 1953, k = 976$), while explicitly keeping general cofinal pole survival open for Cycle 5.
+- **Q2 (Modular evaluation of $F_{N - m_p} \bmod p$ at half-order 5-adic anchors $r = 2, 3$) — Resolved (with general cofinal survival retained open):** Added exact modular evaluation across all top-octave primes $p \in (4N + 3, 8N + 5]$ with $p \equiv 1, 5 \pmod 8$ in `checker_v2.py`, verifying $p \mid \mathrm{den}(R_{N,k}) \iff F_{N - m_p} \not\equiv 0 \pmod p$ and finding `24/24` (`100%`) survival at $r = 2$ ($N = 78, k = 39$) and `414/414` (`100%`) survival at $r = 3$ ($N = 1953, k = 976$), while explicitly keeping general cofinal pole survival open for Cycle 5.
 
 ### Focused follow-up recheck (`01a2ab89-8ac0-7e70-9d0f-2833bd0976c6`)
 
@@ -12386,7 +12386,7 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 >
 > \[
 > d_{\mathbb R/\mathbb Z}
-> \left(y_{n+1},\operatorname{fract}(16^{t+s}R_{N,k})\right)
+> \left(y_{n+1},\mathrm{fract}(16^{t+s}R_{N,k})\right)
 > \le |\mathrm{bbpTail}(n)|+16^{t+s}b_{N,k},
 > \quad n=N+t+s.
 > \]
@@ -12430,7 +12430,7 @@ questions (`Q1–Q4`) resolved (`0` acceptance-blocking questions remaining).
 **Caller dispositions on focused follow-up recheck (`01a2ab89-8ac0-7e70-9d0f-2833bd0976c6`):**
 
 - **I5 (Retire `(1, 5) mod 8` top-octave pole survival alone as a discriminator because $R_{N,k}^{(A)} - R_{N,k}^{(4C)} \in \mathbb{Z}_{(p)}$ while $|R_{N,k}^{(4C)}| \le \frac{11}{10}(4/15)^k$ gives $E_N^{(4C)}(H) = \binom{L}{2}$) — Deferred to Research Cycle 5 (next cycle, pointer recorded in [m4-handoff.md](../m4-handoff.md) and [research-log.md](../research-log.md)):** Independently confirmed by Carbon's preliminary `/tmp` test during the recheck (`835/835` surviving top-octave primes and `389/389` non-integral lags $16^i(16^h-1)R_{1953,976}^{(4C)} \notin \mathbb{Z}$ coexisting with `100%` collisions on `4 C`, plus sporadic half-order cancellation $F_{16}(1) = 0$ at $N = 33, k = 16, p = 257$). Deferred from the Cycle 4 commit solely to keep `docs/m4-accelerated-5adic-shadows.md` and `docs/proof-plan.md` byte-identical to the accepted rechecked patch `168bde75...`; triggered immediately at the start of **Research Cycle 5**, which formalizes both the `4C`/control top-octave non-separation barrier and the collision-to-`V` reduction in Lean 4 before testing genuinely discriminating real-phase/complementary-class mechanisms.
-- **I6 (Explicit recurrence-to-orbit circular distance transfer $d_{\mathbb{R}/\mathbb{Z}}(y_{n+1}, \operatorname{fract}(16^{t+s} R_{N,k})) \le |\mathrm{bbpTail}(n)| + 16^{t+s} b_{N,k}$) — Deferred to Research Cycle 5 (pointer recorded in [m4-handoff.md](../m4-handoff.md) and [research-log.md](../research-log.md)):** Triggered immediately in **Research Cycle 5**, where the complete quantitative and asymptotic collision-complexity-to-`V` sufficiency theorem (including explicit `bbpTail n` + `16^(t+s) b_{N,k}` interior transfer to `bbpRecurrence (n + 1) ∈ Set.Ioo a b`) is formalized and kernel-checked in Lean 4.
+- **I6 (Explicit recurrence-to-orbit circular distance transfer $d_{\mathbb{R}/\mathbb{Z}}(y_{n+1}, \mathrm{fract}(16^{t+s} R_{N,k})) \le |\mathrm{bbpTail}(n)| + 16^{t+s} b_{N,k}$) — Deferred to Research Cycle 5 (pointer recorded in [m4-handoff.md](../m4-handoff.md) and [research-log.md](../research-log.md)):** Triggered immediately in **Research Cycle 5**, where the complete quantitative and asymptotic collision-complexity-to-`V` sufficiency theorem (including explicit `bbpTail n` + `16^(t+s) b_{N,k}` interior transfer to `bbpRecurrence (n + 1) ∈ Set.Ioo a b`) is formalized and kernel-checked in Lean 4.
 - **I7 (Exact dictionary/tuple regression assertions in checker and dipole docstring wording) — Deferred to Research Cycle 5 (pointer recorded in [m4-handoff.md](../m4-handoff.md)):** Deferred from the Cycle 4 commit so the accepted frozen `checker_v2.py` (`2508bbc2...`) and `receipt_v2.txt` (`6b5f9792...`) in `docs/m4-accelerated-5adic-shadows.md` remain untouched; triggered on the Cycle 5 exact rational checker (which asserts exact tuple/dictionary values on all diagnostics).
 
 **Cycle 4 acceptance review summary.** Two complete independent acceptance-review passes (`01a2ab7a-195b-7be2-bf66-5b887fd967eb`, `01a2ab89-8ac0-7e70-9d0f-2833bd0976c6`). Six defects (`D1–D6`) fixed (`0` remaining defects, `0` Lean defects across both passes), four prior nonblocking improvements (`I1–I4`) implemented, three new forward-looking nonblocking improvements (`I5–I7`) deferred with explicit pointers to Research Cycle 5, and two open evidence questions (`Q1–Q2`) resolved (`0` acceptance-blocking questions remaining). Subsequent edits record this final review outcome only (updating the Blueprint row to `**Kernel checked and independently reviewed**` and recording the final review summary and `I5–I7` Cycle 5 pointers in `docs/research-log.md` and `docs/m4-handoff.md`). `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
@@ -12501,8 +12501,8 @@ This advisory exploration session (`01a2ab92-9f32-7023-8aa7-adc07a03c270`) is st
 > The subsequent assertion that fixed \(B\) eventually restores dispersion and therefore precludes persistent interval avoidance is unsupported. For \(N\ge B\),
 >
 > \[
-> \operatorname{fract}(16^N16^{-B}\pi)
-> =\operatorname{fract}(16^{N-B}\pi).
+> \mathrm{fract}(16^N16^{-B}\pi)
+> =\mathrm{fract}(16^{N-B}\pi).
 > \]
 >
 > Universal late interval visitation of this exact orbit is precisely the unresolved visitation problem for π, with a finite index shift. Vanishing recurrence-tail errors allow transfer through interior intervals. Irrationality alone supplies no such dispersion theorem.
@@ -12655,7 +12655,7 @@ This advisory exploration session (`01a2ab92-9f32-7023-8aa7-adc07a03c270`) is st
 > 9S_5\equiv4\cdot16^4-16/2-1/5\equiv0\pmod3
 > \]
 >
-> in the local ring. Hence \(9\nmid\operatorname{den}(S_5)\). Also, primes from lower-index denominators can recur in surviving factors or the normalization.
+> in the local ring. Hence \(9\nmid\mathrm{den}(S_5)\). Also, primes from lower-index denominators can recur in surviving factors or the normalization.
 >
 > The paired bracket requires \(2j+1\le N\). The checker verifies the step identity for every \(k<N\), but tests bracketing only through \(2\lfloor N/3\rfloor\).
 >
@@ -12697,7 +12697,7 @@ This advisory exploration session (`01a2ab92-9f32-7023-8aa7-adc07a03c270`) is st
 > b_i+4x_i\equiv\left\lfloor M16^i Z_N-\frac45\right\rfloor\pmod M.
 > \]
 >
-> This makes clear that the bridge itself does not exploit the coprimality of \(\operatorname{den}(MY_N)\). Its potential arithmetic leverage must enter through a subsequent estimate.
+> This makes clear that the bridge itself does not exploit the coprimality of \(\mathrm{den}(MY_N)\). Its potential arithmetic leverage must enter through a subsequent estimate.
 >
 > A separating family is \(b_i=-c_*x_i\), with \(4-c_*\) a unit modulo \(M\). Injectivity gives \(C(4)=0\), while \(C(c_*)=\binom L2\). The total variance can therefore be of quadratic-squared order despite perfect active-direction separation.
 >
@@ -12798,13 +12798,13 @@ This advisory exploration session (`01a2ab92-9f32-7023-8aa7-adc07a03c270`) is st
 
 **Caller dispositions on initial review (`01a2ae17-94da-7523-931e-23576e3f17cb`):**
 
-- **D1 (High — Unsupported eventual dispersion of irrational twist $R_B(m)$ and scale offset) — Implemented:** Removed the unsupported claim that $R_B(m)$ eventually disperses for $N \ge B$, stated the shifted-orbit identity $\operatorname{fract}(16^N \cdot 16^{-B}\pi) = \operatorname{fract}(16^{N-B}\pi)$ explicitly as the open M4 visitation problem for $\pi$ shifted by $B$, parameterized $B = N + L + \lceil \log_{16} H \rceil + 2$ ($2347$ at $r = 3, H = 256$), and scoped the strategic conclusion across [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §2.3, [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md) to uniform single-anchor bounds based solely on shared `(1, 5) mod 8` poles, bounded rational-function degree, and sum irrationality over unrestricted-height coefficients.
+- **D1 (High — Unsupported eventual dispersion of irrational twist $R_B(m)$ and scale offset) — Implemented:** Removed the unsupported claim that $R_B(m)$ eventually disperses for $N \ge B$, stated the shifted-orbit identity $\mathrm{fract}(16^N \cdot 16^{-B}\pi) = \mathrm{fract}(16^{N-B}\pi)$ explicitly as the open M4 visitation problem for $\pi$ shifted by $B$, parameterized $B = N + L + \lceil \log_{16} H \rceil + 2$ ($2347$ at $r = 3, H = 256$), and scoped the strategic conclusion across [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §2.3, [proof-plan.md](../proof-plan.md), and [research-log.md](../research-log.md) to uniform single-anchor bounds based solely on shared `(1, 5) mod 8` poles, bounded rational-function degree, and sum irrationality over unrestricted-height coefficients.
 - **D2 (Medium — Terminal denominator $8N + 6 = 5^{2r} + 5$ has $v_5 = 1$, not $\gcd = 1$) — Implemented:** Corrected [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §4.2 to state the exact terminal valuations $v_5(8N + 4) = 0$, $v_5(8N + 5) = 0$, and $v_5(8N + 6) = 1 \le 2r - 1$ alongside the explicit $r = 2$ and $r \ge 3$ bounds on $M \cdot 16^{L-1}(4/15)^{k+1} < 10^{-4}$.
 - **D3 (Medium — Checker compared hard-coded `608` instead of freshly computing $E_A$ and certifying $E_\pi$) — Implemented:** Updated `/tmp/pi-m4-cycle5-dispersion-20261225/checker_v2.py` (SHA-256 `12b9173f36063aab8abdc25023dc5b7baf05448bf57fd6021dc472bbff5ed94a`, `receipt_v2.txt` SHA-256 `665d147c277923de584a20ccdd9a035fb08d7d4be7df4dfa8b4dd5695f8ae690`, exit `0`) to compute `(EA_r3, occA_r3) = (608, 190)` directly on `RA_map[3]`, certify all $75{,}855$ $\pi$ pairs against $1/256$ under $\Delta = 2 \cdot 16^{389}(4/15)^{977}$ with `(E_pi_r3, undecided_pi_r3) == (608, 0)`, and assert `C4_A <= EA_r3 == E_pi_r3 <= (2 * K3 + 1) * (C4_A + L3 // 2)`.
 - **D4 (Medium — Incomplete `I7` exact tuple/variance/prime-set assertions) — Implemented:** `checker_v2.py` now asserts exact equality on the complete ordered `20`-element `EXPECTED_VANISH_EVENTS` list, exact list equality `surv_A_r3 == surv_4C_r3 == surv_RB_r3 == elig_r3` (`len(elig_r3) == 414`), `EXPECTED_V5_DEN_Z`, and all six components `(c_act, C(c_act), (max_C, argmax_c), sum_C, occ_M, M_3 * V_1953)` (with exact integer $M_3 \mathcal{V}_{1953}$) inside `EXPECTED_CHORD_DIAGNOSTICS`, fully discharging Cycle 4 `I7`.
-- **D5 (Medium — `int(...)` truncation toward zero vs. mathematical floor on negative null-model tail) — Implemented:** Replaced `int(...)` with `math.floor(...)` in `Z_from_fn` and `Z_D` (and aligned `Z_TM` to `range(T3)`, the exact $T_3$-hex-digit floor of $\operatorname{fract}(16^{N_3}\tau_{\mathrm{TM}})$), confirming the reviewer's prediction that Gate-1 `4C` retains `(4, 75855, (75855, 4), 234915, 1, 21306914708400)`.
+- **D5 (Medium — `int(...)` truncation toward zero vs. mathematical floor on negative null-model tail) — Implemented:** Replaced `int(...)` with `math.floor(...)` in `Z_from_fn` and `Z_D` (and aligned `Z_TM` to `range(T3)`, the exact $T_3$-hex-digit floor of $\mathrm{fract}(16^{N_3}\tau_{\mathrm{TM}})$), confirming the reviewer's prediction that Gate-1 `4C` retains `(4, 75855, (75855, 4), 234915, 1, 21306914708400)`.
 - **D6 (Medium — Unsupported asymptotic/Poisson interpretation of finite $r = 3$ table and rounded `75.17`) — Implemented:** Updated [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §5, [proof-plan.md](../proof-plan.md), [proof-blueprint.md](../proof-blueprint.md), [m4-handoff.md](../m4-handoff.md), and [research-log.md](../research-log.md) to report exact means ($234{,}915 / 3125 = 75.1728$, $76{,}070 / 3125 = 24.3424$) and exact integer variance numerators $M_3 \mathcal{V}_{1953}$, keeping the $r = 3$ comparison strictly finite-scale without claiming unproved asymptotic $\Omega(L^2)$ concentration on $\tau_{\mathrm{TM}}$ or $D$.
-- **D7 (Medium — Lower-index summand removal vs. reduced-denominator wording and bracket range) — Implemented:** Clarified in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §3 that $R_{N, k+1} - R_{N, k}$ removes lower-index **summands** $m < N - k$ (noting $9 \nmid \operatorname{den}(S_5)$), stated parity bounds with explicit $2j \le N$ and $2j + 1 \le N$ domains, and expanded `checker_v2.py` §3 to verify alternating $\pi$ brackets across **all** $0 \le k \le N$ (`range(N + 1)`) using a 60-term BBP tail enclosure.
+- **D7 (Medium — Lower-index summand removal vs. reduced-denominator wording and bracket range) — Implemented:** Clarified in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §3 that $R_{N, k+1} - R_{N, k}$ removes lower-index **summands** $m < N - k$ (noting $9 \nmid \mathrm{den}(S_5)$), stated parity bounds with explicit $2j \le N$ and $2j + 1 \le N$ domains, and expanded `checker_v2.py` §3 to verify alternating $\pi$ brackets across **all** $0 \le k \le N$ (`range(N + 1)`) using a 60-term BBP tail enclosure.
 - **D8 (Medium — Parenthesize implication premise in `docs/proof-plan.md` & `docs/proof-blueprint.md`) — Implemented:** Added explicit outer parentheses `(∀ ε > 0, ∀ r_0, ∃ r ≥ r_0, ratHexNearCollisionCount (R_{N_r, k_r}) L_r H_r ≤ L_r^(1+ε)) → V` in [proof-plan.md](../proof-plan.md), [proof-blueprint.md](../proof-blueprint.md), and [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §1.3.
 - **I1 (Distinguish total slope variance $\mathcal{V}_N$ from active-direction $C(4)$ via $b_i = -c_* x_i$) — Implemented:** Recorded both $u_i \equiv \lfloor M \cdot 16^i Z_N - 4/5 \rfloor \pmod M$ and the $b_i = -c_* x_i$ separating family ($C(4) = 0, \mathcal{V}_N = \Theta(L^4)$) in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §4.2 and [proof-plan.md](../proof-plan.md), prioritizing direct active-direction vs. total-variance comparison in Cycle 6.
 - **I2 (Explicit $\varepsilon \mapsto \varepsilon / 2$ cofinal exponent-absorption argument) — Implemented:** Added the explicit $\varepsilon' = \varepsilon / 2$ and $2K_r + 1 \le 261$ absorption chain in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §4.2.
@@ -12997,7 +12997,7 @@ This advisory exploration session (`01a2ab92-9f32-7023-8aa7-adc07a03c270`) is st
 **Caller dispositions on focused recheck 1 (`01a2ae26-5e62-7753-9ff4-26d3b79de928`):**
 
 - **D1 (Remaining — Overstated $R_B(m)$ conclusion in `docs/agy-reports/m4-continuation-review.md` & `docs/m4-collision-visitation-bridge.md` §2.3 + missing $16^N$ factor) — Implemented:** Replaced the missing-$16^N$ expression with the explicit two-shadow estimate $|16^i R_{N,k}^{(R_B)}| \le \pi \cdot 16^{N + L - 1 - B} + 16^{L-1}[\frac{1-\lambda}{2}(4/15)^k + \lambda(4/15)^{k+1}] \le \frac{\pi}{4096 H} + o(1/H) \le \frac{1}{2H}$ ($\lambda = 16^{-B}$, $B = N + L + \lceil \log_{16} H \rceil + 2$) and narrowed both narrative summaries strictly to ruling out a uniform nontrivial single-anchor collision saving over the unrestricted-height family $4C + 16^{-B}(A - 4C)$ from shared `{1, 5} mod 8` top-octave pole survival, bounded rational-function degree, and sum irrationality alone.
-- **D9 (New — Parenthetical identification of visitation with collision dispersion) — Implemented:** Removed `\"(and asymptotic collision dispersion)\"` in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §2.3 and stated separately that universal late open-interval visitation of $\operatorname{fract}(16^N \cdot 16^{-B}\pi) = \operatorname{fract}(16^{N-B}\pi)$ ($N \ge B$) is equivalent to M4 visitation for $\pi$, whereas cofinal collision-dispersion bounds remain open as stronger sufficient conditions.
+- **D9 (New — Parenthetical identification of visitation with collision dispersion) — Implemented:** Removed `\"(and asymptotic collision dispersion)\"` in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §2.3 and stated separately that universal late open-interval visitation of $\mathrm{fract}(16^N \cdot 16^{-B}\pi) = \mathrm{fract}(16^{N-B}\pi)$ ($N \ge B$) is equivalent to M4 visitation for $\pi$, whereas cofinal collision-dispersion bounds remain open as stronger sufficient conditions.
 - **I7 (New — Fail-closed `if not __debug__: raise RuntimeError(...)` guard in checker entry point) — Implemented:** Added the `__debug__` check to `/tmp/pi-m4-cycle5-dispersion-20261225/checker_v3.py` (SHA-256 `ee84ddb57dee4c7aa4256af25afa7ee624b88531801213ef1b6a72e01ef0ed08`, `receipt_v3.txt` SHA-256 `665d147c277923de584a20ccdd9a035fb08d7d4be7df4dfa8b4dd5695f8ae690`), verified ordinary `python3 checker_v3.py` passes (`exit 0`) while `python3 -O checker_v3.py` fails closed with `RuntimeError`, and embedded `checker_v3.py` & `receipt_v3.txt` verbatim in [m4-collision-visitation-bridge.md](../m4-collision-visitation-bridge.md) §6.
 - **Q2 (Remaining — Infinite-series baseline definition of Gate-4 Decaying Dipole $D(n)$ vs. Cycle 3 `range(1, 12)`) — Resolved:** Documented and supplied [m4-multishift-noncollapse.md](../m4-multishift-noncollapse.md) §3.2 (`lines 35..60`, defining the infinite sequence $D(0) = 1/5$, $D(10k^2) = D(10k^2+k+1) = 1/(16^{k+1}+1) \to 0$ for all $k \ge 1$ and its infinite sum $1/5 + \sum_{k=1}^\infty 16^{-(10k^2+k+1)}$, truncated to `range(1, 12)` in Cycle 3 solely for $0 \le n \le 114 < 10 \cdot 11^2$) and [m4-accelerated-5adic-shadows.md](../m4-accelerated-5adic-shadows.md) §6 (`lines 475..510`, Cycle 4's $r = 3$ `[1953, 2343)` baseline using `range(1, 18)`).
 
@@ -13314,7 +13314,7 @@ Strategy Review:
 >
 > ### D7 — Medium — The claimed period-offset asymptotic is unsupported and misleading
 >
-> **Location:** `docs/m4-exceptional-direction-lifts.md` §5, provisional ranking paragraph describing offsets \(\sim\operatorname{ord}_{D_{N,k}}(16)\).
+> **Location:** `docs/m4-exceptional-direction-lifts.md` §5, provisional ranking paragraph describing offsets \(\sim\mathrm{ord}_{D_{N,k}}(16)\).
 >
 > Write the shadow denominator as \(Q=5^{2r+k}D\) and the translation grid size as \(M=5^{2r-1}\). For a reduced numerator, a shift realizing an \(M\)-grid translation requires
 >
@@ -13325,10 +13325,10 @@ Strategy Review:
 > The least positive such shift is consequently
 >
 > \[
-> \operatorname{lcm}\!\left(5^k,\operatorname{ord}_D(16)\right).
+> \mathrm{lcm}\!\left(5^k,\mathrm{ord}_D(16)\right).
 > \]
 >
-> Under the supplied bounds on the five-part of the complementary order, this can exceed \(\operatorname{ord}_D(16)\) by an exponentially growing factor. If the notation instead denotes the full denominator, the first grid shift can be the full period divided by \(M\).
+> Under the supplied bounds on the five-part of the complementary order, this can exceed \(\mathrm{ord}_D(16)\) by an exponentially growing factor. If the notation instead denotes the full denominator, the first grid shift can be the full period divided by \(M\).
 >
 > **Repair:** Define the denominator notation and use the exact least-shift formula or the sufficient lower bound \(u\ge5^k\). The suspension of complete-period averaging remains justified.
 >
@@ -13345,7 +13345,7 @@ Strategy Review:
 > \[
 > d_r\notin\mathcal E_r(Y'_r,I)
 > \iff
-> \exists i<L_r,\ \operatorname{fract}(16^iR_r)\in I.
+> \exists i<L_r,\ \mathrm{fract}(16^iR_r)\in I.
 > \]
 >
 > Thus the transfer theorem uses the range bound on the selected direction, without needing its projective arithmetic. This explains precisely why compatibility and bounded lists alone cannot select the initialized orbit.
@@ -13464,7 +13464,7 @@ Strategy Review:
 > | **D3 — Medium** | Priority 2 and owner §4.2 distinguish cleared-numerator norms from full factor norms, retaining the denominator contributions \(8192^2\) and \(2^4\). |
 > | **D4 — Medium** | Owner §1.1 correctly retains \(M_r-s_r+1\) eligible starting positions, restricts \(0<\varepsilon<1/2\), and states the conclusion for sufficiently large anchors. The density-zero argument is sound. |
 > | **D6 — Low** | The four originally identified commentary errors are corrected. The two exponent comparisons, modular translation identity and hexadecimal coverage description now agree with the executable calculations. See separate D8 below. |
-> | **D7 — Medium** | Owner §5 correctly derives \(u_{\min}=\operatorname{lcm}(5^{k_r},\operatorname{ord}_{D_{N_r,k_r}}(16))\) from the reduced denominator and grid size. The suspension decision remains justified. |
+> | **D7 — Medium** | Owner §5 correctly derives \(u_{\min}=\mathrm{lcm}(5^{k_r},\mathrm{ord}_{D_{N_r,k_r}}(16))\) from the reduced denominator and grid size. The suspension decision remains justified. |
 >
 > ### Remaining
 >
@@ -13687,7 +13687,7 @@ Strategy Review:
 > | **D4 — Medium** | Owner §1.1 retains \(M_r-s_r+1\) eligible starts, \(0<\varepsilon<1/2\), and sufficiently large anchors. The density-zero modification argument remains sound. |
 > | **D5 — Medium** | Owner §4.1 now specifies finite output precisions, denominator losses, \(r\ge2\), \(v\ge2r\), an admitting pole class, and positive circular avoidance margin for the actual `4C` shadow window. The revised paper lemma is valid. |
 > | **D6 — Low** | The four previously identified checker commentary corrections remain intact in §6.1. |
-> | **D7 — Medium** | Owner §5 retains the correct least grid-translation shift \(\operatorname{lcm}(5^{k_r},\operatorname{ord}_{D_{N_r,k_r}}(16))\). |
+> | **D7 — Medium** | Owner §5 retains the correct least grid-translation shift \(\mathrm{lcm}(5^{k_r},\mathrm{ord}_{D_{N_r,k_r}}(16))\). |
 > | **D8 — Low** | The frozen checker replaces the false grid-wide margin assertion with the two certified interval sandwiches. Direction `10739` is correctly identified as visiting. |
 >
 > For **D5**, the generalized argument now has the necessary quantifier order. Fixing the observations and their precisions first permits choosing \(u,v\) large enough that
@@ -13898,7 +13898,7 @@ Strategy Review:
 > | **D4 — Medium** | Owner §1.1 retains the eligible-start count \(M_r-s_r+1\), fixed \(0<\varepsilon<1/2\), and sufficiently large anchors. |
 > | **D5 — Medium** | Owner §4.1 retains finite observation precisions, denominator losses, the primary-direction precision requirement, an admitting pole class and positive circular avoidance margin for the actual `4C` window. |
 > | **D6 — Low** | All four original frozen-checker commentary corrections remain intact. |
-> | **D7 — Medium** | Owner §5 retains the correct least grid-translation shift \(\operatorname{lcm}(5^{k_r},\operatorname{ord}_{D_{N_r,k_r}}(16))\). |
+> | **D7 — Medium** | Owner §5 retains the correct least grid-translation shift \(\mathrm{lcm}(5^{k_r},\mathrm{ord}_{D_{N_r,k_r}}(16))\). |
 > | **D8 — Low** | The checker correctly uses the two interval sandwiches and identifies direction `10739` as visiting. |
 > | **D9 — Medium originally, residual low** | `docs/research-log.md:9603` now explicitly states the universal exponent quantifier with the correct witness order. Owner §1.1 and the blueprint agree. |
 > | **D10 — Low** | The `01a2ae75` archival description accurately identifies four-byte normalization and specifies lossless inverse reconstruction. The caller reports successful recovery of the original length and digest. |
@@ -14108,7 +14108,7 @@ Strategy Review:
 > | **D4 — Medium** | Owner §1.1 retains \(M_r-s_r+1\) eligible starts, fixed \(0<\varepsilon<1/2\), and sufficiently large anchors. |
 > | **D5 — Medium** | Owner §4.1 preserves finite observation precisions, denominator losses, primary-direction precision, an admitting pole class, and positive circular avoidance margin for the actual `4C` window. |
 > | **D6 — Low** | All four original frozen-checker commentary corrections remain intact. |
-> | **D7 — Medium** | Owner §5 retains the correct least grid-translation shift \(\operatorname{lcm}(5^{k_r},\operatorname{ord}_{D_{N_r,k_r}}(16))\). |
+> | **D7 — Medium** | Owner §5 retains the correct least grid-translation shift \(\mathrm{lcm}(5^{k_r},\mathrm{ord}_{D_{N_r,k_r}}(16))\). |
 > | **D8 — Low** | The checker retains the certified interval sandwiches and correctly identifies direction `10739` as visiting. |
 > | **D9 — Medium originally, residual low** | Owner §1.1, the blueprint and research log preserve the universal exponent quantifier and correct witness order. |
 > | **D10 — Low** | The `01a2ae75` archival description accurately records the four-byte normalization and its lossless inverse. |
@@ -14459,7 +14459,7 @@ The 11-path scope (10 initial paths plus this review record) is:
 >
 > **Location:** `docs/meta-proof-plan.md`, Gate 1, and `docs/proof-plan.md:605`, scout S1.
 >
-> The notation `ord_16(q_odd)` conventionally denotes the multiplicative order of the odd denominator modulo 16. That order is at most four. The likely intended quantity for hexadecimal rational-orbit periods is \(\operatorname{ord}_{q_{\mathrm{odd}}}(16)\), which can grow substantially.
+> The notation `ord_16(q_odd)` conventionally denotes the multiplicative order of the odd denominator modulo 16. That order is at most four. The likely intended quantity for hexadecimal rational-orbit periods is \(\mathrm{ord}_{q_{\mathrm{odd}}}(16)\), which can grow substantially.
 >
 > **Smallest resolution:** Supply the defining equation for the intended order and its connection to approximation error and usable orbit length. If the latter quantity is intended, reverse the notation consistently.
 >
@@ -14627,7 +14627,7 @@ The 11-path scope (10 initial paths plus this review record) is:
 > **Q1 — Multiplicative-order notation.** The revised definition correctly uses
 >
 > \[
-> \operatorname{ord}_{q_{\mathrm{odd}}}(16)
+> \mathrm{ord}_{q_{\mathrm{odd}}}(16)
 > =\min\{t\ge1:16^t\equiv1\pmod{q_{\mathrm{odd}}}\}.
 > \]
 >
@@ -14770,7 +14770,7 @@ The 11-path scope (10 initial paths plus this review record) is:
 > | **I6** | Gate 2 permits zero remaining obligations when the paper proof is complete and separates weaker π benchmarks from sufficient universal-visitation bridges. |
 > | **I7** | Gate 1 specifies reduced fractions, denominator decomposition, preperiod, multiplicative order and the target interval's interior error margin. |
 >
-> For I7, the arithmetic is consistent. In reduced form, multiplication by \(16^t=2^{4t}\) removes the denominator's entire power-of-two component precisely when \(4t\ge a_n\). The preperiod is therefore \(\lceil a_n/4\rceil\), followed by the period determined by \(\operatorname{ord}_{q_{n,\mathrm{odd}}}(16)\).
+> For I7, the arithmetic is consistent. In reduced form, multiplication by \(16^t=2^{4t}\) removes the denominator's entire power-of-two component precisely when \(4t\ge a_n\). The preperiod is therefore \(\lceil a_n/4\rceil\), followed by the period determined by \(\mathrm{ord}_{q_{n,\mathrm{odd}}}(16)\).
 >
 > The approximation must remain sufficiently accurate at the same shift used for the interval witness. A long eventual period alone supplies no visitation conclusion. The revised Gate 1 comparison captures that distinction.
 >
@@ -14793,7 +14793,7 @@ The 11-path scope (10 initial paths plus this review record) is:
 > The revised definition uses
 >
 > \[
-> \operatorname{ord}_{q_{n,\mathrm{odd}}}(16)
+> \mathrm{ord}_{q_{n,\mathrm{odd}}}(16)
 > =\min\{t\ge1:16^t\equiv1\pmod{q_{n,\mathrm{odd}}}\}.
 > \]
 >
@@ -14955,7 +14955,7 @@ The 11-path scope (10 initial paths plus this review record) is:
 > The revised definition remains mathematically correct.
 >
 > \[
-> \operatorname{ord}_{q_{n,\mathrm{odd}}}(16)
+> \mathrm{ord}_{q_{n,\mathrm{odd}}}(16)
 > =\min\{t\ge1:16^t\equiv1\pmod{q_{n,\mathrm{odd}}}\}.
 > \]
 >
@@ -15686,7 +15686,7 @@ The 6-path scope (5 initial paths plus this review record) is:
 >
 > \[
 > 0\leq i<j<L,\qquad
-> \operatorname{ratCircleNorm}(16^jR-16^iR)\leq 1/H.
+> \mathrm{ratCircleNorm}(16^jR-16^iR)\leq 1/H.
 > \]
 >
 > The revised instantiation is correct.
@@ -15828,7 +15828,7 @@ The 2-path scope (`README.md` plus this review record) is:
 >
 > This matters mathematically. At order \(k=0\), the positive null-BBP prefix at \(N=1\) lies below \(1/34\), so its first two fractional shifts are distinct. A sufficiently fine resolution separates them. Maximal collision collapse cannot hold universally.
 >
-> **Proposed fix:** State the anchor and order restrictions beside the factorization, use \(Q_{N,k}=\operatorname{den}(R_{N,k})\), and qualify the all-pairs conclusion with its displayed inequality. Describe the pole result as identical *survival behavior* for the specified top-octave primes, including possible simultaneous cancellation.
+> **Proposed fix:** State the anchor and order restrictions beside the factorization, use \(Q_{N,k}=\mathrm{den}(R_{N,k})\), and qualify the all-pairs conclusion with its displayed inequality. Describe the pole result as identical *survival behavior* for the specified top-octave primes, including possible simultaneous cancellation.
 >
 > **Confidence:** High. Proposed wording untested.
 >
@@ -15984,7 +15984,7 @@ The 2-path scope (`README.md` plus this review record) is:
 >
 > \[
 > C^{(4C)}_{0,0}
-> =0+\sum_{d\in\operatorname{Icc}(1,0)}
+> =0+\sum_{d\in\mathrm{Icc}(1,0)}
 >   \frac{w_d}{d}
 > =0.
 > \]
@@ -16287,7 +16287,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > The supplied audit instead bounds repeated prime-power contributions across the entire denominator.
 >
-> **Repair:** Attribute the radical estimate to \(\log(v/\operatorname{rad}v)=O(\sqrt n)\). Restrict the resulting \(abc\) conclusion to the audited fixed-rational-target triples with height \(O(v)\) and fixed positive exponent slack.
+> **Repair:** Attribute the radical estimate to \(\log(v/\mathrm{rad}\,v)=O(\sqrt n)\). Restrict the resulting \(abc\) conclusion to the audited fixed-rational-target triples with height \(O(v)\) and fixed positive exponent slack.
 >
 > **D4 — Medium | `docs/multi-gate-filter-briefing.md:86,96–99`**
 >
@@ -16399,7 +16399,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > The revised denominator argument is sound. Given the stated divisibility and growth hypotheses,
 >
 > \[
-> 0\leq\log\frac{v}{\operatorname{rad}(v)}
+> 0\leq\log\frac{v}{\mathrm{rad}(v)}
 > \leq\psi(8n+6)-\theta(8n+6)
 > =O(\sqrt n)
 > \]
@@ -16445,11 +16445,11 @@ The 4-path scope (3 initial paths plus this review record) is:
 > Since \(\gcd(u,v)=1\), we have \(g\mid |ab|\). Consequently the primitive triple retains height \(O_{a,b}(v)\) and satisfies
 >
 > \[
-> \operatorname{rad}\left(
+> \mathrm{rad}\left(
 > \left|\frac{av}{g}\frac{bu-av}{g}\frac{bu}{g}\right|
 > \right)
-> \geq \frac{\operatorname{rad}(v)}{\operatorname{rad}(g)}
-> \geq \frac{\operatorname{rad}(v)}{|ab|}.
+> \geq \frac{\mathrm{rad}(v)}{\mathrm{rad}(g)}
+> \geq \frac{\mathrm{rad}(v)}{|ab|}.
 > \]
 >
 > The corrected radical estimate therefore still makes the fixed-\(\varepsilon\) upper bound asymptotically larger than the triple height. Handle the zero target separately or exclude it explicitly. Exact equality with a fixed rational target is eventually impossible under the stated denominator growth.
@@ -16576,25 +16576,25 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > **D3 and D7 — Detailed mathematical verification**
 >
-> Write \(u=u_{n+1}\) and \(v=v_{n+1}\). The argument assumes the stated denominator growth, \(v\mid\operatorname{lcm}(1,\ldots,8n+6)\), and \(\gcd(u,v)=1\).
+> Write \(u=u_{n+1}\) and \(v=v_{n+1}\). The argument assumes the stated denominator growth, \(v\mid\mathrm{lcm}(1,\ldots,8n+6)\), and \(\gcd(u,v)=1\).
 >
 > - For sufficiently large \(n\), \(v>\max(1,b)\) ensures \(0<u<v\). Equality \(bu=av\) would imply \(v\mid b\), which is impossible.
-> - For \(a=0\), the triple \(u+(v-u)=v\) is positive and primitive, with radical at least \(\operatorname{rad}(v)\).
+> - For \(a=0\), the triple \(u+(v-u)=v\) is positive and primitive, with radical at least \(\mathrm{rad}(v)\).
 > - For \(a\ne0\), set \(g=\gcd(|av|,|bu|)\). Since \(g\) divides both \(abv\) and \(abu\), coprimality of \(u,v\) gives \(g\mid |ab|\). Dividing the additive identity by \(g\) and rearranging signs produces a primitive positive triple, including for negative targets.
 > - Its height satisfies \(C\le (|a|+b)v\). Every prime dividing \(v\) and absent from the normalized \(av/g\) must divide \(g\). Consequently,
 >   \[
->   \operatorname{rad}(ABC)
->   \ge \frac{\operatorname{rad}(v)}{\operatorname{rad}(g)}
->   \ge \frac{\operatorname{rad}(v)}{|ab|}.
+>   \mathrm{rad}(ABC)
+>   \ge \frac{\mathrm{rad}(v)}{\mathrm{rad}(g)}
+>   \ge \frac{\mathrm{rad}(v)}{|ab|}.
 >   \]
 >
 > The Chebyshev estimate gives
 > \[
-> \log\operatorname{rad}(v)=\log v-O(\sqrt n).
+> \log\mathrm{rad}(v)=\log v-O(\sqrt n).
 > \]
 > For fixed \(a,b\) and fixed \(\varepsilon>0\), the resulting comparison is
 > \[
-> \frac{C_\varepsilon\operatorname{rad}(ABC)^{1+\varepsilon}}{C}
+> \frac{C_\varepsilon\mathrm{rad}(ABC)^{1+\varepsilon}}{C}
 > \gg_{a,b,\varepsilon}
 > v^{\varepsilon-O(n^{-1/2})}
 > \longrightarrow\infty.
@@ -16837,7 +16837,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > The cutoff primary direction is also a separate calculation. The \(k=0\) measurement uses \(S_{N_r}\), whereas the direction uses \(T_r\). Their difference carries the previously identified valuation \(-1\). The checker separately tests the cutoff directions at \(r=2,3\).
 >
-> **Repair:** Explicitly say *normalized measurements* throughout. Label cutoff matching as a separate finite diagnostic or supply the paper argument from the 5-integrality of the scaled mirror cutoff and \(5^{2r}\mid\operatorname{num}(w-1)\). Do not attribute that general cutoff result to `growingTwist_shadowMeas_congruence` alone.
+> **Repair:** Explicitly say *normalized measurements* throughout. Label cutoff matching as a separate finite diagnostic or supply the paper argument from the 5-integrality of the scaled mirror cutoff and \(5^{2r}\mid\mathrm{num}(w-1)\). Do not attribute that general cutoff result to `growingTwist_shadowMeas_congruence` alone.
 >
 > ## 3. Nonblocking improvements
 >
@@ -17004,13 +17004,13 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > A bound on an individual reduced prefix denominator,
 > \[
-> \log\operatorname{den}(S_n^{(A)})=6n+o(n),
+> \log\mathrm{den}(S_n^{(A)})=6n+o(n),
 > \]
 > does not by itself bound the least common multiple of the denominators of
 > \[
 > S_N,S_{N-1},\ldots,S_{N-k}
 > \]
-> at the same rate. The displayed unrestricted odd-part LCM up to \(8N+6\) has logarithmic rate \(8N+o(N)\). The intermediate notation \(\operatorname{den}(S_N^{(\mathrm{lcm})})\) has no corresponding definition or proved rate in the supplied argument.
+> at the same rate. The displayed unrestricted odd-part LCM up to \(8N+6\) has logarithmic rate \(8N+o(N)\). The intermediate notation \(\mathrm{den}(S_N^{(\mathrm{lcm})})\) has no corresponding definition or proved rate in the supplied argument.
 >
 > **Concrete paper repair.** A direct support argument establishes the desired upper bound. First combine the two even-denominator subterms using
 > \[
@@ -17066,7 +17066,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > The supplied receipt actually contradicts the advertised equality.
 >
-> | \(r\) | \(B_r+k_r\) | Reported \(v_3(\operatorname{den}R_{\rm tw})\) |
+> | \(r\) | \(B_r+k_r\) | Reported \(v_3(\mathrm{den}R_{\rm tw})\) |
 > |---|---:|---:|
 > | 2 | 539 | 543 |
 > | 3 | 13476 | 13479 |
@@ -17236,7 +17236,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > \]
 > Since \(p_{39}\) is a nonzero integer and the displacement is less than \(1/2\),
 > \[
-> \operatorname{dist}(X_{39},\mathbb Z)
+> \mathrm{dist}(X_{39},\mathbb Z)
 > \ge \frac{1}{5^{43}3^{234}}
 > > \frac{1}{2U_{78}}.
 > \]
@@ -17537,7 +17537,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > The intended proposition is
 >
 > \[
-> \operatorname{no5}\!\left(\operatorname{den}(S_n^{(A)})\right)
+> \mathrm{no5}\!\left(\mathrm{den}(S_n^{(A)})\right)
 > \mid U_{N_r}
 > \qquad(0\le n\le N_r).
 > \]
@@ -17547,7 +17547,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > \[
 > S_0^{(A)}=\frac{47}{15},
 > \qquad
-> \operatorname{no5}(\operatorname{den}(S_0^{(A)}))=3.
+> \mathrm{no5}(\mathrm{den}(S_0^{(A)}))=3.
 > \]
 >
 > But \(7\mid U_{78}\), since \(7=4\cdot1+3\). Consequently \(U_{78}\nmid3\). This directly refutes the docstring's assertion within the executed domain.
@@ -17781,7 +17781,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > **D13 — Resolved.** The Pass 4c docstring, executable assertion, printed receipt and Cycle 7 research-log entry now agree on
 >
 > \[
-> \operatorname{no5}(\operatorname{den}(S_n^{(A)}))
+> \mathrm{no5}(\mathrm{den}(S_n^{(A)}))
 > \mid U_{N_r}
 > \qquad(0\le n\le N_r).
 > \]
@@ -19609,7 +19609,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > **Critical-block implication.** With \(B=16^\ell\), the complementary-block identity \(U=(a+1)(B-1)\) gives
 >
 > \[
-> (B+1)\operatorname{fract}(16^s x)-(a+1)
+> (B+1)\mathrm{fract}(16^s x)-(a+1)
 > =\frac{(B+1)z-(a+1)}{B^2}
 > \in[-1/B,1/B].
 > \]
@@ -20893,7 +20893,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > The comment asserts
 >
 > \[
-> 0\le\operatorname{bbpTail}(n)\le\frac1{15\cdot16^n}.
+> 0\le\mathrm{bbpTail}(n)\le\frac1{15\cdot16^n}.
 > \]
 >
 > The definition is the scaled tail. Its decay is polynomial. The supplied positive-coefficient estimate already contradicts the comment at \(n=4\).
@@ -20902,14 +20902,14 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > \[
 > 16^s\pi=\frac{S_{s+L}}{16^L}
->        +\frac{\operatorname{bbpTail}(s+L)}{16^L},
+>        +\frac{\mathrm{bbpTail}(s+L)}{16^L},
 > \]
 >
-> together with \(0\le\operatorname{bbpTail}(s+L)<1\). That argument is valid.
+> together with \(0\le\mathrm{bbpTail}(s+L)<1\). That argument is valid.
 >
 > **Consequence:** The false comment does not invalidate the reported lookahead classification.
 >
-> **Repair:** Correct the comment to the scaled-tail bound \(0\le\operatorname{bbpTail}(n)<1/15\), which follows from the stated coefficient argument. Reconcile the frozen source hash if correcting the embedded artifact, or explicitly annotate the historical snapshot.
+> **Repair:** Correct the comment to the scaled-tail bound \(0\le\mathrm{bbpTail}(n)<1/15\), which follows from the stated coefficient argument. Reconcile the frozen source hash if correcting the embedded artifact, or explicitly annotate the historical snapshot.
 >
 > **Confidence:** High.
 >
@@ -21286,7 +21286,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > By definition,
 >
 > \[
-> \operatorname{dipoleLimit}(K,b)
+> \mathrm{dipoleLimit}(K,b)
 > =\frac{16}{5}+\sum_{m\ge0}g_m\ge\frac{16}{5}.
 > \]
 >
@@ -21812,7 +21812,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > \[
 > |H(u)-y|\le b^{-r-3L},
-> \qquad Q=\operatorname{den}(y)<b^{r+L}.
+> \qquad Q=\mathrm{den}(y)<b^{r+L}.
 > \]
 >
 > Rational coincidence can be excluded particularly simply. Before reduction,
@@ -22242,7 +22242,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 ### Pre-review scope, validation, and reconciliation inventory (against baseline `b545b69b820699a2cbec19d255a3c942f3a139ae`)
 
 - **Changed files in Cycle 12 (`7` task-owned documentation files; `0` Lean files modified; `0` protected files touched):**
-  - `docs/m4-non-bbp-candidate-bases.md` (`§8`: five-coordinate Level `2.5` Basis-Point Audit table, Part A quotient-lattice theorem $u(\ker_{\mathbb{Z}}(q)) = (G / g)\mathbb{Z}$ + joint-kernel rank $\ge m - 2$ + inhomogeneous slab lower bound $L_e(c) \ge \lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}}$ vs. unimodular convergent upper bound, Part B $K = 1$ `15 × CancellingDipole` mathematical replica, Part C exact oddness of $\operatorname{den}(A(n))$ + Astra `01a2b213`'s smooth $\mathbb{Z}[1/3]$ prime-valuation-preserving perturbation $M_3$ + all-order finite-prime-support Hausdorff collapse theorem at $k = \lvert S\rvert D + 1$, `§8.3` Cycle 13 `#2` Scout $C_{256}$ `{15, 240}` restricted-digit rational-approximation contract with $1/7 < \sigma \le 1$ Farey sublinear count $O(T^{(9 - 7\sigma)/8})$, and `§8.4` byte-exact embedding of `/tmp/pi-m4-cycle12-audit-probe-20261226/cycle12_audit_probe_v3.py` `29,266` bytes, SHA-256 `0d8e5d3dca2430fb2a4c2fe4db6661d4f3f3893ad477688a3f89826dd2f918a0`, and `receipt_v3.txt` `800` bytes, SHA-256 `4f6e1af7c5512415c2a7e6bc21d5d0fc3b986481061ef19cb473a3cc690adaa4` post-`D6`/`D7`/`I3`, superseding initial-review `v2` snapshot `cycle12_audit_probe_v2.py` `29,104` bytes, SHA-256 `e97ae4c0f902623522f8c5609bcff8a8a8b4f968a5f57c3bd218644c221e6cf1`, `receipt_v2.txt` `598a5f74c7d8b651e5ad61e9d8170babf0ccbf27312f9698a51970fd8086e04f`, and pre-consultation `v1` snapshot `cycle12_audit_probe.py` `21,107` bytes, SHA-256 `ded5a5636188ac8234b1f6f44a2917ace6969446d178538f1748a065e90b847e`)
+  - `docs/m4-non-bbp-candidate-bases.md` (`§8`: five-coordinate Level `2.5` Basis-Point Audit table, Part A quotient-lattice theorem $u(\ker_{\mathbb{Z}}(q)) = (G / g)\mathbb{Z}$ + joint-kernel rank $\ge m - 2$ + inhomogeneous slab lower bound $L_e(c) \ge \lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}}$ vs. unimodular convergent upper bound, Part B $K = 1$ `15 × CancellingDipole` mathematical replica, Part C exact oddness of $\mathrm{den}(A(n))$ + Astra `01a2b213`'s smooth $\mathbb{Z}[1/3]$ prime-valuation-preserving perturbation $M_3$ + all-order finite-prime-support Hausdorff collapse theorem at $k = \lvert S\rvert D + 1$, `§8.3` Cycle 13 `#2` Scout $C_{256}$ `{15, 240}` restricted-digit rational-approximation contract with $1/7 < \sigma \le 1$ Farey sublinear count $O(T^{(9 - 7\sigma)/8})$, and `§8.4` byte-exact embedding of `/tmp/pi-m4-cycle12-audit-probe-20261226/cycle12_audit_probe_v3.py` `29,266` bytes, SHA-256 `0d8e5d3dca2430fb2a4c2fe4db6661d4f3f3893ad477688a3f89826dd2f918a0`, and `receipt_v3.txt` `800` bytes, SHA-256 `4f6e1af7c5512415c2a7e6bc21d5d0fc3b986481061ef19cb473a3cc690adaa4` post-`D6`/`D7`/`I3`, superseding initial-review `v2` snapshot `cycle12_audit_probe_v2.py` `29,104` bytes, SHA-256 `e97ae4c0f902623522f8c5609bcff8a8a8b4f968a5f57c3bd218644c221e6cf1`, `receipt_v2.txt` `598a5f74c7d8b651e5ad61e9d8170babf0ccbf27312f9698a51970fd8086e04f`, and pre-consultation `v1` snapshot `cycle12_audit_probe.py` `21,107` bytes, SHA-256 `ded5a5636188ac8234b1f6f44a2917ace6969446d178538f1748a065e90b847e`)
   - `docs/retrospectives/retrospective-2026-12-26-m4-cycle12.md` (new retrospective recording `Cycles 10–12` `m4-usage` accounting, mathematical synthesis, five-coordinate Level `2.5` audit summary, and 3-cycle evaluation of Carbon's 7-point Pre-Review Evidence Reconciliation Pass and `K = 2` portfolio)
   - `docs/proof-plan.md` (`#current-m4-priorities` updated for Cycle 12's $M_3$ valuation-preserving supercritical countermodel, all-order Hausdorff discriminator, Part A quotient/slab refinement, preservation of `R_same = 2` on BBP direct-`V` phase selection, and Cycle 13 `Gate 0`–`Gate 1` Core + $C_{256}$ `#2` Scout contracts)
   - `docs/m4-handoff.md` (active checkpoint updated to Cycle 12, pure everyday-language 5-line Plain-English Frame Card refresh, Cycle 12 `m4-usage` readings, Cycle 12 pre-consultation vs. synthesis entry, and Cycle 12 status summary)
@@ -22535,16 +22535,16 @@ The 4-path scope (3 initial paths plus this review record) is:
   1. Added the complete general-$\tau'$ three-boundary uniform separation derivation (with repaired switching-branch bound $\lVert 17 \cdot 16^s x\rVert_{\mathbb{R}/\mathbb{Z}} = \lvert 17 y_s - 1\rvert \le 17\tau' - 1 < 15/256$ per Focused Recheck 1 `D1`) to [`m4-non-bbp-candidate-bases.md` §8.2(2)–(3)](../m4-non-bbp-candidate-bases.md#82-coordinate-i--ii-15--cancellingdipole-replica-astras-z13-prime-valuation-preserving-smooth-bbp-perturbation-m_3-and-all-order-hausdorff-collapse) citing `irrational_avoid_supercritical_seventeen_norm_dichotomy` and `supercritical_avoid_word_and_no_triple` in [`ThueMorseSubshift.lean`](../../PiDisjunctivity/BBP/ThueMorseSubshift.lean): above $M_0 \ge N_0 + 2$ where `000`/`111` triples are excluded, opposite-side steps have margin $15/256 - (17\tau' - 1) = 16(271/4096 - 17\tau'/16) > 0$ while same-side steps satisfy $17(1 - 16\tau') \le \lVert 17 \cdot 16^s x\rVert_{\mathbb{R}/\mathbb{Z}} \le 17\tau'/16 < 271/4096$ with lower margin above $1/16$ equal to $17(1 - 16\tau') - 1/16 = 256(271/4096 - 17\tau'/16) > 0$, giving uniform margin $\eta_0(\tau') = 271/4096 - 17\tau'/16$ ($> 5.56 \times 10^{-8}$ at $\tau' = \tau_{\mathrm{TM}}$ via `thueMorseHexConst_decimal_enclosure`; [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md) displays this critical $\tau_{\mathrm{TM}}$ three-margin minimum).
   2. Added the full supercritical parity-lock-to-opposite-digit derivation and explicit aligned onset $M_1 = r + 2\max(M_0, N_0 + m_0 + 2)$ to [`m4-non-bbp-candidate-bases.md` §8.3(1)](../m4-non-bbp-candidate-bases.md#83-queued-cycle-13-2-scout-gate-0gate-1-paper-reduction--contract-parity-aligned-base-256-15-240-cantor-proximity-against-period-denominators) (`u(k) = u(k + 1) \implies \lVert 17 \cdot 16^s \pi\rVert_{\mathbb{R}/\mathbb{Z}} \ge 17(1 - 16\tau') > 1/16$, contradicting `irrational_avoid_supercritical_locked_parity`'s $\le 17\tau' - 1 < 15/256 < 1/16$), and summarized that `supercritical_avoid_word_and_no_triple` + `irrational_avoid_supercritical_locked_parity` implication in [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md).
 - **D2 (High — Farey-count summaries must use $\min_{x \in C_{256}} \lvert Q x - P\rvert \le T^{-\sigma}$ for fractions and $d_{C_{256}}(Q) \le T^{-\sigma}$ for distinct denominators) — Fixed:** Corrected all three summaries ([`proof-plan.md`](../proof-plan.md#current-m4-priorities) Scout row, [`research-log.md`](../research-log.md) Cycle 12 `After` item 3, and [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md) Finding 3, matching [`m4-non-bbp-candidate-bases.md` §8.3(3)](../m4-non-bbp-candidate-bases.md#83-queued-cycle-13-2-scout-gate-0gate-1-paper-reduction--contract-parity-aligned-base-256-15-240-cantor-proximity-against-period-denominators)) so for $0 < \sigma \le 1$ the $O(T^{(1+\sigma)/8}(1 + T^{1-\sigma})) = O(T^{(9 - 7\sigma)/8})$ Farey bound (sublinear $o(T)$ for $1/7 < \sigma \le 1$) is stated on reduced fractions $P / Q$ ($T \le Q < 2T, \gcd(P, Q) = 1$) with $\min_{x \in C_{256}} \lvert Q x - P\rvert \le T^{-\sigma}$ and consequently on **distinct exceptional denominators** $T \le Q < 2T$ satisfying $d_{C_{256}}(Q) \le T^{-\sigma}$.
-- **D3 (High — Supply both the elementary $O(\log s)$ logarithmic-denominator equivalence and a paper proof of positive exponential mixed-prefix denominator growth) — Fixed:** Added to [`m4-non-bbp-candidate-bases.md` §8.2(3)](../m4-non-bbp-candidate-bases.md#82-coordinate-i--ii-15--cancellingdipole-replica-astras-z13-prime-valuation-preserving-smooth-bbp-perturbation-m_3-and-all-order-hausdorff-collapse) both (i) the elementary unconditional bound $\lvert\log\operatorname{den}(17 S_s^{(M_3)} + M_3(s+1)) - \log\operatorname{den}(17 S_s^{(A)} + A(s+1))\rvert \le \log B_{s+1} = O(\log s)$ and (ii) the complete elementary unique-index prime-survival proof across $0 \le j \le s + 1$ ($s \ge 3$, $p \in (4s + 7, 8s + 5]$, $p \equiv 1 \pmod 4$, $2p > 8(s+1)+5$, $p > 19 > 17$, unique $j = m \le s$ with $v_p(\operatorname{den}(A(m))) = 1$ and $p \nmid 17 \cdot 16^{s - m} \cdot 4$) giving $\liminf_{s \to \infty} s^{-1}\log\operatorname{den} \ge 2 > 0$ on both sequences via PNT in arithmetic progressions modulo $4$ (Davenport, *Multiplicative Number Theory*, 3rd ed., 2000, Ch. 20). [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md) states the $O(\log s)$ bound and summarizes unique-index survival on $0 \le m \le s$ with $\liminf \ge 2$; [`proof-plan.md`](../proof-plan.md#current-m4-priorities) and [`research-log.md`](../research-log.md) summarize both the $O(\log s)$ bound and $(4s + 7, 8s + 5]$ prime survival $\implies \liminf \ge 2$; and [`m4-handoff.md`](../m4-handoff.md) summarizes the $\liminf \ge 2$ prime-survival lower bound and cross-references §8.2.
+- **D3 (High — Supply both the elementary $O(\log s)$ logarithmic-denominator equivalence and a paper proof of positive exponential mixed-prefix denominator growth) — Fixed:** Added to [`m4-non-bbp-candidate-bases.md` §8.2(3)](../m4-non-bbp-candidate-bases.md#82-coordinate-i--ii-15--cancellingdipole-replica-astras-z13-prime-valuation-preserving-smooth-bbp-perturbation-m_3-and-all-order-hausdorff-collapse) both (i) the elementary unconditional bound $\lvert\log\mathrm{den}(17 S_s^{(M_3)} + M_3(s+1)) - \log\mathrm{den}(17 S_s^{(A)} + A(s+1))\rvert \le \log B_{s+1} = O(\log s)$ and (ii) the complete elementary unique-index prime-survival proof across $0 \le j \le s + 1$ ($s \ge 3$, $p \in (4s + 7, 8s + 5]$, $p \equiv 1 \pmod 4$, $2p > 8(s+1)+5$, $p > 19 > 17$, unique $j = m \le s$ with $v_p(\mathrm{den}(A(m))) = 1$ and $p \nmid 17 \cdot 16^{s - m} \cdot 4$) giving $\liminf_{s \to \infty} s^{-1}\log\mathrm{den}\, \ge 2 > 0$ on both sequences via PNT in arithmetic progressions modulo $4$ (Davenport, *Multiplicative Number Theory*, 3rd ed., 2000, Ch. 20). [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md) states the $O(\log s)$ bound and summarizes unique-index survival on $0 \le m \le s$ with $\liminf \ge 2$; [`proof-plan.md`](../proof-plan.md#current-m4-priorities) and [`research-log.md`](../research-log.md) summarize both the $O(\log s)$ bound and $(4s + 7, 8s + 5]$ prime survival $\implies \liminf \ge 2$; and [`m4-handoff.md`](../m4-handoff.md) summarizes the $\liminf \ge 2$ prime-survival lower bound and cross-references §8.2.
 - **D4 (Medium — Overlapping vs. aligned length-two missing-word Hausdorff dimension comparison in §8.3(1)) — Fixed:** Updated [`m4-non-bbp-candidate-bases.md` §8.3(1)](../m4-non-bbp-candidate-bases.md#83-queued-cycle-13-2-scout-gate-0gate-1-paper-reduction--contract-parity-aligned-base-256-15-240-cantor-proximity-against-period-denominators) to label $\log 255 / \log 256 > 0.9992$ explicitly as the *aligned* base-$256$ two-digit block bound alongside $\log 15 / \log 16 > 0.9767$ and the overlapping length-$2$ example $\log(8 + \sqrt{63})/\log 16 > 0.9985$ for avoiding `01` (with [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md) citing $\log 15 / \log 16 > 0.9767$ and $\log(8 + \sqrt{63})/\log 16 > 0.9985$).
-- **D5 (Medium — Restore `v ∈ ker_Z(q)` and distinct-fraction hypotheses, include separating example `q = (4, 5, 9), u = (3, 4, 7), v = (1, 1, -1)`, and state convergent upper bound existentially) — Fixed:** Restored `∀ v ∈ ker_ℤ(q)` with `u · v ≠ 0` and the distinct-fraction ($\operatorname{rank}\binom{q^\top}{u^\top} = 2$, $G > 0$; not-all-equal for $q \times u \neq 0$ at $m = 3$) hypothesis across [`m4-non-bbp-candidate-bases.md` §8.1(2)](../m4-non-bbp-candidate-bases.md#81-five-coordinate-level-25-basis-point-audit-and-part-a-quotient-lattice--slab-theorem-on-s2--s1), [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md), [`proof-plan.md`](../proof-plan.md#current-m4-priorities), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md), added the explicit separating example $q = (4, 5, 9), u = (3, 4, 7), v = (1, 1, -1) \in K_0 \setminus \{0\}$ at $\theta = \pi / 4$ with $L_e(v) = 2(\pi - 3) < 0.2832 < 1$, and stated the unimodular convergent bound existentially for the constructed integer solution $c \in \mathbb{Z}^2$ in §8.1(2), [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md), [`proof-plan.md`](../proof-plan.md#current-m4-priorities), and [`research-log.md`](../research-log.md) ([`m4-handoff.md`](../m4-handoff.md) cross-references §8 without repeating the convergent bound).
+- **D5 (Medium — Restore `v ∈ ker_Z(q)` and distinct-fraction hypotheses, include separating example `q = (4, 5, 9), u = (3, 4, 7), v = (1, 1, -1)`, and state convergent upper bound existentially) — Fixed:** Restored `∀ v ∈ ker_ℤ(q)` with `u · v ≠ 0` and the distinct-fraction ($\mathrm{rank}\binom{q^\top}{u^\top} = 2$, $G > 0$; not-all-equal for $q \times u \neq 0$ at $m = 3$) hypothesis across [`m4-non-bbp-candidate-bases.md` §8.1(2)](../m4-non-bbp-candidate-bases.md#81-five-coordinate-level-25-basis-point-audit-and-part-a-quotient-lattice--slab-theorem-on-s2--s1), [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md), [`proof-plan.md`](../proof-plan.md#current-m4-priorities), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md), added the explicit separating example $q = (4, 5, 9), u = (3, 4, 7), v = (1, 1, -1) \in K_0 \setminus \{0\}$ at $\theta = \pi / 4$ with $L_e(v) = 2(\pi - 3) < 0.2832 < 1$, and stated the unimodular convergent bound existentially for the constructed integer solution $c \in \mathbb{Z}^2$ in §8.1(2), [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md), [`proof-plan.md`](../proof-plan.md#current-m4-priorities), and [`research-log.md`](../research-log.md) ([`m4-handoff.md`](../m4-handoff.md) cross-references §8 without repeating the convergent bound).
 - **D6 (Medium — `s1d_p11_solvable:22` counts solvable `(m, start, t)` window–exponent instances across `t ∈ {4, 8, 12}` rather than distinct windows) — Fixed:** Replaced `"22 solvable windows"` with `"22 solvable (m, start, t) window–exponent instances across t ∈ {4, 8, 12}"` across `cycle12_audit_probe_v3.py` (`PART_A_CHECKS=slab_pairs:300,joint_ker_m3:30,inhom:316,s1d_p11_solvable:22`), [`m4-non-bbp-candidate-bases.md` §8.1(2)](../m4-non-bbp-candidate-bases.md#81-five-coordinate-level-25-basis-point-audit-and-part-a-quotient-lattice--slab-theorem-on-s2--s1), [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md), [`proof-plan.md`](../proof-plan.md#current-m4-priorities), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
 - **D7 (Medium — Supply global monotonicity of `m - d_1(m)` and separate paper results from the three executable probe parts) — Fixed:** Added the 1-line all-$m \ge 1$ global monotonicity proof ($(m + 1)^3 \le 8 m^3 < 16 m^3 \implies d_1(m + 1) \le d_1(m) + 1 \implies m - d_1(m)$ nondecreasing for all $m \ge 1$, with $11832 - 13 = 11819 > 11791$, alongside checked `sub_dipoleSpan_mono` for $m \ge m_0(K)$) in `cycle12_audit_probe_v3.py` and [`m4-non-bbp-candidate-bases.md` §8.2(2)](../m4-non-bbp-candidate-bases.md#82-coordinate-i--ii-15--cancellingdipole-replica-astras-z13-prime-valuation-preserving-smooth-bbp-perturbation-m_3-and-all-order-hausdorff-collapse), and explicitly separated the three executable probe checks (Part A finite `(S1-B/C/D)` checks, Part B $K = 1$ `15 × CancellingDipole` replica, Part C finite $K = 2, L = 16$ $M_3$ instance) from the paper-only all-order Hausdorff collapse theorem (§8.2(4)) and $C_{256}$ reduction/Farey proofs (§8.3) in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md), [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
 - **D8 (Medium — Distinguish the two upstream Cycle 11 supercritical consumers in `docs/research-log.md` Cycle 12 `Before`) — Fixed:** Updated [`research-log.md`](../research-log.md) Cycle 12 `Before` to identify `bbp_supercritical_mem_Ioo_of_two_parity_ge_15_div_256` as the two-parity consumer (`111 / 123` even and `115 / 124` odd finite `≥ 15/256` hits on $13 \le s \le 259$) and `bbp_supercritical_mem_Ioo_of_parity_free_gap_or_upper_wall` as the parity-free consumer (`0 / 247` finite `[15/256, 1/16]` gap hits and `222 / 247` finite `≥ 271/4096` upper-wall hits on $13 \le s \le 259$, with cofinality open on both).
 - **D9 (Medium — Provisional 3-cycle process evaluation wording until `r_12` closes, non-causal framing, and bounded `< 2`-min delta-recheck cost) — Fixed:** Updated [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md), [`meta-proof-plan.md`](../meta-proof-plan.md#maintained-decisions-and-evidence), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) to label the 3-cycle reconciliation decision as provisional pending Cycle 12 review close ($r_{12}$), report the 3-cycle pre-initial-review checklist mean (`2.90` min across Cycles 10–12, `12` total pre-review catches) and observational Cycles 10–11 vs. 7–8 comparison (`4.0 / 3.0` vs. `4.5 / 3.5`) without causal claims, and characterize the `< 2`-min/recheck delta check as a bounded additional cost tracked separately.
 - **D10 (Low — Plain-English Frame Card phrasing in `docs/m4-handoff.md`) — Fixed:** Updated Frame Card items 2, 4, and 5 in [`m4-handoff.md`](../m4-handoff.md) to describe alternating signs (`+, -, +, -, ...`) on successive differences, clarify that each late aligned pair is `0F` or `F0` varying aperiodically from pair to pair, and replace `"direct arbitrary-interval phase-selection route"` with plain everyday wording (`"earlier direct attempt to steer pi's scaled series remainders into every target sub-interval"`).
 - **I1 (Nonblocking — Add delayed scaled-dipole `12 / 1` control for the Cycle 13 $C_{256}$ Scout) — Implemented:** Added the full $\theta^* = X^*(1, t) / 4 = 12 + \tau_{\mathrm{TM}} / (4 \cdot 16^{11663})$ calculation at $u_0 / q_0 = 12 / 1$ ($Q_0 = 1$, $d_{C_{256}}(1) = 1 / 17$, $d_{C_{256}}(1) / \lvert e_0\rvert = \frac{4}{17\tau_{\mathrm{TM}}} 16^{11663} > 16^{11662}$, aligned at $M_1 = 11663 + 2j$ per Focused Recheck 1 `D11`) and the `/ 4` normalization and alignment-delay $M_1$ recording requirements to [`m4-non-bbp-candidate-bases.md` §8.3(3)](../m4-non-bbp-candidate-bases.md#83-queued-cycle-13-2-scout-gate-0gate-1-paper-reduction--contract-parity-aligned-base-256-15-240-cantor-proximity-against-period-denominators); recorded the normalized $12 / 1$ to $X^*(1, t)/4$ example and $> 16^{11662}$ ratio lower bound in [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md); and identified the delayed dipole `12 / 1` control in [`proof-plan.md`](../proof-plan.md#current-m4-priorities), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) (cross-referencing §8.3).
-- **I2 (Nonblocking — Require irrational weighted limit $X \notin \mathbb{Q}$ on any Cycle 13 Core moving-denominator countermodel) — Implemented:** Added the full `Irrational X` + BBP leading decay $15/(64 n^2)$ / $M(0) = 47/15$ + odd polynomial denominator specification (contrasting with rational-sum $15 \cdot \operatorname{dipoleBaseFRat}$ summing to $48$ via `dipoleBaseFRat_hasSum` and `dipoleBaseF_altDiff_ge_all`) to [`m4-non-bbp-candidate-bases.md` §8.2(4)](../m4-non-bbp-candidate-bases.md#82-coordinate-i--ii-15--cancellingdipole-replica-astras-z13-prime-valuation-preserving-smooth-bbp-perturbation-m_3-and-all-order-hausdorff-collapse), [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md), and [`proof-plan.md`](../proof-plan.md#current-m4-priorities), and recorded the `X ∉ ℚ` irrational-sum requirement in [`m4-handoff.md`](../m4-handoff.md) and [`research-log.md`](../research-log.md).
+- **I2 (Nonblocking — Require irrational weighted limit $X \notin \mathbb{Q}$ on any Cycle 13 Core moving-denominator countermodel) — Implemented:** Added the full `Irrational X` + BBP leading decay $15/(64 n^2)$ / $M(0) = 47/15$ + odd polynomial denominator specification (contrasting with rational-sum $15 \cdot \mathrm{dipoleBaseFRat}$ summing to $48$ via `dipoleBaseFRat_hasSum` and `dipoleBaseF_altDiff_ge_all`) to [`m4-non-bbp-candidate-bases.md` §8.2(4)](../m4-non-bbp-candidate-bases.md#82-coordinate-i--ii-15--cancellingdipole-replica-astras-z13-prime-valuation-preserving-smooth-bbp-perturbation-m_3-and-all-order-hausdorff-collapse), [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md), and [`proof-plan.md`](../proof-plan.md#current-m4-priorities), and recorded the `X ∉ ℚ` irrational-sum requirement in [`m4-handoff.md`](../m4-handoff.md) and [`research-log.md`](../research-log.md).
 - **I3 (Nonblocking — Explicit $D \in \mathbb{N}$ in §8.2(4) and `16^-920` docstring / exact-width reconciliation in `cycle12_audit_probe_v3.py`) — Implemented:** Specified $D \in \mathbb{N}$ ($k = \lvert S\rvert D + 1 \in \mathbb{N}_{\ge 1}$, or $k = \lfloor\lvert S\rvert D\rfloor + 1$ for real $D \ge 0$) in §8.2(4), updated the Part A and Part C enclosure descriptions in `/tmp/pi-m4-cycle12-audit-probe-20261226/cycle12_audit_probe_v3.py` (`29,266` bytes, SHA-256 `0d8e5d3dca2430fb2a4c2fe4db6661d4f3f3893ad477688a3f89826dd2f918a0`, receipt `receipt_v3.txt` `800` bytes, SHA-256 `4f6e1af7c5512415c2a7e6bc21d5d0fc3b986481061ef19cb473a3cc690adaa4`, `CYCLE12_AUDIT_PROBE_V3_STATUS=PASS`), and embedded `v3` byte-for-byte in §8.4.
 - **I4 (Nonblocking — Define exact-zero periodic detection and resource-cap termination cases for the Cycle 13 $C_{256}$ solver) — Implemented:** Added modulo-$Q$ finite-state remainder-cycling detection for exact $d_{C_{256}}(Q) = 0$ (illustrating $Q = 17$ with $1/17, 16/17 \in C_{256}$), certified $[d_{\mathrm{lo}}, d_{\mathrm{hi}}]$ rational cylinder-endpoint enclosures, and explicit `INCONCLUSIVE` resource-cap reporting to [`m4-non-bbp-candidate-bases.md` §8.3(3)](../m4-non-bbp-candidate-bases.md#83-queued-cycle-13-2-scout-gate-0gate-1-paper-reduction--contract-parity-aligned-base-256-15-240-cantor-proximity-against-period-denominators).
 - **Q1 (Upstream `CancellingDipoleCountermodel.lean` `dipoleTermRat` / `dipoleStartSumRat` / `sub_dipoleSpan_mono` definitions and start-map correspondence) — Resolved:** Supplied lines 605–695 of `PiDisjunctivity/BBP/CancellingDipoleCountermodel.lean` verbatim in the Focused Recheck 1 packet (`theorem sub_dipoleSpan_mono (K : ℕ) {m₁ m₂ : ℕ} (hm₁ : dipoleThreshold K ≤ m₁) (h : m₁ ≤ m₂) : m₁ - dipoleSpan K m₁ ≤ m₂ - dipoleSpan K m₂`, `@[expose] def dipoleTermRat (K : ℕ) (b : ℕ → Bool) (m : ℕ) : ℚ := if dipoleThreshold K ≤ m ∧ b m then 1 / ((16 : ℚ) ^ dipoleSpan K m + 1) else 0`, `@[expose] def dipoleStartSumRat (K : ℕ) (b : ℕ → Bool) (n : ℕ) : ℚ := ∑ m ∈ (Finset.Icc (dipoleThreshold K) (2 * n)).filter (fun m => m - dipoleSpan K m = n), dipoleTermRat K b m`) and documented the exact `2 d_1(m) ≤ m ⟹ m ≤ 2n` upper-bound equivalence in §8.2(2).
@@ -22712,7 +22712,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > **Repair.** Either remove the optional real-degree alternative or retain it with
 > \[
-> |\operatorname{num}(\Delta^k(M-A)(n))|
+> |\mathrm{num}(\Delta^k(M-A)(n))|
 > =O(n^{|S|D-k})=o(1).
 > \]
 > This still forces eventual vanishing by integrality.
@@ -22848,7 +22848,7 @@ The 4-path scope (3 initial paths plus this review record) is:
   - **D4 follow-up (Medium — Numerical lower bound for $\log(8 + \sqrt{63}) / \log 16 \approx 0.998583$) — Fixed:** Replaced `> 0.9988` with `> 0.9985` in [`m4-non-bbp-candidate-bases.md` §8.3(1)](../m4-non-bbp-candidate-bases.md#83-queued-cycle-13-2-scout-gate-0gate-1-paper-reduction--contract-parity-aligned-base-256-15-240-cantor-proximity-against-period-denominators), [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md) Finding 3, and the Initial Review `D4` disposition above.
   - **D9 follow-up (Medium — Separate completed Cycle 12 research & provisional evaluation from pending final acceptance closeout) — Fixed:** Replaced `"completed"` with `"executed (... pending final Cycle 12 acceptance closeout to record r_12)"` in [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md) opening paragraph and [`m4-handoff.md`](../m4-handoff.md) active heading & checkout paragraph, and explicitly noted in [`research-log.md`](../research-log.md) Cycle 12 `Review when due` that `Q3` remains pending factual closeout upon acceptance.
   - **D11 (Medium — Alignment parity of delayed dipole control $X^*(1, t)$) — Fixed:** Replaced `$M_1 = 11663$ or $11664$` in [`m4-non-bbp-candidate-bases.md` §8.3(3)](../m4-non-bbp-candidate-bases.md#83-queued-cycle-13-2-scout-gate-0gate-1-paper-reduction--contract-parity-aligned-base-256-15-240-cantor-proximity-against-period-denominators) with `$M_1 = 11663$, or any $11663 + 2j$ with $j \ge 0$` (noting $11664$ starts at $t_1 t_2 = 11$).
-  - **D12 (Medium — Denominator exponent in the optional real-degree $D \ge 0$ extension of §8.2(4)) — Fixed:** Updated [`m4-non-bbp-candidate-bases.md` §8.2(4)](../m4-non-bbp-candidate-bases.md#82-coordinate-i--ii-15--cancellingdipole-replica-astras-z13-prime-valuation-preserving-smooth-bbp-perturbation-m_3-and-all-order-hausdorff-collapse) to write $\operatorname{den}(\Delta^k(M - A)(n)) \le (C')^{\lvert S\rvert}(n + k + 1)^{\lvert S\rvert D}$ (which equals $(C')^{\lvert S\rvert}(n + k + 1)^{k - 1}$ for integral $D \in \mathbb{N}$) and $\lvert\operatorname{num}(\Delta^k(M - A)(n))\rvert = O(n^{\lvert S\rvert D - k}) = o(1) \to 0$ ($O(n^{-1})$ for $D \in \mathbb{N}$, and $o(1)$ for any real $D \ge 0$ since $k = \lfloor\lvert S\rvert D\rfloor + 1 > \lvert S\rvert D$).
+  - **D12 (Medium — Denominator exponent in the optional real-degree $D \ge 0$ extension of §8.2(4)) — Fixed:** Updated [`m4-non-bbp-candidate-bases.md` §8.2(4)](../m4-non-bbp-candidate-bases.md#82-coordinate-i--ii-15--cancellingdipole-replica-astras-z13-prime-valuation-preserving-smooth-bbp-perturbation-m_3-and-all-order-hausdorff-collapse) to write $\mathrm{den}(\Delta^k(M - A)(n)) \le (C')^{\lvert S\rvert}(n + k + 1)^{\lvert S\rvert D}$ (which equals $(C')^{\lvert S\rvert}(n + k + 1)^{k - 1}$ for integral $D \in \mathbb{N}$) and $\lvert\mathrm{num}(\Delta^k(M - A)(n))\rvert = O(n^{\lvert S\rvert D - k}) = o(1) \to 0$ ($O(n^{-1})$ for $D \in \mathbb{N}$, and $o(1)$ for any real $D \ge 0$ since $k = \lfloor\lvert S\rvert D\rfloor + 1 > \lvert S\rvert D$).
   - **D13 (Medium — State $1/7 < \sigma \le 1$ wherever simplified $O(T^{(9 - 7\sigma)/8})$ is quoted) — Fixed:** Replaced `for σ > 1/7` with `for 1/7 < σ ≤ 1` in [`m4-handoff.md`](../m4-handoff.md) Cycle 12 synthesis & mathematical status, [`research-log.md`](../research-log.md) Cycle 12 `After` item 3, and the Cycle 12 pre-review inventory above.
   - **D14 (Low — Narrow Initial Review D3, D4, D5, and I2 caller dispositions to exact per-file scope) — Fixed:** Narrowed the Initial Review `D3`, `D4`, `D5`, and `I2` disposition lines above to state the exact per-file scope (identifying where [`m4-handoff.md`](../m4-handoff.md), [`research-log.md`](../research-log.md), and [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md) summarize or cross-reference [`m4-non-bbp-candidate-bases.md` §8](../m4-non-bbp-candidate-bases.md#8-research-cycle-12-level-25-basis-point-audit-denominator-preserving-bbp-steering-obstructions-and-c_256-restricted-digit-scout-contract-2026-12-26-utc)).
 - **I5 (Nonblocking — Report `INCONCLUSIVE` whenever $[d_{\mathrm{lo}}, d_{\mathrm{hi}}]$ at a resource cap straddles the requested comparison threshold, including positive enclosures) — Implemented:** Updated [`m4-non-bbp-candidate-bases.md` §8.3(3)](../m4-non-bbp-candidate-bases.md#83-queued-cycle-13-2-scout-gate-0gate-1-paper-reduction--contract-parity-aligned-base-256-15-240-cantor-proximity-against-period-denominators) so `INCONCLUSIVE` covers all unresolved threshold comparisons (retaining $[d_{\mathrm{lo}}, d_{\mathrm{hi}}]$ as partial evidence).
@@ -22934,7 +22934,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > **D12.** The LCM estimate uses the correct exponent \(|S|D\). With \(k=\lfloor |S|D\rfloor+1\),
 > \[
-> |\operatorname{num}(\Delta^k(M-A)(n))|
+> |\mathrm{num}(\Delta^k(M-A)(n))|
 > =O(n^{|S|D-k})=o(1).
 > \]
 > Integrality forces eventual vanishing. The subsequent polynomial-tail and signed-measure arguments remain valid. The specialization to integral \(D\) gives \(O(n^{-1})\).
@@ -23017,7 +23017,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > - `ThueMorseSubshift.lean` lines 103–104 define
 >   \[
->   \operatorname{tmHexVal}(w)=\sum_{j\ge0}\frac{15w_j}{16^{j+1}},
+>   \mathrm{tmHexVal}(w)=\sum_{j\ge0}\frac{15w_j}{16^{j+1}},
 >   \]
 >   confirming the valuation and scaled-dipole shift convention.
 > - Lines 1846–1858 supply the full `realCircleNorm_seventeen_of_pair_or_doublet` proposition, including the threshold bounds, binary-word hypothesis, orbit identification, side conditions, predecessor requirement and no-triple premise.
@@ -23443,7 +23443,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 
 ### Caller Dispositions for Initial Review (`01a2b28c-e679-7600-8649-9f0a779673ca`)
 
-- **D1 (High — Accelerated-shadow divergence lower bound) — Fixed:** In the mathematical owner [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3) (first bullet), replaced the invalid upper-bound/common-denominator assertion with the full self-contained two-part lower-bound proof at $k = \lfloor N / 2 \rfloor$ ($N \ge 2$): (1) every prime $2N + 1 < p \le 4N + 1$ with $p \equiv 1 \pmod 4$ ($p > 5$) divides $\operatorname{den}(A(m))$ across $0 \le m \le N$ at the unique index $j_p \in \{(p-1)/8, (p-5)/8\}$ ($j_p \le N/2 \le N - k$, since $2N + 1 < p$, $4N + 3 < 6N + 9 \le 3p$ with $p \not\equiv 3 \pmod 4$, and $8N + 5 < 10N + 15 \le 5p$ with $3p \equiv 3, 7 \pmod 8 \notin \{1, 5\} \pmod 8$) with surviving coefficient $(16/15)^k \sum_{j=0}^k (-1)^j \binom{k}{j} 16^{N - j - j_p} = 16^{N - j_p}$, giving $\log Q_{N, \lfloor N/2 \rfloor} \ge N + o(N)$ by PNT in APs mod $4$; and (2) restricting `bbpAccelShadow_error_eq_integral` ($t = x^8$) to $t \in [1/3, 2/3]$ gives $\lvert 16^N \pi - R_{N, \lfloor N/2 \rfloor}^{(A)}\rvert > \frac{1}{82944}(32/135)^{\lfloor N/2 \rfloor}$, proving $Q_{N, \lfloor N/2 \rfloor}\lvert 16^N \pi - R_{N, \lfloor N/2 \rfloor}^{(A)}\rvert \ge \exp((1 + \frac{1}{2}\log\frac{32}{135} + o(1))N) \to \infty$. Verified all `37` prime survival checks and explicit integral lower-bound assertions across $N \in \{4, 8, \dots, 36\}$ in `/tmp/pi-m4-cycle13-probes-20261226/cycle13_probe_v3.py` (`45,067` bytes, SHA-256 `ef759c9e92c83a7b9de0608b4a2427151f93baab5454b2ff0a68bdba6a878ab7`, embedded verbatim in §9.3), and propagated abbreviated summaries of this lower-bound rate (without retroactively attributing the general proof to `v1`) to [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **D1 (High — Accelerated-shadow divergence lower bound) — Fixed:** In the mathematical owner [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3) (first bullet), replaced the invalid upper-bound/common-denominator assertion with the full self-contained two-part lower-bound proof at $k = \lfloor N / 2 \rfloor$ ($N \ge 2$): (1) every prime $2N + 1 < p \le 4N + 1$ with $p \equiv 1 \pmod 4$ ($p > 5$) divides $\mathrm{den}(A(m))$ across $0 \le m \le N$ at the unique index $j_p \in \{(p-1)/8, (p-5)/8\}$ ($j_p \le N/2 \le N - k$, since $2N + 1 < p$, $4N + 3 < 6N + 9 \le 3p$ with $p \not\equiv 3 \pmod 4$, and $8N + 5 < 10N + 15 \le 5p$ with $3p \equiv 3, 7 \pmod 8 \notin \{1, 5\} \pmod 8$) with surviving coefficient $(16/15)^k \sum_{j=0}^k (-1)^j \binom{k}{j} 16^{N - j - j_p} = 16^{N - j_p}$, giving $\log Q_{N, \lfloor N/2 \rfloor} \ge N + o(N)$ by PNT in APs mod $4$; and (2) restricting `bbpAccelShadow_error_eq_integral` ($t = x^8$) to $t \in [1/3, 2/3]$ gives $\lvert 16^N \pi - R_{N, \lfloor N/2 \rfloor}^{(A)}\rvert > \frac{1}{82944}(32/135)^{\lfloor N/2 \rfloor}$, proving $Q_{N, \lfloor N/2 \rfloor}\lvert 16^N \pi - R_{N, \lfloor N/2 \rfloor}^{(A)}\rvert \ge \exp((1 + \frac{1}{2}\log\frac{32}{135} + o(1))N) \to \infty$. Verified all `37` prime survival checks and explicit integral lower-bound assertions across $N \in \{4, 8, \dots, 36\}$ in `/tmp/pi-m4-cycle13-probes-20261226/cycle13_probe_v3.py` (`45,067` bytes, SHA-256 `ef759c9e92c83a7b9de0608b4a2427151f93baab5454b2ff0a68bdba6a878ab7`, embedded verbatim in §9.3), and propagated abbreviated summaries of this lower-bound rate (without retroactively attributing the general proof to `v1`) to [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
 - **D2 (High — Primitive vs. unrestricted numerator distance) — Fixed:** Removed the false unrestricted $\le 1/2$ primitive-distance claim and $\sigma < 0$ shorthand across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md). In [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3), recorded explicitly why $Q_{N, \lfloor N/2 \rfloor}\lvert 16^N \pi - R_{N, \lfloor N/2 \rfloor}^{(A)}\rvert \to \infty$ cannot enter §8.3(3)'s $T^{-\sigma} < 1$ ($\sigma > 0, T \ge 2$) regime, cited the reviewer's $Q = 51, x = 1/17 \in C_{256}$ witness showing $\min_{\gcd(P, 51)=1}\lvert 51 x - P\rvert = 1 > 1/2$, and noted the elementary universal coprime numerator bound $P = 1$ at $x = 1/17 \in C_{256}$ ($d_{C_{256}}(Q) \le \lvert Q/17 - 1\rvert < Q/17$ for all odd $Q \ge 1$).
 - **D3 (High — Avoiding-control ceiling is $\max(2^{4 M_1 + 2}, 128)$) — Fixed:** Restored the exact §8.3(2) ceiling $\max(4 \cdot 16^{M_1}, 128) = \max(2^{4 M_1 + 2}, 128)$ everywhere across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md) (both pre-synthesis and mathematical status), and [`research-log.md`](../research-log.md) (`After` and `Repair or synthesis`), reporting each control's ceiling and observed range separately (`CTRL-1` $M_1 = 0$: ceiling `128`, max `7` bits; `CTRL-2` $M_1 = 1$: ceiling `128`, max `6` bits; `CTRL-3` $M_1 = 11663$: ceiling $2^{46654}$, `46,654` bits; `CTRL-4a` $M_1 = 8$: ceiling $2^{34}$, post-delay `30..34` bits; `CTRL-4b` $M_1 = 16$: ceiling $2^{66}$, max `66` bits) and restricting $2^{4 M_1 + 2}$-branch attainment to `CTRL-3`, `CTRL-4a`, and `CTRL-4b` where $2^{4 M_1 + 2} > 128$.
 - **D4 (High — Fixed-$S$-smoothness only partially resolved; quantitative lower bound open) — Fixed:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) to record moving-prime polynomial-denominator Hausdorff rigidity as **resolved on paper**, fixed-$S$-smoothness on $C_{256}$ as **partially resolved** (finiteness of exact zeros $d_{C_{256}}(Q) = 0$ establishes eventual strict positivity $d_{C_{256}}(Q) > 0$, while a quantitative positive-distance lower bound for fixed-$S$-smooth $Q$ remains **open**), and unrestricted-cofactor `lcm` divisibility ($Q = H_m L$) as **refuted** as a standalone sufficient condition.
@@ -23459,7 +23459,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 - **I4 (Nonblocking — General Lerch transcendent representation for rational moment functions) — Implemented:** Replaced the unqualified logarithmic/polylogarithmic period remark in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(2) (and abbreviated mentions in [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md)) with the general $\overline{\mathbb{Q}}$-linear Lerch transcendent partial-fraction representation $\Phi(1/16, r, \alpha)$ at algebraic shifts $\alpha \in \overline{\mathbb{Q}} \setminus \mathbb{Z}_{\le -1}$ when $\deg U < \deg V$, noting specialization to logarithmic/polylogarithmic periods when all poles of $V$ are rational.
 - **I5 (Nonblocking — Retain solver at current cap and defer Lean solver formalization) — Implemented:** Recorded explicitly in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) that `solve_d_c256` is retained at its current cap with `0` Lean solver investment while Cycle 14 tests the arithmetic cofactor/carry mechanism.
 - **Q1 (External theorem citation precision) — Resolved:** Removed unverified internal theorem/corollary numbers not cached in-repo (`Theorem 15.23`, `Cor. 2.5`), citing chapter-level standard references (Rudin 1987 Ch. 15 and Duren 1970 Ch. 2 for the $H^\infty(\mathbb{D})$ Blaschke zero condition; Hilbert 1892 and Lang 1983 Ch. 9 for positive-integer Hilbert irreducibility specializations via thin-set density `0` in $[1, X]$, with explicit note that primary print pages are not cached in-repo) in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(2) and [`research-log.md`](../research-log.md).
-- **Q2 (Meaning of unrestricted / unbounded-degree designation) — Resolved:** Added an explicit terminology note in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(1) clarifying that "unrestricted (no polynomial denominator bound) regime" denotes the hypothesis class where no bound $\operatorname{den}(M(n)) \le C(n+1)^D$ is imposed (without claiming a separate proof that reduced denominators of $M_{\mathrm{CM}}(n)$ violate every polynomial bound), and used "unrestricted (no polynomial denominator bound) regime" consistently across [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **Q2 (Meaning of unrestricted / unbounded-degree designation) — Resolved:** Added an explicit terminology note in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(1) clarifying that "unrestricted (no polynomial denominator bound) regime" denotes the hypothesis class where no bound $\mathrm{den}(M(n)) \le C(n+1)^D$ is imposed (without claiming a separate proof that reduced denominators of $M_{\mathrm{CM}}(n)$ violate every polynomial bound), and used "unrestricted (no polynomial denominator bound) regime" consistently across [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
 - **Q3 (Scheduled $M_3 / 4$ control correspondence) — Resolved:** Evaluated **both** `CTRL-4a` ($L = 8$, shared limit $(\lfloor 16^8 \pi \rfloor + \tau_{\mathrm{TM}})/(4 \cdot 16^8)$ of $M_{\mathrm{CM}}$ and the $L = 8$ member of §8.2(3)'s $M_3$ family; $M_1 = 8$, ceiling $2^{34}$, `48` rows, `26` post-delay rows in `30..34` bits) **and** `CTRL-4b` ($L = 16$, exact limit $M_3 / 4 = (\lfloor 16^{16} \pi \rfloor + \tau_{\mathrm{TM}})/(4 \cdot 16^{16})$ of Cycle 12 §8.2(3)'s $L = 16$ demonstration; $M_1 = 16$, ceiling $2^{66}$, `46` rows, max `66` bits, `11` post-delay rows $\ge 65$ bits all $\le 66$ bits) in `cycle13_probe_v3.py` and `receipt_v3.txt`, recording both controls and their correspondence in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2) & §9.3 and summarizing both in [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
 - **Delta-Recheck 1 Evidence Reconciliation Pass (`13:52:45Z`–`13:54:15Z`, `~1.5` min `< 2` min ceiling):** Verified embedded §9.3 `cycle13_probe_v3.py` (`45,067` bytes, `ef759c9e92c83a7b9de0608b4a2427151f93baab5454b2ff0a68bdba6a878ab7`, `0` floats via `ast.walk`, byte-identical stdout under `python3 -W error` and `python3 -W error -O`) and `receipt_v3.txt` (`2,498` bytes, `bba40a0ef35e8e25d7da79042899e883d1801bce96db25d41227246c0f926b1c`) byte-for-byte equality, byte-for-byte blockquote equality with `/tmp/pi-m4-cycle13-review-20261226/review_response.md` (`16,995` bytes, `cc5539ee...`), exact per-file disposition attributions across all 5 owned files, pure byte-prefix append on `docs/research-log.md` and `docs/agy-reports/m4-continuation-review.md` relative to `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203`, `.venv/bin/python -m unittest discover -s tests` (`39` tests), `.venv/bin/python tools/check_docs.py` (`130` tracked Markdown files), and `git diff --check`.
 
@@ -23627,8 +23627,8 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > Under the probe's `bit_length()` convention,
 > \[
-> \operatorname{bit\_length}(2^{34})=35,\qquad
-> \operatorname{bit\_length}(2^{66})=67.
+> \mathrm{bit\_length}(2^{34})=35,\qquad
+> \mathrm{bit\_length}(2^{66})=67.
 > \]
 >
 > The observed 34- and 66-bit lower ratios demonstrate the expected scale. They do not establish equality with the ceiling. The same distinction applies to the 46,654-bit delayed dipole result.
@@ -23674,7 +23674,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > A literal assertion that no quantitative positive-distance lower bound is available is too broad. The existing finite-state argument gives a weak explicit bound.
 >
-> For odd \(Q>1\), set \(r=\operatorname{ord}_Q(256)\). A primitive rational that remains in permitted branches for \(r\) transitions returns to its initial remainder. Otherwise, a positive exterior or central-gap distance is encountered before completing that cycle. The rational endpoint formulas therefore give
+> For odd \(Q>1\), set \(r=\mathrm{ord}_Q(256)\). A primitive rational that remains in permitted branches for \(r\) transitions returns to its initial remainder. Otherwise, a positive exterior or central-gap distance is encountered before completing that cycle. The rational endpoint formulas therefore give
 > \[
 > d_{C_{256}}(Q)>0
 > \quad\Longrightarrow\quad
@@ -23743,10 +23743,10 @@ The 4-path scope (3 initial paths plus this review record) is:
   3. `main()` now enforces the exact separate $16^{-4600}$-unit widths via `require(pi_width_units == 4602 and tau_width_units == 1, ...)` and `require(max_gamma_width_units == 1, ...)`, and `guard = 1 << 64` in `certified_gamma_scaled_int` is described accurately across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(1) & §9.3, [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) as **`64` internal binary guard bits** (scale factor `1 << 64`).
   4. Updated `cycle13_probe_v4.py`'s module docstring to `"depth-3 cylinder-hull & endpoint oracle across odd 1 <= Q <= 301"` (removing `"periodic-word"`) and `independent_depth_oracle_d_c256`'s docstring to `"and all coprime numerators 0 <= p <= q (which cover [0, q] containing all scaled hulls)"`, matching its `range(0, q + 1)` loop verbatim.
 - **D13 (Medium — Per-row `exact` field & asserted `(S1-C)` unclosed rows `[16, 17, 18]`) — Fixed:** Added `"exact": d_lo == d_hi` to each row dictionary returned by `eval_seq` in `cycle13_probe_v4.py`, asserted `s1c_unclosed_rows == [16, 17, 18]` via `require(...)`, emitted `unclosed_rows=[16, 17, 18]` on `PART_B_PI_S1C` in `receipt_v4.txt`, and labeled the zero-hit column/summaries as **certified exact zeros** across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2) & §9.3, [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
-- **D14 (Low — Power-of-two ceiling `bit_length()` convention) — Fixed:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2) to state accurately that `CTRL-4a` (`34` bits $< \operatorname{bit\_length}(2^{34}) = 35$), `CTRL-4b` (`66` bits $< \operatorname{bit\_length}(2^{66}) = 67$), and `CTRL-3` (`46,654` bits $< \operatorname{bit\_length}(2^{46654}) = 46655$) reach the highest integer bit-length strictly below their $2^{4 M_1 + 2}$ ceiling (i.e. lower ratio in $[2^{4 M_1 + 1}, 2^{4 M_1 + 2}]$, demonstrating sharpness within a factor of $2$ where $2^{4 M_1 + 2} > 128$), superseding the imprecise "attain the bit-length" phrasing.
+- **D14 (Low — Power-of-two ceiling `bit_length()` convention) — Fixed:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2) to state accurately that `CTRL-4a` (`34` bits $< \mathrm{bit\_length}(2^{34}) = 35$), `CTRL-4b` (`66` bits $< \mathrm{bit\_length}(2^{66}) = 67$), and `CTRL-3` (`46,654` bits $< \mathrm{bit\_length}(2^{46654}) = 46655$) reach the highest integer bit-length strictly below their $2^{4 M_1 + 2}$ ceiling (i.e. lower ratio in $[2^{4 M_1 + 1}, 2^{4 M_1 + 2}]$, demonstrating sharpness within a factor of $2$ where $2^{4 M_1 + 2} > 128$), superseding the imprecise "attain the bit-length" phrasing.
 - **D15 (Low — Require $Q_n > 17$ in the $17 \mid Q_n$ non-primitive carry example) — Fixed:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3) to specify "$17 \mid Q_n$ **with $Q_n > 17$**" so $P = Q_n / 17$ has $\gcd(P, Q_n) = Q_n / 17 > 1$ (retaining the $Q_n = 289$ witness).
-- **D16 (Medium — Restore $\lim_{n \to \infty} M(n) = 0$ & $n \ge 1$ in finite-prime-support collapse summary and $q \cdot c = M$ in slab inequality) — Fixed:** Restored "$M(n) - A(n) \in \mathbb{Z}[S^{-1}]$ ($\operatorname{den} \le C'(n+1)^D$, $D \in \mathbb{N}$) collapse under all-order [Hausdorff] complete monotonicity with $\lim_{n \to \infty} M(n) = 0$ to $M(n) = A(n)$ for all $n \ge 1$" in [`proof-plan.md`](../proof-plan.md) (Core row) and [`research-log.md`](../research-log.md) (Cycle 13 `Before`), and restored "for every $q \cdot c = M$" in $L_e(c) \ge \lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}}$ in [`proof-plan.md`](../proof-plan.md) (Scout row).
-- **I6 (Nonblocking — Distinguish trivial $1 / (17 \cdot 256^{\operatorname{ord}_Q(256)})$ finite-state floor from open useful power-law lower bounds) — Implemented:** Recorded the trivial finite-state floor $d_{C_{256}}(Q) > 0 \implies d_{C_{256}}(Q) \ge \frac{1}{17 \cdot 256^{\operatorname{ord}_Q(256)}}$ (verified via `require(...)` across all positive-distance odd $1 \le Q \le 1001$ in `cycle13_probe_v4.py`) and specified the open smooth-denominator question as a **useful power-law lower bound** $d_{C_{256}}(Q) \gg_S Q^{-\kappa}$ strong enough to beat the approximation error across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **D16 (Medium — Restore $\lim_{n \to \infty} M(n) = 0$ & $n \ge 1$ in finite-prime-support collapse summary and $q \cdot c = M$ in slab inequality) — Fixed:** Restored "$M(n) - A(n) \in \mathbb{Z}[S^{-1}]$ ($\mathrm{den}\, \le C'(n+1)^D$, $D \in \mathbb{N}$) collapse under all-order [Hausdorff] complete monotonicity with $\lim_{n \to \infty} M(n) = 0$ to $M(n) = A(n)$ for all $n \ge 1$" in [`proof-plan.md`](../proof-plan.md) (Core row) and [`research-log.md`](../research-log.md) (Cycle 13 `Before`), and restored "for every $q \cdot c = M$" in $L_e(c) \ge \lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}}$ in [`proof-plan.md`](../proof-plan.md) (Scout row).
+- **I6 (Nonblocking — Distinguish trivial $1 / (17 \cdot 256^{\mathrm{ord}_Q(256)})$ finite-state floor from open useful power-law lower bounds) — Implemented:** Recorded the trivial finite-state floor $d_{C_{256}}(Q) > 0 \implies d_{C_{256}}(Q) \ge \frac{1}{17 \cdot 256^{\mathrm{ord}_Q(256)}}$ (verified via `require(...)` across all positive-distance odd $1 \le Q \le 1001$ in `cycle13_probe_v4.py`) and specified the open smooth-denominator question as a **useful power-law lower bound** $d_{C_{256}}(Q) \gg_S Q^{-\kappa}$ strong enough to beat the approximation error across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
 - **I7 (Nonblocking — Attach independently established $\sigma > \kappa$ error-rate requirement to both Scout family alternatives) — Implemented:** Restructured the Cycle 14 `#2` Scout decision sentence across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) so **either** chosen $\pi / 4$ family—actual `(S1-D)` (whose observed $\sigma \approx +0.247$ is explicitly labeled empirical) or an alternative higher-$\sigma$ Hata/Rhin–Viola period integral—must supply **both** an independently established error bound $\lvert e_n\rvert \ll Q_n^{-\sigma}$ ($\sigma > \kappa$) along an unbounded subsequence **and** prime-square order lifting or primitive base-$256$ carry exclusion.
 - **Q1 (External bibliographic verification limitation) — Noted:** Acknowledged by reviewer as a non-blocking external-print-source limitation with mathematical application accepted (`0` open blocking questions).
 - **Delta-Recheck 2 Evidence Reconciliation Pass (`14:07:30Z`–`14:09:00Z`, `~1.5` min `< 2` min ceiling):** Verified line-by-line agreement between the caller dispositions above and the actual function names, signatures, dictionary keys, `require(...)` assertions, and docstrings in `/tmp/pi-m4-cycle13-probes-20261226/cycle13_probe_v4.py` (`46,090` bytes, `66d7acb13e9d61251260a8ddf7d65d152e690e0d46ce95aca8ed8939479b5167`, `0` floats via `ast.walk`, byte-identical stdout `receipt_v4.txt` `2,538` bytes `cfffd8093540537b52cbb6a24dd465afc230bcd633ddd89ff322858b49a6f344` under `python3 -W error` and `python3 -W error -O`), embedded §9.3 byte-for-byte equality, verbatim blockquote equality for both Initial Review (`cc5539ee...`) and Focused Recheck 1 (`016a4cd9...`), pure byte-prefix append on `docs/research-log.md` and `docs/agy-reports/m4-continuation-review.md` relative to `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203`, `.venv/bin/python -m unittest discover -s tests` (`39` tests), `.venv/bin/python tools/check_docs.py` (`130` tracked Markdown files), and `git diff --check`.
@@ -23795,7 +23795,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > ### Focused Recheck 1 improvements
 >
-> **I6 — Implemented.** For odd \(Q>1\), a primitive remainder that continues through \(r=\operatorname{ord}_Q(256)\) transitions returns to its initial state. Otherwise a positive exterior or gap distance is encountered earlier. The rational endpoint formulas yield
+> **I6 — Implemented.** For odd \(Q>1\), a primitive remainder that continues through \(r=\mathrm{ord}_Q(256)\) transitions returns to its initial state. Otherwise a positive exterior or gap distance is encountered earlier. The rational endpoint formulas yield
 >
 > \[
 > d_{C_{256}}(Q)>0
@@ -24112,13 +24112,13 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > **Location:** `docs/proof-plan.md`, current M4 priorities, Core row, Cycle 12 Level 2.5 Audit summary.
 >
-> The abbreviated expression \(\liminf s^{-1}\log\operatorname{den}\ge2\) appears adjacent to the polynomial coefficient-denominator statement. The underlying §8.2(3) argument establishes exponential growth for the mixed-prefix denominator.
+> The abbreviated expression \(\liminf s^{-1}\log\mathrm{den}\ge2\) appears adjacent to the polynomial coefficient-denominator statement. The underlying §8.2(3) argument establishes exponential growth for the mixed-prefix denominator.
 >
 > **Recommendation:** Specify the argument explicitly in the summary, for example
 >
 > \[
 > \liminf_{s\to\infty}\frac1s
-> \log\operatorname{den}
+> \log\mathrm{den}
 > \bigl(17S_s^{(M_3)}+M_3(s+1)\bigr)\ge2.
 > \]
 >
@@ -24309,7 +24309,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > **Repair:** Replace the system with
 >
 > \[
-> \operatorname{span}\{t^{h+r/8-1}:0\le h<d,\ r\in\{1,4,5,6\}\}.
+> \mathrm{span}\{t^{h+r/8-1}:0\le h<d,\ r\in\{1,4,5,6\}\}.
 > \]
 >
 > Its distinct integrable exponents form the required Chebyshev system. The usual sign-change argument then yields all \(4d\) interior roots and hence the advertised strict bounds on \(Q_d(1/16)\).
@@ -24322,7 +24322,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > **Location:** `docs/m4-non-bbp-candidate-bases.md` §10.1(1), canonical Padé item 2(a), and corresponding summaries.
 >
-> The text attributes the denominator bound to Kummer cancellation without deriving the required valuation estimate. The natural stronger interpretation \(H_{4d}\mid\operatorname{lcm}(1,\ldots,40d-3)\) is false.
+> The text attributes the denominator bound to Kummer cancellation without deriving the required valuation estimate. The natural stronger interpretation \(H_{4d}\mid\mathrm{lcm}(1,\ldots,40d-3)\) is false.
 >
 > Take \(d=84,\ j=29,\ p=73\). The four progression factors vanish modulo \(73\) at residues \(9,45,54,36\), respectively. The denominator interval \(336,\ldots,419\) contains one full residue cycle plus residues \(44,\ldots,54\). The numerator interval \(307,\ldots,390\) contains one full cycle plus residues \(15,\ldots,25\).
 >
@@ -24334,19 +24334,19 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > Consequently \(v_{73}(q_{84,29})=-2\), although \(73^2>40d-3=3357\). In particular, this example involves a prime below \(4d\).
 >
-> The displayed **scalar logarithmic inequality can nevertheless be retained** by a different elementary argument. Let \(D_d\) be the common product of the four denominator progressions. Each corresponding shifted numerator progression contains \(d\) consecutive terms of an arithmetic progression with step a power of two. Counting multiples of each odd prime power shows that each progression product is divisible by \(\operatorname{odd}(d!)\). Therefore
+> The displayed **scalar logarithmic inequality can nevertheless be retained** by a different elementary argument. Let \(D_d\) be the common product of the four denominator progressions. Each corresponding shifted numerator progression contains \(d\) consecutive terms of an arithmetic progression with step a power of two. Counting multiples of each odd prime power shows that each progression product is divisible by \(\mathrm{odd}(d!)\). Therefore
 >
 > \[
-> H_{4d}\mid \frac{D_d}{\operatorname{odd}(d!)^4}.
+> H_{4d}\mid \frac{D_d}{\mathrm{odd}(d!)^4}.
 > \]
 >
-> Since \(D_d\le(320000d^4)^d\) and \(\operatorname{odd}(d!)\ge(d/(2e))^d\), this gives
+> Since \(D_d\le(320000d^4)^d\) and \(\mathrm{odd}(d!)\ge(d/(2e))^d\), this gives
 >
 > \[
 > H_{4d}\le [320000(2e)^4]^d<2^{29d}.
 > \]
 >
-> Even the elementary lower bound \(\operatorname{lcm}(1,\ldots,N)\ge2^{N-1}\) suffices to recover the displayed comparison with \(N=40d-3\).
+> Even the elementary lower bound \(\mathrm{lcm}(1,\ldots,N)\ge2^{N-1}\) suffices to recover the displayed comparison with \(N=40d-3\).
 >
 > **Repair:** Supply a valid common-denominator argument, distinguish the logarithmic bound from divisibility, and consistently write \(\log H_{4d}=O(d)\), or equivalently that the bit length is \(O(d)\). The current wording “linear \(O(d)\) \(H_{4d}\)” is incorrect when read literally.
 >
@@ -24425,7 +24425,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > Subtracting \(O(\log n)\) from \(\log q_n\) on the controlled pair then proves exponential odd-denominator growth.
 >
-> **Repair:** Define \(u_n/q_n=-B_n/A_n\) in reduced form, \(Q_n=\operatorname{odd}(q_n)\), \(e_n=q_n\pi/4-u_n\), and \(\sigma_n=-\log|e_n|/\log Q_n\) for \(Q_n>1\). State the favorable-member selection explicitly and supply the growth argument. Avoid attributing imaginary-projection control to the valuation estimate.
+> **Repair:** Define \(u_n/q_n=-B_n/A_n\) in reduced form, \(Q_n=\mathrm{odd}(q_n)\), \(e_n=q_n\pi/4-u_n\), and \(\sigma_n=-\log|e_n|/\log Q_n\) for \(Q_n>1\). State the favorable-member selection explicitly and supply the growth argument. Avoid attributing imaginary-projection control to the valuation estimate.
 >
 > **Confidence:** High. The proposed determinant argument is an unexecuted paper repair.
 >
@@ -24640,11 +24640,11 @@ The 4-path scope (3 initial paths plus this review record) is:
 
 - **D1 (High — Reversed `(S1-D)` guaranteed exponent inequality and upward rounding) — Resolved:** Replaced `σ > 0.06805` / `σ > (b - c)/(a + c)` across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §10.2, [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), [`research-log.md`](../research-log.md), and this review record with the exact proved open range $0 < \sigma < \sigma_* := \frac{b - c}{a + c} \approx 0.068047$ (with explicit guaranteed rational exponent $\sigma = 1/15 < \sigma_*$, keeping $\sigma \ge \sigma_*$ unproved), and rounded the necessary extra-gcd lower bounds $\frac{s(a + c) - (b - c)}{1 + s}$ conservatively downward (`> 0.3321` at $s = 1/8$, `> 0.4289` at $s = 1/7$, `> 0.7218` at $s = 1/5$).
 - **D2 (High — Incorrect Hausdorff measure for $M_{\mathrm{dyad}}$) — Resolved:** Replaced the density in §10.1(2) with the exact Hausdorff measure $d\mu_{\mathrm{dyad}}(t) = \frac{187}{153}\delta_0 + \frac{1}{64} t^{-7/8}(1 - t)(16 - t)\,dt$ derived from $G(n) = \frac{1}{4}\int_0^1 t^{n - 7/8}(1 - t)\,dt$, and verified exact moment equality $\int_{[0, 1]} t^n\,d\mu_{\mathrm{dyad}}(t) == M_{\mathrm{dyad}}(n)$ across all $0 \le n < 90$ in `cycle14_probe_v3.py` (`m_dyad_moments_0_89:True`).
-- **D3 (High — Type II Müntz–Chebyshev exponent shift and auxiliary rational-function symbol collision) — Resolved:** Corrected the Müntz–Chebyshev system in §10.1(1) to $\operatorname{span}\{t^{h + r/8 - 1} : 0 \le h < d,\; r \in \{1, 4, 5, 6\}\}` ($k = 4d + h$, integrable since $h + r/8 - 1 \ge -7/8 > -1$) and renamed the partial-fraction auxiliary rational function $\mathcal{A}_d(u)$ to avoid colliding with the Padé numerator $R_d(z)$.
-- **D4 (High — Type II Kummer cancellation bound vs. $\operatorname{odd}(d!)^4$ divisibility) — Resolved:** Recorded and machine-checked the $d = 84, j = 29, p = 73$ counterexample (`d84_p73_lcm_counterex:True`) refuting $H_{4d} \mid \operatorname{lcm}(1, \dots, 40d - 3)$, supplied the elementary power-of-$2$-step progression divisibility proof $H_{4d} \mid D_d / \operatorname{odd}(d!)^4 < 2^{29 d}$ (verified across $1 \le d \le 7$ via `odd_dfac4_div_all7:True`), and stated $\log H_{4d} = O(d)$ (linear logarithmic / bit-length growth) consistently across all 5 files.
+- **D3 (High — Type II Müntz–Chebyshev exponent shift and auxiliary rational-function symbol collision) — Resolved:** Corrected the Müntz–Chebyshev system in §10.1(1) to $\mathrm{span}\{t^{h + r/8 - 1} : 0 \le h < d,\; r \in \{1, 4, 5, 6\}\}` ($k = 4d + h$, integrable since $h + r/8 - 1 \ge -7/8 > -1$) and renamed the partial-fraction auxiliary rational function $\mathcal{A}_d(u)$ to avoid colliding with the Padé numerator $R_d(z)$.
+- **D4 (High — Type II Kummer cancellation bound vs. $\mathrm{odd}(d!)^4$ divisibility) — Resolved:** Recorded and machine-checked the $d = 84, j = 29, p = 73$ counterexample (`d84_p73_lcm_counterex:True`) refuting $H_{4d} \mid \mathrm{lcm}(1, \dots, 40d - 3)$, supplied the elementary power-of-$2$-step progression divisibility proof $H_{4d} \mid D_d / \mathrm{odd}(d!)^4 < 2^{29 d}$ (verified across $1 \le d \le 7$ via `odd_dfac4_div_all7:True`), and stated $\log H_{4d} = O(d)$ (linear logarithmic / bit-length growth) consistently across all 5 files.
 - **D5 (High — Retain $0 < M(n) \le M(0) = 47/15$ in telescoping exclusion summaries) — Resolved:** Separated the unconditional $2$-adic odd-denominator conclusion $X_R = M(0) + F(1)/16 \in \mathbb{Z}_{(2)}$ (noting the $M(0) = 47/15, F(x) = 208/15, M(n) = 13 \implies X_R = 4 \in \mathbb{Z}$ counterexample without monotonicity) from the conditional exclusion under $0 < M(n) \le M(0) = 47/15$ across §10.1(2) and all summary documents.
 - **D6 (High — Corner-saddle derivation of $D \neq 0$ and $\beta \notin \mathbb{R}$) — Resolved:** Added in §10.2(1) both the Galois-transitivity proof that $\beta = g(1 + w) \notin \mathbb{R}$ (irreducibility of $q(t) \bmod 5$ and $\lvert\beta\rvert < 1 < 95 < \alpha$) and the explicit corner-saddle derivation showing $(-u^2 + v(1 - v)) > 0.228 > 0$ makes the angle between incoming $\mathbf{e}_1$ and outgoing $\mathbf{e}_2$ strictly acute ($< \pi/2$), placing $z_1 = \lambda\mathbf{e}_1$ and $z_2 = \lambda\mathbf{e}_2$ in the same Gaussian sector $S_+ = \{\lvert\arg z\rvert < \pi/4\}$ so Cauchy sector integration gives $D = \frac{\sqrt{\pi}}{(1 + w)\lambda} \neq 0$.
-- **D7 (High — Separate $v_2(q_n) = O(\log n)$ from adjacent-pair imaginary selection and prove exponential $Q_{n_j}$ growth) — Resolved:** Defined $u_n/q_n = -B_n/A_n$, $Q_n = \operatorname{odd}(q_n)$, $e_n = q_n(\pi/4) - u_n$, and $\sigma_n = -\log\lvert e_n\rvert / \log Q_n$ explicitly in §10.2(1), separated dyadic valuation control from consecutive-pair favorable-member selection $n_j \in \{2^j, 2^j + 1\}$ across all summaries, and proved via $\lvert\pi/4 - u_{n_j}/q_{n_j}\rvert = \lvert\operatorname{Im} J_{n_j}\rvert / \lvert A_{n_j}\rvert$ against $m = n_{j-1}$ that $Q_{n_j} \ge \exp((\frac{b - c}{2} + o(1)) n_j) \to \infty$ ($a + c - \delta_{n_j} \ge \frac{b - c}{2} + o(1) > 0$).
+- **D7 (High — Separate $v_2(q_n) = O(\log n)$ from adjacent-pair imaginary selection and prove exponential $Q_{n_j}$ growth) — Resolved:** Defined $u_n/q_n = -B_n/A_n$, $Q_n = \mathrm{odd}(q_n)$, $e_n = q_n(\pi/4) - u_n$, and $\sigma_n = -\log\lvert e_n\rvert / \log Q_n$ explicitly in §10.2(1), separated dyadic valuation control from consecutive-pair favorable-member selection $n_j \in \{2^j, 2^j + 1\}$ across all summaries, and proved via $\lvert\pi/4 - u_{n_j}/q_{n_j}\rvert = \lvert\mathrm{Im}\, J_{n_j}\rvert / \lvert A_{n_j}\rvert$ against $m = n_{j-1}$ that $Q_{n_j} \ge \exp((\frac{b - c}{2} + o(1)) n_j) \to \infty$ ($a + c - \delta_{n_j} \ge \frac{b - c}{2} + o(1) > 0$).
 - **D8 (High — Qualify prescribed-divisor quantifiers and candidate mechanisms) — Resolved:** Replaced "even with bounded cofactors" and "necessary exact reduced-cofactor modular control" across §10.2(2) and the summaries with the exact window-bounded quantifier ($Q = M\tilde{L} \in [T, 2T]$, $\tilde{L} \ge c_\kappa^{-1} T^\kappa$), removed the uniform $O(1)$ dyadic occupancy assertion, and stated that divisor-only bounds in $[T, 2T]$ are insufficient without additional sequence-specific denominator information (retaining reduced-cofactor modular control as a candidate mechanism).
 - **D9 (Medium — Strengthen shell probe assertion to `mk_cnt + sv_cnt <= 2 * m_sh + 1`) — Resolved:** Updated `cycle14_probe_v3.py` Part A3 to require `mk_cnt + sv_cnt <= 2 * m_sh + 1 and sv_cnt <= 1`, re-verified across all `1,098` phase vectors (`shell_c0_plus_dk_checks:1098`), and re-froze `cycle14_probe_v3.py` (`ede4dd0a...`) + `receipt_v3.txt` (`2cc398af...`).
 - **D10 (Medium — Align finite-probe claims with executed assertions and output) — Resolved:** In `cycle14_probe_v3.py` and §10: (1) enumerated all `510` periodic templates across periods $1 \le p \le 8$ (`per_1_8_templates:510_per8_words:16/16`) and noted that the `16` period-dividing-`8` symbolic words include both constant encodings $0^8, \mathrm{F}^8$ of $0 \bmod 1$; (2) verified exact telescoping sums of $M_{\mathrm{dyad}} = 3$ and $M_{\mathrm{nondyad}} = 2402/765$ via prefix $0..70$ plus exact remainder $16^{-71} G(71)$, and certified `16^6 == 1 mod 765` so `s = 0..5` covers all shifts $s \in \mathbb{N}$ (`m_nondyad_allshift_excluded_k2_4:True`); (3) labeled $n = 32$ accurately as a transient finite-exponent bump; and (4) asserted and emitted the unique failing `(S1-D)` `1..14` carry row `fail_rows:[(2, 1815, 2, 368)]`.
@@ -24704,7 +24704,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > | D1 | **Resolved** | The exponential estimates establish exactly the open guaranteed range \(0<\sigma<(b-c)/(a+c)\). The approximate threshold \(0.068047\), explicit \(1/15\), and conservative necessary extra-gcd lower bounds are consistent. The endpoint remains unproved. |
 > | D2 | **Resolved** | The corrected continuous density gives \(G(n)-G(n+1)/16\). Its zeroth moment is \(271/153\), and the atom \(187/153\) gives \(458/153\). The probe independently compares the resulting rational moment expressions through index 89. |
 > | D3 | **Resolved** | Substitution \(k=4d+h\) gives precisely the exponents \(h+r/8-1\), with \(0\le h<d\). The exponents are distinct and integrable. The Chebyshev sign-change argument establishes all \(4d\) interior roots. The auxiliary rational function now has a distinct name. |
-> | D4 | **Resolved** | Each shifted progression product is divisible by \(\operatorname{odd}(d!)\), giving the claimed common denominator. The bound \(320000(2e)^4<2^{29}\) is sufficient. The \(d=84,j=29,p=73\) counterexample is correctly retained and explicitly tested. |
+> | D4 | **Resolved** | Each shifted progression product is divisible by \(\mathrm{odd}(d!)\), giving the claimed common denominator. The bound \(320000(2e)^4<2^{29}\) is sufficient. The \(d=84,j=29,p=73\) counterexample is correctly retained and explicitly tested. |
 > | D5 | **Resolved** | Eventual 2-integrality of \(F(n)/16\) transfers to \(F(1)/16\) by continuity. The positivity and upper-bound hypotheses then trap the fractional part in the critical interval. The integer-sum counterexample without those bounds is retained. |
 > | D6 | **Partially resolved** | The sector and half-Gaussian addition argument works with the orientation correction described in D12. The new proof of nonreality contains a false modular irreducibility assertion. |
 > | D7 | **Resolved subject to D12** | The valuation bounds and favorable-member selection are correctly separated. Comparing consecutive selected dyadic scales proves exponential denominator growth by rational separation. The exponent formula has a denominator bounded away from zero. |
@@ -25051,7 +25051,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 
 - **D12 (High — Modulo-`7` cubic irreducibility of $q(t) = 3t^3 + 6t^2 - t + 2$ and incoming contour orientation) — Resolved:** Replaced modulus `5` (where $q(1) = 10 \equiv 0 \pmod 5$) with modulus `7` in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §10.2(1) and the Cycle 14 summaries: $(q(0), \dots, q(6)) \bmod 7 = (2, 3, 6, 1, 6, 4, 6)$ has no root in $\mathbb{F}_7$ (asserted directly in `cycle14_probe_v4.py` via `q_mod7_irred:True`), proving the cubic $q(t)$ is irreducible over $\mathbb{Q}$ and validating Galois transitivity for $\beta \notin \mathbb{R}$. Also corrected the incoming parametrization along $0 \to w$: under $t = w - s\mathbf{e}_1$ running from $s = \lvert w\rvert$ down to $s = 0$, $dt = -\mathbf{e}_1\,ds$, and reversing the integration limits $\int_{\lvert w\rvert}^0 (\cdots)(-\mathbf{e}_1\,ds) = +\mathbf{e}_1\int_0^{\lvert w\rvert} (\cdots)\,ds$ yields $+\frac{\sqrt{\pi}}{2(1+w)\lambda}$ on both half-Gaussians (superseding the $\bmod 5$ mention in the historical pre-Recheck-1 `D6` disposition above).
 - **D13 (Medium — Include $U + V = 256$ in exhaustive $\ell = 2$ subblock probe) — Resolved:** Updated `target_sum` in `cycle14_probe_v4.py` Part A3 to `(0, 254, 255, 256, 510)`, asserted `exhaust_subblock_checks == 2304` (`subblock_exhaust_3res:2304` in `receipt_v4.txt`, superseding the `1,539` partial count in `v3` and the historical pre-Recheck-1 `I2` disposition above), and updated §10.1(2) and all Cycle 14 summaries accordingly.
-- **D14 (Medium — Directly test Type II unique $m_p$ and truncated-prefix nonvanishing modulo $p$) — Resolved:** Extended `cycle14_probe_v4.py` Part A2 across all `38` eligible primes $16d + 1 < p \le 32d - 3, p \equiv 1 \pmod 4$ ($1 \le d \le 7$) to find all $m \in [0, 4d - 1]$ with $p \mid \operatorname{den}(A(m))$, require uniqueness and $2d \le m_p \le 4d - 1$, form $\mathrm{pref} = \sum_{j=0}^{4d - 1 - m_p} q_{d, j} 16^{-j}$, and assert `pref.denominator % p_test != 0 and pref.numerator % p_test != 0` alongside `h_4d % p_test != 0 and q_red % p_test == 0` (`prefix_and_prime_surv_checks:38`).
+- **D14 (Medium — Directly test Type II unique $m_p$ and truncated-prefix nonvanishing modulo $p$) — Resolved:** Extended `cycle14_probe_v4.py` Part A2 across all `38` eligible primes $16d + 1 < p \le 32d - 3, p \equiv 1 \pmod 4$ ($1 \le d \le 7$) to find all $m \in [0, 4d - 1]$ with $p \mid \mathrm{den}(A(m))$, require uniqueness and $2d \le m_p \le 4d - 1$, form $\mathrm{pref} = \sum_{j=0}^{4d - 1 - m_p} q_{d, j} 16^{-j}$, and assert `pref.denominator % p_test != 0 and pref.numerator % p_test != 0` alongside `h_4d % p_test != 0 and q_red % p_test == 0` (`prefix_and_prime_surv_checks:38`).
 - **D15 (Medium — Retain periodic-tail quantifier and consistent complexity subject $\pi$ in compressed summaries) — Resolved:** Updated [`proof-plan.md`](../proof-plan.md) (`#current-m4-priorities`, Core row) to state explicitly that rational eventual critical avoiders are eventually periodic `{0, F}` expansions whose **periodic tail** (after any finite initial prefix, including dyadic $X \in \mathbb{Z}[1/2]$) is a cyclic shift of $\mu^s(0)^\infty$, and updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §10.1(2) item 3 and [`research-log.md`](../research-log.md) Cycle 14 After item 1(b) to write $p_{\mathrm{rec}}(N; \pi) < 8N$ under $A(\pi)$ consistently.
 - **D16 (High — Separate kernel-checked BBP supercritical gateway from hybrid paper-plus-Lean complexity and conditional paper Cantor-proximity routes in progress snapshot) — Resolved:** Rewrote the stepping-stone section of [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) §3 into three distinct items separating (1) direct application of the kernel-checked theorem `bbp_supercritical_mem_Ioo_of_parity_free_gap_or_upper_wall` (giving $\delta < 271/4352$), (2) the hybrid paper two-tile counting argument + kernel-checked `irrational_critical_avoidance_omega_limit_tmSubshift` (refuting $A(\pi)$ at $\delta = \tau_{\mathrm{TM}}$ without claiming $\delta < 271/4352$, vs. exceeding the paper quasipolynomial bound refuting $\mathcal{K}(\pi)$ on paper), and (3) the conditional paper $C_{256}$ Cantor-proximity & primitive depth-$k$ carry-exclusion route requiring $Q_n \to \infty$, $\lvert e_n\rvert \ll Q_n^{-\sigma}$ ($\sigma > \kappa$), and primitive depth-$k = \lceil(1 + \kappa)\log_{256} Q_n\rceil$ carry exclusion **on the same subsequence**.
 - **D17 (Medium — Progress snapshot premature resolution status and explicit open-obligation inventory) — Resolved:** Updated [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) §§1–2 (preserving its `2026-12-26T08:07` snapshot timestamp and historical character) to describe the Cycle 14 repairs as submitted for focused acceptance verification with acceptance/publication pending final review sign-off, and explicitly listed every open obligation (`V`, `H(Real.pi)`, M4, `PiHexadecimalDisjunctivity`, cofinal gap/upper-wall BBP exceedance, $\pi$-specific recurrent-complexity lower bounds, asymptotic $\delta_n = o(1)$ and permanent $\sigma_n < 1/8$, and the joint growing-denominator Scout criterion).
@@ -25141,7 +25141,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 >
 > The localization and quadratic decay support the stated saddle expansion with nonzero leading coefficient. The invertibility of
 > \[
-> z\longmapsto(\operatorname{Im}z,\operatorname{Im}(\beta z))
+> z\longmapsto(\mathrm{Im}z,\mathrm{Im}(\beta z))
 > \]
 > then establishes the consecutive-pair lower bound.
 >
@@ -25200,7 +25200,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > | D1 | The open exponent range, explicit \(1/15\), and conservatively rounded necessary extra-gcd bounds are correct. The endpoint remains unproved. |
 > | D2 | The corrected Hausdorff density and atom give the required moments. The continuous zeroth moment \(271/153\) plus \(187/153\) gives \(458/153\). |
 > | D3 | The orthogonality indices \(0\le h<d\) are correct. The auxiliary partial-fraction function and Padé numerator have distinct symbols. |
-> | D4 | Counting odd prime-power multiples in the four shifted progressions proves \(H_{4d}\mid D_d/\operatorname{odd}(d!)^4\). The logarithmic bound and \(d=84,j=29,p=73\) counterexample are valid. |
+> | D4 | Counting odd prime-power multiples in the four shifted progressions proves \(H_{4d}\mid D_d/\mathrm{odd}(d!)^4\). The logarithmic bound and \(d=84,j=29,p=73\) counterexample are valid. |
 > | D5 | The unconditional odd-denominator conclusion and the exclusion requiring \(0<M(n)\le M(0)=47/15\) are correctly distinguished. |
 > | D6 | The corrected corner-saddle proof establishes the nonzero leading coefficient and nonreal critical value, subject to the harmless terminology clarification in I11. |
 > | D7 | The valuation control and favorable-member selection are separate. Rational separation proves exponential odd-denominator growth. |
@@ -25459,7 +25459,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 - **D20 (Low — Symbolic periodic classification in probe docstring) — Resolved:** Updated the `cycle14_probe_v5.py` introductory docstring to describe the accepted periodic `{0, F}` templates accurately as "exclusively the two constant encodings `{0^infty, F^infty}` of `0 mod 1` together with cyclic shifts of `mu^s(0)^infty` for `s in {1, 2, 3}` (`16` period-dividing-`8` symbolic words)".
 - **I11 (Nonblocking — Specify critical points of $g(1 + t)$ with nonzero critical value) — Implemented:** Updated §10.2(1) of [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) to say "The critical points of $g(1 + t)$ with nonzero critical value (excluding its double zeros at $t = 0, \pm i$)".
 - **I12 (Nonblocking — Explicit finite-union cofinality conversion in progress snapshot) — Implemented:** Added "(equivalently, by finite-union pigeonhole, cofinal gap hits $D_s \in [15/256, 1/16]$ or cofinal upper-wall hits $D_s \ge 271/4096$) plugs directly into the disjunctive premise of..." in [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) §3 stepping-stone item 1.
-- **I13 (Nonblocking — Exact multiplicative-order certificate $\operatorname{ord}_{765}(16) = 6$) — Implemented:** Strengthened `cycle14_probe_v5.py` Part A3 to assert `((16 ** 6) - 1) % 765 == 0 and ((16 ** 2) - 1) % 765 != 0 and ((16 ** 3) - 1) % 765 != 0` (excluding the maximal proper divisors `2` and `3` of `6`) and noted this in §10.1(2) and [`research-log.md`](../research-log.md).
+- **I13 (Nonblocking — Exact multiplicative-order certificate $\mathrm{ord}_{765}(16) = 6$) — Implemented:** Strengthened `cycle14_probe_v5.py` Part A3 to assert `((16 ** 6) - 1) % 765 == 0 and ((16 ** 2) - 1) % 765 != 0 and ((16 ** 3) - 1) % 765 != 0` (excluding the maximal proper divisors `2` and `3` of `6`) and noted this in §10.1(2) and [`research-log.md`](../research-log.md).
 
 
 ### Focused Independent Acceptance Recheck 3 (`01a2b341-5184-7120-982e-feff538480ee`)
@@ -25585,7 +25585,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > \{0^\infty,1^\infty\}
 > \;\cup\;
 > \bigcup_{s=1}^{3}
-> \operatorname{Orb}_{\mathrm{shift}}\bigl(\mu^s(0)^\infty\bigr).
+> \mathrm{Orb}_{\mathrm{shift}}\bigl(\mu^s(0)^\infty\bigr).
 > \]
 >
 > The respective counts are
@@ -25655,7 +25655,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > Neither \(2\) nor \(3\) is an order, and every proper divisor of six divides one of them. Hence
 >
 > \[
-> \operatorname{ord}_{765}(16)=6.
+> \mathrm{ord}_{765}(16)=6.
 > \]
 >
 > The six tested shifts exhaust all shifts for the specified rational example. The mathematical owner, code and research log now agree on the stronger certificate.
@@ -25669,7 +25669,7 @@ The 4-path scope (3 initial paths plus this review record) is:
 > | D1 | The guaranteed range is consistently \(0<\sigma<(b-c)/(a+c)\approx0.068047\). The explicit \(1/15\) lies inside it. The endpoint remains open, and the quoted necessary extra-gcd thresholds are conservative. |
 > | D2 | The corrected continuous density represents \(G(n)-G(n+1)/16\). The atom \(187/153\) corrects the zeroth moment from \(271/153\) to \(458/153\). The exact moment checks remain present. |
 > | D3 | The orthogonality indices are \(0\le h<d\), with \(k=4d+h\). The auxiliary rational function and Padé numerator retain distinct notation. |
-> | D4 | The four shifted progression products supply \(\operatorname{odd}(d!)^4\) divisibility. The resulting logarithmic bound and the \(d=84,j=29,p=73\) counterexample remain valid. |
+> | D4 | The four shifted progression products supply \(\mathrm{odd}(d!)^4\) divisibility. The resulting logarithmic bound and the \(d=84,j=29,p=73\) counterexample remain valid. |
 > | D5 | Odd-denominator integrality and the exclusion under \(0<M(n)\le M(0)=47/15\) are distinguished. The counterexample with integer sum four is preserved. |
 > | D6 | The corner-saddle derivation gives two equal oriented half-Gaussian contributions and a nonzero leading coefficient. The modulus-seven argument establishes nonreality of the critical value. |
 > | D7 | Valuation control applies to both dyadic-pair members. The analytic lower bound selects at least one favorable member. Rational separation establishes exponential odd-denominator growth. |
