@@ -13,7 +13,7 @@ At the next authorized strategy checkpoint compare provisional choices with
 actual decisions. Evaluate the added cost and benefit at process review.
 V, its indexing and all theorem contracts remain unchanged.
 
-### Active M4 session checkpoint — 2026-12-25 / 2026-12-26 UTC (Research cycles 1–13 accepted; Research cycle 13 `K = 2` `Gate 0`–`Gate 1` all-order Hausdorff dichotomy, accelerated-shadow & `[m-1/m]` Padé barriers, and terminating `C_256` Cantor proximity solver independently reviewed across 4 `gpt-6.3-astra` passes)
+### Active M4 session checkpoint — 2026-12-25 / 2026-12-26 UTC (Research cycles 1–14 independently accepted; user-directed pause before Research cycle 15 for research-proving infrastructure upgrades)
 
 #### Plain-English Frame Card (updated 2026-12-26 — Cycle 12 Strategy Review & Level 2.5 Basis-Point Audit checkpoint)
 
@@ -42,7 +42,16 @@ V, its indexing and all theorem contracts remain unchanged.
   Padé scale barriers, and terminating exact `d_{C_256}(Q)` branch-and-bound
   solver & smoothness / adversarial-`lcm` screen on paper + finite checks in
   `cycle13_probe_v5.py`, independently accepted across Initial Review `01a2b28c`
-  and Focused Rechecks 1–3 `01a2b2a7`, `01a2b2b3`, `01a2b2bb`; `0` Lean files
+  and Focused Rechecks 1–3 `01a2b2a7`, `01a2b2b3`, `01a2b2bb`, committed and
+  pushed at `5bd5eb9`; `0` Lean files modified), and completed **Research cycle 14**
+  (`Gate 0`–`Gate 2` `K = 2` 8-channel period-preserving Hermite–Padé interpolation
+  vs. closed-form 4-channel Type II finite evaluations, complete rational carry
+  classification & unconditional quasipolynomial recurrent-word complexity bound,
+  `(S1-D)` guaranteed $0 < \sigma < \sigma_* \approx 0.068047$ / controlled $2$-adic
+  $\{2^j, 2^j + 1\}$ reduction / finite $\sigma_n < 1/8$ samples, and dyadic-window
+  prescribed-divisor `Gate 2` obstruction on paper + finite checks in
+  `cycle14_probe_v5.py`, independently accepted across Initial Review `01a2b2fc`
+  and Focused Rechecks 1–3 `01a2b325`, `01a2b337`, `01a2b341`; `0` Lean files
   modified) under the 2026-12-24 unified research process (with the 2026-12-25 Basis-Point
   Audit, framing-bias controls, `K = 2` `Gate 0`–`Gate 3` multi-basis funnel,
   symmetric route-stopping criteria, Plain-English Frame Card, and
@@ -76,10 +85,17 @@ V, its indexing and all theorem contracts remain unchanged.
   [scout §8](m4-non-bbp-candidate-bases.md#8-research-cycle-12-level-25-basis-point-audit-denominator-preserving-bbp-steering-obstructions-and-c_256-restricted-digit-scout-contract-2026-12-26-utc),
   [retrospective](retrospectives/retrospective-2026-12-26-m4-cycle12.md);
   [Cycle 13 receipt](research-log.md#research-cycle-13--2026-12-26--all-order-hausdorff-denominator-degree-dichotomy-diagonal-pade-scale-barrier-and-terminating-c_256-cantor-proximity-solver),
-  [scout §9](m4-non-bbp-candidate-bases.md#9-research-cycle-13-all-order-hausdorff-dichotomy-pade-scale-barrier-and-terminating-c_256-cantor-proximity-solver-2026-12-26-utc)).
+  [scout §9](m4-non-bbp-candidate-bases.md#9-research-cycle-13-all-order-hausdorff-dichotomy-pade-scale-barrier-and-terminating-c_256-cantor-proximity-solver-2026-12-26-utc);
+  [Cycle 14 receipt](research-log.md#research-cycle-14--2026-12-26--8-channel-hermite-pade-interpolation-quasipolynomial-carry-complexity-bound-s1-d-rigorous-exponent-and-dyadic-window-gate-2-obstruction),
+  [scout §10](m4-non-bbp-candidate-bases.md#10-research-cycle-14-8-channel-hermite-pade-interpolation-quasipolynomial-carry-complexity-bound-s1-d-rigorous-exponent-and-dyadic-window-gate-2-obstruction-2026-12-26-utc)).
   Next scheduled Strategy Review and Level 2.5 Basis-Point Audit: **cycle 15**
-  (`R_same = 2` preserved on BBP direct-`V` phase selection); next scheduled
-  9-Cycle Process Review: **cycle 18**.
+  (**paused right after Cycle 14 acceptance & push per explicit user instruction
+  to upgrade research-proving infrastructure before starting Research cycle 15**;
+  on resumption, enter Cycle 15 Strategy Review, third five-coordinate Level `2.5`
+  Basis-Point Audit, Plain-English Frame Card update, and
+  `docs/retrospectives/retrospective-2026-12-26-m4-cycle15.md`; `R_same = 2`
+  preserved on BBP direct-`V` phase selection); next scheduled 9-Cycle Process
+  Review: **cycle 18**.
 - **OpenAI usage baseline, expanded authorization & checkpoints (Carbon tracked separately):**
   Account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, plan `prolite`, weekly window
   (`604800`s) `reset_at: 2026-12-27T00:55:01.000000Z`, credit balance
@@ -334,8 +350,35 @@ V, its indexing and all theorem contracts remain unchanged.
     `91%` remaining (`0` points drop across Focused Recheck 3; `92% → 91%` =
     `1` percentage point total drop across the entire Cycle 13 exploration and
     4-pass acceptance review; `91%` authorized weekly allowance remaining,
-    `credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed).
-- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–13:**
+    `credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed;
+    Cycle 13 committed and pushed as `5bd5eb9`).
+  - Research Cycle 14 Astra exploration & pre-review readings (same account
+    `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, `prolite`, `reset_at:
+    2027-01-02T04:13:57.000000Z`, `stale: false`, `available_resets: 0`,
+    `confirmed_reset_uses: 4`, `credit_balance = 31793.4978140000` unchanged):
+    Cycle 14 start reading (`2026-12-26T14:29:38.007391Z`): `91%` remaining;
+    pre-exploration reading (`2026-12-26T14:52:33.529800Z`): `91%` remaining;
+    post-exploration reading (`01a2b2d7-1dc0-7bd0-91b1-bc4eaaca29e4`,
+    `2026-12-26T15:06:57.948558Z`): `91%` remaining (`0` points drop across the
+    Cycle 14 unprimed exploration consultation); pre-initial-review reading
+    (`2026-12-26T15:31:03.257704Z`) and post-initial-review reading
+    (`01a2b2fc-003d-7b41-9e85-18d3a501a56a`, `2026-12-26T15:40:04.969356Z`):
+    `91%` remaining (`0` points drop across initial Cycle 14 acceptance review);
+    pre-recheck-1 reading (`2026-12-26T16:16:12.669174Z`) and post-recheck-1
+    reading (`01a2b325-035a-7421-a30c-e52ff0cffc6c`,
+    `2026-12-26T16:23:45.929869Z`): `91%` remaining (`0` points drop across
+    Focused Recheck 1); pre-recheck-2 reading (`2026-12-26T16:37:22.339071Z`)
+    and post-recheck-2 reading (`01a2b337-569d-7a73-8160-b9e6aef2e411`,
+    `2026-12-26T16:43:02.744283Z`): `91%` remaining (`0` points drop across
+    Focused Recheck 2); pre-recheck-3 reading (`2026-12-26T16:48:23.788195Z`)
+    and post-recheck-3 reading (`01a2b341-5184-7120-982e-feff538480ee`,
+    `2026-12-26T16:53:28.913735Z`): `91%` remaining (`0` integer percentage
+    points drop across all five Cycle 14 Astra invocations; **`91%` unused
+    authorized weekly allowance preserved for resumption** on window
+    `reset_at: 2027-01-02T04:13:57.000000Z`, `credit_balance = 31793.4978140000`
+    unchanged, `0` banked resets redeemed; Cycle 14 independently accepted and
+    session paused at user request prior to Research cycle 15).
+- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–14:**
   - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
     shared invariants; synthesizing Astra's rational-perturbation test produced
     Wall-C Dyadic-Anchor Rigidity, sharpening reopening triggers to global `ℚ(n)`.
@@ -573,6 +616,48 @@ V, its indexing and all theorem contracts remain unchanged.
     primitive (`gcd(P, Q_n) = 1`, `I1`) base-`256` carry exclusion (whereas
     prime-square order lifting alone gives only qualitative positivity and would
     need a further quantitative power-law estimate, `I8`) on `#2` Scout.
+  - *Cycle 14 (`K = 2` `Gate 0`–`Gate 2` Core + `#2` Scout; timed research split
+    `33.64` min Core [`73.1%`] vs. `12.40` min `#2` Scout [`26.9%`] across
+    `46.04` min from `14:29:25Z` to `15:15:27Z`):* Carbon pre-executed
+    `cycle14_probe_v1.py` (`24,642` bytes, SHA-256 `8195f2e6...`, receipt
+    `9d600799...`) and pre-recorded `scratch/cycle14_carbon_provisional.md`
+    (`7,158` bytes, SHA-256 `e064a527...`: proving exact rank `6` of the `6`
+    non-`π` radix-`16` period constraints and dimension `2` of the formal
+    pure-`π` subspace `span{K_A, K_B}`, closed-form 4-channel Type II Simultaneous
+    Padé finite growth `d = 1..7`, the `M_dyad` vs. `M(0) = 47/15` rational-moment
+    dichotomy, `(S1-D)` `2`-integrality + Frobenius prime-gap cancellation +
+    finite `σ_n < 1/7, 1/8` samples at `n ≤ 65`, and `exact_min_prim_carry(Q, k)`)
+    before consulting an unprimed read-only `gpt-6.3-astra` exploration helper
+    (`01a2b2d7-1dc0-7bd0-91b1-bc4eaaca29e4`, `42,205` bytes, SHA-256
+    `1a109cca...`). **Astra (`01a2b2d7`) overturned any conjecture of a universal
+    ansatz-free multi-channel Hermite–Padé post-evaluation reduced-denominator
+    barrier** via the period-preserving Cauchy interpolation `P(x) = a E(x) +
+    (1 - x^8/16) T(x)` (`z^m L_P(z) = O(z^(9m - 1))`, `L_P(1/16) = a(π/4) + b`),
+    completed the rational carry classification (`K(X) ⟺ X ∈ ℤ[1/2]` vs.
+    periodic `{0, F}` critical avoiders `μ^s(0)^∞`) and `2`-adic `1 + 2^j → 1`
+    odd-denominator rational telescoping exclusion under `0 < M(n) ≤ M(0) = 47/15`,
+    contributed the **unconditional quasipolynomial recurrent-word complexity
+    bound `p_rec(2^K; X) ≤ 2^K * 16^(K + 1) * 3^(K(K + 1))`** across all
+    irrational solutions of `K(X)` (with zero offset-compatibility hypothesis),
+    supplied the Vieta critical-value product `-512/729`, 2-segment contour
+    concavity, and controlled `N = 2^j, 2^j + 1` `2`-adic valuation proof
+    yielding `(S1-D)`'s guaranteed reduced exponent range `0 < σ < σ_* :=
+    (b - c)/(a + c) ≈ 0.068047` (`D1`, e.g. `σ = 1/15`) and reducing higher
+    exponents on favorable members `n_j ∈ {2^j, 2^j + 1}` to extra odd-gcd gain
+    `δ_n`, and constructed the dyadic-window single-digit-flip counterexample
+    `x_h = 1/17 + 225/256^h` defeating prescribed-divisor-only `Gate 2` carry
+    bounds in `[T, 2T]` up to `M ≤ c_κ T^(1 - κ)`; Carbon audited every paper
+    proof step (`0` new Lean declarations, incorporating Initial Review
+    `01a2b2fc`'s `D1–D11` / `I1–I6`, Focused Recheck 1 `01a2b325`'s
+    `D12–D17` / `I7–I10`, and Focused Recheck 2 `01a2b337`'s `D18–D20` / `I11–I13`
+    repairs including the exact Hausdorff measure
+    `(187/153) δ_0 + (1/64) t^(-7/8)(1-t)(16-t) dt`, `H_{4d} ∣ D_d / odd(d!)^4`,
+    self-contained `t = x^8` polynomial Descartes root bound, acute-angle
+    corner-saddle `D ≠ 0` with `𝔽_7` cubic irreducibility of `3t^3 + 6t^2 - t + 2`,
+    and exponential `Q_{n_j}` lower bound) and froze the finite verifications in
+    `cycle14_probe_v5.py` (`45,835` bytes, SHA-256 `bacb9895...`, receipt
+    `2efe3a9d...`; superseding `v2` `b59f682d...`, `v3` `ede4dd0a...`, and `v4`
+    `7f05622c...`).
 - **Mathematical status (`V` / M4 remain open):**
   - *Cycle 1 (`DyadicComparison.lean`, `6` public theorems):* Sparse `2^s + J_s`
     equivalence (`↔`), irrational-sum Models I & II, Wall-C dyadic anchor rigidity.
@@ -936,7 +1021,78 @@ V, its indexing and all theorem contracts remain unchanged.
     `I1`) base-`256` carry exclusion (whereas prime-square order lifting alone
     gives only qualitative positivity and would need a separate quantitative
     power-law estimate before advancing, `I8`; `0` Scout solver Lean spend `I5`;
-    `R_same = 2` preserved on BBP direct-`V` phase selection).
+    `R_same = 2` preserved on BBP direct-`V` phase selection; `5bd5eb9`).
+  - *Cycle 14 ([m4-non-bbp-candidate-bases.md §10](m4-non-bbp-candidate-bases.md#10-research-cycle-14-8-channel-hermite-pade-interpolation-quasipolynomial-carry-complexity-bound-s1-d-rigorous-exponent-and-dyadic-window-gate-2-obstruction-2026-12-26-utc);
+    `0` Lean files modified; timed research wall-clock split `33.64` min Core
+    [`73.1%`] vs. `12.40` min `#2` Scout [`26.9%`] across `46.04` min):* Executes
+    the pre-committed `Gate 0`–`Gate 2` `K = 2` portfolio on paper (`0` new Lean
+    declarations) and freezes finite exact-arithmetic verification in
+    `/tmp/pi-m4-cycle14-probes-20261226/cycle14_probe_v5.py` (`45,835` bytes,
+    SHA-256 `bacb9895...`, receipt `receipt_v5.txt` `1,923` bytes, SHA-256
+    `2efe3a9d...`, `0` floats, byte-identical under `-W error` and `-W error -O`;
+    superseding `v1` `8195f2e6...`, `v2` `b59f682d...`, `v3` `ede4dd0a...`, and
+    `v4` `7f05622c...`):
+    (1) **Core (`~80%`):** computes the exact $7 \times 8$ partial-fraction period
+    matrix of $I_r = \Phi_{r+1}(1/16)$ ($0 \le r \le 7$), verifying rank `6` of
+    the `6` non-`π` rows, exact dimension `2` of the formal pure-`π` subspace
+    `span{K_A, K_B}` modulo `16 - x^8`, and `2 K_A + 2 K_B = (16 - x^8)/(x^2 - 2x + 2)`;
+    certifies finite growth of `|Q_red π - P_red| > 1` with matching floored
+    lower/upper integer bit-lengths (`D11`) across off-diagonal `[L/m]` Padé
+    (`9/9`, `167 → 849` bits), 2-channel Type I on `(F_A, F_B)` (`m = 1..6`,
+    `82 → 1,238` bits), and closed-form 4-channel Type II Simultaneous Padé
+    `Q_d(z)` (`d = 1..7`, paper `log H_{4d} = O(d)` via `H_{4d} ∣ D_d / odd(d!)^4 <
+    2^(29d)` plus `d = 84, j = 29, p = 73` `lcm` counterexample `D4`, self-contained
+    `t = x^8` polynomial Descartes interior root bound `(15/16)^(4d) < Q_d(1/16) < 1`
+    on `0 ≤ h < d` `D3`/`I8`, `38` verified eligible `(d, p)` degree–prime pairs
+    covering `18` distinct primes through `d = 7` `D14`/`D19`, `26 → 206` bits), while proving
+    on paper (+ `2/2` checks at `m = 1, 2` recovering `355/113`) Astra `01a2b2d7`
+    §1.2's period-preserving 8-channel Type I interpolation `P(x) = a E(x) +
+    (1 - x^8/16) T(x)` embedding any rational `u/q` into order `O(z^(9m - 1))`;
+    proves on paper for rational `X ∈ ℚ` that `K(X) ⟺ X ∈ ℤ[1/2]` whereas
+    rational eventual critical avoiders have periodic `{0, F}` tail a cyclic
+    shift of `μ^s(0)^∞` (`D15`, `I1`/`Q1`, `510` period-`1..8` templates checked `D10`),
+    verifies `M_dyad` (exact Hausdorff measure `(187/153) δ_0 +
+    (1/64) t^(-7/8)(1-t)(16-t) dt` checked on `0..89` `D2`, exact telescoping
+    sum `3 ∈ ℤ` `D10`) vs. `M_nondyad` (exact telescoping sum `2402/765`, all-shift
+    `ord_765(16) = 6` exclusion at `k = 2..4` `D10`) alongside the `2`-adic
+    `1 + 2^j → 1` proof excluding **all** odd-denominator rational telescoping
+    series `M(n) = F(n) - F(n+1)/16` satisfying `0 < M(n) ≤ M(0) = 47/15` (`D5`),
+    and proves on paper (+ `144` `τ_TM` & `2,304` exhaustive `ℓ = 2` subblock
+    checks across `U + V ∈ {0, 254, 255, 256, 510}` `I2`/`D13` & `1,098` dyadic-shell
+    `c_0 + ∑ d_k ≤ 2m + 1` checks `D9`/`I7`) the
+    **unconditional quasipolynomial recurrent-word complexity bound
+    `p_rec(2^K; X) ≤ 2^K * 16^(K + 1) * 3^(K(K + 1))`** (`p_rec(N; X) ≤
+    exp((log 3 + o(1))(log_2 N)^2)`) for **every** irrational `X` satisfying
+    `K(X)` (contrasted with the `< 8N` linear bound under actual critical
+    avoidance `A(X)`, `I4`, `I5`); (2) **`#2` Scout (`~20%`):** proves on paper
+    for `(S1-D)` that `lim n^(-1) log |A_n| = a ≈ 4.55634`, `limsup |Im J_n|^(1/n)
+    = e^(-b)` (`b = (1/2)(a + log(729/512)) ≈ 2.45485`, via acute-angle
+    corner-saddle `D = √π/((1+w)λ) ≠ 0` and `𝔽_7`-irreducibility Galois `β ∉ ℝ`,
+    `D6`/`D12`), `Odd(den(B_n))`
+    for all `n ≥ 1` (`65/65` checked), and `2^⌊n/2⌋ Ω_n ∣ gcd(|L_n A_n|, |L_n B_n|)`
+    (`ω = 2 log 2 - (3/2) log 3 + π/(2√3) ≈ 0.64528`, `297` Frobenius prime-gap
+    checks, `c = 3 - ω - (1/2) log 2 ≈ 2.00815`), yielding **unconditionally for
+    all `n`** that `Q_n^σ |e_n| → 0` for all `0 < σ < σ_* := (b - c)/(a + c) ≈
+    0.068047` (`D1`, e.g. `σ = 1/15`), proves `v_2(A_{2^j}) = 2^(j-1) + 2`
+    (`j ≥ 3`) and `v_2(A_{2^j + 1}) = 2^(j-1) + 4` (`j ≥ 4`, `7` controlled
+    `v_2(A_n)` checks + `6` reduced-denominator `v_2(q_n)` checks on
+    `16, 17, 32, 33, 64, 65`, `I10`) and combines `v_2(q_n) = O(log n)` with consecutive-pair favorable
+    selection `n_j ∈ {2^j, 2^j + 1}` to prove `Q_{n_j} ≥ exp(((b - c)/2 + o(1)) n_j)
+    → ∞` and reduce `σ_{n_j}` to extra odd-gcd gain `δ_{n_j}` (`D7`), certifies
+    `Q_n |e_n|^15 < 1` across all `10` milestones and finite `σ_n < 1/7` at
+    `n ∈ {25, 30, 33, 50, 64, 65}` and `σ_n < 1/8` at `n ∈ {50, 64, 65}`
+    (invalidating extrapolation of Cycle 13's `n ≤ 14` sample above `1/7` while
+    preserving asymptotic `δ_n = o(1)` and permanent `σ_n < 1/8` as open, `D11`,
+    `Q2`), and validates `exact_min_prim_carry(Q, k)` (`28/28` independent
+    primitive-scan checks + independently scanned `Q = 1001, k = 4` exact minimum
+    `447406503` & capped `"ENCLOSED"` test `I3`/`I9`, `13/14` `(S1-D)` rows
+    `1..14` with unique failing row `[(2, 1815, 2, 368)]` `D10`) alongside Astra
+    `01a2b2d7` §4.2's dyadic-window counterexample `x_h = 1/17 + 225/256^h`
+    defeating divisor-only `Gate 2` carry bounds in `[T, 2T]` up to `M ≤ c_κ T^(1 - κ)`
+    (`97`-bit witnesses verified across `κ ∈ {1/5, 3/20, 1/8}` for `M = 14,549,535`,
+    `D8`), advancing next to the scheduled **Cycle 15 Strategy Review & third
+    five-coordinate Level `2.5` Basis-Point Audit** (following the user-directed
+    pre-Cycle-15 pause for research-infrastructure upgrades).
 - **Deferred backlog / to-do (2026-12-25):** Write up the pre-compiled multi-gate
   barrier filter + Basis-Point Audit methodology and accompanying Lean wrapper
   into a rigorous paper (developed in-repo, frozen into a separate companion

@@ -93,7 +93,11 @@ the dependency and trust policies above.
 
 Save retrospectives in `docs/retrospectives/` using the filename pattern
 `retrospective-YYYY-MM-DD-<milestone>.md`, for example
-`retrospective-2026-11-25-b1.md`.
+`retrospective-2026-11-25-b1.md`. When requested by the user, save cycle
+progress updates in `docs/progress-updates/` using the filename pattern
+`progress-update-for-cycle-XXXX-YYYY-MM-DDTHH:MM.md` (`XXXX` zero-padded to 4
+digits and `YYYY-MM-DDTHH:MM` in ISO-8601 format), for example
+`progress-update-for-cycle-0014-2026-12-26T08:07.md`.
 
 ### Selecting research tests
 

@@ -46,6 +46,7 @@ visitation argument.
 | [Handoffs](handoff-template.md) | Restart baseline, contracts, pitfalls, and acceptance evidence as dated snapshots. |
 | Review reports (or a handoff's review section) | Exact review scope, evidence limits and every finding's disposition. |
 | [Retrospectives](retrospectives/) | Dated lessons and proposed improvements; adoption is recorded separately. |
+| Progress updates (`docs/progress-updates/`) | User-requested dated progress snapshots (`progress-update-for-cycle-XXXX-YYYY-MM-DDTHH:MM.md`); non-competing orientation records subordinate to [proof-plan.md](proof-plan.md) and [research-log.md](research-log.md). |
 | [README](../README.md) and [session entry point](proof-attempt-session-prompt.md) | Short orientation and authoritative links. |
 | [Session prompts](session-prompts.md) | One current execution prompt; archived prompts remain historical. |
 

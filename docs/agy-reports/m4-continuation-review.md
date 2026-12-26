@@ -24163,3 +24163,1723 @@ The 4-path scope (3 initial paths plus this review record) is:
 
 - **D1–D19, I1–I8, Q1–Q3:** All `19` defects (`D1–D19`) and all `8` prior nonblocking improvements (`I1–I8`) verified resolved/implemented (`0` remaining defects; `Q2–Q3` resolved and `Q1` accepted mathematically as a nonblocking external-print-source limitation, `0` blocking open questions).
 - **I9 (Nonblocking — Explicit mixed-prefix denominator argument in compressed Cycle 12 Core summary) — Implemented:** Updated `(\liminf s^{-1}\log\operatorname{den} \ge 2)` to `(\liminf s^{-1}\log\operatorname{den}(17 S_s^{(M_3)} + M_3(s+1)) \ge 2)` in [`proof-plan.md`](../proof-plan.md) (`#current-m4-priorities`, Core row). Only this single nonblocking `I9` clarification and factual acceptance-closeout metadata updates in [`m4-handoff.md`](../m4-handoff.md), [`research-log.md`](../research-log.md), and this review record follow Focused Recheck 3.
+
+
+---
+
+## Research Cycle 14 — 2026-12-26 UTC
+
+- **Baseline commit:** `5bd5eb97fca565f8f1fd9c56934ca8880b7ec773` on `m4/bbp-5adic`.
+- **Exact owned changed-file scope (8 paths: 5 Cycle 14 research documentation paths + 3 user-requested progress-update snapshot & convention paths; `0` Lean files modified):**
+  1. [`docs/m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) (§10: Core §10.1 8-channel BBP radix-`16` period matrix, formal 2D pure-$\pi$ subspace & `(S1-D)` bridge, finite evaluations of canonical off-diagonal / 2-channel Type I / closed-form 4-channel Type II Simultaneous Padé vs. Astra `01a2b2d7` §1.2 unrestricted 8-channel period-preserving interpolation, complete rational carry classification $\mathcal{K}(X) \iff X \in \mathbb{Z}[1/2]$ vs. periodic rational critical avoiders $\mu^s(0)^\infty$, $M_{\mathrm{dyad}}$ vs. $0 < M(n) \le M(0) = 47/15$ odd-denominator & $2$-adic rational telescoping exclusion, and unconditional quasipolynomial recurrent-word complexity bound $p_{\mathrm{rec}}(2^K; X) \le 2^K \cdot 16^{K+1} \cdot 3^{K(K+1)}$ contrasted against $< 8N$ critical-avoidance complexity; `#2` Scout §10.2 `(S1-D)` guaranteed positive exponent range $0 < \sigma < \sigma_* := \frac{b-c}{a+c} \approx 0.068047$, controlled $\{2^j, 2^j + 1\}$ $2$-adic valuation + consecutive-pair corner-saddle selection, finite pure-integer $\sigma_n < 1/8$ samples at $n \in \{50, 64, 65\}$ with asymptotic $\delta_n = o(1)$ open, `exact_min_prim_carry(Q, k)`, and Astra §4.2 dyadic-window prescribed-divisor construction $x_h = \frac{1}{17} + \frac{225}{256^h}$ for $M \le c_\kappa T^{1 - \kappa}$ with $Q = M\tilde{L} \in [T, 2T]$; and verbatim embedded `cycle14_probe_v5.py` + `receipt_v5.txt` in §10.3)
+  2. [`docs/proof-plan.md`](../proof-plan.md) (`#current-m4-priorities`: Core row and `#2` Scout row updated for Cycle 14 results and Cycle 15 Strategy Review & Level `2.5` Basis-Point Audit queue)
+  3. [`docs/m4-handoff.md`](../m4-handoff.md) (Active M4 session checkpoint, OpenAI `m4-usage` readings, Cycle 14 pre-synthesis vs. actual synthesis record, and Cycle 14 mathematical status)
+  4. [`docs/research-log.md`](../research-log.md) (pure byte-prefix append of `5bd5eb97fca565f8f1fd9c56934ca8880b7ec773`: Cycle 14 compact receipt)
+  5. [`docs/agy-reports/m4-continuation-review.md`](m4-continuation-review.md) (pure byte-prefix append of `5bd5eb97fca565f8f1fd9c56934ca8880b7ec773`: this Cycle 14 review record)
+  6. [`docs/progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) (user-requested dated progress snapshot for Research Cycle 14, subordinate to the authoritative owners above)
+  7. [`AGENTS.md`](../../AGENTS.md) (records the user-requested `docs/progress-updates/progress-update-for-cycle-XXXX-YYYY-MM-DDTHH:MM.md` directory and filename convention)
+  8. [`docs/proof-workflow.md`](../proof-workflow.md) (`#records-and-project-memory`: registers `docs/progress-updates/` as non-competing user-requested dated orientation snapshots)
+- **Frozen Cycle 14 research & caller execution artifacts:**
+  - Pre-consultation Carbon provisional assessment: `/Users/adam/.gemini/antigravity-cli/brain/acda0c9c-4cd9-40eb-81e3-666d1b96e001/scratch/cycle14_carbon_provisional.md` (`7,158` bytes, SHA-256 `e064a527f8105f371696aaf587a53876f27e07b09586083291d9b827cd7936e1`).
+  - Pre-consultation probe (`v1`): `/tmp/pi-m4-cycle14-probes-20261226/cycle14_probe_v1.py` (`24,642` bytes, SHA-256 `8195f2e65cfde34052111253dc7151c2520a97e47d855eee73efd80d4563fc30`) and `/tmp/pi-m4-cycle14-probes-20261226/receipt_v1.txt` (`1,576` bytes, SHA-256 `9d600799315bdabd1ba61b341572ae6837b61cbe576e31c3bbc60520d7a6755a`).
+  - Unprimed advisory `gpt-6.3-astra` exploration helper (strictly excluded from serving as acceptance reviewer): thread `01a2b2d7-1dc0-7bd0-91b1-bc4eaaca29e4`, `/tmp/pi-m4-cycle14-astra-explore-20261226/prompt.md` (`5,662` bytes, SHA-256 `c345a9615a18470e46c01d41dcf66f0838393f806780162a53c4ee5f49d3be61`) and `/tmp/pi-m4-cycle14-astra-explore-20261226/response.md` (`42,205` bytes, SHA-256 `1a109cca75f57d3aee1942ac0559dafc011ccf6a13a918558fc7b9e4fdd610b4`, `0` tool calls).
+  - Initial-review frozen probe (`v2`, superseded after Initial Review `01a2b2fc`): `/tmp/pi-m4-cycle14-probes-20261226/cycle14_probe_v2.py` (`38,000` bytes, SHA-256 `b59f682d9fdc5bf0a989840e9b01f98d12369ff12e9ea2307524fc9e058367cd`, `0` floats verified via `ast.walk`) and `/tmp/pi-m4-cycle14-probes-20261226/receipt_v2.txt` (`1,625` bytes, SHA-256 `85879e4aeeed7ebf9c78954108a2d32fcda5e8d043782d111247efa77ebb5acf`).
+  - Focused Recheck 1 frozen probe (`v3`, superseded after Focused Recheck 1 `01a2b325`): `/tmp/pi-m4-cycle14-probes-20261226/cycle14_probe_v3.py` (`43,263` bytes, SHA-256 `ede4dd0a210b4ae734a2555cbd58685785ed30ecce39480483bd81072274e4af`, `0` floats verified via `ast.walk`) and `/tmp/pi-m4-cycle14-probes-20261226/receipt_v3.txt` (`1,829` bytes, SHA-256 `2cc398afa66544efa1d562d3e7b37d211cecd013412b72d1b2cddd21a45f105e`).
+  - Focused Recheck 2 frozen probe (`v4`, superseded after Focused Recheck 2 `01a2b337`): `/tmp/pi-m4-cycle14-probes-20261226/cycle14_probe_v4.py` (`45,384` bytes, SHA-256 `7f05622caa94d8e44d37e9a1caa17d0f99b6bbf3716b67090578457e607b04ec`, `0` floats verified via `ast.walk`) and `/tmp/pi-m4-cycle14-probes-20261226/receipt_v4.txt` (`1,905` bytes, SHA-256 `9b02853501b472bb918b1a15e86467d7fa8ba5b64f55da835510c7ce13fc3f3e`).
+  - Active post-Recheck-2 frozen probe (`v5`): `/tmp/pi-m4-cycle14-probes-20261226/cycle14_probe_v5.py` (`45,835` bytes, SHA-256 `bacb989514ed295c7c3775d77683667355cafcb0cc682d55d097133f1847c449`, `0` floats verified via `ast.walk`) and `/tmp/pi-m4-cycle14-probes-20261226/receipt_v5.txt` (`1,923` bytes, SHA-256 `2efe3a9d86bdef6d41984c0a244f051663d85dafdb761b9fad2ced2b90ab860b`, byte-identical stdout under `python3 -W error` and `python3 -W error -O`).
+- **Timed 7-Point Pre-Review Evidence Reconciliation Pass:** Executed before launching Initial Acceptance Review (`< 5` min budget): verified (1) byte-exact match between embedded §10.3 Python/receipt blocks and `/tmp/pi-m4-cycle14-probes-20261226/{cycle14_probe_v2.py,receipt_v2.txt}`, (2) docstring-to-receipt count reconciliation (`297` Frobenius checks, `1,098` shell phase checks, `144` subblock checks, `38` Type II prime checks, `13/14` `(S1-D)` carry rows, `28/28` brute-force carry checks, `10` `(S1-D)` $\sigma_n$ milestones including $n = 32$ transient bump), (3) pure byte-prefix append preservation on `docs/research-log.md` and `docs/agy-reports/m4-continuation-review.md` relative to `5bd5eb97fca565f8f1fd9c56934ca8880b7ec773`, (4) explicit separation of paper proofs vs. finite probe checks vs. `0` new Lean declarations, (5) retention of all open obligations (`V`, `H(Real.pi)`, cofinal supercritical BBP exceedance, M4, `PiHexadecimalDisjunctivity`, and `(S1-D)` asymptotic $\delta_n = o(1)$), (6) cross-document SHA-256 and timed wall-clock (`33.64` min Core / `12.40` min Scout) agreement, and (7) offline tests, link/anchor checks, and `git diff --check`.
+
+
+### Initial Independent Acceptance Review (`01a2b2fc-003d-7b41-9e85-18d3a501a56a`)
+
+- **Reviewer model & session:** Fresh, ephemeral, read-only `gpt-6.3-astra` via `codex exec` (`thread_id = 01a2b2fc-003d-7b41-9e85-18d3a501a56a`, strictly separate from advisory exploration thread `01a2b2d7-1dc0-7bd0-91b1-bc4eaaca29e4`).
+- **Packet & telemetry:** `/tmp/pi-m4-cycle14-review-20261226/` (`scope.json` against `5bd5eb97fca565f8f1fd9c56934ca8880b7ec773`, initial `diff.patch` `162,486` bytes, SHA-256 `39e2e08fcc0e1b3b31e901d36776c7bc0e112accc97759b54372db1f7fc7ea80`; `review_prompt.md` `301,471` bytes, SHA-256 `b8e3e55a51c46e98dfd778c4a4cb89a1c2c6ab3f39f92b7ebb6742cdb252599d`; `review_response.md` `26,432` bytes, SHA-256 `8f9981cc0f772adf91cbf271b5a1b2899ff7568034184385ffd5791758b293c8`; `events.jsonl` `29,150` bytes, SHA-256 `074af76749fdb9bae7f18fcddcbe1e9449944aa9b29563041007d9d60ab9f3f3`; `0` tool invocations, `input_tokens = 120,079`, `output_tokens = 12,434`, `reasoning_output_tokens = 5,897`, elapsed `6m27s`, exit `0`; OpenAI `m4-usage` meter `91% → 91%` remaining on `reset_at = 2027-01-02T04:13:57.000000Z` across `15:31:03.257704Z` to `15:40:04.969356Z`, `credit_balance = 31793.4978140000` unchanged).
+- **Guides supplied in full inline:** `AGENTS.md` (`aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc`), `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`), `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`), `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+- **Summary of findings:** `11` defects (`D1–D11`), `6` nonblocking improvements (`I1–I6`), and `4` open questions / evidence notes (`Q1–Q4`).
+
+#### Complete Verbatim Response (`01a2b2fc-003d-7b41-9e85-18d3a501a56a`)
+
+> # Independent acceptance review — Research Cycle 14
+>
+> ## 1. Verdict
+>
+> **Requires fixes before acceptance.** The quasipolynomial recurrent-word bound, unrestricted eight-channel interpolation, rational carry classification, and prescribed-divisor construction survive mathematical inspection. The Scout also establishes a useful positive approximation exponent. However, the packet contains incorrect mathematical statements, gaps in two asymptotic arguments, and several discrepancies between the advertised results and the embedded checks.
+>
+> The most consequential issues are the reversed approximation-exponent inequality, the incorrect Hausdorff measure, and the Type II denominator argument.
+>
+> I reviewed the supplied five-document index diff against `5bd5eb97fca565f8f1fd9c56934ca8880b7ec773`. No Lean changes are presented. The π visitation and disjunctivity obligations remain open.
+>
+> ### Principal obligations
+>
+> | Obligation | Assessment | Consequence |
+> |---|---|---|
+> | Formal eight-channel period rank and interpolation | Supported | Arbitrarily high vanishing order alone cannot impose the proposed universal reduced-denominator barrier. |
+> | Canonical Type II general bounds | Repair required | Finite evaluations remain useful. The general proof needs D3–D4. |
+> | Rational carry and periodic avoidance | Supported, subject to D5 and I1 | Separates rational critical avoidance from the all-scale carry system. |
+> | Quasipolynomial recurrent-word bound | Supported on paper | Conditional on the carry system. A sufficient lower bound for π remains open. |
+> | `(S1-D)` positive reduced exponent | Supported with corrected statement | The guaranteed exponent falls below the proposed Scout thresholds. |
+> | Controlled dyadic exponent reduction | Incomplete as written | Requires D6–D7. |
+> | Primitive carry solver and divisor obstruction | Supported within the quantified window | The conclusion about bounded cofactors and necessary mechanisms requires D8. |
+>
+> ## 2. Defects
+>
+> ### D1 — High — The guaranteed Scout exponent is reversed and overstated
+>
+> **Locations:** `docs/m4-non-bbp-candidate-bases.md` §10.2 heading, item 1 and arithmetic heading, `docs/m4-handoff.md` Cycle 14 overview and synthesis, `docs/proof-plan.md` Scout heading, `docs/research-log.md` Cycle 14 Scout and synthesis, and `docs/agy-reports/m4-continuation-review.md` scope item 1.
+>
+> The argument establishes
+>
+> \[
+> Q_n^\sigma |e_n|\longrightarrow 0
+> \quad\text{for every}\quad
+> 0<\sigma<\sigma_*:=\frac{b-c}{a+c}.
+> \]
+>
+> It does not establish any exponent strictly greater than \(\sigma_*\). Several summaries explicitly claim \(\sigma>(b-c)/(a+c)\).
+>
+> There is also a numerical boundary error. The displayed constants give approximately
+>
+> \[
+> \sigma_*\simeq 0.068047<0.06805.
+> \]
+>
+> Thus even the shorter claim “rigorous \(\sigma>0.06805\)” exceeds the proved range. For example, the upper bound \(a<4.55636\), obtained by evaluating the minimizing function at \(r=2.275\), already suffices to put the threshold below \(0.06805\).
+>
+> The necessary extra-gcd gain for \(s=1/5\) is approximately \(0.72184\). The displayed `>= 0.722` also rounds a necessary lower bound upward.
+>
+> **Repair:** Use the exact open interval everywhere. A convenient explicit guaranteed exponent is \(1/15\). Present rounded thresholds as approximations, or round necessary lower bounds downward. Preserve the endpoint and all stronger exponents as unproved.
+>
+> **Confidence:** High. The repair follows immediately from the stated exponential inequalities.
+>
+> ### D2 — High — The proposed Hausdorff measure has the wrong moments
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §10.1(2), \(M_{\mathrm{dyad}}\) construction.
+>
+> The claimed measure
+>
+> \[
+> \frac{2539}{19584}\delta_0+
+> \frac1{1024}t^{-7/8}(1-t)(421-141t)\,dt
+> \]
+>
+> does not represent the displayed sequence. For example, its first moment is
+>
+> \[
+> \frac1{16}\left(\frac{421}{153}-\frac{141}{425}\right),
+> \]
+>
+> whereas the required first moment is \(391/3825\).
+>
+> The construction itself has a direct repair. From
+>
+> \[
+> G(n)=2\left(\frac1{8n+1}-\frac1{8n+9}\right)
+> =\frac14\int_0^1 t^{n-7/8}(1-t)\,dt,
+> \]
+>
+> the correct measure is
+>
+> \[
+> \boxed{\displaystyle
+> \frac{187}{153}\delta_0+
+> \frac1{64}t^{-7/8}(1-t)(16-t)\,dt.}
+> \]
+>
+> The continuous part has zeroth moment \(271/153\). Adding the atom gives \(458/153\). Its positive density proves strict alternating differences of every order.
+>
+> **Repair:** Replace the measure and include this derivation. Add an exact moment comparison to the probe if retaining a claim that the explicit representation was checked.
+>
+> **Confidence:** High. The corrected formula follows by direct integration. No execution performed.
+>
+> ### D3 — High — The Type II Müntz orthogonality exponents are shifted by \(4d\)
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §10.1(1), canonical Padé item 2(b).
+>
+> For \(P_d(t)=\sum_jq_{d,j}t^{4d-j}\),
+>
+> \[
+> \int_0^1P_d(t)t^{h+r/8-1}\,dt
+> =8\sum_j\frac{q_{d,j}}{8(4d+h-j)+r}.
+> \]
+>
+> The proved Padé equations therefore give orthogonality for **\(0\le h<d\)**. The document instead specifies \(4d\le k<5d\) in the exponents, which would require different Padé equations.
+>
+> The discrepancy is substantive. The partial-fraction numerator has its prescribed zeros at the original \(4d\) interpolation nodes. Shifting them by another \(4d\) does not preserve those zeros.
+>
+> **Repair:** Replace the system with
+>
+> \[
+> \operatorname{span}\{t^{h+r/8-1}:0\le h<d,\ r\in\{1,4,5,6\}\}.
+> \]
+>
+> Its distinct integrable exponents form the required Chebyshev system. The usual sign-change argument then yields all \(4d\) interior roots and hence the advertised strict bounds on \(Q_d(1/16)\).
+>
+> Also distinguish the auxiliary partial-fraction rational function \(R_d(u)\) from the Padé numerator currently called \(R_d(1/16)\).
+>
+> **Confidence:** High. The numerical probe uses the correct coefficient equations.
+>
+> ### D4 — High — The Type II Kummer cancellation argument does not establish its claimed bound
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §10.1(1), canonical Padé item 2(a), and corresponding summaries.
+>
+> The text attributes the denominator bound to Kummer cancellation without deriving the required valuation estimate. The natural stronger interpretation \(H_{4d}\mid\operatorname{lcm}(1,\ldots,40d-3)\) is false.
+>
+> Take \(d=84,\ j=29,\ p=73\). The four progression factors vanish modulo \(73\) at residues \(9,45,54,36\), respectively. The denominator interval \(336,\ldots,419\) contains one full residue cycle plus residues \(44,\ldots,54\). The numerator interval \(307,\ldots,390\) contains one full cycle plus residues \(15,\ldots,25\).
+>
+> Thus the denominator has two excess factors of \(73\). No progression factor reaches \(73^2\), and
+>
+> \[
+> v_{73}\binom{336}{29}=0.
+> \]
+>
+> Consequently \(v_{73}(q_{84,29})=-2\), although \(73^2>40d-3=3357\). In particular, this example involves a prime below \(4d\).
+>
+> The displayed **scalar logarithmic inequality can nevertheless be retained** by a different elementary argument. Let \(D_d\) be the common product of the four denominator progressions. Each corresponding shifted numerator progression contains \(d\) consecutive terms of an arithmetic progression with step a power of two. Counting multiples of each odd prime power shows that each progression product is divisible by \(\operatorname{odd}(d!)\). Therefore
+>
+> \[
+> H_{4d}\mid \frac{D_d}{\operatorname{odd}(d!)^4}.
+> \]
+>
+> Since \(D_d\le(320000d^4)^d\) and \(\operatorname{odd}(d!)\ge(d/(2e))^d\), this gives
+>
+> \[
+> H_{4d}\le [320000(2e)^4]^d<2^{29d}.
+> \]
+>
+> Even the elementary lower bound \(\operatorname{lcm}(1,\ldots,N)\ge2^{N-1}\) suffices to recover the displayed comparison with \(N=40d-3\).
+>
+> **Repair:** Supply a valid common-denominator argument, distinguish the logarithmic bound from divisibility, and consistently write \(\log H_{4d}=O(d)\), or equivalently that the bit length is \(O(d)\). The current wording “linear \(O(d)\) \(H_{4d}\)” is incorrect when read literally.
+>
+> **Confidence:** High in the counterexample and replacement argument. The replacement was derived on paper and remains unexecuted.
+>
+> ### D5 — High — The telescoping exclusion loses positivity and monotonicity in its summaries
+>
+> **Locations:** §10.1(2), final telescoping conclusion, `proof-plan.md` Core evidence and decision, `m4-handoff.md`, and `research-log.md`.
+>
+> The 2-adic continuity argument correctly gives odd reduced denominator for the sum. Excluding the integer case additionally uses the positive non-increasing hypothesis and the pinned initial term.
+>
+> The unrestricted summary admits a simple counterexample. Set
+>
+> \[
+> M(0)=47/15,\qquad F(x)=208/15,\qquad M(n)=13\quad(n\ge1).
+> \]
+>
+> Then \(M(n)=F(n)-F(n+1)/16\), all coefficients have odd denominator, and the sum is \(4\). It satisfies \(\mathcal K\) and eventually avoids the critical interval.
+>
+> **Repair:** Retain \(0<M(n)\le M(0)=47/15\) explicitly in every exclusion and retirement statement, or state the positive Hausdorff hypothesis. Separate the unconditional denominator conclusion from the conditional non-integrality argument.
+>
+> **Confidence:** High.
+>
+> ### D6 — High — The contour maximum does not by itself establish the claimed imaginary-part limsup
+>
+> **Location:** §10.2(1), Vieta critical-value product and two-segment contour argument.
+>
+> The Vieta calculation and concavity support the upper bound. The lower bound requires the asserted complex saddle expansion with a **nonzero** leading coefficient. The text introduces
+>
+> \[
+> J_n=n^{-1/2}\beta^n(D+O(n^{-1/2})),\qquad D\ne0
+> \]
+>
+> without deriving it. Since the saddle is a corner of the deformed contour, cancellation between the two leading half-Gaussian contributions must be excluded. The nonreal character of \(\beta\) also needs justification.
+>
+> A short paper repair appears available. Locally set \(h(t)=\log(g(1+t)/\beta)\) and choose \(\lambda^2=-h''(w)/2\). The incoming and outgoing oriented directions \(w\) and \(i-w\) both have positive imaginary part and differ in argument by less than \(\pi/2\). Strict quadratic decay puts their images under one choice of \(\lambda\) in the same right-hand Gaussian sector. The two oriented half-Gaussian integrals then add, giving
+>
+> \[
+> D=\frac{\sqrt{\pi}}{(1+w)\lambda}\ne0.
+> \]
+>
+> Include the Taylor remainder and localization justification. The irreducible critical cubic also offers a proof that \(\beta\) is nonreal. Otherwise its two conjugate critical values coincide, forcing the critical value to be rational and equal to its real conjugate \(-\alpha\), contrary to their computed magnitudes.
+>
+> **Consequence:** The positive-exponent upper bound survives using the contour upper estimate alone. The exact limsup and adjacent-pair lower bound remain unsupported until this step is supplied.
+>
+> **Confidence:** High in the gap. The proposed saddle repair is an unexecuted proof sketch.
+>
+> ### D7 — High — Selecting one member of each dyadic pair and proving denominator growth are separate obligations
+>
+> **Locations:** §10.2(1), controlled subsequence conclusion, `proof-plan.md` Scout evidence, `m4-handoff.md`, and `research-log.md`.
+>
+> The \(2\)-adic identities control both pair members. The imaginary-projection lower bound guarantees **at least one** member of each sufficiently late pair. The research-log assertion that \(v_2(q_n)=O(\log n)\) eliminates both ambiguities is incorrect.
+>
+> Moreover, to interpret the true exponent as
+>
+> \[
+> \sigma_{n_j}=
+> \frac{b-c+\delta_{n_j}+o(1)}
+> {a+c-\delta_{n_j}+o(1)},
+> \]
+>
+> the text should establish that the odd denominator grows and that the denominator of this expression stays away from zero.
+>
+> A direct repair seems possible after D6. Choose a favorable index \(m\) near \(n/2\) using the adjacent-pair estimate. Then the rational approximations \(u_m/q_m\) and \(u_n/q_n\) are distinct for large \(n\), since their absolute approximation errors have separated exponential scales. Hence
+>
+> \[
+> 1\le |u_mq_n-u_nq_m|
+> \le q_n|e_m|+q_m|e_n|.
+> \]
+>
+> Equivalently, use the rational separation bound and the absolute approximation errors to obtain
+>
+> \[
+> q_n\ge \exp((b-c+o(1))m).
+> \]
+>
+> Subtracting \(O(\log n)\) from \(\log q_n\) on the controlled pair then proves exponential odd-denominator growth.
+>
+> **Repair:** Define \(u_n/q_n=-B_n/A_n\) in reduced form, \(Q_n=\operatorname{odd}(q_n)\), \(e_n=q_n\pi/4-u_n\), and \(\sigma_n=-\log|e_n|/\log Q_n\) for \(Q_n>1\). State the favorable-member selection explicitly and supply the growth argument. Avoid attributing imaginary-projection control to the valuation estimate.
+>
+> **Confidence:** High. The proposed determinant argument is an unexecuted paper repair.
+>
+> ### D8 — High — The prescribed-divisor conclusion exceeds its quantifiers
+>
+> **Locations:** §10.2(2), final strategic paragraph, and `proof-plan.md` Scout heading and evidence.
+>
+> The construction proves the claimed existential obstruction in each permitted window. It does not prove failure “even with bounded cofactors” in the ordinary uniform sense. Indeed, its hypotheses force
+>
+> \[
+> \widetilde L=Q/M\ge c_\kappa^{-1}T^\kappa,
+> \]
+>
+> which grows without bound.
+>
+> Nor does the construction establish that **exact** reduced-cofactor modular control is necessary. It eliminates arguments relying solely on the stated divisor and size information. Other restrictions on the cofactor or on the denominator sequence could exclude the constructed witnesses.
+>
+> Finally, exponential growth rates alone do not prove \(O(1)\) terms per dyadic window. That stronger assertion requires spacing or comparable information about the particular reduced sequence.
+>
+> **Repair:** Retire the precise divisor-only criterion in the proved range. State that additional sequence-specific information is needed. Retain exact modular control as a candidate mechanism. Qualify or remove the uniform dyadic-window occupancy assertion.
+>
+> **Confidence:** High.
+>
+> ### D9 — Medium — The shell probe checks a weaker inequality than the advertised finite verification
+>
+> **Location:** §10.3 Part A3, `shell_decomposition_counts` caller, and §10.1(2) shell argument.
+>
+> The paper uses
+>
+> \[
+> c_0+\sum_kd_k\le2m+1.
+> \]
+>
+> The probe requires only
+>
+> ```python
+> mk_cnt <= 2 * m_sh + 1 and sv_cnt <= 1
+> ```
+>
+> which permits `mk_cnt == 2*m_sh + 1` together with `sv_cnt == 1`. That combination would invalidate the stated per-shell encoding bound.
+>
+> The paper telescoping argument itself is sound.
+>
+> **Repair:** Require `mk_cnt + sv_cnt <= 2*m_sh + 1` together with `sv_cnt <= 1`. Repeat the 1,098-vector execution and update the frozen artifacts.
+>
+> **Confidence:** High.
+>
+> ### D10 — Medium — Several finite-probe claims exceed the executed assertions
+>
+> **Location:** §10.3 Parts A3, B1 and B2, plus associated summaries.
+>
+> | Advertised check | Actual evidence | Required correction |
+> |---|---|---|
+> | Periods \(1,\ldots,8\) | Enumerates words repeated with period dividing \(8\) | Say “period dividing 8” or enumerate each length separately. |
+> | Exact sum \(M_{\mathrm{dyad}}=3\) | Checks proximity of a 70-term partial sum | Attribute the equality to telescoping or verify the exact finite remainder. |
+> | \(M_{\mathrm{nondyad}}\) sum | Assigns `Fraction(2402,765)` directly | Derive it from the sequence and its telescoping remainder. |
+> | Transient **odd-gcd** bump at 32 | Checks exponent inequalities and odd-denominator bit lengths | Compute and compare the extra odd-gcd gain, or describe only the observed exponent bump. |
+> | Row 2 is the unique failure with residual 368 | Prints aggregate pass counts | Assert or emit the failing indices, depths, denominators and residuals. |
+>
+> The row-2 claim independently checks out by hand. The reduced odd denominator is \(1815\), and \(W=4080,\ P=113\) gives \(1815W-65536P=-368\). The other three two-digit words give no smaller primitive residual. This supports the mathematics while leaving the receipt discrepancy.
+>
+> The 16 accepted period-eight words also count both constant encodings, including the all-`F` expansion of \(1\). They are 16 symbolic words, not 16 distinct fractional values.
+>
+> **Repair:** Align the docstring, prose, checks, and output. Preserve the exact finite scope of the \(k=2,3,4\) minimum-norm checks.
+>
+> **Confidence:** High.
+>
+> ### D11 — Medium — Finite Padé evidence is promoted to divergence, and earlier scale qualifications are lost
+>
+> **Locations:** `research-log.md` Cycle 14 synthesis, `m4-handoff.md` synthesis, and `proof-plan.md` compressed Cycle 13–14 Core evidence.
+>
+> Seven Type II evaluations establish finite large reduced forms. Neither the root-location bound nor the upper bound on coefficient denominators proves asymptotic reduced-form divergence. The conditional surviving-prime argument also leaves prefix cancellation open.
+>
+> The compressed Cycle 13 text further says that the backward shadows and diagonal Padé forms diverge exponentially without retaining the factors that make the earlier claims true. The supplied earlier arguments establish divergence of the **scaled errors**
+>
+> \[
+> Q_{N,k}|16^N\pi-R_{N,k}^{(A)}|,
+> \qquad
+> H_m16^m|Q_m(1/16)\pi-R_m(1/16)|.
+> \]
+>
+> The unscaled approximation errors do not satisfy those divergence statements.
+>
+> **Repair:** Restore these scale factors. Describe the Cycle 14 Type II evidence as finite growth through \(d=7\). Likewise replace the unqualified claim that finite samples “explain” the earlier exponent by a statement that they invalidate extrapolation from the earlier sample.
+>
+> **Confidence:** High.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — Make the periodic-avoider equivalence self-contained
+>
+> **Location:** §10.1(2), rational periodic classification.
+>
+> The descent argument is credible. Add the converse explicitly. The substitution \(\mu\) preserves the lexicographic bounds at even shifts through \(\mu(t)=t\). At odd shifts, a suffix starting with zero begins with `001` or `010`, strictly below `011`, and the complemented cases follow symmetrically.
+>
+> For the descent, a brief explanation that eventual pairing extends to the entire periodic word would make the invocation of `lexBound_eventual_aligned_pairs` auditable without relying on an omitted declaration body.
+>
+> **Scope:** Current documentation. Low cost.
+>
+> ### I2 — Strengthen the subblock test beyond exact complements
+>
+> **Location:** §10.3 Part A3.
+>
+> The 144 Thue–Morse subblocks are all complementary and therefore exercise the \(-1\) residue. They provide little discrimination for the two other allowed residues.
+>
+> Add small exhaustive integer block tests with \(U+V\equiv0,-1,-2\pmod{16^\ell}\), including suffix carries and subintervals strictly inside the blocks. Verify the reconstruction ambiguity bound directly.
+>
+> **Scope:** Optional current probe improvement. Small execution cost.
+>
+> ### I3 — Exercise the capped solver's enclosure path
+>
+> **Location:** §10.3 Part B2, `exact_min_prim_carry`.
+>
+> The endpoint bounds, hull relaxation, and priority-queue pruning appear correct. The reported cases require only `"EXACT"` outcomes.
+>
+> Add a deliberately capped nonexact case and compare its enclosure with exhaustive enumeration. For the small-\(Q\) oracle, enumerating all primitive \(P\) in \(0,\ldots,Q\) would also remove its shared dependence on `prev_coprime` and `next_coprime`.
+>
+> **Scope:** Optional current or later probe improvement. Keep the existing solver cap and avoid Lean solver investment.
+>
+> ### I4 — Prefer the weaker complexity obligation already available from critical avoidance
+>
+> **Location:** `proof-plan.md` Core Cycle 15 decision.
+>
+> The new bound has genuine value for arbitrary irrational solutions of \(\mathcal K\). For the narrower objective of refuting eventual critical avoidance, the earlier Thue–Morse structure appears to give a substantially stronger upper bound.
+>
+> At any fixed depth \(k\), eventual aligned desubstitution places every sufficiently late length-\(N\) word, for \(N\le2^k\), inside at most two consecutive \(\mu^k\) tiles. There are at most four ordered tile pairs and \(2^k\) starting offsets. Choosing \(k=\lceil\log_2N\rceil\) gives \(p_{\mathrm{rec}}(N)\le8N\).
+>
+> Consequently a superlinear recurrent-complexity lower bound for π would already contradict this necessary consequence of critical avoidance, provided the cited desubstitution interface supplies the stated eventual tiling. This is a much weaker lower-bound obligation than exceeding the new quasipolynomial threshold.
+>
+> **Cycle 15 recommendation:** First reconcile the existing Cycle 10–11 contracts with that linear bound. Defer formalizing the new encoder unless its broader carry-system applicability supplies a distinct downstream advantage. The proposed interface comparison is untested.
+>
+> ### I5 — Distinguish the explicit complexity threshold from super-quasipolynomial growth
+>
+> **Location:** §10.1(2) conclusion and Core planning summaries.
+>
+> The inequality
+>
+> \[
+> \limsup_N\frac{\log p_{\mathrm{rec}}(N;\pi)}{(\log_2N)^2}>\log3
+> \]
+>
+> can hold for a function that is still quasipolynomial. Call it “growth exceeding the proved quasipolynomial bound.” The numerical condition itself is sufficient.
+>
+> **Scope:** Current documentation. Low cost.
+>
+> ### I6 — Preserve the joint Scout acceptance criterion
+>
+> **Location:** `proof-plan.md` Scout Cycle 15 decision.
+>
+> Retain explicitly the earlier requirement that the approximation exponent, growing odd denominators, and primitive carry exclusion hold on the **same** subsequence. A stronger exponent on one subsequence and favorable residues on another cannot supply the consumer.
+>
+> The most useful next Scout evidence would be a specific higher-exponent family's reduced-denominator formula together with a test distinguishing its actual cofactors from the adversarial family. Further generic carry enumeration alone offers limited strategic information.
+>
+> **Scope:** Cycle 15 strategy review. No additional authorization implied.
+>
+> ## 4. Open questions and missing evidence
+>
+> ### Q1 — Does the cited desubstitution lemma have exactly the required periodic-word hypotheses?
+>
+> **Location:** §10.1(2), `lexBound_eventual_aligned_pairs`.
+>
+> The supplied Lean excerpts document the irrational carry theorem and its contrapositive. They omit the cited private desubstitution lemma's signature and proof. The periodic argument appears mathematically repairable independently as described in I1.
+>
+> **Smallest check:** Supply its actual signature and relevant proof passage, or include an independent elementary periodic descent argument. This affects the attribution to the existing Lean infrastructure.
+>
+> ### Q2 — Does the extra odd-gcd gain vanish asymptotically?
+>
+> **Location:** §10.2(1).
+>
+> The finite exponent inequalities do not determine \(\delta_n=o(1)\), even on the controlled dyadic pairs. They also do not establish a permanent asymptotic collapse below \(1/8\).
+>
+> **Disposition:** Explicitly open, as intended. This does not block acceptance of the corrected positive-exponent theorem. A new arithmetic estimate would be required for the stronger conclusion.
+>
+> ### Q3 — Is the proposed π complexity lower-bound route tractable?
+>
+> **Location:** `proof-plan.md` Cycle 15 Core decision.
+>
+> The packet proves no recurrent-word lower bound for π beyond existing background. A finite prefix cannot establish recurrence of its observed words.
+>
+> **Smallest investigation:** Compare the available consequences for actual critical avoidance with those for the broader carry system, then identify a π-specific lower-bound mechanism before investing in the larger Lean formalization.
+>
+> **Disposition:** Later strategy question. No proof of the open conjecture is requested or implied.
+>
+> ### Q4 — External-source and attribution verification
+>
+> The Borwein–Erdélyi and Hata references, Carbon provisional assessment, and exploration-helper response were not supplied as full primary artifacts. I could assess the mathematical arguments and internal attribution consistency but could not authenticate those external sources or independently establish the allocation of original contributions.
+>
+> **Disposition:** Evidence limitation. The mathematical defects above stand independently of attribution. The supervisor should preserve the supplied provenance and verify any source-specific claims needed for acceptance.
+>
+> ## 5. Coverage and limitations
+>
+> ### Guides supplied in full and applied
+>
+> | Guide | Supplied SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> I applied the mathematical guide to the paper proofs, quantifiers, separating examples, and probe contracts. I applied the strategy/tooling guide to the finite evidence, proposed retirements, Scout consumer, and Cycle 15 investment decisions.
+>
+> **Direct inspection:** All five supplied diff sections, embedded probe and receipt, supplied upstream excerpts, mathematical derivations, and cross-document claims. In particular, the phase-vector counting argument correctly exploits fixed-\(X\) offsets, the subblock carry proof handles all three residues, the interpolation equations have the stated Cauchy dimensions, and the dyadic-window construction correctly ensures primitivity and the strict residual bound.
+>
+> **Caller-supplied evidence:** Index diff `39e2e08fcc0e1b3b31e901d36776c7bc0e112accc97759b54372db1f7fc7ea80`, scope manifest `a368d88f5a0f7bd5118bf1094302a9e423e0ab510580758aaa215a498e2671d5`, frozen v2 script and receipt hashes, ordinary and optimized Python executions, AST inspection, 39 unit tests, 130 Markdown checks, byte-prefix preservation, and cached whitespace validation. I did not independently reproduce these receipts or recompute hashes.
+>
+> **Zero tool or shell invocations.** No file access, Git operations, builds, probe execution, network access, usage-meter access, delegation, or modifications occurred. Reviewer model and session identity require supervisor telemetry for independent authentication.
+>
+> **Acceptance disposition:** Hold Cycle 14 acceptance pending correction and focused recheck of D1–D11. The substantive paper results warrant retention. Universal visitation, `H(Real.pi)`, cofinal supercritical BBP exceedance, M4, `PiHexadecimalDisjunctivity`, the proposed π complexity lower bound, and the asymptotic extra-gcd question remain open.
+
+### Caller Dispositions for Initial Review (`01a2b2fc-003d-7b41-9e85-18d3a501a56a`)
+
+- **D1 (High — Reversed `(S1-D)` guaranteed exponent inequality and upward rounding) — Resolved:** Replaced `σ > 0.06805` / `σ > (b - c)/(a + c)` across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §10.2, [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), [`research-log.md`](../research-log.md), and this review record with the exact proved open range $0 < \sigma < \sigma_* := \frac{b - c}{a + c} \approx 0.068047$ (with explicit guaranteed rational exponent $\sigma = 1/15 < \sigma_*$, keeping $\sigma \ge \sigma_*$ unproved), and rounded the necessary extra-gcd lower bounds $\frac{s(a + c) - (b - c)}{1 + s}$ conservatively downward (`> 0.3321` at $s = 1/8$, `> 0.4289` at $s = 1/7$, `> 0.7218` at $s = 1/5$).
+- **D2 (High — Incorrect Hausdorff measure for $M_{\mathrm{dyad}}$) — Resolved:** Replaced the density in §10.1(2) with the exact Hausdorff measure $d\mu_{\mathrm{dyad}}(t) = \frac{187}{153}\delta_0 + \frac{1}{64} t^{-7/8}(1 - t)(16 - t)\,dt$ derived from $G(n) = \frac{1}{4}\int_0^1 t^{n - 7/8}(1 - t)\,dt$, and verified exact moment equality $\int_{[0, 1]} t^n\,d\mu_{\mathrm{dyad}}(t) == M_{\mathrm{dyad}}(n)$ across all $0 \le n < 90$ in `cycle14_probe_v3.py` (`m_dyad_moments_0_89:True`).
+- **D3 (High — Type II Müntz–Chebyshev exponent shift and auxiliary rational-function symbol collision) — Resolved:** Corrected the Müntz–Chebyshev system in §10.1(1) to $\operatorname{span}\{t^{h + r/8 - 1} : 0 \le h < d,\; r \in \{1, 4, 5, 6\}\}` ($k = 4d + h$, integrable since $h + r/8 - 1 \ge -7/8 > -1$) and renamed the partial-fraction auxiliary rational function $\mathcal{A}_d(u)$ to avoid colliding with the Padé numerator $R_d(z)$.
+- **D4 (High — Type II Kummer cancellation bound vs. $\operatorname{odd}(d!)^4$ divisibility) — Resolved:** Recorded and machine-checked the $d = 84, j = 29, p = 73$ counterexample (`d84_p73_lcm_counterex:True`) refuting $H_{4d} \mid \operatorname{lcm}(1, \dots, 40d - 3)$, supplied the elementary power-of-$2$-step progression divisibility proof $H_{4d} \mid D_d / \operatorname{odd}(d!)^4 < 2^{29 d}$ (verified across $1 \le d \le 7$ via `odd_dfac4_div_all7:True`), and stated $\log H_{4d} = O(d)$ (linear logarithmic / bit-length growth) consistently across all 5 files.
+- **D5 (High — Retain $0 < M(n) \le M(0) = 47/15$ in telescoping exclusion summaries) — Resolved:** Separated the unconditional $2$-adic odd-denominator conclusion $X_R = M(0) + F(1)/16 \in \mathbb{Z}_{(2)}$ (noting the $M(0) = 47/15, F(x) = 208/15, M(n) = 13 \implies X_R = 4 \in \mathbb{Z}$ counterexample without monotonicity) from the conditional exclusion under $0 < M(n) \le M(0) = 47/15$ across §10.1(2) and all summary documents.
+- **D6 (High — Corner-saddle derivation of $D \neq 0$ and $\beta \notin \mathbb{R}$) — Resolved:** Added in §10.2(1) both the Galois-transitivity proof that $\beta = g(1 + w) \notin \mathbb{R}$ (irreducibility of $q(t) \bmod 5$ and $\lvert\beta\rvert < 1 < 95 < \alpha$) and the explicit corner-saddle derivation showing $(-u^2 + v(1 - v)) > 0.228 > 0$ makes the angle between incoming $\mathbf{e}_1$ and outgoing $\mathbf{e}_2$ strictly acute ($< \pi/2$), placing $z_1 = \lambda\mathbf{e}_1$ and $z_2 = \lambda\mathbf{e}_2$ in the same Gaussian sector $S_+ = \{\lvert\arg z\rvert < \pi/4\}$ so Cauchy sector integration gives $D = \frac{\sqrt{\pi}}{(1 + w)\lambda} \neq 0$.
+- **D7 (High — Separate $v_2(q_n) = O(\log n)$ from adjacent-pair imaginary selection and prove exponential $Q_{n_j}$ growth) — Resolved:** Defined $u_n/q_n = -B_n/A_n$, $Q_n = \operatorname{odd}(q_n)$, $e_n = q_n(\pi/4) - u_n$, and $\sigma_n = -\log\lvert e_n\rvert / \log Q_n$ explicitly in §10.2(1), separated dyadic valuation control from consecutive-pair favorable-member selection $n_j \in \{2^j, 2^j + 1\}$ across all summaries, and proved via $\lvert\pi/4 - u_{n_j}/q_{n_j}\rvert = \lvert\operatorname{Im} J_{n_j}\rvert / \lvert A_{n_j}\rvert$ against $m = n_{j-1}$ that $Q_{n_j} \ge \exp((\frac{b - c}{2} + o(1)) n_j) \to \infty$ ($a + c - \delta_{n_j} \ge \frac{b - c}{2} + o(1) > 0$).
+- **D8 (High — Qualify prescribed-divisor quantifiers and candidate mechanisms) — Resolved:** Replaced "even with bounded cofactors" and "necessary exact reduced-cofactor modular control" across §10.2(2) and the summaries with the exact window-bounded quantifier ($Q = M\tilde{L} \in [T, 2T]$, $\tilde{L} \ge c_\kappa^{-1} T^\kappa$), removed the uniform $O(1)$ dyadic occupancy assertion, and stated that divisor-only bounds in $[T, 2T]$ are insufficient without additional sequence-specific denominator information (retaining reduced-cofactor modular control as a candidate mechanism).
+- **D9 (Medium — Strengthen shell probe assertion to `mk_cnt + sv_cnt <= 2 * m_sh + 1`) — Resolved:** Updated `cycle14_probe_v3.py` Part A3 to require `mk_cnt + sv_cnt <= 2 * m_sh + 1 and sv_cnt <= 1`, re-verified across all `1,098` phase vectors (`shell_c0_plus_dk_checks:1098`), and re-froze `cycle14_probe_v3.py` (`ede4dd0a...`) + `receipt_v3.txt` (`2cc398af...`).
+- **D10 (Medium — Align finite-probe claims with executed assertions and output) — Resolved:** In `cycle14_probe_v3.py` and §10: (1) enumerated all `510` periodic templates across periods $1 \le p \le 8$ (`per_1_8_templates:510_per8_words:16/16`) and noted that the `16` period-dividing-`8` symbolic words include both constant encodings $0^8, \mathrm{F}^8$ of $0 \bmod 1$; (2) verified exact telescoping sums of $M_{\mathrm{dyad}} = 3$ and $M_{\mathrm{nondyad}} = 2402/765$ via prefix $0..70$ plus exact remainder $16^{-71} G(71)$, and certified `16^6 == 1 mod 765` so `s = 0..5` covers all shifts $s \in \mathbb{N}$ (`m_nondyad_allshift_excluded_k2_4:True`); (3) labeled $n = 32$ accurately as a transient finite-exponent bump; and (4) asserted and emitted the unique failing `(S1-D)` `1..14` carry row `fail_rows:[(2, 1815, 2, 368)]`.
+- **D11 (Medium — Restore Cycle 13 scale factors and qualify Cycle 14 finite Padé / `(S1-D)` sample claims) — Resolved:** Restored $Q_{N, \lfloor N/2 \rfloor}\lvert 16^N\pi - R_{N, \lfloor N/2 \rfloor}^{(A)}\rvert \to \infty$ and $H_m 16^m\lvert Q_m(1/16)\pi - R_m(1/16)\rvert \to \infty$ in [`proof-plan.md`](../proof-plan.md), qualified Cycle 14 off-diagonal / 2-channel Type I / 4-channel Type II reduced-form results as finite certified growth across the evaluated ranges, and stated that the $n \le 65$ `(S1-D)` samples invalidate extrapolating Cycle 13's $n \le 14$ finite exponent above $1/7$ or $1/8$.
+- **I1 (Nonblocking — Self-contained periodic-avoider descent and converse) — Implemented:** Supplied both the periodic global-extension argument from `aligned_pairs_opposite_after_doublet` and the explicit even/odd-shift induction converse for $\mu^s(0)^\infty$ (`001`/`010` vs. `011`) in §10.1(2).
+- **I2 (Nonblocking — Exhaustive all-three-residue subblock carry test) — Implemented:** Added `1,539` exhaustive $\ell = 2$ integer subblock checks across $U + V \in \{0, 254, 255, 510\}$ verifying occurrence of all three proper-subblock residues $\{0, 14, 15\} \bmod 16$ (`subblock_exhaust_3res:1539`) in `cycle14_probe_v3.py`.
+- **I3 (Nonblocking — Independent small-$Q$ primitive scan and capped `"ENCLOSED"` path test) — Implemented:** Replaced `prev_coprime`/`next_coprime` in the `28/28` small-$Q$ brute-force check with a direct `gcd(P, Q) == 1` scan over `[-Q, 2Q]` (`bf_indep_checks:28/28`) and added a capped `max_nodes=1` `"ENCLOSED"` verification at $Q = 1001, k = 4$ (`capped_enclosed_check:True`) in `cycle14_probe_v3.py`.
+- **I4 (Nonblocking — Contrast quasipolynomial $\mathcal{K}(X)$ complexity with linear $< 8N$ critical-avoidance complexity for Cycle 15) — Implemented:** Recorded the `< 8N` two-tile $\mu^k$ linear recurrent-complexity bound under actual critical avoidance (`irrational_critical_avoidance_omega_limit_tmSubshift`) alongside the 16-digit $\mathcal{K}(X)$ quasipolynomial bound in §10.1(2) and updated the Cycle 15 Core decision in [`proof-plan.md`](../proof-plan.md) to compare the linear $A(\pi)$ bound against the broader $\mathcal{K}(\pi)$ bound before any new Lean encoder formalization.
+- **I5 (Nonblocking — Distinguish exceeding the proved quasipolynomial bound from super-quasipolynomial growth) — Implemented:** Replaced "super-quasipolynomial" with "growth exceeding the proved quasipolynomial bound ($\limsup \frac{\log p_{\mathrm{rec}}(N; \pi)}{(\log_2 N)^2} > \log 3$)" in §10.1(2) and the planning/log summaries.
+- **I6 (Nonblocking — Preserve joint same-subsequence Scout criterion in Cycle 15 decision) — Implemented:** Explicitly retained the joint same-subsequence requirement ($Q_n \to \infty$, $\lvert e_n\rvert \ll Q_n^{-\sigma}$ with $\sigma > \kappa$, and primitive depth-$k$ carry exclusion on the **same** subsequence) and actual reduced-cofactor comparison in [`proof-plan.md`](../proof-plan.md).
+- **Q1 (Desubstitution lemma signature for periodic words) — Resolved:** Cited the exact private lemma `aligned_pairs_opposite_after_doublet` (`ThueMorseThreshold.lean` line 939, which takes `IsBinWord w`, `SatisfiesTMLexBound w`, and `w (m₀ + 1) ≠ w m₀` with no `IsAperiodicWord` premise), supplied its exact declaration in the Focused Recheck 1 packet, and paired it with the self-contained periodic extension and converse in §10.1(2).
+- **Q2 (Asymptotic $\delta_n = o(1)$ and permanent $\sigma_n < 1/8$) — Resolved (explicitly open):** Explicitly preserved both $\delta_n = o(1)$ and permanent asymptotic $\sigma_n < 1/8$ as open paper questions across §10.2(1), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **Q3 (Tractability of $\pi$ recurrent-complexity lower bounds) — Noted for Cycle 15 Strategy Review:** Recorded explicitly in [`proof-plan.md`](../proof-plan.md) that finite prefixes cannot certify word recurrence and that Cycle 15's Strategy Review must evaluate whether any $\pi$-specific mechanism exists even for the weaker superlinear $> 8N$ threshold before Lean encoder formalization.
+- **Q4 (External print sources & internal provenance limitation) — Noted (nonblocking):** Explicitly noted in §10.1(1) and §10.2(1) that primary print pages of Borwein–Erdélyi (1995) and Hata (1993) are not cached in-repo, while retaining exact SHA-256 provenance for Carbon's provisional assessment and advisory thread `01a2b2d7`.
+
+
+### Focused Independent Acceptance Recheck 1 (`01a2b325-035a-7421-a30c-e52ff0cffc6c`)
+
+- **Reviewer model & session:** Fresh, ephemeral, read-only `gpt-6.3-astra` via `codex exec` (`thread_id = 01a2b325-035a-7421-a30c-e52ff0cffc6c`, strictly separate from advisory exploration thread `01a2b2d7-1dc0-7bd0-91b1-bc4eaaca29e4` and Initial Review thread `01a2b2fc-003d-7b41-9e85-18d3a501a56a`).
+- **Packet & telemetry:** `/tmp/pi-m4-cycle14-recheck1-20261226/` (`scope.json` SHA-256 `523b51bca7057cee1906a68f8f3991d88078d960eff8e8d3f6222c918ab702da`, `diff.patch` `241,490` bytes, SHA-256 `367187737f198766f7a43e699add9ad194f807c71e3549515bc796e7fcb0333e`; `review_prompt.md` `322,831` bytes, SHA-256 `7ea5e7d0c1db85b52e25388e476f58b01b39077431c6d4020950dd1fd828c208`; `review_response.md` `25,695` UTF-8 bytes without trailing newline, SHA-256 `eb346e2d88fd26e675fce2ddef9d620363c232ee304388ba552bab4ff3ca63ba`; `events.jsonl` `28,115` bytes, SHA-256 `be319805ea165d2b911c09f129c6c97342b8dd693304289946e192c38b32d2e0`; `0` tool invocations, `input_tokens = 119,914`, `output_tokens = 10,950`, `reasoning_output_tokens = 4,869`, elapsed `5m30s`, exit `0`; OpenAI `m4-usage` meter `91% → 91%` remaining on `reset_at = 2027-01-02T04:13:57.000000Z` across `16:16:12.669174Z` to `16:23:45.929869Z`, `credit_balance = 31793.4978140000` unchanged).
+- **Guides supplied in full inline:** `AGENTS.md` (`bb7ff24fcff83d0b1a7fa4237a2909fef904376da5c74cb1112a53313fc8df0b`), `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`), `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`), `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+- **Summary of findings:** Verified `D1–D5`, `D7–D11`, `I1`, `I3–I6`, and `Q1–Q4` (Plus `AGENTS.md` and `docs/proof-workflow.md` single-status-ledger workflow amendments), while surfacing `6` defects (`D12–D17`), `4` nonblocking improvements (`I7–I10`), and `3` questions/notes (`Q5–Q7`).
+
+#### Complete Verbatim Response (`01a2b325-035a-7421-a30c-e52ff0cffc6c`)
+
+> # Focused Independent Acceptance Recheck 1 — Research Cycle 14
+>
+> ## 1. Verdict
+>
+> **Requires further fixes before acceptance.** The principal Cycle 14 paper results survive independent mathematical scrutiny, including the corrected positive approximation exponent, exponential odd-denominator growth on favorable dyadic-pair members, rational carry classification, and quasipolynomial recurrent-word bound.
+>
+> However, the repaired corner-saddle proof contains a false irreducibility assertion, the revised probe omits an admissible carry case, and the progress snapshot overstates the formalization status of several reductions. These issues prevent acceptance of the supplied eight-file patch as written.
+>
+> The strategic decision to compare the linear critical-avoidance complexity bound with the broader carry-system bound before investing in Lean formalization is justified. The Scout's same-subsequence requirement is also appropriate. Neither route currently establishes the requisite π-specific arithmetic result.
+>
+> | Principal obligation | Recheck assessment |
+> |---|---|
+> | Formal eight-channel period kernel and unrestricted interpolation | Supported on paper |
+> | Type II coefficient-denominator and interior-root bounds | Supported on paper |
+> | Rational carry classification and telescoping exclusion | Supported under the corrected hypotheses |
+> | Quasipolynomial recurrent-word bound | Supported for irrational solutions of \(\mathcal K(X)\) |
+> | Linear critical-avoidance complexity bound | Supported by the supplied Lean consequence and a paper counting argument |
+> | `(S1-D)` guaranteed positive exponent | Supported |
+> | Corner-saddle and favorable-pair argument | Mathematical conclusion supported after D12 |
+> | Exponential odd-denominator growth | Supported after D12 |
+> | Prescribed-divisor obstruction | Supported within the stated window and divisor quantifiers |
+> | Progress snapshot and acceptance status | Corrections required |
+>
+> **Scope reviewed:** the supplied eight-file staged diff against `5bd5eb97fca565f8f1fd9c56934ca8880b7ec773`, identified by SHA-256 `367187737f198766f7a43e699add9ad194f807c71e3549515bc796e7fcb0333e`.
+>
+> ## 2. Verification of prior findings
+>
+> ### Defects D1–D11
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | D1 | **Resolved** | The exponential estimates establish exactly the open guaranteed range \(0<\sigma<(b-c)/(a+c)\). The approximate threshold \(0.068047\), explicit \(1/15\), and conservative necessary extra-gcd lower bounds are consistent. The endpoint remains unproved. |
+> | D2 | **Resolved** | The corrected continuous density gives \(G(n)-G(n+1)/16\). Its zeroth moment is \(271/153\), and the atom \(187/153\) gives \(458/153\). The probe independently compares the resulting rational moment expressions through index 89. |
+> | D3 | **Resolved** | Substitution \(k=4d+h\) gives precisely the exponents \(h+r/8-1\), with \(0\le h<d\). The exponents are distinct and integrable. The Chebyshev sign-change argument establishes all \(4d\) interior roots. The auxiliary rational function now has a distinct name. |
+> | D4 | **Resolved** | Each shifted progression product is divisible by \(\operatorname{odd}(d!)\), giving the claimed common denominator. The bound \(320000(2e)^4<2^{29}\) is sufficient. The \(d=84,j=29,p=73\) counterexample is correctly retained and explicitly tested. |
+> | D5 | **Resolved** | Eventual 2-integrality of \(F(n)/16\) transfers to \(F(1)/16\) by continuity. The positivity and upper-bound hypotheses then trap the fractional part in the critical interval. The integer-sum counterexample without those bounds is retained. |
+> | D6 | **Partially resolved** | The sector and half-Gaussian addition argument works with the orientation correction described in D12. The new proof of nonreality contains a false modular irreducibility assertion. |
+> | D7 | **Resolved subject to D12** | The valuation bounds and favorable-member selection are correctly separated. Comparing consecutive selected dyadic scales proves exponential denominator growth by rational separation. The exponent formula has a denominator bounded away from zero. |
+> | D8 | **Resolved** | The construction gives an existential counterexample for each permitted \((\kappa,T,M)\), with growing cofactor lower bound. The proposed strategic retirement now respects those quantifiers. |
+> | D9 | **Resolved** | The actual `require` checks `mk_cnt + sv_cnt <= 2*m_sh + 1` and `sv_cnt <= 1`. The enumeration covers \(2+8+64+1024=1098\) phase vectors. |
+> | D10 | **Resolved for the original discrepancies** | All 510 periodic templates are enumerated, both sums use an exact remainder, six shifts suffice for the displayed modulus, the exponent bump is accurately characterized, and both carry-depth choices require the unique failing row. Additional finite-evidence issues appear in D13–D14. |
+> | D11 | **Resolved** | The Cycle 13 scale factors are restored. Cycle 14 Type II reduced-form evidence is expressly finite. The asymptotic extra-gcd and permanent exponent questions remain open. |
+>
+> ### Additional mathematical verification of D6–D7
+>
+> The key analytic repair is substantially successful.
+>
+> Writing \(z_m=\lambda\mathbf e_m\), strict quadratic decay puts both \(z_m\) in the union of the two open Gaussian sectors. The positive inner product between the oriented tangents ensures that they belong to the same sector. The square-root choice therefore makes both half-Gaussian contributions equal to
+>
+> \[
+> \frac{\sqrt{\pi}}{2(1+w)\lambda}.
+> \]
+>
+> The resulting leading coefficient is nonzero. The Taylor expansion on the localized contour supplies the claimed relative error. After correcting the irreducibility argument, nonreality of \(\beta\) makes the two-consecutive-index imaginary projection estimate valid.
+>
+> For the selected indices \(m=n_{j-1}\), \(n=n_j\), one has \(n=2m+O(1)\). Rational separation gives
+>
+> \[
+> q_n\ge \frac{\exp((a+b+o(1))m)}{2q_m}
+>      \ge \exp((b-c+o(1))m).
+> \]
+>
+> Removing \(2^{v_2(q_n)}=\exp(O(\log n))\) proves
+>
+> \[
+> Q_{n_j}\ge
+> \exp\!\left(\left(\frac{b-c}{2}+o(1)\right)n_j\right).
+> \]
+>
+> This directly resolves the substantive growth obligation raised in D7.
+>
+> ### Nonblocking improvements I1–I6
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | I1 | **Implemented** | The periodic extension of opposite-pair alignment and the even/odd shift converse supply the missing mathematics. The upstream private lemma has the required hypotheses. A compressed summary still needs D15. |
+> | I2 | **Partially implemented** | The revised test exercises all three proper-subblock residues, but its claimed exhaustive coverage is incomplete. See D13. |
+> | I3 | **Substantially implemented** | The 28 small-denominator checks now use an independent primitive scan. The capped test exercises `"ENCLOSED"` against the same solver's completed search. I independently verified that particular enclosure below. |
+> | I4 | **Implemented** | The supplied subshift theorem gives eventual factor membership at every fixed length. Two consecutive tiles and \(2^k\) offsets yield \(p_{\mathrm{rec}}(N;X)\le4\cdot2^k<8N\). The Cycle 15 investment decision appropriately recognizes this weaker lower-bound obligation. |
+> | I5 | **Implemented** | The revised wording correctly distinguishes exceeding the explicit quasipolynomial bound from super-quasipolynomial growth. |
+> | I6 | **Implemented in the proof plan** | The same growing-denominator subsequence must supply both the approximation estimate and primitive carry exclusion. The progress snapshot abbreviates this contract too aggressively. See D16. |
+>
+> **Independent paper check of I3.** For \(Q=1001\), \(k=4\), put \(B=256^4\). Among the four possible two-digit prefixes, the mixed prefixes have normalized distances exceeding \(0.3\) from the nearest integer, so the optimum lies in the constant-prefix branches. In the `15,15` branch, the largest admissible word is
+>
+> \[
+> W=252702960,
+> \]
+>
+> with nearest primitive numerator \(59\) and residual \(447407504\). Its complementary word has primitive numerator \(942\) and residual \(447406503\). The latter is the global minimum.
+>
+> The one-node enclosure is \([0,505289328]\), which contains that minimum. This supports the capped solver case independently of the caller's execution receipt.
+>
+> ### Questions Q1–Q4
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | Q1 | **Resolved** | `aligned_pairs_opposite_after_doublet` at supplied lines 941–959 requires binarity, the lexicographic bound, a transition, and the relevant subsequent doublet. It does not require aperiodicity. The separate `desubst_once_of_aperiodic_tmLex` does require it. The periodic argument correctly uses the former. |
+> | Q2 | **Explicitly open, nonblocking** | Neither \(\delta_n=o(1)\) nor eventual \(\sigma_n<1/8\) follows from the finite samples. The repaired mathematical owner preserves both uncertainties. |
+> | Q3 | **Deferred appropriately, nonblocking** | The plan requires a π-specific recurrent-complexity lower-bound mechanism before formalizing the encoder. No finite prefix establishes recurrence. |
+> | Q4 | **Evidence limitation retained** | The mathematical arguments can be assessed independently of the external print pages. Priority and attribution claims in the newly added progress document require further qualification or evidence. See Q5–Q6. |
+>
+> ## 3. New or remaining defects
+>
+> ### D12 — High — False modular irreducibility assertion in the repaired corner-saddle proof
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §10.2(1), Vieta and corner-saddle paragraph. Also the D6 caller disposition in `docs/agy-reports/m4-continuation-review.md`.
+>
+> The text claims
+>
+> \[
+> q(t)=3t^3+6t^2-t+2
+> \]
+>
+> has no root modulo \(5\). In fact,
+>
+> \[
+> q(1)=10\equiv0\pmod5.
+> \]
+>
+> The stated irreducibility certificate therefore fails. Irreducibility is used to justify the Galois-transitivity argument establishing \(\beta\notin\mathbb R\).
+>
+> There is also an orientation inconsistency in the incoming parametrization. Under \(t=w-s\mathbf e_1\), the differential is \(dt=-\mathbf e_1\,ds\). Reversing the integration limits produces the positive contribution used in the final formula.
+>
+> **Consequence:** The adjacent-pair lower bound and derived favorable-subsequence conclusions presently rely on a defective written proof. The contour upper bound and guaranteed positive exponent survive independently.
+>
+> **Concrete repair:** Replace modulus \(5\) with modulus \(7\). Direct substitution gives
+>
+> \[
+> (q(0),\ldots,q(6))\bmod7=(2,3,6,1,6,4,6).
+> \]
+>
+> A cubic without a root over \(\mathbb F_7\) is irreducible. Correct the incoming differential and explicitly reverse its integration limits. Update the caller disposition accordingly.
+>
+> **Confidence:** High. Both repairs verified on paper.
+>
+> ### D13 — Medium — The exhaustive subblock probe omits an admissible sum
+>
+> **Location:** §10.3 Part A3, `for target_sum in (0, 254, 255, 510)`, and all descriptions of the 1,539 exhaustive checks.
+>
+> For \(0\le U,V<256\), the admissible sums satisfying the proved three-residue condition are
+>
+> \[
+> U+V\in\{0,254,255,\mathbf{256},510\}.
+> \]
+>
+> The probe omits \(256\). For example, \(U=V=128\) satisfies the full-block residue condition and is absent from the enumeration.
+>
+> The missing case contributes 255 ordered pairs and three nonempty contiguous subintervals per pair.
+>
+> **Consequence:** The test genuinely exercises all three observed proper-subblock residues, but the exhaustive coverage claim is false. The paper subblock lemma survives.
+>
+> **Concrete repair:** Include `256` in `target_sum`. The expected comprehensive count becomes
+>
+> \[
+> 1539+3\cdot255=2304.
+> \]
+>
+> Require that count explicitly, rerun both Python modes, and update the frozen script, receipt, hashes, counts, summaries, and I2 disposition.
+>
+> **Confidence:** High. The count is derived on paper. The corrected probe has not been executed.
+>
+> ### D14 — Medium — Type II prefix nonvanishing is advertised without being tested
+>
+> **Location:** §10.1(1), canonical Type II item 2(c), and §10.3 Part A2.
+>
+> The prose attributes verification across all 38 eligible primes to the truncated-prefix nonvanishing condition
+>
+> \[
+> \sum_{j=0}^{4d-1-m_p}q_{d,j}16^{-j}\not\equiv0\pmod p.
+> \]
+>
+> The script actually checks
+>
+> ```python
+> h_4d % p_test != 0 and q_red % p_test == 0
+> ```
+>
+> These are the pre-evaluation denominator condition and final reduced-denominator survival. They do not directly test the stated prefix condition. In particular, possible divisibility of the evaluated \(Q_d(1/16)\) prevents simply reversing the sufficient-condition argument without further justification.
+>
+> **Consequence:** The final 38 prime-survival observations are supported. The claimed intermediate computational verification is unsupported.
+>
+> **Concrete repair:** Either describe the 38 checks strictly as final prime-survival checks, or compute \(m_p\), form the indicated rational prefix, and require its reduced numerator to be nonzero modulo \(p\), with denominator coprime to \(p\).
+>
+> **Confidence:** High concerning the code/prose mismatch. The additional proposed assertions remain unexecuted.
+>
+> ### D15 — Medium — Compressed summaries lose the periodic-tail and complexity-subject quantifiers
+>
+> **Locations:** `docs/proof-plan.md`, current M4 priorities Core row, and `docs/research-log.md`, Cycle 14 After item 1(b).
+>
+> The plan describes rational eventual critical avoiders as cyclic shifts of \(\mu^s(0)^\infty\). That describes their eventual periodic tails. An arbitrary finite initial prefix remains permissible.
+>
+> For example, \(X=1/16\) eventually has fractional orbit zero, yet its canonical hexadecimal expansion begins with `1`. The entire expansion is not one of the asserted periodic words.
+>
+> The log also writes that \(A(\pi)\) implies \(p_{\mathrm{rec}}(N;X)<8N\), leaving \(X\) unrelated to the premise.
+>
+> **Consequence:** Both compressed statements exceed or obscure the quantifiers correctly established in §10.1.
+>
+> **Concrete repair:** State that rational eventual critical avoiders have a periodic tail of the indicated form, including the dyadic case. Replace \(X\) with \(\pi\) in the log's displayed implication, or write the general implication with the same irrational \(X\) throughout.
+>
+> **Confidence:** High.
+>
+> ### D16 — High — The progress snapshot conflates paper consequences with kernel-checked reductions
+>
+> **Location:** `docs/progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md`, §3, “Value to Other Researchers,” especially “Bite-sized stepping-stone problems.”
+>
+> The snapshot says that any of three proposed results plugs directly into verified Lean reductions to beat the irrationality threshold.
+>
+> Their actual proof statuses differ materially.
+>
+> | Proposed result | Supported downstream consequence |
+> |---|---|
+> | Cofinal upper-wall hits | Direct application of the supplied kernel-checked parity-free theorem gives both visitation conclusions for every \(\delta<271/4352\). |
+> | Superlinear recurrent hexadecimal complexity | Paper counting argument combined with the checked subshift theorem refutes eventual avoidance at \(\tau_{\mathrm{TM}}\), giving cofinal visits at that threshold. |
+> | Joint approximation and primitive carry exclusion | Conditional paper route through the Cantor-proximity and carry estimates, requiring growing odd denominators and both estimates on the same subsequence. |
+>
+> The supplied Lean declaration for the subshift consequence does not itself state a complexity theorem. No new Lean declarations establish the Cantor-proximity or primitive-carry bridge in Cycle 14.
+>
+> Moreover, refuting \(A(\pi)\) at \(\tau_{\mathrm{TM}}\) alone does not establish visitation throughout the stronger range \(\delta<271/4352\).
+>
+> **Consequence:** The snapshot overstates both the formalized interfaces and the strength of the conclusions available from the complexity route.
+>
+> **Concrete repair:** Separate the three implications as above. Preserve \(Q_n\to\infty\), \(\lvert e_n\rvert\ll Q_n^{-\sigma}\), \(\sigma>\kappa\), the prescribed depth, and primitive carry exclusion on the same subsequence. Explicitly distinguish the checked BBP criterion from the paper complexity and Cantor-proximity arguments.
+>
+> **Confidence:** High.
+>
+> ### D17 — Medium — The progress snapshot prematurely records complete resolution and omits open obligations
+>
+> **Location:** Progress snapshot §§1–2.
+>
+> The snapshot records full resolution of all eleven defects and six improvements before focused review and describes readiness for commit/push. D12–D16 establish that the repairs are incomplete. The snapshot correctly identifies Cycle 14 as in flight elsewhere, but the combined status is inconsistent.
+>
+> The snapshot also omits explicit status for `H(Real.pi)` and M4, and does not preserve the full distinction between the open extra-gcd question and the open permanent exponent bound.
+>
+> **Consequence:** The dated orientation record can be read as establishing acceptance beyond the authoritative review evidence.
+>
+> **Concrete repair:** Describe the initial repairs as submitted for focused recheck, with acceptance and publication pending. Explicitly retain the following open obligations.
+>
+> - Universal visitation `V`, `H(Real.pi)`, M4, and `PiHexadecimalDisjunctivity`.
+> - Cofinal gap or upper-wall exceedance.
+> - A π-specific recurrent-complexity lower bound.
+> - Asymptotic extra odd-gcd gain and permanent \(\sigma_n<1/8\).
+> - The joint growing-denominator Scout criterion.
+>
+> Preserve the snapshot's original date and historical character.
+>
+> **Confidence:** High.
+>
+> ## 4. Nonblocking improvements
+>
+> ### I7 — Make the dyadic-shell reconstruction proof independently readable
+>
+> **Location:** §10.1(2), dyadic-shell cut bound.
+>
+> The paper argument introduces \(U_k,A_k,B_k,c_k,d_k\) without explicitly defining each object. Their intended definitions are recoverable from the embedded Python.
+>
+> **Benefit:** The general proof becomes auditable independently of the implementation.
+>
+> **Recommendation:** Add a short paragraph defining the surviving positions \(U_k\), first- and second-half residue sets \(A_k,B_k\), the number \(c_k\) of surviving contiguous components, and the number \(d_k\) of newly marked components. State the initial condition \(U_m=I_m\).
+>
+> Low documentation cost.
+>
+> ### I8 — Make the Type II root argument self-contained
+>
+> **Location:** §10.1(1), item 2(b).
+>
+> The exponents are rational with denominator eight. Under \(t=x^8\), followed by multiplication by \(x^7\), the test functions become ordinary monomials of distinct nonnegative integer degrees.
+>
+> **Benefit:** Ordinary polynomial Descartes' rule and the standard sign-change contradiction suffice, reducing reliance on unavailable print pages.
+>
+> **Recommendation:** Include this specialization and a short explanation that fewer than \(4d\) interior sign changes would permit a nonzero test combination matching those changes, contradicting orthogonality.
+>
+> ### I9 — Strengthen the capped solver regression test
+>
+> **Location:** §10.3 Part B2.
+>
+> The capped case currently compares two executions of the same implementation.
+>
+> **Benefit:** An independently derived expected value would detect a shared solver defect affecting both executions.
+>
+> **Recommendation:** Require the completed result for \(Q=1001,k=4\) to equal \(447406503\), or add that case to the independent primitive scan. Retain the enclosure assertion and existing cap.
+>
+> ### I10 — Correct the controlled-valuation check attribution and source line
+>
+> **Locations:** `docs/proof-plan.md` Scout row, §10.1(2), and the Q1 caller disposition.
+>
+> Seven controlled valuations of \(A_n\) are explicitly checked. The separate reduced-denominator valuation assertion covers six indices, namely \(16,17,32,33,64,65\). The private alignment lemma begins at supplied line 941.
+>
+> **Benefit:** Precise attribution avoids conflating two related computational checks and simplifies subsequent source inspection.
+>
+> **Recommendation:** Identify the seven and six checks separately and update the source line from 939 to 941.
+>
+> ## 5. Open questions or missing evidence
+>
+> ### Q5 — Historical Lean claims newly summarized in the progress snapshot
+>
+> **Location:** Progress snapshot §§1–3.
+>
+> The supplied excerpts establish the relevant private alignment interface, the critical-avoidance subshift consequence, and the parity-free supercritical theorem. They do not establish the complete historical inventory or all additional claims in the snapshot.
+>
+> In particular, direct evidence is missing for:
+>
+> - The 66-module, 47,054-line and 448-guard inventory and aggregate axiom statement.
+> - The exact scope of the right-sided asymmetric visitation result for `bbpRecurrence (n + 1)`. The supplied plan explicitly mentions recurrence transfer for the left-sided result.
+> - The advertised kernel-checked non-normality result for `dipole17BBPConst`.
+> - The complete hypotheses and index ranges behind the compressed cross-anchor description.
+>
+> **Smallest investigation:** Supply the relevant baseline declaration signatures and existing inventory/audit receipts, or narrow the snapshot to claims directly traceable to the reviewed evidence. In the cross-anchor summary, retain the applicable \(r\ge2\), window, and admissible-step restrictions.
+>
+> **Acceptance impact:** Blocks independent endorsement of those specific snapshot claims as currently stated. It does not undermine the principal Cycle 14 paper results.
+>
+> ### Q6 — External priority and novelty claims
+>
+> **Location:** Progress snapshot §3 and prior Q4.
+>
+> The opening qualification appropriately acknowledges the absence of an exhaustive priority search. The subsequent assertion that four contributions go beyond the published record is stronger than the supplied source evidence supports.
+>
+> **Smallest investigation:** Either provide a scoped literature comparison supporting each asserted distinction or describe these as project contributions whose broader novelty remains unverified.
+>
+> **Acceptance impact:** Nonblocking for the mathematical research results. The stronger publication-priority claim should remain qualified in the snapshot.
+>
+> ### Q7 — Remaining research hypotheses
+>
+> The π-specific complexity lower bound, cofinal rational BBP exceedance, \(\delta_n=o(1)\), permanent exponent collapse, and joint Scout criterion all remain unresolved.
+>
+> **Acceptance impact:** None for a correctly scoped Cycle 14 research checkpoint. They block the corresponding stronger mathematical milestones.
+>
+> ### Workflow and single-status-ledger assessment
+>
+> The `AGENTS.md` amendment correctly records the requested directory, four-digit cycle number, and timestamp convention. The new filename matches it.
+>
+> The `docs/proof-workflow.md` table correctly subordinates requested dated snapshots to the proof plan and research log. It creates no competing live status ledger.
+>
+> The snapshot itself identifies its historical purpose and links to the relevant owners. D17 addresses the accuracy of its recorded status. No further workflow architecture is needed.
+>
+> ## 6. Coverage and limitations
+>
+> ### Guides supplied in full and applied
+>
+> | Guide | Supplied SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `bb7ff24fcff83d0b1a7fa4237a2909fef904376da5c74cb1112a53313fc8df0b` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> ### Direct reviewer inspection
+>
+> I inspected:
+>
+> - All eight supplied diff sections, including the progress snapshot and both convention changes.
+> - The complete embedded Initial Review and itemized caller dispositions.
+> - The embedded `cycle14_probe_v3.py` and `receipt_v3.txt`.
+> - All three supplied upstream Lean excerpts.
+> - The paper arguments, witness dependencies, quantifiers, finite-test coverage, and cross-document summaries.
+>
+> Independent paper calculations included the modular irreducibility counterexample and replacement certificate, corrected subblock enumeration count, capped carry-solver example, Hausdorff moment identity, denominator-growth argument, and dyadic-window construction.
+>
+> ### Caller-supplied execution evidence
+>
+> I received the following identifiers and receipts without independently authenticating their bytes or execution:
+>
+> | Artifact | Supplied identifier |
+> |---|---|
+> | `scope.json` | `523b51bca7057cee1906a68f8f3991d88078d960eff8e8d3f6222c918ab702da` |
+> | `diff.patch` | 241,490 bytes, `367187737f198766f7a43e699add9ad194f807c71e3549515bc796e7fcb0333e` |
+> | `cycle14_probe_v3.py` | 43,263 bytes, `ede4dd0a210b4ae734a2555cbd58685785ed30ecce39480483bd81072274e4af` |
+> | `receipt_v3.txt` | 1,829 bytes, `2cc398afa66544efa1d562d3e7b37d211cecd013412b72d1b2cddd21a45f105e` |
+> | Initial review response | 26,432 bytes, `8f9981cc0f772adf91cbf271b5a1b2899ff7568034184385ffd5791758b293c8` |
+>
+> The ordinary and optimized Python executions, AST float inspection, exact embedding comparisons, byte-prefix preservation, 39 unit tests, 131-file documentation check, and whitespace checks are caller evidence only.
+>
+> **Tool invocations: zero.** No shell, file, Git, build, probe, network, usage-meter, delegation, or modification operations occurred. No hashes were recomputed. Reviewer identity and session telemetry remain subject to supervisor authentication.
+>
+> **Final acceptance disposition:** Hold Cycle 14 acceptance pending D12–D17 and resolution or appropriate narrowing of Q5. Retain the substantive mathematical results and proposed Cycle 15 strategy. No new Lean proof, unconditional supercritical visitation theorem, or proof of π disjunctivity is established by this patch.
+
+### Caller Dispositions for Focused Recheck 1 (`01a2b325-035a-7421-a30c-e52ff0cffc6c`)
+
+*(Note: Pre-Recheck-1 Caller Dispositions above are preserved unmutated so the historical audit record matches what Focused Recheck 1 inspected; updates to `D6`, `I2`, and `Q1` attributions are recorded explicitly below.)*
+
+- **D12 (High — Modulo-`7` cubic irreducibility of $q(t) = 3t^3 + 6t^2 - t + 2$ and incoming contour orientation) — Resolved:** Replaced modulus `5` (where $q(1) = 10 \equiv 0 \pmod 5$) with modulus `7` in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §10.2(1) and the Cycle 14 summaries: $(q(0), \dots, q(6)) \bmod 7 = (2, 3, 6, 1, 6, 4, 6)$ has no root in $\mathbb{F}_7$ (asserted directly in `cycle14_probe_v4.py` via `q_mod7_irred:True`), proving the cubic $q(t)$ is irreducible over $\mathbb{Q}$ and validating Galois transitivity for $\beta \notin \mathbb{R}$. Also corrected the incoming parametrization along $0 \to w$: under $t = w - s\mathbf{e}_1$ running from $s = \lvert w\rvert$ down to $s = 0$, $dt = -\mathbf{e}_1\,ds$, and reversing the integration limits $\int_{\lvert w\rvert}^0 (\cdots)(-\mathbf{e}_1\,ds) = +\mathbf{e}_1\int_0^{\lvert w\rvert} (\cdots)\,ds$ yields $+\frac{\sqrt{\pi}}{2(1+w)\lambda}$ on both half-Gaussians (superseding the $\bmod 5$ mention in the historical pre-Recheck-1 `D6` disposition above).
+- **D13 (Medium — Include $U + V = 256$ in exhaustive $\ell = 2$ subblock probe) — Resolved:** Updated `target_sum` in `cycle14_probe_v4.py` Part A3 to `(0, 254, 255, 256, 510)`, asserted `exhaust_subblock_checks == 2304` (`subblock_exhaust_3res:2304` in `receipt_v4.txt`, superseding the `1,539` partial count in `v3` and the historical pre-Recheck-1 `I2` disposition above), and updated §10.1(2) and all Cycle 14 summaries accordingly.
+- **D14 (Medium — Directly test Type II unique $m_p$ and truncated-prefix nonvanishing modulo $p$) — Resolved:** Extended `cycle14_probe_v4.py` Part A2 across all `38` eligible primes $16d + 1 < p \le 32d - 3, p \equiv 1 \pmod 4$ ($1 \le d \le 7$) to find all $m \in [0, 4d - 1]$ with $p \mid \operatorname{den}(A(m))$, require uniqueness and $2d \le m_p \le 4d - 1$, form $\mathrm{pref} = \sum_{j=0}^{4d - 1 - m_p} q_{d, j} 16^{-j}$, and assert `pref.denominator % p_test != 0 and pref.numerator % p_test != 0` alongside `h_4d % p_test != 0 and q_red % p_test == 0` (`prefix_and_prime_surv_checks:38`).
+- **D15 (Medium — Retain periodic-tail quantifier and consistent complexity subject $\pi$ in compressed summaries) — Resolved:** Updated [`proof-plan.md`](../proof-plan.md) (`#current-m4-priorities`, Core row) to state explicitly that rational eventual critical avoiders are eventually periodic `{0, F}` expansions whose **periodic tail** (after any finite initial prefix, including dyadic $X \in \mathbb{Z}[1/2]$) is a cyclic shift of $\mu^s(0)^\infty$, and updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §10.1(2) item 3 and [`research-log.md`](../research-log.md) Cycle 14 After item 1(b) to write $p_{\mathrm{rec}}(N; \pi) < 8N$ under $A(\pi)$ consistently.
+- **D16 (High — Separate kernel-checked BBP supercritical gateway from hybrid paper-plus-Lean complexity and conditional paper Cantor-proximity routes in progress snapshot) — Resolved:** Rewrote the stepping-stone section of [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) §3 into three distinct items separating (1) direct application of the kernel-checked theorem `bbp_supercritical_mem_Ioo_of_parity_free_gap_or_upper_wall` (giving $\delta < 271/4352$), (2) the hybrid paper two-tile counting argument + kernel-checked `irrational_critical_avoidance_omega_limit_tmSubshift` (refuting $A(\pi)$ at $\delta = \tau_{\mathrm{TM}}$ without claiming $\delta < 271/4352$, vs. exceeding the paper quasipolynomial bound refuting $\mathcal{K}(\pi)$ on paper), and (3) the conditional paper $C_{256}$ Cantor-proximity & primitive depth-$k$ carry-exclusion route requiring $Q_n \to \infty$, $\lvert e_n\rvert \ll Q_n^{-\sigma}$ ($\sigma > \kappa$), and primitive depth-$k = \lceil(1 + \kappa)\log_{256} Q_n\rceil$ carry exclusion **on the same subsequence**.
+- **D17 (Medium — Progress snapshot premature resolution status and explicit open-obligation inventory) — Resolved:** Updated [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) §§1–2 (preserving its `2026-12-26T08:07` snapshot timestamp and historical character) to describe the Cycle 14 repairs as submitted for focused acceptance verification with acceptance/publication pending final review sign-off, and explicitly listed every open obligation (`V`, `H(Real.pi)`, M4, `PiHexadecimalDisjunctivity`, cofinal gap/upper-wall BBP exceedance, $\pi$-specific recurrent-complexity lower bounds, asymptotic $\delta_n = o(1)$ and permanent $\sigma_n < 1/8$, and the joint growing-denominator Scout criterion).
+- **I7 (Nonblocking — Self-contained definitions of $U_k, A_k, B_k, c_k, d_k$ in dyadic-shell proof) — Implemented:** Added explicit definitions of $A_k, B_k, U_m := I_m$ ($c_m = 1$), $d_k$, $U_{k-1} := U_k \cap A_k$, and $c_{k-1}$ matching `shell_decomposition_counts` in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §10.1(2).
+- **I8 (Nonblocking — Self-contained $t = x^8$ polynomial Descartes interior-root proof for Type II $P_d$) — Implemented:** Added the $t = x^8$ ($dt = 8 x^7\,dx$) monomial orthogonality transform and elementary polynomial Descartes sign-change contradiction proof in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §10.1(1) item 2(b), removing any proof-step dependence on unavailable Borwein–Erdélyi print pages.
+- **I9 (Nonblocking — Independent $Q = 1001, k = 4$ exact minimum `447406503` verification) — Implemented:** Added an independent direct `gcd(p_c, 1001) == 1` scan in `cycle14_probe_v4.py` Part B2 requiring `bf_1001_k4 == 447406503` and `uncap_lo == uncap_hi == 447406503` alongside the `max_nodes=1` `"ENCLOSED"` test (`q1001_k4_min:447406503,capped_enclosed_check:True`).
+- **I10 (Nonblocking — Separate `7` $v_2(A_n)$ and `6` $v_2(q_n)$ controlled checks and cite `aligned_pairs_opposite_after_doublet` at line `941`) — Implemented:** Reported `v2_an_controlled` (`7` checks) and `v2_qn_controlled:6/6` separately in `cycle14_probe_v4.py` / `receipt_v4.txt` and all summaries, and updated the `ThueMorseThreshold.lean` line reference from `939` to `941` in §10.1(2) (superseding `line 939` in the historical pre-Recheck-1 `Q1` disposition above).
+- **Q5 (Historical Lean declaration & inventory evidence for progress snapshot) — Resolved:** Refined [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) §§1–3 to state exact checked theorem scopes (`pi_orbit_and_bbpRecurrence_cofinal_asymmetric_thueMorse` left- and right-sided visits on `Int.fract (16^n * Real.pi)` with left-sided transfer to `bbpRecurrence (n + 1)`; `globalCrossAnchorCoeff` $r \ge 2$, windows $0 \le i < L_r$, and admissible steps $0 \le k < N_r - 2 L_r$; `isDisjunctive_dipole17BBPConst` & `not_isNormalInBase_dipole17BBPConst`; and paper status of $M_3$ and $M_{\mathrm{CM}}$), and supplied the exact upstream Lean declaration signatures from `ThueMorseSubshift.lean`, `OneSidedBBPDisjunctivity.lean`, and `CrossAnchorObstruction.lean` plus baseline inventory counts in the Focused Recheck 2 packet.
+- **Q6 (Qualification of external priority / novelty claims in progress snapshot) — Resolved:** Qualified §3 of [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) to describe the four items explicitly as project contributions extending beyond the specific BBP digit-dynamics papers cited there, with broader external literature priority unverified.
+- **Q7 (Remaining open research hypotheses) — Noted (nonblocking):** Explicitly preserved in all owners and in the progress snapshot.
+
+
+### Focused Independent Acceptance Recheck 2 (`01a2b337-569d-7a73-8160-b9e6aef2e411`)
+
+- **Reviewer model & session:** Fresh, ephemeral, read-only `gpt-6.3-astra` via `codex exec` (`thread_id = 01a2b337-569d-7a73-8160-b9e6aef2e411`, strictly separate from advisory exploration thread `01a2b2d7-1dc0-7bd0-91b1-bc4eaaca29e4`, Initial Review thread `01a2b2fc-003d-7b41-9e85-18d3a501a56a`, and Focused Recheck 1 thread `01a2b325-035a-7421-a30c-e52ff0cffc6c`).
+- **Packet & telemetry:** `/tmp/pi-m4-cycle14-recheck2-20261226/` (`scope.json` SHA-256 `d33897558a6bdca4a00fdb1eb940773b1e5df8d30ea147e2c71ce34ad879f797`, `diff.patch` `289,563` bytes, SHA-256 `8fd1b82dbcc624010f91e882957ddc74edea5a3c534dc79f92870175fd3a8af4`; `review_prompt.md` `381,008` bytes, SHA-256 `de0c3289568104e306e9a44587bee7c0fa3d80d2c4f2daad3b4335a9195c8c34`; `review_response.md` `24,525` UTF-8 bytes without trailing newline, SHA-256 `d6f06ee10e2469aaf9426a978ff89501cbc1ebe7047a29df1ae991ed6494c934`; `events.jsonl` `26,329` bytes, SHA-256 `4d18b3293cbd547804f4b849599ca394e5e5b812a36f0ac2c9564a96e45084ba`; `0` tool invocations, `input_tokens = 137,987`, `output_tokens = 10,266`, `reasoning_output_tokens = 4,226`, elapsed `4m27s`, exit `0`; OpenAI `m4-usage` meter `91% → 91%` remaining on `reset_at = 2027-01-02T04:13:57.000000Z` across `16:37:22.339071Z` to `16:43:02.744283Z`, `credit_balance = 31793.4978140000` unchanged).
+- **Guides supplied in full inline:** `AGENTS.md` (`bb7ff24fcff83d0b1a7fa4237a2909fef904376da5c74cb1112a53313fc8df0b`), `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`), `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`), `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+- **Summary of findings:** Verified all `17` prior defects (`D1–D17`), all `10` prior nonblocking improvements (`I1–I10`), and `Q1–Q7` (`0` mathematical defects remaining), while surfacing `3` narrow documentation/docstring defects (`D18–D20`) and `3` nonblocking clarifications (`I11–I13`).
+
+#### Complete Verbatim Response (`01a2b337-569d-7a73-8160-b9e6aef2e411`)
+
+> # Focused Independent Acceptance Recheck 2 — Research Cycle 14
+>
+> ## 1. Verdict
+>
+> **The principal mathematical results pass independent paper review. Hold acceptance of the exact eight-file patch for three narrowly scoped documentation corrections.** The substantive repairs to D1–D17 are successful. The remaining issues concern a cross-anchor index convention, the number of distinct primes tested, and an exceptional symbolic periodic word.
+>
+> The strategic decisions for Cycle 15 are justified. The linear recurrent-complexity consequence of critical avoidance deserves priority over formalizing the broader quasipolynomial encoder. The Scout correctly requires approximation quality and primitive carry exclusion on the same growing-denominator subsequence.
+>
+> | Principal obligation | Recheck assessment |
+> |---|---|
+> | Formal eight-channel period kernel and unrestricted interpolation | Supported on paper |
+> | Type II coefficient denominators and interior roots | Supported on paper |
+> | Type II conditional prime survival | Supported, with finite evidence covering 38 degree–prime pairs |
+> | Rational carry classification and periodic avoidance | Supported on paper |
+> | Odd-denominator telescoping exclusion | Supported under the stated coefficient bounds |
+> | Quasipolynomial recurrent-word complexity | Supported for irrational solutions of \(\mathcal K(X)\) |
+> | Linear critical-avoidance complexity | Supported by the checked subshift consequence and paper counting argument |
+> | `(S1-D)` positive exponent, corner saddle and favorable subsequence | Supported on paper |
+> | Exponential odd-denominator growth | Supported on the selected subsequence |
+> | Primitive carry solver and prescribed-divisor obstruction | Supported within the stated scope |
+> | Progress snapshot | Substantially corrected, subject to D18 |
+>
+> **Reviewed scope:** eight supplied staged diff sections against `5bd5eb97fca565f8f1fd9c56934ca8880b7ec773`, identified by SHA-256 `8fd1b82dbcc624010f91e882957ddc74edea5a3c534dc79f92870175fd3a8af4`.
+>
+> No new Lean declarations, unconditional supercritical visitation result, or proof of π disjunctivity is established by Cycle 14.
+>
+> ## 2. Verification of prior findings
+>
+> ### Focused Recheck 1 defects D12–D17
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | D12 | **Resolved** | The modulus-seven irreducibility certificate and incoming contour orientation are correct. The two half-Gaussian contributions add with the same sign. |
+> | D13 | **Resolved** | The exhaustive enumeration includes all five admissible sums, including 256. The asserted count of 2,304 is correct. |
+> | D14 | **Resolved** | Part A2 directly checks uniqueness and range of \(m_p\), truncated-prefix numerator and denominator nonvanishing modulo \(p\), coefficient-denominator exclusion and final reduced-denominator survival. See D19 for the count terminology. |
+> | D15 | **Resolved** | The proof plan and research log retain the eventual periodic-tail qualification. The complexity implication now has the same subject \(\pi\) throughout. |
+> | D16 | **Resolved** | The snapshot distinguishes the checked BBP theorem, hybrid subshift/counting argument, and conditional paper Cantor-proximity argument. It preserves the respective threshold strengths and joint Scout requirements. |
+> | D17 | **Resolved** | The snapshot explicitly records pending acceptance and publication, preserves its original timestamp, and lists the outstanding principal mathematical obligations. |
+>
+> #### D12 — Independent analytic verification
+>
+> For
+> \[
+> q(t)=3t^3+6t^2-t+2,
+> \]
+> direct substitution gives
+> \[
+> (q(0),\ldots,q(6))\bmod7=(2,3,6,1,6,4,6).
+> \]
+>
+> The leading coefficient is nonzero modulo seven, and the cubic has no root there. This establishes irreducibility over \(\mathbb Q\).
+>
+> The Galois argument establishing \(\beta\notin\mathbb R\) is sound. Equality of the conjugate critical values would force equality with the remaining critical value by transitivity, contradicting the computed magnitudes.
+>
+> For the incoming segment, the corrected parametrization gives
+> \[
+> \int_{|w|}^{0}F(w-s\mathbf e_1)(-\mathbf e_1)\,ds
+> =
+> \mathbf e_1\int_0^{|w|}F(w-s\mathbf e_1)\,ds.
+> \]
+>
+> The acute-angle estimate places both oriented tangents in the same Gaussian sector after multiplication by the chosen square root \(\lambda\). Their leading contributions are therefore both
+> \[
+> \frac{\sqrt{\pi}}{2(1+w)\lambda}.
+> \]
+>
+> The localization and quadratic decay support the stated saddle expansion with nonzero leading coefficient. The invertibility of
+> \[
+> z\longmapsto(\operatorname{Im}z,\operatorname{Im}(\beta z))
+> \]
+> then establishes the consecutive-pair lower bound.
+>
+> This also completes the outstanding analytic dependencies of D6 and D7.
+>
+> #### D13 — Independent enumeration count
+>
+> For \(0\le U,V<256\), the admissible full-block sums and ordered-pair counts are:
+>
+> | Sum | Ordered pairs |
+> |---:|---:|
+> | 0 | 1 |
+> | 254 | 255 |
+> | 255 | 256 |
+> | 256 | 255 |
+> | 510 | 1 |
+> | **Total** | **768** |
+>
+> Each pair has three nonempty contiguous subintervals. Consequently the comprehensive check count is \(768\cdot3=2304\).
+>
+> The v4 implementation enumerates exactly this set and explicitly requires the count and all three observed proper-subblock residues.
+>
+> #### D14 — Independent prime-survival verification
+>
+> The repaired code correctly forms
+> \[
+> \mathrm{pref}
+> =
+> \sum_{j=0}^{4d-1-m_p}q_{d,j}16^{-j}
+> \]
+> using `range(m_deg - m_p)`.
+>
+> The paper implication is sound. The unique affected BBP coefficient contributes a term of negative \(p\)-adic valuation to the evaluated numerator when the prefix is a \(p\)-adic unit. The remaining numerator contributions are \(p\)-integral. The evaluated denominator polynomial is also \(p\)-integral, so division by it preserves or increases the negative valuation.
+>
+> The probe now checks the intermediate sufficient condition independently of checking the final reduced denominator.
+>
+> #### D16 — Downstream interfaces
+>
+> The supplied Lean excerpts support the following distinctions.
+>
+> | Proposed input | Supported consequence |
+> |---|---|
+> | Cofinal rational BBP gap or upper-wall hits | Both visitation conclusions for every \(\delta<271/4352\), using the checked parity-free criterion |
+> | Recurrent hexadecimal complexity exceeding the critical-avoidance bound | Refutation of \(A(\pi)\), giving cofinal orbit visits at \(\tau_{\mathrm{TM}}\), using the checked subshift theorem and paper counting |
+> | Growth exceeding the proved quasipolynomial bound | Refutation of the broader carry system \(\mathcal K(\pi)\) on paper |
+> | Joint approximation and primitive carry exclusion | Conditional paper route to refuting supercritical avoidance, with the same growing odd-denominator subsequence |
+>
+> The corrected snapshot preserves these distinctions.
+>
+> ### Initial Review defects D1–D11
+>
+> **All eleven original defects remain substantively resolved.**
+>
+> | ID | Assessment |
+> |---|---|
+> | D1 | The open exponent range, explicit \(1/15\), and conservatively rounded necessary extra-gcd bounds are correct. The endpoint remains unproved. |
+> | D2 | The corrected Hausdorff density and atom give the required moments. The continuous zeroth moment \(271/153\) plus \(187/153\) gives \(458/153\). |
+> | D3 | The orthogonality indices \(0\le h<d\) are correct. The auxiliary partial-fraction function and Padé numerator have distinct symbols. |
+> | D4 | Counting odd prime-power multiples in the four shifted progressions proves \(H_{4d}\mid D_d/\operatorname{odd}(d!)^4\). The logarithmic bound and \(d=84,j=29,p=73\) counterexample are valid. |
+> | D5 | The unconditional odd-denominator conclusion and the exclusion requiring \(0<M(n)\le M(0)=47/15\) are correctly distinguished. |
+> | D6 | The corrected corner-saddle proof establishes the nonzero leading coefficient and nonreal critical value, subject to the harmless terminology clarification in I11. |
+> | D7 | The valuation control and favorable-member selection are separate. Rational separation proves exponential odd-denominator growth. |
+> | D8 | The prescribed-divisor construction respects the stated window and growing-cofactor quantifiers. It does not claim necessity of a particular modular mechanism. |
+> | D9 | The probe explicitly checks the required combined shell-component inequality across the enumerated phase vectors. |
+> | D10 | The original finite-evidence discrepancies are corrected. The exact telescoping remainders, periodic enumeration, failing row and finite exponent observations are supported. D20 addresses one remaining symbolic description. |
+> | D11 | The Cycle 13 scale factors are restored. Cycle 14 Padé growth remains expressly finite, and permanent exponent collapse remains open. |
+>
+> In particular, the D7 determinant argument gives, for successive favorable members \(m=n_{j-1}\), \(n=n_j\),
+> \[
+> q_n\ge
+> \frac{\exp((a+b+o(1))m)}{2q_m}
+> \ge \exp((b-c+o(1))m).
+> \]
+> Since \(n=2m+O(1)\) and \(v_2(q_n)=O(\log n)\), this yields
+> \[
+> Q_{n_j}\ge
+> \exp\!\left(\left(\frac{b-c}{2}+o(1)\right)n_j\right).
+> \]
+> The denominator in the favorable-subsequence exponent formula is consequently bounded away from zero.
+>
+> ### Nonblocking improvements I1–I10
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | I1 | **Implemented** | Periodic extension, desubstitution and even/odd-shift converse are supplied. The private alignment lemma supports the required use. |
+> | I2 | **Implemented** | The v4 enumeration covers all five admissible full-block sums and checks all three subinterval residues. |
+> | I3 | **Implemented** | The small-denominator oracle uses a direct primitive scan, and the capped solver is checked against an independently scanned optimum. |
+> | I4 | **Implemented** | The two-tile counting argument gives \(p_{\mathrm{rec}}(N;X)\le4\cdot2^{\lceil\log_2N\rceil}<8N\) under irrational critical avoidance. |
+> | I5 | **Implemented** | The mathematical owner and plan distinguish exceeding the explicit quasipolynomial bound from super-quasipolynomial growth. |
+> | I6 | **Implemented** | The plan and snapshot retain the same-subsequence requirement for growing odd denominators, approximation exponent and primitive carry exclusion. |
+> | I7 | **Implemented** | The shell proof explicitly defines the surviving positions, residue subsets and component counts, including \(U_m=I_m\). |
+> | I8 | **Implemented** | The \(t=x^8\) substitution gives ordinary monomials with distinct nonnegative integer exponents. Descartes' rule supplies a self-contained sign-change contradiction. |
+> | I9 | **Implemented** | The independent primitive scan requires `447406503` for \(Q=1001,k=4\), alongside the completed search and capped enclosure. |
+> | I10 | **Implemented** | Seven central-coefficient valuation checks and six reduced-denominator valuation checks are separately identified. The alignment lemma is cited at line 941. |
+>
+> The I7 proof is sufficient for arbitrary phase offsets. At each scale, injectivity modulo \(2^k\) bounds the number of internal component cuts at the two transition residues. The resulting marked intervals reference previously reconstructed digits, and the single residue \(t\bmod2^K\) determines all phases for fixed \(X\) and \(K\).
+>
+> The I8 argument also works when there are zero interior sign changes, since the nonzero test combination can then be a single monomial.
+>
+> ### Questions Q1–Q7
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | Q1 | **Resolved** | `aligned_pairs_opposite_after_doublet` at lines 941–959 has the required hypotheses without an aperiodicity premise. |
+> | Q2 | **Explicitly open, nonblocking** | Both \(\delta_n=o(1)\) and permanent \(\sigma_n<1/8\) remain open. The finite tests establish neither. |
+> | Q3 | **Appropriately deferred** | The Cycle 15 decision requires a π-specific recurrent-complexity mechanism before encoder formalization. |
+> | Q4 | **Evidence limitation retained** | External print pages and original advisory artifacts remain unauthenticated by this reviewer. The central mathematical arguments can be assessed independently. |
+> | Q5 | **Substantially resolved, subject to D18** | The new excerpts establish the asymmetric visitation scope, dipole disjunctivity and non-normality, and the cross-anchor theorem contracts. The inventory and aggregate axiom results remain caller evidence. |
+> | Q6 | **Resolved for checkpoint purposes** | The snapshot explicitly limits the novelty comparison to identified BBP papers and acknowledges that broader priority remains unverified. |
+> | Q7 | **Explicitly open, nonblocking** | The remaining research hypotheses are retained as open obligations across the relevant owners. |
+>
+> For Q5, the supplied signatures specifically establish:
+>
+> - `pi_orbit_and_bbpRecurrence_cofinal_asymmetric_thueMorse` gives both asymmetric conclusions for the π orbit and the left-relaxed conclusion for the recurrence.
+> - `isDisjunctive_dipole17BBPConst` and `not_isNormalInBase_dipole17BBPConst` establish the two advertised mathematical properties.
+> - `globalCrossAnchor_pochhammer_steps_eq` requires \(r\ge2\) and \(k<N_r-2L_r\).
+> - `globalCrossAnchor_den_decomposition5` requires \(r\ge1\) and \(k\le N_r\).
+> - `globalCrossAnchor_shadowMeas_congruence_and_primaryDir` supplies the measurement congruence and primary-direction equality for all natural \(r,k\).
+> - `globalCrossAnchorReal_window_not_mem_Ioo` requires \(r\ge2\) and \(i<L_r\), with natural-number division in the definition of \(L_r\).
+>
+> ## 3. New or remaining defects
+>
+> ### D18 — Medium — The progress snapshot's cross-anchor window length loses natural-number division
+>
+> **Location:** `docs/progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md`, §3, Project Contributions, item 1, first bullet.
+>
+> The snapshot writes
+> \[
+> N_r=\frac{5^{2r}-1}{8},\qquad L_r=N_r/5.
+> \]
+>
+> The supplied Lean declarations define `L := N / 5` in `ℕ`. In ordinary mathematical prose the correct translation is
+> \[
+> L_r=\left\lfloor\frac{N_r}{5}\right\rfloor.
+> \]
+>
+> This affects actual indices. At \(r=2\),
+> \[
+> N_2=78,\qquad L_2=15
+> \]
+> in the Lean declarations. Reading the displayed snapshot formula as ordinary division gives \(L_2=15.6\), making \(i=15\) satisfy the displayed window inequality \(0\le i<L_2\).
+>
+> The supplied theorem establishes the window only for \(0\le i<15\).
+>
+> **Consequence:** The snapshot admits a reading that enlarges the advertised checked avoidance window and changes the Pochhammer-step bound. This prevents full closure of Q5's exact historical-theorem attribution.
+>
+> **Concrete repair:** Write
+> \[
+> N_r=(5^{2r}-1)/8,\qquad
+> L_r=\lfloor N_r/5\rfloor.
+> \]
+> Retain the existing restrictions \(r\ge2\), \(0\le i<L_r\), and \(0\le k<N_r-2L_r\).
+>
+> **Confidence:** High. The correction follows directly from the supplied Lean signatures. No execution is necessary to establish the mathematical distinction.
+>
+> ### D19 — Low — The finite Type II evidence counts degree–prime pairs as distinct primes
+>
+> **Locations:** `docs/m4-non-bbp-candidate-bases.md` §10.1(1) item 2(c), §10.3 probe docstring, corresponding current summaries in `docs/proof-plan.md`, `docs/m4-handoff.md`, `docs/research-log.md`, and the Focused Recheck 1 D14 disposition.
+>
+> The repaired probe increments its counter once for each eligible pair \((d,p)\). A given prime can occur at multiple degrees.
+>
+> For example, \(p=53\) is eligible at both \(d=2\) and \(d=3\).
+>
+> Independent enumeration gives:
+>
+> | \(d\) | Eligible prime count |
+> |---:|---:|
+> | 1 | 1 |
+> | 2 | 4 |
+> | 3 | 4 |
+> | 4 | 6 |
+> | 5 | 8 |
+> | 6 | 8 |
+> | 7 | 7 |
+> | **Total degree–prime pairs** | **38** |
+>
+> The union of the eligible prime sets is
+> \[
+> \{29,37,41,53,61,73,89,97,101,109,113,
+> 137,149,157,173,181,193,197\},
+> \]
+> containing **18 distinct primes**.
+>
+> **Consequence:** All 38 computational checks are legitimate. The wording “all 38 eligible primes” overstates the number of distinct primes represented in the experiment.
+>
+> **Concrete repair:** Use “38 eligible degree–prime pairs covering 18 distinct primes” or simply “38 degree–prime checks” in the active summaries and probe description. The existing counter and receipt value are correct.
+>
+> Preserve the historical reviewer responses verbatim and record the terminology correction in the subsequent caller disposition.
+>
+> **Confidence:** High. The enumeration was independently checked on paper.
+>
+> ### D20 — Low — The probe docstring omits the all-`F` symbolic exception from its periodic classification
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §10.3, embedded `cycle14_probe_v4.py`, introductory docstring, Part A rational-moment and periodic-avoider description.
+>
+> The docstring says the avoiding symbolic words are exclusively cyclic shifts of \(\mu^s(0)^\infty\) for \(s\in\{0,1,2,3\}\), while also explicitly including the constant all-`F` word.
+>
+> At \(s=0\),
+> \[
+> \mu^0(0)^\infty=0^\infty.
+> \]
+> Every cyclic shift is still \(0^\infty\). At \(s\ge1\), each substitution word contains both symbols. Thus \(1^\infty\), representing the all-`F` word, is absent from the stated family of symbolic shifts.
+>
+> The actual `expected_p` construction correctly includes the complement, and §10.1(2) correctly distinguishes the two constant encodings of zero modulo one.
+>
+> **Consequence:** The code and mathematical owner agree. The probe's standalone summary contains a false symbolic classification when read literally.
+>
+> **Concrete repair:** Describe the accepted templates as both constant words together with cyclic shifts of \(\mu^s(0)^\infty\) for \(1\le s\le3\).
+>
+> If the frozen script is revised for D19–D20, refresh its hash, embedding evidence and execution receipts through the existing caller procedure. The proposed edits affect documentation only and have not been executed by this reviewer.
+>
+> **Confidence:** High.
+>
+> ## 4. Nonblocking improvements
+>
+> ### I11 — Specify critical points with nonzero critical value
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §10.2(1), Vieta critical-value paragraph.
+>
+> The intended critical points are the three roots of \(q(t)\) at which \(g(1+t)\ne0\). The function also has critical points at its double zeros, including \(t=\pm i\).
+>
+> **Benefit:** Explicit wording removes an ambiguity in the description of the saddle candidates.
+>
+> **Recommendation:** Replace “The nonzero critical points” with “The critical points with nonzero critical value.” The contour argument and Vieta calculation already use the intended three points.
+>
+> ### I12 — Make the cofinal-union conversion explicit
+>
+> **Location:** Progress snapshot §3, Value to Other Researchers, stepping-stone item 1.
+>
+> The supplied Lean theorem takes a disjunction of two cofinality propositions. The snapshot expresses the input as cofinal membership in their union.
+>
+> These are mathematically equivalent. If the gap condition fails cofinally, it fails beyond some cutoff, and cofinal union membership then forces cofinal upper-wall membership.
+>
+> **Benefit:** A short explanation makes the exact downstream Lean interface visible and avoids suggesting the two propositions have identical syntactic form.
+>
+> **Recommendation:** Add the finite-union cofinality observation immediately before the theorem application, or use the theorem's exact disjunctive premise.
+>
+> ### I13 — Distinguish a period certificate from an exact multiplicative-order certificate
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §10.3 Part A3 and the corresponding `ord_765(16) = 6` descriptions.
+>
+> The assertion
+> ```python
+> require(((16 ** 6) - 1) % 765 == 0, ...)
+> ```
+> certifies that six is a period. That already suffices for the all-shift minimum calculation.
+>
+> The stronger exact-order statement is true independently. Modulo nine the order is three, modulo five it is one, and modulo seventeen it is two.
+>
+> **Benefit:** This makes the distinction between the finite computation and the complete order calculation explicit.
+>
+> **Recommendation:** Either describe the existing assertion as a six-shift period certificate or additionally exclude the proper maximal divisors two and three of six. The proposed extra assertions are unexecuted.
+>
+> ## 5. Open questions or missing evidence
+>
+> **No additional acceptance-blocking open mathematical questions were identified.** Acceptance of the supplied patch remains pending the concrete corrections D18–D20.
+>
+> The following limitations and open research obligations retain their earlier dispositions.
+>
+> - **Q2, Q7:** The asymptotic extra odd-gcd estimate, permanent exponent behavior, cofinal rational BBP gap or wall hits, π-specific recurrent-complexity lower bound, and joint Scout criterion remain open.
+> - **Q3:** The feasibility of a π-specific recurrent-complexity lower-bound mechanism remains a Cycle 15 strategic question. Finite prefixes cannot demonstrate recurrence.
+> - **Q4, Q6:** Broader literature priority and primary-source attribution remain independently unverified. The revised qualifications are adequate for this internal research checkpoint.
+> - **Q5:** The inventory and aggregate axiom-audit counts are accepted as caller receipts. The supplied theorem excerpts resolve the previously missing interface evidence, subject to D18.
+>
+> Universal visitation `V`, `H(Real.pi)`, M4, and `PiHexadecimalDisjunctivity` remain open. These obligations do not prevent acceptance of a correctly scoped Cycle 14 paper-research checkpoint.
+>
+> ## 6. Coverage and limitations
+>
+> ### Guides supplied in full and applied
+>
+> | Guide | Supplied SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `bb7ff24fcff83d0b1a7fa4237a2909fef904376da5c74cb1112a53313fc8df0b` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> ### Direct reviewer inspection
+>
+> I inspected the supplied inline material covering:
+>
+> - All eight staged diff sections, including the two workflow amendments and dated progress snapshot.
+> - Both complete prior reviewer responses and their itemized caller dispositions.
+> - The complete embedded v4 probe and receipt.
+> - The supplied upstream Lean excerpts from `ThueMorseThreshold.lean`, `ThueMorseSubshift.lean`, `OneSidedBBPDisjunctivity.lean`, and `CrossAnchorObstruction.lean`.
+> - The paper arguments, quantifier order, downstream theorem interfaces, finite-probe assertions, strategic retirements and cross-document status claims.
+>
+> Independent paper checks included the modulus-seven certificate, contour orientation, favorable-pair denominator growth, exhaustive subblock count, Type II prefix-survival implication, degree–prime enumeration, periodic symbolic exception and cross-anchor index boundaries.
+>
+> The `AGENTS.md` and `docs/proof-workflow.md` amendments correctly implement the requested progress-snapshot convention. The snapshot remains subordinate to the authoritative mathematical and status owners. No additional workflow architecture is needed.
+>
+> ### Caller-supplied execution evidence
+>
+> | Artifact | Supplied identifier |
+> |---|---|
+> | `scope.json` | `d33897558a6bdca4a00fdb1eb940773b1e5df8d30ea147e2c71ce34ad879f797` |
+> | `diff.patch` | 289,563 bytes, `8fd1b82dbcc624010f91e882957ddc74edea5a3c534dc79f92870175fd3a8af4` |
+> | `cycle14_probe_v4.py` | 45,384 bytes, `7f05622caa94d8e44d37e9a1caa17d0f99b6bbf3716b67090578457e607b04ec` |
+> | `receipt_v4.txt` | 1,905 bytes, `9b02853501b472bb918b1a15e86467d7fa8ba5b64f55da835510c7ce13fc3f3e` |
+> | Initial Review response | 26,432 bytes, `8f9981cc0f772adf91cbf271b5a1b2899ff7568034184385ffd5791758b293c8` |
+> | Focused Recheck 1 response | 25,695 bytes, `eb346e2d88fd26e675fce2ddef9d620363c232ee304388ba552bab4ff3ca63ba` |
+>
+> The ordinary and optimized Python executions, AST float inspection, exact embedding comparisons, prior-response byte comparisons, baseline-prefix preservation, 39 unit tests, 131-file documentation check, whitespace checks, and historical Lean inventory and axiom audits are caller evidence only.
+>
+> **Tool invocations: zero.** No shell, file access, Git operations, builds, probes, network access, meter access, delegation or modifications occurred. No hashes were independently recomputed. Reviewer identity and session telemetry remain subject to supervisor authentication.
+>
+> **Final acceptance disposition:** Retain the principal Cycle 14 mathematical results and proposed Cycle 15 strategy. D1–D17 are substantively resolved, and I1–I10 are implemented. Correct D18–D20 before final acceptance. I11–I13 are nonblocking. No additional open research hypothesis blocks acceptance of this bounded checkpoint.
+
+### Caller Dispositions for Focused Recheck 2 (`01a2b337-569d-7a73-8160-b9e6aef2e411`)
+
+*(Note: Prior review blockquotes and pre-Recheck-2 Caller Dispositions above are preserved unmutated so the historical audit trail matches what Focused Recheck 2 inspected; terminology updates for `D14` are recorded below.)*
+
+- **D18 (Medium — Cross-anchor window length $L_r = \lfloor N_r / 5 \rfloor$ in progress snapshot) — Resolved:** Updated [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) §3 item 1 to write $N_r = (5^{2r} - 1)/8,\; L_r = \lfloor N_r / 5 \rfloor$ explicitly (matching Lean's natural-number division `L := N / 5`, e.g. $N_2 = 78, L_2 = 15$, and completing `Q5` closure).
+- **D19 (Low — Distinguish `38` eligible `(d, p)` degree–prime pairs from `18` distinct primes) — Resolved:** Updated `cycle14_probe_v5.py` Part A2 (`45,835` bytes, SHA-256 `bacb989514ed295c7c3775d77683667355cafcb0cc682d55d097133f1847c449`, `receipt_v5.txt` `1,923` bytes, SHA-256 `2efe3a9d86bdef6d41984c0a244f051663d85dafdb761b9fad2ced2b90ab860b`) to assert both `type2_prime_surv_checks == 38` and `len(type2_distinct_primes) == 18` (`prefix_and_prime_surv_pairs:38_distinct_primes:18`), and updated the probe docstring, [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §10.1(1) item 2(c), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) to state "`38` eligible `(d, p)` degree–prime pairs covering `18` distinct primes" (clarifying the `D14` disposition terminology above).
+- **D20 (Low — Symbolic periodic classification in probe docstring) — Resolved:** Updated the `cycle14_probe_v5.py` introductory docstring to describe the accepted periodic `{0, F}` templates accurately as "exclusively the two constant encodings `{0^infty, F^infty}` of `0 mod 1` together with cyclic shifts of `mu^s(0)^infty` for `s in {1, 2, 3}` (`16` period-dividing-`8` symbolic words)".
+- **I11 (Nonblocking — Specify critical points of $g(1 + t)$ with nonzero critical value) — Implemented:** Updated §10.2(1) of [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) to say "The critical points of $g(1 + t)$ with nonzero critical value (excluding its double zeros at $t = 0, \pm i$)".
+- **I12 (Nonblocking — Explicit finite-union cofinality conversion in progress snapshot) — Implemented:** Added "(equivalently, by finite-union pigeonhole, cofinal gap hits $D_s \in [15/256, 1/16]$ or cofinal upper-wall hits $D_s \ge 271/4096$) plugs directly into the disjunctive premise of..." in [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) §3 stepping-stone item 1.
+- **I13 (Nonblocking — Exact multiplicative-order certificate $\operatorname{ord}_{765}(16) = 6$) — Implemented:** Strengthened `cycle14_probe_v5.py` Part A3 to assert `((16 ** 6) - 1) % 765 == 0 and ((16 ** 2) - 1) % 765 != 0 and ((16 ** 3) - 1) % 765 != 0` (excluding the maximal proper divisors `2` and `3` of `6`) and noted this in §10.1(2) and [`research-log.md`](../research-log.md).
+
+
+### Focused Independent Acceptance Recheck 3 (`01a2b341-5184-7120-982e-feff538480ee`)
+
+- **Reviewer model & session:** Fresh, ephemeral, read-only `gpt-6.3-astra` via `codex exec` (`thread_id = 01a2b341-5184-7120-982e-feff538480ee`, strictly separate from advisory exploration thread `01a2b2d7-1dc0-7bd0-91b1-bc4eaaca29e4`, Initial Review thread `01a2b2fc-003d-7b41-9e85-18d3a501a56a`, Focused Recheck 1 thread `01a2b325-035a-7421-a30c-e52ff0cffc6c`, and Focused Recheck 2 thread `01a2b337-569d-7a73-8160-b9e6aef2e411`).
+- **Packet & telemetry:** `/tmp/pi-m4-cycle14-recheck3-20261226/` (`scope.json` SHA-256 `1d5436ceeeb43a9c404c8d7f3d9da2173695cb231ad43b919e1958cc522ecda4`, `diff.patch` `323,266` bytes, SHA-256 `41d74f553de9ab27647b9b8d048f6cec1e15b89749271a09d6c2ce75bc9a981d`; `review_prompt.md` `414,871` bytes, SHA-256 `1bcfc90e261433b9dcfc3448ec056a054bab6cb412a9a4aec19c71cc78d1097d`; `review_response.md` `25,226` UTF-8 bytes without trailing newline, SHA-256 `79e13bd9a224ce74c73833756ebd3f3fab96f3c2061dc44ac5ff0ec361dc0d85`; `events.jsonl` `27,018` bytes, SHA-256 `ddb8f8559cffbfe38ee871a18b79510c541f484d1cf97d3e8e49b1d1a44f99ef`; `0` tool invocations, `input_tokens = 147,840`, `output_tokens = 8,724`, `reasoning_output_tokens = 2,527`, elapsed `3m35s`, exit `0`; OpenAI `m4-usage` meter `91% → 91%` remaining on `reset_at = 2027-01-02T04:13:57.000000Z` across `16:48:23.788195Z` to `16:53:28.913735Z`, `0` integer percentage points drop across all five Cycle 14 Astra invocations, `credit_balance = 31793.4978140000` unchanged).
+- **Guides supplied in full inline:** `AGENTS.md` (`bb7ff24fcff83d0b1a7fa4237a2909fef904376da5c74cb1112a53313fc8df0b`), `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`), `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`), `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+- **Summary of findings:** **Accepted Cycle 14** (`20` prior defects `D1–D20` verified resolved, `0` new or remaining defects, `13` prior improvements `I1–I13` verified implemented, `1` optional nonblocking clarification `I14`, and `0` acceptance-blocking questions).
+
+#### Complete Verbatim Response (`01a2b341-5184-7120-982e-feff538480ee`)
+
+> # Focused Independent Acceptance Recheck 3 — Research Cycle 14
+>
+> ## 1. Verdict
+>
+> **Accept Cycle 14 as a bounded paper-research and exact-arithmetic checkpoint.** All 20 previously identified defects are substantively resolved, all 13 prior nonblocking improvements are implemented, and no acceptance-blocking questions remain. I found no new mathematical defect or consequential regression in the supplied eight-file patch.
+>
+> The principal results survive independent mathematical inspection. The strategic decisions for Cycle 15 are justified, particularly prioritizing the linear critical-avoidance complexity consequence and requiring sequence-specific denominator information for the Scout.
+>
+> **Reviewed revision**
+>
+> - Branch `m4/bbp-5adic`
+> - Baseline `5bd5eb97fca565f8f1fd9c56934ca8880b7ec773`
+> - Eight staged documentation paths, zero Lean files modified
+> - Supplied patch SHA-256 `41d74f553de9ab27647b9b8d048f6cec1e15b89749271a09d6c2ce75bc9a981d`
+>
+> ### Principal obligations
+>
+> | Obligation | Independent assessment |
+> |---|---|
+> | Formal eight-channel period kernel and unrestricted interpolation | Supported on paper |
+> | Type II coefficient-denominator and interior-root bounds | Supported on paper |
+> | Conditional Type II prime survival | Supported, with finite evidence covering 38 degree–prime pairs and 18 distinct primes |
+> | Rational carry classification and periodic critical avoidance | Supported on paper |
+> | Rational telescoping exclusion | Supported under the stated coefficient and denominator hypotheses |
+> | Quasipolynomial recurrent-word complexity | Supported for every irrational solution of \(\mathcal K(X)\) |
+> | Linear critical-avoidance complexity | Supported by the supplied Lean consequence and paper counting argument |
+> | `(S1-D)` guaranteed positive exponent | Supported on paper for the stated open exponent range |
+> | Corner saddle, favorable-pair selection and exponential odd-denominator growth | Supported on paper |
+> | Primitive carry solver and prescribed-divisor obstruction | Supported within their stated quantifiers and computational limits |
+> | Progress snapshot and workflow amendments | Supported |
+>
+> Cycle 14 establishes no new Lean declarations. Universal visitation, the unconditional supercritical visitation objective, M4 and π disjunctivity remain open.
+>
+> ## 2. Verification of prior findings
+>
+> ### D18–D20 — Focused Recheck 2 defects
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | D18 | **Resolved** | The progress snapshot now explicitly uses \(L_r=\lfloor N_r/5\rfloor\), matching Lean natural-number division and preserving the checked window and step restrictions. |
+> | D19 | **Resolved** | The mathematical owner, probe, receipt, plan, handoff and research log consistently distinguish 38 degree–prime pairs from 18 distinct primes. Both counts are explicitly asserted. |
+> | D20 | **Resolved** | The v5 docstring correctly includes both constant symbolic encodings and the cyclic shifts for substitution depths \(1,2,3\). The implementation and mathematical classification agree. |
+>
+> #### D18 — Cross-anchor index boundaries
+>
+> **Location:** `docs/progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md`, §3, Project Contributions, item 1.
+>
+> The repaired statement gives
+>
+> \[
+> N_r=\frac{5^{2r}-1}{8},
+> \qquad
+> L_r=\left\lfloor\frac{N_r}{5}\right\rfloor .
+> \]
+>
+> At \(r=2\), this yields \(N_2=78\) and \(L_2=15\). Consequently:
+>
+> - The avoidance window contains exactly \(i=0,\ldots,14\).
+> - The Pochhammer-step agreement covers \(k=0,\ldots,47\).
+>
+> These agree with the supplied declarations `globalCrossAnchorReal_window_not_mem_Ioo` and `globalCrossAnchor_pochhammer_steps_eq`.
+>
+> The denominator decomposition is available on the larger domain \(r\ge1,\ k\le N_r\), which contains the displayed admissible-step range. The measurement congruence and primary-direction theorem applies for all natural \(r,k\).
+>
+> The repaired snapshot therefore closes the remaining indexed-theorem attribution issue under Q5.
+>
+> #### D19 — Degree–prime enumeration
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §10.1(1), item 2(c), and §10.3 Part A2.
+>
+> I independently enumerated the eligible primes under
+>
+> \[
+> 16d+1<p\le32d-3,\qquad p\equiv1\pmod4.
+> \]
+>
+> | \(d\) | Eligible primes | Count |
+> |---:|---|---:|
+> | 1 | 29 | 1 |
+> | 2 | 37, 41, 53, 61 | 4 |
+> | 3 | 53, 61, 73, 89 | 4 |
+> | 4 | 73, 89, 97, 101, 109, 113 | 6 |
+> | 5 | 89, 97, 101, 109, 113, 137, 149, 157 | 8 |
+> | 6 | 101, 109, 113, 137, 149, 157, 173, 181 | 8 |
+> | 7 | 137, 149, 157, 173, 181, 193, 197 | 7 |
+> | **Total** | **18 distinct primes** | **38 pairs** |
+>
+> The v5 implementation maintains both a per-pair counter and a set of distinct primes. It checks
+>
+> ```python
+> require(type2_prime_surv_checks == 38 and len(type2_distinct_primes) == 18,
+>         ...)
+> ```
+>
+> The supplied receipt reports
+>
+> ```text
+> prefix_and_prime_surv_pairs:38_distinct_primes:18
+> ```
+>
+> The earlier D14 checks remain intact. Each eligible pair requires uniqueness and the correct range of \(m_p\), a \(p\)-integral nonvanishing truncated prefix, exclusion from \(H_{4d}\), and survival in the final reduced denominator.
+>
+> The retained historical D14 wording is explicitly superseded by the latest caller disposition. Preserving the historical responses is appropriate.
+>
+> #### D20 — Symbolic periodic classification
+>
+> **Location:** §10.3, embedded `cycle14_probe_v5.py`, introductory docstring and Part A3.
+>
+> The accepted symbolic templates of period dividing eight consist of
+>
+> \[
+> \{0^\infty,1^\infty\}
+> \;\cup\;
+> \bigcup_{s=1}^{3}
+> \operatorname{Orb}_{\mathrm{shift}}\bigl(\mu^s(0)^\infty\bigr).
+> \]
+>
+> The respective counts are
+>
+> \[
+> 2+2+4+8=16.
+> \]
+>
+> The two constant words represent the same fractional value modulo one. The other fourteen words have nonconstant periodic tails.
+>
+> The repaired docstring correctly describes that distinction. The `expected_p` construction includes both complementary templates, and the exact-set comparison covers all \(510=\sum_{p=1}^8 2^p\) templates.
+>
+> The symbolic exception has been repaired without weakening the periodic classification.
+>
+> ### I11–I13 — Focused Recheck 2 improvements
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | I11 | **Implemented** | The Vieta paragraph specifies critical points with nonzero critical value and correctly excludes the double zeros \(0,\pm i\). |
+> | I12 | **Implemented** | The progress snapshot explicitly converts cofinal union membership into the disjunction of cofinality propositions consumed by the checked Lean theorem. |
+> | I13 | **Implemented** | The probe now certifies exact multiplicative order six by checking the sixth power and excluding the maximal proper divisors two and three. |
+>
+> #### I11 — Critical-point terminology
+>
+> For
+>
+> \[
+> g(1+t)=\frac{t^2(t^2+1)^2}{(1+t)^3},
+> \]
+>
+> away from its zeros and pole,
+>
+> \[
+> \frac{d}{dt}\log g(1+t)
+> =
+> \frac{3t^3+6t^2-t+2}{t(t^2+1)(1+t)}.
+> \]
+>
+> The repaired description identifies precisely the three roots governing the nonzero critical values. The double zeros are correctly excluded from the saddle-candidate statement. This clarification leaves the critical-value product and contour argument unchanged.
+>
+> #### I12 — Cofinal union conversion
+>
+> Let \(G(s)\) denote gap membership and \(U(s)\) upper-wall membership. The equivalence used in the snapshot is
+>
+> \[
+> \bigl(\forall N,\exists s\ge N,\ G(s)\lor U(s)\bigr)
+> \iff
+> \bigl(\forall N,\exists s\ge N,\ G(s)\bigr)
+> \lor
+> \bigl(\forall N,\exists s\ge N,\ U(s)\bigr).
+> \]
+>
+> If the first disjunct on the right fails, there exists a cutoff beyond which \(G\) never holds. Applying cofinal union membership beyond that cutoff establishes the second disjunct.
+>
+> The circle norm is bounded above by \(1/2\), so the upper-wall interval and the theorem's lower-bound formulation agree. The resulting premise matches `bbp_supercritical_mem_Ioo_of_parity_free_gap_or_upper_wall` at supplied lines 2593–2603.
+>
+> #### I13 — Exact multiplicative order
+>
+> The new assertions are sufficient. Direct modular calculation gives
+>
+> \[
+> 16^2\equiv256,\qquad
+> 16^3\equiv271,\qquad
+> 16^6\equiv1\pmod{765}.
+> \]
+>
+> Neither \(2\) nor \(3\) is an order, and every proper divisor of six divides one of them. Hence
+>
+> \[
+> \operatorname{ord}_{765}(16)=6.
+> \]
+>
+> The six tested shifts exhaust all shifts for the specified rational example. The mathematical owner, code and research log now agree on the stronger certificate.
+>
+> ### D1–D17 — Earlier defects
+>
+> **All seventeen earlier defects remain substantively resolved.**
+>
+> | ID | Independent recheck |
+> |---|---|
+> | D1 | The guaranteed range is consistently \(0<\sigma<(b-c)/(a+c)\approx0.068047\). The explicit \(1/15\) lies inside it. The endpoint remains open, and the quoted necessary extra-gcd thresholds are conservative. |
+> | D2 | The corrected continuous density represents \(G(n)-G(n+1)/16\). The atom \(187/153\) corrects the zeroth moment from \(271/153\) to \(458/153\). The exact moment checks remain present. |
+> | D3 | The orthogonality indices are \(0\le h<d\), with \(k=4d+h\). The auxiliary rational function and Padé numerator retain distinct notation. |
+> | D4 | The four shifted progression products supply \(\operatorname{odd}(d!)^4\) divisibility. The resulting logarithmic bound and the \(d=84,j=29,p=73\) counterexample remain valid. |
+> | D5 | Odd-denominator integrality and the exclusion under \(0<M(n)\le M(0)=47/15\) are distinguished. The counterexample with integer sum four is preserved. |
+> | D6 | The corner-saddle derivation gives two equal oriented half-Gaussian contributions and a nonzero leading coefficient. The modulus-seven argument establishes nonreality of the critical value. |
+> | D7 | Valuation control applies to both dyadic-pair members. The analytic lower bound selects at least one favorable member. Rational separation establishes exponential odd-denominator growth. |
+> | D8 | The prescribed-divisor obstruction retains its existential witness, permitted divisor range, growing cofactor and dyadic-window restrictions. The strategic retirement respects those quantifiers. |
+> | D9 | The combined inequality `mk_cnt + sv_cnt <= 2*m_sh + 1` and separate survivor bound are checked across the 1,098 phase vectors. |
+> | D10 | The 510 templates, exact telescoping remainders, six-shift calculation, finite exponent observations and unique failing carry row remain supported. |
+> | D11 | The Cycle 13 scaled-error factors are retained. Cycle 14 canonical Padé growth remains explicitly finite. The asymptotic exponent questions remain open. |
+> | D12 | The cubic irreducibility certificate uses the correct modulus seven, and the incoming contour differential and reversed integration limits have the correct signs. |
+> | D13 | The exhaustive subblock enumeration includes \(U+V=256\). Its five admissible sums give \(768\) ordered pairs and \(2,304\) subinterval checks. |
+> | D14 | The probe directly checks truncated-prefix nonvanishing separately from final denominator survival. D19 corrects the count terminology. |
+> | D15 | The rational classification retains its eventual periodic-tail qualification. The complexity implication consistently refers to the same subject \(\pi\). |
+> | D16 | The snapshot distinguishes the checked BBP gateway, hybrid subshift/counting consequence and conditional paper Cantor-proximity route, including their different conclusion strengths. |
+> | D17 | The snapshot records focused review and publication as pending, retains its historical timestamp, and lists the outstanding mathematical obligations. |
+>
+> ### Independent mathematical checks on the principal dependencies
+>
+> I re-examined the following higher-consequence implications while checking for regressions.
+>
+> **Eight-channel interpolation.** The \(8m\) moment equations for the \(8m\) coefficients of \(T\) form the stated nonsingular Cauchy system. The resulting vanishing of the first \(8m-1\) moments yields order \(9m-1\) after multiplication by \(z^m\). Evaluation at \(1/16\) preserves the specified period coefficient and rational term. The construction supports the retirement of an unrestricted barrier based solely on vanishing order and formal period cancellation.
+>
+> **Type II root and denominator bounds.** The substitution \(t=x^8\) transforms the orthogonality system into distinct ordinary monomials. If fewer than \(4d\) interior sign changes occurred, the specified sparse test polynomial would have exactly the prescribed positive roots, all simple, by Descartes' rule. Its product with \(P_d(x^8)\) would have constant sign, contradicting orthogonality. The common-denominator proof separately establishes \(\log H_{4d}=O(d)\). Neither result is used to assert unconditional post-evaluation divergence.
+>
+> **Rational carry classification.** For an odd reduced denominator component \(Q>1\), two consecutive sufficiently large scales force both \(Q\mid16^\ell+1\) and \(Q\mid16^{2\ell}+1\). Their common divisor divides two, contradicting oddness. This establishes the rational classification without assuming compatible offsets.
+>
+> **Recurrent-word complexity.** For fixed \(X,K\), the offsets \(S_k\) are fixed before counting words. A single residue \(t\bmod2^K\) therefore determines all local phases. The three-residue subblock lemma bounds reconstruction choices on each marked interval. Injectivity of the surviving positions modulo \(2^k\) bounds internal component cuts and gives
+>
+> \[
+> c_0+\sum_{k=1}^m d_k\le2m+1.
+> \]
+>
+> The reference intervals lie strictly to the left of their corresponding marked intervals. Multiplying the shell bounds, the initial-digit choices and the phase choices gives
+>
+> \[
+> p_{\mathrm{rec}}(2^K;X)
+> \le
+> 2^K16^{K+1}3^{K(K+1)}.
+> \]
+>
+> The stronger linear consequence of actual critical avoidance follows separately from the supplied subshift theorem and the two-tile argument.
+>
+> **Scout exponent and favorable subsequence.** The analytic and arithmetic estimates give
+>
+> \[
+> Q_n\le \exp((a+c+o(1))n),
+> \qquad
+> |e_n|\le\exp(-(b-c+o(1))n).
+> \]
+>
+> Their combination establishes the stated open guaranteed exponent range. The corrected nonreal saddle argument supplies a favorable member of each sufficiently late adjacent pair.
+>
+> For successive favorable dyadic members \(m=n_{j-1}\), \(n=n_j\), the separation of their absolute approximation errors implies distinct reduced rationals. Consequently,
+>
+> \[
+> q_n\ge
+> \frac{\exp((a+b+o(1))m)}{2q_m}
+> \ge
+> \exp((b-c+o(1))m).
+> \]
+>
+> Since \(n=2m+O(1)\) and \(v_2(q_n)=O(\log n)\),
+>
+> \[
+> Q_{n_j}\ge
+> \exp\left(\left(\frac{b-c}{2}+o(1)\right)n_j\right).
+> \]
+>
+> This justifies the positive denominator in the favorable-subsequence exponent formula. The finite observations provide no asymptotic upper bound on the additional odd-gcd gain.
+>
+> **Prescribed-divisor obstruction.** The construction supplies enough representatives in the chosen residue class to impose primitivity at 17 as well as coprimality with \(q\). The identity \(aq-bP=1\) and the exact digit-flip representation give the claimed residual bound. The obstruction applies to arguments using only the stated divisor and window information. Its scope is accurately retained.
+>
+> ### I1–I10 — Earlier improvements
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | I1 | **Implemented** | Periodic alignment extension, descent and the even/odd-shift converse remain available. |
+> | I2 | **Implemented** | All five admissible full-block sums and all three proper-subblock residues are exercised. |
+> | I3 | **Implemented** | The primitive oracle is independent of the solver's nearest-coprime routines, and the capped enclosure path is exercised. |
+> | I4 | **Implemented** | The checked eventual-factor consequence and two-tile counting argument support the linear complexity bound. |
+> | I5 | **Implemented** | The mathematical owner and plan distinguish exceeding the explicit quasipolynomial bound from super-quasipolynomial growth. |
+> | I6 | **Implemented** | Growing odd denominators, approximation quality and primitive exclusion are required on the same subsequence. |
+> | I7 | **Implemented** | The surviving sets, residue subsets and component counts are explicitly defined in the paper proof. |
+> | I8 | **Implemented** | The polynomial substitution and Descartes argument make the interior-root proof self-contained. |
+> | I9 | **Implemented** | The independent \(Q=1001,k=4\) scan requires the exact minimum \(447406503\), alongside the completed search and capped enclosure. |
+> | I10 | **Implemented** | The seven central-coefficient valuation checks and six reduced-denominator valuation checks are distinguished. The private lemma is cited at line 941. |
+>
+> ### Q1–Q7 — Earlier questions and evidence limitations
+>
+> | ID | Current disposition | Independent assessment |
+> |---|---|---|
+> | Q1 | **Resolved** | The supplied private alignment lemma at lines 941–959 has the required hypotheses without an aperiodicity premise. |
+> | Q2 | **Explicitly open, nonblocking** | Neither \(\delta_n=o(1)\) nor permanent \(\sigma_n<1/8\) follows from the finite samples. Both remain open. |
+> | Q3 | **Appropriately deferred** | A π-specific recurrent-complexity lower-bound mechanism remains a Cycle 15 investment question. |
+> | Q4 | **Evidence limitation retained** | External print pages and original advisory artifacts remain independently unauthenticated. The principal mathematical arguments can be assessed from the supplied derivations. |
+> | Q5 | **Resolved for checkpoint purposes** | The supplied Lean signatures and D18 repair support the historical theorem scopes. The aggregate inventory and axiom results remain caller evidence. |
+> | Q6 | **Resolved for checkpoint purposes** | The snapshot limits its comparison to identified BBP papers and explicitly preserves uncertainty about broader publication priority. |
+> | Q7 | **Explicitly open, nonblocking** | The stronger mathematical objectives and outstanding Scout hypotheses remain recorded. |
+>
+> ## 3. New or remaining defects
+>
+> **None.**
+>
+> I found no remaining correctness, mathematical-meaning, trust, status or consequential workflow defect in the supplied scope.
+>
+> The historical review blockquotes and earlier caller dispositions contain superseded statements, including earlier modulus, enumeration and terminology errors. Their subsequent corrections are explicitly recorded. Their preservation does not constitute a regression in the active claims.
+>
+> ## 4. Nonblocking improvements
+>
+> ### I14 — Make the finite-length complexity contradiction explicit
+>
+> **Location:** Progress snapshot §3, Value to Other Researchers, stepping-stone item 2, and `docs/proof-plan.md` current M4 priorities, Core decision.
+>
+> **Benefit:** The paper counting argument supplies a more precise sufficient condition than an asymptotic superlinear lower bound. Making that distinction explicit could help the next strategy review evaluate narrower π-specific targets.
+>
+> For every \(N\ge1\), actual critical avoidance implies
+>
+> \[
+> p_{\mathrm{rec}}(N;\pi)
+> \le4\cdot2^{\lceil\log_2N\rceil}<8N.
+> \]
+>
+> Consequently, it suffices to establish for **one** length \(N\) that
+>
+> \[
+> p_{\mathrm{rec}}(N;\pi)>
+> 4\cdot2^{\lceil\log_2N\rceil}.
+> \]
+>
+> The snapshot already mentions exceeding \(8N\). Its placement under the description of superlinear growth could obscure the distinction between a single-length violation and an asymptotic growth assertion.
+>
+> **Recommendation:** At the Cycle 15 strategy review, distinguish the single-length recurrent-factor criterion from the stronger asymptotic superlinear criterion. Preserve the requirement that the counted words occur infinitely often. Finite-prefix occurrence data alone cannot establish either criterion.
+>
+> **Scope and cost:** Optional clarification for the next strategy review. Minimal documentation cost. No additional Lean or probe work is required for Cycle 14 acceptance.
+>
+> **Confidence:** High in the mathematical implication. Its usefulness as a source of tractable π-specific lower bounds remains unknown.
+>
+> ## 5. Open questions or missing evidence
+>
+> **No open question or missing evidence blocks Cycle 14 acceptance within its stated scope.**
+>
+> The following earlier limitations retain their dispositions:
+>
+> - **Q2 and Q7:** The asymptotic extra odd-gcd estimate, permanent exponent behavior, cofinal rational BBP gap or upper-wall hits, and joint approximation/carry-exclusion criterion remain open.
+> - **Q3:** A π-specific mechanism establishing sufficiently many recurrent words remains unidentified.
+> - **Q4 and Q6:** External primary-source attribution and broader literature priority remain independently unverified.
+> - **Q5:** The aggregate Lean inventory and axiom-audit results are supported by the caller's receipts. The relevant historical theorem interfaces are supported by direct inspection of the supplied excerpts.
+>
+> The strategic decision to defer encoder formalization until a π-specific lower-bound mechanism is identified remains justified. Likewise, the Scout's finite solver results do not supply its missing asymptotic or sequence-specific arithmetic input.
+>
+> Universal visitation `V`, `H(Real.pi)`, M4 and `PiHexadecimalDisjunctivity` remain unresolved. These obligations govern stronger milestones.
+>
+> ## 6. Coverage and limitations
+>
+> ### Guides supplied in full and applied
+>
+> | Guide | Supplied SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `bb7ff24fcff83d0b1a7fa4237a2909fef904376da5c74cb1112a53313fc8df0b` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> I applied the mathematical guide to the paper derivations, quantifiers, separating examples and upstream theorem interfaces. I applied the strategy and tooling guide to the computational evidence, route retirements, downstream obligations and workflow amendments.
+>
+> ### Direct reviewer inspection
+>
+> I inspected the supplied inline material covering:
+>
+> - All eight staged diff sections.
+> - The complete Initial Review, Focused Recheck 1 and Focused Recheck 2 responses and their itemized caller dispositions.
+> - The complete embedded `cycle14_probe_v5.py` and `receipt_v5.txt`.
+> - The supplied upstream Lean excerpts from `ThueMorseThreshold.lean`, `ThueMorseSubshift.lean`, `OneSidedBBPDisjunctivity.lean` and `CrossAnchorObstruction.lean`.
+> - The mathematical arguments, computational assertions, strategic decisions, cross-document claims and progress-update conventions.
+>
+> Independent paper checks included the cross-anchor index boundaries, degree–prime enumeration, complementary symbolic exception, critical-point derivative, cofinal-union equivalence, exact multiplicative order, interpolation dimensions, Type II root and denominator arguments, carry reconstruction, favorable-subsequence growth and prescribed-divisor construction.
+>
+> The `AGENTS.md` and `docs/proof-workflow.md` amendments implement the requested progress-update convention. The dated snapshot remains subordinate to the authoritative mathematical and status records.
+>
+> ### Caller-supplied execution evidence
+>
+> The following identifiers and execution results were supplied by the caller.
+>
+> | Artifact | Supplied identifier |
+> |---|---|
+> | `scope.json` | `1d5436ceeeb43a9c404c8d7f3d9da2173695cb231ad43b919e1958cc522ecda4` |
+> | `diff.patch` | 323,266 bytes, `41d74f553de9ab27647b9b8d048f6cec1e15b89749271a09d6c2ce75bc9a981d` |
+> | `cycle14_probe_v5.py` | 45,835 bytes, `bacb989514ed295c7c3775d77683667355cafcb0cc682d55d097133f1847c449` |
+> | `receipt_v5.txt` | 1,923 bytes, `2efe3a9d86bdef6d41984c0a244f051663d85dafdb761b9fad2ced2b90ab860b` |
+> | Initial Review response | 26,432 bytes, `8f9981cc0f772adf91cbf271b5a1b2899ff7568034184385ffd5791758b293c8` |
+> | Focused Recheck 1 response | 25,695 bytes, `eb346e2d88fd26e675fce2ddef9d620363c232ee304388ba552bab4ff3ca63ba` |
+> | Focused Recheck 2 response | 24,525 bytes, `d6f06ee10e2469aaf9426a978ff89501cbc1ebe7047a29df1ae991ed6494c934` |
+>
+> I did not independently reproduce the ordinary and optimized Python executions, AST float inspection, exact embedding comparisons, historical response byte comparisons, baseline-prefix preservation, 39 unit tests, 131-file documentation check, whitespace checks, or historical Lean inventory and axiom audits.
+>
+> **Tool invocations: zero.** No shell commands, file access, Git operations, builds, probe execution, network access, usage-meter access, delegation or modifications occurred. No hashes were recomputed. Reviewer identity and session telemetry remain subject to supervisor authentication.
+>
+> ### Final acceptance disposition
+>
+> | Category | Result |
+> |---|---|
+> | Previously identified defects | **20 resolved** |
+> | Remaining or new defects | **0** |
+> | Prior nonblocking improvements | **13 implemented** |
+> | New nonblocking improvements | **1 — I14** |
+> | Acceptance-blocking questions | **0** |
+> | Mathematical checkpoint | **Accept** |
+> | Strategic checkpoint | **Accept** |
+>
+> **Independent acceptance review passes for the supplied Cycle 14 patch.** I14 is optional and does not require another substantive acceptance recheck. This verdict covers the bounded research checkpoint and its documentation. It does not establish completion of M4, authorize Cycle 15 execution, or establish publication status beyond the caller-supplied baseline.
+
+### Caller Dispositions for Focused Recheck 3 (`01a2b341-5184-7120-982e-feff538480ee`)
+
+- **D1–D20, I1–I13, Q1–Q7:** All `20` defects (`D1–D20`) and all `13` prior nonblocking improvements (`I1–I13`) verified resolved/implemented (`0` remaining defects; `Q1, Q5, Q6` resolved, `Q2, Q3, Q7` preserved as open research obligations/Cycle 15 strategy questions, and `Q4` accepted as a nonblocking external-print-source limitation, `0` blocking open questions).
+- **I14 (Nonblocking — Distinguish single-length recurrent-factor violation $p_{\mathrm{rec}}(N; \pi) > 4 \cdot 2^{\lceil\log_2 N\rceil}$ from asymptotic superlinear growth) — Implemented:** Updated [`proof-plan.md`](../proof-plan.md) (`#current-m4-priorities`, Core decision column) and [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md) (§3 stepping-stone item 2) to state explicitly that because actual critical avoidance implies $p_{\mathrm{rec}}(N; \pi) \le 4 \cdot 2^{\lceil\log_2 N\rceil} < 8N$ for every $N \ge 1$, establishing **either** a single-length recurrent-factor violation $\exists N \ge 1,\; p_{\mathrm{rec}}(N; \pi) > 4 \cdot 2^{\lceil\log_2 N\rceil}$ **or** asymptotic superlinear recurrent growth (with counted words occurring infinitely often, which finite prefixes cannot certify) suffices to refute $A(\pi)$. Only this single nonblocking `I14` clarification and factual acceptance-closeout / user-directed pre-Cycle-15 pause metadata updates in [`progress-update-for-cycle-0014-2026-12-26T08:07.md`](../progress-updates/progress-update-for-cycle-0014-2026-12-26T08:07.md), [`m4-handoff.md`](../m4-handoff.md), [`research-log.md`](../research-log.md), and this review record follow Focused Recheck 3.
