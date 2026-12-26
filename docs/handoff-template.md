@@ -4,6 +4,20 @@ Copy this structure into a milestone-specific handoff. Keep it concise and
 dated; link evidence instead of copying logs or the whole roadmap. A historical
 handoff describes its checkout at that time, not a future authorization.
 
+## Plain-English Frame Card (research milestones)
+
+For open research milestones, keep five lines in everyday plain language (no
+project-defined Lean names, internal variable/label codes, or unexplained
+specialist terminology; keep technical details in the surrounding handoff below
+the card) at the top of the active checkpoint, refreshed at strategy reviews
+and session/budget handoffs without pausing unattended work:
+
+1. **Main Goal:** Plain-language statement of what we are trying to prove.
+2. **Main Approach (~80% provisional pilot):** The idea or representation currently receiving most of our effort.
+3. **What This Leaves Out About π:** Everyday description of familiar facts or alternative ways of describing π that our main approach currently ignores.
+4. **Backup Approach (~20% provisional pilot):** A genuinely different angle being tested cheaply on paper/arithmetic first (or `"None active"` with a plain reason).
+5. **Where We Might Be Fooling Ourselves:** One blunt sentence naming the biggest risk that our current main approach will stall, plus any pending or executed change of main approach.
+
 ## Baseline and authorized endpoint
 
 - Date, milestone/substeps, branch, starting commit, and preserved unrelated work.

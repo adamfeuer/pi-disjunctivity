@@ -17,7 +17,15 @@ estimate before discovery can resume.
 B1–B3 are checked; [the B3 handoff](b3-handoff.md) records their latest acceptance
 boundary. B4's general transfer retains late visitation and vanishing-error
 premises; B3 supplies the latter for the BBP tail. P3 retains open-interval
-visitation. Hπ, T and π disjunctivity remain open. M5 final assembly is separate.
+visitation. Because B2–B4 connect `V` and arbitrarily late open-interval visits
+of `Int.fract ((16 : ℝ) ^ n * Real.pi)` bidirectionally (and
+[AffineOrbit.lean](../PiDisjunctivity/AffineOrbit.lean) extends this to
+`(r : ℝ) * Real.pi + (s : ℝ)` for any fixed `r s : ℚ` with `r ≠ 0`, chosen
+outside the interval and threshold quantifiers), non-BBP routes establishing
+late open-interval visits for `Real.pi` (or such a fixed rational-affine
+transform) are equally valid M4 paths under the
+[basis-point audit and `Gate 0`–`Gate 3` funnel](meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration).
+Hπ, T and π disjunctivity remain open. M5 final assembly is separate.
 Do not repeat completed supporting proofs or the [tooling milestone](b2-improvements-handoff.md).
 
 Executed prompts are retained under
