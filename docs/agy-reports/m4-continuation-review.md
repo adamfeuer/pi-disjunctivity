@@ -16700,3 +16700,1247 @@ The 4-path scope (3 initial paths plus this review record) is:
 - **D1–D7, I1–I6, & Q1–Q2:** All `7` defects (`D1–D7`), `6` improvements (`I1–I6`), and `2` evidence questions (`Q1–Q2`) confirmed resolved/implemented (`0` remaining defects, `0` remaining questions).
 - **I7 (New, Nonblocking — Inline definitions of `S_n` and anchor parameters `N_r, k_r, L_r` alongside Walkthroughs B and D) — Deferred to the standalone paper / next briefing revision pass:** Deferred so the accepted three-file reader-facing diff (`docs/multi-gate-filter-briefing.md`, `README.md`, `docs/standalone-paper-draft.md`) remains byte-for-byte identical to the approved Recheck 2 patch (`SHA-256 439e0b3103d7def812d1b39c9bd3dddd00753c8defabfaeb0b55416c34d64ecf`); the exact definitions `S_n = ∑_{j=0}^n 16^(n-j) A(j)`, `N_r = (5^(2r) - 1) / 8`, `k_r = ⌊N_r / 2⌋`, and `L_r = ⌊N_r / 5⌋` (`r ≥ 2`) are already stated in [README.md](../../README.md) and the linked Cycle 4–6 notes/modules.
 - **Whole-cycle acceptance summary (Multi-gate filter briefing, baseline `35a4e307ae4885215303da9b081b8b7e04b41a41`):** `3` independent read-only ChatGPT Astra `gpt-6.3-astra` review passes (`01a2afa8-8a95-7a90-8768-b65c7c3b692d`, `01a2afaf-d227-7100-9e6a-7e7a6c7a864d`, `01a2afb5-3d4a-7251-9d2d-f9201e05e119`), `7` documentation defects (`D1–D7`) fixed (`0` remaining), `6` nonblocking improvements (`I1–I6`) implemented (`1` nonblocking improvement `I7` deferred with recorded rationale), and `2` evidence questions (`Q1–Q2`) resolved (`0` remaining). Subsequent edits to `docs/agy-reports/m4-continuation-review.md`, `docs/m4-handoff.md`, and `docs/research-log.md` record final review receipts and usage checkpoints only (`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open).
+
+## Research cycle 7 — 2026-12-25 / 2026-12-26 UTC
+
+### Advisory exploration consultation (strictly separate from acceptance review)
+
+- **Carbon pre-consultation provisional record:** `cycle7_carbon_provisional.md` (`4,184` bytes, SHA-256 `66733c1b6603a8a0004b285172c2e74748eaaccc73c2700b929601196e4eb4a7`, recorded before launching Astra exploration and withheld from the exploration packet).
+- **Advisory Astra exploration session:** `01a2ae8d-e06b-7ac1-95fc-d59c7dca2639` (`gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral`, packet `/tmp/pi-m4-cycle7-explore-20261225/explore_packet.md` -> response `/tmp/pi-m4-cycle7-explore-20261225/explore_response.md`). Advisory mathematical exploration only; excluded from serving as the changed-file acceptance reviewer under `docs/gemini-review.md`.
+
+### Independent Astra changed-file acceptance review — Cycle 7
+
+- **Initial review pass (`01a2b02f-3abc-7ab0-8987-ceb1aafda024`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`277,369` input tokens [`147,521` cached] + `8,282` output tokens [`3,933` reasoning], `3m31s` wall time, exit `0`, strictly separate from advisory exploration session `01a2ae8d-e06b-7ac1-95fc-d59c7dca2639`).
+  - Reviewed baseline & 10-file staged diff: baseline `ce37b5a88cb2db5dca5700ac7979546a734388cd` (`origin/m4/bbp-5adic`), staged diff `/tmp/pi-m4-cycle7-review-20261226/diff.patch` (`275,943` bytes, `SHA-256 45676a80b57bc18292065e8412d5e3e1b063f9d9cbdc5a094487ca7c48840d55`), inline packet `/tmp/pi-m4-cycle7-review-20261226/review_packet.md` (`346,758` bytes, `SHA-256 ff6e643edda1067385f31511a11af5fb1f2dba251d5fb1d3d8b8f546d46110a8`).
+  - Supplied guides (all four supplied in full inline):
+    - `AGENTS.md` (`aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc`),
+    - `docs/gemini-review.md` (`aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251`).
+  - OpenAI meter before & after: `95%` remaining (`2026-12-26T02:24:55.052397Z`) -> `94%` remaining (`2026-12-26T02:34:12.683716Z`, `reset_at: 2027-01-01T22:58:06.000000Z`, `stale: false`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-cycle7-review-20261226/review_response.md` (`17,125` bytes, SHA-256 `d75948e95bb195c5819f855ae9c9ead63cb0a0d8242b5e64b32fed4bc0d0e092`).
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** The principal Lean results appear mathematically sound on independent source inspection. The two-order determinant, conditional coefficient rigidity, and growing-height obstruction constitute genuine intermediate results. I found no apparent proof bypass or hidden mathematical premise in those declarations.
+>
+> The documentation contains a false endpoint claim, several overstatements of what was formally established, and an unsupported cofactor-height estimate central to the proposed next investigation. Priority 2 suspension is justified. Priority 3 merits a narrower test in light of the separating example below.
+>
+> Review baseline `ce37b5a88cb2db5dca5700ac7979546a734388cd`, supplied ten-file staged patch `45676a80b57bc182…`.
+>
+> | Mathematical obligation | Assessment | Downstream consequence |
+> |---|---|---|
+> | Real integral decomposition on \(0\le y\le1\) | Supported by the two integral theorems | Separates the logarithmic and arctangent contributions |
+> | Inherited and complementary finite-cutoff bounds | Supported for actual \(A\), \(1\le s\le r\) | Justifies the limited Priority 2 conclusion, subject to D4 |
+> | Window-accurate acceleration orders | Supported for \(r\ge2\) | Both orders lie in the existing approximation regime |
+> | Exact determinant valuation \(v_5(\Delta_r)=1\) | Supported, including the exceptional \(r=2\) calculation | Gives asymmetric coefficient recovery, subject to D2 |
+> | Bounded-height uniqueness | Supported under both measurement congruences, coefficient integrality and strict height bound | Eliminates the specified coefficient class, subject to D3 |
+> | Growing-height obstruction | Supported for the scale-dependent family, with normalized congruence at all orders and avoidance at half-order | Refutes a single-anchor congruence-only visitation criterion |
+> | Step-zero sign separation | Supported for \(N\ge1\) | Documentation incorrectly extends the actual-BBP side to zero, D1 |
+> | Real-phase selection from cofactor height and cross-order constraints | Open. The stated aggregate constraints have a separating example, I1 | Establish the precise additional arithmetic structure before substantial investment |
+> | Cofinal exceptional-list exclusion and universal visitation | Open | The existing sufficient-condition bridge remains conditional |
+>
+> ## 2. Defects
+>
+> ### D1 — High · False Pochhammer endpoint
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §3, item 3, approximately lines 232–239.
+>
+> The owner claims
+> \[
+> R^{(A)}_{N,1}-R^{(A)}_{N,0}=A(N)/15>0
+> \quad\text{for every }N\ge0.
+> \]
+>
+> At \(N=0\), Lean natural subtraction gives \(0-1=0\). Consequently,
+> \[
+> R^{(A)}_{0,1}=\frac{16}{15}(S_0-S_0)=0,\qquad
+> R^{(A)}_{0,0}=S_0=\frac{47}{15}.
+> \]
+> The difference is negative. The upstream Pochhammer theorem requires \(k<N\), which excludes this instance.
+>
+> **Repair:** Replace \(N\ge0\) with \(N\ge1\). Explicitly retain that domain when describing step positivity in the roadmap. The new null-BBP theorem already has the correct bound. No principal Lean theorem needs repair.
+>
+> ### D2 — High · Incorrectly described determinant rows and invertibility
+>
+> **Location:** `docs/proof-plan.md:606`, `docs/research-log.md:9782`, and the corresponding determinant descriptions in the Cycle 7 owner §2.2.
+>
+> The matrix of the two **unscaled** normalized measurements reduces modulo 5 to
+> \[
+> \begin{pmatrix}4&0\\4&0\end{pmatrix}.
+> \]
+> The displayed rows \((4,2),(4,4)\) or \((4,3),(4,4)\) belong to the matrix with its **second column divided by 5**. The owner explains this correctly, but the proof-plan summary omits the scaling.
+>
+> The research log also calls the determinant with valuation one invertible. It is invertible over \(\mathbb Q_5\), but is not a unit over \(\mathbb Z_5\). This distinction explains the lost digit on \(w\).
+>
+> **Repair:** Identify the rows as \((F_k(4C),F_k(D)/5)\bmod5\) and describe \(\Delta_r/5\) as the unit. Retain the exact asymmetric recovery precision. The Lean proof and its determinant statement already implement the correct distinction.
+>
+> ### D3 — High · Height rigidity overstated outside its precision regime
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §3.1, `docs/proof-blueprint.md:112`, `docs/m4-handoff.md:285–294`, `docs/research-log.md:9784–9786`, `docs/proof-plan.md:606`.
+>
+> The theorem requires both normalized congruences for the **same** pair of 5-integral rational coefficients and
+> \[
+> 2H<5^{s-1}.
+> \]
+> The summaries sometimes present the height inequality alone as forcing \(u=w=1\). The owner also refers to separating subexponential-height models without specifying the growth variable.
+>
+> There is a concrete separating family at the advertised precision \(s=2r+1\). Put \(q=5^{2r}\) and take
+> \[
+> u=1,\qquad w=\frac{1-q}{1+q}.
+> \]
+> Its reduced height is \((q+1)/2=4N_r+1\), which is linear in \(N_r\), hence subexponential in \(N_r\). Nevertheless \(v_5(w-1)=2r\). Since every mirror measurement is divisible by 5, this pair matches actual BBP modulo \(5^{2r+1}\) at every order.
+>
+> It lies precisely beyond the strict height threshold. The Lean result survives this example.
+>
+> **Repair:** State the matching and integrality conditions alongside the height threshold in the authoritative summaries. Specify subexponential growth **in \(r\)** if that is intended, or use the exact threshold. Qualify eventual fixed-\(B\) separation by \(B>0\), since \(B=0\) gives actual \(A\).
+>
+> ### D4 — Medium · Priority 2 formalization and asymptotic evidence overstated
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §§1.2–1.3 and 3.1, `README.md:335–339`, `docs/proof-plan.md:605`.
+>
+> The new Lean finite-cutoff definition uses the four actual-BBP subterms. The two cutoff theorems concern \(A\). The null-BBP integral is checked, but the patch contains no corresponding finite \(4C\) cutoff theorem. Describing both weighted finite-cutoff identities as kernel-checked obscures that boundary.
+>
+> Moreover, the cited complementary theorem establishes an upper bound. It does not itself establish the stated \(\Theta(5^{-2r})\) lower bound. The assertion that \(16^{-3N_s}\) decays super-exponentially **in \(N_s\)** is also incorrect. It decays exponentially in \(N_s\) and super-exponentially in \(s\).
+>
+> **Repair:** Distinguish the checked two-kernel integral decomposition from the checked actual-BBP cutoff bounds and the paper recombination argument. Either state the complementary uncertainty as an upper-bound limitation or supply the short separate lower-bound argument using the three omitted negative subterms and the tail estimate. Correct the decay variable.
+>
+> The suspension decision remains justified because the available estimates do not deliver the requisite independently controlled phase.
+>
+> ### D5 — Medium · Exact-checker claims exceed the assertions executed
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §§1.2, 4.1, Passes 1–2 and 4, and `docs/research-log.md:9785`.
+>
+> Three discrepancies affect the verification record.
+>
+> - Pass 2 establishes negativity and checks `abs(err_lo) / thm_bound` against both thresholds. For a negative bracket, this is the **upper** endpoint of the absolute-error ratio. It does not certify the claimed lower threshold for the entire bracket.
+> - Pass 1 computes Fourier weights for all three models, but its closed-form bracket-overlap test compares the actual-BBP integral only. The printed receipt suggests wider coverage.
+> - Pass 4b checks step-zero signs across \(1\le N\le50\) for \(A\) and \(4C\). The growing-twist sign is checked separately only at \(N_2,N_3\). The research log conflates these ranges.
+>
+> **Repair:** Check both ratio endpoints using
+> ```python
+> assert Fraction(1, 20) < abs(err_hi) / thm_bound
+> assert abs(err_lo) / thm_bound < Fraction(1, 3)
+> ```
+> Narrow the Pass 1 and research-log descriptions to their actual coverage. If changing the frozen checker, regenerate its hashes and receipt, including the optimized-interpreter failure check. These proposed changes are unrun.
+>
+> ### D6 — Medium · Normalized congruence and cutoff-direction claims need distinct evidence
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §3, items 1–2, approximately lines 210–231.
+>
+> The all-order theorem establishes congruence of \(F_k\), with
+> \[
+> F_k=5^{2r}(15/16)^k R_{N_r,k}.
+> \]
+> Congruence modulo \(5^{2r+1}\) of these measurements does not give the same congruence of the accelerated shadows themselves. Removing the normalization loses \(2r+k\) digits.
+>
+> The cutoff primary direction is also a separate calculation. The \(k=0\) measurement uses \(S_{N_r}\), whereas the direction uses \(T_r\). Their difference carries the previously identified valuation \(-1\). The checker separately tests the cutoff directions at \(r=2,3\).
+>
+> **Repair:** Explicitly say *normalized measurements* throughout. Label cutoff matching as a separate finite diagnostic or supply the paper argument from the 5-integrality of the scaled mirror cutoff and \(5^{2r}\mid\operatorname{num}(w-1)\). Do not attribute that general cutoff result to `growingTwist_shadowMeas_congruence` alone.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — High-value Cycle 8 refinement · Test the missing arithmetic coupling
+>
+> **Location:** `docs/proof-plan.md:606`, owner §3.1, `docs/research-log.md:9789`.
+>
+> The proposed aggregate cofactor-height, cross-order closeness and sign constraints already admit a simple separating construction.
+>
+> Fix an anchor \(r\ge2\), write \(N=N_r\), \(q=5^{2r}\), \(M=5q\), and choose \(D=3^{3N}\). For each \(0\le k\le N\), choose a signed representative \(p_k\) satisfying
+> \[
+> p_k\equiv D(16/3)^kF_k(A;r)\pmod M,
+> \qquad 0<|p_k|<M,
+> \]
+> negative for even \(k\) and positive for odd \(k\). Such representatives exist because the prescribed residues are units modulo 5.
+>
+> For a common positive integer \(J\), put
+> \[
+> X_k=J+\frac{p_k}{5^{2r+k}D}.
+> \]
+>
+> Then:
+>
+> - \(5^{2r}(15/16)^kX_k\) has the required normalized residue modulo \(5^{2r+1}\) **for \(k\ge1\)**. Choosing \(J\) divisible by 5 also handles \(k=0\).
+> - The reduced denominator has exact 5-exponent \(2r+k\), with odd cofactor dividing \(3^{3N}\), so its logarithm is at most \(3N\log3<6N\).
+> - Each \(X_k\) is within \(5/3^{3N}\) of \(J\). This gives the proposed cross-order smallness, positive step zero, alternating step signs and half-order avoidance of \((1/4,3/4)\) across the entire window.
+>
+> This is a paper separating example for the aggregate constraints. It does not reproduce the exact BBP Pochhammer formulas or disprove a criterion exploiting their arithmetic structure.
+>
+> **Proposal:** Begin Cycle 8 by explicitly identifying which additional exact numerator, denominator-support, Pochhammer or cross-anchor constraint rules out this construction. Require a usable phase consequence from that additional constraint.
+>
+> **Investment decision:** Pilot on paper first. This is a comparatively inexpensive test with substantial potential to prevent another coefficient-identification cycle. Its value depends on whether the intended criterion uses stronger structure than the written roadmap specifies. No new tooling investment is warranted yet.
+>
+> ### I2 — Add a sharpness diagnostic for coefficient recovery
+>
+> **Location:** `Test.lean`, `TwoOrderHeightRigidityAudit`, bounded-height example.
+>
+> At \(r=2,s=3,H=12\), the current conditional instantiation validates the intended theorem interface. A companion diagnostic with \(u=1,w=-12/13\) has height 13 and matches both measurements modulo 125, since \(w-1=-25/13\).
+>
+> **Proposal:** Add this adjacent-height case to the exact checker, or later expose a suitable mirror-divisibility lemma and instantiate it in Lean.
+>
+> **Benefit and tradeoff:** It directly discriminates the strict threshold and the lost quinary digit. The checker version has little additional cost. The Lean version would require additional interface and audit maintenance.
+>
+> ### I3 — Tighten the concrete Cycle 6 audit description
+>
+> **Location:** `Test.lean:5733–5748`.
+>
+> The explicit theorem application is genuine and proves the requested \(\le2088\). The intermediate analytic bound is
+> \[
+> 36(15625/390+15)=25770/13,
+> \]
+> which implies an integer cardinality bound of 1982. The example's final proposition only records 2088.
+>
+> **Proposal:** Either record the stronger integer conclusion explicitly, or adjust the comment to describe precisely the checked conclusion and the stronger paper rounding consequence.
+>
+> **Tradeoff:** Minimal documentation cost. The stronger Lean proposition would add a small rounding proof.
+>
+> ### I4 — Correct the private-helper inventory
+>
+> **Location:** Caller scope summary for `TwoOrderHeightRigidity.lean`.
+>
+> I count 41 private lemma declarations and one private definition (`FiveRes`) in the supplied source, rather than 26 private helpers. The four public definitions and seventeen public theorem counts agree with the supplied diff.
+>
+> **Proposal:** Reconcile the helper count against a declaration-only inventory before recording it in the acceptance receipt. This affects audit accuracy only.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q1 — Acceptance-blocking · Source of the odd-cofactor height bound
+>
+> **Location:** `README.md:339–343`, `docs/proof-plan.md:606`, owner §3.1, `docs/m4-handoff.md:296–302`, `docs/research-log.md:9789`.
+>
+> What establishes
+> \[
+> \log D_{N_r,k}\le6N_r+o(N_r)
+> \]
+> for the orders needed by Cycle 8?
+>
+> The supplied upstream interfaces establish the denominator's 5-part and coprimality properties. They do not supply this height estimate. A denominator argument based on BBP subterm support must also account for the \(3^k\) introduced by acceleration. For the proposed orders, \(k\) is proportional to \(N_r\), so that contribution cannot simply be absorbed into \(o(N_r)\).
+>
+> Likewise, the twist's coefficient denominator \(3^{B_r}\) need not survive intact in the reduced denominator of the accelerated shadow.
+>
+> **Smallest resolving check:** Supply the precise existing theorem or paper derivation, including the 3-adic contribution, order domain and reduction/cancellation argument. Otherwise identify the \(6N_r\) estimate and the twist cofactor comparison as hypotheses to investigate.
+>
+> This question affects the advertised established arithmetic distinction and the Cycle 8 starting boundary. It does not undermine the new determinant proof.
+>
+> ### Q2 — Supporting evidence · Baker–Matveev comparison
+>
+> **Location:** Owner §1.3, item 3, approximately lines 118–126, and `docs/proof-plan.md:605`.
+>
+> The assertion about constants much larger than \(10^8\) does not identify the effective theorem, chosen logarithms, field degree, height parameters or resulting inequality.
+>
+> **Smallest resolving check:** Give a short substitution into the applicable bound, or describe this as an informal feasibility estimate. The independent recombination and boundary arguments already support the suspension decision, so this question need not block that decision once the unsupported numerical claim is appropriately qualified.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full.
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I inspected the supplied ten-file patch, theorem statements and proofs, upstream interface descriptions, root export, audit additions, embedded checker and receipt, and strategy/status changes. I reconstructed the cutoff reindexing, normalization, Lucas compression, determinant elimination, height argument and twist quantifiers. The private `FiveRes` predicate has explicit rational and residue parameters. I found no hidden nullary proposition wrapper, project-specific axiom or apparent unsafe proof shortcut.
+>
+> The anchor measurements use prefix index \(N_r\), consistent with the orbit index \(n\) and the existing recurrence offset \(n+1\). The patch does not change that offset. Natural subtraction in the all-order measurement saturates at zero, which is material to D1.
+>
+> **Caller-only evidence.** The execution host was disabled when I attempted read-only checkout inspection. I therefore could not independently verify the checkout, hashes, dependency closure or elaborated environment. The successful build, 395 guarded axiom audits, protected-file comparison, checker replay and optimized-mode failure, 39 unit tests, documentation checks and whitespace checks remain caller receipts. I ran no builds or probes, modified no files, performed no Git mutation, contacted no external service and delegated no work. The advisory exploration session supplied no independent acceptance evidence.
+>
+> **Acceptance status:** Six documentation or evidence defects, four nonblocking improvements and two evidence questions. Resolve D1–D6 and Q1 before acceptance, with focused review of substantive repairs. The principal Lean results remain credible within their stated hypotheses.
+>
+> **`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.**
+
+**Caller dispositions on initial review (`01a2b02f-3abc-7ab0-8987-ceb1aafda024`):**
+
+- **D1 (High — Replace false `N ≥ 0` domain for `R_(N,1)^(A) - R_(N,0)^(A) = A(N)/15 > 0` with `N ≥ 1`, noting `N = 0` `Nat.sub` saturation to `-47/15`) — Implemented:** Updated §3(3) of [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) (and `checker_v2.py` Pass 4b) to state `N ≥ 1` (`0 < N` in `bbpAccelShadowRat_succ_sub_eq_pochhammer`) and noted explicitly that at `N = 0` Lean natural subtraction gives `R_(0,1)^(A) = 0` and `R_(0,1)^(A) - R_(0,0)^(A) = -47/15 < 0`.
+- **D2 (High — Identify modulo-`5` rows as column-scaled `(F_k(4C) mod 5, (F_k(D)/5) mod 5)` and distinguish `Δ_r / 5 ∈ ℤ_(5)^×` from `v_5(Δ_r) = 1`) — Implemented:** Updated [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §2.2, [proof-plan.md](../proof-plan.md), [research-log.md](../research-log.md), and [README.md](../../README.md) to state that the unscaled matrix reduces mod `5` to `[[4, 0], [4, 0]]`, identify `[(4, 2), (4, 4)]` (`r = 2`) and `[(4, 3), (4, 4)]` (`r ≥ 3`) as the second-column-divided-by-`5` rows, and describe `Δ_r / 5` as a `5`-adic unit while `v_5(Δ_r) = 1` (invertible in `ℚ_5`, losing one quinary digit on `w - 1`).
+- **D3 (High — Retain `5`-integrality and both-order measurement congruences alongside `2*H < 5^(s - 1)`, note the `w = (1 - 5^(2r))/(1 + 5^(2r))` threshold example, and qualify fixed-`B` separation by `B > 0`) — Implemented:** Updated [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §§2.2 & 3(2), [proof-plan.md](../proof-plan.md), [proof-blueprint.md](../proof-blueprint.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and [README.md](../../README.md) to state all three premises of `twoOrder_eq_bbp_of_height_lt` explicitly, record the linear-in-`N_r` (`H = 4*N_r + 1`) pair `(u, w) = (1, (1 - 5^(2r))/(1 + 5^(2r)))` right above `2*H < 5^(2r)` at `s = 2r + 1`, and qualify fixed-`B` separation by `B > 0`.
+- **D4 (Medium — Distinguish two-kernel integral split from actual-BBP finite-cutoff upper bounds and paper recombination/lower-bound argument; fix decay variable of `16^(-3*N_s)`) — Implemented:** Updated [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §§1.1–1.3, [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and [README.md](../../README.md) to separate the kernel-checked two-kernel integral decomposition from the kernel-checked actual-BBP (`A`) cutoff upper bounds, added the explicit paper lower-bound derivation `2.79 / 5^(2r) < E_comp(r, s) < 4.54 / 5^(2r)` (`1 ≤ s ≤ r`), and corrected `16^(-3*N_s)` decay to exponential in `N_s` (super-exponential in `s`).
+- **D5 (Medium — Check both endpoints of the negative inherited-error bracket, verify both `A` and `4C` at `s = 1`, and separate Pass 4a `N_2, N_3` twist signs from Pass 4b `1 ≤ N ≤ 50` `A` vs. `4C` signs) — Implemented:** Created immutable `/tmp/pi-m4-cycle7-rigidity-20261225/checker_v2.py` (`SHA-256 179964466a75ffa4d87f43b0938cd91942b29f933c5db6e08498a91d041448c4`) and `receipt_v2.txt` (`SHA-256 e4b6b5cfbd52bca1700b6e541b7ee8d58a5ea48a03c5b8359259b123df6c3eaa`, `python3 -O` verified fail-closed with `RuntimeError`), checking both ratio endpoints (`1/20 < |err_hi|/thm_bound <= |err_lo|/thm_bound < 1/3`), `2.79/5^(2r) < E_comp < 4.54/5^(2r)`, `< 10^(-60)` bracket overlap on both `A` and `4C` at `s = 1`, and distinct Pass 4a vs. Pass 4b sign ranges; embedded verbatim in [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §4 and updated [research-log.md](../research-log.md).
+- **D6 (Medium — Specify normalized measurements `F_k` in all-order `mod 5^(2r + 1)` claims and separate cutoff primary-direction agreement from `growingTwist_shadowMeas_congruence`) — Implemented:** Updated [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §3(1), [proof-plan.md](../proof-plan.md), [proof-blueprint.md](../proof-blueprint.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and [README.md](../../README.md) to state normalized measurements `F_k = 5^(2r)*(15/16)^k * R_(N_r, k)` throughout and supplied the separate paper derivation of `a_r^(R~_(B_r)) = a_r^(A)` from `5^(2r) * T_r^(mir) ∈ ℤ_(5)` and `5^(2r) ∣ (3^(B_r) - 1)`.
+- **I1 (High-value Cycle 8 refinement — Record the `X_k = J + p_k / (5^(2r + k) * 3^(3*N_r))` aggregate-constraint separating example and narrow Cycle 8 to exact Pochhammer / cross-anchor coupling) — Implemented:** Recorded the reviewer's paper construction `X_k = J + p_k / (5^(2r + k) * 3^(3*N_r))` (`5 ∣ J`) in [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §3.1 and narrowed Cycle 8 in [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and [README.md](../../README.md) to require exact BBP Pochhammer step numerators/denominators or cross-anchor shift coupling beyond `I1`'s aggregate constraints.
+- **I2 (Adjacent-height `H = 13` sharpness diagnostic `(u, w) = (1, -12/13)` at `r = 2, 3, s = 3`) — Implemented:** Added `(u, w) = (1, -12/13)` (`v_5(w - 1) = 2`, matching `F_(k_-)(A)` and `F_(k_+)(A)` mod `125`) to `checker_v2.py` Pass 3 and [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §2.2.
+- **I3 (Strengthen Cycle 6 `I8` audit in `Test.lean` to the rounded integer bound `card ≤ 1982`) — Implemented:** Upgraded the `r = 3, L = 390, (1/8, 7/8), m = 4` example in [Test.lean](../../Test.lean) to prove `card ≤ 1982` directly in `ℕ` (`25770 / 13 < 1983`).
+- **I4 (Exact private-declaration count in `TwoOrderHeightRigidity.lean`) — Implemented:** Verified `4` public `@[expose] def`s, `17` public `theorem`s, `1` `private def` (`FiveRes`), and `41` `private lemma`s (`42` private helpers total) in [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) and the focused recheck packet.
+- **Q1 (Acceptance-blocking — Derive the paper odd-cofactor height bound including the `3^k` acceleration factor and qualify general-`r` twist cofactor non-cancellation) — Resolved:** Derived `log D_(N_r, k)^(A) ≤ 6*N_r + k*log 3 + o(N_r) ≤ (6 + (log 3)/2)*N_r + o(N_r) < 6.55*N_r + o(N_r)` (`2*k ≤ N_r + 1`) in [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §3.1 (and updated [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and [README.md](../../README.md)), explicitly accounting for `(16/15)^k = 16^k / (3^k * 5^k)` alongside the paper PNT prefix rate `6*N_r + o(N_r)` ([m4-adelic-wall-c.md](../m4-adelic-wall-c.md) Thm 1.2) while reporting `v_3(den) = B_r + v_3(den_A) ∈ (543, 13479)` at `r = 2, 3` (`checker_v2.py` Pass 4a) without claiming general-`r` `3`-adic non-cancellation unconditionally.
+- **Q2 (Qualify Baker–Matveev remark as an informal feasibility comparison independent of the proved Priority 2 suspension grounds) — Resolved:** Qualified the Matveev (2000) remark in [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §1.3(3) and [proof-plan.md](../proof-plan.md) as an informal order-of-magnitude feasibility comparison on `n ≥ 3` logarithms in `ℚ(i)` at height `≍ 16^(N_r)`, noting that Priority 2's suspension rests independently on exact logarithmic cancellation upon recombination and the paper two-sided `Θ(5^(-2r))` complementary boundary scale.
+
+### Focused Recheck 1 (`01a2b040-3cd6-7f42-b496-ccb27dfac166`) — 2026-12-26 UTC
+
+- **Packet & exact 10-file staged diff:** `/tmp/pi-m4-cycle7-recheck1-20261226/`, diff SHA-256 `9a3ef60429dd1829da4ac8da60c5f2cf29a1591669abf263b0f13942d26b8c16` (`318,814` bytes), packet SHA-256 `1da5ad7aed4bd88e062f7a79e429af4864bbdc28eb4ce95cf32f92fccfef3dd5` (`407,597` bytes, supplying all four unchanged guides `aa0b5e94a46b`, `aa856abbedc3`, `5e1ed89a9548`, `01bfcae91c73`, the verbatim initial review, caller dispositions, upstream Lean interfaces, caller verification receipts, and the complete 10-file diff).
+- **Invocation & usage telemetry:** Read-only `codex exec -m gpt-6.3-astra --ephemeral` (`thread_id`: `01a2b040-3cd6-7f42-b496-ccb27dfac166`), wall time `2m34s`, exit `0`, `312,829` input tokens (`165,285` cached), `6,565` output tokens (`3,413` reasoning). Raw event log `/tmp/pi-m4-cycle7-recheck1-20261226/recheck1_events.jsonl`; verbatim response `/tmp/pi-m4-cycle7-recheck1-20261226/recheck1_response.md` (`12,070` bytes, SHA-256 `1d710190e12a8805950a1b2866cec951fd714a579c1049f91b4d63f9c9d14853`). OpenAI `m4-usage` readings before (`2026-12-26T02:47:19.049923Z`) and after (`2026-12-26T02:52:05.795105Z`): `93%` remaining (`7%` used on window `reset_at = 2027-01-01T22:58:06.000000Z`, `credit_balance = 31793.4978140000` unchanged).
+
+**Verbatim Focused Recheck 1 response (`01a2b040-3cd6-7f42-b496-ccb27dfac166`):**
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** The principal Lean results withstand independent source inspection, including the exact determinant valuation, conditional bounded-height uniqueness, growing-height obstruction, and strengthened integer audit. Priority 2 suspension is justified. The narrowed Priority 3 investigation is worthwhile as a bounded paper test.
+>
+> All six original defect-specific repairs are substantively implemented. However, **Q1 remains incompletely resolved** because the revised cofactor argument needs a common-denominator estimate. I also found a new discrepancy between the frozen checker's mathematical specification and its receipt.
+>
+> Reviewed baseline `ce37b5a88cb2db5dca5700ac7979546a734388cd`, supplied ten-file patch `9a3ef60429dd1829…`.
+>
+> | Mathematical obligation | Recheck assessment |
+> |---|---|
+> | Two-kernel integral decomposition and actual-BBP cutoff bounds | Supported within their stated domains |
+> | Paper complementary lower bound | Correct, including the constants 2.79 and 4.54 |
+> | Column-scaled determinant and asymmetric recovery | Correct, including the exceptional \(r=2\) case |
+> | Conditional coefficient uniqueness and adjacent-height sharpness | Correct |
+> | Normalized twist congruence and separate cutoff agreement | Correct |
+> | Cycle 6 concrete integer audit | Correct |
+> | Actual-BBP odd-cofactor upper bound | Correct conclusion with an independent paper repair available, but the supplied derivation has a gap, D7 |
+> | Exact Pochhammer coupling as a phase discriminator | Open, with a stronger separating construction in I5 |
+> | Cofinal exceptional-list exclusion and universal visitation | Open |
+>
+> ## 2. Defects
+>
+> ### D7 — High · Remaining Q1 issue — Common-denominator estimate missing
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §3.1(1), approximately lines 270–285, propagated to `docs/proof-plan.md:606`, `docs/research-log.md`, and the Q1 disposition in `docs/agy-reports/m4-continuation-review.md`.
+>
+> The revised argument correctly accounts for the \(3^k\) acceleration factor. Its preceding denominator argument remains insufficient.
+>
+> A bound on an individual reduced prefix denominator,
+> \[
+> \log\operatorname{den}(S_n^{(A)})=6n+o(n),
+> \]
+> does not by itself bound the least common multiple of the denominators of
+> \[
+> S_N,S_{N-1},\ldots,S_{N-k}
+> \]
+> at the same rate. The displayed unrestricted odd-part LCM up to \(8N+6\) has logarithmic rate \(8N+o(N)\). The intermediate notation \(\operatorname{den}(S_N^{(\mathrm{lcm})})\) has no corresponding definition or proved rate in the supplied argument.
+>
+> **Concrete paper repair.** A direct support argument establishes the desired upper bound. First combine the two even-denominator subterms using
+> \[
+> -\frac2{8m+4}-\frac1{8m+6}
+> =-\frac{3m+2}{(2m+1)(4m+3)}.
+> \]
+>
+> Define \(U_N\) as the LCM of all
+> \[
+> 8m+1,\quad8m+5,\quad2m+1,\quad4m+3
+> \qquad(0\le m\le N),
+> \]
+> with its 5-part removed. The last two factors are coprime for each \(m\). Thus every prefix through \(N\) has its prime-to-5 denominator dividing \(U_N\).
+>
+> Every prime exceeding \(4N+3\) in this LCM must itself be an \(8m+1\) or \(8m+5\) denominator, hence is \(1\bmod4\). Prime powers of exponent at least two contribute \(O(\sqrt N\log N)\). The prime number theorem in arithmetic progressions therefore gives
+> \[
+> \begin{aligned}
+> \log U_N
+> &\le \vartheta(8N+5;4,1)+\vartheta(4N+3;4,3)
+>  +O(\sqrt N\log N)\\
+> &=6N+o(N).
+> \end{aligned}
+> \]
+>
+> Integer backward differences preserve this common denominator bound. Acceleration then gives
+> \[
+> D_{N,k}^{(A)}\mid3^kU_N,
+> \]
+> and consequently, uniformly for \(2k\le N+1\),
+> \[
+> \log D_{N,k}^{(A)}
+> \le \left(6+\tfrac12\log3\right)N+o(N).
+> \]
+>
+> Reduction can only decrease this denominator.
+>
+> **Consequence:** The advertised constant is recoverable. The current written justification does not establish it. Replace the unsupported LCM transition with the explicit support argument, or cite an existing theorem establishing that precise common-denominator bound. Correct the research log's attribution of the completed derivation to the initial reviewer, whose Q1 identified the missing accounting.
+>
+> High confidence in the finding and paper repair. The repair has not been executed or formalized.
+>
+> ### D8 — Medium · New — Frozen checker specifies a false 3-adic equality
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §4.1, embedded `checker_v2.py` opening docstring, Pass 4a implementation, and §4.2 receipt.
+>
+> The checker advertises
+> ```text
+> v_3(den(R_tw)) == B_r + k_r
+> ```
+> but its implementation asserts only
+> ```python
+> assert v3_tw >= Br
+> ```
+>
+> The supplied receipt actually contradicts the advertised equality.
+>
+> | \(r\) | \(B_r+k_r\) | Reported \(v_3(\operatorname{den}R_{\rm tw})\) |
+> |---|---:|---:|
+> | 2 | 539 | 543 |
+> | 3 | 13476 | 13479 |
+>
+> The measured values instead satisfy the correctly reported §3.1 equality \(v_{3,\mathrm{tw}}=B_r+v_{3,A}\).
+>
+> **Consequence:** The reported numerical values support the finite comparison. The frozen checker contains a false mathematical specification and does not enforce the stronger observed equality.
+>
+> **Repair:** Correct the docstring and, if retaining the equality as a verified diagnostic, add
+> ```python
+> assert v3_tw == Br + v3_A
+> ```
+> Retain the explicit restriction to \(r=2,3\) and the qualification concerning general non-cancellation. Regenerate the frozen checker hash and execution receipt, including optimized-mode failure evidence. These changes are unrun.
+>
+> The original D5 discrepancies concerning bracket endpoints, two-model overlap and sign ranges are resolved. D8 is a distinct issue in the updated checker.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I5 — New · Strengthen the Cycle 8 discriminator using a common rational translation
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §3.1(2–3), `docs/proof-plan.md:606`, and the Cycle 8 decision in `docs/research-log.md`.
+>
+> The narrowed roadmap appropriately requires a usable phase consequence. There is an inexpensive stronger paper test for the exact-step branch.
+>
+> Fix an anchor and use \(U_N\) from D7. Set
+> \[
+> X_k=R_{N,k}^{(A)}+\frac{5t}{U_N},
+> \qquad t\in\mathbb Z,
+> \]
+> with the same \(t\) at every order.
+>
+> This preserves simultaneously:
+>
+> - Every exact Pochhammer step difference for \(k<N\).
+> - Every normalized measurement congruence modulo \(5^{2r+1}\), since the normalized added term is
+>   \[
+>   5^{2r}(15/16)^k\frac{5t}{U_N}.
+>   \]
+> - The exact denominator 5-exponent and the cofactor envelope \(D_{N,k}\mid3^kU_N\) in the applicable regime.
+>
+> Since \(5\) is invertible modulo \(U_N\), choose \(t\) to place \(X_{k_r}\) within \(1/(2U_N)\) of an integer. The LCM includes all odd prime-to-5 integers through \(4N+3\), so its growth easily dominates \(16^{L_r}\). The translated sequence therefore avoids \((1/4,3/4)\) throughout the window for sufficiently large anchors.
+>
+> This construction does not preserve the fixed initial BBP prefix or impose a single global translation across anchors. Those are precisely the additional constraints the next investigation must distinguish.
+>
+> **Investment decision:** Pilot this translation test on paper before investing in further exact-step formalization. It isolates the missing initial-value or cross-anchor information while preserving considerably more arithmetic structure than the original I1 sequence. Its anticipated cost is small. No new tooling is warranted.
+>
+> ### I6 — New · Make the pending acceptance status consistent
+>
+> **Location:** `README.md:96`, approximately lines 340–344, and `docs/m4-handoff.md` opening cycle-count summary.
+>
+> These passages describe Cycles 1–7 as completed, while the blueprint and research log explicitly record focused acceptance review as pending.
+>
+> **Repair:** Distinguish completion of Cycle 7's research and implementation from acceptance of its staged artifacts until the focused review closes. This is a low-cost status clarification.
+>
+> **Prior improvements:** I1–I4 are implemented. No remaining prior improvement requires additional work on its original terms.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q1 — Acceptance-blocking · Partially resolved
+>
+> The \(3^k\) contribution, acceleration-order domain, and qualification of general twist cancellation have been addressed. The missing common-denominator justification remains under D7.
+>
+> **Smallest resolving check:** Supply the explicit common-denominator support argument above or the precise existing result that proves it. A pointwise reduced-denominator asymptotic alone does not settle this question.
+>
+> ### Q2 — Resolved
+>
+> The Baker–Matveev comparison is now explicitly informal and independent of the two substantive suspension grounds. No numerical transcendence estimate is required for the stated Priority 2 investment decision.
+>
+> **New open questions:** None beyond the documented defects and the intentionally open Cycle 8 research question.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full.
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> ### Prior-item disposition
+>
+> | Item | Independent assessment |
+> |---|---|
+> | D1 | Resolved. The \(N\ge1\) domain and exceptional \(-47/15\) endpoint are correct. |
+> | D2 | Resolved. The second-column scaling and unit \(\Delta_r/5\) are distinguished correctly. |
+> | D3 | Resolved. Both matching conditions, common 5-integral coefficients, strict height threshold and fixed \(B>0\) qualification are retained. |
+> | D4 | Resolved. The checked cutoff scope and separate paper lower bound are correctly distinguished. |
+> | D5 | Original discrepancies resolved. Separate new checker defect D8 remains. |
+> | D6 | Resolved. Normalization and primary-direction agreement have distinct valid arguments. |
+> | I1 | Implemented. The signed representative construction works in its stated finite-order domain. |
+> | I2 | Implemented. The adjacent-height witness has \(w-1=-25/13\) and matches at precision 125. |
+> | I3 | Implemented. The explicit theorem application yields \(25770/13<1983\), hence integer cardinality at most 1982. |
+> | I4 | Implemented. I count 41 private lemmas and one private definition. |
+> | Q1 | Partially resolved, acceptance-blocking through D7. |
+> | Q2 | Resolved. |
+>
+> **Independent inspection.** I examined the supplied ten-file patch, upstream interfaces, prior review and dispositions, Lean definitions and theorem proofs, root export, audit additions, mathematical documentation, checker source and receipt, and strategy changes.
+>
+> In particular, the complementary lower-bound calculation is valid since
+> \[
+> \frac{10}{3}-\frac8{15}-\frac8{4096}>2.79,
+> \qquad
+> \frac{68}{15}+\frac8{4096}<4.54.
+> \]
+> The cutoff-direction proof correctly uses the scaled mirror cutoff separately from \(F_0\). The checker now tests both endpoints of the negative error bracket and both closed-form overlaps. The determinant elimination and strict-height argument preserve the same coefficient witnesses at both orders. I found no apparent custom axiom, proof bypass, hidden proposition wrapper or new indexing defect.
+>
+> **Caller-only evidence.** The execution host was disabled when I attempted read-only checkout inspection. The checkout, supplied hashes, dependency closure, elaborated environment, successful 7,627-job build, 395 guarded axiom audits, protected-file comparison, checker replay and optimized-mode failure, 39 unit tests, documentation validation and whitespace checks remain caller receipts. I ran no builds or probes, modified no files, performed no Git mutation, contacted no external service and delegated no work.
+>
+> **Acceptance status:** Six original defect-specific repairs implemented, four prior improvements implemented, Q2 resolved, and Q1 still incomplete. D7 and D8 require correction and focused verification before acceptance. I5 and I6 are new nonblocking recommendations.
+>
+> **`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.**
+
+**Caller dispositions on Focused Recheck 1 (`01a2b040-3cd6-7f42-b496-ccb27dfac166`):**
+
+- **D7 / Q1 completion (High — Supply explicit common-denominator support bound `D_(N_r, k)^(A) ∣ 3^k * U_(N_r)` and fix research-log attribution) — Implemented:** Replaced the pointwise-prefix LCM transition in [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §3.1(1) (and propagated to [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and [README.md](../../README.md)) with the explicit even-subterm combination `-2/(8m + 4) - 1/(8m + 6) = -(3m + 2)/((2m + 1)*(4m + 3))` and common prime-to-`5` denominator `U_N = no5(lcm_(0 ≤ m ≤ N)(8m + 1, 8m + 5, 2m + 1, 4m + 3))`, proving `gcd(U_N, 10) = 1`, `D_(N, k)^(A) ∣ 3^k * U_N`, `p ≤ 4N + 3` for every `3 mod 4` prime divisor of `U_N` (either `p ∣ 2m + 1 ≤ 2N + 1`, `p ∣ 4m + 3 ≤ 4N + 3`, or `p ∣ (8m + ℓ)` with `ℓ ∈ {1, 5}`, where `(8m + ℓ)/p ≡ 3 mod 4` forces `p ≤ (8N + 5)/3 < 4N + 3`), `log U_N ≤ ϑ(8N + 5; 4, 1) + ϑ(4N + 3; 4, 3) + O(√N log N) = 6N + o(N)`, and `log D_(N_r, k)^(A) ≤ (6 + (log 3)/2)*N_r + o(N_r)` uniformly for `2*k ≤ N_r + 1` (verified in exact integer arithmetic at `r = 2, 3` in `checker_v3.py` Pass 4c); also corrected the `Q1` vs. `D7` attribution in [research-log.md](../research-log.md).
+- **D8 (Medium — Fix `checker_v2.py` docstring `B_r + k_r` specification error and assert `v3_tw == Br + v3_A` at `r = 2, 3`) — Implemented:** Created immutable `/tmp/pi-m4-cycle7-rigidity-20261225/checker_v3.py` (`24,107` bytes, SHA-256 `829ce2ed6919b767a646d9122ae20bbb4e5f0b30bc0388a9aa4bca40076da2a4`) and `/tmp/pi-m4-cycle7-rigidity-20261225/receipt_v3.txt` (`1,953` bytes, SHA-256 `8f220e19cb0ccdad0251983c0b2da26a71a3d3dce7f3987b51110561f2ff42f1`, `python3 -O` verified fail-closed with `RuntimeError`), fixing the Pass 4a docstring to `v_3(den(R_(N_r, k_r)^(R~_(B_r)))) == B_r + v_3(den(R_(N_r, k_r)^(A)))` at `r = 2, 3` and enforcing `assert v3_tw == Br + v3_A` alongside Pass 4c exact checks of `U_(N_r)` and `I5`; embedded verbatim in [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §4.
+- **I5 (High-value Cycle 8 refinement — Record and verify the Pochhammer-step-preserving common rational translation `X_k = R_(N_r, k)^(A) + 5*t_r/U_(N_r)` and narrow Cycle 8 to initial-prefix pinning + cross-anchor shift coupling) — Implemented:** Added the reviewer's paper construction `X_k = R_(N_r, k)^(A) + 5*t_r/U_(N_r)` (`5*t_r ≡ -⌊U_(N_r)*R_(N_r, k_r)^(A) + 1/2⌋ mod U_(N_r)`) to [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §3.1(2)–(3), verified it in exact rational arithmetic at `r = 2` (all `0 ≤ k < 78` Pochhammer steps) and `r = 3` in `checker_v3.py` Pass 4c, and updated [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and [README.md](../../README.md) so Cycle 8 explicitly tests initial-prefix pinning (`X_0 = S_(N_r)^(A)`) and cross-anchor shift coupling beyond `I5`.
+- **I6 (Consistent pending-acceptance wording across `README.md` and `docs/m4-handoff.md`) — Implemented:** Updated [README.md](../../README.md), [m4-handoff.md](../m4-handoff.md), [proof-blueprint.md](../proof-blueprint.md), [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md), and [research-log.md](../research-log.md) to distinguish completed Cycle 7 Lean/checker implementation from final acceptance pending Focused Recheck 2.
+
+### Focused Recheck 2 (`01a2b04b-17f0-7230-94b2-7b3ed56888c2`) — 2026-12-26 UTC
+
+- **Packet & exact 10-file staged diff:** `/tmp/pi-m4-cycle7-recheck2-20261226/`, diff SHA-256 `ee77b5cf6ca8b920e1e5d1b2de0ac81de5d3d49cc0b354e93695fa4fd1e10b30` (`344,316` bytes), packet SHA-256 `928fee697b23a40c0525c00a94e1ff4c2331f1b494b58f1f9c7bcdb200617296` (`425,210` bytes, supplying all four unchanged guides `aa0b5e94a46b`, `aa856abbedc3`, `5e1ed89a9548`, `01bfcae91c73`, the verbatim Focused Recheck 1 response, caller dispositions, upstream Lean interfaces, caller verification receipts, and the complete 10-file diff).
+- **Invocation & usage telemetry:** Read-only `codex exec -m gpt-6.3-astra --ephemeral` (`thread_id`: `01a2b04b-17f0-7230-94b2-7b3ed56888c2`), wall time `2m21s`, exit `0`, `326,838` input tokens (`172,300` cached), `6,540` output tokens (`2,621` reasoning). Raw event log `/tmp/pi-m4-cycle7-recheck2-20261226/recheck2_events.jsonl`; verbatim response `/tmp/pi-m4-cycle7-recheck2-20261226/recheck2_response.md` (`15,087` bytes, SHA-256 `4300928bf54fcd2782c13a398e024780a50a1664504ac3b8ea6fd3e1d311fca9`). OpenAI `m4-usage` readings before (`2026-12-26T02:59:34.927874Z`) and after (`2026-12-26T03:04:59.702101Z`): `93% → 92%` remaining (`8%` used on window `reset_at = 2027-01-01T22:58:06.000000Z`, `credit_balance = 31793.4978140000` unchanged).
+
+**Verbatim Focused Recheck 2 response (`01a2b04b-17f0-7230-94b2-7b3ed56888c2`):**
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** The common-denominator argument resolves D7 and Q1, and the corrected Pass 4a assertion resolves D8. The principal Lean results withstand independent source inspection. Priority 2 suspension remains justified.
+>
+> The I5 translation is mathematically valuable, and I6 is implemented. However, I found four new defects in the roadmap, review record, checker coverage claims, and translation witness specification. None requires changing the principal Lean theorems.
+>
+> Reviewed baseline `ce37b5a88cb2db5dca5700ac7979546a734388cd`, supplied ten-file staged patch `ee77b5cf6ca8b920…`.
+>
+> | Mathematical obligation | Recheck assessment |
+> |---|---|
+> | Two-kernel integral decomposition and actual-BBP cutoff bounds | Supported |
+> | Paper complementary two-sided boundary scale | Supported |
+> | Exact determinant valuation and asymmetric coefficient recovery | Supported |
+> | Conditional bounded-height uniqueness and adjacent-height sharpness | Supported |
+> | Growing-height normalized-measurement obstruction | Supported |
+> | Common-denominator cofactor upper bound | Established on paper, completing Q1 |
+> | Corrected finite 3-adic diagnostic | Supported at \(r=2,3\) |
+> | Common rational translation | Valid construction, subject to D11–D12 |
+> | Initial-prefix and cross-anchor phase selection | Open |
+> | Cofinal exceptional-list exclusion and universal visitation | Open |
+>
+> ## 2. Defects
+>
+> ### D9 — High · New — The roadmap incorrectly gives I1 the much stronger I5 approximation bound
+>
+> **Location:** `docs/proof-plan.md:606`, Priority 3 evidence column.
+>
+> The revised roadmap claims that **both** I1 and I5 place \(X_{k_r}\) within \(1/(2U_{N_r})\) of an integer.
+>
+> This is false for I1. Its construction gives
+> \[
+> X_{k_r}=J+\frac{p_{k_r}}{5^{2r+k_r}3^{3N_r}},
+> \qquad 0<|p_{k_r}|<5^{2r+1}.
+> \]
+>
+> At \(r=2\), the supplied parameters give \(N=78\), \(k_r=39\), and \(U_{78}\) has 663 bits. Consequently,
+> \[
+> 5^{43}3^{234}<2^{597}<U_{78}.
+> \]
+> Since \(p_{39}\) is a nonzero integer and the displacement is less than \(1/2\),
+> \[
+> \operatorname{dist}(X_{39},\mathbb Z)
+> \ge \frac{1}{5^{43}3^{234}}
+> > \frac{1}{2U_{78}}.
+> \]
+>
+> The discrepancy also persists asymptotically. The logarithmic growth rate of I1's displayed denominator at half-order is
+> \[
+> 3\log 3+\tfrac12\log 5\approx4.1006,
+> \]
+> whereas \(U_N\) has logarithmic rate \(6\).
+>
+> **Consequence:** The roadmap conflates two genuinely different strengths of approximation. Both constructions establish window avoidance, but the stronger approximation belongs to I5.
+>
+> **Repair:** Separate their conclusions. For I1, use
+> \[
+> |X_k-J|<\frac{5}{3^{3N_r}},
+> \]
+> which already suffices for the stated window avoidance. Reserve \(1/(2U_{N_r})\) for I5.
+>
+> High confidence. The repair is an unrun paper correction.
+>
+> ### D10 — Medium · New — The D7 disposition records a false prime-support bound
+>
+> **Location:** `docs/agy-reports/m4-continuation-review.md`, final caller disposition for D7/Q1.
+>
+> The disposition claims
+> \[
+> p\le (8N+5)/3<4N+3
+> \]
+> for **every** prime divisor \(p\equiv3\bmod4\) of \(U_N\).
+>
+> A counterexample occurs at the actual anchor \(N=78\). The prime
+> \[
+> 311=4\cdot77+3
+> \]
+> divides \(U_{78}\), satisfies \(311\equiv3\bmod4\), and exceeds
+> \[
+> (8\cdot78+5)/3=629/3.
+> \]
+>
+> The mathematical owner §3.1(1) correctly distinguishes the cases. The stronger bound applies when such a prime divides an \(8m+1\) or \(8m+5\) factor. The general bound is \(p\le4N+3\).
+>
+> **Consequence:** The written acceptance disposition contains a false mathematical assertion. The common-denominator theorem itself survives.
+>
+> **Repair:** Replace the universal claim with the case distinction already present in the owner. Retain the same PNT upper bound.
+>
+> High confidence. No execution required to establish the counterexample.
+>
+> ### D11 — Medium · New — Pass 4c advertises broader verification than it performs
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §§3.1(1–2), 4.1 Pass 4c docstring and implementation, and 4.2 receipt. Also affects `docs/proof-plan.md:606` and the checker summaries.
+>
+> The frozen checker describes verification of every exact Pochhammer step and all-order normalized congruence at \(r=2,3\). Its loops have narrower coverage.
+>
+> | Check | \(r=2\) | \(r=3\) |
+> |---|---|---|
+> | Prefix prime-to-5 denominator divisibility | All 79 prefixes | All 1,954 prefixes |
+> | Accelerated orders constructed in `R_map` | All 79 orders | \(0,1,850,875,975,976\) |
+> | Exact 5-exponent, cofactor divisibility and normalized congruence assertions | \(0,34,35,39\) | \(0,850,875,976\) |
+> | Step-difference assertions | All 78 steps | \(0,975\) |
+> | Half-order window avoidance | Full window via maximum bound | Full window via maximum bound |
+>
+> In particular, the denominator and congruence loop is explicitly
+>
+> ```python
+> for k_t in (0, k_lo, k_hi, kr):
+> ```
+>
+> even when `R_map` contains every order.
+>
+> The step assertions establish equality of translated and original differences. They do not independently evaluate the upstream four-term Pochhammer expression.
+>
+> **Consequence:** The general paper argument is valid, but the exact-checker verification record overstates its executed coverage. This is a new discrepancy separate from D5 and D8.
+>
+> **Repair:** State the precise coverage above in the docstring, receipt output and associated summaries. Attribute the general order-by-order result to the paper argument and the upstream Pochhammer theorem. Alternatively, expand the relevant loops and regenerate the frozen checker and receipt, including optimized-mode failure evidence.
+>
+> The narrower-description repair is sufficient and avoids unnecessary expensive rational computations at \(r=3\). Neither repair was run.
+>
+> ### D12 — Medium · New — The I5 witness choice does not establish the claimed initial-value violation
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §3.1(2), final paragraph of I5 and Pass 4c.
+>
+> The construction chooses \(t_r\) satisfying
+> \[
+> 5t_r\equiv-m_r\pmod{U_N}.
+> \]
+> It subsequently asserts
+> \[
+> X_0=S_N^{(A)}+\frac{5t_r}{U_N}\ne S_N^{(A)}.
+> \]
+>
+> The congruence alone does not imply \(t_r\ne0\). If \(m_r\equiv0\pmod{U_N}\), the canonical representative used by the checker is zero. No assertion excludes this case, and the supplied argument establishes no general theorem excluding it.
+>
+> Likewise, choosing representatives independently at successive anchors does not itself prove incompatibility with the cross-anchor recurrence.
+>
+> **Concrete paper repair:** Choose the unique representative in
+> \[
+> U_N\le t_r<2U_N.
+> \]
+> Then the translation satisfies
+> \[
+> 5\le\delta_r:=5t_r/U_N<10.
+> \]
+> This guarantees initial-prefix violation. It also proves incompatibility with a common BBP recurrence across successive anchors, since such a recurrence would require
+> \[
+> \delta_{r+1}=16^{N_{r+1}-N_r}\delta_r,
+> \]
+> which is impossible for these bounded positive shifts.
+>
+> Changing representatives adds an integer multiple of \(5\) to every \(X_k\), preserving the normalized congruences, exact differences, denominator properties and fractional window avoidance.
+>
+> The corresponding checker adjustment is
+>
+> ```python
+> t_shift = U_Nr + ((-m_near * inv5_U) % U_Nr)
+> delta_shift = Fraction(5 * t_shift, U_Nr)
+> assert 5 <= delta_shift < 10
+> ```
+>
+> **Consequence:** The intended separating construction is recoverable without additional mathematical hypotheses. Its current witness specification does not justify every advertised violation.
+>
+> High confidence in the quantifier issue and paper repair. The checker modification is unrun.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I7 — Explicitly establish the matching lower bound for \(\log U_N\)
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §3.1(1–2), `README.md`, and `docs/m4-handoff.md`.
+>
+> The owner establishes
+> \[
+> \log U_N\le6N+o(N),
+> \]
+> then invokes the stronger equality \(\log U_N=6N+o(N)\) when proving I5's eventual window avoidance.
+>
+> The equality is correct and follows immediately from the same support calculation. Every prime \(p\equiv1\bmod4\) through \(8N+5\) occurs as \(8m+1\) or \(8m+5\), and every prime \(p\equiv3\bmod4\) through \(4N+3\) occurs as \(4m+3\). Removing the 5-part therefore gives
+> \[
+> \vartheta(8N+5;4,1)+\vartheta(4N+3;4,3)-\log5
+> \le\log U_N.
+> \]
+>
+> Together with the existing upper bound, this establishes the equality.
+>
+> **Benefit:** A short addition makes the upper-bound argument for Q1 and the lower-growth argument for I5 independently explicit. No additional tooling or formalization is needed.
+>
+> ### I8 — Specify what a negative Cycle 8 result could establish
+>
+> **Location:** `docs/proof-plan.md:606`, `docs/m4-two-order-height-rigidity.md` §3.1(3), and the Cycle 8 decision in `docs/research-log.md`.
+>
+> Pinning \(X_0=S_N^{(A)}\) and imposing every exact order difference already forces
+> \[
+> X_k=R_{N,k}^{(A)}
+> \]
+> by induction. The exact prefix recurrence also determines all successive prefixes once initialized.
+>
+> Consequently, a CRT carry-freedom separating example cannot vary the translated sequence while retaining all these exact data. Such an example would have to identify a particular relaxation, projection, or collection of local consequences that loses information.
+>
+> **Proposal:** Distinguish three outcomes for the bounded Cycle 8 paper test.
+>
+> - A quantitative phase or exponential-sum estimate usable by the exceptional-direction bridge.
+> - A counterexample to a precisely specified weaker collection of arithmetic constraints.
+> - An inconclusive investigation that yields only exact reconstruction of the existing BBP expression.
+>
+> The third outcome can justify suspending further investment under the stated strategy gate. It would establish a limitation of the investigated approach, without proving a general impossibility theorem.
+>
+> **Investment decision:** Retain the narrowed paper-first pilot. The highest-value result would be an independently expressible phase constraint. Further coefficient-identification formalization or new tooling has insufficient demonstrated benefit at this stage.
+>
+> ## 4. Open questions or missing evidence
+>
+> **Q1 — Resolved.** The revised support argument supplies the missing common denominator and correctly includes the acceleration factor.
+>
+> Indeed,
+> \[
+> -\frac2{8m+4}-\frac1{8m+6}
+> =-\frac{3m+2}{(2m+1)(4m+3)},
+> \]
+> with
+> \[
+> \gcd(2m+1,4m+3)=1
+> \]
+> because \(4m+3-2(2m+1)=1\).
+>
+> Every prime-to-5 coefficient denominator consequently divides \(U_N\). Integer prefix weights and integer backward-difference coefficients preserve this divisibility. Acceleration gives
+> \[
+> D_{N,k}^{(A)}\mid3^kU_N.
+> \]
+> The correct prime-support argument and higher-prime-power estimate yield, uniformly for \(2k\le N_r+1\),
+> \[
+> \log D_{N_r,k}^{(A)}
+> \le\left(6+\tfrac12\log3\right)N_r+o(N_r).
+> \]
+>
+> The research log now identifies Focused Recheck 1 as the source of the explicit common-denominator repair. General twist non-cancellation remains appropriately qualified.
+>
+> **Q2 — Resolved.** The Baker–Matveev comparison is explicitly informal. The independent logarithmic recombination and complementary boundary arguments support the suspension decision.
+>
+> **New open questions or missing evidence:** None beyond the defect-specific corrections above and the explicitly open Cycle 8 research question.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full.
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> ### Prior-item disposition
+>
+> | Item | Independent assessment |
+> |---|---|
+> | D1 | Resolved. The \(N\ge1\) domain and exceptional \(-47/15\) endpoint are correct. |
+> | D2 | Resolved. The second-column scaling and unit \(\Delta_r/5\) are correctly distinguished. |
+> | D3 | Resolved. Both congruences, common 5-integral coefficients, strict height threshold and fixed \(B>0\) qualification are retained. |
+> | D4 | Resolved. The checked actual-BBP cutoff scope and separate paper lower bound are distinguished correctly. |
+> | D5 | Original discrepancies resolved. D11 concerns the newly added Pass 4c. |
+> | D6 | Resolved. Normalized congruence and cutoff-direction agreement have separate valid arguments. |
+> | D7 | Resolved on its original terms. The new disposition error is D10. |
+> | D8 | Resolved. The corrected docstring and assertion agree with \(543=500+43\) and \(13479=12500+979\). |
+> | I1 | Implemented correctly in the owner. The new roadmap overstatement is D9. |
+> | I2 | Implemented. The height-13 witness has \(w-1=-25/13\). |
+> | I3 | Implemented. The explicit theorem application supports the integer cardinality bound 1982. |
+> | I4 | Implemented. I count 41 private lemmas and one private definition. |
+> | I5 | Substantively implemented. The preservation argument works, with D11–D12 requiring correction. |
+> | I6 | Implemented. The five requested status documents distinguish implementation from pending acceptance. |
+> | Q1 | Resolved. |
+> | Q2 | Resolved. |
+>
+> **Independent inspection.** I examined the supplied ten-file diff, both earlier reviews and caller dispositions, Lean source definitions and proofs, root export, audit additions, upstream interface descriptions, mathematical documentation, frozen checker source and receipt, and strategy changes.
+>
+> I reconstructed the I5 preservation argument directly. For its common shift \(\delta=5t/U_N\),
+> \[
+> v_5\!\left(5^{2r}(15/16)^k\delta\right)\ge2r+k+1
+> \]
+> for nonzero \(\delta\), with zero shift satisfying the congruence trivially. Adding a 5-integral shift preserves the exact negative valuation of the original shadow. The prime-to-5 cofactor remains a divisor of \(3^kU_N\) because both summands admit that common cofactor envelope. The rounding construction gives the claimed closed-interval avoidance whenever \(U_N>2\cdot16^{L_r-1}\).
+>
+> I also independently checked the determinant scaling, exceptional \(r=2\) horizons, coefficient witness dependencies, strict-height argument, complementary boundary constants, twist quantifiers and concrete integer audit. I found no apparent project-specific axiom, proof bypass, hidden proposition wrapper or new Lean mathematical defect.
+>
+> **Caller-only evidence.** The execution host was disabled when I attempted read-only branch and working-tree inspection. Checkout state, hashes, transitive dependency inventory, elaborated environment, successful 7,627-job build, 395 guarded axiom audits, protected-file comparison, checker replay and optimized-mode failure, 39 unit tests, documentation validation and whitespace checks remain caller receipts. I ran no builds or probes, modified no files, performed no Git mutation, contacted no external service and delegated no work.
+>
+> **Acceptance status:** Eight prior defect-specific repairs implemented, six prior improvements substantively implemented, and both prior evidence questions resolved. Four new defects D9–D12 require correction and focused verification before acceptance. I7–I8 are new nonblocking recommendations.
+>
+> **`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.**
+
+**Caller dispositions on Focused Recheck 2 (`01a2b04b-17f0-7230-94b2-7b3ed56888c2`):**
+
+- **D9 (High — Separate `I1`'s `|X_k - J| < 5 / 3^(3 N_r)` bound from `I5`'s `|X_(k_r) - J_r| ≤ 1 / (2 U_(N_r))` bound in `docs/proof-plan.md`) — Implemented:** Updated [proof-plan.md](../proof-plan.md) (and cross-checked [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §3.1(2)) so `I1` states `|X_k - J| < 5 / 3^(3*N_r)` (missing `(1/4, 3/4)`) while `1 / (2*U_(N_r))` (missing `[1/4, 3/4]` once `U_(N_r) > 2*16^(L_r - 1)`) is attributed solely to `I5`.
+- **D10 (Medium — Restore the full `p ≤ 4N + 3` case distinction for `3 mod 4` prime divisors of `U_N` in the `D7` caller disposition) — Implemented:** Corrected the `D7` disposition line above in this report to state `p ≤ 4N + 3` across all three cases (`p ∣ 2m + 1 ≤ 2N + 1`, `p ∣ 4m + 3 ≤ 4N + 3`, or `p ∣ (8m + ℓ)` with `ℓ ∈ {1, 5}` forcing `p ≤ (8N + 5)/3 < 4N + 3`), matching [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §3.1(1).
+- **D11 (Medium — Align Pass 4c docstring, receipt, and prose with exact executed order/step coverage and distinguish translated difference equality from upstream Pochhammer evaluation) — Implemented:** Created immutable `/tmp/pi-m4-cycle7-rigidity-20261225/checker_v4.py` (`25,517` bytes, SHA-256 `a09ba89f5d280b253729acd9f793754b44e0633234c302092696757a42e0fe92`) and `/tmp/pi-m4-cycle7-rigidity-20261225/receipt_v4.txt` (`2,003` bytes, SHA-256 `0c6c0d8ea24535b067b1520f5d466344e1dce5e8fabab9579ed235ae0e16ed3e`, `python3 -O` verified fail-closed with `RuntimeError`), checking all `79` prefixes, all `79` orders `0..78`, and all `78` translated step-difference equalities `0..77` at `r = 2` alongside all `1,954` prefixes, sampled orders `[0, 850, 875, 976]`, and sampled translated step-difference equalities `[0, 975]` at `r = 3`, and stated those exact ranges (attributing general all-order preservation and the four-term Pochhammer formula itself to the paper shift-cancellation proof and upstream `bbpAccelShadowRat_succ_sub_eq_pochhammer`) across [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md), [proof-plan.md](../proof-plan.md), [proof-blueprint.md](../proof-blueprint.md), and [research-log.md](../research-log.md).
+- **D12 (Medium — Choose the unique representative `U_(N_r) ≤ t_r < 2 U_(N_r)` so `5 ≤ δ_r = 5 t_r / U_(N_r) < 10`, proving `X_0 ≠ S_(N_r)^(A)` and cross-anchor recurrence incompatibility) — Implemented:** Updated [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §3.1(2), `checker_v4.py` Pass 4c, [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and [README.md](../../README.md) to pick `t_r = U_(N_r) + ((-m_r * 5^(-1)) mod U_(N_r)) ∈ [U_(N_r), 2*U_(N_r))`, ensuring `5 ≤ δ_r < 10` (`X_0 ≠ S_(N_r)^(A)` unconditionally and `δ_(r+1) < 10 < 16^3 * 5 ≤ 16^(N_(r+1) - N_r) * δ_r`).
+- **I7 (Supply matching lower bound `ϑ(8N + 5; 4, 1) + ϑ(4N + 3; 4, 3) - log 5 ≤ log U_N` establishing `log U_N = 6N + o(N)`) — Implemented:** Added the two-line lower-bound justification (`1 mod 4` primes `≤ 8N + 5` appear as `8m + 1` or `8m + 5`; `3 mod 4` primes `≤ 4N + 3` appear as `4m + 3`) to [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §3.1(1) and referenced the resulting asymptotic equality in [proof-plan.md](../proof-plan.md).
+- **I8 (Distinguish the three Cycle 8 paper-test outcomes: usable phase/Fourier estimate, counterexample to a specified relaxation/projection, or exact-reconstruction saturation justifying strategy-gate suspension without claiming general impossibility) — Implemented:** Updated [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §3.1(3), [proof-plan.md](../proof-plan.md), [m4-handoff.md](../m4-handoff.md), [research-log.md](../research-log.md), and [README.md](../../README.md) with outcomes (a)–(c).
+
+### Focused Recheck 3 (`01a2b053-ef21-7df2-80b2-611d1cc88f3b`) — 2026-12-26 UTC
+
+- **Packet & exact 10-file staged diff:** `/tmp/pi-m4-cycle7-recheck3-20261226/`, diff SHA-256 `ae9f395996b51d5f49042aa1d4800eb4fed6e1ea8e16382f96b6ffceec96f48d` (`370,596` bytes), packet SHA-256 `4664c392feba6a7fea46f9830948982c4f59365f414931375dd42895af3515e5` (`454,846` bytes, supplying all four unchanged guides `aa0b5e94a46b`, `aa856abbedc3`, `5e1ed89a9548`, `01bfcae91c73`, the verbatim Focused Recheck 2 response, caller dispositions, upstream Lean interfaces, caller verification receipts, and the complete 10-file diff).
+- **Invocation & usage telemetry:** Read-only `codex exec -m gpt-6.3-astra --ephemeral` (`thread_id`: `01a2b053-ef21-7df2-80b2-611d1cc88f3b`), wall time `2m13s`, exit `0`, `345,576` input tokens (`181,623` cached), `6,039` output tokens (`3,124` reasoning). Raw event log `/tmp/pi-m4-cycle7-recheck3-20261226/recheck3_events.jsonl`; verbatim response `/tmp/pi-m4-cycle7-recheck3-20261226/recheck3_response.md` (`11,213` bytes, SHA-256 `b65eadd3561e40e48a37338960def2faa85aabbdb59e645177908ccf9e8245fc`). OpenAI `m4-usage` readings before (`2026-12-26T03:09:38.346915Z`) and after (`2026-12-26T03:13:09.371777Z`): `92%` remaining (`8%` used on window `reset_at = 2027-01-01T22:58:06.000000Z`, `credit_balance = 31793.4978140000` unchanged).
+
+**Verbatim Focused Recheck 3 response (`01a2b053-ef21-7df2-80b2-611d1cc88f3b`):**
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** The substantive mathematical repairs to D9–D12 are sound, and I7–I8 are implemented correctly. The principal Lean results withstand independent source inspection. I found one new documentation defect in the frozen checker and two nonblocking clarification opportunities.
+>
+> Priority 2 suspension remains justified. The narrowed Priority 3 paper test appropriately distinguishes genuine phase information from exact reconstruction.
+>
+> Reviewed baseline `ce37b5a88cb2db5dca5700ac7979546a734388cd`, supplied ten-file staged patch `ae9f395996b51d5f…`.
+>
+> | Mathematical obligation | Recheck assessment |
+> |---|---|
+> | Two-kernel integral decomposition and actual-BBP cutoff bounds | Supported |
+> | Determinant valuation and conditional coefficient rigidity | Supported |
+> | Growing-height normalized-measurement obstruction | Supported |
+> | Common-denominator divisibility and asymptotic growth | Established on paper |
+> | I1 and I5 approximation bounds | Correctly distinguished |
+> | I5 initial-prefix and cross-anchor incompatibility | Established |
+> | Pass 4c order and step coverage | Corrected, with separate wording defect D13 |
+> | Initial-prefix and cross-anchor phase selection | Open |
+> | Cofinal exceptional-list exclusion and universal visitation | Open |
+>
+> ## 2. Defects
+>
+> ### D13 — Medium · New — Pass 4c docstring reverses prefix-denominator divisibility
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §4.1, embedded `checker_v4.py` opening docstring, Pass 4c, and corresponding §4.2 receipt wording.
+>
+> The new docstring says that \(U_{N_r}\)
+>
+> > divides every prefix's prime-to-5 denominator
+>
+> The actual assertion correctly checks the opposite divisibility direction.
+>
+> ```python
+> assert U_Nr % strip_5(SA[n_idx].denominator) == 0
+> ```
+>
+> The intended proposition is
+>
+> \[
+> \operatorname{no5}\!\left(\operatorname{den}(S_n^{(A)})\right)
+> \mid U_{N_r}
+> \qquad(0\le n\le N_r).
+> \]
+>
+> **Separating example.** At \(n=0\),
+>
+> \[
+> S_0^{(A)}=\frac{47}{15},
+> \qquad
+> \operatorname{no5}(\operatorname{den}(S_0^{(A)}))=3.
+> \]
+>
+> But \(7\mid U_{78}\), since \(7=4\cdot1+3\). Consequently \(U_{78}\nmid3\). This directly refutes the docstring's assertion within the executed domain.
+>
+> The receipt's phrase “all 79 prefixes divide U_78” has the intended direction but should specify the prime-to-5 reduced denominators.
+>
+> **Consequence.** The mathematical owner, common-denominator proof and executable assertion remain correct. The frozen checker's stated mathematical specification contains a false claim.
+>
+> **Repair.** Replace the relevant docstring sentence with:
+>
+> ```text
+> U_{N_r} satisfies gcd(U_{N_r}, 10) = 1, and every prefix's
+> prime-to-5 reduced denominator divides U_{N_r} for 0 <= n <= N_r.
+> ```
+>
+> Use the same qualification in the printed receipt. Regenerate the frozen checker and receipt hashes, including ordinary execution and optimized-mode failure evidence, and update their references.
+>
+> High confidence in the finding and proposed wording. The repair and regeneration are unrun.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I9 — Disambiguate normalized measurements of synthetic order sequences
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §4.1 Pass 4c and `docs/research-log.md`, Cycle 7 exact rational diagnostics.
+>
+> The shorthand `F_k(X)` for I5 is potentially misleading because §2.2 defines \(F_k\) on **prefix sequences**, whereas \(X_k\) in I5 is already an accelerated order-indexed sequence.
+>
+> The checker correctly computes
+>
+> \[
+> 5^{2r}(15/16)^kX_k.
+> \]
+>
+> Applying the literal §2.2 definition to the order-indexed sequence would instead give \(F_0(X;r)=5^{2r}X_{N_r}\), whose valuation is \(-N_r\) under I5's exact denominator property.
+>
+> **Proposal.** Write the normalized expression explicitly in the checker specification and research-log summary, following §3.1(2). This removes ambiguity at negligible cost and can accompany D13.
+>
+> The existing paper formula and executable calculation are correct.
+>
+> ### I10 — Retain the matching premise in the Pass 3 uniqueness summary
+>
+> **Location:** `docs/m4-two-order-height-rigidity.md` §4.1, embedded checker opening docstring, Pass 3.
+>
+> The abbreviated parenthetical
+>
+> ```text
+> 2 H < 5^(s - 1) => u = 1, w = 1
+> ```
+>
+> omits the two measurement matches. The surrounding discussion and executable filtering make the intended uniqueness test clear, but the abbreviated implication alone would also apply to \((u,w)=(0,0)\) at \(H=12,s=3\).
+>
+> **Proposal.** Describe the test as exhaustive uniqueness of the pair matching both normalized measurements modulo \(125\) among the enumerated height-\(\le12\) candidates. This keeps the checker summary aligned with the repaired D3 contract.
+>
+> No change to the executable assertions or Lean theorem is needed.
+>
+> ## 4. Open questions or missing evidence
+>
+> **None remaining beyond D13 and the explicitly open research obligations.**
+>
+> - **Q1 — Resolved.** The common-denominator argument includes the acceleration factor \(3^k\), and I7 supplies the matching asymptotic lower bound for \(U_N\). General growing-twist non-cancellation remains appropriately qualified.
+> - **Q2 — Resolved.** The Baker–Matveev comparison remains explicitly informal. The independent cancellation and complementary-boundary arguments support the investment decision.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full.
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> ### Focused recheck dispositions
+>
+> **D9 — Resolved.** The Priority 3 roadmap now separately attributes
+>
+> \[
+> |X_k-J|<\frac5{3^{3N_r}}
+> \]
+>
+> to I1 and
+>
+> \[
+> |X_{k_r}-J_r|\le\frac1{2U_{N_r}}
+> \]
+>
+> to I5. Both are sufficient for their respective window-avoidance conclusions.
+>
+> **D10 — Resolved.** The corrected D7 disposition distinguishes primes dividing \(2m+1\), \(4m+3\), and \(8m+\ell\) for \(\ell\in\{1,5\}\). Only the last case requires the complementary factor to be at least three. The universal bound \(p\le4N+3\) is valid and accommodates the earlier counterexample \(p=311,N=78\).
+>
+> **D11 — Original coverage discrepancy resolved.** I independently traced the revised loops.
+>
+> | Executed check | \(r=2\) | \(r=3\) |
+> |---|---|---|
+> | Prefix denominator divisibility | All 79 | All 1,954 |
+> | Orders constructed | \(0,\ldots,78\) | \(0,1,850,875,975,976\) |
+> | Exact exponent, cofactor and normalized congruence assertions | All 79 | \(0,850,875,976\) |
+> | Translated difference equalities | All 78 | \(0,975\) |
+> | Half-order window avoidance | Full window | Full window |
+>
+> The new `checked_orders` loop genuinely expands the \(r=2\) assertions. The step assertions compare translated and original differences. The general preservation argument and four-term Pochhammer identity are correctly attributed to the paper proof and upstream theorem. D13 is a separate error in the revised specification.
+>
+> **D12 — Resolved.** Since \(5\) is invertible modulo \(U_N\), the specified congruence has a unique representative in \([U_N,2U_N)\). Consequently,
+>
+> \[
+> 5\le\delta_r<10.
+> \]
+>
+> This makes \(X_0\ne S_{N_r}^{(A)}\) unconditional. Moreover,
+>
+> \[
+> N_{r+1}-N_r=24N_r+3\ge3,
+> \]
+>
+> so
+>
+> \[
+> 16^{N_{r+1}-N_r}\delta_r
+> \ge 5\cdot16^3=20480>10>\delta_{r+1}.
+> \]
+>
+> The claimed exact cross-anchor recurrence is therefore impossible for this family. The common shift preserves order differences, and its normalized contribution has valuation at least \(2r+k+1\). The rounding argument and strict window threshold correctly establish avoidance of the closed interval.
+>
+> **I7 — Implemented.** The explicit reverse prime-support inclusion gives
+>
+> \[
+> \vartheta(8N+5;4,1)+\vartheta(4N+3;4,3)-\log5
+> \le\log U_N.
+> \]
+>
+> Together with the upper bound and \(O(\sqrt N\log N)\) higher-prime-power contribution, this establishes \(\log U_N=6N+o(N)\). The consequent uniform upper bound for the accelerated cofactor is valid.
+>
+> **I8 — Implemented.** The roadmap now recognizes that pinning the initial value and retaining every exact difference determines the shadow sequence uniquely. The three outcomes correctly distinguish a usable quantitative estimate, a counterexample to specified weaker information, and exact reconstruction without phase control. Suspension on the latter outcomes is a defensible investment decision and carries no general impossibility claim.
+>
+> ### Earlier-item disposition
+>
+> | Item | Independent assessment |
+> |---|---|
+> | D1 | Resolved. Correct \(N\ge1\) domain and exceptional \(-47/15\) endpoint. |
+> | D2 | Resolved. Correct second-column scaling and unit \(\Delta_r/5\). |
+> | D3 | Resolved in the theorem and authoritative mathematical summaries. I10 concerns checker shorthand. |
+> | D4 | Resolved. Actual-BBP cutoff scope and separate paper lower bound are distinguished. |
+> | D5 | Resolved. Both bracket endpoints, both model overlaps and separate sign ranges are checked. |
+> | D6 | Resolved. Normalized congruence and cutoff-direction agreement have distinct arguments. |
+> | D7 | Resolved. The common-denominator support argument is sufficient. |
+> | D8 | Resolved. Pass 4a asserts the correct finite 3-adic equalities. |
+> | I1 | Implemented correctly within its finite-order domain. |
+> | I2 | Implemented. The height-13 witness has \(w-1=-25/13\). |
+> | I3 | Implemented. The explicit theorem application establishes the integer bound 1982. |
+> | I4 | Implemented. The source inventory agrees with 41 private lemmas and one private definition. |
+> | I5 | Implemented, including the D12 witness repair. |
+> | I6 | Implemented. Current status documents distinguish implementation from pending acceptance. |
+> | Q1–Q2 | Resolved. |
+>
+> **Independent inspection.** I examined the supplied ten-file patch, prior reviews and caller dispositions, Lean definitions and proofs, root export, audit additions, upstream interface descriptions, mathematical documentation, frozen checker source and receipt, and strategy changes. I reconstructed the relevant arithmetic, witness dependencies, determinant scaling, strict-height argument, complementary boundary constants and translation quantifiers. I found no apparent project-specific axiom, proof bypass, hidden proposition wrapper or new Lean mathematical defect.
+>
+> **Caller-only evidence.** The execution host was disabled when I attempted read-only checkout inspection. Checkout state, supplied hashes, transitive dependency closure, elaborated environment, successful 7,627-job build, 395 guarded axiom audits, protected-file comparison, checker replay and optimized-mode failure, 39 unit tests, documentation validation and whitespace checks remain caller receipts. I ran no builds or probes, modified no files, performed no Git mutation, contacted no external service and delegated no work.
+>
+> **Acceptance status.** Twelve prior defect-specific repairs resolved, eight prior improvements implemented, and both prior evidence questions resolved. One new defect, D13, requires correction and focused verification before acceptance. I9–I10 are new nonblocking recommendations.
+>
+> **`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.**
+
+**Caller dispositions on Focused Recheck 3 (`01a2b053-ef21-7df2-80b2-611d1cc88f3b`):**
+
+- **D13 (Medium — Fix reversed divisibility wording in Pass 4c docstring and receipt to `no5(den(S_n^(A))) | U_(N_r)`) — Implemented:** Created immutable `/tmp/pi-m4-cycle7-rigidity-20261225/checker_v5.py` (SHA-256 `8cb3e1ed58686346ed54232c0efe92f376e9f7be4e801b0df3a255f07faab948`) and `/tmp/pi-m4-cycle7-rigidity-20261225/receipt_v5.txt` (SHA-256 `f0d1682dc6bcc4d9d6bb858d33e9724dbbc7c576f5a7d4cd0bae4174eadfdf33`, `python3 -O` verified fail-closed with `RuntimeError`), correcting the Pass 4c docstring and receipt to state that every prefix's prime-to-`5` reduced denominator `no5(den(S_n^(A)))` divides `U_(N_r)` across `0 <= n <= N_r`, and embedded both verbatim in [m4-two-order-height-rigidity.md](../m4-two-order-height-rigidity.md) §4.
+- **I9 (Write `5^(2r) (15/16)^k X_k == F_k(S^(A); r) (mod 5^(2r + 1))` explicitly on the order-indexed sequence `X_k` instead of `F_k(X)` shorthand) — Implemented:** Updated `checker_v5.py` Pass 4c docstring/receipt and [research-log.md](../research-log.md) to write `5^(2r) (15/16)^k X_k` explicitly.
+- **I10 (Retain both `F_(k_-)(A)` and `F_(k_+)(A)` mod-`125` matching premises in Pass 3 docstring uniqueness summary) — Implemented:** Updated `checker_v5.py` Pass 3 docstring to describe exhaustive uniqueness of `(u, w) = (1, 1)` as the sole pair matching both `F_(k_-)(A)` and `F_(k_+)(A)` modulo `125` among the `23,409` reduced `5`-integral rational pairs of height `H <= 12` (`2 H < 5^(s - 1)` at `s = 3`).
+
+### Focused Recheck 4 (`01a2b058-ff61-7831-83c1-b2b0891ea9d1`) — 2026-12-26 UTC
+
+- **Packet & exact 10-file staged diff:** `/tmp/pi-m4-cycle7-recheck4-20261226/`, diff SHA-256 `20a0ac5b27878fc96dfceebc7be94c9f249af1b590c67847bc5e73e24e4c7d46` (`395,461` bytes), packet SHA-256 `06e9caa3e5d5e722216366921db696427358fba0323a40c33151dc3357e563d5` (`475,193` bytes, supplying all four unchanged guides `aa0b5e94a46b`, `aa856abbedc3`, `5e1ed89a9548`, `01bfcae91c73`, the verbatim Focused Recheck 3 response, caller dispositions, upstream Lean interfaces, caller verification receipts, and the complete 10-file diff).
+- **Invocation & usage telemetry:** Read-only `codex exec -m gpt-6.3-astra --ephemeral` (`thread_id`: `01a2b058-ff61-7831-83c1-b2b0891ea9d1`), wall time `1m13s`, exit `0`, `359,109` input tokens (`188,425` cached), `3,164` output tokens (`1,473` reasoning). Raw event log `/tmp/pi-m4-cycle7-recheck4-20261226/recheck4_events.jsonl`; verbatim response `/tmp/pi-m4-cycle7-recheck4-20261226/recheck4_response.md` (`6,516` bytes, SHA-256 `3f640009090ea98f32337ee135ec43842a9432d289efe229ff13a1f477cc5b59`). OpenAI `m4-usage` readings before (`2026-12-26T03:15:01.297975Z`) and after (`2026-12-26T03:17:28.032014Z`): `92% → 91%` remaining (`9%` used on window `reset_at = 2027-01-01T22:58:06.000000Z`, `credit_balance = 31793.4978140000` unchanged).
+
+**Verbatim Focused Recheck 4 response (`01a2b058-ff61-7831-83c1-b2b0891ea9d1`):**
+
+> ## 1. Verdict
+>
+> **Changes requested before acceptance.** D13 is resolved, and I9–I10 are correctly implemented. All earlier mathematical repairs remain sound on independent source inspection. I found one new historical evidence-record defect, D14, unrelated to the Lean proofs.
+>
+> Priority 2 suspension remains justified. The narrowed Priority 3 paper test appropriately distinguishes quantitative phase control, counterexamples to specified relaxations, and exact reconstruction.
+>
+> Reviewed baseline `ce37b5a88cb2db5dca5700ac7979546a734388cd`, supplied ten-file staged patch `20a0ac5b27878fc9…`.
+>
+> ## 2. Defects
+>
+> ### D14 — Medium · New — Cycle 7 checker update changes historical Cycle 3 evidence references
+>
+> **Location** — `docs/research-log.md:9564,9567`, Research Cycle 3.
+>
+> The staged diff changes two historical references from `checker_v4.py` to `checker_v5.py`, including the recorded artifact path
+>
+> ```diff
+> - /tmp/pi-m4-cycle3-multishift-20261225/checker_v4.py
+> + /tmp/pi-m4-cycle3-multishift-20261225/checker_v5.py
+> ```
+>
+> The associated SHA-256 remains `2970399045ecdc86dd242d0a774e8cabfe3ed81179b017d1f96579738c497209`.
+>
+> The supplied regeneration receipts concern the distinct **Cycle 7** checker under `/tmp/pi-m4-cycle7-rigidity-20261225/`, with SHA-256 `8cb3e1ed58686346…`. They provide no evidence of a Cycle 3 artifact rename or replacement.
+>
+> **Consequence.** The patch introduces unsupported changes to the provenance of previously accepted Cycle 3 numerical evidence. The Cycle 7 mathematical conclusions and checker assertions remain unaffected.
+>
+> **Repair.** Restore both historical Cycle 3 references to `checker_v4.py`, preserving the original digest. Retain the Cycle 7 `checker_v5.py` references. Verify that the staged `docs/research-log.md` diff contains only the intended Cycle 7 addition, then repeat the applicable documentation and whitespace checks.
+>
+> High confidence in the finding and proposed restoration. The repair is unrun. I cannot independently establish whether a historical Cycle 3 v5 artifact exists.
+>
+> ## 3. Nonblocking improvements
+>
+> **None new.** I9 and I10 are implemented correctly.
+>
+> ## 4. Open questions or missing evidence
+>
+> **None beyond D14 and the explicitly open research obligations.**
+>
+> Q1 and Q2 remain resolved. The common-denominator argument accounts for acceleration, and the Baker–Matveev comparison remains appropriately informal and independent of the substantive suspension grounds.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full.
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> ### Focused recheck dispositions
+>
+> **D13 — Resolved.** The Pass 4c docstring, executable assertion, printed receipt and Cycle 7 research-log entry now agree on
+>
+> \[
+> \operatorname{no5}(\operatorname{den}(S_n^{(A)}))
+> \mid U_{N_r}
+> \qquad(0\le n\le N_r).
+> \]
+>
+> The inclusive loop covers all 79 prefixes at \(r=2\) and all 1,954 at \(r=3\). The earlier \(n=0\) separating example satisfies the corrected direction.
+>
+> **I9 — Implemented.** The checker specification and research log explicitly normalize the order-indexed sequence using
+>
+> \[
+> 5^{2r}(15/16)^kX_k
+> \equiv F_k(S^{(A)};r)\pmod{5^{2r+1}}.
+> \]
+>
+> The implementation computes this expression directly. For the common translation \(\delta_r=5t_r/U_{N_r}\), the normalized displacement has valuation at least \(2r+k+1\), establishing the claimed congruence throughout the stated order domain.
+>
+> **I10 — Implemented.** The Pass 3 specification retains both measurement matches modulo 125 for the same coefficient pair. The enumeration contains 153 reduced 5-integral rationals of height at most 12, hence 23,409 ordered pairs. The conjunction filters both orders, and the adjacent-height witness \((1,-12/13)\) correctly demonstrates sharpness.
+>
+> ### Earlier-item dispositions
+>
+> | Items | Independent assessment |
+> |---|---|
+> | D1–D3 | Resolved. Correct endpoint, determinant scaling, integrality, matching premises and strict height threshold. |
+> | D4–D6 | Resolved. Formal cutoff scope, paper boundary argument, bracket coverage and separate cutoff-direction reasoning remain accurate. |
+> | D7–D8 | Resolved. Common-denominator support and finite 3-adic equalities are supported. |
+> | D9–D12 | Resolved. Distinct approximation bounds, prime-support cases, executed order/step coverage and bounded nonzero translation remain correct. |
+> | I1–I4 | Implemented. Separating construction, adjacent-height witness, integer cardinality bound 1982 and private-helper inventory agree with the supplied material. |
+> | I5–I8 | Implemented. Translation, pending-acceptance status, matching denominator growth bound and three Cycle 8 outcomes are supported. |
+> | Q1–Q2 | Resolved. |
+>
+> The principal Lean results withstand source inspection. The determinant has valuation one, coefficient recovery loses one quinary digit on \(w-1\), and uniqueness requires both congruences and the strict height condition. The growing-height obstruction varies with the anchor. I found no apparent project-specific axiom, proof bypass or new Lean mathematical defect.
+>
+> **Independent inspection.** I reviewed the supplied ten-file diff, prior responses and dispositions, upstream interface descriptions, Lean source and audits, mathematical arguments, embedded checker and receipt, and strategy updates. I independently reconstructed the relevant arithmetic and traced the checker loops.
+>
+> **Caller-only evidence.** The execution host was disabled when I attempted read-only checkout inspection. Checkout state, artifact hashes, transitive dependency closure, elaborated environment, successful 7,627-job build, 395 guarded axiom audits, protected-file preservation, checker replay and optimized-mode failure, 39 unit tests, documentation validation and whitespace checks remain caller receipts. I ran no builds or probes, modified no files, performed no Git mutations, contacted no external services and delegated no work.
+>
+> **Acceptance status.** Thirteen previous defects resolved, ten improvements implemented, and both evidence questions resolved. One new documentation defect, D14, requires correction and focused verification before acceptance. No additional mathematical or strategic defect was identified.
+>
+> **`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.**
+
+**Caller dispositions on Focused Recheck 4 (`01a2b058-ff61-7831-83c1-b2b0891ea9d1`):**
+
+- **D14 (Medium — Restore historical Research Cycle 3 `checker_v4.py` references at `docs/research-log.md:9564,9567`) — Implemented:** Restored both historical Cycle 3 `checker_v4.py` references in [research-log.md](../research-log.md) and verified via `git diff -U0 ce37b5a88cb2db5dca5700ac7979546a734388cd -- docs/research-log.md` that the only hunk in `docs/research-log.md` is `@@ -9776,0 +9777,14 @@` appending Research Cycle 7.
+
+### Focused Recheck 5 (`01a2b05e-ab53-7af1-85c2-3a5c9605a73d`) and whole-cycle acceptance summary — 2026-12-26 UTC
+
+- **Packet & exact 10-file staged diff:** `/tmp/pi-m4-cycle7-recheck5-20261226/`, diff SHA-256 `70b66f19ec26b2dc68cfe75527cf19fa63de9e98b43b34f65b7c31ddd6f0d241` (`394,922` bytes), packet SHA-256 `1e0c428d4e6a89192bc2228a7791ebf137db4b3c6b280622b7204eb825da3147` (`470,146` bytes, supplying all four unchanged guides `aa0b5e94a46b`, `aa856abbedc3`, `5e1ed89a9548`, `01bfcae91c73`, the verbatim Focused Recheck 4 response, caller dispositions, upstream Lean interfaces, caller verification receipts, and the complete 10-file diff).
+- **Invocation & usage telemetry:** Read-only `codex exec -m gpt-6.3-astra --ephemeral` (`thread_id`: `01a2b05e-ab53-7af1-85c2-3a5c9605a73d`), wall time `1m24s`, exit `0`, `355,214` input tokens (`186,451` cached), `3,481` output tokens (`1,620` reasoning). Raw event log `/tmp/pi-m4-cycle7-recheck5-20261226/recheck5_events.jsonl`; verbatim response `/tmp/pi-m4-cycle7-recheck5-20261226/recheck5_response.md` (`7,552` bytes, SHA-256 `2e137de41fa7e77007fb7d26b28c471f572c976d022ecfd7051f301011785ddf`). OpenAI `m4-usage` readings before (`2026-12-26T03:20:35.288935Z`) and after (`2026-12-26T03:24:06.479623Z`): `91%` remaining (`9%` used on window `reset_at = 2027-01-01T22:58:06.000000Z`, `credit_balance = 31793.4978140000` unchanged).
+
+**Verbatim Focused Recheck 5 response (`01a2b05e-ab53-7af1-85c2-3a5c9605a73d`):**
+
+> ## 1. Verdict
+>
+> **Accept the supplied Cycle 7 patch.** D14 is resolved. The earlier mathematical repairs remain sound, and I found no new acceptance-blocking defect.
+>
+> The principal Lean results establish the exact determinant valuation, conditional bounded-height coefficient uniqueness, and anchor-dependent growing-height obstruction within their stated domains. Priority 2 suspension remains justified. The narrowed Priority 3 paper test correctly distinguishes quantitative phase control, counterexamples to specified relaxations, and exact reconstruction.
+>
+> One new nonblocking roadmap clarification is recorded as I11.
+>
+> Reviewed baseline `ce37b5a88cb2db5dca5700ac7979546a734388cd`, supplied ten-file staged patch `70b66f19ec26b2dc68cfe75527cf19fa63de9e98b43b34f65b7c31ddd6f0d241`.
+>
+> ## 2. Defects
+>
+> **None remaining. None new.**
+>
+> ## 3. Nonblocking improvements
+>
+> ### I11 — Preserve the precise backup collision hypothesis
+>
+> **Location:** `docs/proof-plan.md:606`, Priority 3 evidence column, final sentence.
+>
+> The revised roadmap abbreviates the retained backup as “cofinal subquadratic collisions.” The previous wording specified near-linear collisions, and the blueprint retains the stronger quantified hypothesis
+>
+> \[
+> \forall \varepsilon>0,\ \forall r_0,\ \exists r\ge r_0,\qquad
+> E_r\le L_r^{1+\varepsilon}.
+> \]
+>
+> A hypothetical count growing as \(L_r^{3/2}\) would be subquadratic while failing this condition for \(\varepsilon<1/2\).
+>
+> **Proposal.** Restore “cofinal near-linear collision hypothesis” alongside `bbpRecurrence_hitsOpenIntervals_late_of_subquadratic_collisions`.
+>
+> This inexpensive wording clarification would prevent a future investigation from targeting an insufficient exponent. The existing blueprint preserves the exact contract, so this is nonblocking. No Lean change is required.
+>
+> ## 4. Open questions or missing evidence
+>
+> **None remaining for Cycle 7 acceptance.**
+>
+> - **Q1 — Resolved.** The common-denominator support argument accounts for the acceleration factor \(3^k\), establishes the stated asymptotic envelope, and appropriately qualifies general twist non-cancellation.
+> - **Q2 — Resolved.** The Baker–Matveev comparison remains explicitly informal and independent of the substantive suspension grounds.
+>
+> The quantitative real-phase selection problem remains an explicitly open research obligation.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full.
+>
+> | Guide | Supplied SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> ### D14 — Resolved
+>
+> The supplied staged `docs/research-log.md` diff contains exactly one hunk:
+>
+> ```diff
+> @@ -9774,3 +9774,17 @@
+> ```
+>
+> It preserves three context lines and appends fourteen lines beginning after baseline line 9776. There are no deletions or modifications to existing research-log content. This agrees with the caller's zero-context receipt:
+>
+> ```diff
+> @@ -9776,0 +9777,14 @@
+> ```
+>
+> Consequently, both historical Cycle 3 references at lines 9564 and 9567 retain their baseline `checker_v4.py` provenance and associated digest. The Cycle 7 diagnostics correctly retain the distinct `checker_v5.py` and `receipt_v5.txt` references.
+>
+> The D14 disposition in `docs/agy-reports/m4-continuation-review.md` accurately records the repair. The quoted historical defect remains identifiable as part of the preserved prior review.
+>
+> ### Earlier-item dispositions
+>
+> | Items | Independent assessment |
+> |---|---|
+> | D1–D3 | Resolved. Correct step-zero domain, determinant scaling, coefficient integrality, common measurement witnesses and strict height threshold. |
+> | D4–D6 | Resolved. Formal cutoff scope, paper complementary bounds, bracket coverage, normalization and separate cutoff-direction argument remain accurate. |
+> | D7–D8 | Resolved. Common-denominator support and finite 3-adic equalities are supported. |
+> | D9–D12 | Resolved. Distinct approximation bounds, prime-support cases, executed checker coverage and bounded nonzero translation are correct. |
+> | D13 | Resolved. Pass 4c consistently asserts that each prime-to-5 reduced prefix denominator divides \(U_{N_r}\). |
+> | D14 | Resolved. The research-log patch is append-only. |
+> | I1–I4 | Implemented. Separating construction, adjacent-height witness, integer cardinality bound 1982 and private-helper inventory agree with the supplied source. |
+> | I5–I8 | Implemented. Translation, pending-acceptance status, matching denominator growth bound and three Cycle 8 outcomes are supported. |
+> | I9–I10 | Implemented. Explicit order-sequence normalization and both measurement-matching premises are retained. |
+> | Q1–Q2 | Resolved. |
+>
+> ### Mathematical and strategic verification
+>
+> I independently reconstructed the principal arithmetic and witness dependencies.
+>
+> - The column-scaled determinant reduces to \(3\bmod5\) at \(r=2\) and \(4\bmod5\) for \(r\ge3\). Thus the unscaled determinant has valuation one.
+> - Coefficient recovery loses precisely one quinary digit on \(w-1\). The height-13 witness \((1,-12/13)\) demonstrates the adjacent-height limitation at precision 125.
+> - The growing twist matches normalized measurements at every natural order, with half-order window avoidance for \(r\ge2\). Its dependence on \(r\) remains explicit.
+> - The complementary boundary calculation supports the paper two-sided scale \(\Theta(5^{-2r})\). The checked finite-cutoff bounds remain correctly attributed to actual BBP.
+> - The common translation preserves exact order differences and normalized congruences while its bounded positive displacement excludes both initial-prefix equality and the shared cross-anchor recurrence.
+> - The checker loops support the reported full \(r=2\) sweep and restricted \(r=3\) order and step coverage. The finite diagnostics remain distinct from general mathematical claims.
+>
+> I found no apparent project-specific axiom, proof bypass, hidden proposition wrapper, or new Lean mathematical defect. The Cycle 8 strategy appropriately recognizes that initial-value pinning together with every exact step already determines the original shadow sequence.
+>
+> **Independent inspection.** I examined the supplied complete ten-file diff, prior review responses and dispositions, upstream interface descriptions, Lean declarations and proofs, root export, signature and boundary audits, mathematical arguments, embedded checker and receipt, and strategy/status changes.
+>
+> **Caller-only evidence.** The execution host was disabled when I attempted read-only checkout inspection. I therefore could not independently verify checkout state, artifact hashes, transitive dependency closure or elaborated environment. The successful 7,627-job build, 395 guarded axiom audits, protected-file preservation, zero-context Git comparison, checker regeneration and optimized-mode failure, 39 unit tests, documentation validation and whitespace checks remain caller receipts. I ran no builds or probes, modified no files, performed no Git mutations, contacted no external services and delegated no work.
+>
+> **Whole-cycle acceptance summary.** Fourteen defects resolved, ten previous improvements implemented, two evidence questions resolved, and one new nonblocking improvement identified. Zero remaining acceptance-blocking defects or questions. This focused review supports acceptance of the supplied staged patch.
+>
+> **`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.**
+
+**Caller dispositions on Focused Recheck 5 (`01a2b05e-ab53-7af1-85c2-3a5c9605a73d`) and whole-cycle summary:**
+
+- **D1–D14, I1–I10, & Q1–Q2:** All `14` documentation/checker defects (`D1–D14`), `10` earlier improvements (`I1–I10`), and `2` evidence questions (`Q1–Q2`) confirmed resolved/implemented (`0` remaining defects, `0` remaining questions).
+- **I11 (Nonblocking — Preserve the explicit quantified near-linear collision exponent `∀ ε > 0, E_r ≤ L_r^(1 + ε)` in `docs/proof-plan.md:606` alongside `bbpRecurrence_hitsOpenIntervals_late_of_subquadratic_collisions`) — Implemented:** Updated [proof-plan.md](../proof-plan.md) line 606 to state the cofinal near-linear collision hypothesis (`∀ ε > 0, ∀ r_0, ∃ r ≥ r_0, E_r ≤ L_r^(1 + ε)`) explicitly alongside `bbpRecurrence_hitsOpenIntervals_late_of_subquadratic_collisions`.
+- **Whole-cycle acceptance summary (Research Cycle 7, baseline `ce37b5a88cb2db5dca5700ac7979546a734388cd` on `m4/bbp-5adic`):** `6` independent read-only ChatGPT Astra `gpt-6.3-astra` review passes (`01a2b02f-3abc-7ab0-8987-ceb1aafda024`, `01a2b040-3cd6-7f42-b496-ccb27dfac166`, `01a2b04b-17f0-7230-94b2-7b3ed56888c2`, `01a2b053-ef21-7df2-80b2-611d1cc88f3b`, `01a2b058-ff61-7831-83c1-b2b0891ea9d1`, `01a2b05e-ab53-7af1-85c2-3a5c9605a73d`, strictly separate from advisory exploration `01a2ae8d-e06b-7ac1-95fc-d59c7dca2639`), `0` Lean proof or contract defects, `14` documentation/checker defects (`D1–D14`) fixed (`0` remaining defects), `11` nonblocking improvements (`I1–I11`) implemented (`0` deferred), and `2` evidence questions (`Q1–Q2`) resolved (`0` remaining questions). Subsequent edits record final acceptance status, `I11` wording hygiene, and usage checkpoints only (`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open).

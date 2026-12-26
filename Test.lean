@@ -5730,6 +5730,29 @@ example :
             Set.Ioo (1 / 4 : ℝ) (3 / 4))).card ≤ C :=
   exists_uniform_bound_fiveAdicExceptionalDirections (by norm_num) (by norm_num) (by norm_num)
 
+-- Concrete `r = 3, L = 390, (a, b) = (1/8, 7/8), m = 4` `card_fiveAdicExceptionalDirections_le`
+-- instantiation (Cycle 6 `I8`), proving the rounded integer bound `card ≤ 1982` (`< 2088 < 15625`)
+-- for every `Y : ℝ` via `4 * (4 - 1)^2 * (15625 / 390 + 5 * (4 - 1)) = 25770 / 13 < 1983`.
+example (Y : ℝ) :
+    ((Finset.range 15625).filter
+      (fun c : ℕ => ∀ i < 390,
+        Int.fract ((16 : ℝ) ^ i * (Y + (c : ℝ) / 15625)) ∉
+          Set.Ioo (1 / 8 : ℝ) (7 / 8))).card ≤ 1982 := by
+  have h :=
+    card_fiveAdicExceptionalDirections_le 3 390 4 (by decide) (by decide)
+      (a := (1 / 8 : ℝ)) (b := (7 / 8 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) Y
+  have h15625 : 5 ^ (2 * 3) = 15625 := by norm_num
+  have hreal : (5 : ℝ) ^ (2 * 3) = 15625 := by norm_num
+  rw [h15625, hreal] at h
+  have hlt :
+      (((Finset.range 15625).filter
+        (fun c : ℕ => ∀ i < 390,
+          Int.fract ((16 : ℝ) ^ i * (Y + (c : ℝ) / 15625)) ∉
+            Set.Ioo (1 / 8 : ℝ) (7 / 8))).card : ℝ) < ((1983 : ℕ) : ℝ) :=
+    lt_of_le_of_lt h (by norm_num)
+  exact Nat.lt_succ_iff.mp (Nat.cast_lt.mp hlt)
+
 -- Guarded axiom audits for ExceptionalDirectionLift (15 declarations).
 
 /--
@@ -5838,3 +5861,433 @@ info: 'PiDisjunctivity.bbpAccelShadowRat_succ_sub_eq_pochhammer' depends on axio
 #print axioms PiDisjunctivity.bbpAccelShadowRat_succ_sub_eq_pochhammer
 
 end ExceptionalDirectionLiftAudit
+
+section TwoOrderHeightRigidityAudit
+
+open PiDisjunctivity
+
+-- Definitional exposure checks (`rfl`) for all 4 `@[expose]` definitions.
+example (r s : ℕ) :
+    bbpDecimatedCutoffRat r s =
+      let q := 5 ^ (2 * r)
+      let qs := 5 ^ (2 * s)
+      let N := (q - 1) / 8
+      ∑ m ∈ Finset.range (N + 1),
+        (16 : ℚ) ^ (N - m) *
+          ((if 8 * m + 1 ≤ q ∧ qs ∣ 8 * m + 1 then 4 / (8 * (m : ℚ) + 1) else 0) +
+            (if 8 * m + 4 ≤ q ∧ qs ∣ 8 * m + 4 then -2 / (8 * (m : ℚ) + 4) else 0) +
+            (if 8 * m + 5 ≤ q ∧ qs ∣ 8 * m + 5 then -1 / (8 * (m : ℚ) + 5) else 0) +
+            (if 8 * m + 6 ≤ q ∧ qs ∣ 8 * m + 6 then -1 / (8 * (m : ℚ) + 6) else 0)) := rfl
+
+example (r : ℕ) : bbpTwoOrderLow r = 34 * 5 ^ (2 * r - 4) := rfl
+
+example (r : ℕ) : bbpTwoOrderHigh r = 35 * 5 ^ (2 * r - 4) := rfl
+
+example (S : ℕ → ℚ) (r k : ℕ) :
+    fiveAdicShadowMeas S r k =
+      (5 : ℚ) ^ (2 * r) *
+        ∑ j ∈ Finset.range (k + 1),
+          (-1 : ℚ) ^ j * (Nat.choose k j : ℚ) * S ((5 ^ (2 * r) - 1) / 8 - j) := rfl
+
+-- Exact signature audits for all 17 public theorems in TwoOrderHeightRigidity.
+example :
+    ∀ (y : ℝ) (_hy : y ∈ Set.Icc (0 : ℝ) 1),
+      (∫ z in (0 : ℝ)..y, 16 * nullBBPKernel z) =
+        4 * Real.log ((2 - y ^ 2) / (y ^ 2 - 2 * y + 2)) :=
+  @PiDisjunctivity.integral_sixteen_mul_nullBBPKernel_Icc
+
+example :
+    ∀ (y : ℝ) (_hy : y ∈ Set.Icc (0 : ℝ) 1),
+      (∫ z in (0 : ℝ)..y, (4 - 2 * z ^ 3 - z ^ 4 - z ^ 5) / (1 - z ^ 8 / 16)) =
+        (1 / 2 : ℝ) * (∫ z in (0 : ℝ)..y, 16 * nullBBPKernel z) +
+          4 * Real.arctan (y / (2 - y)) :=
+  @PiDisjunctivity.integral_bbpKernel_eq_half_nullBBPKernel_add_arctan
+
+example :
+    ∀ (r s : ℕ) (_hs : s ≤ r),
+      (5 ^ (2 * r) - 1) / 8 =
+        5 ^ (2 * s) * ((5 ^ (2 * (r - s)) - 1) / 8) + (5 ^ (2 * s) - 1) / 8 :=
+  @PiDisjunctivity.bbpAnchor5_comp
+
+example : ∀ (r : ℕ), bbpDecimatedCutoffRat r 0 = bbpCutoffPrefixRat r :=
+  @PiDisjunctivity.bbpDecimatedCutoffRat_zero
+
+example : ∀ (r : ℕ), bbpDecimatedCutoffRat r r = 4 / (5 : ℚ) ^ (2 * r) :=
+  @PiDisjunctivity.bbpDecimatedCutoffRat_self
+
+example :
+    ∀ (r s : ℕ) (_hs1 : 1 ≤ s) (_hsr : s ≤ r),
+      let Nr := (5 ^ (2 * r) - 1) / 8
+      let Ns := (5 ^ (2 * s) - 1) / 8
+      |(bbpDecimatedCutoffRat r s : ℝ) -
+          ((16 : ℝ) ^ Nr / (5 : ℝ) ^ (2 * s)) *
+            ∫ z in (0 : ℝ)..(1 / 16 : ℝ) ^ Ns,
+              (4 - 2 * z ^ 3 - z ^ 4 - z ^ 5) / (1 - z ^ 8 / 16)| ≤
+        (8 / (5 : ℝ) ^ (2 * r)) * (1 / 16 : ℝ) ^ (3 * Ns) :=
+  @PiDisjunctivity.abs_bbpDecimatedCutoff_sub_integral_le
+
+example :
+    ∀ (r s : ℕ) (_hs1 : 1 ≤ s) (_hsr : s ≤ r),
+      let Nr := (5 ^ (2 * r) - 1) / 8
+      let Ns := (5 ^ (2 * s) - 1) / 8
+      |((bbpCutoffPrefixRat r - bbpDecimatedCutoffRat r s : ℚ) : ℝ) -
+          ((16 : ℝ) ^ Nr * Real.pi -
+            ((16 : ℝ) ^ Nr / (5 : ℝ) ^ (2 * s)) *
+              ∫ z in (0 : ℝ)..(1 / 16 : ℝ) ^ Ns,
+                (4 - 2 * z ^ 3 - z ^ 4 - z ^ 5) / (1 - z ^ 8 / 16))| ≤
+        (68 / 15 : ℝ) / (5 : ℝ) ^ (2 * r) +
+          (8 / (5 : ℝ) ^ (2 * r)) * (1 / 16 : ℝ) ^ (3 * Ns) :=
+  @PiDisjunctivity.abs_bbpComplementaryCutoff_sub_pi_sub_integral_le
+
+example :
+    ∀ (r : ℕ) (_hr : 2 ≤ r),
+      let N := (5 ^ (2 * r) - 1) / 8
+      let L := N / 5
+      2 * bbpTwoOrderLow r ≤ N + 1 ∧
+        2 * bbpTwoOrderHigh r ≤ N + 1 ∧
+        (16 : ℝ) ^ L * (4 / 15 : ℝ) ^ (bbpTwoOrderLow r + 1) ≤
+          (4 / 15 : ℝ) * (3 / 5 : ℝ) ^ (5 ^ (2 * r - 4)) ∧
+        (16 : ℝ) ^ L * (4 / 15 : ℝ) ^ (bbpTwoOrderHigh r + 1) ≤
+          (4 / 15 : ℝ) * (3 / 5 : ℝ) ^ (5 ^ (2 * r - 4)) :=
+  @PiDisjunctivity.bbpTwoOrder_window_bounds
+
+example :
+    ∀ (r k : ℕ),
+      fiveAdicShadowMeas bbpPartialSumRat r k =
+        (5 : ℚ) ^ (2 * r) * (15 / 16 : ℚ) ^ k * bbpAccelShadowRat ((5 ^ (2 * r) - 1) / 8) k :=
+  @PiDisjunctivity.fiveAdicShadowMeas_bbp_eq
+
+example :
+    ∀ (r k : ℕ),
+      fiveAdicShadowMeas bbpPartialSumRat r k =
+        fiveAdicShadowMeas nullBBPFourPartialSumRat r k +
+          fiveAdicShadowMeas mirrorBBPPartialSumRat r k :=
+  @PiDisjunctivity.fiveAdicShadowMeas_bbp_eq_add
+
+example :
+    ∀ (r : ℕ) (_hr : 2 ≤ r),
+      let Δ :=
+        fiveAdicShadowMeas nullBBPFourPartialSumRat r (bbpTwoOrderLow r) *
+            fiveAdicShadowMeas mirrorBBPPartialSumRat r (bbpTwoOrderHigh r) -
+          fiveAdicShadowMeas nullBBPFourPartialSumRat r (bbpTwoOrderHigh r) *
+            fiveAdicShadowMeas mirrorBBPPartialSumRat r (bbpTwoOrderLow r)
+      ¬ 5 ∣ Δ.den ∧ (5 : ℤ) ∣ Δ.num ∧ ¬ (25 : ℤ) ∣ Δ.num :=
+  @PiDisjunctivity.not_five_dvd_twoOrderDet_div_five
+
+example :
+    ∀ (r s : ℕ) (_hr : 2 ≤ r) (_hs : 1 ≤ s) {u w : ℚ}
+      (_hu : ¬ 5 ∣ u.den) (_hw : ¬ 5 ∣ w.den)
+      (_hlo :
+        let diff :=
+          fiveAdicShadowMeas
+              (fun n => u * nullBBPFourPartialSumRat n + w * mirrorBBPPartialSumRat n)
+              r (bbpTwoOrderLow r) -
+            fiveAdicShadowMeas bbpPartialSumRat r (bbpTwoOrderLow r)
+        ¬ 5 ∣ diff.den ∧ ((5 : ℤ) ^ s) ∣ diff.num)
+      (_hhi :
+        let diff :=
+          fiveAdicShadowMeas
+              (fun n => u * nullBBPFourPartialSumRat n + w * mirrorBBPPartialSumRat n)
+              r (bbpTwoOrderHigh r) -
+            fiveAdicShadowMeas bbpPartialSumRat r (bbpTwoOrderHigh r)
+        ¬ 5 ∣ diff.den ∧ ((5 : ℤ) ^ s) ∣ diff.num),
+      ((5 : ℤ) ^ s) ∣ (u - 1).num ∧ ((5 : ℤ) ^ (s - 1)) ∣ (w - 1).num :=
+  @PiDisjunctivity.twoOrder_coeff_congruence_of_meas_congruence
+
+example :
+    ∀ (r s H : ℕ) (_hr : 2 ≤ r) (_hs : 1 ≤ s) (_hH : 2 * H < 5 ^ (s - 1))
+      {u w : ℚ} (_hu : ¬ 5 ∣ u.den) (_hw : ¬ 5 ∣ w.den)
+      (_hu_num : u.num.natAbs ≤ H) (_hu_den : u.den ≤ H)
+      (_hw_num : w.num.natAbs ≤ H) (_hw_den : w.den ≤ H)
+      (_hlo :
+        let diff :=
+          fiveAdicShadowMeas
+              (fun n => u * nullBBPFourPartialSumRat n + w * mirrorBBPPartialSumRat n)
+              r (bbpTwoOrderLow r) -
+            fiveAdicShadowMeas bbpPartialSumRat r (bbpTwoOrderLow r)
+        ¬ 5 ∣ diff.den ∧ ((5 : ℤ) ^ s) ∣ diff.num)
+      (_hhi :
+        let diff :=
+          fiveAdicShadowMeas
+              (fun n => u * nullBBPFourPartialSumRat n + w * mirrorBBPPartialSumRat n)
+              r (bbpTwoOrderHigh r) -
+            fiveAdicShadowMeas bbpPartialSumRat r (bbpTwoOrderHigh r)
+        ¬ 5 ∣ diff.den ∧ ((5 : ℤ) ^ s) ∣ diff.num),
+      u = 1 ∧ w = 1 :=
+  @PiDisjunctivity.twoOrder_eq_bbp_of_height_lt
+
+example :
+    ∀ (r k : ℕ) (_hr : 1 ≤ r),
+      let B := 4 * 5 ^ (2 * r - 1)
+      let w : ℚ := 1 / (3 : ℚ) ^ B
+      let diff :=
+        fiveAdicShadowMeas
+            (fun n => nullBBPFourPartialSumRat n + w * mirrorBBPPartialSumRat n) r k -
+          fiveAdicShadowMeas bbpPartialSumRat r k
+      ¬ 5 ∣ diff.den ∧ ((5 : ℤ) ^ (2 * r + 1)) ∣ diff.num :=
+  @PiDisjunctivity.growingTwist_shadowMeas_congruence
+
+example :
+    ∀ (r i : ℕ) (_hr : 2 ≤ r) (_hi : i < ((5 ^ (2 * r) - 1) / 8) / 5),
+      let N := (5 ^ (2 * r) - 1) / 8
+      let k := N / 2
+      let B := 4 * 5 ^ (2 * r - 1)
+      let R_tw : ℚ :=
+        nullBBPAccelShadowRat N k +
+          (1 / (3 : ℚ) ^ B) * (bbpAccelShadowRat N k - nullBBPAccelShadowRat N k)
+      |(16 : ℝ) ^ i * (R_tw : ℝ)| < 1 / 4 :=
+  @PiDisjunctivity.growingTwist_accelShadow_window_lt_quarter
+
+example :
+    ∀ (r i : ℕ) (_hr : 2 ≤ r) (_hi : i < ((5 ^ (2 * r) - 1) / 8) / 5),
+      let N := (5 ^ (2 * r) - 1) / 8
+      let k := N / 2
+      let B := 4 * 5 ^ (2 * r - 1)
+      let R_tw : ℚ :=
+        nullBBPAccelShadowRat N k +
+          (1 / (3 : ℚ) ^ B) * (bbpAccelShadowRat N k - nullBBPAccelShadowRat N k)
+      Int.fract ((16 : ℝ) ^ i * (R_tw : ℝ)) ∉ Set.Ioo (1 / 4 : ℝ) (3 / 4) :=
+  @PiDisjunctivity.growingTwist_window_not_mem_Ioo_quarter_threeQuarters
+
+example :
+    ∀ (N : ℕ) (_hN : 1 ≤ N),
+      nullBBPAccelShadowRat N 1 - nullBBPAccelShadowRat N 0 = nullBBPFourRat N / 15 ∧
+        nullBBPAccelShadowRat N 1 - nullBBPAccelShadowRat N 0 < 0 :=
+  @PiDisjunctivity.nullBBPAccelShadowRat_step_zero_neg
+
+-- Non-vacuous concrete boundary and theorem-instantiating checks.
+example :
+    (∫ z in (0 : ℝ)..0, 16 * nullBBPKernel z) = 0 ∧
+      (∫ z in (0 : ℝ)..1, 16 * nullBBPKernel z) = 0 ∧
+      (∫ z in (0 : ℝ)..1, (4 - 2 * z ^ 3 - z ^ 4 - z ^ 5) / (1 - z ^ 8 / 16)) = Real.pi := by
+  have h0 := integral_sixteen_mul_nullBBPKernel_Icc 0 ⟨le_rfl, by norm_num⟩
+  have h1 := integral_sixteen_mul_nullBBPKernel_Icc 1 ⟨by norm_num, le_rfl⟩
+  have hA := integral_bbpKernel_eq_half_nullBBPKernel_add_arctan 1 ⟨by norm_num, le_rfl⟩
+  rw [show ((2 : ℝ) - 0 ^ 2) / (0 ^ 2 - 2 * 0 + 2) = 1 by norm_num, Real.log_one, mul_zero] at h0
+  rw [show ((2 : ℝ) - 1 ^ 2) / (1 ^ 2 - 2 * 1 + 2) = 1 by norm_num, Real.log_one, mul_zero] at h1
+  rw [h1, show (1 : ℝ) / (2 - 1) = 1 by norm_num, Real.arctan_one] at hA
+  exact ⟨h0, h1, by linarith⟩
+
+example :
+    (5 ^ (2 * 2) - 1) / 8 =
+        5 ^ (2 * 1) * ((5 ^ (2 * (2 - 1)) - 1) / 8) + (5 ^ (2 * 1) - 1) / 8 ∧
+      bbpDecimatedCutoffRat 1 0 = bbpCutoffPrefixRat 1 ∧
+      bbpDecimatedCutoffRat 1 1 = 4 / 25 ∧
+      bbpTwoOrderLow 2 = 34 ∧ bbpTwoOrderHigh 2 = 35 ∧
+      bbpTwoOrderLow 3 = 850 ∧ bbpTwoOrderHigh 3 = 875 := by
+  refine ⟨bbpAnchor5_comp 2 1 (by decide), bbpDecimatedCutoffRat_zero 1, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa only [show (5 : ℚ) ^ (2 * 1) = 25 by norm_num] using bbpDecimatedCutoffRat_self 1
+  · unfold bbpTwoOrderLow; norm_num
+  · unfold bbpTwoOrderHigh; norm_num
+  · unfold bbpTwoOrderLow; norm_num
+  · unfold bbpTwoOrderHigh; norm_num
+
+example :
+    |(bbpDecimatedCutoffRat 2 1 : ℝ) -
+        ((16 : ℝ) ^ 78 / 25) *
+          ∫ z in (0 : ℝ)..(1 / 16 : ℝ) ^ 3,
+            (4 - 2 * z ^ 3 - z ^ 4 - z ^ 5) / (1 - z ^ 8 / 16)| ≤
+      (8 / 625 : ℝ) * (1 / 16 : ℝ) ^ 9 ∧
+    |((bbpCutoffPrefixRat 2 - bbpDecimatedCutoffRat 2 1 : ℚ) : ℝ) -
+        ((16 : ℝ) ^ 78 * Real.pi -
+          ((16 : ℝ) ^ 78 / 25) *
+            ∫ z in (0 : ℝ)..(1 / 16 : ℝ) ^ 3,
+              (4 - 2 * z ^ 3 - z ^ 4 - z ^ 5) / (1 - z ^ 8 / 16))| ≤
+      (68 / 15 : ℝ) / 625 + (8 / 625 : ℝ) * (1 / 16 : ℝ) ^ 9 := by
+  have h1 := abs_bbpDecimatedCutoff_sub_integral_le 2 1 (by decide) (by decide)
+  have h2 := abs_bbpComplementaryCutoff_sub_pi_sub_integral_le 2 1 (by decide) (by decide)
+  dsimp only at h1 h2
+  norm_num at h1 h2 ⊢
+  exact ⟨h1, h2⟩
+
+example :
+    (16 : ℝ) ^ 15 * (4 / 15 : ℝ) ^ 35 ≤ 4 / 25 ∧
+      (16 : ℝ) ^ 390 * (4 / 15 : ℝ) ^ 851 ≤ (4 / 15 : ℝ) * (3 / 5 : ℝ) ^ 25 := by
+  have h2 := (bbpTwoOrder_window_bounds 2 (by decide)).2.2.1
+  have h3 := (bbpTwoOrder_window_bounds 3 (by decide)).2.2.1
+  refine ⟨?_, ?_⟩
+  · unfold bbpTwoOrderLow at h2
+    exact le_trans (by simpa only [Nat.reduceMul, Nat.reduceSub, Nat.reducePow, Nat.reduceDiv,
+      Nat.reduceAdd] using h2) (by norm_num)
+  · unfold bbpTwoOrderLow at h3
+    simpa only [Nat.reduceMul, Nat.reduceSub, Nat.reducePow, Nat.reduceDiv, Nat.reduceAdd] using h3
+
+example :
+    let Δ2 :=
+      fiveAdicShadowMeas nullBBPFourPartialSumRat 2 34 *
+          fiveAdicShadowMeas mirrorBBPPartialSumRat 2 35 -
+        fiveAdicShadowMeas nullBBPFourPartialSumRat 2 35 *
+          fiveAdicShadowMeas mirrorBBPPartialSumRat 2 34
+    ¬ 5 ∣ Δ2.den ∧ (5 : ℤ) ∣ Δ2.num ∧ ¬ (25 : ℤ) ∣ Δ2.num := by
+  simpa only [bbpTwoOrderLow, bbpTwoOrderHigh, Nat.reduceMul, Nat.reduceSub, Nat.reducePow] using
+    not_five_dvd_twoOrderDet_div_five 2 (by decide)
+
+example
+    {u w : ℚ} (hu : ¬ 5 ∣ u.den) (hw : ¬ 5 ∣ w.den)
+    (hu_num : u.num.natAbs ≤ 12) (hu_den : u.den ≤ 12)
+    (hw_num : w.num.natAbs ≤ 12) (hw_den : w.den ≤ 12)
+    (hlo :
+      let diff :=
+        fiveAdicShadowMeas
+            (fun n => u * nullBBPFourPartialSumRat n + w * mirrorBBPPartialSumRat n) 2 34 -
+          fiveAdicShadowMeas bbpPartialSumRat 2 34
+      ¬ 5 ∣ diff.den ∧ (125 : ℤ) ∣ diff.num)
+    (hhi :
+      let diff :=
+        fiveAdicShadowMeas
+            (fun n => u * nullBBPFourPartialSumRat n + w * mirrorBBPPartialSumRat n) 2 35 -
+          fiveAdicShadowMeas bbpPartialSumRat 2 35
+      ¬ 5 ∣ diff.den ∧ (125 : ℤ) ∣ diff.num) :
+    u = 1 ∧ w = 1 :=
+  twoOrder_eq_bbp_of_height_lt 2 3 12 (by decide) (by decide) (by decide)
+    hu hw hu_num hu_den hw_num hw_den
+    (by
+      have h125 : ((5 : ℤ) ^ 3) = 125 := by norm_num
+      rw [h125]
+      simpa only [bbpTwoOrderLow, Nat.reduceMul, Nat.reduceSub, Nat.reducePow] using hlo)
+    (by
+      have h125 : ((5 : ℤ) ^ 3) = 125 := by norm_num
+      rw [h125]
+      simpa only [bbpTwoOrderHigh, Nat.reduceMul, Nat.reduceSub, Nat.reducePow] using hhi)
+
+example :
+    let w : ℚ := 1 / (3 : ℚ) ^ 500
+    let diff :=
+      fiveAdicShadowMeas
+          (fun n => nullBBPFourPartialSumRat n + w * mirrorBBPPartialSumRat n) 2 39 -
+        fiveAdicShadowMeas bbpPartialSumRat 2 39
+    (¬ 5 ∣ diff.den ∧ (3125 : ℤ) ∣ diff.num) ∧
+      (∀ i < 15,
+        let R_tw : ℚ :=
+          nullBBPAccelShadowRat 78 39 +
+            w * (bbpAccelShadowRat 78 39 - nullBBPAccelShadowRat 78 39)
+        Int.fract ((16 : ℝ) ^ i * (R_tw : ℝ)) ∉ Set.Ioo (1 / 4 : ℝ) (3 / 4)) ∧
+      nullBBPAccelShadowRat 1 1 - nullBBPAccelShadowRat 1 0 < 0 := by
+  refine ⟨?_, ?_, (nullBBPAccelShadowRat_step_zero_neg 1 le_rfl).2⟩
+  · simpa using growingTwist_shadowMeas_congruence 2 39 (by decide)
+  · intro i hi
+    simpa using growingTwist_window_not_mem_Ioo_quarter_threeQuarters 2 i (by decide)
+      (by simpa using hi)
+
+-- Guarded axiom audits for TwoOrderHeightRigidity (17 declarations).
+
+/--
+info: 'PiDisjunctivity.integral_sixteen_mul_nullBBPKernel_Icc' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.integral_sixteen_mul_nullBBPKernel_Icc
+
+/--
+info: 'PiDisjunctivity.integral_bbpKernel_eq_half_nullBBPKernel_add_arctan' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.integral_bbpKernel_eq_half_nullBBPKernel_add_arctan
+
+/--
+info: 'PiDisjunctivity.bbpAnchor5_comp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpAnchor5_comp
+
+/--
+info: 'PiDisjunctivity.bbpDecimatedCutoffRat_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpDecimatedCutoffRat_zero
+
+/--
+info: 'PiDisjunctivity.bbpDecimatedCutoffRat_self' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpDecimatedCutoffRat_self
+
+/--
+info: 'PiDisjunctivity.abs_bbpDecimatedCutoff_sub_integral_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.abs_bbpDecimatedCutoff_sub_integral_le
+
+/--
+info: 'PiDisjunctivity.abs_bbpComplementaryCutoff_sub_pi_sub_integral_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.abs_bbpComplementaryCutoff_sub_pi_sub_integral_le
+
+/--
+info: 'PiDisjunctivity.bbpTwoOrder_window_bounds' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.bbpTwoOrder_window_bounds
+
+/--
+info: 'PiDisjunctivity.fiveAdicShadowMeas_bbp_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.fiveAdicShadowMeas_bbp_eq
+
+/--
+info: 'PiDisjunctivity.fiveAdicShadowMeas_bbp_eq_add' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.fiveAdicShadowMeas_bbp_eq_add
+
+/--
+info: 'PiDisjunctivity.not_five_dvd_twoOrderDet_div_five' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_five_dvd_twoOrderDet_div_five
+
+/--
+info: 'PiDisjunctivity.twoOrder_coeff_congruence_of_meas_congruence' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.twoOrder_coeff_congruence_of_meas_congruence
+
+/--
+info: 'PiDisjunctivity.twoOrder_eq_bbp_of_height_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.twoOrder_eq_bbp_of_height_lt
+
+/--
+info: 'PiDisjunctivity.growingTwist_shadowMeas_congruence' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.growingTwist_shadowMeas_congruence
+
+/--
+info: 'PiDisjunctivity.growingTwist_accelShadow_window_lt_quarter' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.growingTwist_accelShadow_window_lt_quarter
+
+/--
+info: 'PiDisjunctivity.growingTwist_window_not_mem_Ioo_quarter_threeQuarters' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.growingTwist_window_not_mem_Ioo_quarter_threeQuarters
+
+/--
+info: 'PiDisjunctivity.nullBBPAccelShadowRat_step_zero_neg' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.nullBBPAccelShadowRat_step_zero_neg
+
+end TwoOrderHeightRigidityAudit
