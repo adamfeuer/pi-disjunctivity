@@ -744,6 +744,25 @@ changed decisions, and new `π`-specific obligations at Cycles 12 and 18) and
 adopts Carbon's pre-review evidence reconciliation pass against the Cycle 7–8
 baseline of `4.5` total review passes (`3.5` focused rechecks) per cycle.
 
+The [M4 Cycle 12 retrospective](retrospectives/retrospective-2026-12-26-m4-cycle12.md)
+completes the scheduled three-cycle (`Cycles 10–12`) evaluation of Carbon's
+7-point Pre-Review Evidence Reconciliation Pass and `K = 2` portfolio alongside
+the second five-coordinate Level 2.5 Basis-Point Audit. Across Cycles 10–12,
+observed mean total passes were `4.0` (`3.0` focused rechecks, with $r_{10} = r_{11} = r_{12} = 3$)
+vs. `4.5` (`3.5` focused rechecks) across Cycles 7–8 (without claiming causation
+across heterogeneous cycle scopes), while initial checklist wall time averaged
+`2.90` min (`< 5` min ceiling, `12` total pre-review catches, `0` Lean
+contract/proof defects across `35` public theorems, and `~3.5` min cumulative
+delta-recheck time across Cycle 12's three focused rechecks); the pass is
+retained through Cycle 18 with one bounded-cost (`< 2` min per focused recheck,
+tracked separately) delta-recheck sharpening before every focused recheck
+(copying literal Lean signatures, literal `receipt.txt` `KEY=VALUE` fields, and
+exact per-file owner-vs.-summary attributions verbatim in caller dispositions,
+while distinguishing mechanical discrepancies from mathematically generative
+review findings), and `K = 2` (`~80% / ~20%`) is retained for Cycles 13–15 with
+both tracks starting at `Gate 0`–`Gate 1` paper/exact-arithmetic and Core vs.
+Scout wall-clock minutes recorded explicitly per cycle.
+
 Deferred to-do (2026-12-25): write up the pre-compiled multi-gate barrier filter,
 Basis-Point Audit methodology (questioning representation lock-in under bounded
 compute without thrashing), and accompanying Lean barrier-wrapper code as a

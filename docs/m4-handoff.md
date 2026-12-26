@@ -13,28 +13,30 @@ At the next authorized strategy checkpoint compare provisional choices with
 actual decisions. Evaluate the added cost and benefit at process review.
 V, its indexing and all theorem contracts remain unchanged.
 
-### Active M4 session checkpoint — 2026-12-25 / 2026-12-26 UTC (Research cycles 1–11 accepted; Research cycle 11 Core `ThueMorseSubshift.lean` kernel-checked + `#2` Scout `(S3)` `Gate 1` paper/finite-prefix screen independently reviewed across 4 `gpt-6.3-astra` passes)
+### Active M4 session checkpoint — 2026-12-25 / 2026-12-26 UTC (Research cycles 1–12 accepted; Research cycle 12 Strategy Review, Level 2.5 Basis-Point Audit, `cycle12_audit_probe_v3.py` exact-arithmetic screen, and 3-cycle Pre-Review Evidence Reconciliation evaluation independently reviewed across 4 `gpt-6.3-astra` passes)
 
-#### Plain-English Frame Card (updated 2026-12-26 — Cycle 11 Core supercritical `271 / 4352` & `#2` Scout `(S3)` checkpoint)
+#### Plain-English Frame Card (updated 2026-12-26 — Cycle 12 Strategy Review & Level 2.5 Basis-Point Audit checkpoint)
 
-1. **Main Goal:** Prove that every finite string of base-16 digits appears somewhere in the base-16 expansion of π.
-2. **Main Approach (~80% provisional pilot):** We machine-checked that any irrational number eventually staying outside the middle range `(τ', 1 - τ')` for any cutoff below the rational fraction `271 / 4352` (strictly wider than the sharp irrational cutoff `τ_TM ≈ 0.0622701682`) eventually keeps the circle-norm distance of `17 × 16^s × x` to the nearest integer out of the middle gap `[15/256, 1/16]` and below `271/4096`—whereas π's exact finite prefix combination `17 S_s + A(s + 1)` has circle norm `≥ 271/4096` on `222` of `247` certified steps (`13 ≤ s ≤ 259`).
-3. **What This Leaves Out About π:** Those `222` of `247` finite hits confirm non-vacuity and negative-control separation without proving infinitely many hits (`∀ N₀, ∃ s ≥ N₀`); turning the `17 ×` prefix criterion into an unconditional proof still requires a genuine analytical mechanism using π's global series structure (such as candidate distinguishing features like `A(n) ∈ ℚ(n)` or bounded powers of `2` in `A(n)`'s denominators).
-4. **Backup Approach (~20% provisional pilot):** Paper proofs and finite-prefix checks showed that uncountably many non-automatic, non-`2`-Mahler transcendental numbers avoid `(τ_TM, 1 - τ_TM)` with self-contained irrationality-measure bounds below `7.10321` both inside the Thue–Morse subshift (`S_k^min < 2^k`, `μ(x) ≤ 6`) and in an uncountable regime-*(iii)* subfamily with bounded constant-run length `2` (`m_0 = 1, m_2 = 3, m_i ∈ {2, 3}`, `μ(x) ≤ 5`, distinct from the individual `2`-automatic example `u_*(1, 2, 2, ...)`). Separately, another uncountable regime-*(iii)* family (`m_k ∈ {M_k, M_k + 1}`) realizes arbitrarily fast prescribed alignment-offset growth without claiming the same run or irrationality-measure bounds, parking the tested `(S3)` complexity and irrationality-measure screens at `Gate 1` ahead of Cycle 12's full five-coordinate audit.
-5. **Where We Might Be Fooling Ourselves:** Even an unconditional proof that π beats `271 / 4352` would push the middle-interval benchmark past the universal irrational ceiling `τ_TM` without yet visiting arbitrary off-center target intervals `(a, b) ⊆ [0, 1]`.
+1. **Main Goal:** Prove that every finite string of base-16 digits appears arbitrarily far out in the base-16 expansion of pi.
+2. **Main Approach (~80% provisional pilot):** Test on paper and with exact rational arithmetic whether having every successive difference between adjacent series terms follow the prescribed alternating sign pattern (`+, -, +, -, ...`) to all orders, together with the fixed rational formula generating pi's base-16 series terms, can force infinitely many large jumps away from whole numbers—after a new counterexample showed that matching any finite number of those alternating-difference inequalities and matching every prime factor of pi's denominators outside `3` still allows deliberate steering away from the middle range.
+3. **What This Leaves Out About π:** Focusing on pi's base-16 series alone leaves out integral and continued-fraction approximations that connect pi to whole-number ratios in ways a single power series conceals.
+4. **Backup Approach (~20% provisional pilot):** Test whether unusually accurate fraction approximations to pi clash with the restricted two-digit base-16 alphabet (where every late aligned pair of digits must be either `0F` or `F0`, varying aperiodically from pair to pair) that pi's late digits would be forced into if pi eventually stayed outside the middle range, comparing pi's fractions against matching fraction sequences for known avoiding numbers.
+5. **Where We Might Be Fooling Ourselves:** Even if infinite-order alternating-difference smoothness rules out our artificial prime-`3` perturbations, proving that no modified series equals a fake number may simply recover pi's original series without bounding how far its scaled partial sums land from whole numbers—which is why our earlier direct attempt to steer pi's scaled series remainders into every target sub-interval stays frozen after two consecutive stalls and why we overturned a provisional denominator-growth Lean plan in favor of inexpensive paper and exact-arithmetic tests first on both active tracks.
 
 - **Checkout & cycle count:** `m4/bbp-5adic` branched from `main` at `ce37b5a`
   (incorporating `feature/attempt-11` Cycles 1–6 at `512d71d`, `abab035`,
   `4fa7960`, `0cf1354`, `1cdb294`, `865e5ca` and `feature/attempt-11-parallel`
   meta-proving / non-BBP scout / briefing updates at `b56f6ff`, `03bcfc0`,
-  `1e58c5c`, `35a4e30`, `992e08b`). Completed **Research cycles 1–10** (committed
-  and pushed through `1c39dc2`, `51ba6c2`, `e240e83`, and `3821a88`, including
-  the scheduled **Cycle 3, Cycle 6, and Cycle 9 Strategy Reviews** and **Cycle 9
-  Basis-Point & 9-Cycle Process Review**), and completed implementation/validation
-  of **Research cycle 11** (`ThueMorseSubshift.lean` Core `Rung 2` + supercritical
-  `271 / 4352` depth-one BBP criteria + `#2` Scout `(S3)` `Gate 0`–`Gate 1`
-  resolution and `Gate 1` parking, independently accepted across Initial Review
-  `01a2b1c5` and Focused Rechecks 1–3 `01a2b1de`, `01a2b1ed`, `01a2b1f8`) under the 2026-12-24 unified research process (with the 2026-12-25 Basis-Point
+  `1e58c5c`, `35a4e30`, `992e08b`). Completed **Research cycles 1–11** (committed
+  and pushed through `1c39dc2`, `51ba6c2`, `e240e83`, `3821a88`, and `b545b69`,
+  including the scheduled **Cycle 3, Cycle 6, and Cycle 9 Strategy Reviews** and
+  **Cycle 9 Basis-Point & 9-Cycle Process Review**), and completed
+  **Research cycle 12** (scheduled fourth Strategy Review, second five-coordinate
+  Level `2.5` Basis-Point Audit, frozen `cycle12_audit_probe_v3.py` exact-arithmetic
+  screen, Plain-English Frame Card update, and 3-cycle `Cycles 10–12` evaluation
+  of Carbon's 7-point Pre-Review Evidence Reconciliation Pass and `K = 2`
+  portfolio, independently accepted across Initial Review `01a2b235` and Focused
+  Rechecks 1–3 `01a2b245`, `01a2b24d`, `01a2b253`; `0` Lean files modified) under the 2026-12-24 unified research process (with the 2026-12-25 Basis-Point
   Audit, framing-bias controls, `K = 2` `Gate 0`–`Gate 3` multi-basis funnel,
   symmetric route-stopping criteria, Plain-English Frame Card, and
   [m4-non-bbp-candidate-bases.md](m4-non-bbp-candidate-bases.md) active)
@@ -62,10 +64,13 @@ V, its indexing and all theorem contracts remain unchanged.
   [scout §6](m4-non-bbp-candidate-bases.md#6-research-cycle-10-s2--s1-d-single-return-gate-1-refutation-and-cycle-11-s3-subshift-scout-queue-2026-12-26-utc);
   [Cycle 11 receipt](research-log.md#research-cycle-11--2026-12-26--minimal-thuemorse-subshift-dynamics-one-sided-thresholds-supercritical-271--4352-depth-one-bbp-criteria-and-s3-gate-1-parking),
   [owner](m4-thuemorse-subshift.md),
-  [scout §7](m4-non-bbp-candidate-bases.md#7-research-cycle-11-s3-thuemorse-subshift-closure-canonical-minimal-offset-decomposition-and-gate-1-parking-2026-12-26-utc)).
-  Next scheduled Strategy Review, Level 2.5 Basis-Point Audit, and pre-review
-  reconciliation check: **cycle 12** (`R_same = 2` preserved on BBP direct-`V`
-  phase selection); next scheduled 9-Cycle Process Review: **cycle 18**.
+  [scout §7](m4-non-bbp-candidate-bases.md#7-research-cycle-11-s3-thuemorse-subshift-closure-canonical-minimal-offset-decomposition-and-gate-1-parking-2026-12-26-utc);
+  [Cycle 12 Strategy, Basis-Point & Reconciliation Review receipt](research-log.md#research-cycle-12--scheduled-strategy-basis-point-and-reconciliation-review--2026-12-26--z13-valuation-preserving-bbp-steering-obstruction-all-order-hausdorff-rigidity-and-c_256-restricted-digit-approximation-scout),
+  [scout §8](m4-non-bbp-candidate-bases.md#8-research-cycle-12-level-25-basis-point-audit-denominator-preserving-bbp-steering-obstructions-and-c_256-restricted-digit-scout-contract-2026-12-26-utc),
+  [retrospective](retrospectives/retrospective-2026-12-26-m4-cycle12.md)).
+  Next scheduled Strategy Review and Level 2.5 Basis-Point Audit: **cycle 15**
+  (`R_same = 2` preserved on BBP direct-`V` phase selection); next scheduled
+  9-Cycle Process Review: **cycle 18**.
 - **OpenAI usage baseline, expanded authorization & checkpoints (Carbon tracked separately):**
   Account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, plan `prolite`, weekly window
   (`604800`s) `reset_at: 2026-12-27T00:55:01.000000Z`, credit balance
@@ -267,8 +272,34 @@ V, its indexing and all theorem contracts remain unchanged.
     (`01a2b1f8-4dbc-7613-8ba5-73413e0bd093`, `2026-12-26T10:53:25.437952Z`):
     `92%` remaining (`8%` used from the `100%` `2026-12-26T04:29:27Z` segment
     baseline; `92%` authorized weekly allowance remaining, `credit_balance =
-    31793.4978140000` unchanged, `0` banked resets redeemed).
-- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–11:**
+    31793.4978140000` unchanged, `0` banked resets redeemed; Cycle 11 committed
+    and pushed as `b545b69`).
+  - Research Cycle 12 Strategy & Level `2.5` Basis-Point Audit consultation
+    readings (same account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, `prolite`,
+    `reset_at: 2027-01-02T04:13:57.000000Z`, `stale: false`,
+    `available_resets: 0`, `confirmed_reset_uses: 4`, `credit_balance =
+    31793.4978140000` unchanged): Cycle 12 start reading
+    (`2026-12-26T11:00:35.916580Z`): `92%` remaining; pre-advisory-consultation
+    reading (`2026-12-26T11:17:46.152865Z`): `92%` remaining;
+    post-advisory-consultation reading (`01a2b213-12b4-7303-a3de-5923a18ca4b6`,
+    `2026-12-26T11:27:37.661197Z`): `92%` remaining (`0` points drop across the
+    Cycle 12 advisory strategist consultation); pre-initial-review reading
+    (`2026-12-26T11:55:42.217373Z`): `92%` remaining; post-initial-review reading
+    (`01a2b235-d6e9-78e1-a432-d060396a3162`, `2026-12-26T12:01:54.566881Z`):
+    `92%` remaining (`0` points drop across initial Cycle 12 acceptance review);
+    pre-recheck-1 reading (`2026-12-26T12:13:21.771344Z`): `92%` remaining;
+    post-recheck-1 reading (`01a2b245-d13c-7772-8d34-6e4114f3ab96`,
+    `2026-12-26T12:17:53.954106Z`): `92%` remaining (`0` points drop across
+    Focused Recheck 1); pre-recheck-2 reading (`2026-12-26T12:21:51.903572Z`):
+    `92%` remaining; post-recheck-2 reading (`01a2b24d-7104-7581-83d7-28a0be52c318`,
+    `2026-12-26T12:25:20.538405Z`): `92%` remaining (`0` points drop across
+    Focused Recheck 2); pre-recheck-3 reading (`2026-12-26T12:28:31.316955Z`):
+    `92%` remaining; post-recheck-3 reading
+    (`01a2b253-8cbf-77d3-aae9-0ea2f9348316`, `2026-12-26T12:31:14.901931Z`):
+    `92%` remaining (`0` points drop across the entire Cycle 12 consultation and
+    4-pass acceptance review; `92%` authorized weekly allowance remaining,
+    `credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed).
+- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–12:**
   - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
     shared invariants; synthesizing Astra's rational-perturbation test produced
     Wall-C Dyadic-Anchor Rigidity, sharpening reopening triggers to global `ℚ(n)`.
@@ -429,6 +460,39 @@ V, its indexing and all theorem contracts remain unchanged.
     words via `I9` plus non-`2`-automaticity of `u_*(k + 2)` via `D20`, and
     Focused Recheck 3 `01a2b1f8-4dbc-7613-8ba5-73413e0bd093` recommended
     Cycle 11 acceptance with `0` remaining defects and `0` open questions).
+  - *Cycle 12 (Strategy Review, Level 2.5 Basis-Point Audit & 3-Cycle Pre-Review
+    Reconciliation Evaluation):* Carbon recorded its pre-consultation assessment
+    (`scratch/cycle12_carbon_provisional.md`, `13,619` bytes, SHA-256
+    `1ea7c111ca664d5561747a1f166bcd416f3bd4eda7aab9a099225293d51aba63`) and
+    pre-executed `cycle12_audit_probe.py` (`21,107` bytes, SHA-256 `ded5a563...`:
+    proving the `e · v = -u · v ∈ ℤ` homogeneous-kernel slab identity +
+    `L_e(c) ≥ ‖M θ‖` inhomogeneous lower bound on `(S2) + (S1)`, demonstrating the
+    `K = 1` `15 × CancellingDipole` mathematical replica avoiding both
+    `[15/256, 1/16]` and `[271/4096, 1/2]` on `11663 ≤ s ≤ 11790`, and
+    provisionally proposing a Cycle 13 Lean formalization of BBP's exponential
+    odd-denominator growth as a separator alongside a `(2, 3)` Euler arctan Scout)
+    before consulting an unprimed read-only `gpt-6.3-astra` strategist
+    (`01a2b213-12b4-7303-a3de-5923a18ca4b6`, `28,804` bytes, SHA-256
+    `725e9b6d...`). **Astra (`01a2b213`) overturned Carbon's provisional
+    exponential-denominator-growth Lean proposal before any Lean spend** by
+    constructing the smooth `ℤ[1/3]` prime-valuation-preserving perturbation
+    `M_3(n) = A(n) + R_n - 16 R_(n-1)` matching `M_3(0) = 47/15`, finite-`K`
+    monotonicity, strictly odd polynomial coefficient denominators, AND **exact
+    reduced-denominator `p`-adic valuations `v_p(den)_(M_3) = v_p(den)_A` at
+    every prime `p ≠ 3`** while summing to a critical avoider `X`, paired with
+    the all-order finite-prime-support Hausdorff collapse theorem (`k = |S|*D + 1`),
+    qualified Part A with the exact quotient image `u(ker_ℤ(q)) = (G/g) ℤ` and
+    joint kernel `K_0 = ker_ℤ(q) ∩ ker_ℤ(u)` of rank `≥ m - 2`, and contributed
+    the new cross-coordinate `#2` Scout join testing `(S1-B/C/D)` and `π/4`
+    convergent odd denominators `Q_n` against the aligned base-`256` `{15, 240}`
+    Cantor set `C_256` (`dim_H = 1/8`, sublinear exceptional-denominator Farey
+    count `O(T^((9 - 7*σ)/8))` for `1/7 < σ ≤ 1`); Carbon verified and froze the
+    three executable arithmetic checks (Part A finite `(S1-B/C/D)` quotient/slab
+    consistency, Part B `K = 1` `15 × CancellingDipole` replica, and Part C
+    finite `K = 2, L = 16` `M_3` instance) in `cycle12_audit_probe_v3.py`
+    (`29,266` bytes, SHA-256 `0d8e5d3d...`, superseding `v2` `e97ae4c0...`),
+    while recording the all-order Hausdorff finite-prime-support collapse proof
+    and `C_256` reduction/Farey proofs on paper (`D7`).
 - **Mathematical status (`V` / M4 remain open):**
   - *Cycle 1 (`DyadicComparison.lean`, `6` public theorems):* Sparse `2^s + J_s`
     equivalence (`↔`), irrational-sum Models I & II, Wall-C dyadic anchor rigidity.
@@ -671,7 +735,53 @@ V, its indexing and all theorem contracts remain unchanged.
     `(S3)` automaticity / `𝓜_2` / stammering / unrestricted-`μ(π)` /
     `S_k^min`-rigidity exclusions at `Gate 1` ahead of the scheduled **Cycle 12
     Strategy Review & Level `2.5` Basis-Point Audit** (`R_same = 2` preserved on
-    BBP direct-`V` phase selection).
+    BBP direct-`V` phase selection; `b545b69`).
+  - *Cycle 12 ([m4-non-bbp-candidate-bases.md §8](m4-non-bbp-candidate-bases.md#8-research-cycle-12-level-25-basis-point-audit-denominator-preserving-bbp-steering-obstructions-and-c_256-restricted-digit-scout-contract-2026-12-26-utc),
+    [retrospective-2026-12-26-m4-cycle12.md](retrospectives/retrospective-2026-12-26-m4-cycle12.md);
+    `0` Lean files modified):* Completes the fourth Strategy Review, second
+    five-coordinate Level `2.5` Basis-Point Audit, frozen exact-arithmetic audit
+    probe `/tmp/pi-m4-cycle12-audit-probe-20261226/cycle12_audit_probe_v3.py`
+    (`29,266` bytes, SHA-256 `0d8e5d3d...`, receipt `receipt_v3.txt` `800` bytes,
+    SHA-256 `4f6e1af7...`, `0` floats, fail-closed on `python3 -W error` and
+    `python3 -W error -O`), Plain-English Frame Card update, and completed
+    3-cycle (`Cycles 10–12`) Pre-Review Evidence Reconciliation & `K = 2`
+    portfolio evaluation (independently accepted across `01a2b235`, `01a2b245`,
+    `01a2b24d`, and `01a2b253`): (1) proves on `(S2) + (S1)` (for at least two distinct
+    fractions) that `u(ker_ℤ(q)) = (G/g) ℤ` (`g = gcd_j q_j > 0`,
+    `G = gcd_(i<j) |q_i u_j - q_j u_i| > 0`), `L_e(v) ≥ |u · v| ≥ G/g ≥ 1`
+    **for every `v ∈ ker_ℤ(q)` with `u · v ≠ 0`** (while `K_0 = ker_ℤ(q) ∩ ker_ℤ(u)`
+    has rank `m - 2 ≥ 1` for `m ≥ 3` and admits `q = (4,5,9), u = (3,4,7), v = (1,1,-1) ∈ K_0`
+    with `L_e(v) = 2(π - 3) < 1`), and `L_e(c) ≥ ‖M θ‖` for all `q · c = M`
+    (`300` pair checks, `30` `m = 3` joint-kernel checks, `316` inhomogeneous
+    checks across `(S1-B)` `1..20`, `(S1-C)` `1..18`, `(S1-D)` `1..24` where
+    `5 ∣ q_n` on `2 ≤ n ≤ 24` and `p = 11` gives `22` solvable `(m, start, t)`
+    window–exponent instances across `t ∈ {4, 8, 12}`); (2) proves `Odd(den(A(n)))`
+    for all `n ≥ 0` and verifies both the `K = 1` `15 × CancellingDipole` replica
+    (`11,792` forcing entries `0..11,791`, `0 / 128` gap/wall hits on `11,663..11,790`)
+    and Astra `01a2b213`'s smooth `ℤ[1/3]` prime-valuation-preserving perturbation
+    `M_3` (`K = 2, L = 16`, exact `strip3(den)` match across `0 ≤ s ≤ 879`
+    reaching `8,610` non-`3` milli-bits/step, `0 / 128` gap/wall hits across
+    `750 ≤ s ≤ 877`, paired on paper with `(4s+7, 8s+5]` `1 mod 4` prime survival
+    giving `liminf s^(-1) log den ≥ 2` via PNT in APs mod `4` and the all-order
+    Hausdorff finite-prime-support collapse theorem at `k = |S|*D + 1`, `D ∈ ℕ`);
+    (3) retains `< 5`-min Pre-Review Evidence Reconciliation
+    (observed `4.0` mean passes / `3.0` mean focused rechecks across Cycles 10–12
+    with `r_12 = 3` vs. `4.5 / 3.5` across Cycles 7–8 without claiming causation,
+    `2.90` min mean initial checklist with `12` catches, and `~3.5` min
+    cumulative Cycle 12 delta-recheck time) with bounded-cost (`< 2`-min/recheck)
+    delta-recheck literal-signature/receipt/attribution verification, and retains `K = 2`
+    (`~80% / ~20%`, both Cycle 13 tracks starting at `Gate 0`–`Gate 1` with `0`
+    unscreened Lean spend and recorded Core vs. Scout wall-clock minutes):
+    **Cycle 13 Core** — test whether all-order Hausdorff complete monotonicity or
+    global fixed-degree `A(n) ∈ ℚ(n)` yields a quantitative phase inequality on
+    `D_s` beyond uniqueness (or whether an irrational-sum `X ∉ ℚ` all-order
+    completely monotone moving-odd-denominator series avoids `(τ_TM, 1 - τ_TM)`,
+    `I2`); **Cycle 13 `#2` Scout** — build a terminating exact branch-and-bound
+    interval-tree solver for `d_(C_256)(Q)` (`I4`) on the aligned base-`256`
+    `{15, 240}` Cantor set (`dim_H = 1/8`, sublinear exceptional-denominator Farey
+    count `O(T^((9 - 7*σ)/8))` for `1/7 < σ ≤ 1`) and test `d_(C_256)(Q_n) / |e_n|`
+    across `(S1-B/C/D)` and `π/4` convergents against avoiding controls (including
+    delayed dipole `12/1`, `I1`).
 - **Deferred backlog / to-do (2026-12-25):** Write up the pre-compiled multi-gate
   barrier filter + Basis-Point Audit methodology and accompanying Lean wrapper
   into a rigorous paper (developed in-repo, frozen into a separate companion

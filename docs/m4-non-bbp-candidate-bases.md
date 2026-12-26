@@ -1355,3 +1355,751 @@ Executing the queued §6.2 `#2` Scout assignment (`~20%` provisional `K = 2` slo
    - **Self-contained uniform upper bound $\mu(H(u)) \le 5$ across a $2^{\aleph_0}$ run-bounded regime-*(iii)* subfamily (`I9`):** Restrict the §7.1(3) run-bounded continuum family to $m_0 = 1$, $m_2 = 3$, and $m_i \in \{2, 3\}$ independently for all $i \ge 1, i \neq 2$ ($2^{\aleph_0}$ distinct words, all avoiding `000` and `111` and all in regime *(iii)*). For every $k \ge 3$ ($L := 2^k$), $r := S_k^{\min}(u_*(m)) = \sum_{i=0}^{k-1} m_i 2^i$ satisfies $2L + 1 = 1 + 2\cdot 2 + 3\cdot 4 + \sum_{i=3}^{k-1} 2\cdot 2^i \le r \le 1 + \sum_{i=1}^{k-1} 3\cdot 2^i = 3L - 5 < 3L$. Given any reduced $p/q \in \mathbb{Q}$ with $q > 2^{30}$ (so $4q > 16^8 = b^{2\cdot 2^2}$), choose the least power of two $L = 2^k$ ($k \ge 3$) with $b^{2L} \ge 4q$, so $b^L < 4q \le b^{2L}$. Let $U := \prod_{i=0}^{k-1} B_i^{m_i}$ ($\lvert U\rvert = r$), $E := B_k = \mu^k(0)$ ($\lvert E\rvert = L$), and $y := H(U E^\infty) = \frac{U_{\mathrm{hex}}(b^L - 1) + A_{\mathrm{hex}}}{b^r(b^L - 1)}$. Because $m_k \in \{2, 3\}$ and $B_{k+1} = B_k\overline{B_k}$ starts with $E$, $u_*(m)$ begins with $U E E E$ (at least three copies of $E$), giving $\lvert H(u_*(m)) - y\rvert \le b^{-(r + 3L)}$. Since $b = 16$ is even ($b^L - 1 \equiv 1 \pmod 2$ and $15 d \equiv d \pmod 2$) and $k \ge 3$ ($m_{k-1} \ge 2$), $U$ ends in $B_{k-1}$ whereas $E = B_{k-1}\overline{B_{k-1}}$ ends in $\overline{B_{k-1}}$, whose last bits are opposite; hence $U_{\mathrm{hex}}(b^L - 1) + A_{\mathrm{hex}} \equiv U_{\mathrm{hex}} + A_{\mathrm{hex}} \equiv 1 \pmod 2$ is **odd** and coprime to $b^r = 2^{4r}$. Reduction therefore preserves the full factor $b^r$ in $Q := \operatorname{den}(y)$, giving $4q \le b^{2L} < b^{2L+1} \le b^r \le Q \le b^r(b^L - 1) < b^{r+L}$, which excludes rational coincidence ($p/q \neq y$) and yields $q Q < \frac{b^{2L}}{4} b^{r+L} = \frac{1}{4} b^{r+3L}$ ($b^{-(r+3L)} < \frac{1}{4 q Q} < \frac{1}{2 q Q}$). By rational separation (using $r + L < 4L$), $\lvert H(u_*(m)) - p/q\rvert \ge \frac{1}{q Q} - b^{-(r+3L)} > \frac{1}{2 q Q} > \frac{1}{2 q b^{4L}} > \frac{1}{2 q(4q)^4} = \frac{1}{512} q^{-5}$, proving **$\mu(H(u_*(m))) \le 5 < 7.10321$** across the entire $2^{\aleph_0}$ subfamily. Removing the countable $2$-automatic, algebraic, and $\mathcal{M}_2$ sets yields **$2^{\aleph_0}$ non-$2$-automatic, non-$2$-Mahler ($\notin \mathcal{M}_2$) transcendental critical avoiders satisfying $\mu(x) \le 6 < 7.10321$ inside $\Omega_{\mathrm{TM}}$ AND $\mu(x) \le 5 < 7.10321$ in run-bounded regime *(iii)***, retiring the joint `non-2-automatic ∧ non-2-Mahler ∧ μ(x) < 7.10321` exclusion in both regimes!
 3. **Scout decision (`Gate 1` parking):**
    Because $2^{\aleph_0}$ non-$2$-automatic, non-$2$-Mahler ($\notin \mathcal{M}_2$) transcendental irrationals satisfy $A(x)$ with self-contained irrationality-measure bounds below $7.10321$ both inside $\Omega_{\mathrm{TM}}$ ($S_k^{\min} < 2^k$, $\mu(H(u)) \le 6$) and in run-bounded regime *(iii)* ($\sup_k (S_k^{\min} - 2^k) = \infty$, avoiding `000` and `111`, $\mu(H(u)) \le 5$), while prefix-square stammering confirms transcendence, **park the tested `(S3)` exclusions (standalone and joint `2`-automaticity, $\mathcal{M}_2$ membership, stammering transcendence, $\mu(\pi) < 7.10321$, and $S_k^{\min} < 2^k$ offset rigidity) at `Gate 1`** (`0` Scout Lean spend). Entering the scheduled **Cycle 12 Strategy Review & Level `2.5` Basis-Point Audit**, evaluate the conditional depth-one supercritical BBP consumers (`bbp_supercritical_mem_Ioo_of_two_parity_ge_15_div_256` and `bbp_supercritical_mem_Ioo_of_parity_free_gap_or_upper_wall` in [`ThueMorseSubshift.lean`](../PiDisjunctivity/BBP/ThueMorseSubshift.lean)) alongside all five defining coordinate families of $\pi$ while preserving BBP's direct-`V` `R_same = 2` counter.
+
+
+---
+
+## 8. Research Cycle 12 Level 2.5 Basis-Point Audit, denominator-preserving BBP steering obstructions, and $C_{256}$ restricted-digit scout contract (2026-12-26 UTC)
+
+At the scheduled **Research Cycle 12 Strategy Review, second five-coordinate Level `2.5` Basis-Point Audit, Plain-English Frame Card update, and three-cycle (`Cycles 10–12`) Pre-Review Evidence Reconciliation assessment** ([`retrospective-2026-12-26-m4-cycle12.md`](retrospectives/retrospective-2026-12-26-m4-cycle12.md)), Carbon pre-recorded its provisional assessment (`scratch/cycle12_carbon_provisional.md`, `13,619` bytes, SHA-256 `1ea7c111ca664d5561747a1f166bcd416f3bd4eda7aab9a099225293d51aba63`) and pre-executed `/tmp/pi-m4-cycle12-audit-probe-20261226/cycle12_audit_probe.py` (`21,107` bytes, SHA-256 `ded5a5636188ac8234b1f6f44a2917ace6969446d178538f1748a065e90b847e`, receipt `16e7ded8a32b0f14ccc21649ed56037ec7e0265e59e12de9a7a06768fc03a475`), consulted an unprimed read-only `gpt-6.3-astra` strategist (`01a2b213-12b4-7303-a3de-5923a18ca4b6`, `/tmp/pi-m4-cycle12-astra-strategy-20261226/response.md`, `28,804` bytes, SHA-256 `725e9b6dd433890d55a0562049fb068b0f954fd79ff6ad3ac2922eb955ba3bb9`) with Carbon's ranking withheld, and verified and froze the synthesized three-part exact-arithmetic probe `/tmp/pi-m4-cycle12-audit-probe-20261226/cycle12_audit_probe_v3.py` (`29,266` bytes, SHA-256 `0d8e5d3dca2430fb2a4c2fe4db6661d4f3f3893ad477688a3f89826dd2f918a0`, receipt `receipt_v3.txt` `800` bytes, SHA-256 `4f6e1af7c5512415c2a7e6bc21d5d0fc3b986481061ef19cb473a3cc690adaa4`; superseding initial-review snapshot `v2` `e97ae4c0...`), paired with the paper proofs of all-order Hausdorff finite-prime-support rigidity (§8.2(4)) and the $C_{256}$ restricted-digit rational-approximation reduction & Farey count (§8.3). **No Lean files were modified in Cycle 12, and universal visitation `V`, `H(Real.pi)`, cofinal supercritical BBP exceedance, and `PiHexadecimalDisjunctivity` all remain open.**
+
+### 8.1 Five-coordinate Level 2.5 Basis-Point Audit and Part A quotient-lattice / slab theorem on `(S2) + (S1)`
+
+1. **Five-coordinate audit across defining representations of $\pi$ (Cycle 12):**
+
+   | Coordinate family | Arithmetic/symbolic structure retained vs. discarded | Symmetric 4-trigger status & Cycle 13+ disposition |
+   | --- | --- | --- |
+   | **(i) Radix series** ($\pi = \sum_{n \ge 0} A(n) 16^{-n}$) | Retains exact initialization $A(0) = 47/15$, global fixed-degree rational-function law $A(n) \in \mathbb{Q}(n)$, all-order Hausdorff complete monotonicity, and joint real/$p$-adic prefix phases; local shadow projections and finite-order relaxations discard global rigidity. | Direct-`V` local-invariant relaxations remain sealed (`CrossAnchorObstruction.lean`, **`R_same = 2` preserved** on direct-`V` phase selection). On Cycle 11's supercritical `271 / 4352` consumer, `M_3` (§8.2) seals initialization + odd polynomial coefficients + finite-$K$ monotonicity + exact non-$3$ denominator valuations. **Active Cycle 13 Core (`~80%`, `Gate 0`–`Gate 1` paper/Python first, `0` unscreened Lean)** testing all-order Hausdorff / fixed-degree $\mathbb{Q}(n)$ quantitative phase leverage beyond uniqueness. |
+   | **(ii) Exponential kernel** ($e^{i\pi} + 1 = 0$, `(S3)`) | Exact period/differential identity; generic automaticity, Mahler-class, stammering, and irrationality-exponent tests discard carry coupling to $z = 1/16$. | Tested standalone and joint `2`-automatic, $\mathcal{M}_2$, stammering, $\mu(\pi) < 7.10321$, and $S_k^{\min} < 2^k$ exclusions remain **parked at `Gate 1`** (§7: $2^{\aleph_0}$ avoiders with $\mu \le 6$ in $\Omega_{\mathrm{TM}}$ and $\mu \le 5$ in run-bounded regime *(iii)*); reopen only upon a quantitative mixed period-carry identity. |
+   | **(iii) Period integrals & Padé families** (`(S1)`) | Explicit approximations $u_n / q_n \to \pi/4$, Wronskian/minor ideals, and denominator factorizations; standalone dispersion ignores restricted-digit geometry. | Standalone common-window dispersion remains parked (§5: `< 2\eta` + `IMP-2`); Part A below determines the exact quotient step $(G / g)\mathbb{Z}$ and slab lower bound $L_e(c) \ge \lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}}$. **Active Cycle 13 `#2` Scout ingredient (`Gate 0`–`Gate 1` paper/Python)** testing odd denominators $Q_n$ against the aligned base-$256$ `{15, 240}` Cantor set $C_{256}$ (§8.3). |
+   | **(iv) Gaussian/cyclotomic & multi-radix coupling** (`(S2)`) | Multiplicatively independent scales $(16, p)$ can in principle produce single returns $\lVert(16^t - p)\theta\rVert \to 0$ (conditional on Furstenberg 1967 Theorem IV.1); marginal normality discards cross-base phase coupling. | Marginal non-power-of-$2$ normality remains sealed; $5 \mid q_n$ blocks $p \in \{3, 5\}$ across computed `(S1-D)` windows within $2 \le n \le 24$, and homogeneous kernel moves alone cannot force $L_e(c) \to 0$ without $\lVert(16^t - p)\theta\rVert$ already small. **Hold inhomogeneous `(S2) + (S1)` lattice searches** (keeping saturated 2-row $(g, G)$ optimization only as backup Rank 3 if the $C_{256}$ Scout finishes early). |
+   | **(v) Modular, theta, AGM & continued fractions** | Quadratic/modular transformations and best rational convergents ($\sigma = 1$); standalone dispersion defeated by `IMP-2`. | Generic continued-fraction dispersion remains parked (`IMP-2`); $\pi/4$ vs. `IMP-2` / dipole continued fractions enter the Cycle 13 $C_{256}$ Scout (§8.3), while modular/AGM forms remain parked pending a carry-sensitive observable (`Gate 0`). |
+
+   **Portfolio crossover status:** No Scout has yet cleared both `Gate 1` and `Gate 2` with a surviving $\pi$-specific analytic obligation for `V`, so `K = 2` (`~80% Core / ~20% #2 Scout`) continues into Cycles 13–15 without a Primary-basis swap.
+
+2. **Quotient-lattice refinement and inhomogeneous slab lower bound on `(S2) + (S1)` (`cycle12_audit_probe_v3.py` Part A; refining Carbon's provisional claim per Astra `01a2b213` §2.1 & initial review `D5`–`D6`):**
+   Let $(u_0/q_0, \dots, u_{m-1}/q_{m-1})$ ($m \ge 2$) be rational approximations to $\theta \in \mathbb{R}$ ($q_j \in \mathbb{Z}_{> 0}, u_j \in \mathbb{Z}$) with **at least two distinct fractions** $u_i / q_i \neq u_j / q_j$ (so $\operatorname{rank}\binom{q^\top}{u^\top} = 2$), approximation errors $e_j := q_j \theta - u_j$, weighted $\ell^1$ error $L_e(c) := \sum_{j=0}^{m-1} \lvert c_j\rvert\,\lvert e_j\rvert$, denominator greatest common divisor $g := \gcd_{0 \le j < m} q_j > 0$, and $2 \times 2$ minor greatest common divisor
+   $$G := \gcd_{0 \le i < j < m} \lvert q_i u_j - q_j u_i\rvert > 0.$$
+   - *Exact numerator image on $\ker_{\mathbb{Z}}(q)$:* Choose $U \in \operatorname{GL}_m(\mathbb{Z})$ such that $q^\top U = (g, 0, \dots, 0)$, and write $u^\top U = (w_0, w_1, \dots, w_{m-1}) \in \mathbb{Z}^m$. Because right multiplication by $U \in \operatorname{GL}_m(\mathbb{Z})$ induces an invertible $\mathbb{Z}$-linear automorphism of $\bigwedge^2 \mathbb{Z}^m$, it preserves the greatest common divisor of all $2 \times 2$ minors of $\binom{q^\top}{u^\top}$, giving $G = \gcd_{1 \le j < m} \lvert g w_j - 0 \cdot w_0\rvert = g \gcd_{1 \le j < m} \lvert w_j\rvert$. Since $\ker_{\mathbb{Z}}(q) = U(\{0\} \times \mathbb{Z}^{m-1})$, we have $g \mid G$ and
+     $$u\bigl(\ker_{\mathbb{Z}}(q)\bigr) = \sum_{j=1}^{m-1} w_j \mathbb{Z} = \frac{G}{g}\mathbb{Z}.$$
+     For any particular integer solution $c_0 \in \mathbb{Z}^m$ of $q \cdot c = M$ ($g \mid M$), the attainable numerator values $u \cdot c$ across $q \cdot c = M$ are therefore $u \cdot c_0 + (G / g)\mathbb{Z}$.
+   - *Homogeneous slab inequality vs. simultaneous kernel $K_0$ (`D5`):* Every $v \in \ker_{\mathbb{Z}}(q)$ satisfies $e \cdot v = (q \theta - u) \cdot v = -u \cdot v \in (G / g)\mathbb{Z}$. Consequently, **for every $v \in \ker_{\mathbb{Z}}(q)$ satisfying $u \cdot v \neq 0$** (equivalently $v \in \ker_{\mathbb{Z}}(q) \setminus K_0$, where $K_0 := \ker_{\mathbb{Z}}(q) \cap \ker_{\mathbb{Z}}(u)$),
+     $$L_e(v) = \sum_{j=0}^{m-1} \lvert v_j\rvert\,\lvert e_j\rvert \ge \lvert e \cdot v\rvert = \lvert u \cdot v\rvert \ge \frac{G}{g} \ge 1.$$
+     For $m \ge 3$ (under $\operatorname{rank}\binom{q^\top}{u^\top} = 2$), the simultaneous kernel $K_0 = \ker_{\mathbb{Z}}(q) \cap \ker_{\mathbb{Z}}(u)$ has rank $m - 2 \ge 1$ (explicitly witnessed at $m = 3$ whenever the three fractions are not all equal by the nonzero cross product $v_{\times} = q \times u \in K_0 \setminus \{0\}$), and $L_e(v) \ge 1$ genuinely fails on $K_0 \setminus \{0\}$: for example, at $\theta = \pi / 4$ with $q = (4, 5, 9)$, $u = (3, 4, 7)$, and $v = (1, 1, -1) \in K_0 \setminus \{0\}$, one has $4\theta - 3 = \pi - 3 > 0$, $5\theta - 4 < 0$, and $9\theta - 7 > 0$, giving
+     $$L_e(v) = (\pi - 3) + \left(4 - \frac{5\pi}{4}\right) + \left(\frac{9\pi}{4} - 7\right) = 2(\pi - 3) < 0.2832 < 1.$$
+     Thus any two solutions $q \cdot c_1 = q \cdot c_2 = M$ with $L_e(c_1), L_e(c_2) < 1/2$ must share the same numerator value $u \cdot c_1 = u \cdot c_2$, while their difference $c_1 - c_2 \in K_0$ may still reduce weighted $\ell^1$ cost within that fixed numerator fiber.
+   - *Inhomogeneous lower bound vs. existential unimodular convergent upper bound (`D5`):* Every solution $q \cdot c = M$ ($c \in \mathbb{Z}^m$) satisfies the exact algebraic lower bound
+     $$L_e(c) \ge \lvert e \cdot c\rvert = \lvert M \theta - u \cdot c\rvert \ge \lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}},$$
+     showing that homogeneous kernel reduction alone cannot force $L_e(c) \to 0$ unless $\lVert(16^t - p)\theta\rVert_{\mathbb{R}/\mathbb{Z}}$ is already small. Conversely, for consecutive continued-fraction convergents ($m = 2$, $q_n u_{n+1} - q_{n+1} u_n = (-1)^n$, alternating error signs giving $q_{n+1}\lvert e_n\rvert + q_n\lvert e_{n+1}\rvert = 1$), writing $M \theta = P + \delta$ with $P \in \mathbb{Z}$ and $\lvert\delta\rvert = \lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}}$ yields an **explicit integer solution** $c = (c_0, c_1) \in \mathbb{Z}^2$ of $q_n c_0 + q_{n+1} c_1 = M$, $u_n c_0 + u_{n+1} c_1 = P$—namely $c_0 = (-1)^n(q_{n+1}\delta - M e_{n+1})$, $c_1 = (-1)^n(M e_n - q_n \delta)$—satisfying
+     $$L_e(c) \le \bigl(q_{n+1}\lvert e_n\rvert + q_n\lvert e_{n+1}\rvert\bigr)\lvert\delta\rvert + 2\lvert M e_n e_{n+1}\rvert = \lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}} + 2\lvert M e_n e_{n+1}\rvert.$$
+     Thus unconstrained unimodular approximants can approximate the return distance $\lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}}$ arbitrarily closely, reproducing the original `(S2)` single-return problem rather than proving universal multi-denominator impossibility.
+   - *Verified finite scope in `cycle12_audit_probe_v3.py` Part A (`D6`, `I3`):* Evaluates `(S1-B)` ($1 \le n \le 20$, attaining $g_n^{(3)} = 1$ on `2 / 18` triples, first `6` pair gcds `[1, 1, 5, 35, 315, 3465]`, first `4` $m = 3$ quotient-step bit lengths `[1, 1, 1, 7]`), `(S1-C)` ($1 \le n \le 18$, attaining $g_n^{(3)} = 1$ on `1 / 16` triples, first `6` pair gcds `[3, 3, 11, 77, 14549535, 47805615]`, first `4` $m = 3$ quotient-step bit lengths `[1, 5, 5, 11]`), and `(S1-D)` ($1 \le n \le 24$, verifying $u_1/q_1 = 11/14$, $u_2/q_2 = 2851/3630$, and $5 \mid q_n$ across the computed range $2 \le n \le 24$—blocking $p \in \{3, 5\}$ on windows contained in $2 \le n \le 24$ without claiming an unproved all-$n$ divisibility theorem, while yielding `22` modularly solvable $(m, \mathrm{start}, t)$ **window–exponent instances** across $t \in \{4, 8, 12\}$ for $p = 11$ since $16^t - 11 \equiv 0 \pmod 5$). Across the first `10` starting indices in each family and $m \in \{2, 3, 4, 5\}$, verifies `300` primitive coordinate-`0` pair vectors ($u \cdot v \neq 0$), `30` $m = 3$ cross-product joint-kernel witnesses $q \times u \in K_0 \setminus \{0\}$, and `316` greedy pair-contracted inhomogeneous instances against the width-$\frac{1}{4} 16^{-920}$ rational $\theta = \pi / 4$ enclosure (`PART_A_CHECKS=slab_pairs:300,joint_ker_m3:30,inhom:316,s1d_p11_solvable:22`; exact algebra above supplies the proof of $L_e(c) \ge \lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}}$, while the checker's $10^{-150}$-tolerance interval comparison is a finite consistency check and greedy pair contraction is not global $\ell^1$ minimization).
+
+### 8.2 Coordinate `(i) + (ii)`: `15 × CancellingDipole` replica, Astra's `Z[1/3]` prime-valuation-preserving smooth BBP perturbation $M_3$, and all-order Hausdorff collapse
+
+1. **Exact oddness of actual BBP coefficient denominators for all $n \ge 0$:**
+   Combining the two even-denominator partial fractions of $A(n) = \frac{4}{8n+1} - \frac{2}{8n+4} - \frac{1}{8n+5} - \frac{1}{8n+6}$ gives
+   $$-\frac{2}{8n+4} - \frac{1}{8n+6} = -\frac{1}{2(2n+1)} - \frac{1}{2(4n+3)} = -\frac{3n + 2}{(2n + 1)(4n + 3)}$$
+   for **every** $n \ge 0$, cancelling the factor of $2$ identically so $A(n) = \frac{4}{8n+1} - \frac{1}{8n+5} - \frac{3n+2}{(2n+1)(4n+3)}$ is a sum of fractions with strictly odd denominators $(8n+1), (8n+5), (2n+1), (4n+3)$ (`BBP_COEFF_DEN_ALL_ODD_0_260=True` verified across $0 \le n \le 260$ in `cycle12_audit_probe_v3.py`). Thus $v_2(\operatorname{den}(A(n))) = 0$ and $v_2(\operatorname{den}(S_n^{(A)})) = 0$ for all $n \ge 0$.
+2. **Part B — Mathematical replica of $K = 1$ `15 × CancellingDipole` supercritical avoidance (`cycle12_audit_probe_v3.py` Part B; `D1`, `D7`, `Q1`, `Q2`):**
+   For any $K \ge 1$ and $w \in \Omega_{\mathrm{TM}}$ (taking $w = \operatorname{thueMorseBit}$ in Part B), let $m_0(K) := \operatorname{dipoleThreshold}(K) = 144(K + 2)^4$ (`11664` at $K = 1$), $d_K(m) := \operatorname{dipoleSpan}(K, m) = \lfloor\log_{16}(m^{K+2})\rfloor + 1 + \operatorname{dipoleRK}(K)$ ($\lfloor\log_{16}(m^3)\rfloor + 3$ at $K = 1$), $b_w(m) := (w(m - m_0(K)) == 1)$, and
+   $$M^*(K, w, n) := 15 \cdot \operatorname{dipoleForcingRat}(K, b_w, n) = 15\bigl(\operatorname{dipoleBaseFRat}(n) + \operatorname{dipolePertRat}(K, b_w, n)\bigr),$$
+   where in [`CancellingDipoleCountermodel.lean`](../PiDisjunctivity/BBP/CancellingDipoleCountermodel.lean) `dipoleTermRat K b m := if dipoleThreshold K ≤ m ∧ b m then 1 / (16 ^ dipoleSpan K m + 1) else 0`, `dipoleStartSumRat K b n := ∑ m ∈ (Finset.Icc (dipoleThreshold K) (2 * n)).filter (fun m => m - dipoleSpan K m = n), dipoleTermRat K b m`, and `dipolePertRat K b n := dipoleStartSumRat K b n + dipoleTermRat K b n`.
+   - *Paper properties & uniform three-boundary separation (`D1`, `Q2`):* Multiplying by $15$ preserves strict positivity and strict $K$-monotonicity (`0 < altDiff (fun m => (M^*(K, w, m) : ℝ)) j n` for all $1 \le K$, $0 \le j \le K$, $n \ge 0$ via `dipoleForcing_k_monotone`), as well as strictly odd piecewise-polynomial denominator bounds $\operatorname{den}(M^*(K, w, n)) \le C_1(n + 1)^{2K + 8}$ and $\operatorname{den}(S_n^{(M^*)}) \le C_2(n + 1)^{2K + 6}$ (`dipoleForcingRat_den_odd_and_poly`, `dipolePartialSumRat_den_odd_and_poly`). By `dipoleForcing_hasSum_cantor`, the weighted series sums to
+     $$X^*(K, w) := \sum_{n \ge 0} M^*(K, w, n)\,16^{-n} = 15 \cdot \frac{16}{5} + 15 \sum_{k \ge 0} w(k)\,16^{-(m_0(K) + k)} = 48 + \frac{\operatorname{tmHexVal}(w)}{16^{m_0(K) - 1}}.$$
+     For all $n \ge m_0(K) - 1$, $\operatorname{fract}(16^n X^*(K, w)) = \operatorname{fract}(16^{n - (m_0(K) - 1)} \operatorname{tmHexVal}(w)) \notin (\tau_{\mathrm{TM}}, 1 - \tau_{\mathrm{TM}})$ (`tmHexVal_orbit_not_mem_Ioo`), with $\mu(X^*(K, w)) = \mu(\operatorname{tmHexVal}(w)) \le 6 < 7.10321$ (§7.2 `I6`). More generally (`D1`), for **any** irrational $x$ eventually avoiding `Set.Ioo τ' (1 - τ')` from $N_0$ onward with $\tau_{\mathrm{TM}} \le \tau' < 271 / 4352$, `irrational_avoid_supercritical_seventeen_norm_dichotomy` and `supercritical_avoid_word_and_no_triple` in [`ThueMorseSubshift.lean`](../PiDisjunctivity/BBP/ThueMorseSubshift.lean) give a threshold $M_0 \ge N_0 + 2$ above which no three consecutive steps stay on the same side (`000` or `111`): writing $y_s := \operatorname{fract}(16^s x)$ for $s \ge M_0$ (and considering the low branch $y_s \le \tau'$ by complement symmetry), if $y_{s+1}$ switches to $[1 - \tau', 1)$ then $(1 - \tau')/16 \le y_s \le \tau'$ gives $-\frac{17\tau' - 1}{16} \le 17 y_s - 1 \le 17\tau' - 1$ and hence $\lVert 17 \cdot 16^s x\rVert_{\mathbb{R}/\mathbb{Z}} = \lvert 17 y_s - 1\rvert \le 17\tau' - 1 < 15/256$, whereas if $y_{s+1} = 16 y_s \le \tau'$ stays low ($y_s \le \tau'/16$) then absence of triples forces the preceding step $y_{s-1} = (15 + y_s)/16 \ge 1 - \tau'$ to be high ($y_s \ge 1 - 16\tau'$), giving
+     $$17(1 - 16\tau') \le \lVert 17 \cdot 16^s x\rVert_{\mathbb{R}/\mathbb{Z}} = 17 y_s \le \frac{17\tau'}{16} < \frac{271}{4096},$$
+     with **strict positive lower margin above $1/16$** equal to $17(1 - 16\tau') - 1/16 = 256(271/4096 - 17\tau'/16) > 0$ (and upper gap margin $15/256 - (17\tau' - 1) = 16(271/4096 - 17\tau'/16) > 0$). Thus for all $s \ge M_0$, $\lVert 17 \cdot 16^s x\rVert_{\mathbb{R}/\mathbb{Z}}$ stays uniformly at distance at least
+     $$\eta_0(\tau') := \min\!\left(\frac{15}{256} - (17\tau' - 1),\; 17(1 - 16\tau') - \frac{1}{16},\; \frac{271}{4096} - \frac{17\tau'}{16}\right) = \frac{271}{4096} - \frac{17\tau'}{16} > 0$$
+     from $[15/256, 1/16] \cup [271/4096, 1/2]$ (at $\tau' = \tau_{\mathrm{TM}}$, $\eta_0(\tau_{\mathrm{TM}}) > 5.56 \times 10^{-8}$ via `thueMorseHexConst_decimal_enclosure`). Because the positive scaled tail $0 < 16^s X^*(K, w) - S_s^{(M^*)} = \sum_{j = 1}^{\infty} M^*(K, w, s + j)\,16^{-j} = O_K(s^{-2}) \to 0$ (`dipoleForcing_bbp_asymptotic`), $D_s^{(M^*)} := \operatorname{ratCircleNorm}(17 S_s^{(M^*)} + M^*(s + 1))$ **avoids both $[15/256, 1/16]$ and $[271/4096, 1/2]$ for all sufficiently large $s$**.
+   - *Exact start-map correspondence & globally certified finite replica at $K = 1, w = \operatorname{thueMorseBit}$ (`D7`, `Q1`):* For **every** integer $m \ge 1$, $(m + 1)^3 \le 8 m^3 < 16 m^3$, so $\lfloor\log_{16}((m + 1)^3)\rfloor \le \lfloor\log_{16}(m^3)\rfloor + 1$, whence $d_1(m + 1) \le d_1(m) + 1$ and $m \mapsto m - d_1(m)$ is **globally nondecreasing on all $m \ge 1$** (also kernel-checked for $m \ge m_0(K)$ in `sub_dipoleSpan_mono`). Moreover, for $m \ge m_0(1) = 11664$, $2 d_1(m) \le m$, so $m - d_1(m) = n \implies m \le 2n$ (matching Lean's upper filter bound `2 * n` in `dipoleStartSumRat`), while at $m = 11832$ one has $d_1(11832) = 13$ and $11832 - 13 = 11819 > 11791$, proving globally that **no** $m \ge 11832$ can satisfy $m - d_1(m) \le 11791$. `cycle12_audit_probe_v3.py` Part B evaluates `11,792` forcing entries ($0 \le n \le 11791$) and `11,791` prefix steps ($0 \le n \le 11790$), confirming $M^*(n) > 0$, $\operatorname{Odd}(\operatorname{den}(M^*(n)))$, $\operatorname{Odd}(\operatorname{den}(S_n^{(M^*)}))$, and across the `128` post-threshold steps $11663 \le s \le 11790$ (`64` even, `64` odd; odd shift `11663` reverses parity relative to $\tau_{\mathrm{TM}}$) `even_ge = 43, odd_ge = 0, gap = 0, wall = 0`, with `111`-bit odd denominator (`9` milli-bits/step) on $17 S_{11790}^{(M^*)} + M^*(11791)$ vs. finite actual-BBP non-$2$ odd-denominator samples `[(32, 8593), (64, 8671), (128, 8765), (256, 8550)]` (`PART_B_K1_15X_DIPOLE_11663_11790`, `ODD_DEN_MILLIBITS_SAMPLE_BBP`; finite contrast only—the asymptotic growth lower bound is proved in item 3 below).
+3. **Part C — Stronger smooth $\mathbb{Z}[1/3]$ prime-valuation-preserving BBP perturbation $M_3$ overturning exponential-denominator-growth sufficiency (Astra `01a2b213` §3.1; `D1`, `D3`, `I3`; verified in `cycle12_audit_probe_v3.py` Part C):**
+   Fix any finite smoothness order $K \ge 1$ and $d \ge K + 3$. Choose $L \in \mathbb{N}$ ($L \ge 2$) and an eventual critical avoider
+   $$X := \frac{\lfloor 16^L \pi \rfloor + \tau_{\mathrm{TM}}}{16^L}, \qquad \delta := X - \pi$$
+   (note $\lvert\delta\rvert \le 16^{-L}$, and at most one $L \in \mathbb{N}$ could satisfy $\{16^L \pi\} = \tau_{\mathrm{TM}}$ since $\pi \notin \mathbb{Q}$; choosing $L$ past any such index—or choosing between two distinct $\Omega_{\mathrm{TM}}$ tails—ensures $X \neq \pi$ while $\operatorname{fract}(16^n X) = \operatorname{fract}(16^{n - L}\tau_{\mathrm{TM}}) \notin (\tau_{\mathrm{TM}}, 1 - \tau_{\mathrm{TM}})$ for all $n \ge L$). For $C > 0$, set $B_n := 3^{\lceil \log_3(C(n + 1)^d) \rceil}$ ($n \ge 1$), $R_0 := 0$, and choose $R_n \in B_n^{-1}\mathbb{Z} \subset \mathbb{Z}[1/3]$ with $\lvert R_n - 16^n \delta\rvert \le B_n^{-1}$ (e.g. $R_n = \lfloor B_n 16^n \delta + 1/2 \rfloor / B_n$). Define
+   $$M_3(0) := A(0) = \frac{47}{15}, \qquad M_3(n) := A(n) + R_n - 16 R_{n-1} \quad (n \ge 1).$$
+   - *Exact telescoping and supercritical avoidance (`D1`):* By induction on $n \ge 0$, $S_n^{(M_3)} := \sum_{j=0}^n 16^{n - j} M_3(j) = S_n^{(A)} + R_n$, so $\sum_{j=0}^n M_3(j) 16^{-j} = \sum_{j=0}^n A(j) 16^{-j} + 16^{-n} R_n \to \pi + \delta = X$ as $n \to \infty$ (since $\lvert 16^{-n} R_n - \delta\rvert \le (16^n B_n)^{-1} \to 0$). Moreover, writing $R_s = 16^s(X - \pi) + \varepsilon_s$ ($\lvert\varepsilon_s\rvert \le B_s^{-1}$) and $S_s^{(A)} = 16^s \pi - \operatorname{bbpTail}(s)$ gives
+     $$17 S_s^{(M_3)} + M_3(s + 1) = 17 S_s^{(A)} + A(s + 1) + R_s + R_{s+1} = 17 \cdot 16^s X - \bigl(\operatorname{bbpTail}(s) + \operatorname{bbpTail}(s + 1)\bigr) + (\varepsilon_s + \varepsilon_{s+1}).$$
+     By the three-boundary separation in item 2 applied to the irrational critical avoider $X$ ($\tau' = \tau_{\mathrm{TM}}$; note that for $s \ge L + 1$, $y_{s - 1}(X) = \operatorname{fract}(16^{s - 1 - L}\tau_{\mathrm{TM}})$ already avoids triples because `thueMorseBit` is cube-free), $\lVert 17 \cdot 16^s X\rVert_{\mathbb{R}/\mathbb{Z}}$ stays at distance $\ge \eta_0(\tau_{\mathrm{TM}}) = 271/4096 - 17\tau_{\mathrm{TM}}/16 > 5.56 \times 10^{-8}$ from $[15/256, 1/16] \cup [271/4096, 1/2]$ for all $s \ge L + 1$, while $\operatorname{bbpTail}(s) + \operatorname{bbpTail}(s + 1) + B_s^{-1} + B_{s+1}^{-1} \to 0$, so $D_s^{(M_3)} := \operatorname{ratCircleNorm}(17 S_s^{(M_3)} + M_3(s + 1))$ **avoids both $[15/256, 1/16]$ and $[271/4096, 1/2]$ (and locks $\ge 15/256$ to a single parity) for all sufficiently large $s$**.
+   - *Exact prime-by-prime reduced-denominator preservation outside $p = 3$ & positive exponential mixed-prefix denominator growth (`D3`):* Let $q = a / b \in \mathbb{Q}$ ($\gcd(a, b) = 1, b > 0$) and $r = c / 3^e \in \mathbb{Z}[1/3]$ ($e \ge 0$), and let $p \neq 3$ be any prime with $v := v_p(b) \ge 0$. In $q + r = \frac{a \cdot 3^e + b c}{b \cdot 3^e}$, if $v = 0$ then $p \nmid b \cdot 3^e$, so $v_p(\operatorname{den}(q + r)) = 0 = v$; if $v \ge 1$, then $p \nmid a \cdot 3^e$ while $p^v \mid b c$, so $p \nmid (a \cdot 3^e + b c)$ and $p^v \parallel b \cdot 3^e$, giving $v_p(\operatorname{den}(q + r)) = v = v_p(\operatorname{den}(q))$. Applying this to $R_n - 16 R_{n-1}, R_n, R_s + R_{s+1} \in \mathbb{Z}[1/3]$ proves that **for every prime $p \neq 3$ and every $n, s \ge 0$**:
+     $$v_p\bigl(\operatorname{den}(M_3(n))\bigr) = v_p\bigl(\operatorname{den}(A(n))\bigr), \quad v_p\bigl(\operatorname{den}(S_n^{(M_3)})\bigr) = v_p\bigl(\operatorname{den}(S_n^{(A)})\bigr), \quad v_p\bigl(\operatorname{den}(17 S_s^{(M_3)} + M_3(s+1))\bigr) = v_p\bigl(\operatorname{den}(17 S_s^{(A)} + A(s+1))\bigr).$$
+     Because $\operatorname{Odd}(\operatorname{den}(A(n)))$ holds for all $n \ge 0$ (item 1) and $3$ is odd, $\operatorname{den}(M_3(n))$ is **strictly odd** and polynomially bounded ($\le 3 C (n + 1)^{d + 4} \cdot O(1)$), and elementarily $\bigl\lvert\log\operatorname{den}(17 S_s^{(M_3)} + M_3(s + 1)) - \log\operatorname{den}(17 S_s^{(A)} + A(s + 1))\bigr\rvert \le \log B_{s+1} = O(\log s)$ (so $M_3$ shares the exact same exponential mixed-prefix denominator growth rate as actual BBP whenever that rate exists). Furthermore (`D3`), to establish positive exponential growth directly: for every $s \ge 3$ and every prime $p \in (4s + 7,\; 8s + 5]$ with $p \equiv 1 \pmod 4$ (so $p \equiv 1 \text{ or } 5 \pmod 8$ and $p > 19 > 17$, $p \neq 3$), we have $2p > 8s + 14 > 8(s + 1) + 5$ and $p > 4(s + 1) + 3 > 2(s + 1) + 1$, so across all $0 \le j \le s + 1$ the prime $p$ divides $\operatorname{den}(A(j))$ at a **unique** index $j = m \le s$ (where $p = 8m + 1$ contributes $+4/p$ or $p = 8m + 5$ contributes $-1/p$) with $v_p(\operatorname{den}(A(m))) = 1$. Since $p \nmid 17 \cdot 16^{s - m} \cdot 4$, $p$ cannot cancel in $17 S_s^{(A)} + A(s + 1) = \sum_{j=0}^s 17 \cdot 16^{s - j} A(j) + A(s + 1)$, proving elementarily that $\prod_{4s + 7 < p \le 8s + 5,\, p \equiv 1 \pmod 4} p$ divides **both** $\operatorname{den}(17 S_s^{(A)} + A(s + 1))$ and $\operatorname{den}(17 S_s^{(M_3)} + M_3(s + 1))$ for every $s \ge 3$. By the prime number theorem in arithmetic progressions modulo $4$ ($\sum_{p \le x,\, p \equiv 1 \pmod 4} \log p \sim x / 2$; H. Davenport, *Multiplicative Number Theory*, 3rd ed., Springer, 2000, Ch. 20), this product is $\exp(2s + o(s))$, giving
+     $$\liminf_{s \to \infty} \frac{1}{s}\log\operatorname{den}\bigl(17 S_s^{(M_3)} + M_3(s + 1)\bigr) = \liminf_{s \to \infty} \frac{1}{s}\log\operatorname{den}\bigl(17 S_s^{(A)} + A(s + 1)\bigr) \ge 2 > 0.$$
+   - *Preservation of strict positivity and all alternating finite differences through order $K$:* For all $x \in [0, 1]$, $(4 - 2x^3 - x^4 - x^5) - (1 - x) = 2(1 - x^3) + (1 + x)(1 - x^4) \ge 0$ and $1 - x^8 = (1 - x)\sum_{r=0}^7 x^r \le 8(1 - x)$, so $4 - 2x^3 - x^4 - x^5 \ge \frac{1}{8}(1 - x^8)$ and $x^{8n} \ge (x^8)^n x^7$. Substituting $u = x^8$ ($du = 8 x^7\,dx$) in $A(n) = \int_0^1 x^{8n}(4 - 2x^3 - x^4 - x^5)\,dx$ gives, for every $j \ge 0$ and $n \ge 0$,
+     $$\operatorname{altDiff}(A, j, n) = \int_0^1 x^{8n}(1 - x^8)^j(4 - 2x^3 - x^4 - x^5)\,dx \ge \frac{1}{64}\int_0^1 u^n(1 - u)^{j+1}\,du = \frac{n!(j+1)!}{64(n + j + 2)!} \ge \frac{1}{64(n + j + 2)^{j+2}}.$$
+     Meanwhile, for $n \ge 2$, $16^n \delta$ cancels in $R_n - 16 R_{n-1} = (R_n - 16^n \delta) - 16(R_{n-1} - 16^{n-1}\delta)$, giving $\lvert M_3(n) - A(n)\rvert \le B_n^{-1} + 16 B_{n-1}^{-1} \le 17 C^{-1} n^{-d}$ ($d \ge K + 3$), whereas at $n = 1$, $\lvert M_3(1) - A(1)\rvert = \lvert R_1\rvert \le B_1^{-1} + 16\lvert\delta\rvert \le C^{-1} 2^{-d} + 16^{1 - L}$ and $M_3(0) - A(0) = 0$. Choosing $C$ large enough that $17 \cdot 2^K C^{-1} n^{-d} < \frac{1}{64(n + K + 2)^{K + 2}}$ for all $n \ge 2$ (possible since $d \ge K + 3 > K + 2$) and choosing $C, L$ large enough that $2^K(17 C^{-1} + 16^{1 - L}) < \min_{0 \le j \le K,\, n \in \{0, 1\}} \operatorname{altDiff}(A, j, n)$ yields $\operatorname{altDiff}(M_3, j, n) > 0$ for **all $0 \le j \le K$ and all $n \ge 0$**.
+   - *Verified finite demonstration instance (`cycle12_audit_probe_v3.py` Part C, `I3`):* Evaluates $K = 2, d = 5, L = 16, C = 3^{32}$ across $0 \le n \le 880$ using certified rational enclosures `[pi_lo, pi_hi]` and `[tau_lo, tau_hi]` of exact width $16^{-920}$ with strict interior series bounds (verifying unique nearest-integer rounding $k_{\mathrm{lo}} = k_{\mathrm{hi}}$ across $1 \le n \le 880$), confirming $M_3(0) = 47/15$, $M_3(n) > 0$, $\operatorname{Odd}(\operatorname{den}(M_3(n)))$, and strict $K = 2$ differences $d_1 > 0, d_2 > 0$ across $0 \le n \le 878$, **exact `strip_prime(den, 3)` equality** between $M_3$ and $A$ on coefficients, prefixes, and $17 S_s + \text{next coeff}$ across **every** $0 \le s \le 879$ (reaching `8,610` non-$3$ milli-bits/step at $s = 879$), certified conservative-endpoint tail-plus-grid margin $\operatorname{bbpTail}_{\mathrm{hi}}(750) + \operatorname{bbpTail}_{\mathrm{hi}}(751) + B_{750}^{-1} + B_{751}^{-1} < 271/4096 - 17\tau_{\mathrm{hi}}/16$ at $s = 750$, and across all `128` steps $750 \le s \le 877$ (`64` even, `64` odd; even shift $L = 16$ locks $\ge 15/256$ to odd indices) `even_ge = 0, odd_ge = 42, gap = 0, wall = 0` (`PART_C_Z13_SMOOTH_750_877`).
+4. **Surviving paper all-order Hausdorff finite-prime-support rigidity discriminator (Astra `01a2b213` §3.2; `D7`, `I2`, `I3`) and its phase limitation:**
+   Suppose $M : \mathbb{N} \to \mathbb{Q}$ is **completely monotone of all orders** on $n \ge 0$ ($\operatorname{altDiff}(M, k, n) \ge 0$ for all $k, n \ge 0$) with $\lim_{n \to \infty} M(n) = 0$, and suppose $M(n) - A(n) \in \mathbb{Z}[S^{-1}]$ for a fixed finite set of primes $S$ ($\lvert S\rvert \ge 1$) with $d_n := \operatorname{den}(M(n) - A(n)) \le C'(n + 1)^D$ for some degree $D \in \mathbb{N}$ ($n \ge 0$; for real $D \ge 0$, take $k := \lfloor\lvert S\rvert D\rfloor + 1$). *(Note: this subsection is a paper theorem; it is not executed inside `cycle12_audit_probe_v3.py`.)*
+   - By Hausdorff's moment theorem, $M(n) = \int_{[0, 1]} u^n\,d\mu_M(u)$ and $A(n) = \int_{[0, 1]} u^n\,d\mu_A(u)$ ($0^0 := 1$) for finite non-negative Borel measures $\mu_M, \mu_A$ on $[0, 1]$, and $\lim_{n \to \infty} M(n) = \lim_{n \to \infty} A(n) = 0$ gives $\mu_M(\{1\}) = \mu_A(\{1\}) = 0$ by dominated convergence. With $\nu := \mu_M - \mu_A$ and integral difference order $k := \lvert S\rvert D + 1 \in \mathbb{N}_{\ge 1}$, for every $n \ge 1$,
+     $$\bigl\lvert \Delta^k(M - A)(n) \bigr\rvert = \left\lvert \int_{[0, 1)} u^n(1 - u)^k\,d\nu(u) \right\rvert \le \lVert\nu\rVert_{\mathrm{TV}} \sup_{u \in [0, 1]} u^n(1 - u)^k = \lVert\nu\rVert_{\mathrm{TV}}\left(\frac{n}{n+k}\right)^n\left(\frac{k}{n+k}\right)^k \le \frac{\lVert\nu\rVert_{\mathrm{TV}}\,k^k}{(n + k)^k}.$$
+   - Meanwhile, $\operatorname{den}(\Delta^k(M - A)(n))$ divides $\operatorname{lcm}_{0 \le j \le k} d_{n+j} = \prod_{p \in S} p^{\max_{0 \le j \le k} v_p(d_{n+j})} \le \prod_{p \in S} C'(n + k + 1)^D = (C')^{\lvert S\rvert}(n + k + 1)^{\lvert S\rvert D}$ (which equals $(C')^{\lvert S\rvert}(n + k + 1)^{k - 1}$ for integral $D \in \mathbb{N}$). Hence the non-negative integer $\lvert\operatorname{num}(\Delta^k(M - A)(n))\rvert = \lvert\Delta^k(M - A)(n)\rvert \cdot \operatorname{den}(\Delta^k(M - A)(n)) = O_{k, S, C', \nu}(n^{\lvert S\rvert D - k}) = o(1) \to 0$ ($O(n^{-1})$ for $D \in \mathbb{N}$, and $o(1)$ for any real $D \ge 0$ since $k = \lfloor\lvert S\rvert D\rfloor + 1 > \lvert S\rvert D$) vanishes for all $n \ge N_*$. Thus $(M - A)(n)$ agrees on $n \ge N_*$ with a polynomial of degree $< k$ tending to $0$, forcing $(M - A)(n) = 0$ for all $n \ge N_*$. Finally, the signed Borel measure $d\sigma(u) := u^{N_*} d\nu(u)$ on $[0, 1]$ has all polynomial moments $\int_{[0, 1]} u^j\,d\sigma(u) = (M - A)(N_* + j) = 0$ ($j \ge 0$), so Weierstrass approximation on $C([0, 1])$ gives $\sigma \equiv 0$, hence $\nu\rvert_{(0, 1]} \equiv 0$ ($\nu = c\,\delta_0$) and **$M(n) = A(n)$ for all $n \ge 1$** ($\sum_{n \ge 0} M(n) 16^{-n} - \pi = M(0) - A(0) \in \mathbb{Q}$; and if $M(0) = A(0)$ then $M = A$ identically).
+   - *Strategic implication & Cycle 13 Core witness specification (`I2`):* While this rules out finite-prime-support polynomial perturbations under **all-order** complete monotonicity, uniqueness $M = A$ alone reproduces Cycle 8's Outcome `(c)` rigidity unless all-order complete monotonicity or fixed-degree $A(n) \in \mathbb{Q}(n)$ yields a **quantitative phase inequality** on $D_s$. Conversely, when testing in Cycle 13 whether an all-order completely monotone moving-odd-denominator rational sequence $M(n)$ can still avoid $(\tau_{\mathrm{TM}}, 1 - \tau_{\mathrm{TM}})$, one must explicitly require an **irrational weighted sum** $X = \sum_{n \ge 0} M(n) 16^{-n} \notin \mathbb{Q}$ (preserving strictly odd polynomially bounded coefficient denominators and BBP leading decay $15 / (64 n^2)$ or $M(0) = 47/15$), because the unperturbed rational-sum base $15 \cdot \operatorname{dipoleBaseFRat}(n)$ already has a positive Hausdorff density on $[0, 1]$, all-order strict alternating differences (`dipoleBaseF_altDiff_ge_all`), moving odd denominators, and rational sum $48$ (`dipoleBaseFRat_hasSum`), trivially avoiding $(\tau_{\mathrm{TM}}, 1 - \tau_{\mathrm{TM}})$.
+
+### 8.3 Queued Cycle 13 `#2` Scout `Gate 0`–`Gate 1` paper reduction & contract: parity-aligned base-$256$ `{15, 240}` Cantor proximity against period denominators
+
+1. **Aligned base-$256$ `{15, 240}` tail consequence of supercritical avoidance (Astra `01a2b213` §3.3; `D1`, `D4`, `D7`):**
+   *(Note: §8.3 is a paper reduction and pre-committed Cycle 13 `#2` Scout contract; the $d_{C_{256}}(Q)$ solver will be implemented in Cycle 13.)* Suppose `Irrational Real.pi` (`irrational_pi`) and suppose `Real.pi` eventually avoids `Set.Ioo τ' (1 - τ')` from some index $N_0 \in \mathbb{N}$ onward for some $\tau' < 271 / 4352$ (for $\tau_{\mathrm{TM}} < \tau' < 271/4352$, $(\tau', 1 - \tau') \subset (\tau_{\mathrm{TM}}, 1 - \tau_{\mathrm{TM}})$, so eventual avoidance of `Ioo τ' (1 - τ')` is a **weaker** hypothesis than critical avoidance $A(\pi)$ and refuting it establishes the stronger supercritical benchmark $\forall \delta < 271/4352$ and *a fortiori* refutes $A(\pi)$; for $\tau' < \tau_{\mathrm{TM}}$ eventual avoidance is already impossible by `irrational_cofinal_fract_mem_Ioo_thueMorse`).
+   - *Explicit parity-lock-to-opposite-digit proof (`D1`):* In [`ThueMorseSubshift.lean`](../PiDisjunctivity/BBP/ThueMorseSubshift.lean), `supercritical_avoid_word_and_no_triple` assigns to $k \ge 0$ the binary `{0, F}` side label $u(k) \in \{0, 1\}$ ($u(k) = 0 \implies \operatorname{fract}(16^{N_0 + k}\pi) \in (0, \tau'] \subset (0, 1/16)$, leading hexadecimal digit $0$; $u(k) = 1 \implies \operatorname{fract}(16^{N_0 + k}\pi) \in [1 - \tau', 1) \subset (15/16, 1)$, leading hexadecimal digit $15$) and supplies $m_0 \in \mathbb{N}$ such that no triple $u(p) = u(p + 1) = u(p + 2)$ occurs for $p \ge m_0 + 1$. By §8.2(2) above (`realCircleNorm_seventeen_of_pair_or_doublet`), for every $s = N_0 + k \ge N_0 + m_0 + 2$, a same-side pair $u(k) = u(k + 1)$ forces $\lVert 17 \cdot 16^s \pi\rVert_{\mathbb{R}/\mathbb{Z}} \ge 17(1 - 16\tau') > 1/16$. Meanwhile, `irrational_avoid_supercritical_locked_parity` supplies an alignment parity $r < 2$ and $M_0 \in \mathbb{N}$ such that $\lVert 17 \cdot 16^{r + 2j}\pi\rVert_{\mathbb{R}/\mathbb{Z}} \le 17\tau' - 1 < 15/256 < 1/16$ for all $j \ge M_0$. Hence for $M_1 := r + 2\max(M_0,\; N_0 + m_0 + 2)$ and every $j \ge 0$, index $s = M_1 + 2j \ge N_0 + m_0 + 2$ cannot have a same-side pair, forcing $u(M_1 - N_0 + 2j) \neq u(M_1 - N_0 + 2j + 1)$ (at $\tau' = \tau_{\mathrm{TM}}$, this conclusion is also given directly by public theorem `irrational_critical_avoidance_pair_alternation_and_occupancy`).
+   - Thus every aligned hexadecimal digit pair starting at $N \ge M_1$ with $N \equiv M_1 \pmod 2$ is `0F` ($15$) or `F0` ($240$); by irrationality of $\pi$, $\{16^N \pi\}$ has a unique non-terminating base-$256$ expansion and therefore satisfies
+     $$\{16^N \pi\} \in C_{256} := \left\{\sum_{j = 1}^{\infty} \frac{c_j}{256^j} : c_j \in \{15, 240\}\right\} \qquad (\forall N \ge M_1,\; N \equiv M_1 \pmod 2),$$
+     a fixed self-similar two-digit base-$256$ Cantor set of Hausdorff and box dimension **$\dim_H(C_{256}) = \frac{\log 2}{\log 256} = \frac{1}{8} = 0.125$** (`D4`: far thinner than $\frac{\log 15}{\log 16} > 0.9767$ for avoiding one hex digit, $\frac{\log 255}{\log 256} > 0.9992$ for avoiding one *aligned* base-$256$ two-digit block, or $\frac{\log(8 + \sqrt{63})}{\log 16} > 0.9985$ for avoiding an overlapping length-$2$ hex word such as `01`).
+2. **Primitive odd-denominator Cantor distance $d_{C_{256}}(Q_n) = O(\lvert e_n\rvert)$:**
+   For any odd integer $Q \ge 1$, define the primitive Cantor proximity
+   $$d_{C_{256}}(Q) := \min_{\substack{P \in \mathbb{Z} \\ \gcd(P, Q) = 1}} \min_{x \in C_{256}} \lvert Q x - P\rvert.$$
+   Given any reduced rational approximation $u_n / q_n$ to $\theta = \pi / 4$ ($\gcd(u_n, q_n) = 1$, $q_n = 2^{a_n} Q_n$ with $a_n \ge 0$ and $Q_n \ge 1$ odd, $e_n := q_n \theta - u_n$), choose the **least** integer $N \ge M_1$ with $N \equiv M_1 \pmod 2$ and $4N + 2 \ge a_n$, and set $r_n := 4N + 2 - a_n \ge 0$. If $4 M_1 + 2 \ge a_n$ then $N = M_1$ gives $r_n \le 4 M_1 + 2$; if $4 M_1 + 2 < a_n$ then stepping $N$ by $+2$ advances $4N + 2$ by $+8$, so minimality of $N$ ($4(N - 2) + 2 \le a_n - 1$) gives $r_n \le 7$. Thus $0 \le r_n \le \max(4 M_1 + 2, 7)$ uniformly in $n$. Setting $P_n := 2^{r_n} u_n - Q_n \lfloor 16^N \pi \rfloor \in \mathbb{Z}$, we have $\gcd(P_n, Q_n) = \gcd(2^{r_n} u_n, Q_n) = 1$ (since $Q_n$ is odd and $\gcd(u_n, Q_n) = 1$) and, using $16^N \pi = 2^{4N + 2} \theta = 2^{r_n}(2^{a_n}\theta)$,
+   $$Q_n \{16^N \pi\} - P_n = Q_n\bigl(16^N \pi - \lfloor 16^N \pi \rfloor\bigr) - \bigl(2^{r_n} u_n - Q_n \lfloor 16^N \pi \rfloor\bigr) = 2^{r_n}(q_n \theta - u_n) = 2^{r_n} e_n.$$
+   Since $\{16^N \pi\} \in C_{256}$, eventual avoidance of `Ioo τ' (1 - τ')` forces
+   $$d_{C_{256}}(Q_n) \le 2^{r_n}\lvert e_n\rvert \le \max(4 \cdot 16^{M_1}, 128)\,\lvert e_n\rvert \qquad (\forall n).$$
+   Consequently, exhibiting **any** reduced approximation family $u_n / q_n \to \pi / 4$ with $\limsup_{n \to \infty} d_{C_{256}}(Q_n) / \lvert e_n\rvert = \infty$ would refute eventual avoidance of `Ioo τ' (1 - τ')` for **every** $\tau' < 271 / 4352$!
+3. **Dyadic Farey counting scale ($\sigma > 1 / 7$ sublinear threshold), delayed-control & exact-zero solver requirements (`D2`, `I1`, `I4`):**
+   For $T \ge 2$ and $0 < \sigma \le 1$, any reduced fraction $P / Q$ with $T \le Q < 2T$, $\gcd(P, Q) = 1$, and $\min_{x \in C_{256}} \lvert Q x - P\rvert \le T^{-\sigma}$ satisfies $\min_{x \in C_{256}} \lvert x - P / Q\rvert \le T^{-1 - \sigma}$. Choosing $k \ge 1$ with $256^{k - 1} < T^{1 + \sigma} \le 256^k$ ($2^k < 2 T^{(1 + \sigma)/8}$), $C_{256}$ is covered by $2^k$ depth-$k$ cylinders of length $\le 256^{-k} \le T^{-1 - \sigma}$, whose $T^{-1 - \sigma}$-neighborhoods each have length $\le 3 T^{-1 - \sigma}$. Since distinct reduced fractions in $[T, 2T)$ are separated by $\lvert P/Q - P'/Q'\rvert \ge \frac{1}{Q Q'} > \frac{1}{4 T^2}$, each neighborhood contains at most $1 + \lfloor 12 T^{1 - \sigma} \rfloor$ reduced fractions, bounding the number of **reduced fractions $P / Q$ ($T \le Q < 2T, \gcd(P, Q) = 1$) with $\min_{x \in C_{256}} \lvert Q x - P\rvert \le T^{-\sigma}$**—and consequently the number of **distinct exceptional denominators $T \le Q < 2T$ satisfying $d_{C_{256}}(Q) \le T^{-\sigma}$** (`D2`)—by
+   $$2 T^{(1 + \sigma)/8}\bigl(1 + 12 T^{1 - \sigma}\bigr) = O\!\left(T^{(1 + \sigma)/8}(1 + T^{1 - \sigma})\right) = O\!\left(T^{(9 - 7\sigma)/8}\right),$$
+   which is **strictly sublinear $o(T)$ whenever $\sigma > 1 / 7 \approx 0.1429$** ($O(T^{1/4})$ at $\sigma = 1$ for continued-fraction convergents, and sublinear at `(S1-D)`'s observed finite error exponent $\sigma \approx 0.247 > 1/7$). Cycle 13's `~20%` `#2` Scout (`Gate 0`–`Gate 1` exact Python solver, `0` Lean spend) must enforce two concrete safeguards before drawing strategic conclusions:
+   - *Terminating exact-zero and interval-enclosure solver design (`I4`):* Primitive rationals can lie **inside** $C_{256}$ and yield exact zero distance—for example $Q = 17$, where $1 / 17 = \sum_{j \ge 1} 15 \cdot 256^{-j} \in C_{256}$ and $16 / 17 = \sum_{j \ge 1} 240 \cdot 256^{-j} \in C_{256}$ give $d_{C_{256}}(17) = 0$! Because pure depth refinement never terminates at $d_{C_{256}}(Q) = 0$, the solver must (a) detect periodic base-$256$ `{15, 240}` expansion membership $P / Q \in C_{256}$ directly via finite-state remainder cycling modulo $Q$ ($r_{j+1} = 256 r_j - c_j Q \in [15 Q / 255, 240 Q / 255] = [Q / 17, 16 Q / 17]$), (b) return certified rational enclosures $[d_{\mathrm{lo}}, d_{\mathrm{hi}}]$ using exact endpoints $\min C_{256} = 1 / 17$ and $\max C_{256} = 16 / 17$ of each cylinder, and (c) report an explicit `INCONCLUSIVE` outcome whenever a node/depth cap is reached before $[d_{\mathrm{lo}}, d_{\mathrm{hi}}]$ resolves the requested threshold comparison (including both $d_{\mathrm{lo}} = 0 < d_{\mathrm{hi}}$ and positive enclosures straddling a comparison threshold, retaining $[d_{\mathrm{lo}}, d_{\mathrm{hi}}]$ as partial evidence, `I5`).
+   - *Deliberately delayed avoiding control (`I1`, `D11`):* Include the delayed $K = 1$ scaled dipole target $\theta^* := X^*(1, t) / 4 = 12 + \tau_{\mathrm{TM}} / (4 \cdot 16^{11663})$ alongside `IMP-2` ($\tau_{\mathrm{TM}}$ convergents) and $M_3 / 4$: at the trivial approximation $u_0 / q_0 = 12 / 1$ ($Q_0 = 1$), $d_{C_{256}}(1) = 1 / 17$ while $\lvert e_0\rvert = \tau_{\mathrm{TM}} / (4 \cdot 16^{11663})$, producing a huge isolated finite ratio $d_{C_{256}}(1) / \lvert e_0\rvert = \frac{4}{17\tau_{\mathrm{TM}}} 16^{11663} > 16^{11662}$ absorbed by the finite onset multiplier $4 \cdot 16^{M_1}$ ($M_1 = 11663$, or any $11663 + 2j$ with $j \ge 0$, since `thueMorseBit` pairs into `01`/`10` at even bit offsets whereas $11664$ starts with $t_1 t_2 = 11$). Record each control's `/ 4` normalization and alignment delay $M_1$, and advance toward `Gate 2` only upon identifying an arithmetic mechanism preventing persistent exceptional-set membership across growing denominators $Q_n \to \infty$, never from isolated finite ratios alone.
+
+### 8.4 Reproducible frozen Cycle 12 Level 2.5 audit probe (`v3`) and execution receipt
+
+- **Frozen script path:** `/tmp/pi-m4-cycle12-audit-probe-20261226/cycle12_audit_probe_v3.py` (`29,266` bytes, SHA-256 `0d8e5d3dca2430fb2a4c2fe4db6661d4f3f3893ad477688a3f89826dd2f918a0`, 100% `int` / `Fraction` exact arithmetic, `0` floats, verified under `python3 -W error` and `python3 -W error -O` with `0` warnings and byte-identical stdout; superseding pre-consultation `v1` snapshot `cycle12_audit_probe.py`, `21,107` bytes, SHA-256 `ded5a5636188ac8234b1f6f44a2917ace6969446d178538f1748a065e90b847e`, and initial-review `v2` snapshot `cycle12_audit_probe_v2.py`, `29,104` bytes, SHA-256 `e97ae4c0f902623522f8c5609bcff8a8a8b4f968a5f57c3bd218644c221e6cf1`).
+- **Frozen receipt path:** `/tmp/pi-m4-cycle12-audit-probe-20261226/receipt_v3.txt` (`800` bytes, SHA-256 `4f6e1af7c5512415c2a7e6bc21d5d0fc3b986481061ef19cb473a3cc690adaa4`; superseding initial-review `receipt_v2.txt`, `800` bytes, SHA-256 `598a5f74c7d8b651e5ad61e9d8170babf0ccbf27312f9698a51970fd8086e04f`).
+
+```python
+#!/usr/bin/env python3
+# Copyright (c) 2026 Adam Feuer. All rights reserved.
+# SPDX-License-Identifier: MIT
+r"""Cycle 12 Level 2.5 Basis-Point Audit exact-arithmetic probe v3 (zero floats, fail-closed on -O).
+
+Tests:
+1. Part A — Coordinate (iii)+(iv) Homogeneous-Kernel Quotient & Slab Lower Bound on (S2)+(S1):
+   - Computes exact rational period-integral / Pade approximants u_n / q_n to theta = pi / 4 across:
+     * (S1-B) Legendre-Stieltjes Pade [n-1/n] over Q(i) poles +/- i (1 <= n <= 20),
+     * (S1-C) Higher-pole real even [0, 1] integral int_0^1 w^(2n)(1-w^2)^(2n)(1+w^2)^(-n-1) dw
+       (1 <= n <= 18),
+     * (S1-D) Simplified Hata-type symmetric Q(i) contour integral (1 <= n <= 24).
+   - Evaluates m-way denominator gcds g_n^(m) = gcd(q_n, ..., q_{n+m-1}) and 2x2 minor gcds
+     G_n^(m) = gcd_{0 <= i < j < m} |q_{n+i} u_{n+j} - q_{n+j} u_{n+i}| across m in {2, 3, 4, 5}
+     on windows contained in the computed ranges (noting u(ker_Z(q)) = (G_n^(m) / g_n^(m)) Z):
+     verifies in the computed range 2 <= n <= 24 of (S1-D) that 5 | q_n (blocking p in {3, 5} on
+     windows within 2 <= n <= 24 while allowing modularly solvable p = 11 cases since
+     16^t - 11 == 0 mod 5), whereas (S1-B) and (S1-C) attain coprime windows g_n^(m) = 1.
+   - Checks across 300 primitive pair kernel vectors v in ker_Z(q) that u . v != 0 and the exact
+     algebraic slab identity e . v = -u . v in Z holds within the width-(1/4)*16^-920 rational theta enclosure
+     (giving L_e(v) >= |u . v| >= 1 whenever u . v != 0, while noting ker_Z(q) cap ker_Z(u) has
+     rank >= m - 2 for m >= 3), and checks across 316 solvable inhomogeneous instances q . c = M
+     (including 22 solvable (m, start, t) window-exponent instances with p = 11, t in {4, 8, 12} on (S1-D) at n >= 2) consistency with the algebraic lower
+     bound L_e(c) >= ||M * (pi / 4)||_{R/Z} (showing homogeneous kernel reduction alone cannot
+     force L_e(c) -> 0 unless ||(16^t - p) theta||_{R/Z} is already small).
+2. Part B — Coordinate (i)+(ii) Mathematical Replica of Lean K=1 15x Cancelling-Dipole Forcing:
+   - Evaluates M*(n) = 15 * (dipoleBaseFRat(n) + dipolePertRat(1, b_TM, n)) with dipoleRK(1) = 2,
+     dipoleThreshold(1) = 11664, dipoleSpan(1, m) = floor(log_16(m^3)) + 3, and
+     b_TM(m) = (thueMorseBit(m - 11664) == 1) across 0 <= n <= 11791 (`11,792` forcing entries;
+     certifying global start-map completeness via (m+1)^3 < 16 m^3 => m - span(m) globally nondecreasing for m >= 1 and 11832 - span(11832) = 11819 > 11791).
+   - Verifies M*(n) > 0 and Odd(den(M*(n))) across 0 <= n <= 11791, Odd(den(S_n^(M*))) across
+     0 <= n <= 11790 (`11,791` prefix steps), and across the 128 post-threshold steps
+     11663 <= s <= 11790 (`64` even, `64` odd) verifies `0 / 128` forbidden-gap [15/256, 1/16]
+     hits, `0 / 128` upper-wall >= 271/4096 hits, and single-parity `even_ge = 43, odd_ge = 0`
+     (with 111-bit odd combined denominator at s = 11790, 9 milli-bits/step vs. 8,550 milli-bits/step
+     at s = 256 on actual BBP).
+3. Part C — Stronger Z[1/3] Prime-Valuation-Preserving Smooth BBP Perturbation Countermodel:
+   - Verifies first on paper-matched formula that actual BBP A(n) has STRICTLY ODD reduced
+     denominator for every 0 <= n <= 260 (since -2/(8n+4) - 1/(8n+6) = -(3n+2)/((2n+1)(4n+3))).
+   - Constructs a finite demonstration instance of Astra 01a2b213's Z[1/3] perturbation
+     M_3(0) = A(0) = 47/15, M_3(n) = A(n) + R_n - 16 R_{n-1} (n >= 1) targeting the eventual
+     critical avoider X = (floor(16^L pi) + tau_TM) / 16^L at L = 16 with R_n in B_n^(-1) Z,
+     B_n = 3^(ceil(log_3(C (n + 1)^5))) (C = 3^32 > 1.85e15 > 16^12), evaluated across 0 <= n <= 880
+     using rational enclosures [pi_lo, pi_hi] and [tau_lo, tau_hi] of exact width 16^-920 (with strict interior endpoints) so the
+     nearest 1/B_n-grid point round(B_n * 16^n * (X - pi)) is certified uniquely across 1 <= n <= 880.
+   - Verifies across 0 <= n <= 878 that M_3(n) > 0, altDiff_1(M_3, n) > 0, altDiff_2(M_3, n) > 0
+     (`K = 2` strict monotonicity), Odd(den(M_3(n))), and for EVERY 0 <= s <= 879:
+     strip3(den(M_3(s))) == strip3(den(A(s))),
+     strip3(den(S_s^(M_3))) == strip3(den(S_s^(A))), and
+     strip3(den(17 S_s^(M_3) + M_3(s+1))) == strip3(den(17 S_s^(A) + A(s+1)))
+     (exact reduced-denominator p-adic valuation agreement at EVERY prime p != 3, reaching
+     8,610 non-3 milli-bits/step at s = 879!), while across all 128 post-tail-decay steps
+     750 <= s <= 877 (where bbpTail(s) + bbpTail(s+1) + B_s^(-1) + B_(s+1)^(-1) < 271/4096 - 17*tau_TM/16),
+     D_s^(M_3) = ratCircleNorm(17 S_s^(M_3) + M_3(s+1)) achieves `0 / 128` forbidden-gap
+     [15/256, 1/16] hits, `0 / 128` upper-wall >= 271/4096 hits, and strict single-parity locking
+     (`even_ge = 0, odd_ge = 42`).
+"""
+
+from fractions import Fraction
+import math
+
+
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise AssertionError(msg)
+
+
+def rat_circle_norm(q: Fraction) -> Fraction:
+    f = q - (q.numerator // q.denominator)
+    return f if f <= Fraction(1, 2) else Fraction(1, 1) - f
+
+
+def thue_morse_bit(n: int) -> int:
+    return n.bit_count() & 1
+
+
+def bbp_coeff_rat(n: int) -> Fraction:
+    return (
+        Fraction(4, 8 * n + 1)
+        - Fraction(2, 8 * n + 4)
+        - Fraction(1, 8 * n + 5)
+        - Fraction(1, 8 * n + 6)
+    )
+
+
+def certified_pi_interval(n_terms: int = 260) -> tuple[Fraction, Fraction]:
+    s = Fraction(0, 1)
+    p16 = 1
+    for k in range(n_terms + 1):
+        s += Fraction(bbp_coeff_rat(k), p16)
+        p16 *= 16
+    # Unscaled remainder sum_{k >= n_terms + 1} A(k) 16^(-k) satisfies 0 < rem < 16^(-n_terms)
+    rem_hi = Fraction(1, 16 ** n_terms)
+    return (s, s + rem_hi)
+
+
+def certified_tau_tm_interval(n_digits: int = 260) -> tuple[Fraction, Fraction]:
+    s = Fraction(0, 1)
+    p16 = 16
+    for j in range(n_digits):
+        if thue_morse_bit(j) == 1:
+            s += Fraction(15, p16)
+        p16 *= 16
+    return (s, s + Fraction(1, 16 ** n_digits))
+
+
+def ext_gcd(a: int, b: int) -> tuple[int, int, int]:
+    old_r, r = a, b
+    old_s, s = 1, 0
+    old_t, t = 0, 1
+    while r != 0:
+        q = old_r // r
+        old_r, r = r, old_r - q * r
+        old_s, s = s, old_s - q * s
+        old_t, t = t, old_t - q * t
+    if old_r < 0:
+        return (-old_r, -old_s, -old_t)
+    return (old_r, old_s, old_t)
+
+
+def multi_bezout(vals: list[int]) -> tuple[int, list[int]]:
+    require(len(vals) >= 1, "empty bezout input")
+    g = vals[0]
+    coeffs = [1]
+    if g < 0:
+        g = -g
+        coeffs = [-1]
+    for v in vals[1:]:
+        g_new, x, y = ext_gcd(g, v)
+        coeffs = [c * x for c in coeffs] + [y]
+        g = g_new
+    require(sum(c * v for c, v in zip(coeffs, vals)) == g, "bezout identity failed")
+    return (g, coeffs)
+
+
+def poly_mul(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+    out = [Fraction(0, 1)] * (len(a) + len(b) - 1)
+    for i, ai in enumerate(a):
+        if ai:
+            for j, bj in enumerate(b):
+                out[i + j] += ai * bj
+    return out
+
+
+def poly_pow(base: list[Fraction], exp: int) -> list[Fraction]:
+    res = [Fraction(1, 1)]
+    cur = base[:]
+    e = exp
+    while e > 0:
+        if e & 1:
+            res = poly_mul(res, cur)
+        e >>= 1
+        if e:
+            cur = poly_mul(cur, cur)
+    return res
+
+
+def poly_divmod(num: list[Fraction], den: list[Fraction]) -> tuple[list[Fraction], list[Fraction]]:
+    num = num[:]
+    while len(den) > 1 and den[-1] == 0:
+        den = den[:-1]
+    require(den[-1] != 0, "zero denominator polynomial")
+    ddeg = len(den) - 1
+    if len(num) - 1 < ddeg:
+        return ([Fraction(0, 1)], num)
+    q = [Fraction(0, 1)] * (len(num) - ddeg)
+    while len(num) - 1 >= ddeg:
+        if num[-1] != 0:
+            lead = num[-1] / den[-1]
+            shift = len(num) - 1 - ddeg
+            q[shift] = lead
+            for j in range(ddeg + 1):
+                num[shift + j] -= lead * den[j]
+        num.pop()
+    if not num:
+        num = [Fraction(0, 1)]
+    return (q, num)
+
+
+def compute_s1b_approximants(max_n: int) -> list[tuple[int, int]]:
+    out: list[tuple[int, int]] = []
+    leg: dict[int, list[Fraction]] = {
+        0: [Fraction(1, 1)],
+        1: [Fraction(0, 1), Fraction(1, 1)],
+    }
+    for m in range(2, 2 * max_n + 1):
+        xp = [Fraction(0, 1)] + leg[m - 1]
+        cur = [Fraction(0, 1)] * (m + 1)
+        for j, v in enumerate(xp):
+            cur[j] += Fraction(2 * m - 1, m) * v
+        for j, v in enumerate(leg[m - 2]):
+            cur[j] -= Fraction(m - 1, m) * v
+        leg[m] = cur
+    for n in range(1, max_n + 1):
+        poly = [(4 ** n) * c for c in leg[2 * n]]
+        q_poly, r_poly = poly_divmod(poly, [Fraction(1, 1), Fraction(0, 1), Fraction(1, 1)])
+        require(len(r_poly) == 1 or r_poly[1] == 0, "odd remainder in even Legendre")
+        a_rat = r_poly[0]
+        b_rat = -sum(c / (j + 1) for j, c in enumerate(q_poly))
+        ratio = b_rat / a_rat
+        out.append((ratio.numerator, ratio.denominator))
+    return out
+
+
+def compute_s1c_approximants(max_n: int) -> list[tuple[int, int]]:
+    out: list[tuple[int, int]] = []
+    j_tab: dict[int, tuple[Fraction, Fraction]] = {1: (Fraction(1, 1), Fraction(0, 1))}
+    for m in range(1, max_n + 2):
+        cpi, crat = j_tab[m]
+        j_tab[m + 1] = (
+            Fraction(2 * m - 1, 2 * m) * cpi,
+            Fraction(2 * m - 1, 2 * m) * crat + Fraction(1, 2 * m * (2 ** m)),
+        )
+    for n in range(1, max_n + 1):
+        p1 = poly_pow([Fraction(-1, 1), Fraction(1, 1)], n)
+        p2 = poly_pow([Fraction(2, 1), Fraction(-1, 1)], 2 * n)
+        prod = poly_mul(p1, p2)
+        cpi_tot = Fraction(0, 1)
+        crat_tot = Fraction(0, 1)
+        for k, ck in enumerate(prod):
+            if ck == 0:
+                continue
+            power = k - (n + 1)
+            if power < 0:
+                jp, jr = j_tab[-power]
+                cpi_tot += ck * jp
+                crat_tot += ck * jr
+            else:
+                up = poly_pow([Fraction(1, 1), Fraction(1, 1)], power)
+                val = sum(c / (2 * idx + 1) for idx, c in enumerate(up))
+                crat_tot += ck * val
+        require(cpi_tot != 0, f"S1-C zero pi coeff at n={n}")
+        ratio = -crat_tot / cpi_tot
+        out.append((ratio.numerator, ratio.denominator))
+    return out
+
+
+def compute_s1d_approximants(max_n: int) -> list[tuple[int, int]]:
+    out: list[tuple[int, int]] = []
+    p_quad = [Fraction(2, 1), Fraction(-2, 1), Fraction(1, 1)]
+    p_lin = [Fraction(-1, 1), Fraction(1, 1)]
+    for n in range(1, max_n + 1):
+        poly = poly_mul(poly_pow(p_quad, 2 * n), poly_pow(p_lin, 2 * n))
+        c_res = poly[3 * n]
+        require(c_res.denominator == 1, "non-integer residue")
+        a_n = int(c_res)
+        require(a_n != 0, f"S1-D zero A_n at n={n}")
+        b_sum = Fraction(0, 1)
+        for m_deg, cm in enumerate(poly):
+            if cm == 0 or m_deg == 3 * n:
+                continue
+            k = m_deg - 3 * n
+            if k > 0:
+                re, im = 1, 0
+                for _ in range(k):
+                    re, im = re - im, re + im
+                b_sum += cm * Fraction(im, k)
+            else:
+                mk = -k
+                re, im = 1, 0
+                for _ in range(mk):
+                    re, im = re + im, -re + im
+                b_sum += cm * Fraction(im, (-mk) * (2 ** mk))
+        ratio = -b_sum / Fraction(a_n, 1)
+        out.append((ratio.numerator, ratio.denominator))
+    return out
+
+
+def nat_log_16(x: int) -> int:
+    if x == 0:
+        return 0
+    lg = 0
+    cur = 16
+    while cur <= x:
+        lg += 1
+        cur *= 16
+    return lg
+
+
+def strip_prime(x: int, p: int) -> int:
+    require(x > 0, "strip_prime expects positive integer")
+    while x % p == 0:
+        x //= p
+    return x
+
+
+def ceil_pow3_ge(target: int) -> int:
+    p = 1
+    while p < target:
+        p *= 3
+    return p
+
+
+def main() -> None:
+    pi_lo, pi_hi = certified_pi_interval(920)
+    tau_lo, tau_hi = certified_tau_tm_interval(920)
+    theta_lo, theta_hi = pi_lo / 4, pi_hi / 4
+    require(0 < theta_hi - theta_lo < Fraction(1, 16 ** 920), "theta enclosure too wide")
+
+    # Verify BBP A(n) has strictly odd reduced denominator on 0 <= n <= 260
+    for n in range(261):
+        an = bbp_coeff_rat(n)
+        even_comb = -Fraction(2, 8 * n + 4) - Fraction(1, 8 * n + 6)
+        require(even_comb == -Fraction(3 * n + 2, (2 * n + 1) * (4 * n + 3)), "even-term cancellation id")
+        require(an.denominator % 2 == 1, f"A({n}) had even denominator")
+
+    s1b = compute_s1b_approximants(20)
+    s1c = compute_s1c_approximants(18)
+    s1d = compute_s1d_approximants(24)
+
+    require(s1d[0] == (11, 14), f"unexpected s1d[0]={s1d[0]}")
+    require(s1d[1] == (2851, 3630), f"unexpected s1d[1]={s1d[1]}")
+
+    for name, seq in [("S1-B", s1b), ("S1-C", s1c), ("S1-D", s1d)]:
+        u_last, q_last = seq[-1]
+        err_hi = max(abs(Fraction(u_last, q_last) - theta_lo), abs(Fraction(u_last, q_last) - theta_hi))
+        require(err_hi < Fraction(1, 10 ** 12), f"{name} did not converge to pi/4: {err_hi}")
+
+    # Part A: m-way gcds, 2x2 minor gcds G_n^(m), and Homogeneous-Kernel Slab checks
+    s1d_five_div_2_24 = all(q % 5 == 0 for _, q in s1d[1:])
+    require(s1d_five_div_2_24, "expected 5 | q_n for 2 <= n <= 24 in S1-D")
+
+    gcd_summary: dict[str, dict[int, list[int]]] = {}
+    quotient_step_m3_first4: dict[str, list[int]] = {}
+    for name, seq in [("S1-B", s1b), ("S1-C", s1c), ("S1-D", s1d)]:
+        gcd_summary[name] = {}
+        for m in (2, 3, 4, 5):
+            gs = []
+            qsteps = []
+            for start in range(len(seq) - m + 1):
+                g_val = 0
+                for j in range(m):
+                    g_val = math.gcd(g_val, seq[start + j][1])
+                gs.append(g_val)
+                big_g = 0
+                for i in range(m):
+                    for j in range(i + 1, m):
+                        minor = abs(seq[start + i][1] * seq[start + j][0] - seq[start + j][1] * seq[start + i][0])
+                        big_g = math.gcd(big_g, minor)
+                require(big_g > 0 and big_g % g_val == 0, "minor gcd not divisible by g")
+                if m == 3 and start < 4:
+                    qsteps.append((big_g // g_val).bit_length())
+            gcd_summary[name][m] = gs
+            if m == 3:
+                quotient_step_m3_first4[name] = qsteps
+
+    require(any(g == 1 for g in gcd_summary["S1-B"][2]), "expected coprime pair in S1-B")
+    require(any(g == 1 for g in gcd_summary["S1-B"][3]), "expected coprime triple in S1-B")
+    require(any(g == 1 for g in gcd_summary["S1-C"][3]), "expected coprime triple in S1-C")
+    require(all(g % 5 == 0 for g in gcd_summary["S1-D"][5][1:]), "expected 5 | g_n^(5) on 2..24 in S1-D")
+
+    slab_checks = 0
+    inhom_checks = 0
+    s1d_p11_solvable = 0
+    joint_ker_m3_checks = 0
+    for name, seq in [("S1-B", s1b), ("S1-C", s1c), ("S1-D", s1d)]:
+        for m in (2, 3, 4, 5):
+            for start in range(min(10, len(seq) - m + 1)):
+                us = [seq[start + j][0] for j in range(m)]
+                qs = [seq[start + j][1] for j in range(m)]
+                elos = [q * theta_lo - u for u, q in zip(us, qs)]
+                ehis = [q * theta_hi - u for u, q in zip(us, qs)]
+                eabs_lo = [min(abs(a), abs(b)) for a, b in zip(elos, ehis)]
+                eabs_hi = [max(abs(a), abs(b)) for a, b in zip(elos, ehis)]
+                for a, b in zip(elos, ehis):
+                    require((a > 0 and b > 0) or (a < 0 and b < 0), "enclosure straddles 0")
+
+                # At m = 3, also verify cross-product v_cross = q x u lies in joint kernel ker(q) cap ker(u)!
+                if m == 3:
+                    vc = [
+                        qs[1] * us[2] - qs[2] * us[1],
+                        qs[2] * us[0] - qs[0] * us[2],
+                        qs[0] * us[1] - qs[1] * us[0],
+                    ]
+                    require(any(x != 0 for x in vc), "zero cross product")
+                    require(sum(x * q for x, q in zip(vc, qs)) == 0, "vc not in ker(q)")
+                    require(sum(x * u for x, u in zip(vc, us)) == 0, "vc not in ker(u)")
+                    joint_ker_m3_checks += 1
+
+                for k in range(1, m):
+                    g0k = math.gcd(qs[0], qs[k])
+                    v = [0] * m
+                    v[0] = qs[k] // g0k
+                    v[k] = -(qs[0] // g0k)
+                    require(sum(vj * qj for vj, qj in zip(v, qs)) == 0, "not in kernel")
+                    int_slab = -sum(vj * uj for vj, uj in zip(v, us))
+                    sum_lo = sum(vj * (elo if vj >= 0 else ehi) for vj, elo, ehi in zip(v, elos, ehis))
+                    sum_hi = sum(vj * (ehi if vj >= 0 else elo) for vj, elo, ehi in zip(v, elos, ehis))
+                    require(sum_lo <= int_slab <= sum_hi, "slab identity failed")
+                    require(int_slab != 0, "pair collapsed")
+                    l1_lo = sum(abs(vj) * e_lo for vj, e_lo in zip(v, eabs_lo))
+                    l1_hi = sum(abs(vj) * e_hi for vj, e_hi in zip(v, eabs_hi))
+                    require(abs(int_slab) >= 1 and l1_hi >= abs(int_slab), "kernel vector L_e < 1")
+                    require(l1_lo > abs(int_slab) - Fraction(1, 10 ** 150), "l1 enclosure too loose")
+                    slab_checks += 1
+
+                g_m, bez_c = multi_bezout(qs)
+                targets = [g_m]
+                for t in (4, 8, 12):
+                    for p in (3, 5, 11):
+                        val_M = (16 ** t) - p
+                        if val_M % g_m == 0:
+                            targets.append(val_M)
+                            if name == "S1-D" and p == 11 and start >= 1:
+                                s1d_p11_solvable += 1
+                for val_M in targets:
+                    mult = val_M // g_m
+                    c_vec = [bc * mult for bc in bez_c]
+                    for k in range(m - 1, 0, -1):
+                        g0k = math.gcd(qs[0], qs[k])
+                        step0 = qs[k] // g0k
+                        stepk = -(qs[0] // g0k)
+                        num_r = -2 * c_vec[k] + stepk
+                        r_shift = num_r // (2 * stepk)
+                        c_vec[0] += r_shift * step0
+                        c_vec[k] += r_shift * stepk
+                    require(sum(cj * qj for cj, qj in zip(c_vec, qs)) == val_M, "inhom eq broken")
+                    lhs_lo = sum(abs(cj) * e_lo for cj, e_lo in zip(c_vec, eabs_lo))
+                    lhs_hi = sum(abs(cj) * e_hi for cj, e_hi in zip(c_vec, eabs_hi))
+                    m_lo = val_M * theta_lo
+                    m_hi = val_M * theta_hi
+                    require((m_lo.numerator // m_lo.denominator) == (m_hi.numerator // m_hi.denominator),
+                            "M*theta straddles integer")
+                    cn_lo = min(rat_circle_norm(m_lo), rat_circle_norm(m_hi))
+                    require(lhs_hi >= cn_lo and lhs_lo > cn_lo - Fraction(1, 10 ** 150),
+                            f"violated slab lower bound: [{lhs_lo}, {lhs_hi}] vs {cn_lo}")
+                    inhom_checks += 1
+
+    require(slab_checks == 300 and inhom_checks == 316 and s1d_p11_solvable == 22 and joint_ker_m3_checks == 30,
+            "unexpected Part A counts")
+
+    # Part B: Mathematical replica of Lean K=1 15 * dipoleForcingRat(1, b_TM, n) across 0 <= n <= 11791
+    m0_k1 = 144 * (3 ** 4)
+    require(m0_k1 == 11664, "unexpected m0_k1")
+    max_lean_n = 11791  # 11,792 forcing entries 0..11791; 11,791 prefix steps 0..11790
+
+    def dipole_span_k1(m: int) -> int:
+        return nat_log_16(m ** 3) + 3
+
+    scan_hi = max_lean_n + 40  # 11831
+    # Certify completeness: m - dipole_span_k1(m) is nondecreasing on [m0_k1, scan_hi + 1]
+    # and at scan_hi + 1 = 11832 strictly exceeds max_lean_n = 11791!
+    prev_start = m0_k1 - dipole_span_k1(m0_k1)
+    starts_at: dict[int, list[int]] = {}
+    for m in range(m0_k1, scan_hi + 1):
+        cur_start = m - dipole_span_k1(m)
+        require(cur_start >= prev_start, "m - span not nondecreasing")
+        prev_start = cur_start
+        if 0 <= cur_start <= max_lean_n:
+            starts_at.setdefault(cur_start, []).append(m)
+    first_omitted_start = (scan_hi + 1) - dipole_span_k1(scan_hi + 1)
+    require(first_omitted_start >= prev_start and first_omitted_start > max_lean_n,
+            f"incomplete start scan: {first_omitted_start} <= {max_lean_n}")
+
+    def dipole_base_t(n: int) -> Fraction:
+        return Fraction(1, (8 * n + 1) * (8 * n + 5))
+
+    def dipole_base_f(n: int) -> Fraction:
+        return 16 * dipole_base_t(n) - dipole_base_t(n + 1)
+
+    def m_star_k1(n: int) -> Fraction:
+        pert = Fraction(0, 1)
+        for m in starts_at.get(n, ()):
+            if thue_morse_bit(m - m0_k1) == 1:
+                pert += Fraction(1, (16 ** dipole_span_k1(m)) + 1)
+        if n >= m0_k1 and thue_morse_bit(n - m0_k1) == 1:
+            pert += Fraction(1, (16 ** dipole_span_k1(n)) + 1)
+        return 15 * (dipole_base_f(n) + pert)
+
+    m_vals = [m_star_k1(n) for n in range(max_lean_n + 1)]
+    require(len(m_vals) == 11792, "unexpected m_vals length")
+    for n, mv in enumerate(m_vals):
+        require(mv > 0, f"m_star_k1 non-positive at {n}")
+        require(mv.denominator % 2 == 1, f"m_star_k1 even den at {n}")
+
+    s_cur = Fraction(0, 1)
+    k1_gap_hits = 0
+    k1_wall_hits = 0
+    k1_even_ge = 0
+    k1_odd_ge = 0
+    k1_den_bits_11790 = 0
+    for n in range(max_lean_n):
+        if n == 0:
+            s_cur = m_vals[0]
+        else:
+            s_cur = 16 * s_cur + m_vals[n]
+        require(s_cur.denominator % 2 == 1, f"s_cur even den at {n}")
+        if 11663 <= n <= 11790:
+            dv = rat_circle_norm(17 * s_cur + m_vals[n + 1])
+            require(dv != Fraction(15, 256) and dv != Fraction(1, 16) and dv != Fraction(271, 4096),
+                    "boundary equality on m_star_k1")
+            if Fraction(15, 256) <= dv <= Fraction(1, 16):
+                k1_gap_hits += 1
+            if dv >= Fraction(271, 4096):
+                k1_wall_hits += 1
+            if dv >= Fraction(15, 256):
+                if n % 2 == 0:
+                    k1_even_ge += 1
+                else:
+                    k1_odd_ge += 1
+            if n == 11790:
+                q_comb = (17 * s_cur + m_vals[n + 1]).denominator
+                require(q_comb % 2 == 1, "combined k1 den even")
+                k1_den_bits_11790 = q_comb.bit_length()
+
+    require(k1_gap_hits == 0 and k1_wall_hits == 0, "K=1 15x dipole hit supercritical region")
+    require(k1_even_ge == 43 and k1_odd_ge == 0, f"unexpected K=1 parity split: {k1_even_ge}, {k1_odd_ge}")
+    k1_millibits_11790 = (1000 * k1_den_bits_11790) // 11790
+    require(k1_den_bits_11790 == 111 and k1_millibits_11790 == 9, "unexpected K=1 dipole den bits")
+
+    # Part C: Astra 01a2b213's Z[1/3] Prime-Valuation-Preserving Smooth Perturbation Countermodel
+    L_av = 16
+    p16_L = 16 ** L_av
+    fl_lo = (p16_L * pi_lo).numerator // (p16_L * pi_lo).denominator
+    fl_hi = (p16_L * pi_hi).numerator // (p16_L * pi_hi).denominator
+    require(fl_lo == fl_hi, "16^16 * pi straddled integer")
+    x_av_lo = Fraction(fl_lo, p16_L) + Fraction(tau_lo, p16_L)
+    x_av_hi = Fraction(fl_lo, p16_L) + Fraction(tau_hi, p16_L)
+    delta_lo = x_av_lo - pi_hi
+    delta_hi = x_av_hi - pi_lo
+
+    c_scale = 3 ** 32
+    max_c_n = 880
+    r_three = [Fraction(0, 1)] * (max_c_n + 1)
+    for n in range(1, max_c_n + 1):
+        b_n = ceil_pow3_ge(c_scale * ((n + 1) ** 5))
+        # Certified nearest integer round(b_n * 16^n * delta): floor(2 * val + 1) // 2
+        val_lo = 2 * b_n * (16 ** n) * delta_lo + 1
+        val_hi = 2 * b_n * (16 ** n) * delta_hi + 1
+        k_lo = (val_lo.numerator // val_lo.denominator) // 2
+        k_hi = (val_hi.numerator // val_hi.denominator) // 2
+        require(k_lo == k_hi, f"Z[1/3] rounding straddled half-integer at n={n}")
+        r_three[n] = Fraction(k_lo, b_n)
+
+    m_three = [Fraction(0, 1)] * (max_c_n + 1)
+    m_three[0] = bbp_coeff_rat(0)
+    for n in range(1, max_c_n + 1):
+        m_three[n] = bbp_coeff_rat(n) + r_three[n] - 16 * r_three[n - 1]
+
+    # Verify M_3(0) == A(0), Odd(den(M_3(n))), and K = 2 strict alternating differences across 0 <= n <= 878
+    require(m_three[0] == Fraction(47, 15), "M_3(0) != 47/15")
+    for n in range(max_c_n - 1):
+        require(m_three[n] > 0, f"M_3({n}) <= 0")
+        require(m_three[n].denominator % 2 == 1, f"M_3({n}) even den")
+        d1 = m_three[n] - m_three[n + 1]
+        d2 = m_three[n] - 2 * m_three[n + 1] + m_three[n + 2]
+        require(d1 > 0 and d2 > 0, f"M_3 failed K=2 monotonicity at n={n}")
+
+    # Verify prime-by-prime reduced-denominator equality outside p = 3 across 0 <= s <= 879,
+    # plus supercritical avoidance across all 128 post-tail-decay steps 750 <= s <= 877!
+    s_a_cur = bbp_coeff_rat(0)
+    s_3_cur = m_three[0]
+    z3_gap_hits = 0
+    z3_wall_hits = 0
+    z3_even_ge = 0
+    z3_odd_ge = 0
+    for s in range(max_c_n):
+        if s > 0:
+            s_a_cur = 16 * s_a_cur + bbp_coeff_rat(s)
+            s_3_cur = 16 * s_3_cur + m_three[s]
+        require(s_3_cur == s_a_cur + r_three[s], f"S_s^(M_3) != S_s^(A) + R_s at s={s}")
+        require(s_3_cur.denominator % 2 == 1, f"S_s^(M_3) even den at s={s}")
+        require(strip_prime(m_three[s].denominator, 3) == strip_prime(bbp_coeff_rat(s).denominator, 3),
+                f"coeff non-3 den mismatch at s={s}")
+        require(strip_prime(s_3_cur.denominator, 3) == strip_prime(s_a_cur.denominator, 3),
+                f"prefix non-3 den mismatch at s={s}")
+        comb_a = 17 * s_a_cur + bbp_coeff_rat(s + 1)
+        comb_3 = 17 * s_3_cur + m_three[s + 1]
+        require(strip_prime(comb_3.denominator, 3) == strip_prime(comb_a.denominator, 3),
+                f"mixed non-3 den mismatch at s={s}")
+        if s == 750:
+            tail_s_hi = (16 ** s) * pi_hi - s_a_cur
+            tail_sp1_hi = (16 ** (s + 1)) * pi_hi - (16 * s_a_cur + bbp_coeff_rat(s + 1))
+            b_s = ceil_pow3_ge(c_scale * ((s + 1) ** 5))
+            b_sp1 = ceil_pow3_ge(c_scale * ((s + 2) ** 5))
+            require(
+                tail_s_hi + tail_sp1_hi + Fraction(1, b_s) + Fraction(1, b_sp1)
+                < Fraction(271, 4096) - Fraction(17, 16) * tau_hi,
+                "s=750 tail + grid error exceeded supercritical margin",
+            )
+        if 750 <= s <= 877:
+            dv3 = rat_circle_norm(comb_3)
+            require(dv3 != Fraction(15, 256) and dv3 != Fraction(1, 16) and dv3 != Fraction(271, 4096),
+                    "boundary equality on M_3")
+            if Fraction(15, 256) <= dv3 <= Fraction(1, 16):
+                z3_gap_hits += 1
+            if dv3 >= Fraction(271, 4096):
+                z3_wall_hits += 1
+            if dv3 >= Fraction(15, 256):
+                if s % 2 == 0:
+                    z3_even_ge += 1
+                else:
+                    z3_odd_ge += 1
+
+    require(z3_gap_hits == 0 and z3_wall_hits == 0, "Z[1/3] smooth countermodel hit supercritical region")
+    require(z3_even_ge == 0 and z3_odd_ge == 42, f"unexpected Z[1/3] parity counts: {z3_even_ge}, {z3_odd_ge}")
+    z3_non3_millibits_879 = (1000 * strip_prime((17 * s_3_cur + m_three[880]).denominator, 3).bit_length()) // 879
+    require(z3_non3_millibits_879 == 8610, f"unexpected Z[1/3] non-3 millibits at s=879: {z3_non3_millibits_879}")
+
+    # Also record actual BBP non-2 odd-denominator millibits on {32, 64, 128, 256}
+    s_bbp = bbp_coeff_rat(0)
+    bbp_bits_per_step = []
+    for n in range(1, 258):
+        if n - 1 in (32, 64, 128, 256):
+            s_idx = n - 1
+            q_b = strip_prime((17 * s_bbp + bbp_coeff_rat(n)).denominator, 2)
+            bbp_bits_per_step.append((s_idx, (1000 * q_b.bit_length()) // s_idx))
+        s_bbp = 16 * s_bbp + bbp_coeff_rat(n)
+    require(bbp_bits_per_step == [(32, 8593), (64, 8671), (128, 8765), (256, 8550)], "BBP bits unexpected")
+
+    print("CYCLE12_AUDIT_PROBE_V3_STATUS=PASS")
+    print(f"BBP_COEFF_DEN_ALL_ODD_0_260=True")
+    print(f"S1D_FIVE_DIV_2_24={s1d_five_div_2_24}")
+    print(f"S1B_GCD_M2_FIRST6={gcd_summary['S1-B'][2][:6]} S1B_GCD_M3_ONE_COUNT={sum(1 for g in gcd_summary['S1-B'][3] if g == 1)}/{len(gcd_summary['S1-B'][3])} QSTEP_M3_BITS_FIRST4={quotient_step_m3_first4['S1-B']}")
+    print(f"S1C_GCD_M2_FIRST6={gcd_summary['S1-C'][2][:6]} S1C_GCD_M3_ONE_COUNT={sum(1 for g in gcd_summary['S1-C'][3] if g == 1)}/{len(gcd_summary['S1-C'][3])} QSTEP_M3_BITS_FIRST4={quotient_step_m3_first4['S1-C']}")
+    print(f"S1D_GCD_M3_FIRST6={gcd_summary['S1-D'][3][:6]} S1D_GCD_M5_FIRST6={gcd_summary['S1-D'][5][:6]} QSTEP_M3_BITS_FIRST4={quotient_step_m3_first4['S1-D']}")
+    print(f"PART_A_CHECKS=slab_pairs:{slab_checks},joint_ker_m3:{joint_ker_m3_checks},inhom:{inhom_checks},s1d_p11_solvable:{s1d_p11_solvable}")
+    print(f"PART_B_K1_15X_DIPOLE_11663_11790=even_ge:{k1_even_ge},odd_ge:{k1_odd_ge},gap:{k1_gap_hits},wall:{k1_wall_hits},odd_den_bits_11790:{k1_den_bits_11790},millibits:{k1_millibits_11790}")
+    print(f"PART_C_Z13_SMOOTH_750_877=even_ge:{z3_even_ge},odd_ge:{z3_odd_ge},gap:{z3_gap_hits},wall:{z3_wall_hits},exact_non3_den_match_0_879:True,non3_millibits_879:{z3_non3_millibits_879}")
+    print(f"ODD_DEN_MILLIBITS_SAMPLE_BBP={bbp_bits_per_step}")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+```text
+CYCLE12_AUDIT_PROBE_V3_STATUS=PASS
+BBP_COEFF_DEN_ALL_ODD_0_260=True
+S1D_FIVE_DIV_2_24=True
+S1B_GCD_M2_FIRST6=[1, 1, 5, 35, 315, 3465] S1B_GCD_M3_ONE_COUNT=2/18 QSTEP_M3_BITS_FIRST4=[1, 1, 1, 7]
+S1C_GCD_M2_FIRST6=[3, 3, 11, 77, 14549535, 47805615] S1C_GCD_M3_ONE_COUNT=1/16 QSTEP_M3_BITS_FIRST4=[1, 5, 5, 11]
+S1D_GCD_M3_FIRST6=[1, 5, 5, 495, 195, 23205] S1D_GCD_M5_FIRST6=[1, 5, 5, 15, 15, 1785] QSTEP_M3_BITS_FIRST4=[1, 5, 1, 5]
+PART_A_CHECKS=slab_pairs:300,joint_ker_m3:30,inhom:316,s1d_p11_solvable:22
+PART_B_K1_15X_DIPOLE_11663_11790=even_ge:43,odd_ge:0,gap:0,wall:0,odd_den_bits_11790:111,millibits:9
+PART_C_Z13_SMOOTH_750_877=even_ge:0,odd_ge:42,gap:0,wall:0,exact_non3_den_match_0_879:True,non3_millibits_879:8610
+ODD_DEN_MILLIBITS_SAMPLE_BBP=[(32, 8593), (64, 8671), (128, 8765), (256, 8550)]
+```
