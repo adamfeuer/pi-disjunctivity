@@ -6,7 +6,12 @@ import argparse
 from pathlib import Path
 import re
 import subprocess
+import sys
 from urllib.parse import unquote, urlsplit
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 from markdown_it import MarkdownIt
 
@@ -142,6 +147,10 @@ def check(root, files, entry_points=ENTRY_POINTS):
         for href in marked:
             if href is None or local_target(root, path, href) != (prompt_path, current_anchor):
                 errors.append(f"{relative}: active entry must select the Current prompt: {href}")
+    obstructions_path = root / "docs/obstructions-index.json"
+    if obstructions_path.is_file():
+        from tools.query_obstructions import validate_obstructions_index
+        errors.extend(validate_obstructions_index(root))
     return errors
 
 

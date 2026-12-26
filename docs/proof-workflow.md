@@ -228,6 +228,90 @@ pass within scope. Never label this independent cross-model evidence.
 requires a separate, uninvolved reviewer and the full review packet. An
 advisory response, including a critique or reconstruction, cannot fill that role.
 
+#### Operation-first retrieval and two-step re-grounding
+
+When running a clean-room orthogonal-basis scout or cross-field discovery query
+([research-multipliers-plan.md](research-multipliers-plan.md#6-multiplier-4-pi-blind-operation-first-retrieval-protocol)),
+prevent autoregressive lock-in to Bailey–Crandall / base-16 BBP folklore by
+issuing an initial **$\pi$-blind, operation-first** retrieval prompt before
+re-introducing $\pi$:
+
+1. **Strip $\pi$ and incumbent-frame names from the initial query.** Omit
+   `Real.pi`, $\pi$, `BBP`, `bbpRecurrence`, `Bailey–Crandall`, `hexadecimal`,
+   and "normality of $\pi$." When pasting negative-knowledge context into the
+   initial constant-blind prompt, use `--pi-blind` (reserving
+   `--exclude-basis bbp` for $\pi$-aware clean-room scouts and Step 1
+   re-grounding below):
+
+   ```sh
+   uv run --locked --offline python tools/query_obstructions.py --pi-blind
+   ```
+
+   This projects the non-BBP entries of
+   [obstructions-index.json](obstructions-index.json) into `< 40` lines of
+   constant-blind (`theta`, `base b = 2^k`) summaries with an automated lexical
+   guard against $\pi$/hexadecimal, camelCase `Pi`/`Hex`, and BBP-frame tokens.
+   Manual semantic inspection of the final prompt remains mandatory, since
+   lexical guards cannot rule out indirect semantic framing leakage.
+
+2. **Use the operation-first prompt template:**
+
+   ```text
+   Problem class (constant-blind, operation-first):
+   - Available objects: Let b = 2^k (k >= 1) and let theta in R \ Q be a fixed
+     transcendental constant specified by <abstract structure, e.g., a family of
+     exact linear forms A_n * theta - B_n = I_n from rational-kernel integrals
+     with nonvanishing consecutive determinants W_n = A_n B_{n+1} - A_{n+1} B_n != 0
+     and reduced denominators q_n = 2^(a_n) * q_{n,odd}, OR a compact infinite
+     forward (x b)-invariant circle accumulation set Omega_b(theta) subset R/Z>.
+   - Missing operation needed: Force topological orbit density
+     closure({b^n * theta mod 1 : n in N}) = [0, 1] (late visits to every
+     nonempty open interval (u, v) subset [0, 1]) WITHOUT proving uniform
+     frequency equidistribution or two-sided exponential-sum decay.
+   - Known representation-free obstructions (must survive all):
+     (1) Uncountable missing-word Cantor sets K subset [0, 1] omitting a base-b
+         digit block of sufficiently large length m >= m_0(b, eps) (at b = 2,
+         omitting a single digit collapses to {0, 1}, whereas omitting longer
+         binary blocks m >= 3, m -> infinity achieves Hausdorff dimension
+         > 1 - eps) carry full-measure points xi with optimal irrationality
+         exponent mu(xi) = 2, Mahler S-number exponents w_d(xi) = d for all
+         d >= 1, normality in every integer base multiplicatively independent
+         of b, and all-base normality of xi^2.
+     (2) 2-automatic (equivalently b-automatic) series achieve transcendence
+         with optimal irrationality exponent mu = 2 while having linear base-b
+         subword complexity p_b(m) = O(m) (omitting base-b blocks at every
+         sufficiently large length m, and for b >= 4 using only two base-b digits).
+     (3) Nonvanishing 2x2 determinants W_n != 0 allow integer-form cancellation
+         gcd(A_n, B_n) | |W_n| when A_n, B_n in Z (or denominator-cleared row
+         GCDs dividing the cleared integer determinant) and projective
+         convergence B_n / A_n -> c without modulo-1 dispersion, and sparse
+         periodic rationals 1/(b^m - 1) achieve unbounded multiplicative
+         order ord_q(b) = m while omitting fixed open intervals (such as
+         (3/5, 1) for all b >= 2 and m >= 3).
+   - Request: Propose 3-5 concrete mathematical mechanisms from distinct
+     subfields (ergodic/topological dynamics, Mahler/automata rigidity,
+     p-adic/non-Archimedean analysis, additive combinatorics, Diophantine or
+     simultaneous Pade approximation). For each mechanism, state:
+     (a) the exact auxiliary functional or identity required of theta,
+     (b) the theorem/inequality supplying the modulo-1 topological push, and
+     (c) the first sharp hypothesis or scale inequality where it can fail.
+   ```
+
+3. **Execute mandatory two-step re-grounding before any write-up:**
+   - **Step 1 (Re-introduce $\pi$ / fixed rational-affine $\theta$):** Specialize
+     $\theta = (r : \mathbb{R})\pi + (s : \mathbb{R})$ (fixed $r, s \in \mathbb{Q}$,
+     $r \neq 0$) and verify whether $\pi$ actually satisfies premise `(a)` via a
+     known period, exponential, or functional identity, while cross-checking
+     `uv run --locked --offline python tools/query_obstructions.py --exclude-basis bbp`
+     (and full mode once history is restored) to ensure the specialized
+     mechanism was not already retired.
+   - **Step 2 (Immediate executable `Gate 0` / `Gate 1` falsification):** Run
+     each specialized candidate through `tools/gate_harness` (`Gate 0` countermodel
+     gallery and, when rational approximants or shadow windows are involved,
+     `Gate 1` window/slack diagnostics) before writing a full paper bridge or
+     touching Lean. Record failed re-groundings concisely; never promote an
+     unscreened $\pi$-blind mechanism to `Gate 2` or `Gate 3`.
+
 ## Minimal working feedback loop
 
 Locate and enter the repository root containing both `lakefile.toml` and
@@ -370,6 +454,180 @@ Compiler errors and `trace_state` supply file-based feedback. Native LSP tools
 have also been tested; the [capability record](b2-tool-evaluation.md#persistent-installation-and-native-host-follow-up)
 owns their availability and remaining limits. Preserve the shell fallback.
 CI retains the Lean build and axiom audit alongside offline process checks.
+
+### Pre-Lean Gate 0 and Gate 1 falsification and search checks
+
+Before spending a research cycle on paper-bridge elaboration (`Gate 2`) or Lean
+formalization (`Gate 3`), screen candidate invariants and parametric
+constructions offline using the pre-Lean discovery tools
+([research-multipliers-plan.md](research-multipliers-plan.md)):
+
+1. **Executable `Gate 0` / `Gate 1` countermodel harness (`tools/gate_harness/`):**
+   Run built-in countermodel screens or a disposable candidate probe script
+   defining `gate0_predicate(spec)` or `gate1_pair(scale_n)`:
+
+   ```sh
+   uv run --locked --offline python -m tools.gate_harness --probe list-models
+   uv run --locked --offline python -m tools.gate_harness --probe gate0-diophantine-mu2
+   uv run --locked --offline python -m tools.gate_harness --probe gate0-top-octave-poles
+   uv run --locked --offline python -m tools.gate_harness --probe gate1-approximant-dispersion --scales 1,2,3,4 --output-json /tmp/pi-gate1-dispersion.json
+   uv run --locked --offline python -m tools.gate_harness --script /tmp/pi-candidate-probe.py
+   ```
+
+   `Gate 0` receipts preserve four-valued property statuses (`established_true`,
+   `established_false`, `open_conjectured`, `inapplicable` — compose custom
+   predicates with the De Morgan-consistent `prop_and`, `prop_or`, and
+   `prop_not` helpers from `tools.gate_harness` rather than Python `and`/`or`,
+   and note that Dirichlet irrationality-exponent keys `optimal_mu_le_7_11`
+   via Zeilberger–Zudilin 2020 $\mu(\pi) \le 7.103206 < 7.11$ and `mu_equals_2`
+   are scoped strictly to archimedean irrational reals $\mathbb{R} \setminus \mathbb{Q}$
+   and marked `inapplicable` on rationals and positive-characteristic Laurent
+   series) across a complete 17-property gallery schema so unproved or
+   unclassified premises on $\pi$ are never asserted as established facts or
+   silently defaulted to `inapplicable`, independently validate
+   `target_conclusion_status`, symmetric `math_domain` separation
+   (`archimedean_real` vs. `positive_characteristic_laurent`, so cross-domain
+   models in either direction emit scrutiny warnings without auto-rejecting the
+   other domain's theorems), target-relative counterexample classification
+   (so selecting a non-reference target still allows same-domain reference
+   models with an established contradiction to refute the implication), and
+   target/basis-scope compatibility (requiring
+   `positive_characteristic_laurent` under `carlitz` scope while screening all
+   14 `archimedean_real` gallery members under representation-free `root`,
+   `mahler`, and `multiradix` scopes) so an inapplicable target conclusion never
+   receives `PASS`, separate the
+   existential measure-theoretic model `cantor_typical_existence` from the
+   explicit periodic rational fixture `cantor_periodic_fixture`, and follow the
+   three-way classification in
+   [meta-proof-plan.md](meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration):
+   target-domain counterexamples (`cantor_typical_existence`,
+   `cantor_periodic_fixture`, `thue_morse_avoiding`, `rational_sparse_block`)
+   and in-scope frame countermodels (`null_4C`, `wall_F`, `tele_star`,
+   `twist_RB`, `twist_pow3`, `altered_seed_bbp`, `decaying_dipole_D`,
+   `collapsing_wronskian_impostor`) automatically reject an implication
+   `Premise => Conclusion` only when `Premise == established_true` and
+   `Conclusion == established_false` under an explicitly specified conclusion
+   contract (for `uniform_single_anchor_dispersion`, exposing the fixed
+   $H = 16$ anchor collision geometry `single_anchor_geometry`, validating
+   target and countermodel coefficient-height applicability against reduced
+   partial-fraction naive rational height
+   $H_{\mathrm{pf}}(f) = \max_j \max(|p_j|, q_j)$ of $f(m) = \sum_j c_j / (8m + j)$,
+   rejecting combinatorially impossible fixed-resolution thresholds below the
+   inclusive circular-distance Turán floor $1/(H - 1) = 1/15$ (dominating the
+   same-cell pigeonhole floor $1/H = 1/16$) as well as universal all-anchor
+   thresholds refuted by exact finite-anchor witnesses across all six Wall-C
+   models such as `10/105 = 2/21` at $r = 2$ and `9787/75855` at $r = 3$ on
+   `actual_pi_bbp`, plus asymptotic lower-limit certificates such as $1/3$ on
+   the rational $3$-cycle control `wall_F` under both universal and cofinal
+   quantifiers, and distinguishing
+   eventual-all-anchor, cofinal-subsequence, and finite-range collapse
+   certificates, while separating `supporting_conclusion_models` from
+   `unresolved_conclusion_models` and `inapplicable_conclusion_models`), whereas
+   cross-domain analogues (`carlitz_fq_laurent`) emit a scrutiny warning without
+   automatically refuting a real-number theorem. Note that `--script` compiles
+   and executes trusted local Python source bytes directly in memory with
+   `dont_inherit=True` (honoring PEP 263 source-encoding cookies without leaking
+   host `__future__` flags, bypassing `__pycache__` bytecode reuse, and
+   recording the executed byte SHA-256); use
+   `tools.evo_search.evaluate_script_candidate_isolated` (which transports a
+   JSON configuration header line followed by raw hashed source bytes over
+   nonblocking `stdin` to avoid OS argument-size limits, converts subprocess
+   launch `OSError` failures into structured infrastructure outcomes, compiles
+   with `dont_inherit=True`, shares 2-tuple `(A_n, B_n)` and receipt-bearing
+   3-tuple `(A_n, B_n, receipt)` extraction for `gate1_pair` / `candidate_pair`,
+   serializes `TARGET_R`, `TARGET_S`, and `eta` via `format_exact_rational`, and
+   checks the parent deadline through final payload deserialization) when
+   process-group timeout and output isolation are required.
+2. **CAS / exact-arithmetic / SMT receipt hygiene (`tools/gate_harness/oracles.py`):**
+   Use exact Python rationals, SymPy (`sympy`), certified rational / `mpmath.iv`
+   enclosures, and the optional local `gp` (Pari/GP) or `z3` adapters (which
+   validate returned orders/witnesses and fall back cleanly to pure Python/SymPy
+   when absent or malformed; live `gp`/`z3` compatibility remains qualified as
+   optional until verified on a host with those binaries installed). Every
+   `Gate 1` report citing an oracle calculation must retain complete canonical
+   replayable inputs, exactness/interval mode, active backend (`fallback_used`),
+   script path, and output (note that `--format markdown` displays a compact
+   summary table for human inspection, so pass
+   `--output-json /tmp/pi-<slug>-gate1.json` or `--format json` to retain the
+   full `OracleReceipt` records)—never treating finite-scale numerical or SMT
+   checks as an all-scales proof.
+3. **Bounded evolutionary construction search (`tools/evo_search/`):**
+   When exploring large multi-parameter families (such as Scout `(S1)` period
+   integrals where bounded grid/random enumeration becomes sparse), run a
+   deterministic, generation-capped offline MAP-Elites search wired to the
+   non-scalarized eligibility + `Gate 1` fitness vector (with sentinel-scale
+   error contraction, separate infrastructure-failure accounting, and a
+   matched-budget random-sampling comparator):
+
+   ```sh
+   uv run --locked --offline python -m tools.evo_search --seed 20261225 --generations 4 --offspring 6 --archive-out /tmp/pi-evo-archive.json
+   ```
+
+4. **Negative-knowledge upkeep (`docs/obstructions-index.json`):**
+   Query [obstructions-index.json](obstructions-index.json) via
+   `tools/query_obstructions.py` at cycle start (`--exclude-basis bbp` for
+   $\pi$-aware non-BBP scouts, `--pi-blind` for constant-blind retrieval); add
+   or update at most one concise single-line entry (with mandatory `#anchor`
+   citation) per cycle when a mechanism is retired or suspended (adding the
+   matching constant-blind entry to `PI_BLIND_PROJECTIONS` in
+   `tools/query_obstructions.py` whenever a new non-BBP entry is introduced),
+   and validate links and projections with
+   `uv run --locked --offline python tools/query_obstructions.py --validate`.
+
+### Reverse-mathematics and hypothesis-weakening scratch probes in Lean
+
+Whenever a conditional bridge `H → V` or `H → H(Real.pi)` (or to a fixed nonzero
+rational-affine transform `(r : ℝ) * Real.pi + (s : ℝ)`) is proposed or already
+checked in `PiDisjunctivity/`, use Lean as a reverse-mathematics instrument in
+`/tmp` before investing a discovery cycle in proving `H`
+([research-multipliers-plan.md](research-multipliers-plan.md#9-multiplier-6-reverse-mathematics--hypothesis-weakening-probes-in-lean)):
+
+1. **Isolate weaker sufficient premises in `/tmp`:** Create a disposable scratch
+   file `/tmp/pi-weaken-<slug>.lean` importing `PiDisjunctivity` (after
+   `lake build`). Obey the unchanged `v4.37.0-rc1` pins, Mathlib-facing imports,
+   and strict zero-placeholder rules (no `sorry`, `admit`, custom `axiom`, or
+   `native_decide`). Drop or weaken **one conjunct or quantifier at a time**—for
+   example, replacing all-anchor bounds with cofinal `∀ r_0, ∃ r ≥ r_0`, uniform
+   equidistribution with fixed-interval hitting, all-pairs subquadratic
+   collisions with fixed-hole Fourier avoidance, or all odd primes with an
+   anchor residue class—and check from the repository root:
+
+   ```sh
+   export PATH="$HOME/.elan/bin:$PATH"
+   lake env lean /tmp/pi-weaken-<slug>.lean
+   ```
+
+   Explicitly compare the full quantified propositions `H` and `H'`, list every
+   retained hypothesis, instantiate the weakened bridge on a concrete downstream
+   application or witness to verify that `H'` did not become vacuous (`#print axioms`
+   verifies that axiom dependencies stay within
+   `[propext, Classical.choice, Quot.sound]`, *not* non-vacuity), and inspect
+   `#check` on the exported statement. A compiling implication `H' → V`
+   establishes a *demonstrated sufficiency boundary* within the tested
+   conjuncts, never global logical minimality on its own.
+2. **Pair every weakened `H'` with an immediate `Gate 0` Cantor / impostor screen:**
+   Test each compiling `H'` immediately against the theorem-backed existential
+   Cantor model `cantor_typical_existence` ($\mu_w$-typical $\xi \in 3 + K_w$),
+   explicit irrational $2$-automatic `thue_morse_avoiding`, and in-scope frame
+   countermodels via
+   `uv run --locked --offline python -m tools.gate_harness --script /tmp/pi-weaken-<slug>-probe.py`
+   (defining `gate0_predicate(spec)` for `H'` and verifying mathematical
+   applicability rather than substituting the rational
+   `cantor_periodic_fixture` for a transcendental Cantor point):
+   - If an avoiding real counterexample $\xi \in 3 + K_w$ provably satisfies
+     `H'`, then `H'` cannot universally imply open-interval visitation—exposing
+     a hidden $\pi$-specific assumption or quantifier defect before wasted proof
+     search.
+   - When `H'_suff` closes the Lean bridge and survives `Gate 0`, while dropping
+     one further tested conjunct yields `H'_weaker` satisfied by an avoiding
+     countermodel `M`, record that demonstrated sufficiency boundary
+     `(H'_suff, M)` in [obstructions-index.json](obstructions-index.json) (and
+     update [proof-blueprint.md](proof-blueprint.md) during an authorized
+     roadmap/Lean milestone).
+3. **Keep production modules clean:** Leave exploratory weakening probes in
+   disposable `/tmp` files. Only genuinely sharper conditional bridges with a
+   named downstream consumer enter `PiDisjunctivity/`, subject to `lake build`,
+   `lake env lean Test.lean` guards, and mandatory independent acceptance review.
 
 ## Branch and worktree naming
 
