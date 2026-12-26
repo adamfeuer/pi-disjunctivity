@@ -36,10 +36,10 @@ Cycles 1–9 + Wave-3 structural obstruction map, see the
 Smooth BBP Normality and the Structural Obstruction Map for Bailey–Crandall
 Rational Orbits: A Lean 4 Formalization and Rigidity Analysis*.
 
-Across **65 Lean 4 + Mathlib (`v4.37.0-rc1`) modules under `PiDisjunctivity/`
-(44,397 LOC)** wired (64 directly plus `Stoneham/PlateauHelpers.lean`
+Across **66 Lean 4 + Mathlib (`v4.37.0-rc1`) modules under `PiDisjunctivity/`
+(47,054 LOC)** wired (65 directly plus `Stoneham/PlateauHelpers.lean`
 transitively) by [PiDisjunctivity.lean](PiDisjunctivity.lean), verified
-with **zero `sorry`**, **zero custom axioms**, and **430 guarded `#print axioms`
+with **zero `sorry`**, **zero custom axioms**, and **448 guarded `#print axioms`
 checks** in [Test.lean](Test.lean) (the authoritative executable inventory, all
 strictly within `[propext, Classical.choice, Quot.sound]`), the repository
 establishes four complementary bodies of work:
@@ -93,26 +93,33 @@ establishes four complementary bodies of work:
      `¬ IsNormalInBase 16 dipole17BBPConst` for a positive irrational BBP
      constant with zero `WeylDifferencing` modules in its transitive project
      closure.
-3. **Active M4 reductions, sharp irrational Thue–Morse threshold, accelerated $5$-adic shadows, exceptional-direction lifts, two-order height rigidity & cross-anchor block-steering obstruction (2026-12-25 / 2026-12-26 unified process Cycles 1–10 completed & independently accepted — 8 modules in `PiDisjunctivity/BBP/`, 14,359 LOC):**
-   - **Permitted dyadic shifts, multi-shift non-collapse & sharp irrational Thue–Morse central-interval threshold ([DyadicComparison.lean](PiDisjunctivity/BBP/DyadicComparison.lean), [MultiShiftNonCollapse.lean](PiDisjunctivity/BBP/MultiShiftNonCollapse.lean), [ThueMorseThreshold.lean](PiDisjunctivity/BBP/ThueMorseThreshold.lean)):**
+3. **Active M4 reductions, sharp irrational Thue–Morse threshold & supercritical `271 / 4352` subshift criteria, accelerated $5$-adic shadows, exceptional-direction lifts, two-order height rigidity & cross-anchor block-steering obstruction (2026-12-25 / 2026-12-26 unified process Cycles 1–11 accepted — 9 modules in `PiDisjunctivity/BBP/`, 17,016 LOC):**
+   - **Permitted dyadic shifts, multi-shift non-collapse, sharp irrational Thue–Morse threshold & supercritical `271 / 4352` depth-one criteria ([DyadicComparison.lean](PiDisjunctivity/BBP/DyadicComparison.lean), [MultiShiftNonCollapse.lean](PiDisjunctivity/BBP/MultiShiftNonCollapse.lean), [ThueMorseThreshold.lean](PiDisjunctivity/BBP/ThueMorseThreshold.lean), [ThueMorseSubshift.lean](PiDisjunctivity/BBP/ThueMorseSubshift.lean)):**
      Proves `↔` equivalence with `V` on sparse `2^s + J_s` windows and for
      every finite integer weight vector $u : \operatorname{Fin} d \to \mathbb{Z}$
      with $M_u = \sum u_j 16^j \neq 0$; separates two specific linear
      combinations from rational-sum avoiding models outside $(1/18, 17/18)$
      ($S_{n+1}^{(4C)} - S_n^{(4C)}$ for $n \ge 1$ and
-     $S_{n+3}^{(F)} - S_n^{(F)}$ for $n \ge 15$); and kernel-checks (`Traction-Ladder Rung 2`,
+     $S_{n+3}^{(F)} - S_n^{(F)}$ for $n \ge 15$); kernel-checks (`Traction-Ladder Rung 2`,
      explicitly distinct from `V`, zero `WeylDifferencing` imports;
      [m4-thuemorse-threshold.md](docs/m4-thuemorse-threshold.md)) the **sharp
      universal irrational threshold** $\tau_{\mathrm{TM}} = 15 \sum_{j \ge 0} t_j 16^{-(j+1)} \approx 0.0622701682$
-     ($1/17 < 255/4096 < 16/257 < \tau_{\mathrm{TM}} < 271/4352 < 1/16$): every
-     irrational $\beta$ visits $(\delta, 1 - \delta)$ cofinally under
-     $\operatorname{fract}(16^n \beta)$ for all $\delta < \tau_{\mathrm{TM}}$
-     (transferring unconditionally via `irrational_pi` to `Real.pi`,
-     `bbpRecurrence (n + 1)`, and every $M_u \neq 0$ `bbpMultiShiftPrefix`),
-     sharp at $\tau_{\mathrm{TM}} \notin \mathbb{Q}$, together with the
-     quantified critical carry-block implication (for irrational $x \notin \mathbb{Q}$)
+     ($1/17 < 255/4096 < 16/257 < \tau_{\mathrm{TM}} < 271/4352 < 1/16$), sharp at
+     $\tau_{\mathrm{TM}} \notin \mathbb{Q}$, together with the quantified
+     critical carry-block implication
      $(\operatorname{Irrational}(x) \land A(x)) \implies \forall k \ge 1,\; \exists S_k,\; \forall j,\; \lVert(16^{2^{k-1}} + 1) 16^{S_k + j 2^k} x\rVert_{\mathbb{R}/\mathbb{Z}} \le 16^{-2^{k-1}}$
-     and its contrapositive BBP-prefix criterion for crossing $\delta = \tau_{\mathrm{TM}}$ on $\pi$.
+     and its contrapositive BBP-prefix criterion; and kernel-checks in Cycle 11
+     ([m4-thuemorse-subshift.md](docs/m4-thuemorse-subshift.md)) the minimal
+     Thue–Morse subshift $\Omega_{\mathrm{TM}}$ (`isInTMSubshift`, injective
+     irrational `tmHexVal`, balanced `{0, F}` pair-alternation + necessary
+     $\Omega_{\mathrm{TM}}$ $\omega$-limit consequences vs. `lacunaryHexZeroFConst`),
+     sharp one-sided
+     asymmetric thresholds $(a, 1 - \tau_{\mathrm{TM}})$ and $(\tau_{\mathrm{TM}}, b)$,
+     and the **supercritical $\tau' < 271/4352$ depth-one circle-norm dichotomy**
+     eliminating both $+\varepsilon$ and the parity quantifier via cofinal hits of
+     $D_s = \operatorname{ratCircleNorm}(17 S_s^{(A)} + A(s + 1))$ in
+     $[15/256, 1/16]$ or $\ge 271/4096$ (`222 / 247` certified BBP hits on
+     $13 \le s \le 259$).
    - **Accelerated $5$-adic shadows, collision-to-`V` bridge, uniform $O_I(1)$ exceptional-direction lifts, two-order height rigidity & cross-anchor block-steering obstruction ([AcceleratedFiveAdicShadow.lean](PiDisjunctivity/BBP/AcceleratedFiveAdicShadow.lean), [CollisionVisitationBridge.lean](PiDisjunctivity/BBP/CollisionVisitationBridge.lean), [ExceptionalDirectionLift.lean](PiDisjunctivity/BBP/ExceptionalDirectionLift.lean), [TwoOrderHeightRigidity.lean](PiDisjunctivity/BBP/TwoOrderHeightRigidity.lean), [CrossAnchorObstruction.lean](PiDisjunctivity/BBP/CrossAnchorObstruction.lean)):**
      Formalizes Borel–Laplace integral shadows $R_{N,k}$ with Euler-cover-free
      denominator factorization $Q_{N_r,k} = \operatorname{den}(R_{N_r,k}) = 5^{2r+k} D_{N_r,k}$
@@ -295,7 +302,11 @@ wrapper module has been written yet; see the
     [ThueMorseThreshold.lean](PiDisjunctivity/BBP/ThueMorseThreshold.lean)
     (sharp irrational $\delta < \tau_{\mathrm{TM}} \approx 0.0622701682$
     central-interval ceiling, extremal irrationality/avoidance of
-    $\tau_{\mathrm{TM}}$, and quantified critical carry-block contrapositives).
+    $\tau_{\mathrm{TM}}$, and quantified critical carry-block contrapositives), and
+    [ThueMorseSubshift.lean](PiDisjunctivity/BBP/ThueMorseSubshift.lean)
+    (minimal Thue–Morse subshift $\Omega_{\mathrm{TM}}$, `lacunaryHexZeroFConst`
+    separation, sharp one-sided thresholds, and supercritical `271 / 4352`
+    parity-free zero-$\varepsilon$ BBP criteria).
 
 Use the [proof plan](docs/proof-plan.md) for the mathematical roadmap and exact
 milestone contracts, the [blueprint](docs/proof-blueprint.md) for declarations
@@ -309,8 +320,8 @@ provides [independent research support](docs/meta-proof-plan.md#cross-model-coll
 A fresh Astra reviewer handles independent review before acceptance.
 See [the Carbon entry point](GEMINI.md). Saving the prompt starts no research.
 The [M4 handoff](docs/m4-handoff.md) records the Plain-English Frame Card, the
-active 2026-12-25 / 2026-12-26 unified-process Cycles 1–10 status (Cycles 1–9
-accepted, Cycle 10 pending independent changed-file review), and earlier Cycles
+active 2026-12-25 / 2026-12-26 unified-process Cycles 1–11 status (Cycles 1–10
+accepted, Cycle 11 pending independent changed-file review), and earlier Cycles
 1–9 / Wave-2–4 formalizations. B3 is accepted; universal visitation remains open.
 The [tooling handoff](docs/b2-improvements-handoff.md) retains its tool limits.
 Read [AGENTS.md](AGENTS.md), the [operating summary](docs/meta-proof-plan.md#operating-summary)
@@ -390,9 +401,9 @@ sharp, cleanly isolated open benchmarks (see also
 
 ```text
 pi-disjunctivity/
-├── PiDisjunctivity.lean              # Root export (64 direct imports + PlateauHelpers transitively)
-├── Test.lean                         # Executable audit: 430 #print axioms guards + concrete examples
-├── PiDisjunctivity/                  # 65 Lean 4 + Mathlib modules (44,397 LOC, 0 sorry)
+├── PiDisjunctivity.lean              # Root export (65 direct imports + PlateauHelpers transitively)
+├── Test.lean                         # Executable audit: 448 #print axioms guards + concrete examples
+├── PiDisjunctivity/                  # 66 Lean 4 + Mathlib modules (47,054 LOC, 0 sorry)
 │   ├── Definitions.lean              # baseDigit, IsDisjunctive
 │   ├── Conjectures.lean              # Open conjecture propositions (defined without axioms)
 │   ├── BlockValue.lean, Digits.lean, Disjunctivity.lean, Cylinders.lean
@@ -405,6 +416,7 @@ pi-disjunctivity/
 │   │   ├── Series.lean, Orbit.lean, Tail.lean, TailAsymptotics.lean, ...
 │   │   ├── DyadicComparison.lean, MultiShiftNonCollapse.lean
 │   │   ├── ThueMorseThreshold.lean           # Cycle 10 sharp irrational tau_TM & carry blocks (1,785 LOC)
+│   │   ├── ThueMorseSubshift.lean            # Cycle 11 Omega_TM subshift & supercritical 271/4352 (2,657 LOC)
 │   │   ├── AcceleratedFiveAdicShadow.lean    # Cycle 4 5-adic Borel shadows & 1/5^k grids (1,467 LOC)
 │   │   ├── CollisionVisitationBridge.lean    # Cycle 5 collision-to-V bridge & 4C collapse (2,196 LOC)
 │   │   ├── ExceptionalDirectionLift.lean     # Cycle 6 O_I(1) exceptional lists & 5-adic lifts (1,909 LOC)
@@ -430,9 +442,10 @@ pi-disjunctivity/
 │   ├── multi-gate-filter-briefing.md # Standalone briefing: 4-Gate Filter, Lean map, & Basis Audits
 │   ├── standalone-paper-draft.pdf    # Rendered publication-ready manuscript (PDF, 21 pp.)
 │   ├── standalone-paper-draft.md     # Paper draft Markdown + LaTeX source + deferred filter paper plan
-│   ├── m4-handoff.md                 # Authoritative current status, Frame Card, & Cycles 1–10 summary
+│   ├── m4-handoff.md                 # Authoritative current status, Frame Card, & Cycles 1–11 summary
 │   ├── meta-proof-plan.md            # Research strategy, Basis-Point Audits, & Gate 0–3 funnel
 │   ├── m4-non-bbp-candidate-bases.md # Ranked non-BBP candidate bases (S1)–(S3) & Gate 0–1 outcomes
+│   ├── m4-thuemorse-subshift.md          # Cycle 11 Omega_TM subshift, 271/4352 criteria & (S3) Gate 1
 │   ├── m4-thuemorse-threshold.md         # Cycle 10 sharp irrational tau_TM & (S2)+(S1-D) Gate 1 screen
 │   ├── m4-cross-anchor-obstruction.md    # Cycle 8 shift/order tautology & multi-anchor steering
 │   ├── m4-two-order-height-rigidity.md   # Cycle 7 5^(2s)-decimation & two-order 5-adic rigidity
@@ -590,7 +603,7 @@ axiom lists, dependency inspection, validation results, and remaining limitation
   declaration links.
 - [M4 handoff](docs/m4-handoff.md) and [research log](docs/research-log.md):
   authoritative current status (including the Plain-English Frame Card and
-  Cycles 1–10) and chronological cycle/formalization records.
+  Cycles 1–11) and chronological cycle/formalization records.
 - [Document responsibilities](docs/proof-workflow.md#records-and-project-memory):
   authoritative records, project memory, and handoff conventions.
 - [Session entry point](docs/proof-attempt-session-prompt.md): current instructions

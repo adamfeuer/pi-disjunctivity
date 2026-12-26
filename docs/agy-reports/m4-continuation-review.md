@@ -20649,3 +20649,1587 @@ The 4-path scope (3 initial paths plus this review record) is:
 - **I11 (Nonblocking — State separate Part A depth ranges `1–4` vs. `1` vs. `1–2` explicitly) — Clarified in owner prose (frozen `cycle10_probe_v4.py` bytes preserved):** Added an explicit prose note right above §3.1 in [`m4-thuemorse-threshold.md`](../m4-thuemorse-threshold.md) stating the three separate Part A depth ranges (`k ∈ {1, 2, 3, 4}` for `Real.pi`, `τ_TM`, and `16 τ_TM`; `k = 1` for `globalCrossAnchorReal`; `k ∈ {1, 2}` for rational BBP prefixes), leaving the frozen `cycle10_probe_v4.py` bytes untouched (`eb4587b86a7bb4057f7a5c5f5cf06577c151e9c56880dd014708ce1c9da87d03`) as recommended by the reviewer (`"regeneration solely for this clarification is unnecessary"`).
 - **I12 (Nonblocking — Label original `cycle10_probe.py` / `receipt.txt` entry in the initial pre-review inventory as historical snapshot superseded by `v4`) — Implemented:** Updated the initial pre-review changed-files inventory above to label `cycle10_probe.py` (`211b4c4e...`) and `receipt.txt` (`a5dd9ef3...`) as the initial-review snapshot superseded by `cycle10_probe_v4.py` (`eb4587b8...`) and `receipt_v4.txt` (`22fc8c28...`).
 - **Cycle 10 review metrics for Cycle 12 pre-review reconciliation evaluation:** `4` total review passes (`1` initial + `3` focused rechecks vs. the Cycle 7–8 `4.5` total-pass / `3.5` focused-recheck baseline; Carbon's 7-point pre-review reconciliation pass took `~2.5` min `< 5` min ceiling and caught `3` pre-review discrepancies, while `0` Lean proof/contract defects occurred). Only factual post-review status updates and nonblocking `I10`–`I12` clarifications follow Focused Recheck 3.
+
+
+---
+
+## Research cycle 11 — 2026-12-26 UTC
+
+### Pre-review scope, validation, and reconciliation inventory (against baseline `3821a886965c0f5c99d86e342c19b0f991e09862`)
+
+- **Changed files in Cycle 11 (`11` task-owned files; `0` protected files touched; `ThueMorseThreshold.lean` untouched):**
+  - `PiDisjunctivity.lean` (`+1` root export `public import PiDisjunctivity.BBP.ThueMorseSubshift`, `65` direct imports + `Stoneham/PlateauHelpers.lean` transitively = `66` modules under `PiDisjunctivity/`, `47,054` LOC post-`I1`–`I3`; `47,203` LOC at initial review)
+  - `PiDisjunctivity/BBP/ThueMorseSubshift.lean` (new module, `2,657` LOC post-`I1`–`I3` / `2,806` LOC at initial review, `3` `@[expose]` definitions + `18` public theorems + `8` private definitions + `61` private lemmas = `90` declarations post-`I1`–`I3` / `63` private lemmas = `92` declarations at initial review, `0` `sorry`, `0` custom axioms, `0` `native_decide`, `0` lines `> 100` chars, `0` unreachable private declarations under directed call-graph walk excluding self-edges, `0` `WeylDifferencing` or `Stoneham` modules in its `20`-module transitive project closure)
+  - `Test.lean` (`+416` lines post-`D12` / `+412` lines at initial review in `section ThueMorseSubshiftAudit`: `3` definition type checks + `4` definitional `rfl` checks, `18` full-type `@` theorem signature checks, `5` concrete multi-clause theorem-instantiating boundary `example` blocks including `n = 0, 1, 2, 3` on `lacunaryHexZeroFConst` and supercritical `δ_* = 622701683 / 10 ^ 10 > thueMorseHexConst`, and `18` `#print axioms` guards = `448` repo-wide `#print axioms` guards, `7,456` LOC)
+  - `docs/m4-thuemorse-subshift.md` (new Core + probe owner document embedding frozen `/tmp/pi-m4-cycle11-probes-20261226/cycle11_probe_v2.py` `21,377` bytes, SHA-256 `4bb552c0b2a132da61b0920bb36cb650ccd9d9c8ccac06cf560dd241ca135bf8`, and `receipt_v2.txt` `1,357` bytes, SHA-256 `c2a88d5f9ea1e793ed96d41b3437773b2c3a164b8d25e21ad4127c0b2222e70a`, superseding the initial-review snapshot `cycle11_probe.py` `18,921` bytes, SHA-256 `cacdb5d04b0c9a93e59a7a444e06010edbfc7bce6b334b779dd2aacbde86a5f4`, and `receipt.txt` `1,134` bytes, SHA-256 `bc5905bfc96a329ad364e56b8356e6b28408ebf96f2b34fafac68ee4ad553974`)
+  - `docs/m4-non-bbp-candidate-bases.md` (`§7`: `#2` Scout `(S3)` `Gate 0`–`Gate 1` proofs, canonical minimal-offset decomposition `v = a^{S_1^min(v)} μ(v')` with `S_k^min = ∑_{i < k} m_i 2^i` and 4-way disjoint offset partition, regime-*(iii)* concatenation family `u_*(m)` including run-bounded `m = (1, 2, 2, ...)` avoiding `000` and `111`, stammering + Bugeaud 2011 `μ(τ_TM) = 2 < 7.10321` Diophantine screen, and standalone `Gate 1` parking decision)
+  - `docs/proof-blueprint.md` (Cycle 11 `ThueMorseSubshift.lean` checked dependency row + Cycle 10 review link)
+  - `docs/proof-plan.md` (`#current-m4-priorities` updated for Cycle 11 Core deliverable and `(S3)` `Gate 1` parking ahead of Cycle 12 Strategy Review & Level `2.5` Basis-Point Audit)
+  - `docs/m4-handoff.md` (Plain-English Frame Card, `m4-usage` readings, Cycle 11 pre-consultation vs. actual synthesis, and mathematical status summary)
+  - `README.md` (`66` modules, `47,054` LOC, `448` `#print axioms` guards, `9` active M4 modules / `17,016` LOC, and `ThueMorseSubshift.lean` / `m4-thuemorse-subshift.md` entries)
+  - `docs/research-log.md` (pure append of Cycle 11 compact receipt relative to `3821a886965c0f5c99d86e342c19b0f991e09862`)
+  - `docs/agy-reports/m4-continuation-review.md` (this Cycle 11 review record)
+- **Timed Carbon 7-Point Pre-Review Evidence Reconciliation Pass (`~2.8` min `< 5` min ceiling, `4` discrepancies caught & resolved before initial review):**
+  1. *Point 1 / Point 4 (`τ_TM ≤ τ'` lower bound in depth-one gap ordering):* Added explicit `τ_TM ≤ τ'` qualifier (forced by `Irrational x` + eventual avoidance via `irrational_cofinal_fract_mem_Ioo_thueMorse`) to `0 < 17 * τ_TM - 1 ≤ 17 * τ' - 1 < 15 / 256 < 1 / 16 < 17 * (1 - 16 * τ') ≤ 17 * (1 - 16 * τ_TM) < 17 * τ_TM / 16 ≤ 17 * τ' / 16 < 271 / 4096` in [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §1.1(4).
+  2. *Point 1 (`< 1 / 16` threshold predicate in `irrational_critical_avoidance_omega_limit_tmSubshift`):* Stated the exact `Int.fract (16 ^ (n + i) * x) < 1 / 16 ↔ thueMorseBit (p + i) = 0` threshold predicate in [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §1.1(2) and [`proof-blueprint.md`](../proof-blueprint.md).
+  3. *Point 3 (inline `# --- Part B ...` comment in `cycle11_probe.py`):* Removed stale `/ mu <= 20/3` from line 393 of `cycle11_probe.py`, re-froze `cycle11_probe.py` (`18,921` bytes, SHA-256 `cacdb5d04b0c9a93e59a7a444e06010edbfc7bce6b334b779dd2aacbde86a5f4`), and verified byte-for-byte embedding.
+  4. *Point 2 / Point 5 (recurrence vs. certified lookahead ranges & non-cofinality scope note):* Explicitly separated `0 ≤ n ≤ 272` (`s_rat` lookahead prefix range) and `0 ≤ s ≤ 259` (`bbpPartialSumRat_succ_add_self` / `v_{17}` denominator-jump checks) from `13 ≤ s ≤ 259` (`247`-step tail-certified `D_s` threshold table), and added an explicit finite-diagnostic non-cofinality scope note in [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §2(1).
+
+
+### Initial independent acceptance review (`gpt-6.3-astra`, thread `01a2b1c5-5e16-77e0-a476-563e76e35354`)
+
+- **Packet:** `/tmp/pi-m4-cycle11-review-20261226` against baseline `3821a886965c0f5c99d86e342c19b0f991e09862` (`diff.patch` `316,196` bytes, SHA-256 `073c7fe9c634fd82988565c0ca039953d146e66b89d27947c060a07a4d1041d6`; guides `AGENTS.md` `aa0b5e94...`, `docs/gemini-review.md` `aa856abb...`, `docs/code-reviews/lean-adversarial-review-prompt.md` `5e1ed89a...`, `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` `01bfcae9...` supplied in full).
+- **Execution & meter receipts:** Fresh read-only `codex exec -m gpt-6.3-astra --ephemeral --json -s read-only --no-subagents --web-search disabled --no-read-memories` (`0` shell/tool invocations, `input_tokens: 187,525`, `output_tokens: 8,996`, duration `4m43s`, exit `0`; `m4-usage` `93% → 93%`, `0` points drop, `credit_balance: "31793.4978140000"`). Raw response `/tmp/pi-m4-cycle11-review-20261226/review_response.md` (`25,474` bytes, SHA-256 `d58948108f28100071c75c8d205294d5a8495ed1c33ff6263c5ee771a7cf8df4`), quoted verbatim in full:
+
+> ## 1. Mathematical and strategic verdict
+>
+> **Recommend withholding Cycle 11 acceptance pending corrections to the paper arguments, checker documentation, and strategic conclusions.** I found no defect in the 18 new public Lean theorem contracts or their proof dependencies as supplied. The conditional supercritical criteria are mathematically substantive, and the unconditional one-sided thresholds strengthen the previous benchmark.
+>
+> The proposed `(S3)` parking decision is defensible as an investment decision. Several arguments offered in support of that decision are false or incomplete, including the cube-free witness, an asserted irrationality-exponent ceiling, and the completely monotone perturbation construction.
+>
+> ### Critical obligations
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Subshift membership, irrationality, injectivity and permanent avoidance | Supported by the supplied Lean proofs |
+> | Aligned occupancy, eventual factor membership and cofinal clustering | Supported in the forward direction |
+> | Sharp asymmetric universal thresholds | Supported by Lean, with an incorrect accompanying proof description |
+> | Supercritical norm dichotomy and parity locking | Supported by the supplied proofs |
+> | Rational BBP transfer without an explicit ε hypothesis | Supported conditionally, including the strict upper cutoff |
+> | Uncountably many critical avoiders in both offset classes | Credible paper result, subject to the qualifications below |
+> | Cube-free regime-*(iii)* witness | Refuted |
+> | Diophantine exclusion assessment | Partially supported. The claimed upper bound on approximation quality fails |
+> | Completely monotone perturbation obstruction | Unproved and inconsistent as stated |
+> | Cofinal BBP exceedance, `V`, `Hπ`, M4 and the conjecture | Open |
+>
+> ## 2. Defects
+>
+> ### D1 — High — The proposed cube-free witness contains a cube
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.1(3), §7.2, and corresponding claims in the handoff, plan, research log and embedded checker.
+>
+> For \(m=(1,2,2,\ldots)\), the proposed word begins
+>
+> \[
+> 0\,01\,01\,0110\,0110\cdots.
+> \]
+>
+> Positions 1 through 6 are `010101`, which is \((01)^3\).
+>
+> The checker tests for `000` and `111`. These exclude cubes of period one only. They cannot certify cube-freeness in the standard combinatorial sense.
+>
+> **Consequence:** The asserted cube-free example is false. The offset formula and regime-*(iii)* non-emptiness survive.
+>
+> **Repair:** Replace “cube-free” throughout with “contains neither `000` nor `111`” or “maximum constant-run length two.” Preserve the stronger cube-free question as unresolved if it matters strategically. Add the exhibited period-two cube as a discriminating check.
+>
+> **Confidence:** High. The counterexample follows directly from the defining concatenation.
+>
+> ### D2 — High — The completely monotone perturbation construction is inconsistent as stated
+>
+> **Location:** `docs/m4-thuemorse-subshift.md` §1.2(2), `docs/m4-handoff.md` Frame Card items 2–3, `docs/proof-plan.md` current M4 priorities, and Cycle 11 research-log conclusions.
+>
+> The paper claims a representation
+>
+> \[
+> x^*-\pi=\sum_{n\ge n_0}b_n16^{-n}
+> \]
+>
+> with completely monotone dyadic \(b_n\), for \(x^*=H(w)\in(0,1)\).
+>
+> Under the standard definition of complete monotonicity, \(b_n\ge0\). The right-hand side is nonnegative and the left-hand side is negative.
+>
+> There is a separate proximity problem. Every proposed \(x^*\) is outside \((\tau_{\rm TM},1-\tau_{\rm TM})\), whereas \(\{\pi\}\approx0.14159\) is inside it. Such targets cannot approximate \(\{\pi\}\) arbitrarily closely.
+>
+> The supplied paragraph also lacks a construction proving simultaneous realization of the prescribed sum, dyadic coefficients, complete monotonicity and exponential decay. Finally, a countermodel preserving selected invariants cannot establish that *every possible proof* must use one of exactly two other properties.
+>
+> **Consequence:** The claimed negative control and the necessity claim used to constrain Cycle 12 strategy are unsupported.
+>
+> **Repair:** Retract the construction as an established result until a complete argument specifies the integer lift or signed perturbation, moment representation, dyadic realization, preservation proofs and exact target sum. Even after such a construction, restrict the conclusion to insufficiency of the explicitly shared invariants. Retain fixed-degree rational structure and bounded 2-adic denominator valuation as candidate distinguishing properties.
+>
+> **Confidence:** High in the defect. A successful replacement construction is unverified.
+>
+> ### D3 — High — The periodic-approximation calculation supplies no upper bound of four on the achieved exponent
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.2(2), `docs/proof-plan.md` Scout row, and `docs/research-log.md` Cycle 11.
+>
+> The argument uses agreement through \(|U|+2|V|\) digits and cancellation of the complementary half-block factor to claim that the periodic approximants reach exponent ratio **at most**
+>
+> \[
+> \frac{|U|+2|V|}{|U|+|V|/2}.
+> \]
+>
+> Agreement through a specified number of digits gives an **upper bound on the error**, while the proposed denominator gives an **upper bound on the reduced denominator**. Neither gives an upper bound on approximation quality.
+>
+> There is a direct counterexample within the documented family. Set \(m_i=30\) at multiples of eight and \(m_i=2\) elsewhere. At large \(k\) divisible by eight, write \(V=2^k\) for the block length and \(U=S_k^{\min}\). Then
+>
+> \[
+> \frac UV<2+\frac{28}{255}.
+> \]
+>
+> The periodic continuation agrees through at least \(U+30V\) digits. Even without half-block cancellation, its denominator is below \(16^{U+V}\). This gives an approximation exponent exceeding
+>
+> \[
+> \frac{2+28/255+30}{2+28/255+1}>10.
+> \]
+>
+> Thus bounded multiplicities already permit substantially better approximations than the asserted ceiling.
+>
+> Even the stated \(8/5\) calculation for \(u_*(2)\) misses the additional matching block at the beginning of \(B_{k+1}=B_k\overline{B_k}\).
+>
+> **Consequence:** The claimed uniform obstruction to irrationality-measure arguments fails. Bugeaud’s result for the Thue–Morse constant remains relevant to the unrestricted exclusion question.
+>
+> **Repair:** Describe the displayed ratio as the strength guaranteed by the particular two-copy estimate. Remove the upper-bound conclusion. Distinguish the unrestricted avoidance class, the nonautomatic subclass, and individual high-multiplicity families when recording what irrationality-measure information can exclude.
+>
+> **Confidence:** High.
+>
+> ### D4 — High — The advertised ω-limit equivalence exceeds the Lean result and is false as a converse
+>
+> **Location:** `ThueMorseSubshift.lean` module introduction and `irrational_critical_avoidance_omega_limit_tmSubshift` docstring, `docs/m4-thuemorse-subshift.md` §1.1(2), blueprint and research log.
+>
+> The Lean theorem proves that irrationality and eventual critical avoidance imply two conclusions:
+>
+> 1. Every fixed-length late factor belongs to the Thue–Morse language.
+> 2. Every \(H(w)\), \(w\in\Omega_{\rm TM}\), is a cofinal cluster point.
+>
+> It proves no reverse implication.
+>
+> Indeed, consider the infinite word
+>
+> \[
+> u=\prod_{k\ge1}\mu^k(0111).
+> \]
+>
+> For any fixed factor length, sufficiently late factors lie within at most two aligned depth-\(K\) blocks for suitably large fixed \(K\). All four binary block pairs occur in Thue–Morse. Hence the eventual-language conclusion holds. Arbitrarily large copies of \(\mu^k(0)\) give the required clustering at every subshift value.
+>
+> But the suffix beginning at each displayed factor starts with \(\mu^k(0111)\), which lexicographically exceeds the Thue–Morse prefix \(\mu^k(0110)\) while starting with zero. These give cofinally many critical-interval visits. The word is aperiodic because it contains arbitrarily long Thue–Morse prefixes arbitrarily late.
+>
+> **Consequence:** Even equality of the ω-limit set with the Thue–Morse image would not characterize eventual critical avoidance.
+>
+> **Repair:** Use “necessary ω-limit consequences of irrational critical avoidance.” If desired, separately prove the forward equality of the ω-limit set using compactness and eventual factor membership. Avoid claiming the converse. No theorem statement needs weakening.
+>
+> **Confidence:** High.
+>
+> ### D5 — Medium–high — The proposed three-regime classification is neither disjoint nor exhaustive
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.1(1–2), with implications for the Scout status summaries.
+>
+> The canonical sum formula is credible. The claimed exact reduction to three regimes is incorrect.
+>
+> - The zero multiplicity sequence belongs to both the stated regimes (i) and (ii).
+> - The valid family \(m=(2,1,1,\ldots)\) gives
+>   \[
+>   S_K^{\min}=2+\sum_{i=1}^{K-1}2^i=2^K.
+>   \]
+>   It has unbounded offsets, fails the strict subshift-alignment bound and has bounded excess. It belongs to none of the three stated regimes.
+>
+> There is also a problem with the assertion that bounded offsets inside \(\Omega_{\rm TM}\) occur only on the forward shift/complement orbit of \(t\). For example, \(0t\) belongs to the one-sided subshift and has bounded offsets. It cannot be a forward shift of \(t\) or its complement, since that would force periodicity or eventual complement-periodicity of \(t\).
+>
+> **Repair:** Treat the three tests as predicates unless a genuine partition is needed. For a partition, separate bounded offsets, unbounded strictly subshift-aligned offsets, unbounded offsets with bounded excess but failure of strict alignment, and unbounded excess. Replace the forward-orbit exception with the countable class of words eventually equal to \(t\) or its complement, with the relevant shifts allowed.
+>
+> **Confidence:** High.
+>
+> ### D6 — Medium–high — The conditional positive-tail disjunction does not establish cofinality of its selected witnesses
+>
+> **Location:** `docs/m4-thuemorse-subshift.md` §1.2(1).
+>
+> The argument establishes an upper bound on
+>
+> \[
+> n_k=N_0+S_k^{\min}+j_k2^k.
+> \]
+>
+> It also needs \(n_k\) to tend to infinity, or at least to be unbounded.
+>
+> The prescribed choice \(j_k=0\) whenever \(v_k(0)=1\) fails this requirement for the complemented Thue–Morse fixed point. In that case \(S_k^{\min}=0\), \(v_k=\bar t\), and every selected \(n_k=N_0\).
+>
+> Finite irrationality measure does not eliminate this example.
+>
+> **Repair:** Select a positive index carrying a one. For a word starting with zero, the first one already has positive index. For a word starting with one, take the first one after its initial transition and subsequent zero-run. The latter run has length at most two by the no-triple argument. Consequently one can arrange
+>
+> \[
+> 1\le j_k\le m_k+3.
+> \]
+>
+> This preserves the required exponential upper bound while giving \(n_k\ge2^k\).
+>
+> **Confidence:** High in the gap and the proposed paper repair. The repair has not been executed or formalized.
+>
+> ### D7 — Medium — The documented asymmetric-threshold proof misstates both the implication and the Lean construction
+>
+> **Location:** `docs/m4-thuemorse-subshift.md` §1.1(3).
+>
+> Avoidance of \((a,1-\tau_{\rm TM})\) for \(a<\tau_{\rm TM}\) implies avoidance of the **critical** interval. It does not give the claimed containment-based avoidance of the enlarged symmetric interval \((\eta,1-\eta)\).
+>
+> The Lean proof correctly uses `hall_tm`, takes \(K=k+3\), chooses a zero in \(v_K\), and uses `wordMu_iter_prefix_eq_of_zero`. The prose instead specifies \(K=k+2\), a two-block argument, and occurrences involving a one.
+>
+> **Repair:** Rewrite this paragraph using the actual `hall_tm`, \(K=k+3\), \(j_0\), and \(3\cdot2^k\) construction. The quantitative undercut is a valid additional paper observation if justified separately.
+>
+> **Confidence:** High. The Lean theorem itself is sound on inspection.
+>
+> ### D8 — Medium — The stated parity trigger is reversed, and the Frame Card loses the eventual quantifier
+>
+> **Location:** `docs/m4-thuemorse-subshift.md` §1.1(4), `docs/m4-handoff.md` Frame Card item 2.
+>
+> In \(\mu(v)\), the pair across a block boundary is
+>
+> \[
+> (1-v_q,v_{q+1}).
+> \]
+>
+> It is a doublet precisely when \(v_{q+1}\ne v_q\). The prose says a doublet in the desubstituted word triggers the band. The Lean proof correctly uses `hex_vtrans`.
+>
+> The Frame Card additionally claims the forbidden bands can “never” be reached. The theorem guarantees exclusion **eventually**, and its observable is the circle norm.
+>
+> For a concrete separating example, take \(x=(1+\tau_{\rm TM})/16\). From index one onward its orbit is the critical avoider’s orbit, while at index zero its 17-multiple has circle norm above \(271/4096\).
+>
+> **Repair:** Replace the trigger with a transition in the desubstituted word. State that all sufficiently late circle norms avoid the specified bands.
+>
+> **Confidence:** High.
+>
+> ### D9 — Medium — The frozen checker states a false scaled-tail estimate
+>
+> **Location:** `docs/m4-thuemorse-subshift.md` §3.1, `cycle11_probe.py`, Part A2 immediately before `pi16s_lo`.
+>
+> The comment asserts
+>
+> \[
+> 0\le\operatorname{bbpTail}(n)\le\frac1{15\cdot16^n}.
+> \]
+>
+> The definition is the scaled tail. Its decay is polynomial. The supplied positive-coefficient estimate already contradicts the comment at \(n=4\).
+>
+> The executed enclosure instead uses
+>
+> \[
+> 16^s\pi=\frac{S_{s+L}}{16^L}
+>        +\frac{\operatorname{bbpTail}(s+L)}{16^L},
+> \]
+>
+> together with \(0\le\operatorname{bbpTail}(s+L)<1\). That argument is valid.
+>
+> **Consequence:** The false comment does not invalidate the reported lookahead classification.
+>
+> **Repair:** Correct the comment to the scaled-tail bound \(0\le\operatorname{bbpTail}(n)<1/15\), which follows from the stated coefficient argument. Reconcile the frozen source hash if correcting the embedded artifact, or explicitly annotate the historical snapshot.
+>
+> **Confidence:** High.
+>
+> ### D10 — Medium — The 17-adic “jump” receipt reports record highs only
+>
+> **Location:** `docs/m4-thuemorse-subshift.md` §2(1), embedded checker Part A2, receipt and downstream status records.
+>
+> `prev_v17` is updated only when the current value exceeds it. The checker therefore records strict running maxima.
+>
+> There are additional consecutive-index increases. For example, the factor 17 introduced at \(s=1\) disappears from the next observable because multiplication by 17 clears the existing denominator contribution. At \(s=7\), \(A(8)\) introduces a new denominator factor 17 through \(8\cdot8+4=68\). The resulting rise is omitted.
+>
+> **Repair:** Call `[(1,1),(35,2)]` the record-high valuation events throughout. If consecutive jumps matter, update the previous valuation unconditionally and report those separately.
+>
+> **Confidence:** High.
+>
+> ### D11 — Medium — Finite Scout checks are credited with infinite-word verification
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.2(1), `docs/m4-thuemorse-subshift.md` §2(2), and research-log Part B.
+>
+> `check_tm_lex_prefix` compares finite available suffixes. `minimal_desubst_offsets` finds a candidate using 64 pairs and subsequently validates all available complete pairs. Neither establishes an infinite lexicographic bound or an infinite desubstitution identity independently.
+>
+> The exact arithmetic is useful evidence. The paper argument supplies the unbounded conclusion.
+>
+> **Repair:** Describe the program as checking finite prefixes against predicted offsets, including finite witnesses rejecting earlier offsets. Attribute the infinite result to the paper proof. Add the missing justification that every other valid first-level offset has the same parity and is at least \(m\), hence equals \(m+2q\); desubstitution then gives the minimal-offset recursion.
+>
+> **Confidence:** High.
+>
+> ### D12 — Low — The boundary-check comment claims two uninstantiated indices
+>
+> **Location:** `Test.lean`, `ThueMorseSubshiftAudit`, concrete boundary example 2.
+>
+> The comment lists lacunary avoidance at `n = 0, 1, 2, 3`. The example instantiates `.1 0` and `.1 3` only.
+>
+> **Repair:** Correct the comment to `0, 3`, or add explicit applications at `1` and `2`. The blueprint already gives the accurate pair.
+>
+> **Confidence:** High.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — Simplify the asymmetric-threshold proof through the existing clustering theorem
+>
+> **Location:** `ThueMorseSubshift.lean`, Section 3.
+>
+> Under the assumed failure of the left-relaxed theorem, critical avoidance follows. Apply the clustering theorem to \(w=t\) with radius smaller than both \(\tau_{\rm TM}-a\) and \(1-2\tau_{\rm TM}\). This directly supplies a contradictory visit. The complemented word handles the right side, or the existing negation argument can remain.
+>
+> This could remove several private identities and the long explicit undercut construction. The existing construction has independent value if the quantitative undercut will be used later.
+>
+> **Scope:** Current module simplification or later cleanup. Untested Lean proposal.
+>
+> ### I2 — Reuse the existing rational positivity theorem
+>
+> **Location:** `ThueMorseSubshift.lean`, `bbpCoeff_nonneg`.
+>
+> `RationalPrefix.lean` already supplies `bbpCoeffRat_pos` and `cast_bbpCoeffRat`. A cast of the positive rational statement should replace the separate polynomial numerator calculation.
+>
+> **Benefit:** Smaller proof and one authoritative positivity argument.
+>
+> **Scope:** Current module. Untested Lean proposal.
+>
+> ### I3 — Consolidate duplicated supercritical no-triple premises
+>
+> **Location:** `irrational_avoid_supercritical_seventeen_norm_dichotomy` and `irrational_avoid_supercritical_locked_parity`.
+>
+> Both reconstruct essentially identical `hno0111`, `hno1000`, and first-transition arguments. Extracting a private lemma would reduce the risk that the geometric threshold changes in one consumer only.
+>
+> **Scope:** Current module or subsequent maintenance. No public interface change required.
+>
+> ### I4 — Make the checker’s boundary assertions directly match the reported classifications
+>
+> **Location:** `cycle11_probe.py`, Parts A2–B.
+>
+> - Check the upper edge of the closed forbidden gap with an explicit `≤` comparison or certify strict separation at all three boundaries.
+> - Assert the reported minimum threshold margin using exact fractions.
+> - Distinguish finite lexicographic equality from a strict comparison when the suffix ends.
+> - Include the final possible offset in `range(max_start + 1)`.
+>
+> The current irrational real observable cannot equal the rational thresholds, and the rational denominator properties also help exclude equality. Direct checks would make that reasoning local to the checker.
+>
+> **Scope:** Next checker revision. Low implementation cost, with reproducibility costs from re-freezing the artifact.
+>
+> ### I5 — Preserve a precise distinction between sufficient criteria and direct visitation progress
+>
+> **Location:** `docs/proof-plan.md`, Cycle 12 priorities.
+>
+> The upper-wall criterion is worth retaining as a conditional consumer. Its decisive missing input is an independent mechanism forcing infinitely many upper-wall hits. Further finite hit counts would have little discriminatory value for that obligation.
+>
+> The proposed Cycle 12 assessment should retain its requirement for a non-reformulative mechanism and preserve `R_same = 2`, without the necessity restriction challenged in D2.
+>
+> **Scope:** Current strategic wording and next scheduled review.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q1 — External theorem citations and numerical precision
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.2(2).
+>
+> The supplied Bugeaud citation appears inconsistent with the usual reference for *On the rational approximation to the Thue–Morse–Mahler numbers*, published in *Annales de l'Institut Fourier* in 2011. The Zeilberger–Zudilin bound is commonly given near \(7.103205334137\ldots\), which does not by itself imply the downward-rounded inequality \(\mu(\pi)\le7.1032\).
+>
+> **Smallest resolving check:** Supply the original theorem statements and precise bibliographic references. Verify that the Bugeaud theorem covers the base-16 digit encoding, including the rational scaling by 15. Use an outward-rounded bound such as \(7.104\), or simply \(<8\), if supported.
+>
+> **Dependent conclusion:** The numerical Diophantine screen. The qualitative use of a finite bound below eight appears robust.
+>
+> ### Q2 — Exact meaning and countability of “non-2-Mahler”
+>
+> **Location:** Scout §7.1(1).
+>
+> The countability argument requires a precise class of functions, coefficient fields and evaluation points. Countably many functional equations alone do not imply countably many solutions. For instance, \(f(z)=f(z^2)\) admits arbitrary constant solutions without coefficient restrictions.
+>
+> **Smallest resolving check:** Define whether the claim concerns the digit generating function or the real value of a Mahler function at an algebraic point. State the standard algebraic coefficient restrictions and the finite-initial-data or other countability argument for that class.
+>
+> **Dependent conclusion:** The advertised non-2-Mahler refinement. The continuum of nonautomatic transcendental avoiders follows independently of this issue.
+>
+> ### Q3 — The named one-sided countermodel application
+>
+> **Location:** `docs/m4-thuemorse-subshift.md` §1.1(2), roadmap and research log.
+>
+> The new pair-occupancy theorem excludes any irrational orbit eventually confined to one side. The specific `CancellingDipoleCountermodel` declarations establishing that premise were outside the supplied upstream excerpts.
+>
+> **Smallest resolving check:** Supply its exact irrationality and eventual one-sided orbit signatures, with the relevant interval inclusion.
+>
+> **Dependent conclusion:** The named application only. The general pair-occupancy result is unaffected.
+>
+> ### Q4 — Remaining scope of the combined Diophantine exclusion
+>
+> **Location:** Scout §7.2(2–3).
+>
+> The example \(\mu(\tau_{\rm TM})=2\) addresses a universal lower-bound exclusion across all critical avoiders. The Thue–Morse word itself is automatic. That example does not settle whether a joint nonautomaticity and irrationality-measure screen could exclude a narrower subclass.
+>
+> **Smallest resolving check:** Either restrict the parking rationale to the standalone tests actually considered, or supply an appropriate nonautomatic avoidance example with a verified sufficiently small irrationality exponent.
+>
+> **Dependent conclusion:** The reach of the parking rationale. Restricting it to the tested standalone constructions is sufficient for the present investment decision.
+>
+> ## 5. Coverage and limitations
+>
+> ### Scope examined
+>
+> I inspected the supplied 11-path index patch against baseline `3821a886965c0f5c99d86e342c19b0f991e09862` on `m4/bbp-5adic`, including the new module, root export, complete added audit section, embedded Python source and receipt, Scout arguments, and changed roadmap and status records.
+>
+> The supplied patch identification is 316,196 bytes with SHA-256 `073c7fe9c634fd82988565c0ca039953d146e66b89d27947c060a07a4d1041d6`.
+>
+> ### Governance and guides applied
+>
+> I read the following supplied texts in full. These are the supplied hashes.
+>
+> | Document | SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> ### Direct inspection
+>
+> I traced the public definitions and 18 theorem statements, their ordinary hypotheses, the supplied upstream definitions and threshold results, and the corresponding full-type audits and axiom guards.
+>
+> In particular, the subshift prefix predicate correctly captures all finite factors through shift closure. The occupancy theorem retains one common alignment witness. The supercritical proof uses the required strict separation below \(271/4352\), and the rational transfer uses vanishing tails with a positive margin chosen internally for each requested cutoff. The two final criteria retain their cofinal hypotheses. Their conclusions permit separate π and recurrence witnesses, as documented.
+>
+> I also examined the checker’s recurrence indexing, interval arithmetic, finite controls, offset algorithm, and the mathematical implications of the Scout constructions. The counterexamples above are direct mathematical observations.
+>
+> ### Caller-supplied evidence
+>
+> I credit the reported successful `lake build`, `lake env lean Test.lean`, 448 guarded axiom checks, reachability and import audits, normal and optimized Python runs, 39 unit tests, documentation check, cached diff check and append-only verification as caller receipts.
+>
+> I did not independently execute or recompute those checks, hashes, timings or usage readings.
+>
+> ### Host boundary and acceptance status
+>
+> No tools, shell commands, builds, network access, meter calls, file modifications or delegation were used. External citations and unavailable surrounding modules remain subject to the stated evidence limitations.
+>
+> **Final disposition:** The Lean Core is supported on inspection. The full mixed Cycle 11 acceptance gate remains blocked by the paper and reporting defects above. The finite diagnostics establish useful separation on their tested windows. No supplied result discharges cofinal BBP exceedance, `V`, `Hπ`, M4 or `PiHexadecimalDisjunctivity`.
+
+#### Caller dispositions on Initial Review (`01a2b1c5-5e16-77e0-a476-563e76e35354`)
+
+- **D1 (High — `u_*(1, 2, 2, ...)` contains `(01)^3` at indices `1..6`; replace `"cube-free"` with `"run-bounded"` / avoiding `000` and `111`) — Resolved:** Replaced `"cube-free"` throughout [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.1(3) & §7.2, [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), [`research-log.md`](../research-log.md), and `cycle11_probe_v2.py` with `"run-bounded"` (`"avoids both 000 and 111 globally across all indices ≥ 0 so maximum constant-run length is 2, while containing the period-2 cube (01)^3 at indices 1..6"`), noted whether a genuinely cube-free regime-*(iii)* witness exists as an unresolved combinatorial subquestion, and added an explicit assertion `u_star_122[1:7] == [0, 1, 0, 1, 0, 1]` + receipt lines `U_STAR_122_PERIOD2_CUBE_AT_1_6=True` and `SCOUT_S3=u_*(1,2,2,...):lex512_lt=512,lex512_eq=0,000=False,111=False,S_min=[1, 5, 13, 29, 61, 125]` in `cycle11_probe_v2.py` / `receipt_v2.txt`.
+- **D2 (High — Retract inconsistent informal `x^* - π = ∑ b_n 16^{-n}` completely monotone dyadic perturbation sketch and necessity claim) — Resolved:** Retracted Astra `01a2b189`'s informal completely monotone dyadic perturbation sketch and the `"every proof must use one of exactly two invariants"` necessity claim across [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §1.2(2), [`m4-handoff.md`](../m4-handoff.md) Frame Card & §Cycle 11 summary, [`proof-plan.md`](../proof-plan.md), and [`research-log.md`](../research-log.md), explicitly recording why the sketch fails as stated (`x^* - π < 0` for `x^* ∈ (0, 1)` vs. `b_n ≥ 0`; permanently avoiding subshift targets `x^* ∈ H(Ω_TM)` lie outside `(τ_TM, 1 - τ_TM)` and are bounded away from `{π} ≈ 0.14159 ∈ (τ_TM, 1 - τ_TM)`—whereas eventual critical avoiders `x_L = (⌊16^L {π}⌋ + τ_TM) / 16^L` can approximate `{π}` within `16^{-L}` per `D13`—plus unproved simultaneous realization and absence of any logical necessity meta-theorem) while retaining fixed-degree rational structure (`A(n) ∈ ℚ(n)`) and bounded `2`-adic denominator valuation (`v_2(den(A(n))) ≤ 1`) strictly as candidate distinguishing properties.
+- **D3 (High — Periodic-approximation calculation gives a lower bound, not an upper bound `≤ 4`; `m_i = 30` on `8 ∣ i` and `m_i = 2` elsewhere exceeds `10`) — Resolved:** Removed the false `≤ 4` periodic-approximation upper-bound claim across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.2(2), [`proof-plan.md`](../proof-plan.md), and [`research-log.md`](../research-log.md); recorded the exact two-copy prefix-square guarantee as a lower bound `(|U_k| + 2|V_k|) / (|U_k| + |V_k|) ∈ (5/4, 2]` on the selected `Ω_TM` squares (`|U_k| < 3|V_k|`) and `> 1 + 1/(B + 1)` on bounded-multiplicity `1 ≤ m_i ≤ B` in `u_*(m)` (`D14`), proved the self-contained uniform upper bound `μ(H(u)) ≤ 6 < 7.10321` across all `u ∈ Ω_TM` (`I6`, alongside Bugeaud's sharper `μ(τ_TM) = 2` background citation), and explicitly included the high-multiplicity example `m_i = 30` when `8 ∣ i` and `m_i = 2` otherwise achieving periodic-approximation exponent `> (2 + 28/255 + 30) / (3 + 28/255) > 10 > 7.10321`.
+- **D4 (High — `irrational_critical_avoidance_omega_limit_tmSubshift` proves forward necessary consequences only; converse fails on `u = ∏_{k ≥ 1} μ^k(0111)`) — Resolved:** Replaced `"ω-limit characterization/equivalence"` with `"Necessary Ω_TM ω-limit consequences"` in [`ThueMorseSubshift.lean`](../../PiDisjunctivity/BBP/ThueMorseSubshift.lean) (module header and `irrational_critical_avoidance_omega_limit_tmSubshift` docstring), [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §1.1(2), [`proof-blueprint.md`](../proof-blueprint.md), and [`research-log.md`](../research-log.md), and documented the explicit `u = ∏_{k ≥ 1} μ^k(0111)` counterexample showing that eventual `Ω_TM` local-factor membership plus `H(Ω_TM)` cofinal clustering does not imply eventual critical avoidance.
+- **D5 (Medium–high — Three-regime offset classification was neither disjoint nor exhaustive; `0 t ∈ Ω_TM` has bounded offsets outside forward shift/complement orbit of `t`) — Resolved:** Replaced the overlapping 3-way list in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.1(2) (and downstream summaries in [`proof-plan.md`](../proof-plan.md) and [`research-log.md`](../research-log.md)) with an explicit 4-way pairwise-disjoint, exhaustive partition of aperiodic `SatisfiesTMLexBound` words: *(i)* bounded `S_k^min(u) = S` eventually (`u_{≥ S} ∈ {t, t̄}`, countable, explicitly noting `0 t ∈ Ω_TM` has `S_k^min(0 t) = 1` for all `k ≥ 1` without lying on the forward shift/complement orbit of `t`), *(ii)* unbounded strictly `Ω_TM`-aligned `S_k^min(u) < 2^k` for all `k ≥ 1` with `sup_k S_k^min = ∞` (individual depth offsets may vanish, e.g. `σ^2 t ∈ Ω_TM` has `S_1^min = 0` and `S_k^min = 2^k - 2` for `k ≥ 2`; `D15`), *(ii')* unbounded failing strict `< 2^k` alignment with bounded excess `sup_k (S_k^min - 2^k) < ∞` (e.g. `m = (2, 1, 1, ...)` giving `S_K^min = 2^K`), and *(iii)* unbounded excess `sup_k (S_k^min - 2^k) = ∞`.
+- **D6 (Medium–high — Cofinality `n_k → ∞` in conditional positive-tail disjunction §1.2(1) failed at `v_k = t̄` when `j_k = 0`) — Resolved:** Updated [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §1.2(1) to always select a strictly positive index `j_k ≥ 1` with `v_k(j_k) = 1` (`j_k = r_k ∈ [1, m_k + 1]` when `v_k(0) = 0`; `j_k = r_k + s_k ∈ [2, m_k + 3]` with `s_k ∈ {1, 2}` by `1000`-avoidance of `v_k` when `v_k(0) = 1`), guaranteeing `1 ≤ j_k ≤ m_k + 3`, `n_k = N_0 + S_k^min + j_k 2^k ≥ 2^k → ∞`, and preservation of the `O(M^k)` exponential upper bound against `16 ^ (2 ^ (k - 1))`.
+- **D7 (Medium — Asymmetric-threshold prose misstated containment and the Lean proof construction; simplified further via `I1`) — Resolved:** Simplified both `irrational_cofinal_fract_mem_Ioo_left_thueMorse` and `irrational_cofinal_fract_mem_Ioo_right_thueMorse` in [`ThueMorseSubshift.lean`](../../PiDisjunctivity/BBP/ThueMorseSubshift.lean) (`I1`) to route directly through `irrational_critical_avoidance_omega_limit_tmSubshift` applied to `w = thueMorseBit` (`tmHexVal_thueMorseBit : H(t) = τ_TM`) and `w = 1 - thueMorseBit` (`H(t̄) = 1 - τ_TM`) with exact radius `ε = min (τ_TM - a) (1 - 2 * τ_TM) > 0` (resp. `min (b - (1 - τ_TM)) (1 - 2 * τ_TM) > 0`, relying on strict `< ε`, `D19`), and rewrote [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §1.1(3) to match the exact containment `Ioo τ_TM (1 - τ_TM) ⊆ Ioo a (1 - τ_TM)` and the exact `Ω_TM`-clustering proof.
+- **D8 (Medium — Desubstituted transition vs. doublet trigger in §1.1(4) and missing `"eventually"` / circle-norm qualifier in Frame Card) — Resolved:** Corrected [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §1.1(4) to state that a **transition** `v(q + 1) ≠ v(q)` in the desubstituted word `v` creates the block-boundary doublet `(1 - v(q), v(q + 1))` in `μ(v)` triggering the **doublet band `[17 * (1 - 16 * τ'), 17 * τ' / 16]`** (strictly above `1/16` and below `271/4096`, `D15`) on the opposite parity, and updated Frame Card item 2 in [`m4-handoff.md`](../m4-handoff.md) to state explicitly that all **sufficiently late** circle norms `‖17 · 16^s · x‖` must avoid `[15/256, 1/16]` and `[271/4096, 1/2]` (citing `x = (1 + τ_TM) / 16` at `s = 0` as the transient counterexample to `"never"`).
+- **D9 (Medium — Scaled-tail comment in checker Part A2 wrote `1 / (15 · 16^n)` instead of `< 1 / 15`) — Resolved:** Corrected the Part A2 comment in `/tmp/pi-m4-cycle11-probes-20261226/cycle11_probe_v2.py` (`21,377` bytes, SHA-256 `4bb552c0b2a132da61b0920bb36cb650ccd9d9c8ccac06cf560dd241ca135bf8`) to `0 < bbpTail(n) < 1 / 15 < 1` (so `0 < bbpTail(s + L) / 16^L < 1 / 16^L`), re-froze `cycle11_probe_v2.py` and `receipt_v2.txt` (`1,357` bytes, SHA-256 `c2a88d5f9ea1e793ed96d41b3437773b2c3a164b8d25e21ad4127c0b2222e70a`), and embedded both byte-for-byte in [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §3.
+- **D10 (Medium — `v_{17}` receipt reported record-high running maxima only) — Resolved:** Updated `cycle11_probe_v2.py`, `receipt_v2.txt`, [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §2(1), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) to label `[(1, 1), (35, 2)]` explicitly via receipt line `BBP_V17_RECORD_HIGHS=[(1, 1), (35, 2)]` (strict running maxima of the nonnegative reduced-denominator valuation `d_{17}(s) := v_{17}(den(17 * S_s^(A) + A(s + 1)))`, `D15`) AND track unconditional step-over-step increases `d_{17}(s) > d_{17}(s - 1)` across `1 ≤ s ≤ 259`, reporting receipt line `BBP_V17_STEP_INCREASES_COUNT=17 first5=[(1, 0, 1), (7, 0, 1), (9, 0, 1), (11, 0, 1), (18, 0, 1)]` (`D21`, explaining why `17 · S_s + A(s + 1)` clears a single `17` denominator factor on the next step unless a fresh `8(s + 1) + j ≡ 0 (mod 17)` denominator arrives, such as `s = 7` via `8 · 8 + 4 = 68 = 4 · 17`).
+- **D11 (Medium — Distinguish finite-prefix Python checks from paper proofs of infinite `SatisfiesTMLexBound` / `S_k^min` recursion, and supply parity/minimality proof) — Resolved:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.1(2) & §7.2(1), [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §2(2), and [`research-log.md`](../research-log.md) to attribute the infinite-word `SatisfiesTMLexBound` and `S_k^min = ∑_{i < k} m_i 2^i` theorems strictly to the §7.1 paper proofs while describing `cycle11_probe_v2.py` as finite-prefix verification (including explicit misaligned-pair rejection witnesses for `< found_s`), and added the exact parity/minimality lemma in §7.1(2) proving every valid depth-`1` desubstitution offset `s` of an aperiodic word `v = a^m μ(v')` satisfies `s ≡ m (mod 2)` and `s ≥ m` (via `v'(q + 1) ≠ v'(q)` forcing an odd-aligned doublet at `m + 2q + 1`, plus `a^{m - s}` parity contradiction for `s < m`), so `s = m + 2q` and `S_{k+1}^min(u) = m_0 + 2 S_k^min(v_1)`.
+- **D12 (Low — `Test.lean` boundary example 2 comment listed `n = 0, 1, 2, 3` while instantiating `.1 0` and `.1 3` only) — Resolved:** Added explicit instantiations `lacunaryHexZeroFConst_avoid_one_sixteenth_and_visit_thueMorse.1 1` and `.1 2` alongside `.1 0` and `.1 3` in `Test.lean` (`section ThueMorseSubshiftAudit`, boundary example 2) and re-verified `lake env lean Test.lean` (exit `0`, `0` warnings).
+- **I1 (Nonblocking — Simplify asymmetric-threshold proofs via `irrational_critical_avoidance_omega_limit_tmSubshift`) — Implemented:** Replaced the long explicit depth-`k + 3` undercut proofs of `irrational_cofinal_fract_mem_Ioo_left_thueMorse` and `irrational_cofinal_fract_mem_Ioo_right_thueMorse` (and pruned their now-unused private undercut helpers) in [`ThueMorseSubshift.lean`](../../PiDisjunctivity/BBP/ThueMorseSubshift.lean) with the short `Ω_TM`-clustering proof at `w = thueMorseBit` and `w = 1 - thueMorseBit`.
+- **I2 (Nonblocking — Reuse `cast_bbpCoeffRat` and `bbpCoeffRat_pos` in `bbpCoeff_nonneg`) — Implemented:** Replaced the polynomial denominator positivity proof of `bbpCoeff_nonneg` in [`ThueMorseSubshift.lean`](../../PiDisjunctivity/BBP/ThueMorseSubshift.lean) with a 3-line cast of `bbpCoeffRat_pos` via `cast_bbpCoeffRat`.
+- **I3 (Nonblocking — Consolidate duplicated supercritical `hno0111`, `hno1000`, and first-transition setup) — Implemented:** Extracted private lemma `supercritical_avoid_word_and_no_triple` in [`ThueMorseSubshift.lean`](../../PiDisjunctivity/BBP/ThueMorseSubshift.lean) and shared it across both `irrational_avoid_supercritical_seventeen_norm_dichotomy` and `irrational_avoid_supercritical_locked_parity`. Together `I1`–`I3` reduced `ThueMorseSubshift.lean` by `149` lines (`2,806 → 2,657` LOC; `92 → 90` declarations, `0` unreachable private declarations, `lake build` `7,633` jobs exit `0`, `0` warnings).
+- **I4 (Nonblocking — Harden `cycle11_probe_v2.py` boundary assertions, exact `min_thresh_margin` fraction check, `lex512_lt` vs. `lex512_eq` split, and `range(max_start + 1)`) — Implemented:** Updated `cycle11_probe_v2.py` to assert strict boundary separation (`hi < 15/256` or `lo > 1/16`, and `hi < 271/4096` or `lo > 271/4096`) at all `247` certified steps, assert exact `Fraction(390240, 10**9) <= min_thresh_margin < Fraction(390241, 10**9)`, distinguish strict `< t` termination (`lex512_lt`) from prefix-exhaustion equality (`lex512_eq`), and scan `range(max_start + 1)` with explicit `< found_s` misaligned-pair witness certification (`python3` and `python3 -O` both checked as desired).
+- **I5 (Nonblocking — Preserve precise distinction between conditional supercritical criteria and direct visitation progress in `proof-plan.md` ahead of Cycle 12) — Implemented:** Updated [`proof-plan.md`](../proof-plan.md) `#current-m4-priorities` to distinguish `bbp_supercritical_mem_Ioo_of_parity_free_gap_or_upper_wall` (retained conditional consumer whose decisive missing input is an independent analytic/arithmetic mechanism forcing cofinally many upper-wall/gap hits, not further finite hit censuses) from direct `V` phase-selection progress (`R_same = 2` preserved), without the retracted `D2` necessity restriction.
+- **Q1 (External citations for Bugeaud 2011 and outward-rounded Zeilberger–Zudilin 2020 bound) — Resolved:** Supplied exact primary-source-audited bibliographic citation for D. Zeilberger & W. Zudilin, *"The irrationality measure of π is at most 7.103205334137..."*, *Mosc. J. Comb. Number Theory* **9** (2020), no. 4, 407–419 (`arXiv:1912.06345v2` p. 1, visually audited in [`m4-shared-residuals.md`](../m4-shared-residuals.md)), using outward-rounded `μ(π) < 7.10321 < 8` throughout, and replaced any mathematical or page-level reliance on Y. Bugeaud, *Ann. Inst. Fourier (Grenoble)* **61** (2011), no. 5, 2065–2076 (whose primary PDF is not cached in-repo, `Q6`) with the self-contained uniform proofs `μ(H(u)) ≤ 6` across all `u ∈ Ω_TM` (`I6`, including `u = t`) and `μ(H(u_*(m))) ≤ 5` across `2^{\aleph_0}` run-bounded regime-*(iii)* words (`I9`) in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.2(2).
+- **Q2 (Exact meaning and countability proof of `"non-2-Mahler"` `∉ 𝓜_2`) — Resolved:** Explicitly referenced and restated the project's existing definition of the countable `2`-Mahler value set `𝓜_2 ⊂ ℝ` from [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §3.3 (real values `f(z_0)` at algebraic evaluation points `z_0 ∈ \overline{ℚ}` inside the disk of convergence of `f(z) = ∑_{n ≥ 0} c_n z^n ∈ \overline{ℚ}[[z]]` satisfying `∑_{i=0}^d P_i(z) f(z^{2^i}) = 0` with `P_i ∈ \overline{ℚ}[z]` not all zero) in §7.1(1), together with the smallest-nonzero-index coefficient-extraction countability proof (`i_0 = min {i : P_i ≠ 0}`, `P_{i_0}(z) = z^v Q(z)` with `Q(0) ≠ 0`, equating `[z^{v + 2^{i_0} n}]` so `Q(0) c_n` is uniquely determined by `c_m` for `m < n` once `n ≥ N_1`, avoiding invalid `i_0 = 0` normalization on equations like `z f(z) - f(z^2) = 0`, `D16`).
+- **Q3 (`CancellingDipoleCountermodel` relationship to one-sided critical avoidance) — Resolved:** Inspected `PiDisjunctivity/BBP/CancellingDipoleCountermodel.lean` directly (`PiDisjunctivity.dipoleLimit_fract_mem_Icc (K : ℕ) (b : ℕ → Bool) (n : ℕ) : Int.fract ((16 : ℝ) ^ n * dipoleLimit K b) ∈ Set.Icc (1 / 5 : ℝ) (4 / 15)`) and updated [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §1.1(2), [`proof-plan.md`](../proof-plan.md), and [`research-log.md`](../research-log.md) to state accurately (`D17`) that while `dipoleLimit K b ≥ 16/5`, its fractional orbit visits `[1/5, 4/15] ⊂ (τ_TM, 1 - τ_TM)` at every index `n` (rather than acting as a `{0, F}` boundary avoider), whereas `irrational_critical_avoidance_pair_alternation_and_occupancy` rules out hypothetical one-sided `{0}`-only or `{F}`-only boundary countermodels.
+- **Q4 (Scope of `(S3)` `Gate 1` parking with respect to joint `non-2-automatic ∧ μ(x) < 7.10321` exclusion) — Resolved (strengthened further via `I6`):** Scoped the `(S3)` `Gate 1` parking decision in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.2(2–3), [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) explicitly, and upon Focused Recheck 1 incorporated the self-contained uniform theorem `μ(H(u)) ≤ 6 < 7.10321` across all `u ∈ Ω_TM` (`I6`), resolving joint `non-2-automatic ∧ non-2-Mahler ∧ μ(x) ≤ 6 < 7.10321` inside `Ω_TM` while leaving joint `non-2-automatic ∧ μ(x) < 7.10321` open only for the unbounded-excess class *(iii)* outside `Ω_TM`.
+
+
+### Focused Recheck 1 (`gpt-6.3-astra`, thread `01a2b1de-0773-7551-9f0b-ec00087a6ffd`)
+
+- **Packet:** `/tmp/pi-m4-cycle11-recheck1-20261226` against baseline `3821a886965c0f5c99d86e342c19b0f991e09862` (`diff.patch` `368,305` bytes, SHA-256 `c4fab288883e4bdd978317798b9be7898e6dab36c44bdec866028d656768a336`; guides `AGENTS.md` `aa0b5e94...`, `docs/gemini-review.md` `aa856abb...`, `docs/code-reviews/lean-adversarial-review-prompt.md` `5e1ed89a...`, `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` `01bfcae9...`, and upstream Lean files including `PiDisjunctivity/BBP/CancellingDipoleCountermodel.lean` supplied in full).
+- **Execution & meter receipts:** Fresh read-only `codex exec -m gpt-6.3-astra --ephemeral --json -s read-only --no-subagents --web-search disabled --no-read-memories` (`0` shell/tool invocations, `input_tokens: 239,790`, `output_tokens: 12,465`, duration `5m35s`, exit `0`; `m4-usage` `93% → 93%`, `0` points drop, `credit_balance: "31793.4978140000"`). Raw response `/tmp/pi-m4-cycle11-recheck1-20261226/review_response.md` (`25,158` bytes, SHA-256 `bb0ab5050b4ea39351e5bf3a38cdbe05b6e8b9369b166557300eda17ac5a61f7`), quoted verbatim in full:
+
+> ## 1. Mathematical and strategic verdict
+>
+> **Focused Recheck 1 — withhold full mixed Cycle 11 acceptance pending corrections to the mathematical reporting and review record.** I found no defect in the 18 public Lean theorem contracts, their supplied proofs, or the added theorem-instantiating audits.
+>
+> The supercritical criteria are valid conditional reductions. The unconditional asymmetric thresholds are substantive improvements. Parking the tested standalone `(S3)` exclusions at Gate 1 is justified, and retaining `R_same = 2` is appropriate.
+>
+> I also found a short paper argument supporting a stronger conclusion concerning Q4. It is recorded as I6 below, separately from the acceptance requirements.
+>
+> ### Critical obligations
+>
+> | Obligation | Recheck assessment |
+> |---|---|
+> | Subshift closure, irrationality, injectivity and permanent avoidance | Supported |
+> | Aligned occupancy and necessary ω-limit consequences | Supported, with the correct forward implication |
+> | Lacunary separation | Supported, including all four repaired boundary applications |
+> | Asymmetric thresholds | Supported by the simplified clustering proofs |
+> | Supercritical dichotomy and parity locking | Supported |
+> | Rational BBP transfer without an explicit ε premise | Supported conditionally for every \(\delta<271/4352\) |
+> | Canonical minimal-offset recursion and four-way partition | Supported in Scout §7.1, with a discrepancy in the review record |
+> | Regime-*(iii)* constructions | Supported, subject to the distinction between individual witnesses and continuum families below |
+> | Standalone `(S3)` parking | Supported |
+> | Cofinal BBP exceedance, `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` | Open |
+>
+> ### Disposition of every initial finding
+>
+> | ID | Independent assessment |
+> |---|---|
+> | D1 | Resolved mathematically. The period-two cube is correctly identified and tested. The disposition quotes a nonexistent receipt line, addressed in D19. |
+> | D2 | Construction and exclusive-necessity claim retracted. A residual proximity overstatement remains, addressed in D13. |
+> | D3 | False upper-bound inference removed. The repaired argument needs a domain qualification, addressed in D14. |
+> | D4 | Resolved. The necessary consequences and counterexample to the converse are correct. |
+> | D5 | Resolved in Scout §7.1. The caller disposition introduces a different, incorrect inequality, addressed in D15. |
+> | D6 | Resolved. Positive witness selection establishes cofinality and preserves the upper growth estimate. |
+> | D7 | Resolved in Lean and the owner document. The disposition misreports the implemented proof, addressed in D19. |
+> | D8 | Resolved in the principal mathematical exposition and Frame Card. The disposition reverses the relevant band, addressed in D15. |
+> | D9 | Resolved. The scaled-tail explanation now supports the executed enclosure. |
+> | D10 | Resolved in the checker and owner table. The disposition misidentifies the valuation being measured, addressed in D15. |
+> | D11 | Resolved. The infinite offset argument and finite rejection witnesses now have separate evidentiary roles. |
+> | D12 | Resolved. Explicit applications at `0`, `1`, `2`, and `3` are present. |
+> | I1 | Implemented correctly through clustering at \(t\) and \(\bar t\). |
+> | I2 | Implemented correctly through `cast_bbpCoeffRat` and `bbpCoeffRat_pos`. |
+> | I3 | Implemented correctly through the shared private lemma `supercritical_avoid_word_and_no_triple`. |
+> | I4 | Implemented. The strict comparisons, exact margin bracket, lexicographic partition and inclusive search bound are present. |
+> | I5 | Implemented. The plan preserves the distinction between conditional criteria and direct universal visitation progress. |
+> | Q1 | Mathematical application supported by the supplied theorem statements. Independent verification of the original publications remains unavailable, as described in Q5. |
+> | Q2 | Resolved by the coefficient-extraction argument in Scout §7.1. The alternative explanation in the caller disposition is invalid, addressed in D16. |
+> | Q3 | Resolved in the owner document using the supplied upstream declaration. The roadmap, log and disposition still misstate the result, addressed in D17. |
+> | Q4 | Resolved for the requested standalone parking scope. I6 gives additional mathematical evidence concerning the narrower joint predicate. |
+>
+> ## 2. Defects
+>
+> ### D13 — Medium — The retraction still conflates permanent and eventual critical avoidance
+>
+> **Location:** `docs/m4-thuemorse-subshift.md` §1.2(2), and the D2 caller disposition in `docs/agy-reports/m4-continuation-review.md`.
+>
+> The sign contradiction is correct. For \(x^*\in(0,1)\), the proposed nonnegative perturbation cannot equal \(x^*-\pi\).
+>
+> However, the revised explanation also says that \(\{\pi\}\) is bounded away from critical avoiders. This is correct for the proposed targets \(H(w)\), \(w\in\Omega_{\rm TM}\), which avoid the interval from index zero. It is false for the project's general eventual-avoidance predicate \(A(x)\).
+>
+> For every \(L\ge1\), let
+>
+> \[
+> x_L=
+> \frac{\lfloor16^L\{\pi\}\rfloor+\tau_{\rm TM}}{16^L}.
+> \]
+>
+> Then \(x_L\) is irrational, satisfies \(A(x_L)\) from index \(L\), and
+>
+> \[
+> |x_L-\{\pi\}|<16^{-L}.
+> \]
+>
+> **Consequence:** The retraction remains justified, but its proximity argument cannot exclude perturbations targeting arbitrary eventual avoiders.
+>
+> **Repair:** Restrict the proximity assertion explicitly to permanently avoiding subshift values \(H(\Omega_{\rm TM})\). Retain the sign contradiction and absence of a simultaneous realization proof.
+>
+> **Confidence:** High.
+>
+> ### D14 — Medium — The repaired two-copy exponent range requires the subshift prefix-length hypothesis
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.2(2), and the abbreviated two-copy exponent statements in `docs/proof-plan.md`, `docs/research-log.md` and the D3 disposition.
+>
+> The lower-bound direction is now correct. The numerical interval
+>
+> \[
+> \frac{|U|+2|V|}{|U|+|V|}\in(5/4,2]
+> \]
+>
+> requires \(|U|<3|V|\). Scout §7.2 establishes that bound for the selected squares in \(\Omega_{\rm TM}\).
+>
+> The same numerical interval does not apply to the general repeated-block family discussed immediately alongside it. Take \(m_i=4\) for every \(i\). The documented aligned construction gives
+>
+> \[
+> |U_k|=4(2^k-1),\qquad |V_k|=2^k.
+> \]
+>
+> At \(k=3\), the displayed two-copy ratio is \(44/36=11/9<5/4\).
+>
+> This does not invalidate the approximation lower bound or the transcendence argument for bounded multiplicities.
+>
+> The high-multiplicity example is sound with the specified multiplicities \(30\) at multiples of eight and \(2\) elsewhere. The latter qualification matters because uncontrolled intervening multiplicities can change \(|U_k|/|V_k|\).
+>
+> **Repair:** State the range \((5/4,2]\) explicitly for the selected \(\Omega_{\rm TM}\) squares. For bounded multiplicity \(B\), the corresponding general estimate guarantees a ratio greater than \(1+1/(B+1)\). Preserve both multiplicity specifications in abbreviated descriptions of the exponent-\(>10\) example.
+>
+> **Confidence:** High in the domain distinction.
+>
+> ### D15 — Medium — Three caller dispositions contradict the repaired mathematical statements or measured observable
+>
+> **Location:** `docs/agy-reports/m4-continuation-review.md`, Cycle 11, caller dispositions D5, D8 and D10.
+>
+> | Disposition | Recorded discrepancy | Correct statement |
+> |---|---|---|
+> | D5 | Class *(ii)* requires \(0<S_k^{\min}<2^k\) for every \(k\ge1\). | It requires \(S_k^{\min}<2^k\) for every \(k\ge1\), together with unboundedness. Individual offsets may vanish. |
+> | D8 | A desubstituted transition triggers `[15/256, 1/16]` on the opposite parity. | The transition triggers the doublet band \([17(1-16\tau_{\rm TM}),17\tau_{\rm TM}/16]\), strictly above \(1/16\). |
+> | D10 | Consecutive increases are described as \(v_{17}(D_s)>v_{17}(D_{s-1})\). | The checker measures the nonnegative valuation of the reduced denominator of \(17S_s+A(s+1)\). |
+>
+> For D5, the forward shift \(\sigma^2t\) supplies a separating example. Its depth-one alignment is zero, and its depth-\(k\) alignment for \(k\ge2\) is \(2^k-2\). It belongs to class *(ii)*.
+>
+> For D8, the erroneous interval is precisely the forbidden gap. The corrected owner exposition has the right interval and transition trigger.
+>
+> For D10, the distinction changes the sign of the rational valuation when a denominator factor appears. At \(s=1\), the reduced denominator valuation rises to one, whereas the rational valuation is \(-1\).
+>
+> **Consequence:** The durable acceptance record currently preserves incorrect mathematical descriptions of implemented repairs.
+>
+> **Repair:** Correct all three dispositions using the corresponding Scout, Lean and checker expressions. Preserve the verbatim initial reviewer response.
+>
+> **Confidence:** High.
+>
+> ### D16 — Medium — The Q2 disposition introduces an invalid Mahler-equation normalization
+>
+> **Location:** `docs/agy-reports/m4-continuation-review.md`, Cycle 11 Q2 caller disposition.
+>
+> The Scout's actual coefficient-extraction proof is sound. The review record instead says that, after dividing out common powers of \(z\), the equation can be rewritten as
+>
+> \[
+> Q(z)f(z)=\sum_{j\ge1}R_j(z)f(z^{2^j}),
+> \qquad Q(0)\ne0.
+> \]
+>
+> That normalization does not follow in general. For example,
+>
+> \[
+> zf(z)-f(z^2)=0
+> \]
+>
+> has the algebraic-coefficient solution \(f(z)=z\). Its polynomial coefficients have no common factor \(z\). Moreover, a representation of the asserted kind is impossible for this solution because the left side has order one and the right side has order at least two.
+>
+> The repaired Scout proof avoids this problem correctly. If \(i_0\) is the smallest nonzero equation index and \(P_{i_0}=z^vQ\), then the coefficient of \(z^{v+2^{i_0}n}\) determines \(Q(0)c_n\) from earlier coefficients for sufficiently large \(n\).
+>
+> The disposition also narrows the evaluation point to \(1/16\), whereas the supplied Scout definition permits algebraic evaluation points inside the convergence disk.
+>
+> **Consequence:** The countability claim survives. The durable record gives an invalid replacement proof and a different definition of the class.
+>
+> **Repair:** Replace the normalization paragraph with the actual coefficient-extraction argument and the algebraic-evaluation-point definition from §7.1(1).
+>
+> **Confidence:** High.
+>
+> ### D17 — Medium — The dipole application still confuses a real value with its fractional orbit
+>
+> **Location:** `docs/proof-plan.md` current M4 Core row, `docs/research-log.md` Cycle 11 After(1), and the Q3 caller disposition.
+>
+> The supplied upstream declaration is
+>
+> ```lean
+> theorem dipoleLimit_fract_mem_Icc
+>     (K : ℕ) (b : ℕ → Bool) (n : ℕ) :
+>     Int.fract ((16 : ℝ) ^ n * dipoleLimit K b) ∈
+>       Set.Icc (1 / 5 : ℝ) (4 / 15)
+> ```
+>
+> It has no `K ≥ 2` premise and covers every orbit index.
+>
+> By definition,
+>
+> \[
+> \operatorname{dipoleLimit}(K,b)
+> =\frac{16}{5}+\sum_{m\ge0}g_m\ge\frac{16}{5}.
+> \]
+>
+> The plan and research log state that `dipoleLimit` itself lies in \([1/5,4/15]\). That is false. The fractional orbit lies in that interval. The Q3 disposition also gives an inaccurate purported theorem signature.
+>
+> The owner document §1.1(2) correctly identifies the mathematical application. Since
+>
+> \[
+> [1/5,4/15]\subset(\tau_{\rm TM},1-\tau_{\rm TM}),
+> \]
+>
+> the entire dipole orbit visits the critical interval at every index, independently of irrationality.
+>
+> **Repair:** Use the actual theorem signature in the disposition and replace the real-value assertion in the plan and log with the fractional-orbit assertion. The declaration belongs to namespace `PiDisjunctivity`.
+>
+> **Confidence:** High.
+>
+> ### D18 — Medium — The Frame Card obscures the distinction between continuum families and individual automatic witnesses
+>
+> **Location:** `docs/m4-handoff.md`, Plain-English Frame Card item 4, and the regime-*(iii)* synthesis in `docs/m4-non-bbp-candidate-bases.md` §7.2(3).
+>
+> The continuum conclusion is supported by freely varying multiplicities and removing countable exceptional sets. However, the presentation associates the nonautomatic, non-Mahler conclusion with specific displayed witnesses without distinguishing their individual arithmetic status.
+>
+> In particular, the highlighted run-bounded witness
+>
+> \[
+> w=u_*(1,2,2,\ldots)
+> \]
+>
+> is itself 2-automatic and has a valuation belonging to the specified Mahler class.
+>
+> Indeed, write \(u=u_*(2)\). Then
+>
+> \[
+> u=00\mu(u),\qquad w=\sigma u.
+> \]
+>
+> For \(g(n)=u(n-2)\), \(n\ge2\),
+>
+> \[
+> g(2n)=g(n),\qquad g(2n+1)=1-g(n),
+> \]
+>
+> with \(g(2)=g(3)=0\). A finite automaton can compute \(g\) by ignoring the first two binary digits and taking the parity of the remainder. Translation of the index preserves automaticity.
+>
+> Its generating function \(F(z)=\sum u_nz^n\) satisfies
+>
+> \[
+> F(z)=z^2(1-z)F(z^2)+\frac{z^3}{1-z^2}.
+> \]
+>
+> Eliminating the rational inhomogeneous term yields a homogeneous Mahler equation. Since \(H(w)=15F(1/16)\), the real value is in \(\mathcal M_2\).
+>
+> The examples \(2^{K+1}-3\) and \(K2^K\) also demonstrate particular growth rates. Arbitrarily fast prescribed growth needs the freedom to increase subsequent multiplicities.
+>
+> **Consequence:** The specific witness is valid for unbounded excess and run length two. It cannot serve individually as a nonautomatic, non-Mahler counterexample.
+>
+> **Repair:** Separate the individual examples from the continuum argument. For example, take \(m_0=1\) and independently choose \(m_i\in\{2,3\}\) for every \(i\ge1\). All resulting words have maximum constant-run length two and unbounded excess. Their canonical offsets distinguish them, so countable removal gives the desired continuum of nonautomatic, non-Mahler transcendental witnesses. For arbitrarily fast growth, choose two sufficiently large multiplicity options at each subsequent level.
+>
+> **Confidence:** High.
+>
+> ### D19 — Low — Several remaining repair receipts are factually inaccurate
+>
+> **Location:** `docs/agy-reports/m4-continuation-review.md`, Cycle 11 D1 and D7 dispositions, and `docs/m4-handoff.md` active checkpoint heading.
+>
+> - **D1:** The disposition quotes `u_star_122_no_000_111_has_01_cube=True/True`. The embedded receipt instead contains `U_STAR_122_PERIOD2_CUBE_AT_1_6=True` and a separate Scout row reporting `000=False,111=False`.
+> - **D7:** The disposition describes clustering radii divided by two. Both repaired Lean proofs use the full minimum, correctly relying on strict `< ε`. The disposition also claims the owner retains a separate quantitative undercut observation that is absent from the supplied revised §1.1(3).
+> - **Checkpoint heading:** The phrase covering the Core and Scout together as “kernel-checked” risks attributing Lean verification to the Gate 1 paper and Python work. The detailed inventory correctly records zero Scout Lean spend.
+>
+> **Consequence:** These are evidence-record discrepancies. They do not invalidate the repaired Lean arguments or supplied finite results.
+>
+> **Repair:** Quote the actual receipt fields, describe the actual radii, remove the absent-observation claim, and distinguish the kernel-checked Core from the paper and finite-prefix Scout in the checkpoint heading.
+>
+> **Confidence:** High.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I6 — A uniform irrationality-exponent upper bound appears to resolve the joint question inside \(\Omega_{\rm TM}\)
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.2(2), Q4.
+>
+> **Scope:** Optional paper improvement within the existing Scout question. No additional Lean work is required for the present acceptance gate.
+>
+> I obtain the following stronger paper estimate directly from the supplied subshift structure:
+>
+> \[
+> \boxed{\mu(H(u))\le6\quad\text{for every }u\in\Omega_{\rm TM}.}
+> \]
+>
+> Here is the argument, supplied for independent checking.
+>
+> Put \(b=16\), \(x=H(u)\), and take any sufficiently large reduced rational \(p/q\). Choose the least power of two \(L=2^k\) satisfying \(b^L\ge4q\). Thus \(b^{L/2}<4q\).
+>
+> By subshift alignment, write
+>
+> \[
+> u=U\mu^k(v),\qquad r=|U|<L,\qquad v\in\Omega_{\rm TM}.
+> \]
+>
+> Let \(E,F\) be the first two aligned length-\(L\) blocks. Define \(y\) by retaining \(U\) and periodically repeating \(EF\).
+>
+> The first \(r+2L\) digits agree, so
+>
+> \[
+> |x-y|\le b^{-r-2L}.
+> \]
+>
+> The denominator \(Q\) of \(y\) satisfies
+>
+> \[
+> Q\le b^r(b^L+1)\le2b^{r+L}.
+> \]
+>
+> For equal blocks one can use period \(L\). For different blocks, \(F\) is the digitwise complement of \(E\), and the factor \(b^L-1\) cancels from the period-\(2L\) denominator.
+>
+> If \(p/q\ne y\), rational separation gives
+>
+> \[
+> |x-p/q|
+> \ge\frac1{qQ}-b^{-r-2L}
+> \ge\frac1{2qQ}
+> \gg q^{-5}.
+> \]
+>
+> The last two inequalities follow from \(b^L\ge4q\), \(r<L\), and \(b^{L/2}<4q\).
+>
+> It remains to treat \(p/q=y\).
+>
+> - **Equal blocks.** The next aligned block is different because \(v\) contains no constant triple. Thus the first disagreement occurs at digit index \(r+2L\). The supplied `{0,F}` first-difference estimate gives
+>   \[
+>   |x-y|\ge14b^{-(r+2L+1)}
+>   \ge14b^{-3L}
+>   >14(4q)^{-6}.
+>   \]
+>
+> - **Complementary blocks.** Let \(A\) be the integer value of \(E\). The purely periodic tail has value \((A+1)/(b^L+1)\). The Thue–Morse product identity gives
+>   \[
+>   2(A+1)=b^L+1
+>   \ \pm\ (b-1)\prod_{h=0}^{k-1}(b^{2^h}-1).
+>   \]
+>   Every factor of the product, and \(b-1\), is coprime to the odd integer \(b^L+1\). Indeed, each relevant exponent divides \(L\), so a common divisor would divide \(2\). Therefore \(\gcd(A+1,b^L+1)=1\). Prepending \(U\) preserves the denominator factor \(b^L+1\), forcing \(q\ge b^L+1\), contrary to \(b^L\ge4q\).
+>
+> This supplies a uniform lower bound \(|x-p/q|\gg q^{-6}\) for sufficiently large \(q\).
+>
+> Combined with the existing countability argument, this would give continuum many non-2-automatic, non-2-Mahler transcendental critical avoiders satisfying
+>
+> \[
+> \mu(x)\le6<7.10321
+> \]
+>
+> inside the strict-alignment subshift itself.
+>
+> **Benefit:** This directly tests the joint exclusion that Q4 deliberately left unverified. It would strengthen the Gate 1 parking rationale substantially without relying on the external Bugeaud theorem for this particular conclusion.
+>
+> **Tradeoff and validation:** The argument needs independent paper verification, especially the complementary-block cancellation and the rational-coincidence cases. I have not executed or formalized it. Its adoption is optional for this gate.
+>
+> ### I7 — Make the remaining printed diagnostic expectations executable
+>
+> **Location:** Embedded `cycle11_probe_v2.py`, Parts A2–B.
+>
+> The `require` mechanism correctly remains active under optimization. Several reported observations are still printed without being individually required, including the 17 consecutive valuation increases, the sampled absence of constant triples for `u_star_122`, and the exact maximum square ratio and attaining shift.
+>
+> **Proposal:** At the next justified checker revision, add direct `require` checks for these reported expectations. Retain the finite-prefix qualifications.
+>
+> **Benefit:** A changed expected result would produce a failing process even without a separate stdout comparison.
+>
+> **Tradeoff:** The caller already compares complete stdout, so this is a modest additional safeguard. A new frozen artifact solely for this improvement is unnecessary.
+>
+> ### I8 — Complete the short infinite-word proof explanations
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.1(3).
+>
+> The stated concatenation conclusions are supportable. Two short sentences would make their proofs self-contained.
+>
+> - For aperiodicity, the words contain arbitrarily long aligned Thue–Morse prefixes arbitrarily late. A purported eventual period \(P\) contradicts the existing \(9P\)-factor nonperiodicity argument. Merely observing that desubstituted words contain `0` and `01` leaves this inference implicit.
+> - For lexicographic inheritance through \(\mu\), even-index suffixes reduce by monotonicity. Every odd-index suffix, normalized by complementation to start with zero, begins with `00` or `010`, strictly below `011`. Induction on the original suffix position then terminates at the initial zero-run.
+>
+> **Benefit:** This closes the explanatory steps connecting the finite constructions to the infinite-word assertions.
+>
+> **Scope:** Current paper exposition. Low cost and no checker changes.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q5 — Primary-source confirmation of the numerical citations
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.2(2).
+>
+> The supplied revised references and mathematical statements support the intended use of Bugeaud's result and the outward-rounded Zeilberger–Zudilin estimate. In particular, multiplication by \(15/16\) preserves the irrationality exponent, and \(7.103205334137\ldots<7.10321\).
+>
+> I received the proposed citations and statements in the patch, without primary-source excerpts. The host boundary precludes independently retrieving the publications.
+>
+> **Smallest resolving check:** The supervisor can verify the cited Bugeaud theorem's exact definition and location, and the published Zeilberger–Zudilin bound, against the original sources.
+>
+> **Dependent conclusion:** Exact bibliographic and source-level verification only. I found no mathematical discrepancy in applying the supplied statements. The finite-measure conditional argument remains valid under its explicit hypothesis.
+>
+> No other missing evidence materially affects my assessment of the supplied Lean contracts.
+>
+> ## 5. Coverage and limitations
+>
+> ### Scope examined
+>
+> I inspected the supplied 11-file staged patch on `m4/bbp-5adic`, against baseline `3821a886965c0f5c99d86e342c19b0f991e09862`.
+>
+> - Supplied diff size: `368,305` bytes
+> - Supplied SHA-256: `c4fab288883e4bdd978317798b9be7898e6dab36c44bdec866028d656768a336`
+>
+> Coverage includes the root export, new Lean module, complete added test section, embedded probe and receipt, Scout argument, README, blueprint, plan, handoff, research log, initial review and caller dispositions.
+>
+> ### Governance and guides applied
+>
+> I read the following supplied texts in full. The hashes are caller-supplied identifiers.
+>
+> | Document | SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> ### Direct mathematical and source inspection
+>
+> I compared all three public definitions and 18 public theorem statements against their added signature audits and guarded axiom expectations, tracing the supplied upstream definitions and relevant proof dependencies.
+>
+> In particular:
+>
+> - The subshift definition has a shared factor-position witness for each prefix. Shift closure supplies the all-factor interpretation.
+> - The \(9P\) nonperiodicity argument and injectivity support irrationality without an additional distribution assumption.
+> - Pair occupancy uses one common alignment witness. Eventual factor membership permits the onset to depend on factor length.
+> - The repaired asymmetric proofs use valid interval containment and clustering at the respective interior points.
+> - The supercritical argument retains strict separation below \(271/4352\). The alternating-chain identity gives the positive excess \(239/(17\cdot16^{2m+6})\).
+> - The rational transfer uses a positive internal margin for each requested cutoff and preserves cofinality. It does not establish a visit at the limiting cutoff \(271/4352\).
+> - Both final criteria retain their unproved cofinal premises and permit separate π-orbit and recurrence witnesses.
+> - The repaired positive-tail paper argument establishes \(1\le j_k\le m_k+3\), giving \(n_k\ge2^k\). The finite-measure estimate yields the required at-most-exponential upper growth for \(M>2\), and the positive polynomial tail eventually dominates \(16^{-2^k}\).
+> - The checker implements exact rational threshold comparisons, scaled-tail lookahead, distinct record-high and consecutive valuation increases, and finite-prefix offset diagnostics. Its finite classifications cannot discharge the unbounded BBP premises.
+>
+> ### Caller-supplied verification
+>
+> I credit the reported successful `lake build`, `lake env lean Test.lean`, 448 guarded axiom checks, directed reachability and import audits, both Python execution modes, byte-identical frozen artifacts, 39 unit tests, documentation check, cached diff check and append-only verification as caller receipts.
+>
+> I did not independently execute those checks, compute artifact hashes, inspect the live Git index, or verify private telemetry.
+>
+> ### Host boundary and final disposition
+>
+> No tools, shell commands, builds, network requests, meter calls, file modifications or delegation were used.
+>
+> **The Lean Core passes this inspection. The complete mixed Cycle 11 acceptance gate remains pending D13–D19.** The repaired standalone Scout parking decision is supported, with I6 offering additional paper evidence for the narrower joint question. Cofinal BBP exceedance, `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+#### Caller dispositions on Focused Recheck 1 (`01a2b1de-0773-7551-9f0b-ec00087a6ffd`)
+
+- **D13 (Medium — Restrict `{π}` proximity assertion in `D2` retraction explicitly to permanently avoiding subshift targets `H(Ω_TM)`) — Resolved:** Updated [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md) §1.2(2) and the `D2` caller disposition above to restrict the proximity obstruction (`{Real.pi} ≈ 0.14159 ∈ (τ_TM, 1 - τ_TM)` bounded away from `x^*`) explicitly to permanently avoiding subshift values `x^* = H(w) ∈ H(Ω_TM)`, noting the explicit eventual-avoider sequence `x_L = (⌊16^L {Real.pi}⌋ + τ_TM) / 16^L` (`|x_L - {Real.pi}| < 16^{-L}`, avoiding from index `L` onward) while retaining the sign contradiction (`x^* - Real.pi < 0` vs. `b_n ≥ 0`) and lack of simultaneous realization.
+- **D14 (Medium — Restrict two-copy exponent interval `(5/4, 2]` to the selected `Ω_TM` prefix squares `|U_k| < 3|V_k|`, state `> 1 + 1/(B + 1)` for bounded multiplicity `B`, and preserve both `m_i = 30` on `8 ∣ i` and `m_i = 2` elsewhere) — Resolved:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.2(2), [`proof-plan.md`](../proof-plan.md), [`research-log.md`](../research-log.md), and the `D3` caller disposition above to restrict `(|U_k| + 2|V_k|) / (|U_k| + |V_k|) ∈ (5/4, 2]` explicitly to the selected `Ω_TM` squares (`|U_k| < 3|V_k|`), state `> 1 + 1/(B + 1)` for bounded multiplicity `1 ≤ m_i ≤ B` (`m_k ≥ 2`) in `u_*(m)` (noting `m_i = 4` gives `44/36 = 11/9 < 5/4` at `k = 3`), and retain both `m_i = 30` when `8 ∣ i` and `m_i = 2` otherwise in every summary of the `> 10` example.
+- **D15 (Medium — Reconcile `D5`, `D8`, and `D10` caller dispositions with the repaired mathematical statements and measured observable) — Resolved:** Updated the `D5`, `D8`, and `D10` caller dispositions above (and clarified line 82 of [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md)): class *(ii)* requires `S_k^min(u) < 2^k` for all `k ≥ 1` with `sup_k S_k^min(u) = ∞` (allowing individual depth offsets to vanish, e.g. `σ^2 t ∈ Ω_TM` with `S_1^min = 0` and `S_k^min = 2^k - 2` for `k ≥ 2`); a desubstituted transition `v(q + 1) ≠ v(q)` triggers the doublet band `[17 * (1 - 16 * τ'), 17 * τ' / 16]` strictly above `1/16` (not `[15/256, 1/16]`); and `cycle11_probe_v2.py` measures the nonnegative reduced-denominator valuation `d_{17}(s) := v_{17}(den(17 * S_s^(A) + A(s + 1)))` rather than the signed rational valuation.
+- **D16 (Medium — Replace invalid `Q(z) f(z) = ∑_{j ≥ 1} ...` Mahler normalization in `Q2` caller disposition with the actual smallest-nonzero-index `i_0` coefficient-extraction argument and algebraic evaluation point `z_0 ∈ \overline{ℚ}`) — Resolved:** Updated the `Q2` caller disposition above to match [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.1(1) verbatim (`z_0 ∈ \overline{ℚ}` inside the disk of convergence, `i_0 = min {i : P_i ≠ 0}`, `P_{i_0}(z) = z^v Q(z)` with `Q(0) ≠ 0`, equating `[z^{v + 2^{i_0} n}]` so `Q(0) c_n` is determined by `c_m` for `m < n` once `n ≥ N_1`, noting `z f(z) - f(z^2) = 0` explains why `i_0 = 0` normalization fails in general).
+- **D17 (Medium — State `PiDisjunctivity.dipoleLimit_fract_mem_Icc` for the fractional orbit rather than `dipoleLimit K b` itself) — Resolved:** Updated [`proof-plan.md`](../proof-plan.md), [`research-log.md`](../research-log.md), and the `Q3` caller disposition above to cite the exact theorem signature `PiDisjunctivity.dipoleLimit_fract_mem_Icc (K : ℕ) (b : ℕ → Bool) (n : ℕ) : Int.fract ((16 : ℝ) ^ n * dipoleLimit K b) ∈ Set.Icc (1 / 5 : ℝ) (4 / 15)` (no `K ≥ 2` premise; `dipoleLimit K b ≥ 16/5`, while its fractional orbit visits `[1/5, 4/15] ⊂ (τ_TM, 1 - τ_TM)` at every index `n`).
+- **D18 (Medium — Separate individual `2`-automatic / `𝓜_2` examples `u_*(2)` and `u_*(1, 2, 2, ...)` from `2^{\aleph_0}` non-`2`-automatic, non-`𝓜_2` continuum regime-*(iii)* subfamilies) — Resolved:** Updated [`m4-handoff.md`](../m4-handoff.md) Frame Card item 4, [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.1(3) & §7.2(3), [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md), [`proof-plan.md`](../proof-plan.md), and [`research-log.md`](../research-log.md) to explicitly identify `u_*(2) = 00 μ(u_*(2))` and `u_*(1, 2, 2, ...) = σ(u_*(2))` as individual `2`-automatic / `𝓜_2` witnesses (`F(z) = z^2(1 - z) F(z^2) + z^3 / (1 - z^2)`), while deriving the `2^{\aleph_0}` non-`2`-automatic, non-`𝓜_2` transcendental regime-*(iii)* conclusions explicitly from the continuum subfamilies `m_0 = 1, m_k ∈ {2, 3}` (run-bounded, avoiding `000` and `111`) and `m_k ∈ {M_k, M_k + 1}` (`M_k ≥ max(2, g(k + 1))`, arbitrarily fast prescribed offset growth) after removing the countable `2`-automatic, algebraic, and `𝓜_2` sets.
+- **D19 (Low — Reconcile `D1` receipt field names, `D7` exact clustering radii and §1.1(3) description, and `m4-handoff.md` active checkpoint heading) — Resolved:** Updated `D1` above to quote `U_STAR_122_PERIOD2_CUBE_AT_1_6=True` and `000=False,111=False`, updated `D7` above to state the exact Lean radii `min (τ_TM - a) (1 - 2 * τ_TM)` and `min (b - (1 - τ_TM)) (1 - 2 * τ_TM)` without `/ 2` and without claiming an unretained §1.1(3) undercut note, and updated the active checkpoint heading in [`m4-handoff.md`](../m4-handoff.md) to separate the kernel-checked Core `ThueMorseSubshift.lean` from the `#2` Scout `(S3)` `Gate 1` paper/finite-prefix screen.
+- **I6 (Nonblocking — Self-contained uniform paper proof of `μ(H(u)) ≤ 6` for all `u ∈ Ω_TM`, resolving `Q4` inside `Ω_TM`) — Verified & Implemented:** Independently verified every constant, denominator bound, first-disagreement `14 · 16^{-(r + 2L + 1)}` lower bound (`v` avoids `000`/`111`), and Thue–Morse product coprimality step `2(A_hex + 1) = (b^L + 1) ∓ (b - 1) ∏_{h < k} (b^{2^h} - 1) ⟹ gcd(A_hex + 1, b^L + 1) = 1` (`b = 16`, `b^L + 1` odd, `2^h ∣ L`), confirming `|H(u) - p/q| > (7 / 2048) q^{-6}` for every `u ∈ Ω_TM` and reduced `p/q` with `q > 4`. Incorporated this self-contained theorem into [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.2(2–3), [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md), establishing `2^{\aleph_0}` non-`2`-automatic, non-`2`-Mahler transcendental critical avoiders with `μ(x) ≤ 6 < 7.10321` inside `Ω_TM` (leaving joint `non-2-automatic ∧ μ < 7.10321` open only for regime *(iii)*).
+- **I7 (Nonblocking — Optional extra `require` calls at a future checker revision; no re-freeze needed now) — Deferred per reviewer recommendation:** Preserved the frozen `cycle11_probe_v2.py` (`4bb552c0...`) and `receipt_v2.txt` (`c2a88d5f...`) artifacts untouched (`"A new frozen artifact solely for this improvement is unnecessary"`), as complete stdout byte-identity against `receipt_v2.txt` is already verified under both `python3` and `python3 -O`.
+- **I8 (Nonblocking — Self-contained `9 P`-factor aperiodicity and prefix-length-induction `SatisfiesTMLexBound` proof sentences for `u_*(m)`) — Implemented:** Added both self-contained proof explanations in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.1(3) (aligned `B_k = μ^k(0)` blocks contradicting any eventual period `P` once `2^k ≥ 9 P`, and strong induction on prefix comparison length `N` across `{u_*(S^k m)}_{k ≥ 0}` using `00` / `001` on `0^{m_0}`, `(0, b, 1 - b) ∈ {001, 010} <_{lex} 011` on odd-aligned suffixes inside `μ(w)`, and `⌈N / 2⌉ < N` monotonicity reduction on even-aligned suffixes).
+- **Q5 (Primary-source confirmation of Bugeaud 2011 and Zeilberger–Zudilin 2020 citations) — Resolved (completed via `Q6`):** Grounded the `(S3)` Diophantine non-exclusion theorem completely on the self-contained `μ(H(u)) ≤ 6` proof (`I6`) across all `u ∈ Ω_TM` (including `u = t`) and the self-contained `μ(H(u_*(m))) ≤ 5` proof (`I9`) across `2^{\aleph_0}` run-bounded regime-*(iii)* words—removing all mathematical and page-level assertions from Bugeaud 2011 (whose primary PDF is not cached in-repo, `Q6`)—and cross-referenced the repository's existing primary-source statement audit of Zeilberger–Zudilin (`arXiv:1912.06345v2`, 8 Jan 2020, p. 1, visually verified in [`m4-shared-residuals.md`](../m4-shared-residuals.md): `|π - p/Q| > Q^{-μ}` for all `p ∈ ℤ` and all sufficiently large `Q > 0` whenever `μ > 7.103205334137...`, giving `μ(π) < 7.10321 < 8`).
+
+
+### Focused Recheck 2 (`gpt-6.3-astra`, thread `01a2b1ed-24ca-7e43-b1e9-866fd9007f65`)
+
+- **Packet:** `/tmp/pi-m4-cycle11-recheck2-20261226` against baseline `3821a886965c0f5c99d86e342c19b0f991e09862` (`diff.patch` `415,181` bytes, SHA-256 `ce82a3b3e838eda8d0dccee6b23c771f5ed548020ae2ce0f12da28208fab17c4`; guides `AGENTS.md` `aa0b5e94...`, `docs/gemini-review.md` `aa856abb...`, `docs/code-reviews/lean-adversarial-review-prompt.md` `5e1ed89a...`, `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` `01bfcae9...`, upstream Lean files including `CancellingDipoleCountermodel.lean`, and primary-source audit excerpt from `docs/m4-shared-residuals.md` supplied in full).
+- **Execution & meter receipts:** Fresh read-only `codex exec -m gpt-6.3-astra --ephemeral --json -s read-only --no-subagents --web-search disabled --no-read-memories` (`0` shell/tool invocations, `input_tokens: 254,951`, `output_tokens: 11,508`, duration `4m51s`, exit `0`; `m4-usage` `93% → 93%`, `0` points drop, `credit_balance: "31793.4978140000"`). Raw response `/tmp/pi-m4-cycle11-recheck2-20261226/review_response.md` (`19,506` bytes, SHA-256 `1b7f7896f21850bf8580dc8faed9b2e11e66392626e3e7aac7ea913d4d5d653d`), quoted verbatim in full:
+
+> # Focused Recheck 2 — Research Cycle 11
+>
+> ## 1. Mathematical and strategic verdict
+>
+> **The Lean Core passes independent inspection. Withhold full mixed Cycle 11 acceptance pending the remaining classification and reporting corrections D20–D21.**
+>
+> The new self-contained uniform irrationality-exponent proof is correct, including its explicit constant. The repaired infinite-word arguments are sound. The standalone `(S3)` parking decision is justified, and the BBP direct-`V` counter should remain `R_same = 2`.
+>
+> I also obtain a further paper result, recorded as I9, resolving the remaining joint exclusion question for a continuum of regime-*(iii)* witnesses.
+>
+> ### Critical obligations
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Subshift membership, closure, irrationality, injectivity and permanent avoidance | Supported |
+> | Aligned occupancy and necessary ω-limit consequences | Supported |
+> | Lacunary separation and asymmetric thresholds | Supported |
+> | Supercritical norm dichotomy, parity locking and rational BBP transfers | Supported conditionally |
+> | Canonical minimal-offset recursion and four-way partition | Supported |
+> | Infinite concatenation aperiodicity and lexicographic inheritance | Supported |
+> | Uniform \(\mu(H(u))\le6\) throughout \(\Omega_{\rm TM}\) | Independently verified on paper |
+> | Continuum of nonautomatic, non-Mahler transcendental regime-*(iii)* avoiders | Supported |
+> | Classification of the individual \(m_k=k+2\) example | Requires correction, D20 |
+> | Standalone `(S3)` parking | Supported |
+> | Cofinal BBP exceedance, `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` | Open |
+>
+> ### Disposition of every prior finding
+>
+> | ID | Independent verification status |
+> |---|---|
+> | D1 | Resolved. The run bound and period-two cube are correctly distinguished. |
+> | D2 | Resolved. The perturbation construction and exclusive necessity claim are retracted. |
+> | D3 | Resolved. Approximation lower bounds and the new uniform upper bound have separate proofs. |
+> | D4 | Resolved. The forward conclusions and counterexample to the converse are correct. |
+> | D5 | Resolved. The four classes are disjoint and exhaustive. |
+> | D6 | Resolved. Positive witness selection gives \(n_k\ge2^k\) and preserves the required upper growth estimate. |
+> | D7 | Resolved. The clustering proofs and principal exposition agree. |
+> | D8 | Resolved. The desubstituted transition produces the doublet band, and the Frame Card retains eventuality. |
+> | D9 | Resolved. The scaled-tail comment is correct. |
+> | D10 | Resolved mathematically. Record highs and consecutive denominator-valuation increases are distinguished. One receipt-label discrepancy remains in D21. |
+> | D11 | Resolved. Infinite-word conclusions and finite-prefix evidence are distinguished. |
+> | D12 | Resolved. All four lacunary indices are explicitly instantiated. |
+> | D13 | Resolved. The proximity obstruction is restricted to permanent subshift targets. The eventual-avoider approximation sequence is correct. |
+> | D14 | Resolved. The numerical ranges have the appropriate domains. The high-multiplicity example retains both multiplicity specifications. |
+> | D15 | Resolved. The three corrected dispositions have the right alignment inequality, doublet band and denominator valuation. |
+> | D16 | Resolved. The smallest-nonzero-index coefficient-extraction argument is valid. |
+> | D17 | Resolved. The fractional orbit and real dipole value are correctly distinguished. |
+> | D18 | Resolved for the two principal automatic examples and continuum construction. A residual classification problem concerns a different individual example, D20. |
+> | D19 | The specified receipt fields, clustering radii and checkpoint heading are repaired. A separate stale checkpoint remains in D21. |
+> | I1–I3 | Implemented correctly. The simplified clustering arguments, rational positivity reuse and shared no-triple construction are present. |
+> | I4 | Implemented. The checker contains the strengthened comparisons, margin bracket, lexicographic partition and inclusive search. |
+> | I5 | Implemented. The roadmap retains conditional criteria and the missing cofinality mechanism explicitly. |
+> | I6 | Implemented and independently verified below. |
+> | I7 | Reasonably deferred until the next justified checker revision. Full stdout comparison provides existing coverage. |
+> | I8 | Implemented correctly. Both infinite-word explanations withstand inspection. |
+> | Q1 | The mathematical application is supported. Exact external-source verification has the qualification in Q6. |
+> | Q2 | Resolved. The algebraic-coefficient and algebraic-evaluation-point restrictions support countability. |
+> | Q3 | Resolved directly against the supplied upstream Lean declaration. |
+> | Q4 | Resolved for the standalone decision and strengthened inside \(\Omega_{\rm TM}\) by I6. I9 supplies further evidence outside it. |
+> | Q5 | Resolved for the load-bearing mathematical conclusions. Original-source verification of the optional Bugeaud background remains limited, as recorded in Q6. |
+>
+> ### Independent verification of I6
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.2(2).
+>
+> Let \(b=16\), \(x=H(u)\), \(u\in\Omega_{\rm TM}\), and \(p/q\) be reduced with \(q>4\). The chosen power of two \(L=2^k\) satisfies
+>
+> \[
+> b^{L/2}<4q\le b^L<16q^2.
+> \]
+>
+> The condition \(q>4\) ensures \(k\ge1\). Subshift alignment supplies \(u=U\mu^k(v)\), with \(r=|U|\le L-1\) and \(v\in\Omega_{\rm TM}\).
+>
+> For the periodic continuation \(y=H(U(EF)^\infty)\), agreement through \(r+2L\) digits gives
+>
+> \[
+> |x-y|\le b^{-r-2L}.
+> \]
+>
+> The denominator bound \(Q\le b^r(b^L+1)\) holds in both block cases.
+>
+> **Distinct rational case.** When \(p/q\ne y\),
+>
+> \[
+> qQ\le \frac{b^L}{4}b^r(b^L+1)
+> <\frac12 b^{r+2L}.
+> \]
+>
+> Consequently,
+>
+> \[
+> \begin{aligned}
+> |x-p/q|
+> &>\frac1{2qQ}\\
+> &>\frac1{4qb^{L-1}b^L}\\
+> &=\frac4{qb^{2L}}\\
+> &>\frac1{64}q^{-5}.
+> \end{aligned}
+> \]
+>
+> This exceeds the claimed \(7q^{-6}/2048\).
+>
+> **Coincidence with equal blocks.** If \(p/q=y\) and \(F=E\), the absence of constant triples in \(v\) forces the next block to be \(\overline E\). The first disagreement is exactly at zero-based index \(r+2L\). The initial digit difference contributes 15 units at that scale, and the entire remaining tail can cancel at most one unit. Therefore
+>
+> \[
+> \begin{aligned}
+> |x-y|
+> &\ge14b^{-(r+2L+1)}\\
+> &\ge14b^{-3L}\\
+> &>14(16q^2)^{-3}\\
+> &=\frac7{2048}q^{-6}.
+> \end{aligned}
+> \]
+>
+> **Coincidence with complementary blocks.** Write \(A=A_{\rm hex}\). The periodic tail reduces to \((A+1)/(b^L+1)\). The signed Thue–Morse polynomial identity gives
+>
+> \[
+> 2(A+1)=b^L+1
+> \ \pm\ (b-1)\prod_{h<k}(b^{2^h}-1).
+> \]
+>
+> Every prime divisor of \(b^L+1\) is odd. Each factor on the product side divides \(b^L-1\), and
+>
+> \[
+> \gcd(b^L-1,b^L+1)=1
+> \]
+>
+> because \(b\) is even. Thus \(\gcd(A+1,b^L+1)=1\).
+>
+> Prepending \(U\) changes the numerator by a multiple of \(b^L+1\), preserving that coprimality. The reduced denominator retains the full factor \(b^L+1\), so coincidence would imply \(q\ge b^L+1>4q\), impossible.
+>
+> The three cases exhaust the possibilities. I therefore verify the stated strict bound
+>
+> \[
+> \boxed{|H(u)-p/q|>\frac7{2048}q^{-6}}
+> \]
+>
+> uniformly for the supplied domain, and hence \(\mu(H(u))\le6\). This is a paper theorem.
+>
+> ### Independent verification of I8 and the principal D18 repair
+>
+> The \(9P\)-factor argument is sufficient for every positive multiplicity sequence. Arbitrarily late copies of \(B_k=\mu^k(0)\) have lengths exceeding \(9P\), contradicting any purported eventual period \(P\).
+>
+> The simultaneous induction on comparison length also works. The initial zero-run supplies `00` or `001`, normalized odd-aligned suffixes begin with `001` or `010`, and even-aligned suffixes reduce to a comparison of length \(\lceil N/2\rceil<N\) for \(N\ge3\). Passing from every finite comparison to the infinite lexicographic bound is valid.
+>
+> For \(m_0=1\) and independently varying \(m_k\in\{2,3\}\) for \(k\ge1\), every subsequent block begins with `01` and ends with `01` or `10`. Internal blocks and their boundaries exclude constant triples. The offsets satisfy
+>
+> \[
+> S_K^{\min}\ge2^{K+1}-3.
+> \]
+>
+> Their successive differences recover the multiplicities, establishing injectivity of the family. Countable removal therefore leaves the claimed continuum.
+>
+> For \(u=u_*(2)\) and \(w=\sigma u\), the automaticity argument works with the recurrence for \(g\) understood for \(n\ge2\). The generating function of \(u\) satisfies the displayed inhomogeneous equation. Eliminating its rational term yields a homogeneous Mahler equation, and
+>
+> \[
+> H(u)=\frac{15}{16}F(1/16),\qquad H(w)=15F(1/16).
+> \]
+>
+> The two individual witnesses consequently have the stated exceptional arithmetic status.
+>
+> ## 2. Defects
+>
+> ### D20 — Medium — The \(m_k=k+2\) example is grouped with automatic examples despite being nonautomatic
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.1(3), bullet headed “Individual automatic / \(\mathcal M_2\) examples”; related wording in `docs/proof-plan.md` Scout row and `docs/research-log.md` Cycle 11 After(2).
+>
+> The offset identity \(S_k^{\min}=k2^k\) is correct. The classification implied by placing this example in the automatic group is incorrect.
+>
+> Let \(u=u_*(m)\) with \(m_i=i+2\), and define
+>
+> \[
+> T_k(n)=u(2^kn).
+> \]
+>
+> The aligned decomposition beginning at \(S_k^{\min}=k2^k\) gives
+>
+> \[
+> T_k(k+j)=u_*(S^km)(j).
+> \]
+>
+> The latter word starts with \(k+2\) explicit zeros followed by the beginning `01` of the next block. Hence
+>
+> \[
+> T_k(k)=\cdots=T_k(2k+2)=0,
+> \qquad T_k(2k+3)=1.
+> \]
+>
+> If \(u\) were 2-automatic, its 2-kernel would be finite. In particular, the sequence of kernel elements \(T_k\) would be eventually periodic, since \(T_{k+1}(n)=T_k(2n)\).
+>
+> Choose an eventual period \(d>0\) and sufficiently large \(k\). Then \(T_{k+d}=T_k\), while
+>
+> \[
+> k+d\le 2k+3\le2(k+d)+2.
+> \]
+>
+> The displayed zero-run for \(T_{k+d}\) gives \(T_{k+d}(2k+3)=0\), contradicting \(T_k(2k+3)=1\).
+>
+> **Affected claim:** The individual example's arithmetic classification. The offset formula, continuum construction and parking decision survive. This argument does not establish nonmembership of its real value in \(\mathcal M_2\).
+>
+> **Repair:** Move \(m_k=k+2\) into a separate growth-example bullet. Describe its nonautomaticity using the argument above, or leave its arithmetic classification unstated. Keep the automatic/Mahler label explicitly limited to the examples for which it is established. Apply the same separation to the plan and log.
+>
+> The proposed paper proof is independently derived and unformalized. Confidence in the classification finding is high.
+>
+> ### D21 — Low — The active handoff and one diagnostic disposition retain inaccurate status or receipt wording
+>
+> **Locations:**
+>
+> - `docs/m4-handoff.md`, Cycle 11 mathematical-status entry near added line 618.
+> - `docs/agy-reports/m4-continuation-review.md`, Initial Review D10 caller disposition.
+>
+> The active handoff says **“Focused Recheck 1 pending”**. The supplied record already contains its completed response and dispositions, and the research log explicitly identifies Focused Recheck 2 as the pending review.
+>
+> The D10 disposition also reports `v17_consec_up_count=17`, whereas the frozen execution receipt prints `BBP_V17_STEP_INCREASES_COUNT=17`.
+>
+> **Affected claim:** Accuracy of the durable review and restart record. The numerical valuation result is unchanged.
+>
+> **Repair:** Update the handoff to reflect the actual review stage and use the exact printed receipt field in D10. Preserve both historical reviewer quotations.
+>
+> Confidence is high. These corrections require no Lean or frozen-probe changes.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I9 — Extend the Diophantine screen to a continuum of regime-*(iii)* witnesses with \(\mu\le5\)
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.2(2–3), and corresponding statements that the joint question remains open in regime *(iii)*.
+>
+> **Benefit:** The existing run-bounded family supports a stronger conclusion using the same rational-separation method as I6. This directly addresses the remaining joint question identified by Q4.
+>
+> Here is my independently derived paper argument for verification.
+>
+> Restrict the existing family to
+>
+> \[
+> m_0=1,\qquad m_2=3,\qquad
+> m_i\in\{2,3\}\quad(i\ge1,\ i\ne2).
+> \]
+>
+> There is still a continuum of choices, all run-bounded and in regime *(iii)*. For \(k\ge3\), write \(L=2^k\), \(r=S_k^{\min}\). Then
+>
+> \[
+> 2L+1\le r<3L.
+> \]
+>
+> The lower bound follows from the minimum multiplicities and the extra copy at level two.
+>
+> For sufficiently large reduced \(p/q\), choose the least power of two \(L\) with \(b^{2L}\ge4q\), where \(b=16\). Thus
+>
+> \[
+> b^L<4q\le b^{2L}.
+> \]
+>
+> Let \(E=B_k\), and let \(y=H(UE^\infty)\), where \(U\) is the prefix of length \(r\).
+>
+> There are at least **three** matching copies of \(E\). For \(m_k=2\), the third is supplied by the first half of \(B_{k+1}=B_k\overline{B_k}\). Hence
+>
+> \[
+> |H(u)-y|\le b^{-r-3L},
+> \qquad Q=\operatorname{den}(y)<b^{r+L}.
+> \]
+>
+> Rational coincidence can be excluded particularly simply. Before reduction,
+>
+> \[
+> y=\frac{U_{\rm hex}(b^L-1)+A_{\rm hex}}
+>         {b^r(b^L-1)}.
+> \]
+>
+> The prefix \(U\) ends in \(B_{k-1}\), whereas \(E=B_k\) ends in \(\overline{B_{k-1}}\). Their last hexadecimal digits are opposite members of \(\{0,15\}\). Therefore the displayed numerator is odd, and reduction preserves the entire factor \(b^r\).
+>
+> It follows that
+>
+> \[
+> Q\ge b^r>b^{2L}\ge4q.
+> \]
+>
+> Thus \(p/q\ne y\). Furthermore,
+>
+> \[
+> qQ<\frac14 b^{r+3L}.
+> \]
+>
+> Rational separation now gives
+>
+> \[
+> \begin{aligned}
+> |H(u)-p/q|
+> &>\frac1{2qQ}\\
+> &>\frac1{2qb^{4L}}\\
+> &>\frac1{512}q^{-5}.
+> \end{aligned}
+> \]
+>
+> Consequently this family satisfies \(\mu(H(u))\le5\). Removing the countable automatic, algebraic and Mahler-value exceptions leaves continuum many run-bounded regime-*(iii)* critical avoiders satisfying all three exclusions simultaneously.
+>
+> **Proposal:** Independently check the three-copy agreement, odd numerator and growth bounds, then incorporate this result into the existing Scout argument. This would strengthen its parking rationale and retire the remaining joint question in the stated existential sense.
+>
+> **Scope and tradeoff:** Optional paper improvement within the existing Scout question. No new Lean or numerical computation is required. The argument has not been formalized or executed, and adoption would warrant independent mathematical recheck.
+>
+> ### I10 — Retain explicit temporal quantifiers in compressed theorem summaries
+>
+> **Location:** `docs/proof-blueprint.md` Cycle 11 row and `docs/proof-plan.md` Core row.
+>
+> The full Lean statements and principal owner document distinguish eventual norm exclusion, cofinal two-parity exceedance, and cofinal parity-free hits. Some compressed summaries omit the temporal quantifier from the norm conclusion or the two-parity premise.
+>
+> **Proposal:** Add “for all sufficiently late \(s\)” to the dichotomy summary and “cofinally in each parity” to the two-parity premise. Mention parity locking separately where the two-parity implication is summarized.
+>
+> **Benefit:** Prevents a stronger reading than the audited contracts permit. This is a low-cost documentation clarification within the current scope.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Q6 — Original-source confirmation of the optional Bugeaud citation remains unavailable
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §7.2(2), Q1 and Q5 caller dispositions.
+>
+> The supplied repository excerpt supports the Zeilberger–Zudilin source-statement audit and the outward-rounded consequence
+>
+> \[
+> \mu(\pi)<7.10321<8.
+> \]
+>
+> I6 independently establishes the uniform bound needed for the Scout argument, including the case \(u=t\).
+>
+> The exact Bugeaud theorem page, original formulation and normalization were not supplied as a primary-source excerpt. Removing its load-bearing role resolves the mathematical dependency while leaving the bibliographic verification limitation.
+>
+> **Smallest resolving check:** The supervisor can compare the cited original theorem and its definition of the base-16 Thue–Morse–Mahler number with the stated page and rational scaling.
+>
+> **Dependent conclusion:** Exact source-level accuracy of the optional sharper statement \(\mu(\tau_{\rm TM})=2\). This does not block the substantive Scout decision or I6.
+>
+> No other missing evidence materially affects my assessment of the supplied Lean contracts.
+>
+> ## 5. Coverage and limitations
+>
+> ### Scope examined
+>
+> I inspected the supplied 11-file index patch for `m4/bbp-5adic` against baseline `3821a886965c0f5c99d86e342c19b0f991e09862`.
+>
+> - Supplied diff size — `415,181` bytes
+> - Supplied SHA-256 — `ce82a3b3e838eda8d0dccee6b23c771f5ed548020ae2ce0f12da28208fab17c4`
+>
+> Coverage included the complete new Lean module, root export, added audit section, README, blueprint, roadmap, handoff, Scout and Core owner documents, embedded checker and receipt, research-log addition, both historical review responses and their caller dispositions.
+>
+> ### Governance and guides applied
+>
+> I read all four supplied texts in full. The following hashes are supplied identifiers.
+>
+> | Document | SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> ### Direct inspection
+>
+> I compared the three public definitions and 18 public theorem contracts with their signature audits, guarded axiom expectations and supplied upstream definitions.
+>
+> The shared prefix-position witness, common occupancy alignment, factor-length-dependent onset, strict supercritical cutoff and separate π-orbit and recurrence witnesses are correctly preserved. The rational transfer uses vanishing tails and internally chosen positive margins. Neither final criterion establishes its cofinal arithmetic premise.
+>
+> I inspected the checker’s recurrence indexing, scaled-tail enclosure, exact threshold comparisons, valuation counters, finite controls, desubstitution procedure and receipt correspondence. I also independently checked the paper arguments described above.
+>
+> The supplied `dipoleLimit_fract_mem_Icc` declaration directly confirms the corrected dipole application. Its fractional-orbit assertion holds at every index without an irrationality or lower-bound-on-\(K\) hypothesis.
+>
+> ### Caller-supplied evidence
+>
+> I credit the reported successful `lake build`, `lake env lean Test.lean`, 448 guarded axiom checks, reachability and import audits, normal and optimized Python executions, frozen-artifact correspondence, 39 unit tests, documentation check, cached diff check and append-only verification as caller receipts.
+>
+> I did not independently execute these checks, recompute hashes, inspect the live Git index, verify telemetry or retrieve external publications.
+>
+> ### Host boundary and acceptance status
+>
+> No tools, shell commands, builds, network requests, meter calls, file modifications or delegation were used.
+>
+> **Final disposition:** The Lean Core is supported. The principal D13–D19 mathematical repairs and I6/I8 arguments are verified. The full mixed acceptance gate remains pending D20–D21. I9 is an additional independently derived paper opportunity, and Q6 is a nonblocking bibliographic evidence limitation.
+>
+> Cofinal BBP exceedance, `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+#### Caller dispositions on Focused Recheck 2 (`01a2b1ed-24ca-7e43-b1e9-866fd9007f65`)
+
+- **D20 (Medium — Move `m_k = k + 2` out of the `2`-automatic / `𝓜_2` bullet and record its `2`-kernel non-`2`-automaticity proof) — Resolved:** Separated `m_k = k + 2` (`S_K^min = K · 2^K`) into its own bullet (`"Individual non-2-automatic superlinear-ratio growth witness"`) in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.1(3) (and updated [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md), [`proof-plan.md`](../proof-plan.md), and [`research-log.md`](../research-log.md)), keeping the `2`-automatic / `𝓜_2` label strictly on `u_*(2)` and `u_*(1, 2, 2, ...)` and recording the self-contained `2`-kernel proof that `u := u_*(k + 2)` is not `2`-automatic (`T_k(n) := u(2^k n)` satisfies `T_k(k + j) = u_*(S^k m)(j)`, giving `T_k(k) = ... = T_k(2k + 2) = 0` and `T_k(2k + 3) = 1`, contradicting any eventual period `d > 0` of `T_{k+1}(n) = T_k(2n)` once `k ≥ d - 3`, while leaving `H(u_*(k + 2)) ∈ 𝓜_2` unstated).
+- **D21 (Low — Synchronize Cycle 11 review-stage pointers in `m4-handoff.md` and quote exact printed receipt field `BBP_V17_STEP_INCREASES_COUNT=17` in `D10` disposition) — Resolved:** Updated all Cycle 11 review-stage pointers in [`m4-handoff.md`](../m4-handoff.md) (`Initial Review 01a2b1c5 & Focused Rechecks 1–2 01a2b1de, 01a2b1ed completed, Focused Recheck 3 pending`, matching [`research-log.md`](../research-log.md)) and updated the `D10` (and `D1`) caller dispositions above to quote the exact literal receipt lines `BBP_V17_RECORD_HIGHS=[(1, 1), (35, 2)]`, `BBP_V17_STEP_INCREASES_COUNT=17 first5=[(1, 0, 1), (7, 0, 1), (9, 0, 1), (11, 0, 1), (18, 0, 1)]`, `U_STAR_122_PERIOD2_CUBE_AT_1_6=True`, and `SCOUT_S3=u_*(1,2,2,...):lex512_lt=512,lex512_eq=0,000=False,111=False,S_min=[1, 5, 13, 29, 61, 125]`.
+- **I9 (Nonblocking — Self-contained uniform paper proof of `μ(H(u_*(m))) ≤ 5 < 7.10321` across the `2^{\aleph_0}` run-bounded regime-*(iii)* subfamily `m_0 = 1, m_2 = 3, m_i ∈ {2, 3}`, retiring `Q4` in regime *(iii)* as well) — Verified & Implemented:** Independently verified every inequality (`2L + 1 ≤ r ≤ 3L - 5 < 3L` for `k ≥ 3`; three-copy agreement `U E E E` via `B_{k+1} = B_k \overline{B_k}` giving `|H(u) - y| ≤ b^{-(r + 3L)}`; opposite final bits of `U` ending in `B_{k-1}` and `E = B_{k-1}\overline{B_{k-1}}` forcing `U_hex (b^L - 1) + A_hex ≡ 1 (mod 2)` odd, so `b^r ∣ Q`, `Q ≥ b^r ≥ b^{2L + 1} > 4q` excluding `p/q = y`, `q Q < (1/4) b^{r + 3L}`, and `|H(u) - p/q| > 1/(2 q Q) > 1/(2 q b^{4L}) > (1/512) q^{-5}` for `q > 2^{30}`). Incorporated this theorem into [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.2(2–3), [`m4-thuemorse-subshift.md`](../m4-thuemorse-subshift.md), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md), retiring the joint `non-2-automatic ∧ non-2-Mahler ∧ μ(x) < 7.10321` exclusion in both `Ω_TM` (`μ ≤ 6`) and run-bounded regime *(iii)* (`μ ≤ 5`).
+- **I10 (Nonblocking — Retain explicit temporal quantifiers in compressed Cycle 11 summaries in `proof-blueprint.md` and `proof-plan.md`) — Implemented:** Added `"for all sufficiently late s"`, parity locking on late `≥ 15/256` doublet-band hits, and `"cofinally in each parity"` explicitly in [`proof-blueprint.md`](../proof-blueprint.md) (Cycle 11 row) and [`proof-plan.md`](../proof-plan.md) (Core row).
+- **Q6 (Remove unverified page/normalization details on the optional non-load-bearing Bugeaud 2011 background citation) — Resolved:** Removed the unverified `"§2 Theorem, p. 2068"` / `μ(ξ_{16}) = 2` page and normalization details from [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §7.2(2) and the `Q1`/`Q5` dispositions above, noting explicitly that Bugeaud (*Ann. Inst. Fourier (Grenoble)* **61** (2011), no. 5, 2065–2076, previously cited in [`multi-gate-filter-briefing.md`](../multi-gate-filter-briefing.md)) is non-load-bearing historical context whose primary PDF is not cached in-repo, while every Cycle 11 Diophantine bound (`μ ≤ 6` across all `u ∈ Ω_TM`, including `u = t`, and `μ ≤ 5` across `2^{\aleph_0}` run-bounded regime-*(iii)* words) is proved self-contained against the primary-source-audited Zeilberger–Zudilin bound `μ(π) < 7.10321`.
+
+
+### Focused Recheck 3 (`gpt-6.3-astra`, thread `01a2b1f8-4dbc-7613-8ba5-73413e0bd093`)
+
+- **Packet:** `/tmp/pi-m4-cycle11-recheck3-20261226` against baseline `3821a886965c0f5c99d86e342c19b0f991e09862` (`diff.patch` `445,672` bytes, SHA-256 `58db1d2aadb7a9ceb2e395699277ec923da2996ae86bf8cde6902637df8597da`; guides `AGENTS.md` `aa0b5e94...`, `docs/gemini-review.md` `aa856abb...`, `docs/code-reviews/lean-adversarial-review-prompt.md` `5e1ed89a...`, `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` `01bfcae9...`, upstream Lean files including `CancellingDipoleCountermodel.lean`, and repository excerpts from `docs/m4-shared-residuals.md` and `docs/multi-gate-filter-briefing.md` supplied in full).
+- **Execution & meter receipts:** Fresh read-only `codex exec -m gpt-6.3-astra --ephemeral --json -s read-only --no-subagents --web-search disabled --no-read-memories` (`0` shell/tool invocations, `input_tokens: 267,323`, `output_tokens: 8,400`, duration `3m30s`, exit `0`; `m4-usage` `93% → 92%`, `1` point drop across all `4` Cycle 11 review passes combined, `credit_balance: "31793.4978140000"`). Raw response `/tmp/pi-m4-cycle11-recheck3-20261226/review_response.md` (`16,799` bytes, SHA-256 `0bba13aa3ecd8c5e0867d8a29f5c78b2b050cf6fad0d06ad86e4df09e429598b`), quoted verbatim in full:
+
+> # Focused Recheck 3 — Research Cycle 11
+>
+> ## 1. Mathematical and strategic verdict
+>
+> **Recommend acceptance of the supplied mixed Cycle 11 patch.** All 21 previously identified defects are resolved. The Lean Core passes independent inspection, and the newly incorporated paper proof of \(\mu(H(u_*(m)))\le5\) is correct, including its explicit constant and denominator threshold.
+>
+> The `(S3)` Gate 1 parking decision is justified for the tested standalone and joint exclusions. Retaining `R_same = 2` is appropriate. The supercritical BBP criteria remain conditional.
+>
+> ### Critical obligations
+>
+> | Obligation | Independent assessment |
+> |---|---|
+> | Subshift invariance, injectivity, irrationality and permanent avoidance | Verified on inspection |
+> | Aligned occupancy and necessary ω-limit consequences | Verified |
+> | Lacunary separation and asymmetric thresholds | Verified |
+> | Supercritical norm dichotomy and parity locking | Verified |
+> | Rational BBP transfer without an explicit ε premise | Verified conditionally |
+> | Canonical minimal offsets and four-way partition | Verified on paper |
+> | Uniform \(\mu(H(u))\le6\) on \(\Omega_{\rm TM}\) | Verified on paper |
+> | Uniform \(\mu(H(u_*(m)))\le5\) on the specified continuum subfamily | Verified on paper |
+> | Nonautomaticity of \(u_*(k+2)\) | Verified on paper |
+> | Standalone and joint `(S3)` parking | Supported |
+> | Cofinal BBP exceedance, `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` | Open |
+>
+> ### Disposition of all prior findings
+>
+> | ID | Verification status |
+> |---|---|
+> | D1 | Resolved. The run bound and period-two cube are correctly distinguished. |
+> | D2 | Resolved. The inconsistent perturbation construction and exclusive necessity claim are retracted. |
+> | D3 | Resolved. Approximation lower bounds and irrationality-exponent upper bounds have separate justifications. |
+> | D4 | Resolved. The necessary forward consequences and counterexample to their converse are correct. |
+> | D5 | Resolved. The four offset classes are disjoint and exhaustive. |
+> | D6 | Resolved. The positive-index witness selection establishes cofinality and preserves the required growth bound. |
+> | D7 | Resolved. The asymmetric-threshold exposition agrees with the simplified Lean proofs. |
+> | D8 | Resolved. The transition trigger, doublet band and eventual circle-norm exclusion are correct. |
+> | D9 | Resolved. The scaled-tail explanation supports the implemented lookahead enclosure. |
+> | D10 | Resolved. Record highs and consecutive denominator-valuation increases are distinguished, including the corrected literal receipt field. |
+> | D11 | Resolved. Infinite-word proofs and finite-prefix evidence have distinct evidentiary roles. |
+> | D12 | Resolved. All four lacunary boundary indices are explicitly instantiated. |
+> | D13 | Resolved. The proximity obstruction is restricted to permanent subshift targets. |
+> | D14 | Resolved. The approximation ratios have the appropriate domain qualifications. |
+> | D15 | Resolved. The corrected dispositions use the proper offset inequality, doublet band and reduced-denominator valuation. |
+> | D16 | Resolved. The smallest-nonzero-index coefficient extraction establishes countability. |
+> | D17 | Resolved against the supplied `dipoleLimit_fract_mem_Icc` declaration. |
+> | D18 | Resolved. The individual automatic witnesses and continuum constructions are distinguished. |
+> | D19 | Resolved. Receipt fields, clustering radii and Core/Scout verification status are accurate. |
+> | D20 | Resolved. The separate nonautomaticity proof is valid, with no unsupported Mahler-value classification. |
+> | D21 | Resolved. Both active handoff pointers and the D10 receipt quotation are corrected. |
+> | I1–I3 | Implemented correctly in Lean. |
+> | I4 | Implemented correctly in the frozen checker. |
+> | I5 | Implemented. The roadmap preserves the conditional status and missing arithmetic mechanism. |
+> | I6 | Implemented and independently verified. |
+> | I7 | Reasonably deferred until the next justified checker revision. Complete stdout comparison provides existing coverage. |
+> | I8 | Implemented correctly. The aperiodicity and lexicographic inheritance arguments are sound. |
+> | I9 | Implemented and independently verified below. |
+> | I10 | Implemented in both requested roadmap locations. |
+> | Q1 | Resolved for the mathematical application through the self-contained bounds and outward-rounded π estimate. |
+> | Q2 | Resolved by the algebraic-coefficient and algebraic-evaluation-point restrictions. |
+> | Q3 | Resolved directly against the supplied upstream Lean declaration. |
+> | Q4 | Resolved in the existential sense in both regimes by I6 and I9. |
+> | Q5 | Resolved for the substantive mathematical conclusions. |
+> | Q6 | Resolved for acceptance. The optional Bugeaud citation is historical background, with its primary-source limitation explicitly retained. |
+>
+> ### Independent verification of D20
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md` §7.1(3).
+>
+> For \(m_i=i+2\), induction gives
+> \[
+> S_k^{\min}=\sum_{i<k}(i+2)2^i=k2^k.
+> \]
+>
+> Writing \(u=u_*(m)\) and \(T_k(n)=u(2^kn)\), the aligned decomposition and the fact that \(\mu^k(a)\) begins with \(a\) give
+> \[
+> T_k(k+j)=u_*(S^km)(j).
+> \]
+>
+> The desubstituted word starts with \(k+2\) explicit zeros followed by `01`. Consequently,
+> \[
+> T_k(k)=\cdots=T_k(2k+2)=0,\qquad T_k(2k+3)=1.
+> \]
+>
+> If \(u\) were 2-automatic, its finite 2-kernel would contain every \(T_k\). The deterministic operation \(T\mapsto(n\mapsto T(2n))\) would make their sequence eventually periodic.
+>
+> For an eventual period \(d>0\) and sufficiently large \(k\ge d-3\),
+> \[
+> k+d\le2k+3\le2(k+d)+2.
+> \]
+> The zero-run of \(T_{k+d}\) therefore contradicts \(T_{k+d}=T_k\).
+>
+> The proof is valid. The revised Scout, Core owner, plan and research log distinguish this example from the two automatic witnesses. Its individual membership in \(\mathcal M_2\) remains unasserted, appropriately.
+>
+> ### Independent verification of I9
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md` §7.2(2).
+>
+> Let \(b=16\), \(x=H(u_*(m))\), with
+> \[
+> m_0=1,\qquad m_2=3,\qquad
+> m_i\in\{2,3\}\quad(i\ge1,\ i\ne2).
+> \]
+>
+> **Family and offset bounds.** For \(L=2^k\), \(k\ge3\), the canonical offset satisfies
+> \[
+> \begin{aligned}
+> r&\ge1+2\cdot2+3\cdot4+2(L-8)=2L+1,\\
+> r&\le1+3(L-2)=3L-5.
+> \end{aligned}
+> \]
+>
+> In particular \(r-L\to\infty\). Fixing \(m_2=3\) still leaves countably infinitely many independent binary choices. Canonical-offset differences recover the multiplicities, so this family has cardinality \(2^{\aleph_0}\). The run bound follows from the internal block structure and the boundary digits described in §7.1.
+>
+> **Choice of approximation scale.** Given reduced \(p/q\) with \(q>2^{30}\), choose the least dyadic \(L\) satisfying \(b^{2L}\ge4q\). Since
+> \[
+> 4q>2^{32}=16^8,
+> \]
+> we have \(L\ge8\), hence \(k\ge3\). Minimality gives
+> \[
+> b^L<4q\le b^{2L}.
+> \]
+>
+> **Three-copy agreement.** Let \(U\) have length \(r\) and \(E=B_k\). If \(m_k=3\), three copies are explicit. If \(m_k=2\), the first half of \(B_{k+1}=B_k\overline{B_k}\) supplies the third.
+>
+> Thus \(y=H(UE^\infty)\) satisfies
+> \[
+> |x-y|\le b^{-(r+3L)}.
+> \]
+>
+> **Reduced-denominator lower bound.** The displayed rational representation
+> \[
+> y=\frac{U_{\rm hex}(b^L-1)+A_{\rm hex}}
+>         {b^r(b^L-1)}
+> \]
+> is correct.
+>
+> The last bit of \(U\) is the last bit of \(B_{k-1}\). The last bit of \(E\) is its complement. Their hexadecimal digits therefore have opposite parity. Since \(b^L-1\) is odd, the numerator is odd.
+>
+> Reduction preserves the entire factor \(b^r=2^{4r}\). Consequently,
+> \[
+> 4q\le b^{2L}<b^{2L+1}\le b^r\le Q<b^{r+L}.
+> \]
+> In particular, \(p/q=y\) is impossible.
+>
+> **Rational separation.** The upper bounds give
+> \[
+> qQ<\frac14 b^{r+3L}.
+> \]
+> Therefore,
+> \[
+> \begin{aligned}
+> |x-p/q|
+> &\ge\frac1{qQ}-b^{-(r+3L)}\\
+> &>\frac1{2qQ}\\
+> &>\frac1{2qb^{4L}}\\
+> &>\frac1{2q(4q)^4}\\
+> &=\frac1{512}q^{-5}.
+> \end{aligned}
+> \]
+>
+> All strict inequalities are justified, including the use of \(r+L<4L\).
+>
+> I independently verify the claimed uniform paper theorem
+> \[
+> \boxed{\left|H(u_*(m))-\frac pq\right|>
+>        \frac1{512}q^{-5}\quad(q>2^{30}).}
+> \]
+>
+> It follows that \(\mu(H(u_*(m)))\le5\). Removing the countable automatic, algebraic and specified Mahler-value exceptional sets leaves continuum many witnesses satisfying all the asserted exclusions simultaneously.
+>
+> This resolves the remaining Q4 existential question outside \(\Omega_{\rm TM}\).
+>
+> ### Independent verification of D21, I10 and Q6
+>
+> - **D21.** The active handoff entries near the checkout summary and mathematical-status entry identify the initial review and both previous rechecks as complete, with Focused Recheck 3 pending. The D10 disposition reproduces `BBP_V17_STEP_INCREASES_COUNT=17` and its five sample triples exactly as printed in the embedded receipt.
+> - **I10.** The Cycle 11 blueprint and Core plan rows explicitly retain “for all sufficiently late \(s\),” parity locking, and “cofinally in each parity.” These agree with the relevant Lean implications.
+> - **Q6.** The current Scout exposition removes the unsupported theorem-page and normalization details. It identifies the unavailable primary PDF and uses I6/I9 for the relevant upper bounds. The supplied Zeilberger–Zudilin audit supports the outward-rounded inequality \(7.103205334137\ldots<7.10321<8\). The historical Bugeaud reference has no remaining load-bearing role in these bounds.
+>
+> ## 2. Defects
+>
+> **None remaining. No new D22.**
+>
+> I found no regression in the public Lean propositions, the supplied proof bodies, the theorem-instantiating audits, the frozen checker, or the substantive mathematical and strategic conclusions.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I11 — Separate the arbitrarily fast-growth family more explicitly in the Frame Card
+>
+> **Location** — `docs/m4-handoff.md`, Plain-English Frame Card item 4.
+>
+> The parenthetical places arbitrarily fast prescribed offset growth alongside the run-bounded \(\mu\le5\) family. The Scout owner document correctly establishes separate results, but the compressed wording admits a reading that transfers both restrictions to the arbitrary-growth family.
+>
+> Such a transfer would fail. The prescribed-growth construction permits \(m_0\ge2\), already producing an initial constant run of at least three. Moreover, the finite-irrationality-measure argument in §1.2(1) bounds canonical offset growth exponentially, precluding arbitrary prescribed superexponential growth under a fixed finite measure bound.
+>
+> **Proposal.** End the bounded-measure sentence after the specified \(m_0=1,m_2=3\) subfamily. Add a separate sentence stating that another continuum family realizes arbitrarily fast prescribed offset growth, without asserting the same run or irrationality-measure bounds.
+>
+> **Benefit and scope.** This protects the precise scope of I9 in the plain-English summary. It is a small documentation clarification and requires no Lean or checker changes.
+>
+> ### I12 — A cube-free regime-*(iii)* witness appears to settle the subsidiary question retained under D1
+>
+> **Location** — `docs/m4-non-bbp-candidate-bases.md` §7.1(3), individual automatic examples.
+>
+> The text leaves open whether a genuinely cube-free regime-*(iii)* word exists. I obtain the following short paper construction for separate verification.
+>
+> Define \(z\) by the contracting prefix recursion
+> \[
+> z=00\,\mu(\bar z).
+> \]
+> Its beginning is `0010100110…`.
+>
+> The complementary recursion is \(\bar z=11\,\mu(z)\). Both words have canonical first offset two. Offset zero fails on the initial doublet, offset one fails on the doublet beginning at index five, and offset two is valid by construction. Iteration gives
+> \[
+> S_k^{\min}(z)=2(2^k-1),
+> \]
+> so \(z\) belongs to regime *(iii)*.
+>
+> Aperiodicity follows from arbitrarily late, arbitrarily long \(B_k\) or \(\overline{B_k}\) blocks. The existing normalized-suffix induction proves the lexicographic bound. The two exceptional initial suffixes start with `00` and `010`, and the remaining suffixes inherit the usual morphism argument.
+>
+> For cube-freeness, suppose a cube has the smallest possible positive period \(P\).
+>
+> - A cube starting at zero is impossible. Period one fails immediately. For \(P\ge2\), the initial `00` would recur at the even index \(2P\), where aligned pairs are opposite.
+> - For a cube starting at index at least one, every doublet in that suffix begins at an odd index. An odd period would repeat any doublet at the opposite parity within the cube. A doublet-free cube would be alternating, which also excludes an odd period.
+> - If \(P=2d\), extracting the even-indexed symbols of the cube gives a period-\(d\) cube in \(\bar z\), hence also in \(z\) by complementation. This contradicts minimality of \(P\).
+>
+> This appears to establish a cube-free regime-*(iii)* example.
+>
+> **Benefit and tradeoff.** It resolves the adjacent combinatorial question retained after D1 while preserving the corrected classification of the original witness. This is an independently derived, unformalized paper proposal. Its adoption is optional later work and unnecessary for Cycle 11 acceptance.
+>
+> ## 4. Open questions or missing evidence
+>
+> **None remaining within the Cycle 11 acceptance scope. No new Q7.**
+>
+> The original Bugeaud publication remains independently unverified under the host boundary. Q6 accurately records that limitation, and the accepted Scout conclusions no longer depend on its sharper statement.
+>
+> The outstanding cofinal BBP-exceedance hypotheses are explicitly retained mathematical research obligations.
+>
+> ## 5. Coverage and limitations
+>
+> ### Scope examined
+>
+> I inspected the supplied complete 11-path staged patch on `m4/bbp-5adic` against baseline `3821a886965c0f5c99d86e342c19b0f991e09862`.
+>
+> - Supplied diff size — `445,672` bytes
+> - Supplied SHA-256 — `58db1d2aadb7a9ceb2e395699277ec923da2996ae86bf8cde6902637df8597da`
+>
+> Coverage includes the root export, complete new Lean module, added test section, Core and Scout owner documents, embedded checker and receipt, README, blueprint, plan, handoff, research log, all three historical reviewer responses and their caller dispositions.
+>
+> ### Governance and guides applied
+>
+> I read and applied all four supplied texts in full. These hashes are supplied identifiers.
+>
+> | Document | SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> ### Direct inspection
+>
+> I compared the three public definitions and 18 public theorem contracts with their signature audits, guarded axiom expectations and supplied upstream definitions. I traced the relevant mathematical dependencies, including the shared occupancy alignment, factor-length-dependent onset, subshift clustering, asymmetric transfers, supercritical parity locking and vanishing-tail rational transfer.
+>
+> The strict cutoff \(\delta<271/4352\) is preserved. The final criteria permit separate π-orbit and recurrence witnesses and retain the required cofinal arithmetic hypotheses.
+>
+> I inspected the checker's exact recurrence indexing, scaled-tail enclosure, threshold comparisons, valuation counters, finite control windows, prefix comparisons and desubstitution diagnostics. The finite evidence supports the reported diagnostic separation within its stated scope.
+>
+> I independently checked the paper arguments, including the I6 complementary-block coprimality and coincidence cases, D20 kernel obstruction, I9 denominator argument and positive-tail disjunction.
+>
+> ### Caller-supplied evidence
+>
+> I credit the reported successful `lake build`, `lake env lean Test.lean`, 448 guarded axiom checks, declaration reachability and import audits, normal and optimized Python runs, frozen-artifact correspondence, 39 unit tests, documentation check, cached diff check, append-only checks and verbatim historical-review verification as caller receipts.
+>
+> I did not independently execute these checks, recompute hashes, inspect the live Git index, verify telemetry or retrieve external publications.
+>
+> ### Host boundary and final disposition
+>
+> No tools, shell commands, builds, network requests, meter calls, file modifications or delegation were used.
+>
+> **Final disposition — recommend Cycle 11 acceptance.** All 21 prior defects are resolved. Nine prior improvements are implemented and I7 remains reasonably deferred. All six prior evidence questions are resolved for acceptance. Two additional nonblocking improvements are recorded above.
+>
+> The tested standalone and joint `(S3)` exclusions may be parked at Gate 1. Cofinal BBP exceedance, `V`, `Hπ`, M4 and `PiHexadecimalDisjunctivity` remain open.
+
+#### Caller disposition on Focused Recheck 3 (`01a2b1f8-4dbc-7613-8ba5-73413e0bd093`) & Whole-Cycle Review Summary
+
+- **D1–D21, I1–I10, Q1–Q6:** All `21` prior defects, `9` implemented improvements (`I7` deferred as recommended), and `6` evidence questions verified resolved (`0` remaining defects, `0` remaining open questions).
+- **I11 (Nonblocking — Separate the arbitrarily fast-growing regime-*(iii)* continuum family into its own sentence in Frame Card item 4) — Implemented:** Split Plain-English Frame Card item 4 in [`m4-handoff.md`](../m4-handoff.md) into two sentences so the `m_k ∈ {M_k, M_k + 1}` arbitrarily fast-growth continuum family is explicitly stated without transferring the run-length-`2` or `μ(x) ≤ 5` bounds of `m_0 = 1, m_2 = 3, m_i ∈ {2, 3}`.
+- **I12 (Nonblocking — Optional paper construction `z = 00 μ(\bar{z})` for the subsidiary cube-free regime-*(iii)* question) — Deferred per reviewer note:** Recorded here as an optional future combinatorial refinement (`"unnecessary for Cycle 11 acceptance"`), keeping post-acceptance edits strictly limited to factual status updates and `I11` Frame Card sentence separation.
+- **Cycle 11 review metrics for Cycle 12 pre-review reconciliation evaluation:** `4` total review passes (`1` initial + `3` focused rechecks vs. the Cycle 7–8 `4.5` total-pass / `3.5` focused-recheck baseline; Carbon's 7-point pre-review reconciliation pass took `~2.8` min `< 5` min ceiling and caught `4` mechanical pre-review discrepancies, while `0` Lean proof or public theorem-contract defects occurred across all `4` passes and semantic paper-proof review surfaced `D1`–`D21` and strengthened the `(S3)` parking proofs via `I6`/`I9`/`D20`). Only factual post-review status updates and nonblocking `I11` Frame Card sentence separation follow Focused Recheck 3.
