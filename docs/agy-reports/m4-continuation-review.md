@@ -16224,3 +16224,479 @@ The 2-path scope (`README.md` plus this review record) is:
 - **I6 (New, Nonblocking — Make finite nonempty coprime-prime restriction `S` explicit beside `θ_smooth(b; S)` in `README.md`) — Implemented:** Added `(for finite nonempty S consisting of primes coprime to b)` beside `θ_smooth(b; S)` in [README.md](../../README.md).
 
 **README update acceptance review summary.** Three complete independent acceptance-review passes (`01a2af92-6071-7db1-92ba-e4a2567de9f1`, `01a2af97-b3f1-7ce0-a5e3-2d6b3cd33538`, `01a2af9c-572c-7741-8f8f-3bd5d7b0901c`). Six documentation defects (`D1–D6`) fixed (`0` remaining or new defects), six nonblocking improvements (`I1–I6`) implemented (`0` deferred), and three questions (`Q1–Q3`) resolved (`0` remaining questions). `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open.
+
+---
+
+## Standalone multi-gate filter & Basis-Point Audit briefing — 2026-12-25
+
+Baseline is local commit `35a4e307ae4885215303da9b081b8b7e04b41a41` (`origin/feature/attempt-11-parallel`).
+The 4-path scope (3 initial paths plus this review record) is:
+- `docs/multi-gate-filter-briefing.md`,
+- `README.md`,
+- `docs/standalone-paper-draft.md`, and
+- `docs/agy-reports/m4-continuation-review.md`.
+
+### Independent Astra changed-file acceptance review — Multi-gate filter briefing
+
+- **Initial review pass (`01a2afa8-8a95-7a90-8768-b65c7c3b692d`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`244,453` input tokens [`171,790` cached] + `5,492` output tokens, `2m21s` wall time, exit `0`).
+  - Reviewed baseline & 3-file staged diff: baseline `35a4e307ae4885215303da9b081b8b7e04b41a41`, staged diff `/tmp/pi-m4-briefing-review-20261225/diff.patch` (`SHA-256 2fe831787a6b1f1eb7b86a699bafaf7a704882d302a701dc83308607d4817e33`), inline packet `/tmp/pi-m4-briefing-review-20261225/review_packet.md` (`218,697` bytes, `SHA-256 4e5681aae7a39c2929608d0cf99dd2b50686c1443ea88b89d089bedfdefcb23a`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (`aa0b5e94a46b...`),
+    - `docs/gemini-review.md` (`aa856abbedc3...`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548...`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73...`).
+  - OpenAI meter before & after: `97%` remaining (`2026-12-26T00:02:24.511333Z`) -> `97%` remaining (`2026-12-26T00:06:16.475988Z`, `reset_at: 2027-01-01T22:58:06.000000Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-briefing-review-20261225/review_response.md` (`8,330` bytes, SHA-256 `23107340733e1c5208f4d76a5ec241ebea78ef7b82febe6895dd5eb8dbc3644f`).
+
+> ## 1. Verdict
+>
+> **Changes requested.** The briefing correctly distinguishes the open π conjecture from established reductions and countermodels. However, several mathematical claims exceed the cited evidence, including two directly contradicted by the supplied Lean results. The description of the scout funnel also changes an existing workflow rule.
+>
+> The documentation-only scope is appropriate. Acceptance should wait for corrections and focused re-review.
+>
+> ## 2. Defects
+>
+> All proposed repairs below are within the current documentation scope and remain untested.
+>
+> **D1 — High | `docs/multi-gate-filter-briefing.md:111–117`, Walkthrough B**
+>
+> The assertion that eligible top-octave primes enter the accelerated shadow denominator with multiplicity one is false as stated.
+>
+> `bbpAccelShadowRat_halfOrder_vanishing_witness` supplies the explicit counterexample \(N=33,\ k=16,\ p=257\). This prime satisfies every stated range and congruence condition, yet does not divide the reduced denominator.
+>
+> **Repair:** State that these primes can occur with multiplicity at most one, subject to the nonvanishing criterion in `topOctave_prime_dvd_bbpAccelShadowRat_den_iff`. Include the \(257\) witness. The countermodel comparison remains valuable.
+>
+> **D2 — High | `docs/multi-gate-filter-briefing.md:118–124`, Walkthrough B**
+>
+> The claimed global denominator support of \(A(n)-4C(n)\) is false. Direct substitution into the supplied definitions gives
+>
+> \[
+> A(1)-4C(1)=\frac{118}{165},
+> \]
+>
+> whose reduced denominator contains \(5\equiv1\pmod4\).
+>
+> The cited Lean result establishes a restricted large-prime exclusion for the shadow difference under \(N\ge1,\ k\le N,\ p>4N+3\), with \(p\) prime and \(p\equiv1\pmod4\).
+>
+> **Repair:** Replace the global support assertion with that restricted statement, citing `not_prime_dvd_bbp_sub_nullBBP_accelShadow_den`. Retain the resulting divisibility equivalence and conditional all-pairs collision result.
+>
+> **D3 — Medium | `docs/multi-gate-filter-briefing.md:135–146`, Walkthrough C**
+>
+> Near-squarefreeness does not establish that *top-octave* primes dominate the denominator. Indeed, for the BBP coefficients, eligible primes in the stated top octave occupy the \(1\bmod4\) classes, contributing at most \(2n+o(n)\) logarithmic weight by the prime number theorem in arithmetic progressions, against the cited total \(6n+o(n)\).
+>
+> The supplied audit instead bounds repeated prime-power contributions across the entire denominator.
+>
+> **Repair:** Attribute the radical estimate to \(\log(v/\operatorname{rad}v)=O(\sqrt n)\). Restrict the resulting \(abc\) conclusion to the audited fixed-rational-target triples with height \(O(v)\) and fixed positive exponent slack.
+>
+> **D4 — Medium | `docs/multi-gate-filter-briefing.md:86,96–99`**
+>
+> The asserted inequality \(\mu(\pi)\le7.1032\) rounds the Zeilberger–Zudilin upper bound downward. Their reported bound is approximately \(7.103205334137\ldots\).
+>
+> **Repair:** Use the safely rounded inequality \(\mu(\pi)<7.10321\), or explicitly describe \(7.1032\) as an approximation. This leaves the Cantor substitution argument unchanged.
+>
+> **D5 — Medium | `docs/multi-gate-filter-briefing.md:152–156`, Walkthrough D**
+>
+> The text makes \(M_u=\sum_j u_j16^j\) itself the visiting object. This is an integer, whose fractional orbit is identically zero.
+>
+> `bbpMultiShiftPrefix_cofinal_mem_Ioo` establishes cofinal visits of the fractional parts of the weighted **prefix sequence**, under \(M_u\ne0\).
+>
+> **Repair:** Name that sequence explicitly and distinguish it from the corresponding scaled real \(M_u\pi\). Preserve the strict threshold \(\delta<1/17\).
+>
+> **D6 — Medium | `docs/multi-gate-filter-briefing.md:227–237`, §4**
+>
+> The briefing describes scout Gate 1 as Python-only and prescribes collision measurements universally. The governing meta-plan permits paper or Python investigations and includes mechanism-specific tests such as Wronskian rank and exponent slack. Gate 2 also requires a discriminating next test, which the summary omits.
+>
+> **Repair:** Restore the governing scope, presenting collision diagnostics as examples for applicable rational-approximation routes. Include Gate 2’s discriminating-test requirement. This preserves the intended flexibility for the non-BBP scouts.
+>
+> ## 3. Nonblocking improvements
+>
+> **I1 — §2, lines 82–86.** Change the table heading from “with Exact Hypotheses” to “selected declarations and key hypotheses.” Several entries omit premises. In particular, cite the separate mirror denominator-support theorems alongside `mirrorBBP_hasSum_pi`, which establishes the sum alone. This would also support a narrower README description of the declaration map.
+>
+> **I2 — §2, Gate 4.** Replace “exceptional sets of measure 0 remain uncountable” with “measure-zero exceptional sets may contain the specified point, and may even be uncountable.” A singleton already demonstrates the logical gap.
+>
+> **I3 — `docs/standalone-paper-draft.md:497`.** Distinguish the four countermodel gates numbered 1–4 from the scout investment stages numbered 0–3. The new briefing link makes this existing ambiguity particularly visible.
+>
+> **I4 — §5, lines 257–292.** Present cross-project transfer and prevention of wasted formalization as anticipated benefits. The opening correctly acknowledges that empirical effectiveness remains unmeasured. Consistent wording would avoid implying a completed productivity evaluation.
+>
+> ## 4. Open questions or missing evidence
+>
+> **Q1 — §2, Gate 3.** The grouped Bugeaud 2011 / Shallit 1979 attribution does not adequately substantiate the individual irrationality-exponent claims for paperfolding, Rudin–Shapiro and Baum–Sweet. Supply theorem-specific references covering each stated sequence and base, or narrow the examples. This affects the advertised external-theorem inventory.
+>
+> **Q2 — Walkthrough D, lines 166–173.** The supplied Cycle 6 excerpt confirms the finite BBP emptiness result and describes the twist investigation, but does not contain the detailed control-by-control exceptional-list results. The smallest additional evidence is the relevant existing results table or checker receipt showing the residuals, directions and intervals used for \(4C,F,A_*\) and the twist. Clarify whether \(a_3\) denotes each model’s own primary direction.
+>
+> Neither question challenges the kernel-checked conditional reductions. Both concern the accuracy of the standalone briefing.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full, identified by their supplied SHA-256 prefixes.
+>
+> | Guide | SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I reviewed the complete supplied three-file diff against baseline `35a4e307ae48`, identified by patch hash `2fe831787a6b`, together with the supplied Lean definitions, theorem signatures and supporting excerpts. I checked the root visitation implications, recurrence indexing, countermodel substitutions, collision hypotheses, threshold statements and scout rules. The \(118/165\) counterexample was independently derived from the supplied formulas.
+>
+> **Caller receipts.** The 39 passing tests, 124-file documentation check, table-delimiter check and both Git whitespace checks are caller-provided results. They do not resolve the mathematical defects.
+>
+> **Material limits.** The execution host was unavailable for read-only checkout inspection. Consequently, branch state, patch bytes and hashes were not independently reproduced. No builds, probes, edits, Git mutations, network access or delegation occurred. External publications and the detailed Cycle 6 arithmetic records were not independently inspected.
+>
+> The root reduction \(H(\pi)\iff V\) is supported by the supplied declarations, including the vanishing tail and recurrence index \(n+1\). **\(H(\pi)\), \(V\), M4 and `PiHexadecimalDisjunctivity` remain open.** The formal methodology paper and `BarrierGates.lean` remain deferred.
+>
+> **Review outcome — six defects, four nonblocking improvements and two evidence questions. Acceptance pending correction and focused re-review.**
+
+**Caller dispositions on initial review (`01a2afa8-8a95-7a90-8768-b65c7c3b692d`):**
+
+- **D1 (High — Eligible top-octave `{1, 5} mod 8` primes enter `den(R_{N,k})` with multiplicity *at most* `1`, subject to `topOctave_prime_dvd_bbpAccelShadowRat_den_iff` and `(33, 16, 257)` cancellation) — Implemented:** Updated Walkthrough B in [multi-gate-filter-briefing.md](../multi-gate-filter-briefing.md) to state multiplicity at most `1`, citing `topOctave_prime_dvd_bbpAccelShadowRat_den_iff` (`p ∣ den(R_{N,k}) ↔ ¬(p ∣ F_k(N - p/8))` for `N ≥ 1, k ≤ N`) and the `(N, k, p) = (33, 16, 257)` cancellation witness `bbpAccelShadowRat_halfOrder_vanishing_witness`.
+- **D2 (High — Replace false global `A(n) - 4C(n)` denominator-support statement with `not_prime_dvd_bbp_sub_nullBBP_accelShadow_den` for `N ≥ 1, k ≤ N, p > 4N + 3, p ≡ 1 mod 4`) — Implemented:** Noted explicitly in Walkthrough B that small `1 mod 4` primes `≤ 4N + 3` can divide `den(A(j) - 4C(j))` (e.g., `A(1) - 4C(1) = 118/165` has factor `5`), and cited `not_prime_dvd_bbp_sub_nullBBP_accelShadow_den` directly for `¬(p ∣ den(R_{N,k} - R_{N,k}^(4C)))` under `N ≥ 1, k ≤ N, p > 4N + 3, p ≡ 1 mod 4`.
+- **D3 (Medium — Attribute `log(v_{n+1}/rad(v_{n+1})) = O(√n)` to bounding repeated prime powers across the entire denominator and restrict the `abc` conclusion to fixed-rational-target triples of height `O(v_{n+1})` with fixed `ε > 0`) — Implemented:** Updated Walkthrough C in [multi-gate-filter-briefing.md](../multi-gate-filter-briefing.md) to derive `0 ≤ log(v_{n+1}/rad(v_{n+1})) ≤ ψ(8n + 6) - θ(8n + 6) = O(√n)` across all primes dividing `lcm(1, ..., 8n + 6)` and restricted the resulting `abc` conclusion strictly to the audited fixed-rational-target prefix triples `(u_{n+1}, b v_{n+1}, b u_{n+1} - a v_{n+1})` of height `O(v_{n+1})` with fixed exponent slack `ε > 0`.
+- **D4 (Medium — Do not round Zeilberger–Zudilin's `7.103205334137...` upper bound downward to `≤ 7.1032`) — Implemented:** Replaced `μ(π) ≤ 7.1032` in [multi-gate-filter-briefing.md](../multi-gate-filter-briefing.md) (§2 Gate 3 and §3 Walkthrough A) with the strict valid bound `μ(π) < 7.10321` (`μ(π) ≤ 7.103205334137...`).
+- **D5 (Medium — Make `fract(bbpMultiShiftPrefix d u n)` the visiting sequence under `M_u ≠ 0` rather than the integer `M_u` itself) — Implemented:** Updated Walkthrough D in [multi-gate-filter-briefing.md](../multi-gate-filter-briefing.md) to name `fract(bbpMultiShiftPrefix d u n) = fract(∑_{j < d} u_j S_{n+j})` (`bbpMultiShiftPrefix_cofinal_mem_Ioo`, shadowing `fract(16^n (M_u π))`) under `M_u ≠ 0`.
+- **D6 (Medium — Restore paper-or-Python scope for scout `Gate 1` and discriminating-test requirement for `Gate 2`) — Implemented:** Updated §4(2) of [multi-gate-filter-briefing.md](../multi-gate-filter-briefing.md) so `Gate 1` permits paper or Python probes of mechanism-appropriate invariants (presenting `(S1)` collision metrics as rational-approximation examples) and `Gate 2` explicitly requires a discriminating next test alongside new `π` leverage.
+- **I1 (Column heading `"Selected Kernel-Checked Lean 4 Declarations & Key Hypotheses"`, explicit mirror denominator-support theorems, and narrower `README.md` blurb) — Implemented:** Updated the §2 column header, added `prod_top_octave_three_mod_four_primes_dvd_mirrorBBPPartialSumRat_den` and `not_prime_dvd_mirrorBBPPartialSumRat_den_of_top_octave_one_mod_four` beside `mirrorBBP_hasSum_pi`, and changed `"the complete declaration map"` to `"a selected Lean declaration map"` in [README.md](../../README.md).
+- **I2 (Clarify Gate 4 measure-zero exceptional sets) — Implemented:** Updated §2 Gate 4 to state that `μ_w`-measure-zero exceptional sets may still contain the specified point `π` (and may even be uncountable).
+- **I3 (Distinguish `Gates 1–4` countermodel filter from `Gate 0`–`Gate 3` scout investment stages in `standalone-paper-draft.md:497` and §4) — Implemented:** Explicitly distinguished the `Gates 1–4` countermodel filter from the `Gate 0`–`Gate 3` scout cost-escalation funnel in [standalone-paper-draft.md](../standalone-paper-draft.md) and added a terminology note at the top of §4 in [multi-gate-filter-briefing.md](../multi-gate-filter-briefing.md).
+- **I4 (Frame §5 cross-project practices and §1 goal as intended/anticipated benefits rather than measured productivity outcomes) — Implemented:** Updated §1 and §5 of [multi-gate-filter-briefing.md](../multi-gate-filter-briefing.md) to describe cross-project transfer and early filtering consistently as intended design benefits.
+- **Q1 (Separate theorem-specific `μ = 2` attributions in §2 Gate 3) — Resolved:** Attributed `μ = 2` specifically to Bugeaud (2011) for Thue–Morse–Mahler constants (including `τ_TM` in base `16`) and to Shallit (1979) for Kempner series `∑_{k ≥ 0} B^(-2^k)` in bases `B = 2^u ≥ 2`, while listing paperfolding, Rudin–Shapiro, and Baum–Sweet separately as additional `2`-automatic `2`-kernel test streams from `m4-cross-field-discovery-results.md` without a grouped `μ = 2` claim.
+- **Q2 (Supply Cycle 6 `r = 3` control-by-control exceptional-list table and clarify per-model `a_3^(M)`) — Resolved:** Updated Walkthrough D to define each model's own cutoff primary direction `a_3^(M)` (`14159` for `A` and `R~_200000`, `4489` for `4C`, `10370` for `F`, `0` for `A_*`) and residual `Y_3^(M)`, and supplied `docs/m4-exceptional-direction-lifts.md` §§2–4.1 (`lines 180–280`) plus `docs/m4-2026-playbook-audit.md` Track 2–4 (`lines 125–210`) inline in Recheck 1.
+
+- **Focused follow-up recheck 1 (`01a2afaf-d227-7100-9e6a-7e7a6c7a864d`):**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`203,584` input tokens [`110,636` cached] + `4,670` output tokens, `1m47s` wall time, exit `0`).
+  - Reviewed baseline & 4-file staged diff: baseline `35a4e307ae4885215303da9b081b8b7e04b41a41`, staged diff `/tmp/pi-m4-briefing-recheck1-20261225/diff.patch` (`SHA-256 1d5a4119b7c1a304835a5432b028819a44c20620b3a9fb5b17906b3f051b35f5`), inline packet `/tmp/pi-m4-briefing-recheck1-20261225/recheck1_packet.md` (`274,579` bytes, `SHA-256 8102f7b4912ae01765cc506af89a8ce0b540c3d42b7fe021716b320141542422`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (`aa0b5e94a46b...`),
+    - `docs/gemini-review.md` (`aa856abbedc3...`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548...`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73...`).
+  - OpenAI meter before & after: `97%` remaining (`2026-12-26T00:10:31.008871Z`) -> `96%` remaining (`2026-12-26T00:13:59.584289Z`, `reset_at: 2027-01-01T22:58:06.000000Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-briefing-recheck1-20261225/recheck1_response.md` (`9,437` bytes, SHA-256 `b344d951ec28d46a6301745dbc080149f41072d1d46e6aa20f6a1a76d96bf477`).
+
+> ## 1. Verdict
+>
+> **Changes requested.** Five of the six original defects are resolved. D3’s repeated-prime-power estimate is corrected, but its application to \(abc\) still requires a mathematical repair. All four original improvements are implemented, and both original evidence questions are resolved.
+>
+> The revised briefing preserves the distinction between unconditional results, conditional reductions, and the open π conjecture. Acceptance remains pending correction and focused re-review of Walkthrough C.
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> | ID | Location | Independent assessment |
+> |---|---|---|
+> | D1 | `docs/multi-gate-filter-briefing.md:112–122` | The multiplicity bound is now at most one. The divisibility criterion and the cancellation witness \((33,16,257)\) agree with the supplied Lean signatures. |
+> | D2 | `docs/multi-gate-filter-briefing.md:123–138` | The global denominator-support claim is removed. Direct substitution confirms \(A(1)-4C(1)=118/165\). The restricted large-prime exclusion, divisibility equivalence and collision conditions are correctly stated. |
+> | D4 | `docs/multi-gate-filter-briefing.md:86,96–100` | The strict upper bound \(\mu(\pi)<7.10321\) safely accommodates the reported Zeilberger–Zudilin bound. |
+> | D5 | `docs/multi-gate-filter-briefing.md:163–181` | The visiting sequence is correctly identified as the fractional part of the weighted prefix combination. The nonzero multiplier, strict threshold and countermodel shift indices match the supplied declarations. |
+> | D6 | `docs/multi-gate-filter-briefing.md:248–275` | Scout Gate 1 permits paper or Python investigations with mechanism-specific observables. Gate 2 restores the discriminating-next-test requirement and the zero-or-one remaining obligation rule. |
+>
+> ### Remaining
+>
+> **D3 — Medium, partially resolved | `docs/multi-gate-filter-briefing.md:144–161`, Walkthrough C**
+>
+> The revised denominator argument is sound. Given the stated divisibility and growth hypotheses,
+>
+> \[
+> 0\leq\log\frac{v}{\operatorname{rad}(v)}
+> \leq\psi(8n+6)-\theta(8n+6)
+> =O(\sqrt n)
+> \]
+>
+> establishes the required near-squarefreeness across the entire denominator.
+>
+> However, the conclusion concerning the displayed \(abc\) triples remains unsupported because of D7 below. The original erroneous top-octave dominance argument has been removed successfully.
+>
+> ### New
+>
+> **D7 — High | `docs/multi-gate-filter-briefing.md:145–161`, Walkthrough C**
+>
+> The displayed triple
+>
+> \[
+> (u,\;bv,\;bu-av)
+> \]
+>
+> generally fails the additive relation required by \(abc\). Restricting to fixed rational targets and height \(O(v)\) does not remedy this.
+>
+> For example, the supplied BBP coefficient gives \(S_0=47/15\), hence \(u=2,\ v=15\). Taking \(a/b=1/2\) produces
+>
+> \[
+> (2,30,-11).
+> \]
+>
+> No ordering of their absolute values gives an additive triple. The same structural issue persists independently of the index.
+>
+> The supplied `m4-2026-playbook-audit.md` Track 2 establishes a radical lower bound for the displayed product. That lower bound alone does not establish applicability of \(abc\).
+>
+> **Proposed repair — current documentation scope, untested.** For a fixed reduced nonzero rational target \(a/b\), with \(b>0\), use the additive relation
+>
+> \[
+> av+(bu-av)=bu.
+> \]
+>
+> Exclude zero terms, reorder signs as necessary, and divide by
+>
+> \[
+> g=\gcd(|av|,|bu|).
+> \]
+>
+> Since \(\gcd(u,v)=1\), we have \(g\mid |ab|\). Consequently the primitive triple retains height \(O_{a,b}(v)\) and satisfies
+>
+> \[
+> \operatorname{rad}\left(
+> \left|\frac{av}{g}\frac{bu-av}{g}\frac{bu}{g}\right|
+> \right)
+> \geq \frac{\operatorname{rad}(v)}{\operatorname{rad}(g)}
+> \geq \frac{\operatorname{rad}(v)}{|ab|}.
+> \]
+>
+> The corrected radical estimate therefore still makes the fixed-\(\varepsilon\) upper bound asymptotically larger than the triple height. Handle the zero target separately or exclude it explicitly. Exact equality with a fixed rational target is eventually impossible under the stated denominator growth.
+>
+> This preserves the intended negative result for the specified \(abc\) mechanism.
+>
+> **Confidence:** High in both the defect and the mathematical repair. The replacement text has not been implemented or independently tested.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> - **I1 — §2 and `README.md:164–171`.** The selected-declarations heading, separate mirror denominator theorems and narrower README description address the original overstatement.
+> - **I2 — §2, Gate 4.** The exceptional-set wording correctly allows a singleton or an uncountable null set.
+> - **I3 — §4 and `docs/standalone-paper-draft.md:497`.** The two numbering schemes are explicitly distinguished.
+> - **I4 — §§1 and 5.** The transferable practices and anticipated filtering benefits are appropriately qualified. The opening retains the unmeasured status of the portfolio and cost estimates.
+>
+> ### Remaining
+>
+> None from the initial review.
+>
+> ### New
+>
+> **I5 — `docs/multi-gate-filter-briefing.md:117–120`, Walkthrough B**
+>
+> Define \(F_k\) as `bbpBackwardLinearCoeff k` and write \(N-\lfloor p/8\rfloor\) explicitly.
+>
+> The Lean expression uses natural-number division. Ordinary mathematical notation \(p/8\) is nonintegral for every eligible odd prime, and \(F_k\) is currently undefined in the standalone briefing. This small clarification would make the criterion independently readable and distinguish it from the Wall-C forcing \(F\).
+>
+> **I6 — `docs/multi-gate-filter-briefing.md:268–273`, §4**
+>
+> Explicitly mention that scout Gate 2 includes an exploratory adversarial critic pass. The governing `meta-proof-plan.md` requires that step separately from independent changed-file acceptance review.
+>
+> The current heading and parenthetical suggest this distinction without expressly describing the required exploratory pass. A short clause would make the standalone workflow summary more reliable.
+>
+> Both improvements are within the current documentation scope and remain untested.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Resolved
+>
+> **Q1 — §2, Gate 3.** The revised attribution sufficiently narrows the advertised external-theorem inventory. Thue–Morse–Mahler and Kempner claims are assigned separate references. Paperfolding, Rudin–Shapiro and Baum–Sweet are identified as automatic test streams without the previous collective irrationality-exponent assertion.
+>
+> The base-16 scaling of the Thue–Morse series preserves its irrationality exponent. The supplied Kempner excerpt covers odd \(u\), and the remaining positive integer exponents follow by removing finitely many initial terms from the corresponding odd-\(u\) series.
+>
+> **Q2 — Walkthrough D, lines 182–203.** The additional Cycle 6 results table and twist evidence substantiate the model-specific statements.
+>
+> | Model | \(a_3\) | \((1/4,1/2)\) | \((3/4,7/8)\) |
+> |---|---:|---|---|
+> | Actual BBP \(A\) | 14159 | Empty list | Empty list |
+> | \(4C\) | 4489 | Member | Member |
+> | \(F\) | 10370 | Nonmember, list \(\{4120\}\) | Member |
+> | \(A_*\) | 0 | Member | Member |
+> | \(\widetilde R_{200000}\) | 14159 | Member | No claim reviewed |
+>
+> The revised residual definition is model-specific, and the twist’s four-element exceptional list matches the supplied evidence. The finite-anchor result remains appropriately limited.
+>
+> ### Remaining
+>
+> None from the initial review.
+>
+> ### New
+>
+> None. D7 is a confirmed mathematical defect and is classified accordingly.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full, using their supplied SHA-256 identifiers.
+>
+> | Guide | SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I reviewed the supplied four-file diff against baseline `35a4e307ae48`, identified by patch SHA-256 `1d5a4119b7c1`, including the initial review and caller dispositions. I compared the mathematical and workflow claims with the supplied Lean definitions, theorem signatures, governing strategy excerpts and Cycle 6 evidence. I independently checked the denominator counterexample, the additive-triple objection and the proposed primitive-triple repair.
+>
+> **Caller receipts.** The 39 passing tests, 124-file documentation check, Markdown table-delimiter check and both Git whitespace checks are caller-provided results. They support documentation integrity within their respective scopes.
+>
+> **Material limitations.** The execution host was disabled, preventing independent checkout inspection. Branch state, patch bytes and hashes were therefore not independently reproduced. No builds, probes, edits, Git mutations, installations, network access or delegation occurred. External publications, full transitive axiom audits and the original arithmetic checker were not independently examined.
+>
+> The root equivalence \(H(\pi)\iff V\), recurrence indexing and fixed rational-affine invariance are supported by the supplied declarations. **\(H(\pi)\), \(V\), M4 and `PiHexadecimalDisjunctivity` remain open.** The methodology manuscript and `BarrierGates.lean` remain deferred.
+>
+> **Recheck outcome:** Five original defects resolved, one partially resolved, one new defect, four improvements implemented, two new nonblocking improvements and both original evidence questions resolved. Acceptance remains pending the Walkthrough C repair and focused re-review.
+
+**Caller dispositions on focused recheck 1 (`01a2afaf-d227-7100-9e6a-7e7a6c7a864d`):**
+
+- **D1, D2, D4, D5, D6, I1–I4, & Q1–Q2:** Confirmed resolved/implemented.
+- **D3 (Partially resolved) & D7 (New, High — Replace non-additive `(u, bv, bu - av)` with the primitive additive `abc` triples `u + (v - u) = v` for `a = 0` and `(av + (bu - av) = bu) / g` for `a ≠ 0`, `g = gcd(|av|, |bu|) ∣ |ab|`) — Implemented:** Rewrote Walkthrough C in [multi-gate-filter-briefing.md](../multi-gate-filter-briefing.md) using the exact primitive positive `abc` triples for `v_{n+1} > max(1, b)` (`u_{n+1} + (v_{n+1} - u_{n+1}) = v_{n+1}` at `a = 0`, and `(a v_{n+1} + (b u_{n+1} - a v_{n+1}) = b u_{n+1}) / g` with `g = gcd(|a v_{n+1}|, |b u_{n+1}|) ∣ |ab|` and signs ordered onto `A + B = C` for fixed reduced `a/b ≠ 0`), showing height `C ≤ (|a| + b) v_{n+1} = O_{a,b}(v_{n+1})` and `rad(A B C) ≥ rad(v_{n+1}) / |ab| ≥ v_{n+1}^(1 - O(n^(-1/2))) / |ab|`.
+- **I5 (New, Nonblocking — Define `F_k := bbpBackwardLinearCoeff k` and write `N - ⌊p / 8⌋` explicitly in Walkthrough B) — Implemented:** Defined `F_k := bbpBackwardLinearCoeff k` (noting it is distinct from Wall-C forcing `F(n)`) and wrote `N - ⌊p / 8⌋` in Walkthrough B of [multi-gate-filter-briefing.md](../multi-gate-filter-briefing.md).
+- **I6 (New, Nonblocking — Mention the exploratory adversarial critic pass explicitly in §4 `Gate 2`) — Implemented:** Added `"and subject the paper argument to an exploratory adversarial critic pass"` in §4(2) `Gate 2` of [multi-gate-filter-briefing.md](../multi-gate-filter-briefing.md), noting explicitly that it never substitutes for mandatory independent changed-file acceptance review.
+
+- **Focused follow-up recheck 2 (`01a2afb5-3d4a-7251-9d2d-f9201e05e119`) — ACCEPTED:**
+  - Model & sandbox: `gpt-6.3-astra`, `--sandbox read-only --no-subagents --no-read-memories --disable code_mode_host --web-search disabled --ephemeral` (`214,399` input tokens [`116,029` cached] + `3,255` output tokens, `1m15s` wall time, exit `0`).
+  - Reviewed baseline & 4-file staged diff: baseline `35a4e307ae4885215303da9b081b8b7e04b41a41`, staged diff `/tmp/pi-m4-briefing-recheck2-20261225/diff.patch` (`66,149` bytes, `SHA-256 439e0b3103d7def812d1b39c9bd3dddd00753c8defabfaeb0b55416c34d64ecf`), inline packet `/tmp/pi-m4-briefing-recheck2-20261225/recheck2_packet.md` (`291,253` bytes, `SHA-256 4aa71a6061de5a015dca8249337bdb16cfd5a5a8e1c7ab925d8007d8a5c3e649`).
+  - Supplied guides (all supplied in full inline):
+    - `AGENTS.md` (`aa0b5e94a46b...`),
+    - `docs/gemini-review.md` (`aa856abbedc3...`),
+    - `docs/code-reviews/lean-adversarial-review-prompt.md` (`5e1ed89a9548...`),
+    - `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` (`01bfcae91c73...`).
+  - OpenAI meter before & after: `96%` remaining (`2026-12-26T00:16:02.343864Z`) -> `96%` remaining (`2026-12-26T00:18:35.748821Z`, `reset_at: 2027-01-01T22:58:06.000000Z`), `credit_balance: "31793.4978140000"` unchanged (`0` paid credit spend).
+  - Raw response path & SHA-256 (embedded byte-for-byte verbatim below; `0` trailing-whitespace lines): `/tmp/pi-m4-briefing-recheck2-20261225/recheck2_response.md` (`8,454` bytes, SHA-256 `00c0a352f367a1be430abe07eab7cc5a79c347595e90187d76dc92bded2d7c8b`).
+
+> ## 1. Verdict
+>
+> **Approve the scoped documentation changes.** D3 and D7 are resolved mathematically, I5 and I6 are implemented, and all previously resolved findings remain resolved.
+>
+> The revised Walkthrough C establishes that the specified primitive fixed-rational-target triples cannot yield a useful asymptotic restriction through the stated fixed-\(\varepsilon\) \(abc\) bound. The briefing preserves the distinction between established reductions, countermodel exclusions and the open conjecture.
+>
+> ## 2. Defects
+>
+> ### Resolved
+>
+> | ID | Location in `docs/multi-gate-filter-briefing.md` | Independent assessment |
+> |---|---|---|
+> | D1 | Walkthrough B | Multiplicity is correctly bounded by one, subject to the divisibility criterion and the explicit \((33,16,257)\) cancellation witness. |
+> | D2 | Walkthrough B | The large-prime exclusion and pole-survival equivalence retain their required hypotheses. Direct substitution confirms \(A(1)-4C(1)=118/165\). |
+> | D3 | Walkthrough C | The repeated-prime-power estimate and its application to the corrected primitive triples are sound. |
+> | D4 | §2 Gate 3 and Walkthrough A | The strict bound \(\mu(\pi)<7.10321\) safely accommodates the reported upper bound. |
+> | D5 | Walkthrough D | The visiting objects are correctly identified as fractional parts of weighted prefix combinations, with \(M_u\ne0\) and \(\delta<1/17\). |
+> | D6 | §4(2) | Paper or Python investigations, mechanism-specific observables and the discriminating-next-test requirement agree with the governing meta-plan. |
+> | D7 | Walkthrough C | Both target cases now produce genuine primitive positive additive triples. |
+>
+> **D3 and D7 — Detailed mathematical verification**
+>
+> Write \(u=u_{n+1}\) and \(v=v_{n+1}\). The argument assumes the stated denominator growth, \(v\mid\operatorname{lcm}(1,\ldots,8n+6)\), and \(\gcd(u,v)=1\).
+>
+> - For sufficiently large \(n\), \(v>\max(1,b)\) ensures \(0<u<v\). Equality \(bu=av\) would imply \(v\mid b\), which is impossible.
+> - For \(a=0\), the triple \(u+(v-u)=v\) is positive and primitive, with radical at least \(\operatorname{rad}(v)\).
+> - For \(a\ne0\), set \(g=\gcd(|av|,|bu|)\). Since \(g\) divides both \(abv\) and \(abu\), coprimality of \(u,v\) gives \(g\mid |ab|\). Dividing the additive identity by \(g\) and rearranging signs produces a primitive positive triple, including for negative targets.
+> - Its height satisfies \(C\le (|a|+b)v\). Every prime dividing \(v\) and absent from the normalized \(av/g\) must divide \(g\). Consequently,
+>   \[
+>   \operatorname{rad}(ABC)
+>   \ge \frac{\operatorname{rad}(v)}{\operatorname{rad}(g)}
+>   \ge \frac{\operatorname{rad}(v)}{|ab|}.
+>   \]
+>
+> The Chebyshev estimate gives
+> \[
+> \log\operatorname{rad}(v)=\log v-O(\sqrt n).
+> \]
+> For fixed \(a,b\) and fixed \(\varepsilon>0\), the resulting comparison is
+> \[
+> \frac{C_\varepsilon\operatorname{rad}(ABC)^{1+\varepsilon}}{C}
+> \gg_{a,b,\varepsilon}
+> v^{\varepsilon-O(n^{-1/2})}
+> \longrightarrow\infty.
+> \]
+>
+> The previous separating example \(u=2,v=15,a/b=1/2\) now produces \(4+11=15\), confirming that the structural failure identified in D7 has been repaired.
+>
+> The conclusion is appropriately restricted to this fixed-target, fixed-exponent-slack mechanism.
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> None.
+>
+> ## 3. Nonblocking improvements
+>
+> ### Implemented
+>
+> | ID | Location | Assessment |
+> |---|---|---|
+> | I1 | §2 and `README.md:164–171` | Selected-declaration wording and separate mirror denominator citations are preserved. |
+> | I2 | §2 Gate 4 | The measure-zero exceptional-set wording correctly expresses the pointwise gap. |
+> | I3 | §4 and `docs/standalone-paper-draft.md:497` | Countermodel gates 1–4 and scout stages 0–3 are explicitly distinguished. |
+> | I4 | §§1 and 5 | Anticipated benefits remain qualified, with unmeasured cost and portfolio assumptions disclosed. |
+> | I5 | Walkthrough B | \(F_k\) is explicitly identified with `bbpBackwardLinearCoeff k`, distinguished from \(F(n)\), and evaluated at \(N-\lfloor p/8\rfloor\), matching Lean natural-number division. |
+> | I6 | §4(2), Gate 2 | The exploratory adversarial critic pass is expressly required, with mandatory independent changed-file acceptance review preserved separately. |
+>
+> ### Remaining
+>
+> None from either prior review.
+>
+> ### New
+>
+> **I7 — Nonblocking | `docs/multi-gate-filter-briefing.md`, Walkthroughs B and D**
+>
+> The standalone briefing uses \(S_n\) and the indexed anchor parameters \(N_r,k_r,L_r\) without collecting their definitions alongside the worked examples. The window length matters mathematically because the uniform exceptional-direction bound depends on its scaling with \(5^{2r}\).
+>
+> A small current-scope improvement would be to introduce
+> \[
+> S_n=\sum_{j=0}^{n}16^{n-j}A(j),\qquad
+> N_r=\frac{5^{2r}-1}{8},\qquad
+> k_r=\lfloor N_r/2\rfloor,\qquad
+> L_r=\lfloor N_r/5\rfloor
+> \]
+> with \(r\ge2\) for the nonempty exceptional-direction windows.
+>
+> This would improve independent readability and make the \(r=3\) diagnostic parameters directly reproducible from the briefing. The definitions agree with the supplied references. The documentation edit remains unimplemented and untested. It does not block acceptance.
+>
+> ## 4. Open questions or missing evidence
+>
+> ### Resolved
+>
+> **Q1 — §2, Gate 3.** The narrowed attribution remains appropriate. The Thue–Morse and Kempner irrationality-exponent claims have separate references, while the additional automatic streams carry no unsupported collective exponent assertion. The extension from odd \(u\) to positive integer \(u\) in the Kempner family follows by deleting finitely many initial summands.
+>
+> **Q2 — Walkthrough D.** The stated model-specific directions, residuals and exceptional-list memberships agree with the supplied Cycle 6 evidence.
+>
+> | Model | \(a_3\) | \((1/4,1/2)\) | \((3/4,7/8)\) |
+> |---|---:|---|---|
+> | Actual BBP \(A\) | 14159 | Empty list | Empty list |
+> | \(4C\) | 4489 | Member | Member |
+> | \(F\) | 10370 | Nonmember, list \(\{4120\}\) | Member |
+> | \(A_*\) | 0 | Member | Member |
+> | \(\widetilde R_{200000}\) | 14159 | Member | No claim made |
+>
+> The twist's four-element exceptional list matches the supplied evidence. The finite-anchor diagnostic remains explicitly bounded in scope.
+>
+> ### Remaining
+>
+> None.
+>
+> ### New
+>
+> None affecting acceptance.
+>
+> ## 5. Coverage and limitations
+>
+> I read and applied all four supplied guides in full, using their supplied SHA-256 identifiers.
+>
+> | Guide | SHA-256 prefix |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46b` |
+> | `docs/gemini-review.md` | `aa856abbedc3` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73` |
+>
+> **Independent inspection.** I reviewed the complete supplied four-file diff against baseline `35a4e307ae4885215303da9b081b8b7e04b41a41`, identified by supplied patch SHA-256 `439e0b3103d7def812d1b39c9bd3dddd00753c8defabfaeb0b55416c34d64ecf` (66,149 bytes). Coverage included both embedded prior reviews, caller dispositions, Lean definitions and signatures, mathematical reference excerpts, scout workflow and publication-status language.
+>
+> I independently reconstructed the primitive-triple argument, checked its boundary cases and radical estimate, and compared the retained visitation, collision, countermodel and scout claims with the supplied evidence.
+>
+> **Caller receipts.** The 39 passing tests, 124-file documentation check, six-row Markdown delimiter check and both successful Git whitespace checks are caller-provided results. They support documentation integrity within their respective scopes.
+>
+> **Material limitations.** The execution host was disabled, preventing independent checkout inspection. Branch state, staged patch bytes, supplied hashes and historical response captures were therefore not independently reproduced. No builds, probes, edits, Git mutations, installations, network access or delegation occurred. External publications, complete transitive axiom audits and original arithmetic checker executions were not independently examined.
+>
+> The supplied declarations support \(H(\pi)\iff V\), the recurrence index \(n+1\), and fixed nonzero rational-affine invariance. **\(H(\pi)\), \(V\), M4 and `PiHexadecimalDisjunctivity` remain open.** The formal methodology manuscript and `BarrierGates.lean` remain deferred.
+>
+> **Review-cycle outcome — seven defects resolved, six improvements implemented, one new nonblocking improvement, two evidence questions resolved, and no remaining acceptance-blocking findings.**
+
+**Caller dispositions on focused recheck 2 (`01a2afb5-3d4a-7251-9d2d-f9201e05e119`) and whole-cycle summary:**
+
+- **D1–D7, I1–I6, & Q1–Q2:** All `7` defects (`D1–D7`), `6` improvements (`I1–I6`), and `2` evidence questions (`Q1–Q2`) confirmed resolved/implemented (`0` remaining defects, `0` remaining questions).
+- **I7 (New, Nonblocking — Inline definitions of `S_n` and anchor parameters `N_r, k_r, L_r` alongside Walkthroughs B and D) — Deferred to the standalone paper / next briefing revision pass:** Deferred so the accepted three-file reader-facing diff (`docs/multi-gate-filter-briefing.md`, `README.md`, `docs/standalone-paper-draft.md`) remains byte-for-byte identical to the approved Recheck 2 patch (`SHA-256 439e0b3103d7def812d1b39c9bd3dddd00753c8defabfaeb0b55416c34d64ecf`); the exact definitions `S_n = ∑_{j=0}^n 16^(n-j) A(j)`, `N_r = (5^(2r) - 1) / 8`, `k_r = ⌊N_r / 2⌋`, and `L_r = ⌊N_r / 5⌋` (`r ≥ 2`) are already stated in [README.md](../../README.md) and the linked Cycle 4–6 notes/modules.
+- **Whole-cycle acceptance summary (Multi-gate filter briefing, baseline `35a4e307ae4885215303da9b081b8b7e04b41a41`):** `3` independent read-only ChatGPT Astra `gpt-6.3-astra` review passes (`01a2afa8-8a95-7a90-8768-b65c7c3b692d`, `01a2afaf-d227-7100-9e6a-7e7a6c7a864d`, `01a2afb5-3d4a-7251-9d2d-f9201e05e119`), `7` documentation defects (`D1–D7`) fixed (`0` remaining), `6` nonblocking improvements (`I1–I6`) implemented (`1` nonblocking improvement `I7` deferred with recorded rationale), and `2` evidence questions (`Q1–Q2`) resolved (`0` remaining). Subsequent edits to `docs/agy-reports/m4-continuation-review.md`, `docs/m4-handoff.md`, and `docs/research-log.md` record final review receipts and usage checkpoints only (`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain open).

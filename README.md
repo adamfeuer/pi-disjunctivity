@@ -162,8 +162,11 @@ remaining locked inside one coordinate representation merely because a large
 formal API already exists for it.
 
 To address both risks, this project uses a **two-layer pre-formalization
-screening procedure** (no standalone methodology paper or unifying wrapper
-module has been written yet; see the
+screening procedure**—see the standalone technical briefing
+**[multi-gate-filter-briefing.md](docs/multi-gate-filter-briefing.md)** for a
+selected Lean declaration map, worked `Gate 0`/Gate-1 eliminations, and
+adaptation patterns (no formal peer-reviewed methodology paper or unifying
+wrapper module has been written yet; see the
 [deferred paper & companion-artifact plan](docs/standalone-paper-draft.md#deferred-publication-and-companion-artifact-plan)):
 
 1. **Pre-compiled 4-Gate Countermodel Filter ([m4-cross-field-discovery-program.md](docs/m4-cross-field-discovery-program.md#2-mandatory-4-gate-countermodel-filter)):**
@@ -374,6 +377,7 @@ pi-disjunctivity/
 │       ├── ExplicitGrowingSmoothBBP.lean     # Explicit computable log2^3 infinite-prime BBP
 │       └── TwoTierSquarefreeBBPNormal.lean   # Toy A1: two-tier e_p=1 squarefree-prime BBP
 ├── docs/                             # Research records, paper draft, plans, & adversarial reviews
+│   ├── multi-gate-filter-briefing.md # Standalone briefing: 4-Gate Filter, Lean map, & Basis Audits
 │   ├── standalone-paper-draft.pdf    # Rendered publication-ready manuscript (PDF, 21 pp.)
 │   ├── standalone-paper-draft.md     # Paper draft Markdown + LaTeX source + deferred filter paper plan
 │   ├── m4-handoff.md                 # Authoritative current status, Frame Card, & Cycles 1–6 summary
@@ -523,11 +527,14 @@ axiom lists, dependency inspection, validation results, and remaining limitation
   21-page manuscript snapshot synthesizing 18 standalone Lean 4 modules
   (20,444 LOC) and the earlier Cycles 1–9 + Wave-3 obstruction/rigidity-collapse
   map (plus the deferred multi-gate filter paper plan).
-- [Multi-gate countermodel filter](docs/m4-cross-field-discovery-program.md#2-mandatory-4-gate-countermodel-filter),
-  [basis-point audits & `Gate 0`–`Gate 3` funnel](docs/meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration),
-  and [ranked non-BBP candidate bases](docs/m4-non-bbp-candidate-bases.md):
-  pre-formalization negative-control screening, framing-bias guardrails, and
-  orthogonal basis specifications.
+- **[Pre-compiled multi-gate filter & Basis-Point Audit briefing](docs/multi-gate-filter-briefing.md)**
+  (with operational details in
+  [m4-cross-field-discovery-program.md](docs/m4-cross-field-discovery-program.md#2-mandatory-4-gate-countermodel-filter),
+  [meta-proof-plan.md](docs/meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration),
+  and [ranked non-BBP candidate bases](docs/m4-non-bbp-candidate-bases.md)):
+  self-contained reader-facing overview of pre-formalization negative-control
+  screening, worked eliminations, framing-bias guardrails, and exact Lean 4
+  declaration links.
 - [M4 handoff](docs/m4-handoff.md) and [research log](docs/research-log.md):
   authoritative current status (including the Plain-English Frame Card and
   Cycles 1–6) and chronological cycle/formalization records.

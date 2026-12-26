@@ -125,6 +125,14 @@ V, its indexing and all theorem contracts remain unchanged.
     `2026-12-25T23:51:52.555914Z`, `stale: false`): `98%` → `97%` remaining
     (`1` point observed across three review passes, `credit_balance =
     31793.4978140000` unchanged, `0` paid credit spend).
+  - Standalone multi-gate filter & Basis-Point Audit briefing
+    (`docs/multi-gate-filter-briefing.md`) independent acceptance reviews
+    (`01a2afa8-8a95-7a90-8768-b65c7c3b692d`, `01a2afaf-d227-7100-9e6a-7e7a6c7a864d`,
+    `01a2afb5-3d4a-7251-9d2d-f9201e05e119`, same window `reset_at:
+    2027-01-01T22:58:06.000000Z`, `2026-12-25T23:57:46.975918Z` →
+    `2026-12-26T00:18:35.748821Z`, `stale: false`): `97%` → `96%` remaining
+    (`1` point observed across three review passes, `credit_balance =
+    31793.4978140000` unchanged, `0` paid credit spend).
 - **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–6:**
   - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
     shared invariants; synthesizing Astra's rational-perturbation test produced
@@ -251,7 +259,8 @@ V, its indexing and all theorem contracts remain unchanged.
 - **Deferred backlog / to-do (2026-12-25):** Write up the pre-compiled multi-gate
   barrier filter + Basis-Point Audit methodology and accompanying Lean wrapper
   into a rigorous paper (developed in-repo, frozen into a separate companion
-  artifact repo at submission); see
+  artifact repo at submission); see the interim reader-facing technical briefing
+  [multi-gate-filter-briefing.md](multi-gate-filter-briefing.md) and
   [Deferred publication and companion artifact plan](standalone-paper-draft.md#deferred-publication-and-companion-artifact-plan).
 
 ## Research process transition — 2026-12-24

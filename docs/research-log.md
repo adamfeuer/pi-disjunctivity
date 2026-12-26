@@ -9749,3 +9749,28 @@ window `reset_at = 2027-01-01T22:58:06.000000Z` at
 nonblocking improvements (`I1–I6`) implemented (`0` deferred), and `3`
 questions (`Q1–Q3`) resolved (`0` remaining questions)
 ([review record](agy-reports/m4-continuation-review.md#readme-current-state-and-multi-gate-filter-summary-update--2026-12-25)).
+
+## 2026-12-25 — Standalone pre-compiled multi-gate filter and Basis-Point Audit briefing
+
+Added [multi-gate-filter-briefing.md](multi-gate-filter-briefing.md) (linked from
+[README.md](../README.md), [standalone-paper-draft.md](standalone-paper-draft.md),
+and [m4-handoff.md](m4-handoff.md)) from baseline `35a4e30` as a self-contained
+reader-facing technical briefing covering the 4-Gate Countermodel Filter
+(`Gates 1–4` with selected kernel-checked Lean 4 declarations and hypotheses),
+worked pre-formalization eliminations and partial-separator diagnostics
+(Walkthroughs A–D), Level `2.5` Basis-Point Audits and the `Gate 0`–`Gate 3`
+scout escalation funnel, and intended design adaptations for open-problem
+formalization projects (`V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain
+open; the formal methodology paper and `BarrierGates.lean` wrapper remain
+deferred). Validated with `39` unit tests, `124`-file `tools/check_docs.py`, and
+`git diff --check` / `git diff --cached --check`. Independent read-only ChatGPT
+Astra `gpt-6.3-astra` changed-file review completed across three passes
+(`01a2afa8-8a95-7a90-8768-b65c7c3b692d`, `01a2afaf-d227-7100-9e6a-7e7a6c7a864d`,
+`01a2afb5-3d4a-7251-9d2d-f9201e05e119`; OpenAI meter `97% → 96%` remaining on
+window `reset_at = 2027-01-01T22:58:06.000000Z` at
+`2026-12-26T00:18:35.748821Z`, `credit_balance = 31793.4978140000` unchanged):
+`7` documentation defects (`D1–D7`) fixed (`0` remaining defects), `6`
+nonblocking improvements (`I1–I6`) implemented (`1` nonblocking improvement
+`I7` deferred with recorded rationale), and `2` evidence questions (`Q1–Q2`)
+resolved (`0` remaining questions)
+([review record](agy-reports/m4-continuation-review.md#standalone-multi-gate-filter--basis-point-audit-briefing--2026-12-25)).
