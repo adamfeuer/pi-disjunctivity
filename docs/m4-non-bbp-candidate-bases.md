@@ -7,12 +7,15 @@ non-BBP scout queue (`(S1)`–`(S3)`)** indexed in
 [current M4 priorities](proof-plan.md#current-m4-priorities) and governed by the
 [basis-point audit and bounded `K = 2` funnel](meta-proof-plan.md#basis-point-audits-and-bounded-multi-basis-exploration).
 
-**Status and scope:** Strategy and candidate-route specification only. No new
-Lean declaration, empirical `Gate 1` computation, or proof progress is claimed
-here. `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain **open**. External
-literature theorems cited below for boundary exclusions are paper-level
-references with their stated hypotheses, not kernel-checked declarations in this
-repository.
+**Status and scope:** Strategy, candidate-route specification, and Research
+Cycle 9 Level 2.5 Basis-Point Audit + Carbon-executed `(S1)` `Gate 0`–`Gate 1`
+screening record (§5; independently accepted across 4 `gpt-6.3-astra` review
+passes `01a2b0fb`, `01a2b10b`, `01a2b11f`, `01a2b127`). No new Lean declaration or proof progress on `V` is
+claimed here. `V`, `Hπ`, M4, and `PiHexadecimalDisjunctivity` remain **open**.
+External literature theorems cited below (including Cantor fractal-measure
+exclusions, Furstenberg 1967 Theorem IV.1, Hata 1993, Allouche–Cosnard 1983, and
+Komornik–Loreti 1998) are paper-level references with their stated hypotheses,
+not kernel-checked declarations in this repository.
 
 ---
 
@@ -427,3 +430,845 @@ $\theta \circ \sigma_{16} = 16\,\sigma_{16} \circ \theta$).
 | **`(S2)`** Multi-radix / Furstenberg topological coupling ($\times 16$ with $\times 3$ or $\times 5$) | Coupled $(2, 3)$ / $(2, 5)$ Machin, Euler, or accelerated difference identities for $\pi$ | Targets $\times p$-invariance of the circle accumulation set $\Omega_{16}(\pi) \subseteq \mathbb{R}/\mathbb{Z}$ itself (not marginal $F_p(\pi)$ normality) | Integer carries and non-$p$ denominator cofactors (such as $D_N$ when $D_N > 1$ in $Q_N = 5^{2r+k} D_N$) breaking convergence to $p z \in \Omega_{16}(\pi)$ | **Pre-scout template (§3.2):** Select one concrete $(2, p)$ identity, $\Omega_{16}$ observable, scale range, and demotion threshold; test carry survival on $3 + K_w$ and $\mathbb{F}_q((T^{-1}))$ first |
 | **`(S3)`** Differential–Mahler / hybrid $\exp$–Mahler rigidity | $e^{i\pi} + 1 = 0$ and $\theta = z\frac{d}{dz}$ vs. $\sigma_2 / \sigma_{16}$-Mahler digit equations | Targets value-level disjointness between $\pi$'s period equations and $2$-automatic series (or $\mathcal{M}_2$, a separate stronger target) | Membership in $X_w$ or a non-$2^r$-uniform substitution class alone does not guarantee a finite-rank $\sigma_{16}$-Mahler equation; automatic toy hits $\kappa - \log 2 \notin \mathbb{Z}[1/2]$ | **Pre-scout template (§3.3):** Specify auxiliary functional and demotion criterion targeting weaker disjunctivity consequences (non-$2$-automaticity or $\delta = 1/16$) or separate $\pi \notin \mathcal{M}_2$ |
 | *Folded into `(S1)` (not standalone):* $\mathbb{Q}(i) / \mathbb{Q}(\zeta_8)$ logarithm & contour splitting | Ramification of $2$ and partial prime-ideal splitting in $\mathbb{Q}(i)$ or $\mathbb{Q}(\zeta_8)$ ($3$ inert in $\mathbb{Q}(i)$) | Exact Gaussian/cyclotomic period evaluation | Tested Gaussian norm-$5$ standalone BBP series lost 1D real contractivity and admitted 2D $\mathbb{C}/\mathbb{Z}[i]$ seed avoidance ([Prop. 3.1](m4-non-shadow-obstructions.md#33-exact-non-binary-algebraic-integer-bbp-formulas-for-pi-norm-5-and-norm-13); Eisenstein norm-$13$ lattice analysis unexpanded) | Tested only as contour/kernel choices inside `(S1)` via construction-specific prime-ideal and `Gate 1` checks |
+
+---
+
+## 5. Research Cycle 9 Level 2.5 Basis-Point Audit, Executed `(S1)` `Gate 1` Probe, and Narrowed `(S2)` / `(S3)` Queue (`2026-12-26 UTC`)
+
+At Research Cycle 9 (from baseline `51ba6c2`, independently accepted across 4 `gpt-6.3-astra` review passes
+`01a2b0fb`, `01a2b10b`, `01a2b11f`, `01a2b127`), **Carbon** recorded its pre-consultation assessment (`cycle9_carbon_provisional.md`,
+SHA-256 `45ec3a724c6d3cec...`) and executed the `(S1)` `Gate 0`–`Gate 1` exact-arithmetic Python probes,
+while an unprimed independent **read-only** advisory `gpt-6.3-astra` strategist (`01a2b0df-ae60-7e93-930f-dd0f95dc677c`,
+SHA-256 `13b0b08d8f268617...`) independently analyzed the five defining coordinates of $\pi$, audited the
+supplied probe source and output without running shell tools, and derived the single-return and
+desubstitution joins synthesized below.
+
+### 5.0 Five-coordinate Level 2.5 Basis-Point Audit summary
+
+| Defining coordinate of $\pi$ | Retained structure & tested limits | Symmetric stopping/demotion assessment |
+| --- | --- | --- |
+| **(i) Radix series** ($\sum_{j \ge 0} A(j) 16^{-j}$) | Local $\times 16$ shift recurrence and Euler-cover-free $5^{2r+k}$ denominators (`ExceptionalDirectionLift.lean`); Cycle 8 seals the coherent single-series $0 \le k < N_r - 2 L_r$ Pochhammer + $5$-adic + $3^k U_{N_r}$ relaxation via `globalCrossAnchorCoeff`, while literal anchor pinning or fixed-degree $\mathbb{Q}(m)$ reconstructs $R_{N_r, k_r}^{(A)}$ / $A(m)$ without a circle-placement bound. | Preserve $R_{\mathrm{same}} = 2$; **freeze further projected local-invariant BBP formalizations immediately** (retaining `ExceptionalDirectionLift.lean` as a valid conditional consumer; a third unchanged phase-selection attempt triggers $R_{\mathrm{same}} = 3$ demotion). |
+| **(ii) Exponential kernel** ($e^{i\pi} + 1 = 0$) | Connects $\pi$ to $\exp$ and $\theta = z\frac{d}{dz}$ ($\theta \circ \sigma_{16} = 16\,\sigma_{16} \circ \theta$); generic $\mu(\pi)$ / Mahler $S$-number bounds fail the Cantor $3 + K_w$ screen, and `Toy B1` hits $\kappa - \log 2 \notin \mathbb{Z}[1/2]$. | Unsealed as a hybrid ingredient against structured $\{0, \mathrm{F}\} $ / Mahler survivors (`(S3)`); **no standalone direct-`V` promotion**. |
+| **(iii) Period integrals, Padé & $\mathbb{Q}(i)$ contours** (`(S1)`) | Zero $2$-adic preperiod ($a_n = 0$) on `(S1-B)`–`(S1-D)` and $16^{L_n(\eta)} > q_{n,\mathrm{odd}}$ on sampled `(S1-D)` rows (§5.1); however, common-window multi-weight dispersion is sealed by $< 2\eta$ triangle-inequality locking, and `IMP-2` ($\tau_{\mathrm{TM}}$ convergents) achieves higher $L_k / \log_{16} q_{k,\mathrm{odd}}$ with $W_k = \pm 1$ while avoiding $(1/16, 15/16)$ (§5.2). | **Park standalone `(S1)` dispersion before `Gate 2`**; preserve `(S1-D)` period denominators solely for structured `(S2)` or numerator-sensitive hybrids. |
+| **(iv) Multi-radix Machin/Euler & Furstenberg coupling** (`(S2)`) | Marginal non-power-of-$2$ normality is sealed by Host / Hochman–Shmerkin on $3 + K_w$; conditionally on Furstenberg (1967, Theorem IV.1), universal late visitation reduces to the single-return observable $\liminf_{n \to \infty} \lVert (16^n - p)\theta \rVert_{\mathbb{R}/\mathbb{Z}} = 0$ (§5.3). | **Active `#2` Scout (`Gate 0`–`Gate 1` paper/Python only)** joined to `(S1-D)` period denominators; no `Gate 2` crossover yet. |
+| **(v) Modular, theta & continued-fraction forms** | Generic continued fractions of $\pi$ lack closed-form partial quotients and fail dispersion screens via `IMP-2`; modular/theta evaluations ($\theta_3(e^{-\pi}) = \pi^{1/4} / \Gamma(3/4)$) introduce $\Gamma(3/4)$ without a coupled $\times 16$ carry map. | **Park generic continued-fraction optimization**; keep modular/theta identities eligible only upon specifying a radix-carry observable. |
+
+### 5.1 Carbon-executed `(S1)` `Gate 0`–`Gate 1` exact-arithmetic probe (`s1_gate1_probe_v5.py`)
+
+Fixing word depth $w = 2$ ($H = 16^2 = 256$), strict quarter-cell error margin $\eta = 1/1024$
+(leaving an open interior core of width $1/256 - 2/1024 = 1/512 > 0$ inside every $256$-cell), and
+a certified rational enclosure $[\pi_{\mathrm{lo}}, \pi_{\mathrm{hi}}]$ from `bbpPartialSumRat 220`
+and `abs_bbpTail_le` ($0 < \pi_{\mathrm{hi}} - \pi_{\mathrm{lo}} \le 8 / (15 \cdot 1769 \cdot 16^{220}) < 16^{-220}$,
+with $\lfloor 16^{220} \pi_{\mathrm{lo}} \rfloor = \lfloor 16^{220} \pi_{\mathrm{hi}} \rfloor$ explicitly verified),
+Carbon executed `/tmp/pi-m4-cycle9-s1-probe-20261226/s1_gate1_probe_v5.py` (`23157`
+bytes, SHA-256 `8e873207fa273301c0bb557ec1edb79dbe69847bfcb2571bbd29faca9abe59ff`, receipt `/tmp/pi-m4-cycle9-s1-probe-20261226/receipt_v5.txt`
+`5661` bytes, SHA-256 `3c32273affe54d0b913824b6cf0daebbbb7ba11ba29331712692845569e01d1c`; superseding `s1_gate1_probe.py` `53db8043b7f6e06f...`,
+`s1_gate1_probe_v2.py` `4558c9da3bc350bd...`, `s1_gate1_probe_v3.py` `7bbefe7f3460a3c9...`, and
+`s1_gate1_probe_v4.py` `430e47895f745564...`):
+
+1. **`(S1-A)` Dalzell–Lucas $[0, 1]$ period integral ($\theta = \pi$):**
+   $I_n = \int_0^1 x^{4n}(1 - x)^{4n}(1 + x^2)^{-1}\,dx = (-1)^n 4^{n-1}\pi - B_n$,
+   with consecutive Wronskians $W_n = A_n B_{n+1} - A_{n+1} B_n \neq 0$ verified across
+   $1 \le n \le 19$ and window diagnostics evaluated on $n \in \{2, 4, 8, 12, 16, 20\}$
+   (at $n = 20$: $a_{20} = 36, t_{0,20} = 9, T_{20}(\eta) = 47, L_{20}(\eta) = 39$,
+   $16^{L_{20}} < q_{20,\mathrm{odd}}$ with $\log_{16} q_{20,\mathrm{odd}} \approx 54.39$).
+2. **`(S1-B)` Legendre–Stieltjes Padé $[n-1/n]$ over $\mathbb{Q}(i)$ poles $\pm i$ ($\theta = \pi / 4$):**
+   $2^{2n} \int_0^1 P_{2n}(w)(1 + w^2)^{-1}\,dw = A_n (\pi / 4) - B_n$ ($A_n = 2^{2n} P_{2n}(i) \in \mathbb{Z} \setminus \{0\}$),
+   with $W_n \neq 0$ verified across $1 \le n \le 32$ and window diagnostics evaluated on
+   $n \in \{4, 8, 16, 24, 32\}$, observing $a_n = 0$ ($t_{0,n} = 0$) and $16^{L_n} < q_{n,\mathrm{odd}}$
+   on every sampled row ($L_{32} / \log_{16} q_{32,\mathrm{odd}} \approx 0.851$).
+3. **`(S1-C)` Higher-pole real even $[0, 1]$ integral ($\theta = \pi / 4$):**
+   $\int_0^1 w^{2n}(1 - w^2)^{2n}(1 + w^2)^{-(n+1)}\,dw = A_n (\pi / 4) - B_n$
+   (even integrand cancels $\log 2$ identically), with $W_n \neq 0$ verified on $1 \le n \le 19$
+   and window diagnostics evaluated on $n \in \{4, 8, 12, 16, 20\}$, observing $a_n = 0$ throughout,
+   $16^{L_n} > q_{n,\mathrm{odd}}$ on $n \in \{4, 8, 12\}$, and $16^{L_n} < q_{n,\mathrm{odd}}$ on $n \in \{16, 20\}$.
+4. **`(S1-D)` Simplified Hata-type two-factor symmetric $\mathbb{Q}(i)$ contour integral ($\theta = \pi / 4$, incorporating `#4` $\mathbb{Q}(i)$ splitting inside `(S1)`):**
+   $\frac{1}{2i} \int_{1-i}^{1+i} (z^2 - 2z + 2)^{2n}(z - 1)^{2n} z^{-(3n+1)}\,dz = A_n (\pi / 4) - B_n$
+   ($\log\lvert 1+i\rvert - \log\lvert 1-i\rvert = 0$ cancels $\log 2$; inspired by M. Hata's complex contour
+   rational-approximation method in *Acta Arith.* 63 (1993), no. 4, 335–349 and *J. Number Theory* 43
+   (1993), no. 1, 51–67, using a simplified two-factor symmetric contour kernel rather than Hata's exact
+   multi-factor weights). Consecutive Wronskians $W_n \neq 0$ are verified across $1 \le n \le 24$, and
+   on every sampled row $n \in \{4, 8, 12, 16, 20, 24\}$ the probe verifies $a_n = 0$ ($t_{0,n} = 0$)
+   and exact integer inequality **$16^{L_n(\eta)} > q_{n,\mathrm{odd}}$** (at $n = 24$: $L_{24} = 59$,
+   $\log_{16} q_{24,\mathrm{odd}} \approx 49.31$, ratio $1.197$, occupying $55/256$ cells with $12$
+   circular near-collisions vs. uniform reference $13.37$; finite row evaluations do not by themselves
+   establish an asymptotic irrationality-measure bound).
+5. **Negative controls `IMP-1` and `IMP-2`:**
+   - `IMP-1` ($R_{38} = 1 / (16^{38} - 1)$ across full period $L = 38$): $\operatorname{ord}_{q_{\mathrm{odd}}}(16) = 38$,
+     yet occupies only $3/256$ cells $\{0, 1, 16\}$ ($C_{38,2} = 630$, `ratHexNearCollisionCount` $= 666$)
+     and avoids $(1/15, 1)$ across all $38$ shifts.
+   - `IMP-2` (certified continued-fraction convergents $p_k / q_k$ of avoiding Thue–Morse
+     $\tau_{\mathrm{TM}} = 15 \sum_{j \ge 0} t_j 16^{-(j+1)} \in (1/17, 1/16)$, computed through $k \ge 77$
+     so both backward and forward unimodular determinants $p_k q_{k+1} - p_{k+1} q_k = \pm 1 \neq 0$
+     are verified for every displayed convergent $k \in \{74, 75, 76\}$):
+     on the two zero-preperiod rows **$k \in \{75, 76\}$**, $a_k = 0$ ($t_{0,k} = 0$),
+     $\operatorname{ord}_{q_{k,\mathrm{odd}}}(16) > 50{,}000$, and **$16^{L_k(\eta)} > q_{k,\mathrm{odd}}$**
+     with exact integer enclosure $q_{k,\mathrm{odd}}^{3905} < 16^{2000 L_k(\eta)} < q_{k,\mathrm{odd}}^{3909}$,
+     i.e., $L_k(\eta) / \log_{16} q_{k,\mathrm{odd}} \in (1.9525, 1.9545)$ (approximately $1.953$ and $1.954$,
+     respectively, rounded to three decimal places), while occupying only **$4/256$ cells**
+     ($832$ and $858$ circular near-collisions vs. uniform reference $24.07$ and $24.69$) and avoiding
+     $(1/16, 15/16)$ across every shift $t \in J_k(\eta)$. (Separately, at $k = 74$, $a_{74} = 5, t_{0,74} = 2, L_{74} = 77$,
+     ratio $\approx 1.966$, occupying $5/256$ cells due to $\eta$-straddling near a cell boundary, with $794$
+     near-collisions and avoiding $(1/16, 15/16)$ across $J_{74}(\eta)$.)
+
+### 5.2 Analytic diagnosis and `Gate 1` decision on `(S1)` (park standalone `(S1)` before `Gate 2`)
+
+Two proved paper obstructions prevent standalone `(S1)` dispersion from entering `Gate 2`:
+
+1. **Common-window multi-weight collapse (representation sufficiency seal on common-window weight dispersion):**
+   For *any* two rational approximations $u, v \in \mathbb{Q}$ to the same target $\theta$ across
+   their common certified usable shift window $t \in J_u(\eta) \cap J_v(\eta)$, the triangle inequality gives
+   $$d_{\mathbb{R}/\mathbb{Z}}(16^t u,\, 16^t v) \le 16^t \lvert u - \theta\rvert + 16^t \lvert v - \theta\rvert < 2\eta.$$
+   Section 3 of `s1_gate1_probe_v5.py` evaluates the scaled combinations $(A_{24} + \lambda A_{25}, B_{24} + \lambda B_{25})$
+   for $\lambda \in \{-1, 0, 1, 2\}$—which, because $A_{24} = 2^{48} P_{48}(i)$ and $A_{25} = 2^{50} P_{50}(i)$,
+   represent the **effective unscaled polynomial weights $P_{48}(w) + 4\lambda P_{50}(w)$ with
+   $4\lambda \in \{-4, 0, 4, 8\}$**—confirming $\max_{0 \le t \le 27} d_{\mathbb{R}/\mathbb{Z}}(16^t u_\lambda, 16^t u_0) \le 7.66 \times 10^{-5} < 2\eta = 1/512$.
+   Varying polynomial weights cannot generate independent macroscopic phase samples at common certified shifts,
+   whereas beyond $T_n(\eta)$ the certified $< \eta$ approximation bound to $16^t \theta$ expires (without
+   implying circle separation, since a rational shift can still land near $16^t \theta \bmod 1$ accidentally).
+2. **Insufficiency of $W_n \neq 0$ and $16^{L_n(\eta)} > q_{n,\mathrm{odd}}$ (`IMP-2` survival):**
+   Within $J_n(\eta)$, each rational phase $16^t (p_n / q_n)$ lies within $\eta$ of $16^t \theta$
+   (so cell membership transfers whenever $16^t \theta$ sits at least $\eta$ inside a cell, while boundary-adjacent
+   phases can straddle an adjacent cell, as seen in `IMP-2` at $k = 74$ occupying $5$ vs. $4$ cells).
+   Crucially, `IMP-2` ($k = 75, 76$) proves that unimodular consecutive determinants ($W_k = \pm 1$),
+   zero $2$-adic preperiod ($a_k = 0$), $\operatorname{ord}_{q_{k,\mathrm{odd}}}(16) > 50{,}000$, and
+   observed ratios $L_k(\eta) / \log_{16} q_{k,\mathrm{odd}} \in (1.9525, 1.9545)$ ($\approx 1.953$ and $1.954$)
+   exceeding all sampled `(S1-A)`–`(S1-D)` rows still permit $4/256$-cell collapse and avoidance of $(1/16, 15/16)$.
+
+**Decision:** **Do not advance standalone `(S1)` dispersion to `Gate 2`** (parked). Preserve `(S1-D)`
+period forms solely for structured hybrids under three explicit reopening conditions: (i) an independent
+reduced-numerator dispersion estimate with proved transfer to $\theta$; (ii) the `(S2)` + `(S1-D)`
+single-return period-denominator join (§5.3); or (iii) a quantitative incompatibility with critical
+symbolic carry blocks (§5.4).
+
+### 5.3 Narrowed `(S2)` + `(S1-D)` Scout specification: single-return Furstenberg criterion
+
+For any irrational $x \in \mathbb{R} \setminus \mathbb{Q}$ and any integer $p \ge 2$ **multiplicatively
+independent of $16$** ($\log p / \log 16 \notin \mathbb{Q}$, such as $p \in \{3, 5\}$), **conditionally on
+Furstenberg's published multiplicatively independent semigroup orbit-closure theorem** (H. Furstenberg,
+*"Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation"*, *Math. Systems
+Theory* **1** (1967), 1–49, **Theorem IV.1**: for any two multiplicatively independent integers $a, b \ge 2$,
+every nonempty closed subset of $\mathbb{R}/\mathbb{Z}$ forward-invariant under both $\times a$ and $\times b$
+is either $\mathbb{R}/\mathbb{Z}$ or a finite set of rational torsion points—an external literature theorem
+not formalized in Mathlib), universal late open-interval visitation satisfies the paper equivalence
+$$H(x) \iff \liminf_{n \to \infty} \bigl\lVert (16^n - p) x\bigr\rVert_{\mathbb{R}/\mathbb{Z}} = 0.$$
+*Paper derivation:* ($\Longrightarrow$) Density of $\{16^n x \bmod 1 : n \ge N\}$ in $\mathbb{R}/\mathbb{Z}$
+for every $N$ produces $n_k \to \infty$ with $(16^{n_k} x \bmod 1) \to (p x \bmod 1)$.
+($\Longleftarrow$) Let $O = \{16^j x \bmod 1 : j \in \mathbb{N}\} \subseteq \mathbb{R}/\mathbb{Z}$ and
+$F = \overline{O}$. Irrationality of $x$ makes $O$ (hence $F$) infinite, and continuity of $\times 16$
+makes $F$ closed and forward $\times 16$-invariant ($16^j F \subseteq F$). If $\lVert (16^{n_k} - p) x\rVert_{\mathbb{R}/\mathbb{Z}} \to 0$
+along $n_k \to \infty$, then $p x \in F$, hence $p(16^j x) = 16^j(p x) \in 16^j F \subseteq F$ for every
+$j \in \mathbb{N}$, so $p O \subseteq F$ and continuity of $\times p$ yields $p F \subseteq F$. Applying
+Furstenberg (1967, Theorem IV.1) with $a = 16$ and $b = p$ forces $F = \mathbb{R}/\mathbb{Z}$; because
+$\mathbb{R}/\mathbb{Z}$ has no isolated points, deleting any finite prefix $\{16^n x \bmod 1 : n < N\}$
+preserves density, giving $H(x)$.
+
+**Queued `#2` Scout `Gate 0`–`Gate 1` test (`(S2)` joined to `(S1-D)`):** Set $\theta = \pi / 4$
+(equivalent to $H(\pi)$ via [`AffineOrbit.lean`](../PiDisjunctivity/AffineOrbit.lean)), let $u_n / q_n$
+be the reduced `(S1-D)` approximants with signed residual $e_n := q_n \theta - u_n$, and for fixed
+$p \in \{3, 5\}$ test whether consecutive denominators admit cofinal integer relations
+$16^t - p = h q_n + k q_{n+1}$ ($t \to \infty$) with $\lvert h\rvert\lvert e_n\rvert + \lvert k\rvert\lvert e_{n+1}\rvert \to 0$:
+1. Check divisibility $g_n := \gcd(q_n, q_{n+1}) \mid (16^t - p)$ first (noting that if $p \mid g_n$,
+   $16^t - p \equiv 1 \not\equiv 0 \pmod p$ blocks exact two-denominator solvability at scale $n$).
+2. Whenever $g_n \mid (16^t - p)$, write all integer solutions for fixed $(n, t, p)$ in terms of the single
+   integer parameter $m \in \mathbb{Z}$ as $h(m) = h_0 + m (q_{n+1} / g_n)$, $k(m) = k_0 - m (q_n / g_n)$.
+   Because $m \mapsto \lvert h(m)\rvert\lvert e_n\rvert + \lvert k(m)\rvert\lvert e_{n+1}\rvert$ is convex
+   piecewise-linear **in $m$** (convexity across $t$ is not claimed), evaluate its exact minimum over
+   $m \in \mathbb{Z}$ at the integers flanking its two real breakpoints $-h_0 g_n / q_{n+1}$ and
+   $k_0 g_n / q_n$, and compare against $\tau_{\mathrm{TM}}$ / $3 + K_w$ continued-fraction controls
+   (demoting immediately on a persistent $\gcd$ obstruction or negative coefficient-vs.-error exponent budget).
+
+### 5.4 Narrowed `(S3)` / `MultiShiftNonCollapse` Core `Rung 2` join: sharp irrational $\tau_{\mathrm{TM}}$ threshold & quantified critical carry blocks
+
+Both Carbon (`45ec3a72...`) and independent advisory Astra (`01a2b0df`, `13b0b08d...`) derived a
+self-contained `Traction-Ladder Rung 2` strengthening of [`MultiShiftNonCollapse.lean`](../PiDisjunctivity/BBP/MultiShiftNonCollapse.lean).
+*(Literature note: the underlying binary lexicographic characterization of the Thue–Morse word was
+discovered in unimodal interval dynamics by J.-P. Allouche and M. Cosnard, "Itérations de fonctions
+unimodales et suites engendrées par automates", C. R. Acad. Sci. Paris Sér. I Math. **296** (1983),
+159–162, and in unique non-integer $\beta$-expansions by V. Komornik and P. Loreti, "Unique developments
+in non-integer bases", Amer. Math. Monthly **105** (1998), no. 7, 636–639; the base-$16$ central-interval
+orbit formulation below is proved directly by the self-contained paper argument recorded here and is new
+to this project's formalization.)*
+
+1. **Sharp universal irrational central-interval threshold (queued Cycle 10 Core Lean target, distinct from `V`):**
+   Define $t_j := \operatorname{popcount}(j) \bmod 2 \in \{0, 1\}$ ($t = 0110100110010110\dots$) and
+   $$\tau_{\mathrm{TM}} := 15 \sum_{j=0}^\infty t_j 16^{-(j+1)} \approx 0.0622701682$$
+   (certified in `s1_gate1_probe_v5.py` via $\frac{6227016815}{10^{11}} < \sum_{j=0}^{15} 15 t_j 16^{-(j+1)} < \tau_{\mathrm{TM}} < \sum_{j=0}^{15} 15 t_j 16^{-(j+1)} + 16^{-16} < \frac{6227016825}{10^{11}}$,
+   with $1/17 < 255/4096 < 16/257 < \tau_{\mathrm{TM}} < 271/4352 < 1/16$).
+   - *Theorem claim:* For **every** irrational $x \in \mathbb{R} \setminus \mathbb{Q}$, **every**
+     $\delta < \tau_{\mathrm{TM}}$, and **every** $N \in \mathbb{N}$, there exists $n \ge N$ such that
+     $\delta < \operatorname{fract}(16^n x) < 1 - \delta$ (transferring unconditionally via `irrational_pi`
+     to `Real.pi`, `bbpRecurrence (n + 1)`, and every $M_u \neq 0$ `bbpMultiShiftPrefix`).
+   - *Self-contained paper proof sketch (for Cycle 10 Lean formalization):* Suppose $x \notin \mathbb{Q}$
+     eventually avoids $(\delta, 1 - \delta)$ for some $\delta < \tau_{\mathrm{TM}} < 1/16$ from shift $N_0$
+     onward. Then every hexadecimal digit of $\operatorname{fract}(16^{N_0} x)$ lies in $\{0, \mathrm{F}\}$,
+     encoding an aperiodic binary word $u \in \{0, 1\}^{\mathbb{N}}$ such that every suffix of $u$
+     starting with $0$, and the bitwise complement $\bar{w}$ of every suffix $w$ starting with $1$, is
+     lexicographically $\le t = 01101001\dots$. Discard the finite initial constant run of $u$ (whose
+     length need not be bounded, as $u = 0^m t$ for $16^{-m}\tau_{\mathrm{TM}}$ illustrates; the initial
+     run is finite because $u$ is aperiodic, hence neither $0^\infty$ nor $1^\infty$). Every subsequent
+     maximal run is preceded by the opposite bit and therefore has length at most $2$, since `0111` and `1000`
+     are forbidden by $t = 0110\dots$. Any subsequent doublet `11` is preceded by `0`, and suffix comparison
+     with `01101001...` forces that prefix to continue as either `01100` or `0110100` (indeed, both `011011`
+     and `0110101` are forbidden by the lexicographic bound $\le 01101001\dots$), so the next doublet (`00`)
+     begins at even distance $2$ or $4$ from the preceding doublet; bitwise complementation gives the identical
+     distance-$2$-or-$4$ rule starting from any subsequent doublet `00`. Because $u$ is aperiodic (not
+     eventually alternating $(01)^\infty$ or $(10)^\infty$), doublets occur cofinally, and all doublets
+     after the discarded initial run start in one fixed parity class; pairing consecutive positions from the
+     opposite parity partitions a tail of $u$ into aligned blocks $\mu(0) = 01$ and $\mu(1) = 10$
+     ($u_{\ge S_1} = \mu(v)$ for an aperiodic word $v$). Because $\mu$ preserves strict lexicographic
+     order, commutes with bitwise complementation, and fixes $t = \mu(t)$, $v$ inherits the same suffix bounds.
+     Iterating $k$ times yields a depth-dependent offset $S_k$ such that $u_{\ge S_k} = \mu^k(v_k)$ is tiled
+     by $\mu^k(0)$ and $\mu^k(1)$ (the length-$2^k$ Thue–Morse blocks, both occurring infinitely often by
+     aperiodicity). Choosing $k$ with $16^{-2^k} < \tau_{\mathrm{TM}} - \delta$ produces arbitrarily late
+     aligned `0`-blocks whose real value is $\ge \tau_{\mathrm{TM}} - 16^{-2^k} > \delta$, contradiction.
+   - *Sharpness among irrationals:* Even shifts of $t$ reduce by $\mu$-desubstitution ($t_{\ge 2m} = \mu(t_{\ge m})$),
+     while odd shifts of $t$ starting with $0$ begin `001` or `010`, both lexicographically smaller than `011`, so
+     $\operatorname{fract}(16^n \tau_{\mathrm{TM}}) \notin (\tau_{\mathrm{TM}}, 1 - \tau_{\mathrm{TM}})$
+     for all $n \in \mathbb{N}$. Independently of any previously assumed aperiodicity, $t = \mu(t)$ implies
+     $t_{2m} \neq t_{2m+1}$ for all $m \ge 0$ (no doublet of $t$ starts at an even index), whereas the
+     explicit identities $t_{4n+1} = t_{4n+2} = 1 - t_n$ supply cofinally many doublets starting at odd
+     indices $4n + 1$; if $\tau_{\mathrm{TM}}$ were rational, dividing powers of $2$ out of any eventual
+     period of its base-$16$ digits via $t_m = t_{2m}$ would yield an odd eventual period $q \ge 1$ of $t$,
+     shifting sufficiently late odd-index doublets $(4n + 1, 4n + 2)$ into the forbidden even parity class.
+2. **Quantified critical endpoint carry-block implication ($\delta = \tau_{\mathrm{TM}}$):**
+   Write $A(x) :\iff \exists N_0 \in \mathbb{N},\; \forall n \ge N_0,\; \operatorname{fract}(16^n x) \notin (\tau_{\mathrm{TM}}, 1 - \tau_{\mathrm{TM}})$.
+   For any irrational $x \notin \mathbb{Q}$, the desubstitution tiling above yields the exact quantified
+   implication (with depth-dependent alignment offset $S_k$, since e.g. once-shifted Thue–Morse has no
+   $k$-independent common alignment offset):
+   $$A(x) \implies \forall k \ge 1,\; \exists S_k \in \mathbb{N},\; \forall j \ge 0,\quad \bigl\lVert (16^\ell + 1)\,16^{S_k + j 2^k} x\bigr\rVert_{\mathbb{R}/\mathbb{Z}} \le 16^{-\ell}, \qquad \ell := 2^{k-1}.$$
+   *Arithmetic verification:* Put $B := 16^\ell$. Either aligned $\{0, \mathrm{F}\} $-block of length $2^k = 2\ell$
+   consists of complementary half-blocks $(a, B - 1 - a)$ ($0 \le a < B$), so its integer value is
+   $U = a B + (B - 1 - a) = (a + 1)(B - 1)$ (divisible by $16^\ell - 1$). At any aligned shift $s = S_k + j 2^k$,
+   $\operatorname{fract}(16^s x) = (U + z) / B^2$ with $0 \le z < 1$, hence
+   $$(B + 1)\operatorname{fract}(16^s x) - (a + 1) = \frac{(B + 1) z - (a + 1)}{B^2} \in \left[-\frac{1}{B},\, \frac{1}{B}\right],$$
+   giving $\bigl\lVert (16^\ell + 1) 16^s x\bigr\rVert_{\mathbb{R}/\mathbb{Z}} \le 16^{-\ell}$.
+   - *Specialization to $\pi$ and falsification contrapositive (unrun Cycle 10+ paper/exact-arithmetic test):*
+     Specializing to $x = \pi$ requires assuming $A(\pi)$; conversely, proving for **one** fixed depth
+     $k \ge 1$ ($\ell = 2^{k-1}$) that **every** residue class $r \in \{0, \dots, 2^k - 1\}$ admits
+     arbitrarily large $j$ with $\bigl\lVert (16^\ell + 1) 16^{r + j 2^k} \pi\bigr\rVert_{\mathbb{R}/\mathbb{Z}} > 16^{-\ell}$
+     refutes $A(\pi)$ and pushes $\pi$ strictly past $\tau_{\mathrm{TM}}$ (testing against $\tau_{\mathrm{TM}}$ and
+     `globalCrossAnchorReal` controls first).
+
+### 5.5 Frozen Cycle 9 `(S1)` `Gate 1` probe source and execution receipt
+
+#### `/tmp/pi-m4-cycle9-s1-probe-20261226/s1_gate1_probe_v5.py` (SHA-256 `8e873207fa273301c0bb557ec1edb79dbe69847bfcb2571bbd29faca9abe59ff`)
+
+```python
+#!/usr/bin/env python3
+r"""Exact-arithmetic Gate 1 probe (v5) for Orthogonal Non-BBP Basis (S1):
+Tunable Padé / Beukers / Wronskian period-integral families vs. negative-control impostors.
+
+Implements the parameterized Gate 1 screening contract in docs/m4-non-bbp-candidate-bases.md §3.1:
+- All rational approximants, certified interval enclosures for pi and tau_TM, usable shift horizons
+  T_n(eta), consecutive Wronskians, post-preperiod cell assignments, collision counts, exact integer
+  scale comparisons (16^(L_n) vs. q_{n,odd}), and interval-avoidance checks run in 100% exact
+  rational/integer arithmetic (fail-closed on python -O). Floating-point is used solely to format
+  human-readable display columns (log_16(q_{n,odd}), L_n / log_16(q_{n,odd}), uniform reference
+  expectations, and maximum common-window separation).
+- Certified rational enclosure [pi_lo, pi_hi] for pi using the kernel-checked BBP partial sum S_M
+  and abs_bbpTail_le bound 0 < pi - S_M <= 8 / (15 * (8*M + 9) * 16^M) at M = 220 (certified
+  enclosure width pi_hi - pi_lo < 16^-220, with floor(16^220 * pi_lo) == floor(16^220 * pi_hi)
+  explicitly checked).
+- Certified 10-decimal-place rounding enclosure for the sharp irrational Thue-Morse threshold
+  tau_TM = 15 * sum_{j>=0} t_j 16^-(j+1): verifies both endpoints of [tm_lo_16, tm_hi_16] lie
+  strictly inside (6227016815 / 10^11, 6227016825 / 10^11), certifying 0.0622701682 (10 d.p.) and
+  1/17 < 255/4096 < 16/257 < tm_lo_16 < tm_hi_16 < 271/4352 < 1/16.
+- Strict cell-interior margin eta = 1 / 1024 at word depth w = 2 (H = 16^2 = 256, cell width
+  1 / 256 = 4 * eta, leaving an open interior core of width 1 / 512 > 0 inside every 256-cell).
+- Evaluates four exact period-integral / Padé families for theta = r * pi + s:
+  (S1-A) Dalzell-Lucas [0, 1] period integral (theta = pi):
+         I_n = int_0^1 x^(4n) (1 - x)^(4n) / (1 + x^2) dx = (-1)^n 4^(n-1) * pi - B_n,
+         with consecutive Wronskians W_n != 0 verified on 1 <= n <= 19 and sample rows
+         n in {2, 4, 8, 12, 16, 20}.
+  (S1-B) Legendre-Stieltjes Padé [n-1 / n] over Q(i) poles +/- i (theta = pi / 4):
+         2^(2n) int_0^1 P_{2n}(w) / (1 + w^2) dw = A_n * (pi / 4) - B_n (A_n = 2^(2n) P_{2n}(i)),
+         with consecutive Wronskians W_n != 0 verified on 1 <= n <= 32, sample rows
+         n in {4, 8, 16, 24, 32}, and scaled combinations A_24 + lam * A_25 (lam in {-1, 0, 1, 2}),
+         representing effective unscaled polynomial weights P_48(w) + 4*lam * P_50(w) with
+         4*lam in {-4, 0, 4, 8}.
+  (S1-C) Higher-pole real even period integral on [0, 1] (theta = pi / 4):
+         int_0^1 w^(2n) (1 - w^2)^(2n) / (1 + w^2)^(n + 1) dw = A_n * (pi / 4) - B_n
+         (purely even integrand so log 2 vanishes identically), with W_n != 0 verified on 1 <= n <= 19
+         and sample rows n in {4, 8, 12, 16, 20}.
+  (S1-D) Simplified Hata-type two-factor symmetric Q(i) contour period integral (theta = pi / 4,
+         incorporating #4 Q(i) contour splitting inside (S1); inspired by M. Hata, Acta Arith. 63
+         (1993), 335-349 and J. Number Theory 43 (1993), 51-67):
+         (1 / (2i)) int_{1-i}^{1+i} (z^2 - 2z + 2)^(2n) (z - 1)^(2n) / z^(3n + 1) dz
+           = A_n * (pi / 4) - B_n,
+         with consecutive Wronskians W_n != 0 verified on 1 <= n <= 24 and exact integer inequality
+         16^(L_n) > q_{n,odd} (with a_n = 0) verified on the sampled rows n in {4, 8, 12, 16, 20, 24}
+         (finite row checks only; no asymptotic irrationality-measure theorem is claimed from finite rows).
+- Side-by-side against two negative-control impostors with full column parity:
+  (IMP-1) Sparse-block high-order rational impostor R_m = 1 / (16^m - 1) at m = 38 (exact
+          ord_{q_odd}(16) = 38, occupying only 3 of 256 cells {0, 1, 16} and avoiding (1/15, 1)
+          across all 38 shifts).
+  (IMP-2) Certified exact continued-fraction convergents p_k / q_k of avoiding Thue-Morse tau_TM
+          (retaining one extra certified convergent k + 1 beyond the displayed rows so both backward
+          and forward consecutive unimodular determinants p_k q_{k+1} - p_{k+1} q_k = +/- 1 != 0
+          are verified for every displayed convergent; at k in {75, 76}, a_k = 0, ord_{q_odd}(16) > 50000,
+          and 16^(L_k) > q_{k,odd} with exact integer rounding enclosures
+          q_{75,odd}^3905 < 16^(2000 * L_75) < q_{75,odd}^3907 and q_{76,odd}^3907 < 16^(2000 * L_76) < q_{76,odd}^3909
+          (certifying L_75 / log_16(q_{75,odd}) in (1.9525, 1.9535) -> 1.953 and
+          L_76 / log_16(q_{76,odd}) in (1.9535, 1.9545) -> 1.954 to 3 d.p.),
+          occupying 4/256 cells with 832 and 858 circular near-collisions and avoiding (1/16, 15/16) across
+          J_k(eta); at k = 74, a_74 = 5, t_0 = 2, L_74 = 77, ord_{q_odd}(16) > 50000, occupying 5/256 cells
+          with 794 near-collisions and avoiding (1/16, 15/16)).
+- Strategic Gate 1 outcome: Passing all assertions certifies exact arithmetic consistency on the
+  evaluated finite grids; strategically, standalone (S1) dispersion does NOT advance to Gate 2.
+"""
+
+from fractions import Fraction
+import math
+
+if not __debug__:
+    raise RuntimeError("Verification requires enabled assertions (do not run with python -O).")
+
+
+def certified_pi_interval(M: int = 220) -> tuple[Fraction, Fraction]:
+    """Returns exact certified [pi_lo, pi_hi] using BBP partial sum S_M and
+    0 < pi - S_M <= 8 / (15 * (8*M + 9) * 16^M)."""
+    s = Fraction(0)
+    p16 = 1
+    for j in range(M + 1):
+        aj = (
+            Fraction(4, 8 * j + 1)
+            - Fraction(2, 8 * j + 4)
+            - Fraction(1, 8 * j + 5)
+            - Fraction(1, 8 * j + 6)
+        )
+        s += Fraction(aj, p16)
+        p16 *= 16
+    err = Fraction(8, 15 * (8 * M + 9) * (16**M))
+    hi = s + err
+    assert err < Fraction(1, 16**M)
+    assert ((16**M) * s).numerator // ((16**M) * s).denominator == (
+        ((16**M) * hi).numerator // ((16**M) * hi).denominator
+    )
+    return s, hi
+
+
+def factor_2adic(q: int) -> tuple[int, int]:
+    assert q > 0
+    a = 0
+    while (q & 1) == 0:
+        q >>= 1
+        a += 1
+    return a, q
+
+
+def mult_order_16(q_odd: int, cap: int = 50000) -> str:
+    assert q_odd >= 1 and (q_odd & 1) == 1
+    if q_odd == 1:
+        return "1"
+    cur = 16 % q_odd
+    for t in range(1, cap + 1):
+        if cur == 1:
+            return str(t)
+        cur = (cur * 16) % q_odd
+    return f">{cap}"
+
+
+def exact_fract(q: Fraction) -> Fraction:
+    fl = q.numerator // q.denominator
+    fr = q - fl
+    assert Fraction(0) <= fr < Fraction(1)
+    return fr
+
+
+def rat_circle_norm(q: Fraction) -> Fraction:
+    fr = exact_fract(q)
+    return fr if fr <= Fraction(1) - fr else Fraction(1) - fr
+
+
+def rat_hex_near_collision_count(R: Fraction, L: int, H: int) -> int:
+    thresh = Fraction(1, H)
+    pts = [(16**i) * R for i in range(L)]
+    cnt = 0
+    for i in range(L):
+        for j in range(i + 1, L):
+            if rat_circle_norm(pts[j] - pts[i]) <= thresh:
+                cnt += 1
+    return cnt
+
+
+def certified_usable_horizon(
+    approx: Fraction, theta_lo: Fraction, theta_hi: Fraction, eta: Fraction, max_t: int = 300
+) -> int:
+    diff_lo = approx - theta_hi
+    diff_hi = approx - theta_lo
+    max_abs_err = max(abs(diff_lo), abs(diff_hi))
+    min_abs_err = Fraction(0) if (diff_lo <= 0 <= diff_hi) else min(abs(diff_lo), abs(diff_hi))
+    assert min_abs_err > 0, "Increase certified enclosure precision M!"
+
+    T = -1
+    for t in range(max_t + 1):
+        scale = 16**t
+        ub = scale * max_abs_err
+        lb = scale * min_abs_err
+        if ub < eta:
+            T = t
+        elif lb >= eta:
+            return T
+        else:
+            raise AssertionError(f"Ambiguous enclosure at t={t}: lb={lb}, ub={ub}")
+    raise AssertionError("Exceeded max_t")
+
+
+# --- Family (S1-A): Dalzell-Lucas int_0^1 x^(4n) (1 - x)^(4n) / (1 + x^2) dx ---
+def poly_div_1_plus_x2(coeffs: list[Fraction]) -> tuple[list[Fraction], Fraction, Fraction]:
+    c = list(coeffs)
+    d = len(c) - 1
+    if d < 2:
+        v = c[0] if d >= 0 else Fraction(0)
+        u = c[1] if d >= 1 else Fraction(0)
+        return [], u, v
+    q = [Fraction(0)] * (d - 1)
+    for k in range(d, 1, -1):
+        qk = c[k]
+        q[k - 2] = qk
+        c[k - 2] -= qk
+    return q, c[1], c[0]
+
+
+def dalzell_lucas_pair(n: int) -> tuple[Fraction, Fraction]:
+    assert n >= 1
+    deg = 8 * n
+    coeffs = [Fraction(0)] * (deg + 1)
+    for j in range(4 * n + 1):
+        coeffs[4 * n + j] = Fraction(((-1) ** j) * math.comb(4 * n, j))
+    q, u, v = poly_div_1_plus_x2(coeffs)
+    assert u == 0 and v == (-4) ** n
+    int_q = sum(q[k] / (k + 1) for k in range(len(q)))
+    A_n = Fraction(((-1) ** n) * (4 ** (n - 1)))
+    B_n = -int_q
+    return A_n, B_n
+
+
+# --- Family (S1-B): Legendre-Stieltjes Padé [n-1 / n] int_0^1 P_{2n}(w) / (1 + w^2) dw ---
+def legendre_even_poly_scaled(n: int) -> list[int]:
+    out = [0] * (n + 1)
+    for k in range(n + 1):
+        m = n - k
+        out[m] = ((-1) ** k) * math.comb(2 * n, k) * math.comb(4 * n - 2 * k, 2 * n)
+    return out
+
+
+def legendre_stieltjes_pair(n: int) -> tuple[int, Fraction]:
+    r"""Returns (A_n, B_n) with A_n = 2^(2n) P_{2n}(i) in Z \ {0} and B_n in Q such that
+    2^(2n) int_0^1 P_{2n}(w) / (1 + w^2) dw = A_n * (pi / 4) - B_n."""
+    c_even = legendre_even_poly_scaled(n)
+    c = list(c_even)
+    q_even = [0] * n
+    for m in range(n, 0, -1):
+        qm = c[m]
+        q_even[m - 1] = qm
+        c[m - 1] -= qm
+    A_n = c[0]
+    assert A_n == sum(c_even[m] * ((-1) ** m) for m in range(n + 1)) and A_n != 0
+    B_n = -sum(Fraction(q_even[m], 2 * m + 1) for m in range(n))
+    return A_n, B_n
+
+
+# --- Family (S1-C): Higher-pole int_0^1 w^(2n) (1 - w^2)^(2n) / (1 + w^2)^(n + 1) dw ---
+def int_inv_1_plus_w2_pow(r: int) -> tuple[Fraction, Fraction]:
+    """Returns (alpha_r, beta_r) such that J_r := int_0^1 dw / (1 + w^2)^r = alpha_r*(pi/4) + beta_r.
+    Since (d/dw)(w / (1 + w^2)^k) = (1 - 2k)/(1 + w^2)^k + 2k/(1 + w^2)^(k+1), integrating on [0, 1]
+    yields J_{k+1} = ((2k - 1)/(2k)) * J_k + 1 / (2k * 2^k)."""
+    assert r >= 1
+    alpha = Fraction(1)
+    beta = Fraction(0)
+    for k in range(1, r):
+        alpha = Fraction(2 * k - 1, 2 * k) * alpha
+        beta = Fraction(2 * k - 1, 2 * k) * beta + Fraction(1, 2 * k * (2**k))
+    return alpha, beta
+
+
+def higher_pole_even_pair(n: int) -> tuple[Fraction, Fraction]:
+    assert n >= 1
+    poly_u = [0] * (3 * n + 1)
+    for a in range(n + 1):
+        ca = math.comb(n, a) * ((-1) ** (n - a))
+        for b in range(2 * n + 1):
+            cb = math.comb(2 * n, b) * (2 ** (2 * n - b)) * ((-1) ** b)
+            poly_u[a + b] += ca * cb
+    alpha_tot = Fraction(0)
+    beta_tot = Fraction(0)
+    for j, cj in enumerate(poly_u):
+        if cj == 0:
+            continue
+        if j >= n + 1:
+            deg_v = j - n - 1
+            for m in range(deg_v + 1):
+                beta_tot += Fraction(cj * math.comb(deg_v, m), 2 * m + 1)
+        else:
+            r = (n + 1) - j
+            al, be = int_inv_1_plus_w2_pow(r)
+            alpha_tot += cj * al
+            beta_tot += cj * be
+    return alpha_tot, -beta_tot
+
+
+# --- Family (S1-D): Simplified Hata-type Q(i) contour-splitting period integral ---
+def _poly_mul_int(a: list[int], b: list[int]) -> list[int]:
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b):
+                out[i + j] += x * y
+    return out
+
+
+def _poly_pow_int(a: list[int], e: int) -> list[int]:
+    res = [1]
+    base = list(a)
+    while e > 0:
+        if e & 1:
+            res = _poly_mul_int(res, base)
+        base = _poly_mul_int(base, base)
+        e >>= 1
+    return res
+
+
+def _gi_pow(re_part: int, im_part: int, m: int) -> tuple[int, int]:
+    ra, rb = 1, 0
+    ca, cb = re_part, im_part
+    while m > 0:
+        if m & 1:
+            ra, rb = ra * ca - rb * cb, ra * cb + rb * ca
+        ca, cb = ca * ca - cb * cb, 2 * ca * cb
+        m >>= 1
+    return ra, rb
+
+
+def hata_qi_contour_pair(n: int) -> tuple[int, Fraction]:
+    assert n >= 1
+    P = _poly_mul_int(_poly_pow_int([2, -2, 1], 2 * n), _poly_pow_int([-1, 1], 2 * n))
+    M = 3 * n
+    A_n = P[M]
+    assert A_n != 0
+    B_n = Fraction(0)
+    for k, ck in enumerate(P):
+        if ck == 0 or k == M:
+            continue
+        m = k - M
+        if m > 0:
+            _, im = _gi_pow(1, 1, m)
+            B_n -= Fraction(ck * im, m)
+        else:
+            _, im = _gi_pow(1, -1, -m)
+            B_n -= Fraction(ck * im, m * (2 ** (-m)))
+    return A_n, B_n
+
+
+def analyze_window(
+    label: str,
+    n: int,
+    approx: Fraction,
+    t0: int,
+    T_n: int,
+    w: int = 2,
+) -> dict:
+    q_n = approx.denominator
+    a_n, q_odd = factor_2adic(q_n)
+    L_n = T_n - t0 + 1 if T_n >= t0 else 0
+    ord_str = mult_order_16(q_odd, cap=50000)
+    H = 16**w
+    fracts = [exact_fract((16**t) * approx) for t in range(t0, T_n + 1)] if L_n > 0 else []
+    if L_n > 0:
+        cells = [int(H * fr) for fr in fracts]
+        occ = len(set(cells))
+        counts: dict[int, int] = {}
+        for c in cells:
+            counts[c] = counts.get(c, 0) + 1
+        same_cell = sum(m * (m - 1) // 2 for m in counts.values())
+        R_start = (16**t0) * approx
+        near_coll = rat_hex_near_collision_count(R_start, L_n, H)
+        exp_near = float(Fraction(2 * L_n * (L_n - 1) // 2, H))
+        avoids_1_16 = all(not (Fraction(1, 16) < fr < Fraction(15, 16)) for fr in fracts)
+        avoids_1_15 = all(not (Fraction(1, 15) < fr < Fraction(1)) for fr in fracts)
+    else:
+        occ, same_cell, near_coll, exp_near, avoids_1_16, avoids_1_15 = 0, 0, 0, 0.0, True, True
+    exceeds_qodd = (16**L_n) > q_odd
+    log16_qodd = math.log(q_odd, 16) if q_odd > 1 else 0.0
+    return {
+        "label": label,
+        "n": n,
+        "a_n": a_n,
+        "t0": t0,
+        "T_n": T_n,
+        "L_n": L_n,
+        "q_odd": q_odd,
+        "exceeds_qodd": exceeds_qodd,
+        "log16_qodd": log16_qodd,
+        "ratio_L_over_log16q": (L_n / log16_qodd) if log16_qodd > 0 else 0.0,
+        "ord16": ord_str,
+        "occ_256": occ,
+        "C_nw": same_cell,
+        "near_256": near_coll,
+        "exp_near": exp_near,
+        "avoids_1_16": avoids_1_16,
+        "avoids_1_15": avoids_1_15,
+    }
+
+
+def analyze_approximant(
+    label: str,
+    n: int,
+    approx: Fraction,
+    theta_lo: Fraction,
+    theta_hi: Fraction,
+    eta: Fraction,
+    w: int = 2,
+) -> dict:
+    a_n, _ = factor_2adic(approx.denominator)
+    t0 = (a_n + 3) // 4
+    T_n = certified_usable_horizon(approx, theta_lo, theta_hi, eta)
+    return analyze_window(label, n, approx, t0, T_n, w=w)
+
+
+def format_row(row: dict) -> str:
+    gt = "Y" if row["exceeds_qodd"] else "N"
+    return (
+        f"n={row['n']:2d}: a_n={row['a_n']:2d} t0={row['t0']:2d} T_n={row['T_n']:2d} L_n={row['L_n']:2d} "
+        f"16^L>q_odd={gt} log16(q_odd)={row['log16_qodd']:6.2f} L/log16(q)={row['ratio_L_over_log16q']:.3f} "
+        f"ord16={row['ord16']:>6s} occ={row['occ_256']:3d}/256 C_nw={row['C_nw']:3d} "
+        f"near={row['near_256']:3d} (unif={row['exp_near']:.2f})"
+    )
+
+
+def main() -> None:
+    assert int_inv_1_plus_w2_pow(1) == (Fraction(1), Fraction(0))
+    assert int_inv_1_plus_w2_pow(2) == (Fraction(1, 2), Fraction(1, 4))
+    assert int_inv_1_plus_w2_pow(3) == (Fraction(3, 8), Fraction(1, 4))
+
+    # Exact certified 10-decimal-place enclosure for tau_TM = 15 * sum_{j>=0} t_j 16^-(j+1):
+    tm_lo_16 = sum(Fraction(15 * (j.bit_count() & 1), 16 ** (j + 1)) for j in range(16))
+    tm_hi_16 = tm_lo_16 + Fraction(1, 16**16)
+    assert Fraction(6227016815, 10**11) < tm_lo_16 < tm_hi_16 < Fraction(6227016825, 10**11)
+    assert (
+        Fraction(1, 17)
+        < Fraction(255, 4096)
+        < Fraction(16, 257)
+        < tm_lo_16
+        < tm_hi_16
+        < Fraction(271, 4352)
+        < Fraction(1, 16)
+    )
+
+    pi_lo, pi_hi = certified_pi_interval(220)
+    pi4_lo, pi4_hi = pi_lo / 4, pi_hi / 4
+    eta = Fraction(1, 1024)  # quarter-cell margin for w = 2 (H = 256), leaving open core 1/512 > 0
+
+    print("=== Cycle 9 Gate 1 Exact-Arithmetic Probe v5 for Non-BBP Candidate Basis (S1) ===")
+    print("Parameters: w = 2 (H = 256), eta = 1/1024 (open cell core 1/512), pi width < 16^-220.")
+    print("Verified tau_TM in (0.06227016815, 0.06227016825) -> 0.0622701682 (10 d.p.), < 271/4352.\n")
+
+    print("--- 1. (S1-A) Dalzell-Lucas [0,1] Period Integral (theta = pi) ---")
+    dl_pairs = {n: dalzell_lucas_pair(n) for n in range(1, 21)}
+    assert dl_pairs[1][1] / dl_pairs[1][0] == Fraction(22, 7)
+    for n in range(1, 20):
+        A0, B0 = dl_pairs[n]
+        A1, B1 = dl_pairs[n + 1]
+        assert A0 * B1 - A1 * B0 != 0
+    print("Verified Dalzell-Lucas Wronskian W_n != 0 on 1 <= n <= 19.")
+    for n in (2, 4, 8, 12, 16, 20):
+        A_n, B_n = dl_pairs[n]
+        row = analyze_approximant("S1-A", n, B_n / A_n, pi_lo, pi_hi, eta)
+        print(format_row(row))
+
+    print("\n--- 2. (S1-B) Legendre-Stieltjes Padé [n-1/n] over Q(i) (theta = pi/4) ---")
+    ls_pairs = {n: legendre_stieltjes_pair(n) for n in range(1, 34)}
+    for n in range(1, 33):
+        A0, B0 = ls_pairs[n]
+        A1, B1 = ls_pairs[n + 1]
+        assert A0 * B1 - A1 * B0 != 0
+    print("Verified Legendre-Stieltjes Wronskian W_n != 0 on 1 <= n <= 32.")
+    for n in (4, 8, 16, 24, 32):
+        A_n, B_n = ls_pairs[n]
+        row = analyze_approximant("S1-B", n, B_n / A_n, pi4_lo, pi4_hi, eta)
+        assert row["a_n"] == 0
+        print(format_row(row))
+
+    print(
+        "\n--- 3. Tunable Multi-Weight Common-Window Collapse (S1-B at n = 24: A_24 + lam*A_25 = 2^48*(P_48 + 4*lam*P_50)) ---"
+    )
+    A24, B24 = ls_pairs[24]
+    A25, B25 = ls_pairs[25]
+    base_approx = B24 / A24
+    row_base = analyze_approximant("lam=0", 24, base_approx, pi4_lo, pi4_hi, eta)
+    for lam in (-1, 0, 1, 2):
+        eff_w = 4 * lam
+        Am = A24 + lam * A25
+        Bm = B24 + lam * B25
+        assert Am != 0
+        app_m = Bm / Am
+        row_m = analyze_approximant(f"lam={lam}", 24, app_m, pi4_lo, pi4_hi, eta)
+        T_common = min(row_base["T_n"], row_m["T_n"])
+        max_sep = max(rat_circle_norm((16**t) * (app_m - base_approx)) for t in range(T_common + 1))
+        assert max_sep < 2 * eta
+        print(
+            f"lam={lam:2d} (4*lam={eff_w:2d}): a_n={row_m['a_n']} T_n={row_m['T_n']:2d} T_common={T_common:2d} "
+            f"L_n={row_m['L_n']:2d} log16(q_odd)={row_m['log16_qodd']:6.2f} occ={row_m['occ_256']:3d}/256 "
+            f"C_nw={row_m['C_nw']:2d} near={row_m['near_256']:2d} "
+            f"max_sep={float(max_sep):.3e} (< 2*eta={float(2*eta):.3e})"
+        )
+
+    print("\n--- 4. (S1-C) Higher-Pole Even Integral int_0^1 w^(2n)(1-w^2)^(2n)/(1+w^2)^(n+1) dw ---")
+    hp_pairs = {n: higher_pole_even_pair(n) for n in range(1, 21)}
+    for n in range(1, 20):
+        A0, B0 = hp_pairs[n]
+        A1, B1 = hp_pairs[n + 1]
+        assert A0 * B1 - A1 * B0 != 0
+    print("Verified Higher-Pole Even Wronskian W_n != 0 on 1 <= n <= 19.")
+    for n in (4, 8, 12, 16, 20):
+        A_n, B_n = hp_pairs[n]
+        row = analyze_approximant("S1-C", n, B_n / A_n, pi4_lo, pi4_hi, eta)
+        print(format_row(row))
+
+    print("\n--- 5. (S1-D) Simplified Hata-Type Q(i) Contour Integral (theta = pi/4, 16^L_n > q_{n,odd}) ---")
+    hata_pairs = {n: hata_qi_contour_pair(n) for n in range(1, 26)}
+    for n in range(1, 25):
+        A0, B0 = hata_pairs[n]
+        A1, B1 = hata_pairs[n + 1]
+        assert A0 * B1 - A1 * B0 != 0
+    print("Verified Hata-type Q(i) Wronskian W_n != 0 on 1 <= n <= 24.")
+    for n in (4, 8, 12, 16, 20, 24):
+        A_n, B_n = hata_pairs[n]
+        row = analyze_approximant("S1-D", n, B_n / A_n, pi4_lo, pi4_hi, eta)
+        assert row["a_n"] == 0 and row["exceeds_qodd"]
+        print(format_row(row))
+
+    print("\n--- 6. Negative-Control Impostors (Full Column Parity & Interval Avoidance) ---")
+    m_imp = 38
+    R_imp1 = Fraction(1, 16**m_imp - 1)
+    row_imp1 = analyze_window("IMP-1", m_imp, R_imp1, 0, m_imp - 1, w=2)
+    assert row_imp1["ord16"] == "38" and row_imp1["occ_256"] == 3 and row_imp1["avoids_1_15"]
+    print("IMP-1 (1/(16^38 - 1))  " + format_row(row_imp1) + " avoids_(1/15,1)=True")
+
+    # IMP-2: Certified continued-fraction convergents of avoiding Thue-Morse tau_TM
+    # Use M_tm = 90 so at least one additional certified convergent exists AFTER the 3 displayed
+    # convergents, ensuring both backward and forward unimodular determinants are checked!
+    M_tm = 90
+    tm_lo = sum(Fraction(15 * (j.bit_count() & 1), 16 ** (j + 1)) for j in range(M_tm))
+    tm_hi = tm_lo + Fraction(1, 16**M_tm)
+    x_lo, x_hi = tm_lo, tm_hi
+    p_prev, p_cur = 0, 1
+    q_prev, q_cur = 1, 0
+    cf_convs: list[Fraction] = []
+    while True:
+        a_lo = x_lo.numerator // x_lo.denominator
+        a_hi = x_hi.numerator // x_hi.denominator
+        if a_lo != a_hi:
+            break
+        p_prev, p_cur = p_cur, a_lo * p_cur + p_prev
+        q_prev, q_cur = q_cur, a_lo * q_cur + q_prev
+        if q_cur > 1:
+            cf_convs.append(Fraction(p_cur, q_cur))
+        rem_lo = x_lo - a_lo
+        rem_hi = x_hi - a_hi
+        if rem_lo == 0 or rem_hi == 0:
+            break
+        x_lo, x_hi = Fraction(1) / rem_hi, Fraction(1) / rem_lo
+    assert len(cf_convs) >= 77
+    for k_idx in range(len(cf_convs) - 1):
+        c0, c1 = cf_convs[k_idx], cf_convs[k_idx + 1]
+        assert abs(c0.numerator * c1.denominator - c1.numerator * c0.denominator) == 1
+    # Display fixed certified indices k in (74, 75, 76) (0-based 73, 74, 75), with k=77 also in cf_convs
+    assert len(cf_convs) >= 77  # 0-based index 76 (1-based k = 77) is present, checking forward det at k = 76!
+    for k_1based in (74, 75, 76):
+        conv = cf_convs[k_1based - 1]
+        row_tm = analyze_approximant("IMP-2", k_1based, conv, tm_lo, tm_hi, eta)
+        assert row_tm["exceeds_qodd"] and row_tm["avoids_1_16"] and row_tm["ord16"] == ">50000"
+        if k_1based == 74:
+            assert (
+                row_tm["a_n"] == 5
+                and row_tm["t0"] == 2
+                and row_tm["L_n"] == 77
+                and row_tm["occ_256"] == 5
+                and row_tm["near_256"] == 794
+            )
+        else:
+            q_odd = row_tm["q_odd"]
+            L_k = row_tm["L_n"]
+            assert (
+                row_tm["a_n"] == 0
+                and row_tm["t0"] == 0
+                and row_tm["occ_256"] == 4
+                and row_tm["near_256"] == (832 if k_1based == 75 else 858)
+                and (
+                    (q_odd**3905 < (1 << (8000 * L_k)) < q_odd**3907)
+                    if k_1based == 75
+                    else (q_odd**3907 < (1 << (8000 * L_k)) < q_odd**3909)
+                )
+            )
+        print("IMP-2 (tau_TM CF conv) " + format_row(row_tm) + " avoids_(1/16,15/16)=True")
+
+    print("\nARITHMETIC CONSISTENCY CHECKS (v5) PASSED.")
+    print("STRATEGIC GATE 1 OUTCOME: DO NOT PROMOTE standalone (S1) dispersion to Gate 2")
+    print("  (common-window multi-weight separation < 2*eta; IMP-2 rows k=75,76 satisfy W_k=+/-1,")
+    print("   a_k=0 & 16^L > q_odd while occupying 4/256 cells and avoiding (1/16, 15/16) on J_k(eta)).")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+#### `/tmp/pi-m4-cycle9-s1-probe-20261226/receipt_v5.txt` (SHA-256 `3c32273affe54d0b913824b6cf0daebbbb7ba11ba29331712692845569e01d1c`)
+
+```text
+=== Cycle 9 Gate 1 Exact-Arithmetic Probe v5 for Non-BBP Candidate Basis (S1) ===
+Parameters: w = 2 (H = 256), eta = 1/1024 (open cell core 1/512), pi width < 16^-220.
+Verified tau_TM in (0.06227016815, 0.06227016825) -> 0.0622701682 (10 d.p.), < 271/4352.
+
+--- 1. (S1-A) Dalzell-Lucas [0,1] Period Integral (theta = pi) ---
+Verified Dalzell-Lucas Wronskian W_n != 0 on 1 <= n <= 19.
+n= 2: a_n= 0 t0= 0 T_n= 2 L_n= 3 16^L>q_odd=N log16(q_odd)=  3.47 L/log16(q)=0.865 ord16=    15 occ=  3/256 C_nw=  0 near=  0 (unif=0.02)
+n= 4: a_n= 3 t0= 1 T_n= 7 L_n= 7 16^L>q_odd=N log16(q_odd)=  8.69 L/log16(q)=0.805 ord16=  3465 occ=  6/256 C_nw=  1 near=  1 (unif=0.16)
+n= 8: a_n=10 t0= 3 T_n=17 L_n=15 16^L>q_odd=N log16(q_odd)= 20.59 L/log16(q)=0.729 ord16=>50000 occ= 13/256 C_nw=  2 near=  3 (unif=0.82)
+n=12: a_n=20 t0= 5 T_n=27 L_n=23 16^L>q_odd=N log16(q_odd)= 28.41 L/log16(q)=0.810 ord16=>50000 occ= 21/256 C_nw=  2 near=  4 (unif=1.98)
+n=16: a_n=25 t0= 7 T_n=37 L_n=31 16^L>q_odd=N log16(q_odd)= 43.45 L/log16(q)=0.713 ord16=>50000 occ= 30/256 C_nw=  1 near=  4 (unif=3.63)
+n=20: a_n=36 t0= 9 T_n=47 L_n=39 16^L>q_odd=N log16(q_odd)= 54.39 L/log16(q)=0.717 ord16=>50000 occ= 36/256 C_nw=  4 near=  7 (unif=5.79)
+
+--- 2. (S1-B) Legendre-Stieltjes Padé [n-1/n] over Q(i) (theta = pi/4) ---
+Verified Legendre-Stieltjes Wronskian W_n != 0 on 1 <= n <= 32.
+n= 4: a_n= 0 t0= 0 T_n= 2 L_n= 3 16^L>q_odd=N log16(q_odd)=  3.96 L/log16(q)=0.758 ord16=  2499 occ=  3/256 C_nw=  0 near=  0 (unif=0.02)
+n= 8: a_n= 0 t0= 0 T_n= 7 L_n= 8 16^L>q_odd=N log16(q_odd)=  9.96 L/log16(q)=0.803 ord16=>50000 occ=  8/256 C_nw=  0 near=  0 (unif=0.22)
+n=16: a_n= 0 t0= 0 T_n=17 L_n=18 16^L>q_odd=N log16(q_odd)= 23.57 L/log16(q)=0.764 ord16=>50000 occ= 17/256 C_nw=  1 near=  2 (unif=1.20)
+n=24: a_n= 0 t0= 0 T_n=27 L_n=28 16^L>q_odd=N log16(q_odd)= 35.02 L/log16(q)=0.800 ord16=>50000 occ= 27/256 C_nw=  1 near=  4 (unif=2.95)
+n=32: a_n= 0 t0= 0 T_n=38 L_n=39 16^L>q_odd=N log16(q_odd)= 45.84 L/log16(q)=0.851 ord16=>50000 occ= 37/256 C_nw=  2 near=  6 (unif=5.79)
+
+--- 3. Tunable Multi-Weight Common-Window Collapse (S1-B at n = 24: A_24 + lam*A_25 = 2^48*(P_48 + 4*lam*P_50)) ---
+lam=-1 (4*lam=-4): a_n=0 T_n=28 T_common=27 L_n=29 log16(q_odd)= 36.01 occ= 28/256 C_nw= 1 near= 4 max_sep=7.014e-05 (< 2*eta=1.953e-03)
+lam= 0 (4*lam= 0): a_n=0 T_n=27 T_common=27 L_n=28 log16(q_odd)= 35.02 occ= 27/256 C_nw= 1 near= 4 max_sep=0.000e+00 (< 2*eta=1.953e-03)
+lam= 1 (4*lam= 4): a_n=0 T_n=29 T_common=27 L_n=30 log16(q_odd)= 36.61 occ= 29/256 C_nw= 1 near= 4 max_sep=7.656e-05 (< 2*eta=1.953e-03)
+lam= 2 (4*lam= 8): a_n=0 T_n=29 T_common=27 L_n=30 log16(q_odd)= 36.21 occ= 29/256 C_nw= 1 near= 4 max_sep=7.485e-05 (< 2*eta=1.953e-03)
+
+--- 4. (S1-C) Higher-Pole Even Integral int_0^1 w^(2n)(1-w^2)^(2n)/(1+w^2)^(n+1) dw ---
+Verified Higher-Pole Even Wronskian W_n != 0 on 1 <= n <= 19.
+n= 4: a_n= 0 t0= 0 T_n= 4 L_n= 5 16^L>q_odd=Y log16(q_odd)=  4.14 L/log16(q)=1.208 ord16=  9345 occ=  5/256 C_nw=  0 near=  0 (unif=0.08)
+n= 8: a_n= 0 t0= 0 T_n=11 L_n=12 16^L>q_odd=Y log16(q_odd)= 10.94 L/log16(q)=1.097 ord16=>50000 occ= 12/256 C_nw=  0 near=  1 (unif=0.52)
+n=12: a_n= 0 t0= 0 T_n=19 L_n=20 16^L>q_odd=Y log16(q_odd)= 18.62 L/log16(q)=1.074 ord16=>50000 occ= 19/256 C_nw=  1 near=  2 (unif=1.48)
+n=16: a_n= 0 t0= 0 T_n=26 L_n=27 16^L>q_odd=N log16(q_odd)= 30.20 L/log16(q)=0.894 ord16=>50000 occ= 26/256 C_nw=  1 near=  3 (unif=2.74)
+n=20: a_n= 0 t0= 0 T_n=33 L_n=34 16^L>q_odd=N log16(q_odd)= 36.72 L/log16(q)=0.926 ord16=>50000 occ= 32/256 C_nw=  2 near=  6 (unif=4.38)
+
+--- 5. (S1-D) Simplified Hata-Type Q(i) Contour Integral (theta = pi/4, 16^L_n > q_{n,odd}) ---
+Verified Hata-type Q(i) Wronskian W_n != 0 on 1 <= n <= 24.
+n= 4: a_n= 0 t0= 0 T_n= 7 L_n= 8 16^L>q_odd=Y log16(q_odd)=  7.13 L/log16(q)=1.121 ord16=>50000 occ=  8/256 C_nw=  0 near=  0 (unif=0.22)
+n= 8: a_n= 0 t0= 0 T_n=17 L_n=18 16^L>q_odd=Y log16(q_odd)= 15.32 L/log16(q)=1.175 ord16=>50000 occ= 17/256 C_nw=  1 near=  2 (unif=1.20)
+n=12: a_n= 0 t0= 0 T_n=28 L_n=29 16^L>q_odd=Y log16(q_odd)= 22.59 L/log16(q)=1.284 ord16=>50000 occ= 28/256 C_nw=  1 near=  4 (unif=3.17)
+n=16: a_n= 0 t0= 0 T_n=38 L_n=39 16^L>q_odd=Y log16(q_odd)= 34.01 L/log16(q)=1.147 ord16=>50000 occ= 37/256 C_nw=  2 near=  6 (unif=5.79)
+n=20: a_n= 0 t0= 0 T_n=47 L_n=48 16^L>q_odd=Y log16(q_odd)= 43.10 L/log16(q)=1.114 ord16=>50000 occ= 46/256 C_nw=  2 near=  9 (unif=8.81)
+n=24: a_n= 0 t0= 0 T_n=58 L_n=59 16^L>q_odd=Y log16(q_odd)= 49.31 L/log16(q)=1.197 ord16=>50000 occ= 55/256 C_nw=  4 near= 12 (unif=13.37)
+
+--- 6. Negative-Control Impostors (Full Column Parity & Interval Avoidance) ---
+IMP-1 (1/(16^38 - 1))  n=38: a_n= 0 t0= 0 T_n=37 L_n=38 16^L>q_odd=Y log16(q_odd)= 38.00 L/log16(q)=1.000 ord16=    38 occ=  3/256 C_nw=630 near=666 (unif=5.49) avoids_(1/15,1)=True
+IMP-2 (tau_TM CF conv) n=74: a_n= 5 t0= 2 T_n=78 L_n=77 16^L>q_odd=Y log16(q_odd)= 39.17 L/log16(q)=1.966 ord16=>50000 occ=  5/256 C_nw=769 near=794 (unif=22.86) avoids_(1/16,15/16)=True
+IMP-2 (tau_TM CF conv) n=75: a_n= 0 t0= 0 T_n=78 L_n=79 16^L>q_odd=Y log16(q_odd)= 40.45 L/log16(q)=1.953 ord16=>50000 occ=  4/256 C_nw=832 near=832 (unif=24.07) avoids_(1/16,15/16)=True
+IMP-2 (tau_TM CF conv) n=76: a_n= 0 t0= 0 T_n=79 L_n=80 16^L>q_odd=Y log16(q_odd)= 40.94 L/log16(q)=1.954 ord16=>50000 occ=  4/256 C_nw=858 near=858 (unif=24.69) avoids_(1/16,15/16)=True
+
+ARITHMETIC CONSISTENCY CHECKS (v5) PASSED.
+STRATEGIC GATE 1 OUTCOME: DO NOT PROMOTE standalone (S1) dispersion to Gate 2
+  (common-window multi-weight separation < 2*eta; IMP-2 rows k=75,76 satisfy W_k=+/-1,
+   a_k=0 & 16^L > q_odd while occupying 4/256 cells and avoiding (1/16, 15/16) on J_k(eta)).
+```

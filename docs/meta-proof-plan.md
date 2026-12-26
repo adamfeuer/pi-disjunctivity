@@ -123,9 +123,10 @@ thrashing. Balance persistence and basis diversity with five rules:
    (v) modular, theta, or continued-fraction representations.
 2. **Bounded `K = 2` Core + Scout portfolio (provisional reversible pilot).** On
    a constrained budget (while preserving the one-active-helper/reviewer
-   ceiling), avoid both `K = 1` monoculture and wide parallel swarms. As a
-   **provisional, unmeasured allocation to be evaluated at the Cycle 9 process
-   review**, maintain at most **`K = 2` active mathematical tracks** in steady
+   ceiling), avoid both `K = 1` monoculture and wide parallel swarms. Retained as a
+   **provisional allocation after the [Cycle 9 process review](retrospectives/retrospective-2026-12-26-m4-cycle9.md)**
+   (tracking protected Scout share, decisions changed, and surviving `π`-specific
+   obligations at Cycles 12 and 18), maintain at most **`K = 2` active mathematical tracks** in steady
    state (~75–80% Primary track + ~20–25% Orthogonal-Basis Scout, time-sliced
    or via one bounded Astra scout; when run in a separate worktree, use
    `scout/<id>-<slug>` branches per
@@ -731,6 +732,17 @@ probes, exact audits, record ownership and capture checks.
 The [Carbon guidance handoff](carbon-review-improvements-handoff.md) records
 adversarial guides and whole-cycle dispositions. The
 [current procedure](gemini-review.md) owns their operational requirements.
+
+The [M4 Cycle 9 retrospective](retrospectives/retrospective-2026-12-26-m4-cycle9.md)
+evaluates the first nine unified Carbon + Astra cycles (`K = 2` Core + Scout
+portfolio, five-coordinate Level 2.5 Basis-Point Audit, selective Astra
+consultations, and acceptance-review reporting friction). It retains the
+provisional `K = 2` (`~80% / ~20%`) funnel and `3` / `9` cycle review intervals
+(enforcing protected Scout execution at `R_same ≥ 2` without resetting direct-`V`
+stall counts on weaker `Rung 2` benchmarks, and recording protected Scout time,
+changed decisions, and new `π`-specific obligations at Cycles 12 and 18) and
+adopts Carbon's pre-review evidence reconciliation pass against the Cycle 7–8
+baseline of `4.5` total review passes (`3.5` focused rechecks) per cycle.
 
 Deferred to-do (2026-12-25): write up the pre-compiled multi-gate barrier filter,
 Basis-Point Audit methodology (questioning representation lock-in under bounded

@@ -13,24 +13,26 @@ At the next authorized strategy checkpoint compare provisional choices with
 actual decisions. Evaluate the added cost and benefit at process review.
 V, its indexing and all theorem contracts remain unchanged.
 
-### Active M4 session checkpoint — 2026-12-25 / 2026-12-26 UTC (Research cycles 1–8 completed & independently reviewed; Cycle 9 Strategy Review & Basis-Point Audit next)
+### Active M4 session checkpoint — 2026-12-25 / 2026-12-26 UTC (Research cycles 1–8 accepted & pushed through `51ba6c2`; Cycle 9 Strategy, Basis-Point & 9-Cycle Process Review complete, independently accepted across 4 `gpt-6.3-astra` passes)
 
-#### Plain-English Frame Card (updated 2026-12-25)
+#### Plain-English Frame Card (updated 2026-12-26 — Cycle 9 Strategy & Basis-Point Review; active focus shifted)
 
 1. **Main Goal:** Prove that every finite string of base-16 digits appears somewhere in the base-16 expansion of π.
-2. **Main Approach (~80% provisional pilot):** Approximate shifted multiples of π using fractions from a classic 1997 four-term base-16 formula (sped up with powers of 5) and try to prove those consecutive shifts cannot bunch up into a small set of buckets.
-3. **What This Leaves Out About π:** Our current approach leaves out what circles and waves tell us about π, as well as other ways of approximating π with flexible families of fractions—relying only on that one four-term fraction formula and the single fact that π is not a fraction.
-4. **Backup Approach (~20% provisional pilot):** Queued for our next strategy check-in (tested on paper and exact arithmetic first, before writing any formal proof code): building flexible families of fraction approximations to π where neighboring fractions cannot collapse onto one another, ahead of linking base-16 digit shifts with base-3 or base-5 shifts.
-5. **Where We Might Be Fooling Ourselves:** Our finite tests separate π from five misleading examples, but modified formulas can still produce matching fractions at any single scale, and we still lack a reason why π's spread-out behavior must continue at every larger scale.
+2. **Main Approach (~80% provisional pilot):** Find how close every irrational number must repeatedly come to the middle of the unit interval, and test whether the paired opposite-digit blocks required to stay outside that middle range at the exact cutoff are compatible with π's classic 1997 four-term base-16 formula.
+3. **What This Leaves Out About π:** Up to that exact cutoff, the guaranteed middle-interval visit argument uses only the fact that π is not a fraction—leaving out circles, waves, and integral formulas for π until we test the boundary digit pattern itself.
+4. **Backup Approach (~20% provisional pilot):** Test on paper and exact arithmetic whether combining pairs of integral-based fraction approximations to π/4 can make a large power-of-16 multiple of π/4 land arbitrarily close to 3 or 5 times π/4 modulo whole numbers, which would force full base-16 digit coverage without needing uniform frequencies.
+5. **Where We Might Be Fooling Ourselves:** A modified positive formula passes our local checks yet repeatedly avoids a wide middle range during the stretches those checks examine—prompting our shift away from standalone local tweaks of the 1997 formula—and even ruling out the paired opposite-digit boundary pattern for π would still leave other digit strings to prove.
 
 - **Checkout & cycle count:** `m4/bbp-5adic` branched from `main` at `ce37b5a`
   (incorporating `feature/attempt-11` Cycles 1–6 at `512d71d`, `abab035`,
   `4fa7960`, `0cf1354`, `1cdb294`, `865e5ca` and `feature/attempt-11-parallel`
   meta-proving / non-BBP scout / briefing updates at `b56f6ff`, `03bcfc0`,
-  `1e58c5c`, `35a4e30`, `992e08b`). Completed **Research cycles 1, 2, 3, 4, 5,
-  6, 7, and 8** (Cycles 1–7 committed through `1c39dc2`; Cycle 8 accepted across
-  three independent `gpt-6.3-astra` review passes) plus the scheduled **Cycle 3 and
-  Cycle 6 Strategy Reviews** under the 2026-12-24 unified research process (with the 2026-12-25 Basis-Point
+  `1e58c5c`, `35a4e30`, `992e08b`). Completed **Research cycles 1–8** (committed
+  and pushed through `1c39dc2` and `51ba6c2`) plus the scheduled **Cycle 3 and
+  Cycle 6 Strategy Reviews**, and completed **Research cycle 9** (scheduled
+  Strategy Review, Level 2.5 Basis-Point Audit, Carbon-executed `(S1)` `Gate 0`–`Gate 1`
+  probe, and 9-Cycle Process Review; independently accepted across 4 `gpt-6.3-astra`
+  review passes) under the 2026-12-24 unified research process (with the 2026-12-25 Basis-Point
   Audit, framing-bias controls, `K = 2` `Gate 0`–`Gate 3` multi-basis funnel,
   symmetric route-stopping criteria, Plain-English Frame Card, and
   [m4-non-bbp-candidate-bases.md](m4-non-bbp-candidate-bases.md) active)
@@ -49,10 +51,13 @@ V, its indexing and all theorem contracts remain unchanged.
   [Cycle 7 receipt](research-log.md#research-cycle-7--2026-12-25--weighted-a-4-c-52s-decimation-bounds-two-order-5-adic-height-rigidity-and-linear-precision-twist-obstruction),
   [owner](m4-two-order-height-rigidity.md);
   [Cycle 8 receipt](research-log.md#research-cycle-8--2026-12-26--cross-anchor-shiftorder-tautology-homogeneous-kernel-reconstruction-and-single-series-global-multi-anchor-block-steering-obstruction),
-  [owner](m4-cross-anchor-obstruction.md)).
-  Next scheduled strategy review, Level 2.5 Basis-Point Audit, and process
-  review: **cycle 9** (immediately next, coinciding with `R_same = 2` on the
-  suspended Priority 3 sub-route).
+  [owner](m4-cross-anchor-obstruction.md);
+  [Cycle 9 Strategy, Basis-Point & Process Review receipt](research-log.md#research-cycle-9--scheduled-strategy-basis-point-and-process-review--2026-12-26--s1-gate-1-period-integral-screen-sharp-irrational-thuemorse-threshold-and-single-return-furstenberg-hybrid),
+  [scout owner](m4-non-bbp-candidate-bases.md#5-research-cycle-9-level-25-basis-point-audit-executed-s1-gate-1-probe-and-narrowed-s2--s3-queue-2026-12-26-utc),
+  [retrospective](retrospectives/retrospective-2026-12-26-m4-cycle9.md)).
+  Next scheduled Strategy Review, Level 2.5 Basis-Point Audit, and pre-review
+  reconciliation check: **cycle 12** (`R_same = 2` preserved on BBP direct-`V`
+  phase selection); next scheduled 9-Cycle Process Review: **cycle 18**.
 - **OpenAI usage baseline, expanded authorization & checkpoints (Carbon tracked separately):**
   Account `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, plan `prolite`, weekly window
   (`604800`s) `reset_at: 2026-12-27T00:55:01.000000Z`, credit balance
@@ -189,10 +194,27 @@ V, its indexing and all theorem contracts remain unchanged.
     `stale: false`): `99%` remaining (`1` point observed). Pre-recheck-2
     (`2026-12-26T05:22:22.604711Z`): `99%` remaining; post-recheck-2
     (`01a2b0cd-41cb-7760-a1e0-112cd49f0550`, `2026-12-26T05:29:04.610686Z`, `stale: false`):
-    `98%` remaining (`2` points observed from `100%` baseline on window
-    `reset_at: 2027-01-02T04:13:57.000000Z`, `credit_balance = 31793.4978140000`
-    unchanged, `0` banked resets redeemed by supervisor; Cycle 8 accepted).
-- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–8:**
+    `98%` remaining (`2` points observed from `100%` baseline; Cycle 8 accepted
+    and pushed as `51ba6c2`).
+  - Research Cycle 9 pre-advisory reading (`2026-12-26T05:41:55.129528Z`, same
+    window `reset_at: 2027-01-02T04:13:57.000000Z`, `stale: false`): `98%`
+    remaining. Post-advisory Cycle 9 consultation reading
+    (`01a2b0df-ae60-7e93-930f-dd0f95dc677c`, `2026-12-26T06:03:58.087121Z`,
+    `stale: false`): `97%` remaining (`3%` used). Pre-initial-review Cycle 9
+    reading (`2026-12-26T06:12:41.106825Z`) and post-initial-review reading
+    (`01a2b0fb-49c9-75a1-987c-ea08840a9c06`, `2026-12-26T06:18:41.008130Z`,
+    `stale: false`): `97%` remaining. Pre-recheck-1 (`2026-12-26T06:28:40.819205Z`)
+    and post-recheck-1 (`01a2b10b-49b1-7bf1-9a89-d56241b3c052`,
+    `2026-12-26T06:37:10.175643Z`, `stale: false`): `96%` remaining. Pre-recheck-2
+    (`2026-12-26T06:51:05.296178Z`) and post-recheck-2
+    (`01a2b11f-6cd7-73d2-b475-1cb55e064d6e`, `2026-12-26T06:56:56.191464Z`,
+    `stale: false`): `96%` remaining. Pre-recheck-3 (`2026-12-26T07:00:23.921722Z`)
+    and post-recheck-3 (`01a2b127-514c-7151-a9c0-25ee93d02c5c`,
+    `2026-12-26T07:04:02.778426Z`, `stale: false`): `96%` remaining (`4` points
+    observed from `100%` baseline on window `reset_at: 2027-01-02T04:13:57.000000Z`,
+    `credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed by
+    supervisor; Cycle 9 accepted).
+- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–9:**
   - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
     shared invariants; synthesizing Astra's rational-perturbation test produced
     Wall-C Dyadic-Anchor Rigidity, sharpening reopening triggers to global `ℚ(n)`.
@@ -276,7 +298,31 @@ V, its indexing and all theorem contracts remain unchanged.
     N_r < 5*N_r = L_(r+1)`) recursive construction; Carbon synthesized this with an
     elementary arithmetic-progression partial-fraction proof of `B_L > max(145, 8*L)*16^L`
     (`L ≥ 15`) and fixed-degree `ℚ(m)` step-`0` rigidity into
-    `CrossAnchorObstruction.lean` (`14` `@[expose]` defs + `18` public theorems).
+    `CrossAnchorObstruction.lean` (`14` `@[expose]` defs + `18` public theorems,
+    committed at `51ba6c2`).
+  - *Cycle 9 (Strategy Review, Level 2.5 Basis-Point Audit, `(S1)` Scout & 9-Cycle
+    Process Review):* Carbon recorded its pre-consultation assessment
+    (`cycle9_carbon_provisional.md`, SHA-256 `45ec3a72...`) and executed
+    `s1_gate1_probe.py` before consulting an unprimed read-only `gpt-6.3-astra`
+    strategist/auditor (`01a2b0df-ae60-7e93-930f-dd0f95dc677c`, SHA-256 `13b0b08d...`).
+    Both independently derived the sharp universal irrational central-interval
+    threshold `δ < τ_TM ≈ 0.0622701682` (`Rung 2`); Astra added iterated
+    `μ(0)=01, μ(1)=10` desubstitution carry-block constraints
+    `A(x) ⟹ ∀ k ≥ 1, ∃ S_k, ∀ j ≥ 0, ‖(16^ℓ + 1) * 16^(S_k + j*2^k) * x‖ ≤ 16^(-ℓ)`
+    and the single-return Furstenberg reduction `H(θ) ↔ liminf ‖(16^n - p)θ‖ = 0`
+    joined to `(S1-D)` period denominators. Cycle 9 acceptance review passes
+    (`01a2b0fb-49c9-75a1-987c-ea08840a9c06`, `01a2b10b-49b1-7bf1-9a89-d56241b3c052`,
+    `01a2b11f-6cd7-73d2-b475-1cb55e064d6e`, and `01a2b127-514c-7151-a9c0-25ee93d02c5c`)
+    caught `D1–D14`, `I1–I9`, and `Q1–Q3`—with
+    arithmetic enclosures (`0.0622701682`, effective `P_48 + 4*λ*P_50` multi-weight scaling,
+    `floor(16^220 * pi_lo)` check, and row-specific `IMP-2` assertions incl. `3905 / 3907 / 3909`
+    exact 3-d.p. rounding bounds) reconciled in `s1_gate1_probe_v5.py` (`8e873207...`), and symbolic proof repairs
+    (discarding unbounded initial runs + explicit `t_(4n+1) = t_(4n+2) = 1 - t_n` odd-index
+    doublets), quantified `S_k` offsets, vanishing weighted-error hypotheses, Furstenberg
+    1967 Theorem IV.1 / Hata 1993 citations, and `3.5` focused-recheck / `4.5` total-pass
+    baseline metrics reconciled across [m4-non-bbp-candidate-bases.md](m4-non-bbp-candidate-bases.md),
+    [retrospective-2026-12-26-m4-cycle9.md](retrospectives/retrospective-2026-12-26-m4-cycle9.md),
+    and [m4-continuation-review.md](agy-reports/m4-continuation-review.md).
 - **Mathematical status (`V` / M4 remain open):**
   - *Cycle 1 (`DyadicComparison.lean`, `6` public theorems):* Sparse `2^s + J_s`
     equivalence (`↔`), irrational-sum Models I & II, Wall-C dyadic anchor rigidity.
@@ -413,9 +459,22 @@ V, its indexing and all theorem contracts remain unchanged.
     `globalCrossAnchorReal` (`globalCrossAnchorReal_window_not_mem_Ioo`; verified jointly
     across `r = 2, 3` with exact `Nat.xgcdAux` / `solvePrefixLcm` correspondence in
     `/tmp/pi-m4-cycle8-crossanchor-20261226/checker_v3.py`, SHA-256 `c09214c4...`).
-    Suspends Priority 3 (`R_same = 2`) per its strategy gate ahead of **Cycle 9**
-    (Strategy Review, Level 2.5 Basis-Point Audit & `(S1)` scout, and 9-Cycle
-    Process Review).
+    Suspends Priority 3 (`R_same = 2`) per its strategy gate (`51ba6c2`).
+  - *Cycle 9 ([m4-non-bbp-candidate-bases.md §5](m4-non-bbp-candidate-bases.md#5-research-cycle-9-level-25-basis-point-audit-executed-s1-gate-1-probe-and-narrowed-s2--s3-queue-2026-12-26-utc),
+    [retrospective-2026-12-26-m4-cycle9.md](retrospectives/retrospective-2026-12-26-m4-cycle9.md);
+    zero Lean changes, independently accepted across 4 `gpt-6.3-astra` passes):* Completes the five-coordinate
+    Level 2.5 Basis-Point Audit and Carbon-executed `(S1)` `Gate 0`–`Gate 1` probe
+    (`/tmp/pi-m4-cycle9-s1-probe-20261226/s1_gate1_probe_v5.py`, SHA-256 `8e873207...`,
+    parking standalone `(S1)` dispersion before `Gate 2`), freezes further BBP
+    local-invariant relaxations at `R_same = 2` (retaining `ExceptionalDirectionLift.lean`
+    as conditional consumer), refreshes the five-line Plain-English Frame Card,
+    adopts Carbon's 7-point Pre-Review Evidence Reconciliation Pass against the
+    `3.5` focused-recheck (`4.5` total-pass) Cycle 7–8 baseline (checked at Cycle 12)
+    while retaining provisional `K = 2` (`~80% / ~20%`) and `3` / `9` cycle intervals,
+    and selects Cycle 10's Core `Rung 2` target (`δ < τ_TM ≈ 0.0622701682` sharp
+    irrational central-interval visits + quantified aligned carry-block test, distinct
+    from `V`) alongside the `#2` Scout (`(S2)` + `(S1-D)` single-return
+    period-denominator test).
 - **Deferred backlog / to-do (2026-12-25):** Write up the pre-compiled multi-gate
   barrier filter + Basis-Point Audit methodology and accompanying Lean wrapper
   into a rigorous paper (developed in-repo, frozen into a separate companion

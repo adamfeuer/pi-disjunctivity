@@ -93,7 +93,7 @@ establishes four complementary bodies of work:
      `¬ IsNormalInBase 16 dipole17BBPConst` for a positive irrational BBP
      constant with zero `WeylDifferencing` modules in its transitive project
      closure.
-3. **Active M4 reductions, accelerated $5$-adic shadows, exceptional-direction lifts, two-order height rigidity & cross-anchor block-steering obstruction (2026-12-25 / 2026-12-26 unified process Cycles 1–8 completed & independently reviewed; Cycle 9 Strategy Review & Basis-Point Audit queued — 7 modules in `PiDisjunctivity/BBP/`, 12,574 LOC):**
+3. **Active M4 reductions, accelerated $5$-adic shadows, exceptional-direction lifts, two-order height rigidity & cross-anchor block-steering obstruction (2026-12-25 / 2026-12-26 unified process Cycles 1–8 completed & independently reviewed; Cycle 9 Strategy, Basis-Point & 9-Cycle Process Review complete, independently accepted across 4 `gpt-6.3-astra` passes — 7 modules in `PiDisjunctivity/BBP/`, 12,574 LOC):**
    - **Permitted dyadic shifts & multi-shift non-collapse ([DyadicComparison.lean](PiDisjunctivity/BBP/DyadicComparison.lean), [MultiShiftNonCollapse.lean](PiDisjunctivity/BBP/MultiShiftNonCollapse.lean)):**
      Proves `↔` equivalence with `V` on sparse `2^s + J_s` windows and for
      every finite integer weight vector $u : \operatorname{Fin} d \to \mathbb{Z}$
@@ -141,10 +141,13 @@ establishes four complementary bodies of work:
      `bbpPrimaryDir r`, and $D' \mid 3^k U_{N_r}$ while avoiding $(1/16, 15/16)$
      across $0 \le i < L_r$ at every $r \ge 2$;
      [m4-cross-anchor-obstruction.md](docs/m4-cross-anchor-obstruction.md);
-     suspending Priority 3
-     ahead of Cycle 9's Strategy Review, Basis-Point Audit, and prioritized
-     non-BBP candidate bases `(S1)`–`(S3)` in
-     [m4-non-bbp-candidate-bases.md](docs/m4-non-bbp-candidate-bases.md)).
+     suspending Priority 3 at `R_same = 2`, followed by Cycle 9's Carbon-executed
+     `(S1)` `Gate 0`–`Gate 1` period-integral probe, sharp irrational
+     $\delta < \tau_{\mathrm{TM}} \approx 0.0622701682$ `Rung 2` & `(S2)` + `(S1-D)`
+     single-return roadmap updates, and 9-Cycle Process Review in
+     [m4-non-bbp-candidate-bases.md §5](docs/m4-non-bbp-candidate-bases.md#5-research-cycle-9-level-25-basis-point-audit-executed-s1-gate-1-probe-and-narrowed-s2--s3-queue-2026-12-26-utc)
+     and [retrospective-2026-12-26-m4-cycle9.md](docs/retrospectives/retrospective-2026-12-26-m4-cycle9.md),
+     independently accepted across 4 `gpt-6.3-astra` passes).
 4. **Pre-compiled avoiding countermodels & rigidity-collapse formalizations (7 modules, 7,805 LOC):**
    - **Hausdorff moment rigidity (`PiDisjunctivity/Moments/`, 2 modules, 928 LOC):**
      Chebyshev–Hausdorff width bound $U_m - L_m \le 4^{1-m} c_0$ with
