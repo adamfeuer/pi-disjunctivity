@@ -13,7 +13,7 @@ At the next authorized strategy checkpoint compare provisional choices with
 actual decisions. Evaluate the added cost and benefit at process review.
 V, its indexing and all theorem contracts remain unchanged.
 
-### Active M4 session checkpoint — 2026-12-25 / 2026-12-26 UTC (Research cycles 1–12 accepted; Research cycle 12 Strategy Review, Level 2.5 Basis-Point Audit, `cycle12_audit_probe_v3.py` exact-arithmetic screen, and 3-cycle Pre-Review Evidence Reconciliation evaluation independently reviewed across 4 `gpt-6.3-astra` passes)
+### Active M4 session checkpoint — 2026-12-25 / 2026-12-26 UTC (Research cycles 1–13 accepted; Research cycle 13 `K = 2` `Gate 0`–`Gate 1` all-order Hausdorff dichotomy, accelerated-shadow & `[m-1/m]` Padé barriers, and terminating `C_256` Cantor proximity solver independently reviewed across 4 `gpt-6.3-astra` passes)
 
 #### Plain-English Frame Card (updated 2026-12-26 — Cycle 12 Strategy Review & Level 2.5 Basis-Point Audit checkpoint)
 
@@ -36,7 +36,14 @@ V, its indexing and all theorem contracts remain unchanged.
   screen, Plain-English Frame Card update, and 3-cycle `Cycles 10–12` evaluation
   of Carbon's 7-point Pre-Review Evidence Reconciliation Pass and `K = 2`
   portfolio, independently accepted across Initial Review `01a2b235` and Focused
-  Rechecks 1–3 `01a2b245`, `01a2b24d`, `01a2b253`; `0` Lean files modified) under the 2026-12-24 unified research process (with the 2026-12-25 Basis-Point
+  Rechecks 1–3 `01a2b245`, `01a2b24d`, `01a2b253`, committed and pushed at
+  `9bb9a14`), and completed **Research cycle 13** (`Gate 0`–`Gate 1` `K = 2`
+  all-order Hausdorff denominator-degree dichotomy, accelerated-shadow & `[m-1/m]`
+  Padé scale barriers, and terminating exact `d_{C_256}(Q)` branch-and-bound
+  solver & smoothness / adversarial-`lcm` screen on paper + finite checks in
+  `cycle13_probe_v5.py`, independently accepted across Initial Review `01a2b28c`
+  and Focused Rechecks 1–3 `01a2b2a7`, `01a2b2b3`, `01a2b2bb`; `0` Lean files
+  modified) under the 2026-12-24 unified research process (with the 2026-12-25 Basis-Point
   Audit, framing-bias controls, `K = 2` `Gate 0`–`Gate 3` multi-basis funnel,
   symmetric route-stopping criteria, Plain-English Frame Card, and
   [m4-non-bbp-candidate-bases.md](m4-non-bbp-candidate-bases.md) active)
@@ -67,7 +74,9 @@ V, its indexing and all theorem contracts remain unchanged.
   [scout §7](m4-non-bbp-candidate-bases.md#7-research-cycle-11-s3-thuemorse-subshift-closure-canonical-minimal-offset-decomposition-and-gate-1-parking-2026-12-26-utc);
   [Cycle 12 Strategy, Basis-Point & Reconciliation Review receipt](research-log.md#research-cycle-12--scheduled-strategy-basis-point-and-reconciliation-review--2026-12-26--z13-valuation-preserving-bbp-steering-obstruction-all-order-hausdorff-rigidity-and-c_256-restricted-digit-approximation-scout),
   [scout §8](m4-non-bbp-candidate-bases.md#8-research-cycle-12-level-25-basis-point-audit-denominator-preserving-bbp-steering-obstructions-and-c_256-restricted-digit-scout-contract-2026-12-26-utc),
-  [retrospective](retrospectives/retrospective-2026-12-26-m4-cycle12.md)).
+  [retrospective](retrospectives/retrospective-2026-12-26-m4-cycle12.md);
+  [Cycle 13 receipt](research-log.md#research-cycle-13--2026-12-26--all-order-hausdorff-denominator-degree-dichotomy-diagonal-pade-scale-barrier-and-terminating-c_256-cantor-proximity-solver),
+  [scout §9](m4-non-bbp-candidate-bases.md#9-research-cycle-13-all-order-hausdorff-dichotomy-pade-scale-barrier-and-terminating-c_256-cantor-proximity-solver-2026-12-26-utc)).
   Next scheduled Strategy Review and Level 2.5 Basis-Point Audit: **cycle 15**
   (`R_same = 2` preserved on BBP direct-`V` phase selection); next scheduled
   9-Cycle Process Review: **cycle 18**.
@@ -298,8 +307,35 @@ V, its indexing and all theorem contracts remain unchanged.
     (`01a2b253-8cbf-77d3-aae9-0ea2f9348316`, `2026-12-26T12:31:14.901931Z`):
     `92%` remaining (`0` points drop across the entire Cycle 12 consultation and
     4-pass acceptance review; `92%` authorized weekly allowance remaining,
+    `credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed;
+    Cycle 12 committed and pushed as `9bb9a14`).
+  - Research Cycle 13 Astra exploration & acceptance-review readings (same account
+    `afdb1338-33ae-4d64-b876-e4d7ed91ce1a`, `prolite`, `reset_at:
+    2027-01-02T04:13:57.000000Z`, `stale: false`, `available_resets: 0`,
+    `confirmed_reset_uses: 4`, `credit_balance = 31793.4978140000` unchanged):
+    Cycle 13 start readings (`2026-12-26T12:35:44.784046Z` and
+    `2026-12-26T12:44:18.893463Z`): `92%` remaining; pre-exploration reading
+    (`2026-12-26T13:02:33.734046Z`): `92%` remaining; post-exploration reading
+    (`01a2b272-8fd5-71a0-a085-7a9c68ba8b0a`, `2026-12-26T13:11:01.405546Z`):
+    `92%` remaining (`0` points drop across the Cycle 13 unprimed exploration
+    consultation); pre-initial-review reading (`2026-12-26T13:30:52.629203Z`):
+    `92%` remaining; post-initial-review reading
+    (`01a2b28c-e679-7600-8649-9f0a779673ca`, `2026-12-26T13:36:54.480014Z`):
+    `92%` remaining; pre-recheck-1 reading (`2026-12-26T13:50:39.496988Z`):
+    `92%` remaining; post-recheck-1 reading
+    (`01a2b2a7-b03b-7ef2-acde-7950b06440c5`, `2026-12-26T14:05:22.172479Z`):
+    `92%` remaining (`0` points drop across Initial Review and Focused Recheck 1);
+    pre-recheck-2 reading (`2026-12-26T14:12:53.019558Z`): `92%` remaining;
+    post-recheck-2 reading (`01a2b2b3-0c5c-7ff0-9a2d-efaa73298d0b`,
+    `2026-12-26T14:17:54.559988Z`): `91%` remaining (`1` percentage point drop
+    across Focused Recheck 2); pre-recheck-3 reading
+    (`2026-12-26T14:21:52.436880Z`): `91%` remaining; post-recheck-3 reading
+    (`01a2b2bb-8733-76f1-b669-6c60e2616041`, `2026-12-26T14:25:25.788369Z`):
+    `91%` remaining (`0` points drop across Focused Recheck 3; `92% → 91%` =
+    `1` percentage point total drop across the entire Cycle 13 exploration and
+    4-pass acceptance review; `91%` authorized weekly allowance remaining,
     `credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed).
-- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–12:**
+- **Pre-repair / pre-synthesis vs. actual decisions across Cycles 1–13:**
   - *Cycle 1:* Pre-synthesis choice suspended narrow `J_s` placement searches on
     shared invariants; synthesizing Astra's rational-perturbation test produced
     Wall-C Dyadic-Anchor Rigidity, sharpening reopening triggers to global `ℚ(n)`.
@@ -493,6 +529,50 @@ V, its indexing and all theorem contracts remain unchanged.
     (`29,266` bytes, SHA-256 `0d8e5d3d...`, superseding `v2` `e97ae4c0...`),
     while recording the all-order Hausdorff finite-prime-support collapse proof
     and `C_256` reduction/Farey proofs on paper (`D7`).
+  - *Cycle 13 (`K = 2` `Gate 0`–`Gate 1` Core + `#2` Scout; timed research split
+    `32.04` min Core [`77.1%`] vs. `9.54` min `#2` Scout [`22.9%`]):* Carbon
+    pre-executed `cycle13_probe_v1.py` (`31,638` bytes, SHA-256 `6cca5774...`,
+    receipt `5a559657...`) and pre-recorded `scratch/cycle13_carbon_provisional.md`
+    (`8,061` bytes, SHA-256 `f12ce7bd...`: constructing the explicit shifted-Jacobi
+    all-order Hausdorff completely monotone irrational-sum critical avoider
+    `M_CM(n)` in the unrestricted [no polynomial denominator bound] regime,
+    observing finite `33 → 324`-bit floored lower-bound growth of
+    `Q_{N, ⌊N/2⌋} |16^N π - R_{N, ⌊N/2⌋}^(A)|`
+    on BBP shadows `N = 4..36`, validating the terminating exact `d_{C_256}(Q)`
+    branch-and-bound solver with finite separation on `CF (π/4)` / `(S1-D)` vs.
+    the `max(2^(4 M_1 + 2), 128)` ceilings on 4 avoiding controls, and
+    provisionally queuing a Cycle 14 moving-prime polynomial-denominator
+    Hausdorff rigidity test alongside a smooth-denominator `C_256` analytic
+    lower-bound test) before consulting an unprimed read-only `gpt-6.3-astra`
+    exploration helper (`01a2b272-8fd5-71a0-a085-7a9c68ba8b0a`, `14,391` bytes,
+    SHA-256 `19decfda...`). **On paper, Astra (`01a2b272`) resolved the moving-prime
+    polynomial-denominator Hausdorff rigidity question, proved diagonal `[m-1/m]`
+    Padé divergence, partially resolved the fixed-`S`-smoothness question via
+    exact-zero finiteness (leaving useful power-law positive-distance lower
+    bounds `d_{C_256}(Q) ≫_S Q^(-κ)` for fixed-`S`-smooth `Q` open beyond the
+    trivial `1 / (17 * 256^ord_Q(256))` finite-state floor, `D4`, `I6`), and
+    refuted unrestricted `lcm` divisibility as a standalone sufficient condition**
+    (`Q = H_m L`, `odd(lcm(1..m)) ∣ Q` with `d_{C_256}(Q) ≤ 1/R`): Carbon audited
+    the general paper arguments (`0` new Lean declarations, `D10`—replacing the
+    asymptotic Padé norm step with a self-contained trigonometric Parseval bound
+    `> 1 / (1024 * 256^m)` giving
+    `H_m 16^m |Q_m(1/16)π - R_m(1/16)| ≥ exp((6 - log 256 + o(1)) m)`, adding
+    explicit `deg_Y P ≥ 1`, irreducible-factor, and `v_p`-order-excess
+    justifications, and incorporating Initial Review `01a2b28c`'s general `D1`
+    accelerated-shadow lower-bound proof
+    `Q_{N, ⌊N/2⌋} |16^N π - R_{N, ⌊N/2⌋}^(A)| ≥ exp((1 + (1/2) log(32/135) + o(1)) N)`
+    plus Recheck 1 `01a2b2a7` & Recheck 2 `01a2b2b3` refinements) and verified
+    the corresponding finite instances in `cycle13_probe_v5.py` (`46,732` bytes,
+    SHA-256 `3afcac6a...`, receipt `33469c19...`, superseding `v2` `58d9110d...`,
+    `v3` `ef759c9e...`, and `v4` `66d7acb1...`), sharpening Cycle 14 to
+    multi-shift / rational-moment carry-block tests on Core and an explicit `π/4`
+    period-integral family (actual `(S1-D)` Cauchy-residue cofactor `A_n`, whose
+    `σ ≈ +0.247` is currently empirical, or an alternative higher-`σ`
+    Hata/Rhin–Viola family) requiring **on the same `Q_n → ∞` subsequence** (`I8`)
+    **both** an independently established error exponent `σ > κ` (`I7`) **and**
+    primitive (`gcd(P, Q_n) = 1`, `I1`) base-`256` carry exclusion (whereas
+    prime-square order lifting alone gives only qualitative positivity and would
+    need a further quantitative power-law estimate, `I8`) on `#2` Scout.
 - **Mathematical status (`V` / M4 remain open):**
   - *Cycle 1 (`DyadicComparison.lean`, `6` public theorems):* Sparse `2^s + J_s`
     equivalence (`↔`), irrational-sum Models I & II, Wall-C dyadic anchor rigidity.
@@ -782,6 +862,81 @@ V, its indexing and all theorem contracts remain unchanged.
     count `O(T^((9 - 7*σ)/8))` for `1/7 < σ ≤ 1`) and test `d_(C_256)(Q_n) / |e_n|`
     across `(S1-B/C/D)` and `π/4` convergents against avoiding controls (including
     delayed dipole `12/1`, `I1`).
+  - *Cycle 13 ([m4-non-bbp-candidate-bases.md §9](m4-non-bbp-candidate-bases.md#9-research-cycle-13-all-order-hausdorff-dichotomy-pade-scale-barrier-and-terminating-c_256-cantor-proximity-solver-2026-12-26-utc);
+    `0` Lean files modified; timed research wall-clock split `32.04` min Core
+    [`77.1%`] vs. `9.54` min `#2` Scout [`22.9%`]):* Executes the pre-committed
+    `Gate 0`–`Gate 1` `K = 2` portfolio on paper (`0` new Lean declarations,
+    `D10`) and freezes finite exact-arithmetic verification in
+    `/tmp/pi-m4-cycle13-probes-20261226/cycle13_probe_v5.py` (`46,732` bytes,
+    SHA-256 `3afcac6a...`, receipt `receipt_v5.txt` `2,576` bytes, SHA-256
+    `33469c19...`, `0` floats, byte-identical under `-W error` and `-W error -O`;
+    superseding `v1` `6cca5774...`, `v2` `58d9110d...`, `v3` `ef759c9e...`, and
+    `v4` `66d7acb1...`):
+    (1) **Core (`~80%`):** in the unrestricted (no polynomial denominator bound)
+    regime (`Q2`), constructs the shifted-Jacobi Rodrigues series
+    `M_CM(n) = A(n) + ∑_{k=1}^n c_k C(n, k) / ∏_{j=0}^{k+2}(8n + 8j + 1)`
+    (`c_k ∈ ℤ[1/3], |c_k| ≤ 7/6`, Cauchy–Schwarz ratio `I_1/I_2 ∈ (108, 109) ⟹
+    γ_k/γ_{k+1} < 872(k+3)`), achieving all-order strict Hausdorff complete
+    monotonicity (`W_{M_CM}(t) ≥ (55/3584) t^(-7/8)(1 - t)^2 > 0`), `M_CM(0) = 47/15`,
+    `15/(64 n^2) + O(n^(-3))` decay, strictly odd denominators (`11,792`-bit
+    coeff den at `n = 880`, `16,545`-bit / `18,822` milli-bits/step mixed-prefix
+    den at `s = 879`), and irrational critical-avoiding sum
+    `X = (⌊16^8 π⌋ + τ_TM)/16^8 ∉ ℚ` (`0 / 128` gap/wall hits on `750 ≤ s ≤ 877`,
+    exact prefix `0..880` certified with zero series truncation at asserted
+    separate `16^(-4600)` widths `pi: 4602, tau: 1, gamma_max: 1` using `64`
+    binary guard bits, `D9`, `D12`); proves **on
+    paper only** (Astra `01a2b272`, audited by Carbon; `D10`, `Q1`) that under
+    **polynomially bounded denominators `den(M(n)) ≤ C(n + 1)^D`** (no
+    finite-prime-support assumption) every rational signed Hausdorff moment
+    sequence agrees on `n ≥ 1` with a single `U(n)/V(n) ∈ ℚ(n)` (`deg V ≤ D`,
+    Lerch transcendent representation when `deg U < deg V`, `I4`); and proves on
+    paper + checks on finite instances that both BBP accelerated shadows
+    `R_{N, ⌊N/2⌋}^(A)` (`Q_{N, ⌊N/2⌋}|16^N π - R_{N, ⌊N/2⌋}^(A)| ≥
+    exp((1 + (1/2) log(32/135) + o(1)) N) → ∞` via unique prime survival on
+    `2N + 1 < p ≤ 4N + 1, p ≡ 1 (mod 4)` and `[1/3, 2/3]` integral lower bound
+    `> (1/82944)(32/135)^⌊N/2⌋`; `37` prime checks, matching floored lower/upper
+    certified integer bit-lengths `33 → 324` bits across `9/9` indices `N = 4..36`,
+    `D1`, `D2`, `D11`, `D19`) and diagonal `[m-1/m]` Padé forms (`H_m 16^m |Q_m(1/16)π - R_m(1/16)|
+    > H_m / (1024 * 256^m) ≥ exp((6 - log 256 + o(1)) m) → ∞`; `103` prime checks,
+    `12 / 12` assertions `D_m > H_m`, `D_m|Q_m(1/16)π - R_m(1/16)| > 1`, and
+    matching floored lower/upper certified integer bit-lengths across `1 ≤ m ≤ 12`
+    reaching `1,257` bits at `m = 12`, `D5`, `D6`, `D19`) diverge
+    exponentially at `z = 1/16`; (2) **`#2` Scout (`~20%`):** builds and validates
+    `solve_d_c256(Q)` (`501 / 501` brute-force match on odd `1 ≤ Q ≤ 1001`,
+    `151 / 151` independent depth-`3` hull oracle match on odd `1 ≤ Q ≤ 301` `I2`,
+    post-transition cycle check catching `16/257` at `max_cycle_steps = 2` `I3`,
+    unique zeros `{17, 257}`, Fermat zero `65537`, `d(51) = 211/256`,
+    `d(255) = 31/256`, and separate end-to-end vs. unit `INCONCLUSIVE` checks `I2`),
+    observing finite lower-ratio separation on `CF (π/4)` (`87` bits across `62`
+    convergents up to `96`-bit `Q_n`) and `(S1-D)` (`21` bits at row `12` and
+    `19` bits at `113`-bit row `14` across `14` exact rows, `10` rows `15..24` at
+    `124..200` bits `INCONCLUSIVE` at `max_nodes = 16384`; evaluated `(S1-B)`
+    rows `6..20` and `(S1-C)` rows `13..18`—including asserted unclosed rows
+    `[16, 17, 18]` `D13`—certified at `d_hi / |e_n|_lo < 1`, `D7`, `D8`) against
+    the `max(4 * 16^(M_1), 128) = max(2^(4 M_1 + 2), 128)` ceilings across all 5
+    avoiding controls (`D3`, `D14`, `Q3`: `CTRL-1` `IMP-2` `M_1 = 0`, ceiling
+    `128`, max `7` bits, `5` certified exact zeros; `CTRL-2` `{16 τ_TM}/4`
+    `M_1 = 1`, ceiling `128`, max `6` bits, `7` certified exact zeros; `CTRL-3`
+    delayed `K = 1` dipole `12/1` `M_1 = 11663`, ceiling `2^46654`, `46,654` bits;
+    `CTRL-4a` `L = 8` delayed target `M_1 = 8`, ceiling `2^34`, `26` post-delay
+    rows `33..95` bits all in `30..34` bits; `CTRL-4b` `L = 16` Cycle 12
+    `M_3 / 4` target `M_1 = 16`, ceiling `2^66`, max `66` bits, `11` post-delay
+    rows `≥ 65` bits all `≤ 66` bits), while proving on paper (+ finite probe
+    instances, `D10`) fixed-`S`-smooth exact-zero finiteness (`p^2 ∣ Q ∧
+    ord_Q(256) > ord_{Q/p}(256) ⟹ d_{C_256}(Q) > 0`, `77` checks, vs. period-`25`
+    `v_5(Q) = 1` zero; beyond the trivial `1 / (17 * 256^ord_Q(256))` finite-state
+    floor, useful power-law fixed-`S`-smooth lower bounds `≫_S Q^(-κ)` beating the
+    approximation error remain open, `D4`, `I6`) and the adversarial `lcm`-cofactor
+    construction `Q = H_m L` (`d_{C_256}(Q) ≤ 1/R < Q^(-4/5)` verified at
+    `m = 17, r = 19`), queuing Cycle 14's multi-shift / rational-moment carry-block
+    Core test and explicit `π/4` period-integral `#2` Scout `Gate 2` test
+    requiring **along the same `Q_n → ∞` subsequence** (`I8`) **both** an
+    independently established error exponent `σ > κ` (`I7`, whether on `(S1-D)`
+    or a higher-`σ` Hata/Rhin–Viola family) **and** primitive (`gcd(P, Q_n) = 1`,
+    `I1`) base-`256` carry exclusion (whereas prime-square order lifting alone
+    gives only qualitative positivity and would need a separate quantitative
+    power-law estimate before advancing, `I8`; `0` Scout solver Lean spend `I5`;
+    `R_same = 2` preserved on BBP direct-`V` phase selection).
 - **Deferred backlog / to-do (2026-12-25):** Write up the pre-compiled multi-gate
   barrier filter + Basis-Point Audit methodology and accompanying Lean wrapper
   into a rigorous paper (developed in-repo, frozen into a separate companion

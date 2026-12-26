@@ -23206,3 +23206,960 @@ The 4-path scope (3 initial paths plus this review record) is:
 
 - **D1–D14, I1–I6, Q1–Q2:** All `14` distinct Cycle 12 defects (`D1–D14`), all `6` nonblocking improvements (`I1–I6`), and both upstream citation questions (`Q1–Q2`) verified resolved/implemented (`0` remaining defects, `0` remaining open questions).
 - **Q3 (Factual closeout of three-cycle Pre-Review Evidence Reconciliation metrics) — Resolved:** Recorded the factual final closeout values across [`retrospective-2026-12-26-m4-cycle12.md`](../retrospectives/retrospective-2026-12-26-m4-cycle12.md), [`meta-proof-plan.md`](../meta-proof-plan.md#maintained-decisions-and-evidence), [`m4-handoff.md`](../m4-handoff.md), [`research-log.md`](../research-log.md), and this review record: Cycle 12 completed in `4` total review passes (`1` initial + $r_{12} = 3$ focused rechecks, with `~3.4` min initial checklist time, `5` initial pre-review catches, and `1.4 + 1.2 + 0.9 = 3.5` min cumulative delta-recheck time), yielding a completed three-cycle (`Cycles 10–12`) observed mean of **`4.0` total passes / `3.0` focused rechecks** (vs. `4.5 / 3.5` across Cycles 7–8, without claiming causation across heterogeneous cycle scopes), `2.90` min mean initial checklist time (`< 5` min ceiling), and `12` total pre-review catches (`0` Lean defects across Cycles 10–12). Only these factual `Q3` closeout updates follow Focused Recheck 3.
+## Research Cycle 13 — 2026-12-26 UTC
+
+- **Scope & baseline:** `5` task-owned documentation files (`docs/m4-non-bbp-candidate-bases.md`, `docs/proof-plan.md`, `docs/m4-handoff.md`, `docs/research-log.md`, `docs/agy-reports/m4-continuation-review.md`) against baseline `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203` on `m4/bbp-5adic` (`0` Lean files modified; `0` protected files touched).
+- **Advisory exploration helper separation:** Unprimed read-only `gpt-6.3-astra` exploration helper `01a2b272-8fd5-71a0-a085-7a9c68ba8b0a` (`/tmp/pi-m4-cycle13-astra-explore-20261226/prompt.md` `11,498` bytes, SHA-256 `8762aeee322a45c5f9c7c8217c7f4b0c0aca2cea43fd2773fec2e5825a9c9399`; `response.md` `14,391` bytes, SHA-256 `19decfda9b8a7b88b074c4960fb27dbb387b6c74a6ba9bd561b5501a8b8d485e`, `0` tool invocations) ran in an ephemeral separate thread (`92% → 92%` remaining weekly allowance) and is strictly excluded from serving as acceptance reviewer.
+- **Pre-Review Evidence Reconciliation Pass (7-point checklist, `13:27:11Z`–`13:28:43Z`, `~1.5` min `< 5` min ceiling, `3` pre-review catches fixed before staging initial review packet):**
+  1. *Embedded source & receipt byte-identity:* Verified byte-for-byte equality, byte counts, and SHA-256 hashes between embedded §9.3 fenced blocks in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) and frozen `/tmp/pi-m4-cycle13-probes-20261226/cycle13_probe_v2.py` (`39,612` bytes, `58d9110db849edb303e249c8f85fc82214217e9a537f3d73cbb575ba9158133b`, `0` floats via `ast.walk`, byte-identical stdout under `python3 -W error` and `python3 -W error -O`) and `receipt_v2.txt` (`1,927` bytes, `fbe39704702c1ba6393202453271f07f96796586be3948296d723b33fc8eebce`), as well as pre-consultation artifacts `cycle13_probe_v1.py` (`6cca5774...`), `receipt_v1.txt` (`5a559657...`), and `cycle13_carbon_provisional.md` (`f12ce7bd...`).
+  2. *Paper-vs.-executable scope & mathematical quantifiers (Catch 1):* Explicitly labeled §9.1(2) (moving-prime polynomial-denominator Hausdorff rigidity) as a paper theorem not executed in `cycle13_probe_v2.py`, made the colliding-vector difference $c = c' - c''$ explicit in the Siegel pigeonhole step, and replaced `"nonzero resultant R_res"` with cleared $\mathbb{Q}[x]$ Bézout positive integer $R_0 \in \mathbb{Z}_{> 0}$ (`A_1 U + B_1 V = R_0`) so the $\gcd(U(n), V(n)) \mid R_0 \implies \deg V \le D$ bound holds uniformly even when $\deg U = 0$ or $\deg V = 0$.
+  3. *Cross-document timing & numerical consistency (Catch 2):* Reconciled the 2-d.p. wall-clock split from `32.05 + 9.54` (`41.59`) to `32.04` min Core (`1,922.6`s, `77.1%`) + `9.54` min `#2` Scout (`572.4`s, `22.9%`) = `41.58` min (`2,495`s, `12:35:37Z`–`13:17:12Z`) across `m4-non-bbp-candidate-bases.md`, `m4-handoff.md`, and `research-log.md`.
+  4. *Markdown heading anchor slug & offline test suite (Catch 3):* Replaced `Padé` / `$C_{256}$` with `Pade` / `` `C_256` `` in the `research-log.md` Cycle 13 heading so `tools/check_docs.py` resolves all cross-file anchors cleanly; verified `.venv/bin/python -m unittest discover -s tests` (`39` tests `OK`), `.venv/bin/python tools/check_docs.py` (`130` tracked Markdown files `OK`), pure byte-prefix append on both `docs/research-log.md` and `docs/agy-reports/m4-continuation-review.md` relative to `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203`, and `git diff --check`.
+
+### Initial Independent Acceptance Review (`01a2b28c-e679-7600-8649-9f0a779673ca`)
+
+- **Reviewer & isolation:** Fresh read-only ephemeral `gpt-6.3-astra` reviewer (`codex exec -m gpt-6.3-astra --ephemeral --json -s read-only --no-subagents --web-search disabled --no-read-memories`), thread `01a2b28c-e679-7600-8649-9f0a779673ca` (strictly distinct from advisory exploration helper `01a2b272-8fd5-71a0-a085-7a9c68ba8b0a`), `0` tool or shell invocations (`input_tokens: 110,071`, `output_tokens: 8,306`, elapsed `4m43s`), OpenAI weekly allowance meter `92% → 92%` remaining across `2026-12-26T13:30:52.629203Z` to `2026-12-26T13:36:54.480014Z` on window `reset_at = 2027-01-02T04:13:57.000000Z` (`credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed).
+- **Reviewed packet:** `/tmp/pi-m4-cycle13-review-20261226` (`diff.patch` `151,459` bytes, SHA-256 `c5b43e0bac015a25c2fb724726c53301290fcf61f55d6deb3352a903af433feb`; `scope.json` SHA-256 `81833e6c5f759fcaa681852039227deef6a0267f711d5014b4d0851c0d66e787`; raw response `/tmp/pi-m4-cycle13-review-20261226/review_response.md` `16,995` bytes, SHA-256 `cc5539ee97482f56bfb06b776ff2fd28ec3f4beffbcfe6486955a2ca96d24c08`, without trailing newline).
+- **Verbatim reviewer output (`review_response.md`, byte-for-byte):**
+
+> # Cycle 13 independent acceptance review
+>
+> ## 1. Verdict
+>
+> **Requires fixes before acceptance.** The shifted-Jacobi construction, moving-prime polynomial-denominator rigidity theorem, coefficient-cleared Padé obstruction, and Cantor exact-zero obstruction survive mathematical inspection. The principal defect is an unsupported exponential-divergence argument for the accelerated BBP shadows. Several summaries also exceed the evidence supplied by the frozen probe.
+>
+> The work establishes useful paper results and finite computational evidence at `Gate 0`–`Gate 1`. Universal visitation `V`, `H(Real.pi)`, cofinal supercritical BBP exceedance, M4, and `PiHexadecimalDisjunctivity` remain open.
+>
+> | Obligation | Assessment | Downstream significance |
+> |---|---|---|
+> | Shifted-Jacobi irrational avoider | Paper construction sound | Eliminates unrestricted all-order monotonicity as a sufficient discriminator |
+> | Polynomial-denominator rigidity | Paper proof sound, subject to Q1 | Reduces the remaining class to rational functions on positive integers |
+> | Accelerated-shadow divergence | Proof incomplete, D1 | Requires a genuine lower bound |
+> | Padé coefficient-clearing barrier | Paper proof sound | Excludes the specified normalization |
+> | Primitive Cantor distance solver | Enclosure logic sound, reporting defects below | Retain for finite screening |
+> | Smoothness and adversarial cofactors | Paper arguments sound | Exact-zero exclusion and unrestricted-cofactor obstruction |
+> | Quantitative separation for actual approximants | Open | Necessary for advancing the scout |
+>
+> ## 2. Defects
+>
+> ### D1 — High severity · Accelerated-shadow divergence is not established
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §9.1(3), first bullet, and corresponding handoff, plan and research-log summaries.
+>
+> An **upper** bound on the approximation error, combined with an asserted denominator growth rate, cannot establish that their product diverges. Moreover, growth of a common denominator does not establish the same rate for the reduced shadow denominator.
+>
+> The probe checks nine indices, \(N=4,8,\ldots,36\). These establish finite growth of the reported bit lengths.
+>
+> **Proposed paper repair, independently derived here and untested computationally.** Put \(k=\lfloor N/2\rfloor\). For primes
+> \[
+> 2N+1<p\le4N,\qquad p\equiv1\pmod4,
+> \]
+> the unique occurrence in the BBP coefficients through \(N\) is at \(j_p=(p-1)/8\) or \((p-5)/8\), with \(j_p\le N-k\). The normalized difference retains the coefficient of \(A(j_p)\) exactly as \(16^{N-j_p}\), because
+> \[
+> (16/15)^k\sum_{j=0}^k(-1)^j\binom kj16^{N-j-j_p}
+> =16^{N-j_p}.
+> \]
+> Consequently these primes survive reduction, giving \(\log Q_{N,k}\ge N+o(N)\) by PNT in progressions.
+>
+> The supplied signed integral, after \(t=x^8\), restricted to \(1/3\le t\le2/3\), gives
+> \[
+> |16^N\pi-R_{N,k}|\ge c(32/135)^k
+> \]
+> for an absolute \(c>0\). Thus the product has logarithmic lower rate at least \(1+\tfrac12\log(32/135)>0\).
+>
+> This repairs divergence without asserting the unproved reduced-denominator rate \(6N+o(N)\). Apply the corrected argument consistently across the four mathematical/status documents.
+>
+> ### D2 — High severity · Primitive and unrestricted numerator distances are conflated
+>
+> **Location:** §9.1(3), accelerated-shadow bullet.
+>
+> The stated trivial bound \(\min_P|Qx-P|\le1/2\) permits nonprimitive numerators. The scout requires \(\gcd(P,Q)=1\).
+>
+> For example, take \(Q=51\) and \(x=1/17\in C_{256}\). Then \(Qx=3\), and the closest primitive integer is distance \(1\).
+>
+> **Repair:** Remove the claimed trivial implication or supply an appropriate primitive-distance upper bound. An elementary inclusion-exclusion bound on gaps between integers coprime to \(Q\), together with \(\log Q=O(N)\), would suffice against exponential divergence. This additional argument remains untested.
+>
+> ### D3 — High severity · The common four-control ceiling is false
+>
+> **Location:** `docs/m4-handoff.md` additions near lines 511 and 830, `docs/proof-plan.md` current scout row, `docs/research-log.md` Cycle 13 After and Repair/Synthesis.
+>
+> The summaries repeatedly claim sharp \(2^{4M_1+2}\) ceilings across all four controls. The actual §8.3(2) theorem gives
+> \[
+> \max(2^{4M_1+2},128).
+> \]
+>
+> For `CTRL-1`, \(M_1=0\) would give the advertised ceiling \(4\), yet its reported seven-bit lower ratio certifies a value at least \(64\). This directly contradicts the summary.
+>
+> **Repair:** Restore the maximum everywhere. State the separately observed bounds for each control. Restrict the bit-scale sharpness observation to controls for which the evidence actually supports it.
+>
+> ### D4 — High severity · The smooth-denominator question remains quantitatively unresolved
+>
+> **Location:** `docs/m4-handoff.md` pre-synthesis comparison and `docs/research-log.md` Repair/Synthesis.
+>
+> The claim that both provisional questions were resolved overstates the second result. Finiteness of exact zeros for fixed \(S\) establishes eventual strict positivity. It supplies no useful quantitative lower bound on positive distances.
+>
+> The adversarial construction permits unrestricted additional prime factors in \(L\). It does not refute a quantitative lower bound for fixed-\(S\)-smooth denominators.
+>
+> **Repair:** Record the rigidity question as resolved on paper, the smoothness question as partially resolved, and unrestricted `lcm` divisibility as refuted as a standalone sufficient condition. Preserve the quantitative smooth-denominator question as open.
+>
+> ### D5 — Medium severity · The Padé probe does not check its advertised full range
+>
+> **Location:** §9.1(3)(2), §9.3 Python docstring and Padé loop.
+>
+> The code computes `d_eval` and `eval_form_lo` for every \(1\le m\le12\). It never requires either `d_eval > h_m` or `eval_form_lo > 1`. The printed samples cover only even \(m\).
+>
+> The receipt therefore supports the displayed six samples and the separately asserted Parseval inequalities. It does not establish the two advertised comparisons over all twelve indices.
+>
+> **Repair:** Add explicit assertions for both comparisons at every index and retain their counts, or narrow the documentation to the available samples. Also restore the lower-bound qualification in the handoff’s `exp((6 - log 256 + o(1)) m)` statement. Equality of the exponential rate was not proved.
+>
+> ### D6 — Medium severity · Absolute-error enclosure lower bounds omit a sign check
+>
+> **Location:** §9.3 `err_lo` and `err_eval_lo`.
+>
+> The minimum of the absolute values of two interval endpoints is a valid lower bound only when the interval excludes an interior zero. For example, the interval \([-1,1]\) would incorrectly produce a lower bound of \(1\).
+>
+> `eval_seq` explicitly checks this condition. The shadow and Padé loops omit it.
+>
+> **Repair:** Check that both signed endpoints have the same strict sign before taking their minimum absolute value, or return zero for an interval containing zero. The existing high-precision results make an actual straddle unlikely. The defect concerns the advertised certification procedure.
+>
+> ### D7 — Medium severity · Several row-specific scout claims lack frozen evidence
+>
+> **Location:** §9.2(2), §9.3 `eval_seq`, and corresponding summaries.
+>
+> The returned aggregate dictionaries discard row identities and intermediate ratios. They do not establish the stated maximum at `(S1-D)` row 12, 19 bits at row 14, the precise capped suffix and its bit range, or `CTRL-4`’s count of 26 post-delay rows.
+>
+> Additionally, the final zero-bit lower ratio for `(S1-C)` does not itself certify that the actual ratio is below \(2\) when the enclosure has not closed.
+>
+> **Repair:** Retain compact per-row evidence or enforce these claims with indexed assertions. For actual upper bounds compare \(d_{\mathrm{hi}}/|e|_{\mathrm{lo}}\) directly. Otherwise remove the unsupported specificity from the summaries.
+>
+> ### D8 — Medium severity · The empirical Cantor scaling is presented as a mathematical consequence
+>
+> **Location:** §9.2(2), Empirical interpretation.
+>
+> Counting \(Q^{1/8}\) cylinders at scale \(1/Q\) does not imply generic \(d_{C_{256}}(Q)\asymp Q^{-1/8}\). It provides neither the requisite distribution statement nor control of proximity within the cylinders. The term “generic” also lacks a specified measure or density.
+>
+> The finite observations do not establish asymptotic growth, negative-exponent collapse, or a continued-fraction slope theorem.
+>
+> **Repair:** Identify this as a heuristic, distinguish observed finite maxima from asymptotic claims, and retain the proved §8.3 Farey estimate separately. Likewise qualify the table’s \(|e_n|\not\to0\) assertions unless an independent all-index proof is cited.
+>
+> ### D9 — Medium severity · Fixed-point enclosure widths are overstated
+>
+> **Location:** §9.1(1), Verified exact prefix, and §9.3 `certified_pi_scaled_int`.
+>
+> The claimed width \(\le2\cdot16^{-4600}\) cannot describe all the fixed-point enclosures. The π routine accumulates separate outward rounding errors for 4,601 terms and adds another unit for the tail. Even the first three nonintegral scaled terms exceed the advertised two-unit allowance.
+>
+> The four-corner greedy test uses the actual endpoints, so this does not invalidate the resulting coefficient certification.
+>
+> **Repair:** State the actual π and τ enclosure widths separately and qualify any sharper gamma-width claim with its own proof or explicit assertion.
+>
+> ### D10 — Medium severity · Paper and executable verification are conflated in synthesis records
+>
+> **Location:** `docs/m4-handoff.md` pre-synthesis comparison and `docs/research-log.md` Repair/Synthesis and After.
+>
+> These summaries collectively attribute verification of the general rigidity theorem and other universal results to `cycle13_probe_v2.py`. The mathematical owner correctly labels rigidity as paper-only. The script also tests selected consequences of the exact-zero criterion rather than executing a universal proof.
+>
+> **Repair:** Distinguish Carbon’s paper audit, the general paper arguments, and the particular finite instances checked by the probe. Preserve the explicit absence of new Lean verification.
+>
+> ## 3. Nonblocking improvements
+>
+> ### I1 — Cycle 14 · Specify the carry-exclusion quantifiers and primitive condition
+>
+> **Location:** §9.2(3) queue and active scout priority.
+>
+> Define \(W\) explicitly as every allowed depth-\(k\) digit word interpreted as an integer. Consider restricting \(P\) to primitive numerators.
+>
+> For example, for \(17\mid Q\), the constant-15 word \(W=(256^k-1)/17\) and \(P=Q/17\) give residual \(Q/17\). The unrestricted proposed test necessarily fails, even for \(Q=289\), where the prime-square obstruction proves positive primitive distance.
+>
+> With the appropriate quantifiers, the proposed \(2Q\) exclusion would yield a lower bound of order \(Q^{-0.20}\). Its consumer still needs an independently established approximation rate beating that exponent along an unbounded subsequence. This is a proposed refinement, untested.
+>
+> ### I2 — Current probe · Strengthen independent solver validation
+>
+> The exhaustive enumeration and branch-and-bound implementation share `min_dist_single_num`. Their agreement validates the search decomposition while leaving common recurrence errors undetected.
+>
+> A small independent oracle based on explicit cylinder endpoints and periodic-word enumeration would add useful discrimination at modest cost. Also distinguish the synthetic positive-enclosure classifier test from the end-to-end capped solver test.
+>
+> ### I3 — Current documentation · Clarify the exact-zero cycle limit
+>
+> `min_dist_single_num` checks `visited` before each transition. With a cap equal to the minimal period, it can finish the last transition back to the initial state and return an enclosure before checking the repeat. For example, the period-two point \(16/257\) demonstrates this with `max_cycle_steps=2`.
+>
+> Check the repeated state after the transition or describe the bound as at most \(r\) transitions plus the repetition check. The existing fallback is conservative.
+>
+> ### I4 — Current documentation · Preserve the precise rational-function conclusion
+>
+> In §9.1(2), general rational functions admit partial-fraction expressions involving Lerch transcendent values with potentially irrational algebraic shifts. The broader description as a logarithmic or polylogarithmic period needs additional hypotheses.
+>
+> Retain the rational-function theorem and the general Lerch representation. Qualify stronger period classifications.
+>
+> ### I5 — Cycle 14 · Retain the solver and defer additional Lean investment
+>
+> The exact enclosure solver is useful for discriminating finite candidate bounds, particularly with delayed controls. Its principal limitation is the missing quantitative arithmetic mechanism. Prioritize testing that mechanism over increasing the node cap or formalizing general solver infrastructure. The expected benefit is earlier rejection of insufficient hypotheses, with unknown time savings.
+>
+> ## 4. Open questions and missing evidence
+>
+> ### Q1 — External theorem citation precision
+>
+> **Location:** §9.1(2) and corresponding research-log citations.
+>
+> The applications of bounded-holomorphic-function uniqueness and Hilbert irreducibility are mathematically appropriate. I could not independently verify the stated theorem numbers or the precise cited editions from the supplied excerpts.
+>
+> The smallest check is confirmation that the cited Hilbert reference supplies positive-integer specializations preserving irreducibility and degree, and that the Rudin reference supplies the required Blaschke condition. This is a bibliographic uncertainty, not an identified mathematical counterexample.
+>
+> ### Q2 — Meaning of the unbounded-degree designation
+>
+> **Location:** §9.1(1)–(2).
+>
+> The construction establishes existence when no polynomial denominator bound is imposed. The packet does not independently establish that this particular \(M_{\mathrm{CM}}\) violates **every** polynomial reduced-denominator bound. The large finite denominator samples cannot settle that statement.
+>
+> No additional theorem is needed if “unbounded-degree regime” means the unrestricted hypothesis class. Any stronger intended assertion about this individual sequence remains unproved.
+>
+> ### Q3 — Scheduled control correspondence
+>
+> **Location:** Cycle 12 scout contract and Cycle 13 §9.2(2).
+>
+> The earlier contract names \(M_3/4\), while the executed fourth control is the \(L=8\) target of \(M_{\mathrm{CM}}\). It also belongs to the general \(M_3\) target construction when that construction uses \(L=8\), whereas the previous demonstration used \(L=16\).
+>
+> Clarify which interpretation was intended and record the correspondence or substitution. This concerns fidelity to the preregistered control comparison.
+>
+> ## 5. Coverage and limitations
+>
+> I inspected the supplied five-file staged diff against baseline `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203`, including the embedded Python and receipt, upstream §§8.2–8.3, and the supplied Lean excerpts. The caller identifies the patch as `151,459` bytes with SHA-256 `c5b43e0bac015a25c2fb724726c53301290fcf61f55d6deb3352a903af433feb`.
+>
+> **Positive mathematical coverage.** I checked the Rodrigues normalization and boundary terms, moment triangularity, log-convex ratio direction, greedy residual induction, density domination, signed-moment interpolation and zero propagation, irreducible-factor selection, Bézout degree bound, Padé first-entry primes and Parseval coefficient, cylinder recurrence, primitive exterior candidates, order-lifting argument, and adversarial cofactor congruence. The upstream Lean excerpts support the stated conditional supercritical consumers without discharging their cofinal hypotheses.
+>
+> **Guides supplied in full and applied**, with caller-supplied SHA-256 values:
+>
+> | Guide | SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> **Caller evidence only.** The script and receipt hashes, byte identity, optimized and ordinary Python executions, AST float check, 39 passing tests, 130-document validation, append checks, Git whitespace checks, usage readings and advisory-thread provenance were supplied by the caller. I did not independently execute or authenticate them.
+>
+> **Zero tool or shell invocations.** No filesystem access, network access, Git operations, builds, probes, meter readings, delegation or modifications occurred. Proposed repairs have not been executed.
+>
+> **Final disposition:** Hold Cycle 13 acceptance pending correction of D1–D10 and focused independent recheck. The principal paper constructions remain worth retaining.
+
+### Caller Dispositions for Initial Review (`01a2b28c-e679-7600-8649-9f0a779673ca`)
+
+- **D1 (High — Accelerated-shadow divergence lower bound) — Fixed:** In the mathematical owner [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3) (first bullet), replaced the invalid upper-bound/common-denominator assertion with the full self-contained two-part lower-bound proof at $k = \lfloor N / 2 \rfloor$ ($N \ge 2$): (1) every prime $2N + 1 < p \le 4N + 1$ with $p \equiv 1 \pmod 4$ ($p > 5$) divides $\operatorname{den}(A(m))$ across $0 \le m \le N$ at the unique index $j_p \in \{(p-1)/8, (p-5)/8\}$ ($j_p \le N/2 \le N - k$, since $2N + 1 < p$, $4N + 3 < 6N + 9 \le 3p$ with $p \not\equiv 3 \pmod 4$, and $8N + 5 < 10N + 15 \le 5p$ with $3p \equiv 3, 7 \pmod 8 \notin \{1, 5\} \pmod 8$) with surviving coefficient $(16/15)^k \sum_{j=0}^k (-1)^j \binom{k}{j} 16^{N - j - j_p} = 16^{N - j_p}$, giving $\log Q_{N, \lfloor N/2 \rfloor} \ge N + o(N)$ by PNT in APs mod $4$; and (2) restricting `bbpAccelShadow_error_eq_integral` ($t = x^8$) to $t \in [1/3, 2/3]$ gives $\lvert 16^N \pi - R_{N, \lfloor N/2 \rfloor}^{(A)}\rvert > \frac{1}{82944}(32/135)^{\lfloor N/2 \rfloor}$, proving $Q_{N, \lfloor N/2 \rfloor}\lvert 16^N \pi - R_{N, \lfloor N/2 \rfloor}^{(A)}\rvert \ge \exp((1 + \frac{1}{2}\log\frac{32}{135} + o(1))N) \to \infty$. Verified all `37` prime survival checks and explicit integral lower-bound assertions across $N \in \{4, 8, \dots, 36\}$ in `/tmp/pi-m4-cycle13-probes-20261226/cycle13_probe_v3.py` (`45,067` bytes, SHA-256 `ef759c9e92c83a7b9de0608b4a2427151f93baab5454b2ff0a68bdba6a878ab7`, embedded verbatim in §9.3), and propagated abbreviated summaries of this lower-bound rate (without retroactively attributing the general proof to `v1`) to [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **D2 (High — Primitive vs. unrestricted numerator distance) — Fixed:** Removed the false unrestricted $\le 1/2$ primitive-distance claim and $\sigma < 0$ shorthand across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md). In [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3), recorded explicitly why $Q_{N, \lfloor N/2 \rfloor}\lvert 16^N \pi - R_{N, \lfloor N/2 \rfloor}^{(A)}\rvert \to \infty$ cannot enter §8.3(3)'s $T^{-\sigma} < 1$ ($\sigma > 0, T \ge 2$) regime, cited the reviewer's $Q = 51, x = 1/17 \in C_{256}$ witness showing $\min_{\gcd(P, 51)=1}\lvert 51 x - P\rvert = 1 > 1/2$, and noted the elementary universal coprime numerator bound $P = 1$ at $x = 1/17 \in C_{256}$ ($d_{C_{256}}(Q) \le \lvert Q/17 - 1\rvert < Q/17$ for all odd $Q \ge 1$).
+- **D3 (High — Avoiding-control ceiling is $\max(2^{4 M_1 + 2}, 128)$) — Fixed:** Restored the exact §8.3(2) ceiling $\max(4 \cdot 16^{M_1}, 128) = \max(2^{4 M_1 + 2}, 128)$ everywhere across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md) (both pre-synthesis and mathematical status), and [`research-log.md`](../research-log.md) (`After` and `Repair or synthesis`), reporting each control's ceiling and observed range separately (`CTRL-1` $M_1 = 0$: ceiling `128`, max `7` bits; `CTRL-2` $M_1 = 1$: ceiling `128`, max `6` bits; `CTRL-3` $M_1 = 11663$: ceiling $2^{46654}$, `46,654` bits; `CTRL-4a` $M_1 = 8$: ceiling $2^{34}$, post-delay `30..34` bits; `CTRL-4b` $M_1 = 16$: ceiling $2^{66}$, max `66` bits) and restricting $2^{4 M_1 + 2}$-branch attainment to `CTRL-3`, `CTRL-4a`, and `CTRL-4b` where $2^{4 M_1 + 2} > 128$.
+- **D4 (High — Fixed-$S$-smoothness only partially resolved; quantitative lower bound open) — Fixed:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) to record moving-prime polynomial-denominator Hausdorff rigidity as **resolved on paper**, fixed-$S$-smoothness on $C_{256}$ as **partially resolved** (finiteness of exact zeros $d_{C_{256}}(Q) = 0$ establishes eventual strict positivity $d_{C_{256}}(Q) > 0$, while a quantitative positive-distance lower bound for fixed-$S$-smooth $Q$ remains **open**), and unrestricted-cofactor `lcm` divisibility ($Q = H_m L$) as **refuted** as a standalone sufficient condition.
+- **D5 (Medium — Full-range `12 / 12` Padé assertions & lower-bound rate qualification) — Fixed:** Added explicit assertions `d_eval > h_m` and `eval_form_lo > 1` for every $1 \le m \le 12$ in `cycle13_probe_v3.py` and recorded `d_gt_h_all_12:12/12,form_gt_1_all_12:12/12` in `receipt_v3.txt` (embedded in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.3), and qualified the exponential rate strictly as a lower bound $\ge \exp((6 - \log 256 + o(1)) m)$ across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **D6 (Medium — Strict same-sign check on signed error enclosures) — Fixed:** Added `certified_abs_lower_bound(lo, hi)` (checking `lo > 0 and hi > 0` or `lo < 0 and hi < 0`, returning `0` on any interval containing `0`, plus unit checks) to `cycle13_probe_v3.py` and used it in both the BBP shadow loop and the Padé loop (`assert err_lo > 0` and `assert err_eval_lo > 0`), documented in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3) & §9.3 and summarized in [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **D7 (Medium — Row-specific scout evidence & certified upper ratios) — Fixed:** Extended `eval_seq(..., keep_rows=True)` in `cycle13_probe_v3.py` to retain exact per-row diagnostics (`idx, q_bits, d_lo, d_hi, e_abs_lo, e_abs_hi, r_lo_bits, exact, status`) and enforced explicit assertions + receipt fields in `receipt_v3.txt` for: `(S1-B)` certified upper ratio $d_{\mathrm{hi}} < \lvert e_n\rvert_{\mathrm{lo}}$ across all rows `6..20` (`\lvert e_n\rvert_{\mathrm{lo}} > 1$ on `12..20`), `(S1-C)` certified upper ratio $d_{\mathrm{hi}} < \lvert e_n\rvert_{\mathrm{lo}}$ across all rows `13..18` including unclosed rows `16..18` (`\lvert e_n\rvert_{\mathrm{lo}} > 1$ on `[11, 13, 14, 16, 18]`), `(S1-D)` row `12` attaining max `21` lower-ratio bits, row `14` (`113` bits) attaining `19` bits, and rows `15..24` (`124..200` bits) `INCONCLUSIVE`, `CTRL-4a` (`22` pre-delay rows $\le 32$ bits, `26` post-delay rows `33..95` bits all in `30..34` bits), and `CTRL-4b` (`11` post-delay rows $\ge 65$ bits all $\le 66$ bits). Propagated to [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2) & §9.3 and summarized in [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **D8 (Medium — Heuristic Cantor scaling vs. proved bounds & finite row scope) — Fixed:** Explicitly labeled the $Q^{-1/8}$ / $Q_n^{\sigma - 1/8}$ discussion in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2) as a heuristic (distinct from §8.3(3)'s proved dyadic Farey bound $O(T^{(9 - 7\sigma)/8})$), qualified `(S1-B/C)` $\lvert e_n\rvert_{\mathrm{lo}} > 1$ statements to the evaluated row indices rather than all-$n$ non-decay, and restricted [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) to observed finite lower-ratio maxima and certified finite upper ratios.
+- **D9 (Medium — Separate fixed-point enclosure widths for $\pi$, $\tau_{\mathrm{TM}}$, and $\gamma_k$) — Fixed:** Measured and asserted the exact separate $16^{-4600}$-unit widths in `cycle13_probe_v3.py` and `receipt_v3.txt` (`PART_A_WIDTH_UNITS_16_NEG_4600=pi:4602,tau:1,gamma_max:1`: `4,602` units for $\pi$ across `4,601` rounded BBP terms + unit tail, `1` unit for $\tau_{\mathrm{TM}}$, and max `1` unit across $\gamma_1, \dots, \gamma_{880}$ via $2^{64}$ internal guard bits), documented in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(1) & §9.3 and summarized in [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **D10 (Medium — Separate paper audit, general paper proofs, finite probe checks, and zero Lean spend) — Fixed:** Explicitly distinguished Carbon's paper audit of general paper theorems (moving-prime polynomial-denominator Hausdorff rigidity as paper-only, general $M_{\mathrm{CM}}$ all-$n$ properties, general `D1`/`D5` divergence theorems, and general exact-zero / $p^2 \mid Q$ smoothness / $Q = H_m L$ arguments) from the particular finite instances checked by `cycle13_probe_v3.py` (`0` new Lean declarations) across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9, [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **I1 (Nonblocking — Explicit $W$ quantifiers, primitive $\gcd(P, Q_n) = 1$, and established $\sigma > \kappa$ consumer requirement) — Implemented:** Defined $W \in \{\sum_{j=1}^k c_j 256^{k-j} : c_j \in \{15, 240\}\}$, restricted $P$ to primitive numerators $\gcd(P, Q_n) = 1$ (recording the reviewer's $17 \mid Q_n$, $Q_n = 289$ non-primitive witness in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3)), and noted the requirement of an independently established error exponent $\sigma > \kappa$ along an unbounded subsequence across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md) (abbreviated), and [`research-log.md`](../research-log.md).
+- **I2 (Nonblocking — Independent non-recurrence solver oracle & split `INCONCLUSIVE` checks) — Implemented:** Added `independent_depth_oracle_d_c256(Q, depth=3)` (enumerating all $2^3 = 8$ depth-$3$ cylinder convex hulls without calling `min_dist_single_num`) in `cycle13_probe_v3.py`, verifying `151 / 151` enclosure agreement on odd $1 \le Q \le 301$, and separated the end-to-end capped solver straddle test (`solve_d_c256(1001, max_nodes=0, enum_span=0, threshold=1/34)`) from the synthetic positive-enclosure classifier unit check (`classify_enclosure_vs_threshold(1/40, 1/20, 1/30)`), recorded in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(1) & §9.3 and summarized in [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **I3 (Nonblocking — Post-transition exact-zero cycle check) — Implemented:** Moved the `cur in visited` check in `min_dist_single_num` in `cycle13_probe_v3.py` immediately after each left/right transition (seeding `visited = {R}`) so minimal period $r$ is detected within `max_cycle_steps = r` transitions, verified directly on period-`2` $16/257$ at `max_cycle_steps = 2` (`per2_step2_zero:True`), and documented in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(1) & §9.3 and summarized in [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **I4 (Nonblocking — General Lerch transcendent representation for rational moment functions) — Implemented:** Replaced the unqualified logarithmic/polylogarithmic period remark in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(2) (and abbreviated mentions in [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md)) with the general $\overline{\mathbb{Q}}$-linear Lerch transcendent partial-fraction representation $\Phi(1/16, r, \alpha)$ at algebraic shifts $\alpha \in \overline{\mathbb{Q}} \setminus \mathbb{Z}_{\le -1}$ when $\deg U < \deg V$, noting specialization to logarithmic/polylogarithmic periods when all poles of $V$ are rational.
+- **I5 (Nonblocking — Retain solver at current cap and defer Lean solver formalization) — Implemented:** Recorded explicitly in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) that `solve_d_c256` is retained at its current cap with `0` Lean solver investment while Cycle 14 tests the arithmetic cofactor/carry mechanism.
+- **Q1 (External theorem citation precision) — Resolved:** Removed unverified internal theorem/corollary numbers not cached in-repo (`Theorem 15.23`, `Cor. 2.5`), citing chapter-level standard references (Rudin 1987 Ch. 15 and Duren 1970 Ch. 2 for the $H^\infty(\mathbb{D})$ Blaschke zero condition; Hilbert 1892 and Lang 1983 Ch. 9 for positive-integer Hilbert irreducibility specializations via thin-set density `0` in $[1, X]$, with explicit note that primary print pages are not cached in-repo) in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(2) and [`research-log.md`](../research-log.md).
+- **Q2 (Meaning of unrestricted / unbounded-degree designation) — Resolved:** Added an explicit terminology note in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(1) clarifying that "unrestricted (no polynomial denominator bound) regime" denotes the hypothesis class where no bound $\operatorname{den}(M(n)) \le C(n+1)^D$ is imposed (without claiming a separate proof that reduced denominators of $M_{\mathrm{CM}}(n)$ violate every polynomial bound), and used "unrestricted (no polynomial denominator bound) regime" consistently across [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **Q3 (Scheduled $M_3 / 4$ control correspondence) — Resolved:** Evaluated **both** `CTRL-4a` ($L = 8$, shared limit $(\lfloor 16^8 \pi \rfloor + \tau_{\mathrm{TM}})/(4 \cdot 16^8)$ of $M_{\mathrm{CM}}$ and the $L = 8$ member of §8.2(3)'s $M_3$ family; $M_1 = 8$, ceiling $2^{34}$, `48` rows, `26` post-delay rows in `30..34` bits) **and** `CTRL-4b` ($L = 16$, exact limit $M_3 / 4 = (\lfloor 16^{16} \pi \rfloor + \tau_{\mathrm{TM}})/(4 \cdot 16^{16})$ of Cycle 12 §8.2(3)'s $L = 16$ demonstration; $M_1 = 16$, ceiling $2^{66}$, `46` rows, max `66` bits, `11` post-delay rows $\ge 65$ bits all $\le 66$ bits) in `cycle13_probe_v3.py` and `receipt_v3.txt`, recording both controls and their correspondence in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2) & §9.3 and summarizing both in [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **Delta-Recheck 1 Evidence Reconciliation Pass (`13:52:45Z`–`13:54:15Z`, `~1.5` min `< 2` min ceiling):** Verified embedded §9.3 `cycle13_probe_v3.py` (`45,067` bytes, `ef759c9e92c83a7b9de0608b4a2427151f93baab5454b2ff0a68bdba6a878ab7`, `0` floats via `ast.walk`, byte-identical stdout under `python3 -W error` and `python3 -W error -O`) and `receipt_v3.txt` (`2,498` bytes, `bba40a0ef35e8e25d7da79042899e883d1801bce96db25d41227246c0f926b1c`) byte-for-byte equality, byte-for-byte blockquote equality with `/tmp/pi-m4-cycle13-review-20261226/review_response.md` (`16,995` bytes, `cc5539ee...`), exact per-file disposition attributions across all 5 owned files, pure byte-prefix append on `docs/research-log.md` and `docs/agy-reports/m4-continuation-review.md` relative to `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203`, `.venv/bin/python -m unittest discover -s tests` (`39` tests), `.venv/bin/python tools/check_docs.py` (`130` tracked Markdown files), and `git diff --check`.
+
+### Focused Independent Acceptance Recheck 1 (`01a2b2a7-b03b-7ef2-acde-7950b06440c5`)
+
+- **Reviewer & isolation:** Fresh read-only ephemeral `gpt-6.3-astra` reviewer (`codex exec -m gpt-6.3-astra --ephemeral --json -s read-only --no-subagents --web-search disabled --no-read-memories`), thread `01a2b2a7-b03b-7ef2-acde-7950b06440c5` (strictly distinct from advisory exploration helper `01a2b272-8fd5-71a0-a085-7a9c68ba8b0a` and Initial Reviewer `01a2b28c-e679-7600-8649-9f0a779673ca`), `0` tool or shell invocations (`input_tokens: 127,748`, `output_tokens: 7,917`, elapsed `3m59s`), OpenAI weekly allowance meter `92% → 92%` remaining across `2026-12-26T13:50:39.496988Z` to `2026-12-26T14:05:22.172479Z` on window `reset_at = 2027-01-02T04:13:57.000000Z` (`credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed).
+- **Reviewed packet:** `/tmp/pi-m4-cycle13-recheck1-20261226` (`diff.patch` `208,240` bytes, SHA-256 `231cec5f8279fe44c1caa9fa7b451324a5330fc014948c1b63978948680406ca`; `scope.json` SHA-256 `02d0091113ded9b29b0870bcb671433f5b66d2a228175530053a409437b59ed3`; raw response `/tmp/pi-m4-cycle13-recheck1-20261226/review_response.md` `16,979` bytes, SHA-256 `016a4cd9a09f3623c72b09f1e6ef3c5393202208fa5bc68a2e30dcfac0efb2dc`, without trailing newline).
+- **Verbatim reviewer output (`review_response.md`, byte-for-byte):**
+
+> # Cycle 13 — Focused Independent Acceptance Recheck 1
+>
+> ## 1. Verdict
+>
+> **Requires further fixes before acceptance.**
+>
+> The repaired accelerated-shadow divergence proof is mathematically sound. The shifted-Jacobi construction, polynomial-denominator rigidity theorem, Padé obstruction, and Cantor exact-zero obstruction also survive inspection.
+>
+> However, the D2 repair introduces a false universal inequality, several caller dispositions describe checks absent from the embedded implementation, and the revised proof plan drops necessary hypotheses from earlier results.
+>
+> These findings leave the principal Cycle 13 paper results intact. Universal visitation `V`, `H(Real.pi)`, cofinal supercritical BBP exceedance, M4, and `PiHexadecimalDisjunctivity` remain **open**.
+>
+> ## 2. Verification of prior findings
+>
+> ### Defects D1–D10
+>
+> | ID | Recheck disposition | Evidence |
+> |---|---|---|
+> | D1 | **Resolved** | Unique prime survival and the integral lower bound establish exponential divergence. |
+> | D2 | **Partially resolved** | The unrestricted-numerator conflation is removed. The replacement universal bound is false. See D11. |
+> | D3 | **Substantively resolved** | All five controls use the correct maximum. A bit-length interpretation remains inaccurate. See D14. |
+> | D4 | **Resolved at the intended strategic scale** | Fixed-\(S\) exact-zero finiteness is distinguished from the missing useful quantitative separation. See I6 for precision. |
+> | D5 | **Resolved** | Both comparisons are explicitly required at every \(1\le m\le12\). The asymptotic claim is correctly qualified as a lower bound. |
+> | D6 | **Implementation resolved** | Strict-sign verification is present and effective. The caller's description of its implementation is inaccurate. See D12. |
+> | D7 | **Partially resolved** | The principal indexed assertions and upper-ratio checks are present. The precise `(S1-C)` unclosed-row identification remains unsupported. See D13. |
+> | D8 | **Resolved** | Cantor scaling is expressly heuristic. The proved Farey estimate and finite observations remain separate. |
+> | D9 | **Mathematically resolved** | The three separate widths agree with the supplied receipt. The caller overstates which exact values are asserted. See D12. |
+> | D10 | **Resolved** | The mathematical owner, handoff, plan and log distinguish paper arguments, finite checks and zero new Lean declarations. |
+>
+> ### D1 — Independent mathematical verification
+>
+> For \(k=\lfloor N/2\rfloor\), every selected prime
+> \[
+> 2N+1<p\le4N+1,\qquad p\equiv1\pmod4
+> \]
+> has exactly one denominator occurrence in the indicated BBP coefficient range.
+>
+> The exclusions of \(2m+1\), \(4m+3\), and the possible multiple \(3p\) in the remaining odd denominator factors are correct. The unique index satisfies \(j_p\le N-k\), so its coefficient in the accelerated shadow is exactly
+> \[
+> (16/15)^k16^{N-j_p}(1-1/16)^k
+> =16^{N-j_p}.
+> \]
+> Consequently, reduction preserves \(p\), and PNT in arithmetic progressions gives \(\log Q_{N,k}\ge N+o(N)\).
+>
+> The supplied Lean integral identity yields, after substitution and restriction to \([1/3,2/3]\),
+> \[
+> |16^N\pi-R_{N,k}|
+> >
+> \frac{1}{3\cdot9\cdot192\cdot16}
+> \left(\frac{16}{15}\frac29\right)^k
+> =
+> \frac1{82944}\left(\frac{32}{135}\right)^k.
+> \]
+>
+> The resulting logarithmic lower rate
+> \[
+> 1+\tfrac12\log(32/135)\approx0.28023>0
+> \]
+> establishes the claimed divergence. I also independently counted the 37 prime instances in the nine sampled index ranges.
+>
+> The earlier unsupported reduced-denominator rate is no longer needed.
+>
+> ### Improvements I1–I5
+>
+> | ID | Recheck disposition | Evidence |
+> |---|---|---|
+> | I1 | **Substantially implemented** | The word set and primitive condition are explicit. The small-\(Q\) exception and common error-rate requirement need clarification. See D15 and I7. |
+> | I2 | **Implemented in substance** | The independent depth-three hull enclosure and separate classifier/capped-solver checks are present. Two docstring descriptions exceed the implementation. See D12. |
+> | I3 | **Resolved** | The repeat check follows each transition, including the closing transition at the cap. The period-two witness is exercised directly. |
+> | I4 | **Resolved** | The general Lerch representation replaces the unsupported general logarithmic/polylogarithmic classification. |
+> | I5 | **Resolved** | The solver is retained for finite screening, with zero additional Scout solver Lean investment and priority given to the arithmetic mechanism. |
+>
+> The I1 carry exclusion has the intended downstream strength. Writing \(x=(W+y)/256^k\), where \(y\in C_{256}\), the proposed inequality gives
+> \[
+> |Qx-P|>
+> \frac{(2-16/17)Q}{256^k}
+> \ge \frac{18}{17\cdot256}Q^{-\kappa}.
+> \]
+> Thus an independently established error exponent \(\sigma>\kappa\) along an appropriate unbounded subsequence would suffice for divergence of the distance-to-error ratio.
+>
+> ### Questions Q1–Q3
+>
+> | ID | Recheck disposition |
+> |---|---|
+> | Q1 | **Mathematical application accepted.** The unverified internal theorem numbers have been removed and the external-source limitation is disclosed. Exact chapter-level attribution remains independently unverified. |
+> | Q2 | **Resolved.** The unrestricted hypothesis class is explicitly distinguished from a claim about the individual countermodel's reduced-denominator growth. |
+> | Q3 | **Resolved.** Both \(L=8\) and \(L=16\) normalized targets are evaluated, with their respective alignment delays and control ceilings. |
+>
+> ## 3. New or remaining defects
+>
+> ### D11 — High severity · False universal primitive upper bound introduced by D2
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §9.1(3), accelerated-shadow conclusion, and `docs/agy-reports/m4-continuation-review.md`, caller disposition D2.
+>
+> The replacement asserts
+> \[
+> d_{C_{256}}(Q)\le |Q/17-1|<Q/17
+> \qquad\text{for all odd }Q\ge1.
+> \]
+>
+> The second inequality fails for \(Q=1,3,5,7\). In particular,
+> \[
+> |1/17-1|=16/17>1/17,
+> \qquad d_{C_{256}}(1)=1/17.
+> \]
+>
+> The latter equality is already established by the delayed control and solver.
+>
+> There are two additional precision issues in this paragraph.
+>
+> - The fixed-point example \(Q=51,x=1/17\) establishes a failure of unrestricted rounding at that particular point. The minimum over the entire Cantor set can also be evaluated directly. The first-level scaled hulls are \([3,813/256]\) and its reflection about \(51/2\), giving \(d_{C_{256}}(51)=211/256>1/2\).
+> - The direct shadow-distance inequality uses membership of \(\{16^N\pi\}\) in \(C_{256}\). Its derivation from §8.3 therefore requires the assumed avoidance and the aligned sufficiently late indices.
+>
+> **Repair:** Delete the unnecessary strict comparison or restrict it to \(Q\ge9\). State the alignment hypothesis explicitly and, if retaining the example as a counterexample for the minimized distance, include the first-level hull argument.
+>
+> The exponential product divergence remains valid independently of these corrections.
+>
+> ### D12 — Medium severity · Reconciliation record does not match the frozen source
+>
+> **Location:** `docs/agy-reports/m4-continuation-review.md`, dispositions D6, D7, D9 and Delta-Recheck 1 receipt. Corresponding source is embedded in §9.3.
+>
+> | Reported implementation | Actual embedded implementation |
+> |---|---|
+> | `certified_abs_lower_bound(lo, hi)` returning zero on a straddle, with unit checks | `certified_abs_bounds_strict_sign(lo, hi, label)` raises through `require` on a straddle and returns both magnitude bounds. No dedicated straddle unit checks appear. |
+> | `eval_seq(..., keep_rows=True)` retaining exact endpoint diagnostics | No `keep_rows` parameter. Returned rows contain six diagnostic fields, including Boolean comparison results. |
+> | Exact separate widths asserted | The probe requires \(0<\text{pi_width}\le4602\), `tau_width == 1`, and `max_gamma_width <= 2`. The exact observed values `4602,1,1` are printed. |
+> | \(2^{64}\) internal guard bits | `guard = 1 << 64` supplies 64 binary guard bits. |
+>
+> Additionally, the main probe docstring describes an independent cylinder **and periodic-word** oracle. `independent_depth_oracle_d_c256` enumerates cylinder hulls and endpoints without enumerating periodic words. Its own docstring specifies numerators from \(-1\) through \(Q+1\), while its loop uses \(0\) through \(Q\).
+>
+> The actual strict-sign implementation is mathematically sound. The hull oracle's actual numerator range is sufficient because exterior integers cannot improve the minimum over this set.
+>
+> **Repair:** Reconcile the dispositions and docstrings with the frozen implementation. Distinguish observed values from enforced assertions. Preserve the original reviewer output verbatim. If the frozen source changes, regenerate its associated hashes and execution receipts.
+>
+> The Delta-Recheck assertion of exact disposition reconciliation is currently unsupported.
+>
+> ### D13 — Medium severity · Remaining `(S1-C)` row-specific evidence gap
+>
+> **Location:** §9.2(2), `(S1-C)` table row, and §9.3 `eval_seq` and subsequent assertions.
+>
+> The receipt establishes 18 decided rows, 15 exact rows, and certified upper ratios below one on rows 13–18.
+>
+> The source does not retain a per-row `exact` field or enforce that the three unclosed rows are specifically 16–18. The aggregate count alone cannot identify those rows.
+>
+> The `(S1-D)` situation differs because the indexed decision assertions together with the aggregate exact count establish the claimed split.
+>
+> **Repair:** Retain `d_lo == d_hi` per row and assert the `(S1-C)` exact/nonexact split, or remove the precise unclosed-row identification. Qualify zero-hit reporting as certified exact zeros when unresolved enclosures remain.
+>
+> The upper-ratio certification on rows 13–18 is independently supported by the present code.
+>
+> ### D14 — Low severity · Ceiling bit-length and attainment are misstated
+>
+> **Location:** §9.2(2), empirical interpretation, and caller disposition D3.
+>
+> The text says the delayed controls attain the bit-length of their \(2^{4M_1+2}\) ceiling branch.
+>
+> Under the probe's `bit_length()` convention,
+> \[
+> \operatorname{bit\_length}(2^{34})=35,\qquad
+> \operatorname{bit\_length}(2^{66})=67.
+> \]
+>
+> The observed 34- and 66-bit lower ratios demonstrate the expected scale. They do not establish equality with the ceiling. The same distinction applies to the 46,654-bit delayed dipole result.
+>
+> **Repair:** Describe the observations as reaching the highest integer bit-length strictly below the power-of-two ceiling, or as demonstrating sharpness within a factor of two.
+>
+> The corrected maximum formula and control-specific bounds remain valid.
+>
+> ### D15 — Low severity · Primitive-carry example omits \(Q=17\)
+>
+> **Location:** §9.2(3), Cycle 14 Scout queue.
+>
+> The text calls \(P=Q/17\) nonprimitive whenever \(17\mid Q\). At \(Q=17\), \(P=1\) is primitive.
+>
+> Indeed,
+> \[
+> \gcd(Q/17,Q)=Q/17.
+> \]
+>
+> **Repair:** Require \(17\mid Q\) and \(Q>17\) for the nonprimitive example. The intended \(Q=289\) witness remains valid.
+>
+> ### D16 — Medium severity · Necessary hypotheses lost in the shortened active plan
+>
+> **Location:** `docs/proof-plan.md`, current M4 priorities, revised Core and Scout evidence rows. Related abbreviated wording appears in `docs/research-log.md`, Cycle 13 Before.
+>
+> Two earlier conditional statements have lost hypotheses during compression.
+>
+> 1. The Core row summarizes finite-prime-support polynomial perturbation collapse under all-order complete monotonicity without retaining the previous \(\lim M(n)=0\) condition. The sequence \(M(n)=A(n)+1\) is completely monotone, has integral perturbation, and differs from \(A(n)\) at every positive index. Its additional Hausdorff mass is at \(1\).
+>
+> 2. The Scout row states \(L_e(c)\ge\|M\theta\|\) without retaining \(q\cdot c=M\). Taking \(c=0\), \(M=1\), and \(\theta=\pi/4\) disproves an unrestricted reading.
+>
+> The supplied prior diff and upstream context explicitly retain these conditions.
+>
+> **Repair:** Restore the limit hypothesis in the finite-prime-support collapse summary and the constraint \(q\cdot c=M\) in the slab inequality. Preserve the positive-index scope of the collapse conclusion.
+>
+> These are regressions in the active summaries. The underlying earlier arguments remain sound.
+>
+> ## 4. Nonblocking improvements
+>
+> ### I6 — Specify the scale of the unresolved smooth-denominator question
+>
+> **Location:** §9.2(3) and corresponding status summaries.
+>
+> A literal assertion that no quantitative positive-distance lower bound is available is too broad. The existing finite-state argument gives a weak explicit bound.
+>
+> For odd \(Q>1\), set \(r=\operatorname{ord}_Q(256)\). A primitive rational that remains in permitted branches for \(r\) transitions returns to its initial remainder. Otherwise, a positive exterior or central-gap distance is encountered before completing that cycle. The rational endpoint formulas therefore give
+> \[
+> d_{C_{256}}(Q)>0
+> \quad\Longrightarrow\quad
+> d_{C_{256}}(Q)\ge\frac1{17\cdot256^r}.
+> \]
+>
+> This generally falls far short of the required power-law separation.
+>
+> **Recommendation:** Describe the open question as a useful power-law lower bound, particularly one strong enough to beat the approximation error along the relevant subsequence. This preserves the intended D4 conclusion.
+>
+> ### I7 — Attach the approximation-rate requirement to both Scout alternatives
+>
+> **Location:** §9.2(3), `docs/proof-plan.md` Scout decision, `docs/research-log.md` Decision, and abbreviated handoff.
+>
+> The present grammar attaches the independently established \(\sigma>\kappa\) requirement most directly to the alternative Hata/Rhin–Viola family. The actual `(S1-D)` route also needs such an estimate before the proposed carry exclusion yields the desired asymptotic conclusion.
+>
+> **Recommendation:** State the error-rate obligation once for either chosen family. Keep the observed `(S1-D)` exponent explicitly empirical.
+>
+> Retaining the current solver cap and deferring Lean solver construction remain justified. The missing arithmetic estimate controls the next research decision.
+>
+> ## 5. Open questions or missing evidence
+>
+> ### Q1 — Bibliographic precision remains externally unverified
+>
+> The Blaschke uniqueness and Hilbert irreducibility applications are mathematically appropriate. The revised chapter-level references and explicit disclosure of unavailable print pages improve the record.
+>
+> I cannot independently confirm that each cited chapter contains the precise formulation attributed to it from this inline packet. Confirmation would require the relevant chapter excerpts or an external bibliographic check by the supervisor.
+>
+> This is a source-verification limitation. I found no mathematical counterexample to the rigidity argument.
+>
+> **No additional acceptance-blocking questions beyond the confirmed defects above.**
+>
+> ## 6. Coverage and limitations
+>
+> I inspected the supplied five-file staged diff against baseline `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203` on `m4/bbp-5adic`, including the complete embedded probe and receipt, initial review and caller dispositions, upstream §§8.2–8.3, and supplied Lean excerpts.
+>
+> The caller identifies the staged patch as 208,240 bytes with SHA-256 `231cec5f8279fe44c1caa9fa7b451324a5330fc014948c1b63978948680406ca`.
+>
+> **Additional positive coverage:** I checked the Rodrigues normalization and boundary terms, moment triangularity, greedy coefficient induction, density domination, signed-moment interpolation, zero propagation, irreducible-factor selection, Bézout degree bound, Padé first-entry primes and Parseval constant, primitive cylinder enclosures, post-transition cycling, smoothness order lifting, and adversarial cofactor construction.
+>
+> No new Lean result is claimed. The supplied upstream supercritical consumers retain their unproved cofinal hypotheses.
+>
+> ### Guides supplied in full and applied
+>
+> | Guide | Caller-supplied SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> **Caller evidence only:** Script and receipt hashes, byte identity, ordinary and optimized Python executions, AST float inspection, 39 passing tests, 130-document validation, append checks, Git whitespace checks, usage readings, and thread provenance were supplied by the caller. I did not independently execute or authenticate them.
+>
+> **Zero tool or shell invocations.** No filesystem access, network access, Git operations, builds, probes, usage-meter readings, delegation, or modifications occurred. Proposed repairs are unexecuted.
+>
+> **Final disposition:** Hold acceptance pending correction of D11–D16 and focused independent recheck. The principal paper constructions and the repaired accelerated-shadow lower-bound proof should be retained.
+
+### Caller Dispositions for Focused Recheck 1 (`01a2b2a7-b03b-7ef2-acde-7950b06440c5`)
+
+*(Historical preservation note: Initial Review's verbatim output and its historical caller-disposition text above are preserved unaltered as the exact record inspected by Focused Recheck 1; where Initial Review dispositions `D2`, `D3`, `D6`, `D7`, or `D9` contained the inaccuracies flagged below in `D11`, `D12`, and `D14`, the corrected prose, frozen `cycle13_probe_v4.py` implementation, and dispositions below supersede them.)*
+
+- **D11 (High — False universal `< Q / 17` for $Q \in \{1, 3, 5, 7\}$, full-Cantor $d_{C_{256}}(51) = 211/256$, and alignment hypothesis on direct shadow inequality) — Fixed:** In [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3) (first bullet): (1) stated explicitly that the direct shadow inequality $d_{C_{256}}(Q_{N, \lfloor N/2 \rfloor}) \le Q_{N, \lfloor N/2 \rfloor}\lvert 16^N \pi - R_{N, \lfloor N/2 \rfloor}^{(A)}\rvert$ holds **under assumed supercritical avoidance ($\tau' < 271/4352$), along the §8.3(1) aligned parity indices $N \ge M_1, N \equiv M_1 \pmod 2$ where $\{16^N \pi\} \in C_{256}$**; (2) replaced the single-point $x = 1/17$ remark at $Q = 51$ with the full depth-$1$ scaled cylinder-hull evaluation ($[3, 813/256]$ and $[12243/256, 48]$, nearest coprime numerators $P \in \{2, 4, 47, 49\}$) giving $d_{C_{256}}(51) = 211/256 > 1/2$, and added an explicit `require(d51_lo == Fraction(211, 256) and d51_hi == Fraction(211, 256) and st51 == "DECIDED", ...)` assertion in `cycle13_probe_v4.py` (`d_51:211/256` in `receipt_v4.txt`, also noted in [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md)); and (3) wrote $d_{C_{256}}(Q) \le \lvert Q/17 - 1\rvert$ for all odd $Q \ge 1$, restricting $\lvert Q/17 - 1\rvert < Q/17$ explicitly to odd $Q \ge 9$ (noting $d_{C_{256}}(1) = 1/17$). This supersedes the unrestricted `< Q/17` wording in Initial Review disposition `D2` above.
+- **D12 (Medium — Reconcile frozen source, docstrings, assertions, and guard-bit description) — Fixed:** Built and verified `/tmp/pi-m4-cycle13-probes-20261226/cycle13_probe_v4.py` (`46,090` bytes, SHA-256 `66d7acb13e9d61251260a8ddf7d65d152e690e0d46ce95aca8ed8939479b5167`) and `/tmp/pi-m4-cycle13-probes-20261226/receipt_v4.txt` (`2,538` bytes, SHA-256 `cfffd8093540537b52cbb6a24dd465afc230bcd633ddd89ff322858b49a6f344`, embedded verbatim in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.3) and reconciled every docstring, prose statement, and disposition with the exact Python code (superseding Initial Review dispositions `D6`, `D7`, `D9`):
+  1. `certified_abs_bounds_strict_sign(lo, hi, label)` enforces `require(lo <= hi, ...)` and `require((lo > 0 and hi > 0) or (lo < 0 and hi < 0), ...)` and returns `(min(abs(lo), abs(hi)), max(abs(lo), abs(hi)))`; `main()` now executes an explicit straddle-rejection check over `((-1, 1), (0, 1), (-1, 0))` verifying `AssertionError` is raised on each.
+  2. `eval_seq(seq, t_lo, t_hi, max_nodes=16384, ceiling_mult=None)` (no `keep_rows` parameter) returns `(summary_dict, rows)` where each per-row dict contains the 7 fields `"row"`, `"q_bits"`, `"st"`, `"exact"` (`d_lo == d_hi`), `"r_lo_bits"`, `"d_hi_lt_e_lo"`, and `"e_lo_gt_one"`.
+  3. `main()` now enforces the exact separate $16^{-4600}$-unit widths via `require(pi_width_units == 4602 and tau_width_units == 1, ...)` and `require(max_gamma_width_units == 1, ...)`, and `guard = 1 << 64` in `certified_gamma_scaled_int` is described accurately across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(1) & §9.3, [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) as **`64` internal binary guard bits** (scale factor `1 << 64`).
+  4. Updated `cycle13_probe_v4.py`'s module docstring to `"depth-3 cylinder-hull & endpoint oracle across odd 1 <= Q <= 301"` (removing `"periodic-word"`) and `independent_depth_oracle_d_c256`'s docstring to `"and all coprime numerators 0 <= p <= q (which cover [0, q] containing all scaled hulls)"`, matching its `range(0, q + 1)` loop verbatim.
+- **D13 (Medium — Per-row `exact` field & asserted `(S1-C)` unclosed rows `[16, 17, 18]`) — Fixed:** Added `"exact": d_lo == d_hi` to each row dictionary returned by `eval_seq` in `cycle13_probe_v4.py`, asserted `s1c_unclosed_rows == [16, 17, 18]` via `require(...)`, emitted `unclosed_rows=[16, 17, 18]` on `PART_B_PI_S1C` in `receipt_v4.txt`, and labeled the zero-hit column/summaries as **certified exact zeros** across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2) & §9.3, [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **D14 (Low — Power-of-two ceiling `bit_length()` convention) — Fixed:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(2) to state accurately that `CTRL-4a` (`34` bits $< \operatorname{bit\_length}(2^{34}) = 35$), `CTRL-4b` (`66` bits $< \operatorname{bit\_length}(2^{66}) = 67$), and `CTRL-3` (`46,654` bits $< \operatorname{bit\_length}(2^{46654}) = 46655$) reach the highest integer bit-length strictly below their $2^{4 M_1 + 2}$ ceiling (i.e. lower ratio in $[2^{4 M_1 + 1}, 2^{4 M_1 + 2}]$, demonstrating sharpness within a factor of $2$ where $2^{4 M_1 + 2} > 128$), superseding the imprecise "attain the bit-length" phrasing.
+- **D15 (Low — Require $Q_n > 17$ in the $17 \mid Q_n$ non-primitive carry example) — Fixed:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3) to specify "$17 \mid Q_n$ **with $Q_n > 17$**" so $P = Q_n / 17$ has $\gcd(P, Q_n) = Q_n / 17 > 1$ (retaining the $Q_n = 289$ witness).
+- **D16 (Medium — Restore $\lim_{n \to \infty} M(n) = 0$ & $n \ge 1$ in finite-prime-support collapse summary and $q \cdot c = M$ in slab inequality) — Fixed:** Restored "$M(n) - A(n) \in \mathbb{Z}[S^{-1}]$ ($\operatorname{den} \le C'(n+1)^D$, $D \in \mathbb{N}$) collapse under all-order [Hausdorff] complete monotonicity with $\lim_{n \to \infty} M(n) = 0$ to $M(n) = A(n)$ for all $n \ge 1$" in [`proof-plan.md`](../proof-plan.md) (Core row) and [`research-log.md`](../research-log.md) (Cycle 13 `Before`), and restored "for every $q \cdot c = M$" in $L_e(c) \ge \lVert M \theta\rVert_{\mathbb{R}/\mathbb{Z}}$ in [`proof-plan.md`](../proof-plan.md) (Scout row).
+- **I6 (Nonblocking — Distinguish trivial $1 / (17 \cdot 256^{\operatorname{ord}_Q(256)})$ finite-state floor from open useful power-law lower bounds) — Implemented:** Recorded the trivial finite-state floor $d_{C_{256}}(Q) > 0 \implies d_{C_{256}}(Q) \ge \frac{1}{17 \cdot 256^{\operatorname{ord}_Q(256)}}$ (verified via `require(...)` across all positive-distance odd $1 \le Q \le 1001$ in `cycle13_probe_v4.py`) and specified the open smooth-denominator question as a **useful power-law lower bound** $d_{C_{256}}(Q) \gg_S Q^{-\kappa}$ strong enough to beat the approximation error across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md).
+- **I7 (Nonblocking — Attach independently established $\sigma > \kappa$ error-rate requirement to both Scout family alternatives) — Implemented:** Restructured the Cycle 14 `#2` Scout decision sentence across [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) so **either** chosen $\pi / 4$ family—actual `(S1-D)` (whose observed $\sigma \approx +0.247$ is explicitly labeled empirical) or an alternative higher-$\sigma$ Hata/Rhin–Viola period integral—must supply **both** an independently established error bound $\lvert e_n\rvert \ll Q_n^{-\sigma}$ ($\sigma > \kappa$) along an unbounded subsequence **and** prime-square order lifting or primitive base-$256$ carry exclusion.
+- **Q1 (External bibliographic verification limitation) — Noted:** Acknowledged by reviewer as a non-blocking external-print-source limitation with mathematical application accepted (`0` open blocking questions).
+- **Delta-Recheck 2 Evidence Reconciliation Pass (`14:07:30Z`–`14:09:00Z`, `~1.5` min `< 2` min ceiling):** Verified line-by-line agreement between the caller dispositions above and the actual function names, signatures, dictionary keys, `require(...)` assertions, and docstrings in `/tmp/pi-m4-cycle13-probes-20261226/cycle13_probe_v4.py` (`46,090` bytes, `66d7acb13e9d61251260a8ddf7d65d152e690e0d46ce95aca8ed8939479b5167`, `0` floats via `ast.walk`, byte-identical stdout `receipt_v4.txt` `2,538` bytes `cfffd8093540537b52cbb6a24dd465afc230bcd633ddd89ff322858b49a6f344` under `python3 -W error` and `python3 -W error -O`), embedded §9.3 byte-for-byte equality, verbatim blockquote equality for both Initial Review (`cc5539ee...`) and Focused Recheck 1 (`016a4cd9...`), pure byte-prefix append on `docs/research-log.md` and `docs/agy-reports/m4-continuation-review.md` relative to `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203`, `.venv/bin/python -m unittest discover -s tests` (`39` tests), `.venv/bin/python tools/check_docs.py` (`130` tracked Markdown files), and `git diff --check`.
+
+### Focused Independent Acceptance Recheck 2 (`01a2b2b3-0c5c-7ff0-9a2d-efaa73298d0b`)
+
+- **Reviewer & isolation:** Fresh read-only ephemeral `gpt-6.3-astra` reviewer (`codex exec -m gpt-6.3-astra --ephemeral --json -s read-only --no-subagents --web-search disabled --no-read-memories`), thread `01a2b2b3-0c5c-7ff0-9a2d-efaa73298d0b` (strictly distinct from advisory exploration helper `01a2b272-8fd5-71a0-a085-7a9c68ba8b0a`, Initial Reviewer `01a2b28c-e679-7600-8649-9f0a779673ca`, and Focused Recheck 1 Reviewer `01a2b2a7-b03b-7ef2-acde-7950b06440c5`), `0` tool or shell invocations (`input_tokens: 137,695`, `output_tokens: 7,440`, elapsed `3m39s`), OpenAI weekly allowance meter `92% → 91%` remaining (`1` percentage point drop across Focused Recheck 2) from `2026-12-26T14:12:53.019558Z` to `2026-12-26T14:17:54.559988Z` on window `reset_at = 2027-01-02T04:13:57.000000Z` (`credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed).
+- **Reviewed packet:** `/tmp/pi-m4-cycle13-recheck2-20261226` (`diff.patch` `241,927` bytes, SHA-256 `9e07d177a3b4eb5ad8fd4ebc10083e891c973620bdddf75891e41355c322cf49`; `scope.json` SHA-256 `0816c81b702f7143778643fd0a60497120211eb24ada227337b71c55c498619c`; raw response `/tmp/pi-m4-cycle13-recheck2-20261226/review_response.md` `12,878` bytes, SHA-256 `7823737780011241394eb8db8eea7d9751446e88cbb8231c5b6eb323e36f1dbe`, without trailing newline).
+- **Verbatim reviewer output (`review_response.md`, byte-for-byte):**
+
+> # Research Cycle 13 — Focused Independent Acceptance Recheck 2
+>
+> ## 1. Verdict
+>
+> **Requires a small further correction before acceptance.**
+>
+> The principal mathematical results survive independent inspection. The revised probe addresses the substantive implementation defects from Recheck 1. However, the D11 repair contains an incorrect cylinder endpoint, the mathematical owner misidentifies a historical artifact, and two numerical descriptions exceed the precise certification performed by the probe.
+>
+> These defects do not invalidate the principal paper results or the finite screening decisions.
+>
+> | Obligation | Assessment |
+> |---|---|
+> | Shifted-Jacobi irrational critical avoider | Paper construction sound |
+> | Moving-prime polynomial-denominator rigidity | Paper proof sound, subject to Q1 |
+> | Accelerated-shadow exponential divergence | Established |
+> | Diagonal Padé coefficient-clearing barrier | Established |
+> | Primitive Cantor-distance solver | Enclosure and termination logic sound |
+> | Fixed-\(S\) exact-zero finiteness | Established |
+> | Unrestricted-cofactor obstruction | Established |
+> | Useful quantitative separation for actual approximants | Open |
+>
+> Universal visitation `V`, `H(Real.pi)`, cofinal supercritical BBP exceedance, M4, and `PiHexadecimalDisjunctivity` all remain **open**.
+>
+> ## 2. Verification of prior findings
+>
+> ### Focused Recheck 1 defects
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | D11 | **Partially resolved** | Universal bound, small-\(Q\) qualification, alignment hypothesis and numerical \(d(51)\) result are correct. The new endpoint derivation contains a transcription error. See D17. |
+> | D12 | **Resolved in implementation** | Function signatures, seven row fields, strict-sign rejection tests, exact width assertions, 64 binary guard bits and oracle descriptions agree with v4. A separate artifact-reference discrepancy remains in D18. |
+> | D13 | **Resolved** | The per-row `exact` field and explicit `[16, 17, 18]` assertion establish the claimed `(S1-C)` split. Certified exact zeros are appropriately distinguished from unresolved enclosures. |
+> | D14 | **Resolved** | The ceiling comparison correctly distinguishes the highest integer bit-length below a power of two from the bit-length of the ceiling itself. |
+> | D15 | **Resolved** | The nonprimitive example now requires \(17\mid Q\) and \(Q>17\). |
+> | D16 | **Resolved** | The relevant summaries restore \(\lim M(n)=0\), equality on \(n\ge1\), and the constraint \(q\cdot c=M\). |
+>
+> ### Focused Recheck 1 improvements
+>
+> **I6 — Implemented.** For odd \(Q>1\), a primitive remainder that continues through \(r=\operatorname{ord}_Q(256)\) transitions returns to its initial state. Otherwise a positive exterior or gap distance is encountered earlier. The rational endpoint formulas yield
+>
+> \[
+> d_{C_{256}}(Q)>0
+> \implies
+> d_{C_{256}}(Q)\ge\frac{1}{17\cdot256^r}.
+> \]
+>
+> The probe explicitly checks this floor on the stated positive-distance finite sample. The useful power-law question remains open throughout the current status documents.
+>
+> **I7 — Implemented.** Both proposed period-integral families now carry the independently established error-rate obligation. The observed `(S1-D)` exponent remains empirical. See I8 for an additional distinction concerning the order-lifting alternative.
+>
+> ### Initial Review defects
+>
+> | ID | Disposition |
+> |---|---|
+> | D1 | **Resolved.** Prime survival and the signed integral lower bound establish exponential product divergence. |
+> | D2 | **Substantively resolved.** The primitive-numerator distinction and corrected \(Q\ge9\) qualification are sound. See D17. |
+> | D3 | **Resolved.** All five controls use \(\max(2^{4M_1+2},128)\). |
+> | D4 | **Resolved.** Exact-zero finiteness and useful quantitative separation remain distinct. |
+> | D5 | **Resolved.** Both required comparisons are enforced at all twelve Padé indices. |
+> | D6 | **Resolved.** The strict-sign helper rejects zero-containing intervals, including the three dedicated negative tests. |
+> | D7 | **Resolved.** Indexed assertions and certified upper-ratio comparisons support the reported scout diagnostics. |
+> | D8 | **Resolved.** Empirical scaling is explicitly heuristic and separated from the Farey theorem. |
+> | D9 | **Resolved.** Exact widths `4602, 1, 1` are now enforced. |
+> | D10 | **Resolved.** Paper results, finite computations and absence of new Lean verification are distinguished. |
+>
+> ### Initial Review improvements and questions
+>
+> | ID | Disposition |
+> |---|---|
+> | I1 | **Implemented.** Explicit allowed-word and primitive-numerator quantifiers are present. |
+> | I2 | **Implemented.** The independent hull oracle and separate capped-solver and classifier checks are present. |
+> | I3 | **Implemented.** Post-transition cycle detection includes the closing transition at the cap. |
+> | I4 | **Implemented.** The general Lerch representation replaces the overbroad period classification. |
+> | I5 | **Implemented.** Retaining the solver at its existing cap and deferring Lean solver investment remain justified. |
+> | Q1 | Mathematical application accepted. External bibliographic verification remains limited. |
+> | Q2 | **Resolved.** The unrestricted hypothesis class is distinguished from a growth theorem about the particular constructed sequence. |
+> | Q3 | **Resolved.** Both \(L=8\) and \(L=16\) normalized controls and their respective delays are included. |
+>
+> ## 3. New or remaining defects
+>
+> ### D17 — Medium severity · Incorrect first-level cylinder endpoint in the D11 repair
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §9.1(3), accelerated-shadow conclusion.
+>
+> The displayed equality
+>
+> \[
+> 51\left[\frac1{17},\frac{1+15/17}{256}\right]
+> =
+> \left[3,\frac{813}{256}\right]
+> \]
+>
+> is false. Its displayed upper endpoint scales to
+>
+> \[
+> 51\frac{1+15/17}{256}=\frac{96}{256}<3.
+> \]
+>
+> The correct upper endpoint of the left cylinder is obtained from the leading digit \(15\) followed by the maximal Cantor tail \(16/17\).
+>
+> **Repair:**
+>
+> \[
+> 51\left[\frac1{17},\frac{15+16/17}{256}\right]
+> =
+> \left[3,\frac{813}{256}\right].
+> \]
+>
+> The reflected hull is correctly recorded as \([12243/256,48]\). Both relevant inner endpoints belong to the Cantor set. The nearest primitive candidates therefore give
+>
+> \[
+> d_{C_{256}}(51)=4-\frac{813}{256}
+> =\frac{211}{256}>\frac12.
+> \]
+>
+> The conclusion, v4 assertion, receipt and Recheck 1 disposition are correct. Only the displayed derivation needs correction.
+>
+> **Confidence:** High in both finding and repair.
+>
+> ### D18 — Low severity · Historical probe filename and hash mismatch
+>
+> **Location:** `docs/m4-non-bbp-candidate-bases.md` §9 introductory paragraph.
+>
+> The supersession list identifies Recheck 1's historical `v3` artifact as `cycle13_probe_v4.py` with hash prefix `ef759c9e...`.
+>
+> The §9.3 inventory and review record consistently identify that hash as belonging to `cycle13_probe_v3.py`. The current v4 hash begins `66d7acb1...`.
+>
+> **Repair:** Change the historical filename in the introduction to `cycle13_probe_v3.py`. Preserve the existing historical hash and receipt references.
+>
+> This affects artifact traceability. The current frozen v4 inventory otherwise agrees across the supplied documents.
+>
+> **Confidence:** High.
+>
+> ### D19 — Low severity · Exact numerical bit-length descriptions exceed the implemented checks
+>
+> **Location:** §9.1(3), §9.3 probe docstring and Part A shadow and Padé loops, with corresponding numerical summaries in the handoff, plan and research log.
+>
+> The implementation computes
+>
+> ```python
+> err_lo, _ = certified_abs_bounds_strict_sign(...)
+> prod_lo = q_den * err_lo
+> ```
+>
+> and similarly
+>
+> ```python
+> err_eval_lo, _ = certified_abs_bounds_strict_sign(...)
+> eval_form_lo = d_eval * err_eval_lo
+> ```
+>
+> The recorded integer bit-lengths are those of the **floored lower endpoints**. The upper endpoints are discarded.
+>
+> Consequently, the receipt directly certifies the reported lower-endpoint bit-lengths `33 → 324` and `1257`. It does not independently certify that the corresponding true quantities have exactly those integer bit-lengths. Even a very narrow enclosure can theoretically cross a power-of-two boundary.
+>
+> The exponential divergence proofs and all twelve Padé comparisons remain valid.
+>
+> **Smallest repair:** Qualify these measurements as bit-lengths of floored certified lower bounds in the mathematical owner and abbreviated summaries. Alternatively, retain both endpoints and require matching floored integer bit-lengths before reporting exact values.
+>
+> The documentation-only qualification avoids another probe revision. The stronger implementation alternative is untested.
+>
+> **Confidence:** High in the certification distinction. No evidence suggests that the actual numerical values differ.
+>
+> ## 4. Nonblocking improvements
+>
+> ### I8 — Distinguish the two Cycle 14 Scout mechanisms by their quantitative strength
+>
+> **Location:** §9.2(3) queue, active Scout priority, handoff and research-log decision.
+>
+> The repaired common approximation-rate requirement is appropriate. The two accompanying arithmetic alternatives have different established consequences.
+>
+> The proposed carry exclusion gives, writing \(x=(W+y)/256^k\) with \(y\in C_{256}\),
+>
+> \[
+> |Qx-P|
+> >
+> \frac{(2-16/17)Q}{256^k}
+> \ge
+> \frac{18}{17\cdot256}Q^{-\kappa}.
+> \]
+>
+> Combined with \(|e_n|\ll Q_n^{-\sigma}\), \(\sigma>\kappa\), on the same subsequence with \(Q_n\to\infty\), this suffices for divergence of the desired ratio.
+>
+> The existing prime-square order-lifting obstruction establishes strict positivity. Its quantitative consequence currently available in the packet can be exponentially weaker.
+>
+> **Recommendation:** Explicitly describe prime-square lifting as a candidate mechanism requiring a further quantitative estimate before advancement. Require both estimates on the same growing-denominator subsequence.
+>
+> This is a low-cost clarification of the future decision criterion. The existing text proposes a screen and makes no explicit assertion that ordinary order lifting already proves the power-law result.
+>
+> ## 5. Open questions or missing evidence
+>
+> ### Q1 — External bibliographic verification remains limited
+>
+> The Blaschke uniqueness and Hilbert irreducibility applications are mathematically appropriate. The supplied material does not independently establish the exact chapter-level attributions to Rudin, Duren and Lang.
+>
+> The smallest resolving evidence would be the relevant chapter excerpts or a supervisor-supplied bibliographic confirmation. This remains a nonblocking source-verification limitation.
+>
+> **No additional acceptance-blocking questions beyond D17–D19.**
+>
+> ## 6. Coverage and limitations
+>
+> I inspected the supplied five-file staged patch against baseline `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203` on `m4/bbp-5adic`, including both earlier reviewer responses, caller dispositions, embedded v4 source and receipt, upstream mathematical context and supplied Lean excerpts.
+>
+> The caller identifies the current patch as `241,927` bytes with SHA-256 `9e07d177a3b4eb5ad8fd4ebc10083e891c973620bdddf75891e41355c322cf49`.
+>
+> **Direct mathematical and implementation inspection** covered the Rodrigues normalization, boundary terms, density domination, greedy steering, fixed-point recurrence and rounding, signed-moment interpolation, zero propagation, irreducibility argument, Bézout degree bound, accelerated-shadow prime survival and integral estimate, Padé first-entry primes and Parseval constant, primitive cylinder recurrence and enclosure logic, periodic detection, order lifting and adversarial-cofactor congruence.
+>
+> The supplied upstream Lean consumers retain their required cofinal hypotheses. No new Lean declarations or dependency changes appear in the patch.
+>
+> ### Guides supplied in full and applied
+>
+> | Guide | Caller-supplied SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> **Caller evidence only:** Artifact hashes and byte identity, both Python execution modes, AST float inspection, earlier reviewer-response extraction, 39 passing tests, 130-document validation, append checks, Git whitespace checks, meter readings and thread provenance. I did not independently execute or authenticate these receipts.
+>
+> **Zero tool or shell invocations.** No filesystem access, Git operations, network access, builds, probes, usage-meter readings, delegation or modifications occurred.
+>
+> **Final disposition:** Hold Cycle 13 acceptance pending correction of D17–D19 and focused verification of those corrections. The principal mathematical results and existing finite solver remain worth retaining.
+
+### Caller Dispositions for Focused Recheck 2 (`01a2b2b3-0c5c-7ff0-9a2d-efaa73298d0b`)
+
+- **D17 (Medium — Left depth-1 cylinder upper endpoint in $Q = 51$ hull derivation) — Fixed:** Corrected `51\cdot[\frac{1}{17}, \frac{1 + 15/17}{256}] = [3, \frac{813}{256}]` to `51\cdot[\frac{1}{17}, \frac{15 + 16/17}{256}] = [3, \frac{813}{256}]` in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3) (`51 * (15 + 16/17) / 256 = 3 * 271 / 256 = 813 / 256`).
+- **D18 (Low — Historical `v3` filename in §9 opening paragraph) — Fixed:** Corrected the historical supersession entry in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9's opening paragraph (and §9.3) so `ef759c9e...` (`bba40a0e...`) is attributed to `cycle13_probe_v3.py`, `66d7acb1...` (`cfffd809...`) to `cycle13_probe_v4.py`, and active `3afcac6a...` (`33469c19...`) to `cycle13_probe_v5.py`.
+- **D19 (Low — Lower- vs. upper-endpoint bit-length certification on shadow & Padé products) — Fixed in both implementation and prose:** Built and verified `/tmp/pi-m4-cycle13-probes-20261226/cycle13_probe_v5.py` (`46,732` bytes, SHA-256 `3afcac6ad959fd7c5fa4ccddc3e8ddaa449462f9f786de265040d2eb4b8d4f22`, `receipt_v5.txt` `2,576` bytes, SHA-256 `33469c1993ef978463d4560f158b21d34f4fe516c612614ba2a4a108d4b5406a`, embedded verbatim in [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.3), retaining both `err_lo, err_hi` (resp. `err_eval_lo, err_eval_hi`) and enforcing `require(prod_lo > 1 and prod_lo_bits == prod_hi_bits, ...)` across all `9 / 9` shadow indices $N \in \{4, 8, \dots, 36\}$ (`lo_hi_bits_eq:9/9` in `receipt_v5.txt`) and `require(d_eval > h_m and eval_form_lo > 1 and eval_form_lo_bits == eval_form_hi_bits, ...)` across all `12 / 12` Padé indices $1 \le m \le 12$ (`lo_hi_bits_eq:12/12` in `receipt_v5.txt`), while updating the probe docstring, [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.1(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md) (noting floored lower-bound bit-lengths on historical `v1`), and [`research-log.md`](../research-log.md) to describe these explicitly as matching floored lower- and upper-enclosure integer bit-lengths.
+- **I8 (Nonblocking — Distinguish quantitative power-law strength of primitive carry exclusion from qualitative prime-square order lifting on the same $Q_n \to \infty$ subsequence) — Implemented:** Updated [`m4-non-bbp-candidate-bases.md`](../m4-non-bbp-candidate-bases.md) §9.2(3), [`proof-plan.md`](../proof-plan.md), [`m4-handoff.md`](../m4-handoff.md), and [`research-log.md`](../research-log.md) to require both the independently established error bound $\lvert e_n\rvert \ll Q_n^{-\sigma}$ ($\sigma > \kappa$) and the primitive depth-$k = \lceil (1 + \kappa)\log_{256} Q_n \rceil$ carry exclusion **on the same growing-denominator subsequence ($Q_n \to \infty$)** (yielding $d_{C_{256}}(Q_n) \ge \frac{18}{17 \cdot 256} Q_n^{-\kappa}$ and $d_{C_{256}}(Q_n)/\lvert e_n\rvert \to \infty$), while noting explicitly that prime-square order lifting currently establishes only qualitative positivity $d_{C_{256}}(Q_n) > 0$ (with an exponentially weak finite-state floor) and would require a separate quantitative power-law lower-bound estimate before advancing past `Gate 2`.
+- **Q1 (External bibliographic verification limitation) — Noted:** Nonblocking source-verification limitation acknowledged (`0` blocking open questions).
+- **Delta-Recheck 3 Evidence Reconciliation Pass (`14:19:00Z`–`14:20:20Z`, `~1.3` min `< 2` min ceiling):** Verified historical `v1/v2/v3/v4` vs. active `v5` filename/hash traceability across all 5 files (`0` mismatched version pairs), embedded §9.3 `cycle13_probe_v5.py` (`46,732` bytes, `3afcac6a...`, `0` floats via `ast.walk`, byte-identical stdout `receipt_v5.txt` `2,576` bytes `33469c19...` under `python3 -W error` and `python3 -W error -O`) byte-for-byte equality, verbatim blockquote equality for Initial Review (`cc5539ee...`), Focused Recheck 1 (`016a4cd9...`), and Focused Recheck 2 (`78237377...`), pure byte-prefix append on `docs/research-log.md` and `docs/agy-reports/m4-continuation-review.md` relative to `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203`, `.venv/bin/python -m unittest discover -s tests` (`39` tests), `.venv/bin/python tools/check_docs.py` (`130` tracked Markdown files), and `git diff --check`.
+
+### Focused Independent Acceptance Recheck 3 (`01a2b2bb-8733-76f1-b669-6c60e2616041`)
+
+- **Reviewer & isolation:** Fresh read-only ephemeral `gpt-6.3-astra` reviewer (`codex exec -m gpt-6.3-astra --ephemeral --json -s read-only --no-subagents --web-search disabled --no-read-memories`), thread `01a2b2bb-8733-76f1-b669-6c60e2616041` (strictly distinct from advisory exploration helper `01a2b272-8fd5-71a0-a085-7a9c68ba8b0a`, Initial Reviewer `01a2b28c-e679-7600-8649-9f0a779673ca`, Focused Recheck 1 Reviewer `01a2b2a7-b03b-7ef2-acde-7950b06440c5`, and Focused Recheck 2 Reviewer `01a2b2b3-0c5c-7ff0-9a2d-efaa73298d0b`), `0` tool or shell invocations (`input_tokens: 144,300`, `output_tokens: 5,069`, elapsed `2m20s`), OpenAI weekly allowance meter `91% → 91%` remaining (`0` points drop across Focused Recheck 3; `92% → 91%` = `1` percentage point total drop across Cycle 13) from `2026-12-26T14:21:52.436880Z` to `2026-12-26T14:25:25.788369Z` on window `reset_at = 2027-01-02T04:13:57.000000Z` (`credit_balance = 31793.4978140000` unchanged, `0` banked resets redeemed).
+- **Reviewed packet:** `/tmp/pi-m4-cycle13-recheck3-20261226` (`diff.patch` `264,673` bytes, SHA-256 `83dbd69233818a5fe23f495556e22f9d760b4498372c8dd60c7fd635cd41df30`; `scope.json` SHA-256 `e1306799410e335ccf9e0e63fbe4d5fc3dd64bb1ff875cb32e1f16f3eb238742`; raw response `/tmp/pi-m4-cycle13-recheck3-20261226/review_response.md` `10,834` bytes, SHA-256 `44293b16031e69ff3ff59bc812d12646e32dc28e6e405486b949885b677cb370`, without trailing newline).
+- **Verbatim reviewer output (`review_response.md`, byte-for-byte):**
+
+> # Research Cycle 13 — Focused Independent Acceptance Recheck 3
+>
+> ## 1. Verdict
+>
+> **Ready for acceptance at the stated `Gate 0`–`Gate 1` scope.**
+>
+> All 19 previously identified defects are resolved in the current packet. All eight prior improvements are implemented. I found no new acceptance-blocking defect or mathematical regression.
+>
+> The shifted-Jacobi construction, polynomial-denominator Hausdorff rigidity theorem, accelerated-shadow divergence proof, Padé coefficient-clearing obstruction, and Cantor-distance results survive independent inspection.
+>
+> Universal visitation `V`, `H(Real.pi)`, cofinal supercritical BBP exceedance, M4, and `PiHexadecimalDisjunctivity` remain **open**.
+>
+> ## 2. Verification of prior findings
+>
+> ### Focused Recheck 2
+>
+> | ID | Disposition | Independent assessment |
+> |---|---|---|
+> | D17 | **Resolved** | The corrected cylinder endpoint, reflected hull, primitive minimum and executable assertion agree. |
+> | D18 | **Resolved** | The historical v3, v4 and active v5 filename/hash associations agree across the supplied documents. |
+> | D19 | **Resolved** | Both endpoint bit-lengths are computed and compared at every required index. The receipt and current summaries accurately describe the certification. |
+> | I8 | **Implemented** | Both quantitative estimates must hold on the same growing-denominator subsequence. Ordinary prime-square lifting is explicitly distinguished from the required power-law separation. |
+>
+> **D17 — Independent endpoint calculation.** In `docs/m4-non-bbp-candidate-bases.md` §9.1(3), the corrected left cylinder gives
+>
+> \[
+> 51\frac{15+16/17}{256}=\frac{813}{256}.
+> \]
+>
+> Reflection gives the right hull \([12243/256,48]\). Both inner endpoints belong to the Cantor set. The neighboring primitive integers therefore establish
+>
+> \[
+> d_{C_{256}}(51)
+> =4-\frac{813}{256}
+> =\frac{211}{256}>\frac12.
+> \]
+>
+> The v5 assertion and receipt agree with this calculation.
+>
+> **D18 — Artifact traceability.** The §9 introduction, §9.3 inventory, handoff, research log and operative review dispositions consistently associate the following artifacts.
+>
+> | Version | Script SHA-256 prefix | Receipt SHA-256 prefix |
+> |---|---|---|
+> | v3 | `ef759c9e` | `bba40a0e` |
+> | v4 | `66d7acb1` | `cfffd809` |
+> | v5 | `3afcac6a` | `33469c19` |
+>
+> The earlier discrepancies survive only in explicitly historical review material, with subsequent corrections recorded.
+>
+> **D19 — Certification logic.** The embedded v5 source retains both absolute-error endpoints, multiplies by the applicable positive denominator, floors each product, and requires equal integer bit-lengths. Monotonicity of flooring and integer bit-length makes this sufficient to certify the true enclosed quantity's integer bit-length.
+>
+> - All nine shadow indices \(N=4,8,\ldots,36\) enforce the comparison, with strictly increasing reported bit-lengths from 33 to 324.
+> - All twelve Padé indices \(1\le m\le12\) enforce the comparison alongside \(D_m>H_m\) and the strict linear-form lower bound. The reported value at \(m=12\) is 1,257 bits.
+>
+> The `lo_hi_bits_eq:9/9` and `lo_hi_bits_eq:12/12` receipt fields agree with the loop ranges and mandatory checks. Historical v1 measurements are appropriately qualified.
+>
+> **I8 — Quantitative consumer.** Writing \(x=(W+y)/256^k\), with \(y\in C_{256}\), the proposed primitive carry exclusion implies
+>
+> \[
+> |Qx-P|>
+> \frac{(2-16/17)Q}{256^k}
+> \ge\frac{18}{17\cdot256}Q^{-\kappa}.
+> \]
+>
+> Combined with \(|e_n|\ll Q_n^{-\sigma}\), \(\sigma>\kappa\), on the same subsequence with \(Q_n\to\infty\), this yields the required divergent ratio. The revised documents correctly preserve both obligations and the empirical status of the observed `(S1-D)` exponent.
+>
+> ### Earlier defects D1–D16
+>
+> | ID | Disposition | Verification |
+> |---|---|---|
+> | D1 | Resolved | Reduced-denominator prime survival and the signed integral lower bound establish exponential product divergence. |
+> | D2 | Resolved | Primitive and unrestricted numerator distances are distinguished. |
+> | D3 | Resolved | All five controls use \(\max(2^{4M_1+2},128)\). |
+> | D4 | Resolved | Fixed-\(S\) exact-zero finiteness and useful quantitative separation remain distinct. |
+> | D5 | Resolved | Both Padé comparisons are required at every index through 12. |
+> | D6 | Resolved | Strict-sign verification and three zero-containing interval rejection tests are present. |
+> | D7 | Resolved | Indexed diagnostics and certified upper-ratio checks support the stated finite observations. |
+> | D8 | Resolved | Heuristic scaling is distinguished from the proved Farey estimate. |
+> | D9 | Resolved | Exact enclosure widths `4602, 1, 1` are enforced. |
+> | D10 | Resolved | General paper arguments, finite computations and Lean verification are separately attributed. |
+> | D11 | Resolved | The universal primitive bound, \(Q\ge9\) qualification, alignment hypothesis and full \(Q=51\) calculation are correct. |
+> | D12 | Resolved | Current function signatures, seven row fields, guard-bit description, oracle scope and assertions agree. |
+> | D13 | Resolved | The executable explicitly requires unclosed `(S1-C)` rows `[16, 17, 18]`. |
+> | D14 | Resolved | The observations establish sharpness within a factor of two, with correct ceiling bit-length conventions. |
+> | D15 | Resolved | The nonprimitive example requires \(17\mid Q\) and \(Q>17\). |
+> | D16 | Resolved | The finite-support collapse retains the limit and positive-index hypotheses. The slab inequality retains \(q\cdot c=M\). |
+>
+> ### Earlier improvements and questions
+>
+> | ID | Disposition |
+> |---|---|
+> | I1 | Implemented. Allowed words and primitive numerators are explicitly quantified. |
+> | I2 | Implemented. The independent cylinder-hull oracle and separate capped-solver and classifier tests are present. |
+> | I3 | Implemented. Post-transition repetition detection includes the closing transition at the cap. |
+> | I4 | Implemented. The general Lerch representation is appropriately qualified. |
+> | I5 | Implemented. The finite solver is retained at its current cap, with further Lean solver investment deferred. |
+> | I6 | Implemented. The explicit finite-state floor is distinguished from useful power-law separation. |
+> | I7 | Implemented. Both candidate approximation families carry the independently established error-rate obligation. |
+> | Q1 | Mathematical application accepted. External bibliographic precision remains independently unverified. |
+> | Q2 | Resolved. The unrestricted hypothesis class is distinguished from a growth theorem about the particular constructed sequence. |
+> | Q3 | Resolved. Both normalized \(L=8\) and \(L=16\) controls are included. |
+>
+> ## 3. New or remaining defects
+>
+> **None identified.**
+>
+> In particular, the D17–D19 repairs introduce no consequential mathematical, executable-logic, or cross-document factual regression.
+>
+> The general Padé obstruction remains correctly limited to the stated coefficient-clearing normalization. The finite post-evaluation comparisons do not establish an unrestricted asymptotic cancellation theorem.
+>
+> ## 4. Nonblocking improvements
+>
+> ### I9 — Explicitly identify the mixed-prefix denominator in the compressed Core summary
+>
+> **Location:** `docs/proof-plan.md`, current M4 priorities, Core row, Cycle 12 Level 2.5 Audit summary.
+>
+> The abbreviated expression \(\liminf s^{-1}\log\operatorname{den}\ge2\) appears adjacent to the polynomial coefficient-denominator statement. The underlying §8.2(3) argument establishes exponential growth for the mixed-prefix denominator.
+>
+> **Recommendation:** Specify the argument explicitly in the summary, for example
+>
+> \[
+> \liminf_{s\to\infty}\frac1s
+> \log\operatorname{den}
+> \bigl(17S_s^{(M_3)}+M_3(s+1)\bigr)\ge2.
+> \]
+>
+> This inexpensive documentation clarification would prevent readers from applying the exponential-growth statement to individual coefficient denominators. The cited mathematical owner already establishes the correct result. This is nonblocking and the proposed wording is unexecuted.
+>
+> ## 5. Open questions or missing evidence
+>
+> ### Q1 — External bibliographic verification remains limited
+>
+> The Blaschke uniqueness and positive-integer Hilbert irreducibility applications are mathematically appropriate. The supplied packet does not independently authenticate the exact chapter-level attributions to Rudin, Duren and Lang.
+>
+> Relevant chapter excerpts or supervisor-supplied bibliographic confirmation would settle that remaining source-verification uncertainty. It does not block the present mathematical acceptance.
+>
+> **No new open questions or acceptance-blocking evidence gaps identified.**
+>
+> ## 6. Coverage and limitations
+>
+> I inspected the supplied five-file staged patch on `m4/bbp-5adic` against baseline `9bb9a14039f33fe7fab76da6d55f7f42fe2d2203`, including the three earlier reviews, caller dispositions, embedded v5 source and receipt, upstream mathematical context and supplied Lean excerpts.
+>
+> The caller identifies the patch as 264,673 bytes with SHA-256 `83dbd69233818a5fe23f495556e22f9d760b4498372c8dd60c7fd635cd41df30`.
+>
+> Direct inspection covered the Rodrigues normalization and boundary terms, density domination, greedy steering, fixed-point enclosures, signed-moment interpolation, zero propagation, irreducibility and Bézout arguments, accelerated-shadow prime survival and integral estimate, Padé first-entry primes and Parseval constant, primitive cylinder recurrence, enclosure and termination logic, order lifting, adversarial cofactors, and the revised quantitative consumer.
+>
+> The supplied Lean consumers retain their unproved cofinal hypotheses. No Lean or dependency changes appear in the patch.
+>
+> ### Guides supplied in full and applied
+>
+> | Guide | Caller-supplied SHA-256 |
+> |---|---|
+> | `AGENTS.md` | `aa0b5e94a46bb193dafac12c70c874858fc5f503f86425015a85158bb501c4bc` |
+> | `docs/gemini-review.md` | `aa856abbedc38d74427347cc2a78702632ddb287e3bd7a725c8b7919b4894b22` |
+> | `docs/code-reviews/lean-adversarial-review-prompt.md` | `5e1ed89a9548069129a6ca36272679c7f608b255767dc656e92363937c89e289` |
+> | `docs/code-reviews/lean-proof-strategy-and-tooling-review.md` | `01bfcae91c73174f7a6b7c88aac7df8174e4283db5b7d8ae580fcd6963b7c251` |
+>
+> **Caller evidence only.** Artifact hashes and byte identity, both Python execution modes, AST float inspection, previous reviewer-response extraction, 39 passing tests, 130-document validation, append checks, Git whitespace checks, meter readings and thread provenance were supplied by the caller. I did not independently execute or authenticate them.
+>
+> **Zero tool or shell invocations.** No filesystem access, Git operations, network access, builds, probes, usage-meter readings, delegation or modifications occurred.
+>
+> **Final disposition.** Accept Cycle 13 at its stated research scope. Nineteen prior defects are resolved, eight prior improvements are implemented, one new nonblocking clarification is identified, and no acceptance-blocking questions remain.
+
+### Caller Dispositions for Focused Recheck 3 (`01a2b2bb-8733-76f1-b669-6c60e2616041`)
+
+- **D1–D19, I1–I8, Q1–Q3:** All `19` defects (`D1–D19`) and all `8` prior nonblocking improvements (`I1–I8`) verified resolved/implemented (`0` remaining defects; `Q2–Q3` resolved and `Q1` accepted mathematically as a nonblocking external-print-source limitation, `0` blocking open questions).
+- **I9 (Nonblocking — Explicit mixed-prefix denominator argument in compressed Cycle 12 Core summary) — Implemented:** Updated `(\liminf s^{-1}\log\operatorname{den} \ge 2)` to `(\liminf s^{-1}\log\operatorname{den}(17 S_s^{(M_3)} + M_3(s+1)) \ge 2)` in [`proof-plan.md`](../proof-plan.md) (`#current-m4-priorities`, Core row). Only this single nonblocking `I9` clarification and factual acceptance-closeout metadata updates in [`m4-handoff.md`](../m4-handoff.md), [`research-log.md`](../research-log.md), and this review record follow Focused Recheck 3.
