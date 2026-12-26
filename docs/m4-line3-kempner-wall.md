@@ -37,7 +37,7 @@ the exact first unsupported implication sealing every route:
    $\rho_{\mathrm{BBP}}(\log 2) = 1/\log 2 > 1$); an apparent super-Liouville trap
    at $n = 2^{k-1}$ (formal exponent $\frac{3\log 2}{1+\log 2} \approx 1.228 > 1$)
    cancels $S_n$ identically and collapses back to $\mu(\kappa) = 2$.
-   (c) Because $v_2(\operatorname{lcm}(1,\dots,N)) = \lfloor \log_2 N \rfloor = o(N)$,
+   (c) Because $v_2(\mathrm{lcm}(1,\dots,N)) = \lfloor \log_2 N \rfloor = o(N)$,
    **no** integral linear form $\int_0^1 \frac{P_N(t)}{2-t}\,dt$ (even with arbitrary
    Rukhadze/Hata/Marcovecchio prime elimination) can gain a linear $2$-adic saving
    against $2^M$; crossing it against $\kappa$'s dyadic truncations always demands
@@ -177,9 +177,9 @@ Write the zero-initialized $\log 2$ orbit as $y_n = u_n / v_n$ in lowest terms (
    congruence*
    $$p y_n \equiv 2^n \sum_{r=1}^H \frac{1}{r 2^r} \pmod p.$$
    *Because every partial sum $C_H := \sum_{r=1}^H \frac{1}{r 2^r} > 0$ is strictly positive,
-   all primes $p > \max(\operatorname{num}(C_H), H)$ in $(n/(H+1), n/H]$ divide $v_n$
+   all primes $p > \max(\mathrm{num}(C_H), H)$ in $(n/(H+1), n/H]$ divide $v_n$
    (in particular $858/858$ top-octave odd primes $p \in (n/2, n]$ divide $v_n$ for
-   $n \le 120$). Letting $H \to \infty$ alongside $v_n \mid \operatorname{lcm}(1, \dots, n)$
+   $n \le 120$). Letting $H \to \infty$ alongside $v_n \mid \mathrm{lcm}(1, \dots, n)$
    yields $\log v_n = \psi(n) - o(n) = n + o(n)$ unconditionally.*
 2. *Because $1 - y_n = (v_n - u_n)/v_n$ shares the exact reduced denominator $v_n$ with
    $y_n$ (so $v_p(1 - y_n) = v_p(y_n) = -v_p(v_n)$ for all $p \mid v_n$), and because
@@ -216,11 +216,11 @@ combination / differencing of $y_n$, yields a contradiction:
    nontrivial linear combination $\sum_{j=0}^N a_j y_j$ ($P_N(t) = \sum_{j=0}^N a_j t^j \in \mathbb{Z}[t]$,
    $P_N(2) \neq 0$) maps via $R_j = \int_0^1 \frac{t^j}{2-t}\,dt$ directly to an integral
    linear form in $\log 2$:
-   $$P_N(2) \log 2 - Q_N = I_N := \int_0^1 \frac{P_N(t)}{2 - t}\,dt, \qquad D_N Q_N \in \mathbb{Z}, \quad D_N \mid \operatorname{lcm}(1, \dots, N).$$
+   $$P_N(2) \log 2 - Q_N = I_N := \int_0^1 \frac{P_N(t)}{2 - t}\,dt, \qquad D_N Q_N \in \mathbb{Z}, \quad D_N \mid \mathrm{lcm}(1, \dots, N).$$
 
 **Proposition 1.4 (Universal Sealing of All Integral Linear Forms Against $\kappa$):**
 *No sequence of integral linear forms $P_N(2)\log 2 - Q_N = I_N$ with $D_N Q_N \in \mathbb{Z}$
-and $D_N \mid \operatorname{lcm}(1, \dots, N)$—even with arbitrary Rukhadze, Hata, or
+and $D_N \mid \mathrm{lcm}(1, \dots, N)$—even with arbitrary Rukhadze, Hata, or
 Marcovecchio prime elimination—can contradict $\log 2 = \kappa - M/2^L$ by cross-multiplying
 against $\kappa$'s dyadic truncations $2^M \log 2 - A = O(2^{-M})$ ($M = 2^K$).*
 
@@ -228,8 +228,8 @@ against $\kappa$'s dyadic truncations $2^M \log 2 - A = O(2^{-M})$ ($M = 2^K$).*
 $2^M \log 2 - A = \varepsilon_M$ ($|\varepsilon_M| \asymp 2^{-M}$) gives the rational
 cross-determinant $\Delta := 2^M Q_N - A P_N(2) = P_N(2) \varepsilon_M - 2^M I_N$ with
 denominator dividing $D_N^{\mathrm{odd}} \cdot \max(1, 2^{v_2(D_N) - M})$, where
-$D_N^{\mathrm{odd}}$ is the odd part of $D_N$. Since $D_N \mid \operatorname{lcm}(1, \dots, N)$,
-$$v_2(D_N) \le v_2(\operatorname{lcm}(1, \dots, N)) = \lfloor \log_2 N \rfloor = o(N),$$
+$D_N^{\mathrm{odd}}$ is the odd part of $D_N$. Since $D_N \mid \mathrm{lcm}(1, \dots, N)$,
+$$v_2(D_N) \le v_2(\mathrm{lcm}(1, \dots, N)) = \lfloor \log_2 N \rfloor = o(N),$$
 so **no** prime-elimination scheme can produce a linear $2$-adic saving $v_2(D_N) \asymp N$;
 hence $D_N^{\mathrm{odd}} = D_N \cdot 2^{-o(N)}$. Forgetting the $2^{o(N)}$ factor, forcing
 $|D_N^{\mathrm{odd}} \Delta| < 1$ requires both $D_N |P_N(2)| 2^{-M} < 1/2$ and

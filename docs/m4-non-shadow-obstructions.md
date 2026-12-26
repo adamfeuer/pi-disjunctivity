@@ -130,7 +130,7 @@ comparison against $\mu(\pi)$ can contradict $\pi \in 3 + X_w$.
 To check whether rational approximations coming from the BBP series itself enter
 the polynomial-proximity regime of Chow–Varjú–Yu (*Counting rationals and
 diophantine approximation in missing-digit Cantor sets*, arXiv:2402.18395), let
-$$L_n := \operatorname{lcm}\{8k+1,\; 2k+1,\; 8k+5,\; 4k+3 : 0 \le k < n\}$$
+$$L_n := \mathrm{lcm}\{8k+1,\; 2k+1,\; 8k+5,\; 4k+3 : 0 \le k < n\}$$
 be the odd denominator bound of $y_n = u_n / D_n$ (so $D_n \mid L_n$).
 
 **Proposition 2.1 ($\log L_n \sim 6n$ and exact reduced denominator $\log Q_n = (\log 16 + 6)n + o(n)$, paper proof + checked repository bridge):**
@@ -244,9 +244,9 @@ computation for $\pi$ in base 5*, arXiv:2409.10097, September 2024) considered
 quadratic-integer powers $(1 \pm 2i)^2$ of norm $5$.
 
 **Proposition 3.1 (Gaussian norm-5 and Eisenstein norm-13 BBP identities, paper proof + check):**
-For any complex number $\lambda$ with $|\lambda| > 1$ and $\operatorname{Re}(1 - 1/\lambda) > 0$,
-$\operatorname{Re}(1 - 1/\lambda^2) > 0$, and
-$2\operatorname{Arg}(1 - 1/\lambda) - \operatorname{Arg}(1 - 1/\lambda^2) \in (-\pi, \pi)$,
+For any complex number $\lambda$ with $|\lambda| > 1$ and $\mathrm{Re}(1 - 1/\lambda) > 0$,
+$\mathrm{Re}(1 - 1/\lambda^2) > 0$, and
+$2\mathrm{Arg}(1 - 1/\lambda) - \mathrm{Arg}(1 - 1/\lambda^2) \in (-\pi, \pi)$,
 the principal-branch logarithm expansion $-\log(1-z) = \sum_{k=1}^\infty z^k/k$ gives
 $$\sum_{k=1}^\infty \left(\frac{1}{k \lambda^{2k}} - \frac{2}{k \lambda^k}\right) = \log\!\left(\frac{(1 - 1/\lambda)^2}{1 - 1/\lambda^2}\right) = \log\!\left(\frac{\lambda - 1}{\lambda + 1}\right).$$
 Specializing to two algebraic integers:
@@ -255,7 +255,7 @@ Specializing to two algebraic integers:
    $2\arctan(1/2) - \arctan(1/7) = \pi/4 \in (-\pi, \pi)$, yielding
    $$\sum_{k=1}^\infty \left(\frac{1}{k(1+2i)^{2k}} - \frac{2}{k(1+2i)^k}\right) = -\frac{1}{2}\log 2 + i\frac{\pi}{4},$$
    and taking imaginary parts gives the exact real base-5 series
-   $$\pi = 4 \sum_{k=1}^\infty \frac{\operatorname{Im}\!\bigl((1-2i)^{2k}\bigr) - 2 \cdot 5^k \operatorname{Im}\!\bigl((1-2i)^k\bigr)}{k \cdot 5^{2k}}.$$
+   $$\pi = 4 \sum_{k=1}^\infty \frac{\mathrm{Im}\!\bigl((1-2i)^{2k}\bigr) - 2 \cdot 5^k \mathrm{Im}\!\bigl((1-2i)^k\bigr)}{k \cdot 5^{2k}}.$$
 2. **Eisenstein norm-13 ($\lambda_{13} = 1 + 2i\sqrt{3} \in \mathbb{Z}[\frac{1+\sqrt{-3}}{2}]$, $|\lambda_{13}|^2 = 13$):**
    $\frac{\lambda_{13} - 1}{\lambda_{13} + 1} = \frac{3 + i\sqrt{3}}{4} = \frac{\sqrt{3}}{2} e^{i\pi/6}$,
    $2\arctan(\sqrt{3}/6) - \arctan(\sqrt{3}/45) = \pi/6 \in (-\pi, \pi)$, yielding
@@ -266,7 +266,7 @@ powers for $\pi$ in base 5) in `checker.py` section `[3]`.
 
 **Why these non-binary algebraic-integer BBP formulas do not crack `V`:**
 1. **No 1D contractive base-5 recurrence:** Because
-   $|\operatorname{Im}((1-2i)^k)| \asymp 5^{k/2}$, multiplying the real base-5
+   $|\mathrm{Im}((1-2i)^k)| \asymp 5^{k/2}$, multiplying the real base-5
    series by $5^n$ leaves tail terms of size $\sim 5^{n - k/2} / k \gg 1$ for
    $n < k < 2n - O(\log n)$, with exponential contraction beginning only for
    $k > 2n$ (`checker.py` verifies a peak term $1.979 \times 10^5$ at $n=20$,
@@ -374,11 +374,11 @@ structural barrier inside the rational-seed orbit $y_n^{(0)} = u_n / D_n \in \ma
 | --- | --- | --- |
 | Prime entry schedule | Single prime $3$, lacunary at $n = 3^k$ | All odd primes $p \le 8n+5$ linearly ($\log L_n \sim 6n$) |
 | Kick-free plateau length | $2 \cdot 3^k$ (grows exponentially) | $O(1)$ (new primes/kicks every step) |
-| Denominator period $\operatorname{ord}_{D_n}(b)$ | $\operatorname{ord}_{3^k}(2) = 2 \cdot 3^{k-1}$ | $\operatorname{ord}_{D_n}(16)$ explodes ($\approx 1.8 \times 10^9$ already at $n = 15$) |
-| Ratio (plateau / period) | **$= 3 \ge 1$** (verified $k=1..9$; 3 full uniform sweeps per scale) | **$O(1) / \operatorname{ord}_{D_n}(16) \to 0$** super-polynomially |
+| Denominator period $\mathrm{ord}_{D_n}(b)$ | $\mathrm{ord}_{3^k}(2) = 2 \cdot 3^{k-1}$ | $\mathrm{ord}_{D_n}(16)$ explodes ($\approx 1.8 \times 10^9$ already at $n = 15$) |
+| Ratio (plateau / period) | **$= 3 \ge 1$** (verified $k=1..9$; 3 full uniform sweeps per scale) | **$O(1) / \mathrm{ord}_{D_n}(16) \to 0$** super-polynomially |
 
 Because freezing existing prime residues mod $D_n$ requires stepping by
-$\operatorname{ord}_{D_n}(16)$ while new primes enter at every step $n$, the
+$\mathrm{ord}_{D_n}(16)$ while new primes enter at every step $n$, the
 Stoneham plateau mechanism collapses completely for non-lacunary rational forcing
 (including both $\pi$ and $\log 2 = \sum n^{-1} 2^{-n}$).
 
@@ -473,7 +473,7 @@ Exact values (`checker.py` section `[1]`):
    times. Hence $2$-adic congruences modulo $16^L$ impose zero sparsity on the
    digit block $\widetilde{M}_n$ of $\pi$.
 2. **Sub-critical sparse-set congruence for $\theta_{16} = \log(16/15)$:** Let
-   $L_n := \operatorname{lcm}(1, \dots, n)$ (so $\log L_n = \psi(n) = (1+o(1))n$
+   $L_n := \mathrm{lcm}(1, \dots, n)$ (so $\log L_n = \psi(n) = (1+o(1))n$
    by PNT), $P_n := L_n \sum_{k=1}^n 16^{n-k}/k \in \mathbb{Z}$, and write
    $\tilde{u}_n := L_n \{Y_n\} \in \mathbb{Z} \cap [0, L_n)$. Suppose
    $\theta_{16}$ eventually uses only digits in an allowed subset
@@ -516,7 +516,7 @@ Exact values (`checker.py` section `[1]`):
    $P_n^{\mathrm{fake}} = L_n Y_n^{\mathrm{fake}} \bmod 16^L \in \mathcal{A}_{n,L}(\{1,2\})$
    for all $n > N_0$ (verified in `checker.py` section `[2]` for $n = 1 \dots 40$).
    What this countermodel drops is both the **polynomial denominator**
-   $\operatorname{den}(c_k) = k$ and the specific slow-decaying positive forcing
+   $\mathrm{den}(c_k) = k$ and the specific slow-decaying positive forcing
    $c_k = 1/k$ (its $c_k$ decays exponentially and can change sign).
 
 ### 6.2 Expected-count rational-approximation Cantor-proximity no-go theorem for $\pi$

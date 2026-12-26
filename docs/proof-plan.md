@@ -1737,14 +1737,14 @@ resist every currently tested mechanism.
      many **squarefree ($e_p = 1$) rough primes** (even all consecutive primes)
      onto $\theta_{\mathrm{smooth}}$ or $\theta_{\mathrm{grow}}$ whenever
      $n_j \ge Q_j^{3+\varepsilon}$ (universal $s$-independent exponent via
-     AP-splitting mod $T_j = \operatorname{ord}_{Q_j}(b)$ + adaptive Weyl degree
+     AP-splitting mod $T_j = \mathrm{ord}_{Q_j}(b)$ + adaptive Weyl degree
      $d$; sub-polynomial $Q_j^{o(1)}$ for consecutive primes via Carmichael's
      $\lambda(Q_j)$, turning small $\lambda(Q_j)$ from a Korobov/BGK fatal
      obstruction into an asset).
    - **Crossing *both* $T \asymp L$ and $M_{\mathrm{sm}} \gg L$ elementarily (paper-proved, [m4-line1-two-tier-t-wall.md](m4-line1-two-tier-t-wall.md)):**
      LTE-Polynomialization + Weyl Degree-Reduction + Twisted Korobov (Theorem 1.6)
      gives a 100% elementary power saving for all $L \ge M_{\mathrm{sm}}^\delta$
-     and squarefree primes $p \le L^{2-2\varepsilon}$ with $\operatorname{ord}_p(b) \ge L$
+     and squarefree primes $p \le L^{2-2\varepsilon}$ with $\mathrm{ord}_p(b) \ge L$
      (allowing primes $p_j > n_j$ at entry), and $w$-averaged Weyl tightens Toy
      A1's universal exponent to **$5/2 + \varepsilon$** ($2 + \varepsilon$ for $s = 1$).
 3. **Self-Contained Transcendence of Carlitz $\theta_{\mathrm{deg},\mathbb{F}_q}$ (paper-proved, [m4-line2-toy-a2-carlitz.md](m4-line2-toy-a2-carlitz.md)):**
@@ -1765,7 +1765,7 @@ resist every currently tested mechanism.
 - **2026 headline theorems as black-box axioms fail universally ([m4-2026-playbook-audit.md](m4-2026-playbook-audit.md), [m4-cross-field-discovery-results.md](m4-cross-field-discovery-results.md)):**
   Schanuel ($\mathbb{C}, \mathbb{C}_2$), Grothendieck/André Period Conjectures,
   effective $abc$ (automatically vacuous via unconditional near-squarefreeness
-  $\log\operatorname{rad}(v_{n+1}) / \log v_{n+1} = 1 - O(n^{-1/2}) \to 1$),
+  $\log\mathrm{rad}(v_{n+1}) / \log v_{n+1} = 1 - O(n^{-1/2}) \to 1$),
   Vojta's Conjecture, ERH/GRH, CS/MPS rank, Mellin poles, Bourgain sum-product,
   and Berkovich/solenoid dynamics yield zero conditional bridges to $\pi$,
   $\log 2$, or non-automaticity.
@@ -1777,7 +1777,7 @@ resist every currently tested mechanism.
   Omitting just **3–6 wrapping top-octave primes** erases $100\%$ of $4C(n)$ and
   $F(n)$ avoidance coherence, so no truncated Sylow argument can separate $\pi$
   from $4C(n)$. Moving from $O(1)$ large primes to $\log 2$ hits a simultaneous
-  double squeeze $L \le N \ll T_N = \operatorname{ord}_{Q_N}(2) \le \lambda(Q_N) = Q_N^{o(1)} \ll Q_N^\varepsilon$
+  double squeeze $L \le N \ll T_N = \mathrm{ord}_{Q_N}(2) \le \lambda(Q_N) = Q_N^{o(1)} \ll Q_N^\varepsilon$
   (too short for AP-splitting and too small an order for Korobov/BGK at once).
 - **Sharpest 1-parameter non-automaticity wall ([m4-toys-a1-b1-b2.md](m4-toys-a1-b1-b2.md), [m4-line3-kempner-wall.md](m4-line3-kempner-wall.md)):**
   The hybrid $\exp$–Mahler Kempner problem collapses to **$\kappa - \log 2 \notin \mathbb{Z}[1/2]$**,

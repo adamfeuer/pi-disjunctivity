@@ -145,7 +145,7 @@ synthesis or conditional Lean probe bypasses the checks in section 5.
      $\tan(r\pi) \in \overline{\mathbb{Q}}$?
   2. *Carry-propagation additive combinatorics on $\log 2 = \sum \frac{1}{n 2^n}$:*
      When adding the terms $1/(n 2^n)$ in base $2$, each prime $p \le N$
-     contributes a periodic binary expansion of period $\operatorname{ord}_p(2)$.
+     contributes a periodic binary expansion of period $\mathrm{ord}_p(2)$.
      Can sum-product / Gowers-norm / Fourier-uniformity tools constrain the
      **carry chain** of adding $\Theta(N/\log N)$ periodic streams (passing
      Gate 1 by explicitly distinguishing $\log 2$ from the avoiding zero-sum

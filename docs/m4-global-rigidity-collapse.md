@@ -35,21 +35,21 @@ wall**:
      completely monotone sequence ($K = \infty$), $0 \le U_m - L_m \le 4^{1-m} c_0$
      (sharp on arcsine moments), forcing finite-prefix determinacy and
      finiteness of the set $\mathcal{M}(C, D, c_0)$ of completely monotone
-     rational sequences with fixed $c_0 > 0$ and $\operatorname{den}(c_m) \le C(m+1)^D$
-     for all $\limsup \operatorname{den}(c_m)^{1/m} < 2$.
+     rational sequences with fixed $c_0 > 0$ and $\mathrm{den}(c_m) \le C(m+1)^D$
+     for all $\limsup \mathrm{den}(c_m)^{1/m} < 2$.
    - **Theorem 2.2 (10-line elementary Leibniz collapse):** Any finite signed/complex
      measure on $[0, 1]$ with fixed polynomial denominator $Q(n) c_n \in \mathbb{Z}$
      ($n \ge n_0$) satisfies $c_n = P(n)/Q(n) \in \mathbb{Q}(n)$ for $n \ge 1$
      (zero complex analysis for $n_0 \le 1$, directly Lean-4-formalizable).
    - **Theorem 2.3 (global varying-denominator collapse):** Any finite
      signed/complex measure on $[0, 1]$ with *varying* rational denominators
-     $\operatorname{den}(c_n) \le A \rho^n$ ($\rho \le e^{0.005} \approx 1.00501$,
+     $\mathrm{den}(c_n) \le A \rho^n$ ($\rho \le e^{0.005} \approx 1.00501$,
      optimized to $\rho_0 \approx 1.0201$, covering **all polynomial** $O(n^D)$
      and **all subexponential** $e^{o(n)}$ denominators) must satisfy
      $c_n = P(n)/Q(n) \in \mathbb{Q}(n)$ for all $n \ge 1$ (poles strictly in
-     $\{\operatorname{Re}(s) < 0\}$).
+     $\{\mathrm{Re}(s) < 0\}$).
    - **Theorem 2.4 (sharpness at exponential odd denominators):** Allowing
-     exponential odd denominators $\operatorname{den}(c_n) = O(n^4 \cdot 16^n)$
+     exponential odd denominators $\mathrm{den}(c_n) = O(n^4 \cdot 16^n)$
      immediately restores $2^{\aleph_0}$ strictly completely monotone avoiding
      countermodels via S-fraction canonical-moment Cantor steering.
 
@@ -157,7 +157,7 @@ $|c(n)|_\infty \le C' (n+1)^{-\alpha}$ ($\alpha \in \mathbb{R}$).
   with $r > \max(D - \alpha, 0)$, then $c(z) = P_a(z)/Q(z)$ on each residue
   class $a \bmod 2^{k_0}$ ($\deg P_a \le \lfloor D - \alpha \rfloor$; single
   global rational function if globally analytic).
-- **(B — $S$-unit polynomial):** If $\operatorname{den}(c(n)) \le C(n+1)^D$
+- **(B — $S$-unit polynomial):** If $\mathrm{den}(c(n)) \le C(n+1)^D$
   supported on $s = |S|$ odd primes, $\alpha > 0$, and $c \in C^r(\mathbb{Z}_2)$
   with $r > s D - \alpha$, then **$c \equiv 0$ identically**. (For $S = \{3\}, \alpha = 2$,
   this forces $D \ge r + 2$, matching Theorem 1.1's $O(n^{r+K+3})$ within $+1$
@@ -170,10 +170,10 @@ $\Delta_{2^k}^r P(n) = r!\, 2^{rk} \Phi^r P(n, \dots, n+r2^k) \in \mathbb{Z}$
 with $v_2 \ge rk - O_r(1)$ and $|\cdot|_\infty = O_r(2^{\max(D-\alpha, 0) k})$,
 forcing $\Delta_{2^k}^r P(n) = 0$ for $k \ge k_0$, $0 \le n \le (4r+1)2^k$;
 apply Lemma 1.2 ($t_0 = 0$) on each $a \bmod 2^{k_0}$. For (B), if $r = 0 > s D - \alpha$
-then $\operatorname{den}(c(n))|c(n)|_\infty \le C^s C'(n+1)^{s D - \alpha} \to 0$
+then $\mathrm{den}(c(n))|c(n)|_\infty \le C^s C'(n+1)^{s D - \alpha} \to 0$
 forces $c(n) = 0$ for large $n$ and hence $c \equiv 0$ by continuity. For $r \ge 1$, on
 $2^k \le n \le (4r+1)2^k$, each $p \in S$ contributes at most $O(2^{Dk})$ to
-$L(n, k, r) := \operatorname{lcm}_{0 \le j \le r} \operatorname{den}(c(n+j2^k)) = O_r(2^{s D k})$,
+$L(n, k, r) := \mathrm{lcm}_{0 \le j \le r} \mathrm{den}(c(n+j2^k)) = O_r(2^{s D k})$,
 while $|\Delta_{2^k}^r c(n)|_\infty = O_r(2^{-\alpha k})$; since $r > s D - \alpha$,
 $\Delta_{2^k}^r c(n) = 0$ for $k \ge k_0$, and Lemma 1.2 ($t_0 = 1$) plus
 $c(n) \to 0$ forces $c \equiv 0$. $\square$
@@ -258,7 +258,7 @@ $2^{12}$ gives $A_0(z) c(z) - B_0(z) = 0$ on $2^{12}\mathbb{Z}_2$, hence
 identically on $\mathbb{Z}_2$ by the $2$-adic identity theorem. $\square$
 
 *(Note on naive Mahler-LCM bounds: direct product-formula comparison on
-$a_k = \Delta^k c(0)$ yields $R^k \le C(k+1) L_k$ where $L_k = \operatorname{lcm}_{j \le k} \operatorname{den}(c(j))$,
+$a_k = \Delta^k c(0)$ yields $R^k \le C(k+1) L_k$ where $L_k = \mathrm{lcm}_{j \le k} \mathrm{den}(c(j))$,
 which actual BBP functions escape because $B = e^{352/105} \approx 28.57 > 8$
 for $1/(8n+1)$ and $B = e^6 \approx 403.43 > 8$ for $A(n)$, verified through
 $k = 500$ in `verify_track8a.py` Test 2B. Theorems 1.3–1.4 bypass LCM blowup
@@ -277,13 +277,13 @@ range of $c_m$ given $(c_0, \dots, c_{m-1})$. Then:
 1. $0 \le U_m - L_m \le 4^{1 - m} c_0$ for all $m \ge 1$ (attained with exact
    equality on arcsine moments $c_k = c_0 4^{-k}\binom{2k}{k}$, where
    $U_m - L_m = c_0 \prod_{k=1}^{m-1} p_k(1 - p_k)$ with $p_k = \frac{1}{2}$).
-2. Whenever $\operatorname{den}(c_m) \le D_m < 2^{m-1}/\sqrt{c_0}$ for all
+2. Whenever $\mathrm{den}(c_m) \le D_m < 2^{m-1}/\sqrt{c_0}$ for all
    $m \ge M_0$ (covering all polynomial bounds $C(m+1)^D$ and all $\rho < 2$),
    $(c_m)$ is uniquely determined by $(c_0, \dots, c_{M_0 - 1})$. Thus the set
    $\mathcal{M}(C, D, c_0)$ of completely monotone rational sequences with
-   fixed $c_0 > 0$ and $\operatorname{den}(c_m) \le C(m+1)^D$ is **finite**
+   fixed $c_0 > 0$ and $\mathrm{den}(c_m) \le C(m+1)^D$ is **finite**
    (vs. Cycle 7's $2^{\aleph_0}$ countermodels at every finite $K < \infty$),
-   countable over all $\limsup \operatorname{den}(c_m)^{1/m} < 2$, and every
+   countable over all $\limsup \mathrm{den}(c_m)^{1/m} < 2$, and every
    Cycle-7-style tail perturbation starting at $n \ge M_0$ vanishes identically
    ($M_0 = 70$ for $C = 100, D = 10, c_0 = \frac{1867}{585}$; $M_0 = 103$ for $D = 14$).
 
@@ -308,7 +308,7 @@ $n \ge n_1 := \max(n_0, 1)$ (proved completely elementarily below—yielding
 $c_n = P(n)/Q(n)$ for all $n \ge 1$ with zero complex analysis whenever
 $n_0 \le 1$ and $Q$ has no roots in $\mathbb{Z}_{\ge 1}$, e.g. all odd $Q$ in
 Wall A), and in general the reduced rational function $R(s) = P(s)/Q(s)$ has
-all poles strictly in $\{\operatorname{Re}(s) < 0\}$, with $c_n = R(n)$ for
+all poles strictly in $\{\mathrm{Re}(s) < 0\}$, with $c_n = R(n)$ for
 all $n \ge 1$ and $c_0 = R(0) + \mu(\{0\})$.
 
 *Proof.* For $m > D$, the finite-difference Leibniz rule gives
@@ -319,13 +319,13 @@ $|(\Delta^m a)_{n_1}| \le C(n_1, Q, \mu) m^{-n_1} \to 0$ (as $n_1 \ge 1$).
 Integrality forces $(\Delta^m a)_{n_1} = 0$ for all $m \ge M$, so Newton's
 formula $a_{n_1+r} = \sum_{m=0}^{M-1} \binom{r}{m} (\Delta^m a)_{n_1} =: P(n_1+r)$
 gives a polynomial $P$ ($\deg P \le D$ from $|a_n| \le \|\mu\|_{\mathrm{TV}}|Q(n)|$).
-Extending to all $n \ge 1$ and poles in $\{\operatorname{Re}(s) < 0\}$ follows
+Extending to all $n \ge 1$ and poles in $\{\mathrm{Re}(s) < 0\}$ follows
 from the half-plane Blaschke vanishing argument in Theorem 2.3 Step 4 and
-boundedness of $F(s) = \int_{(0,1]} x^s\,d\mu(x)$ on $\{\operatorname{Re}(s) > 0\}$. $\square$
+boundedness of $F(s) = \int_{(0,1]} x^s\,d\mu(x)$ on $\{\mathrm{Re}(s) > 0\}$. $\square$
 
 *(This bypasses $G$-function theory entirely, which fails even on the strictly
 completely monotone rational sequence $c_n = \frac{1}{n^2 + 3n + 1}$ whose LCM
-grows super-exponentially as $\log\operatorname{lcm}_{n \le N}(n^2+3n+1) \sim N\log N$,
+grows super-exponentially as $\log\mathrm{lcm}_{n \le N}(n^2+3n+1) \sim N\log N$,
 Cilleruelo, *Compos. Math.* 147(4) (2011), 1129–1150; verified in Check 2.)*
 
 ### 2.3 Theorem 2.3: Global collapse of Wall A onto Wall C under varying denominators
@@ -333,19 +333,19 @@ Cilleruelo, *Compos. Math.* 147(4) (2011), 1129–1150; verified in Check 2.)*
 **Theorem 2.3 (Varying-Denominator Rationality Collapse — Wall A $\equiv$ Wall C; `verify_track8b.py` Check 3):**
 Let $\mu$ be any finite signed or complex Borel measure on $[0, 1]$ with
 $c_n := \int_{[0, 1]} x^n\,d\mu(x) \in \mathbb{Q}$ ($n \ge 1$) and
-$\operatorname{den}(c_n) \le A \rho^n$ for all $n \ge 1$ with
+$\mathrm{den}(c_n) \le A \rho^n$ for all $n \ge 1$ with
 $1 \le \rho \le e^{0.005} \approx 1.00501$ (optimized to $\rho_0 \approx 1.0141$
 under uniform Siegel and $\rho_0 \approx 1.0201$ under row-wise Bombieri–Vaaler
 Siegel; in particular **all polynomial bounds $O(n^D)$** and **all
 subexponential bounds $e^{o(n)}$**). Then there exists reduced
 $R(s) = P(s)/Q(s) \in \mathbb{Q}(s)$ with $\deg P \le \deg Q$, all roots of $Q$
-strictly in $\{\operatorname{Re}(s) < 0\}$, $c_n = R(n)$ for all $n \ge 1$, and
+strictly in $\{\mathrm{Re}(s) < 0\}$, $c_n = R(n)$ for all $n \ge 1$, and
 $c_0 = R(0) + \mu(\{0\})$.
 
 *Proof.*
 1. *Mellin normalization:* Set $M_0 := \lceil \|\mu\|_{\mathrm{TV}} \rceil + 1$
    and $F(s) := \frac{1}{M_0}\int_{(0, 1]} x^s\,d\mu(x)$, holomorphic on
-   $\{\operatorname{Re}(s) > 0\}$ with $|F(s)| < 1$ and $F(n) = p_n/q_n$
+   $\{\mathrm{Re}(s) > 0\}$ with $|F(s)| < 1$ and $F(n) = p_n/q_n$
    ($|p_n| \le q_n \le A_1 \rho^n$, $A_1 := M_0 A$).
 2. *Pigeonhole Siegel's Lemma:* Fix $\alpha = 10, d = 20$, large $L \ge 1$,
    $N = 10 L$, $V = 21(L+1)$ (so $\frac{N}{V-N} < 1$). Solve
@@ -359,7 +359,7 @@ $c_0 = R(0) + \mu(\{0\})$.
    solution with $\max |a_{i,j}| \le V B$.
 3. *Centered-disk Blaschke induction:* Set $\Phi(s) := P(s, F(s))$. Assuming
    $\Phi(1) = \dots = \Phi(n-1) = 0$ for $n \ge 10L + 1$, consider the disk
-   $D_n = \{|s - n| \le r\}$ ($r := n - \frac{1}{2}$, so $\operatorname{Re}(s) \ge \frac{1}{2}$
+   $D_n = \{|s - n| \le r\}$ ($r := n - \frac{1}{2}$, so $\mathrm{Re}(s) \ge \frac{1}{2}$
    and $|s| < 2n$ on $D_n$). On $\partial D_n$,
    $|\binom{s}{i}| \le \binom{2n+L}{L} \le (\frac{e(2n+L)}{L})^L$. Applying the
    Maximum Modulus Principle at $s = n$ to the holomorphic Blaschke quotient
@@ -372,12 +372,12 @@ $c_0 = R(0) + \mu(\{0\})$.
    and $\psi'(t) \le \frac{2}{21} + 0.1 - 1 < -\frac{1}{2}$ ($t \ge 10$), we
    get $L \psi(n/L) \le -\frac{n}{20}$, forcing the integer $q_n^{20}\Phi(n) = 0$
    for all $n \ge 10 L + 1$ once $L$ is chosen large enough.
-4. *Half-plane Blaschke vanishing:* On $\{\operatorname{Re}(s) \ge \frac{1}{2}\}$,
+4. *Half-plane Blaschke vanishing:* On $\{\mathrm{Re}(s) \ge \frac{1}{2}\}$,
    $\Psi(s) := \Phi(s)/(s+1)^L$ is bounded by $K_1$ and vanishes at every
    $k \ge 1$. For $B_m(s) := \prod_{k=1}^m \frac{s-k}{s+k-1}$,
    $|B_m(\frac{1}{2}+iy)| = 1$ and $\lim_{|s|\to\infty}|B_m(s)| = 1$, so
    Phragmén–Lindelöf gives $|\Psi(s_0)| \le K_1 \prod_{k=1}^m |\frac{s_0 - k}{s_0 + k - 1}|$
-   for $\sigma_0 = \operatorname{Re}(s_0) > \frac{1}{2}$. Since
+   for $\sigma_0 = \mathrm{Re}(s_0) > \frac{1}{2}$. Since
    $|\frac{s_0 - k}{s_0 + k - 1}|^2 = 1 - \frac{4\sigma_0 - 2}{k} + O(k^{-2})$,
    letting $m \to \infty$ gives $\Psi \equiv 0$, hence $P(s, F(s)) \equiv 0$.
 5. *Hilbert's Irreducibility Theorem:* Some irreducible factor
@@ -387,7 +387,7 @@ $c_0 = R(0) + \mu(\{0\})$.
    Serre, *Lectures on the Mordell–Weil Theorem*, §9.6–9.7) supplies infinitely
    many $n \ge 1$ where $Q(n, y)$ is irreducible of degree $e \ge 2$ over
    $\mathbb{Q}$, contradicting $F(n) \in \mathbb{Q}$. Hence $e = 1$, so
-   $F(s) \in \mathbb{Q}(s)$; boundedness on $\{\operatorname{Re}(s) > 0\}$ and
+   $F(s) \in \mathbb{Q}(s)$; boundedness on $\{\mathrm{Re}(s) > 0\}$ and
    Dominated Convergence give all claims. $\square$
 
 ### 2.4 Theorem 2.4: Sharpness countermodel at exponential odd denominators
@@ -401,10 +401,10 @@ $c_n := f_n + s_n$ satisfies:
 1. full complete monotonicity $(-1)^j \Delta^j c_n > 0$ for all $n, j \ge 0$
    (canonical moments $p_m \in [0.27, 0.73]$);
 2. BBP-rate $O(n^{-2})$ decay $c_n = \frac{5}{64 n^2} + O(n^{-3})$;
-3. strictly odd exponential denominators $\operatorname{den}(s_n) = O(16^n)$,
-   $\operatorname{den}(c_n) = O(n^4 \cdot 16^n)$ (in Check 4, using the sharper
+3. strictly odd exponential denominators $\mathrm{den}(s_n) = O(16^n)$,
+   $\mathrm{den}(c_n) = O(n^4 \cdot 16^n)$ (in Check 4, using the sharper
    witness scaling $Q_m = \lfloor 300/W_{\mathrm{mom}} \rfloor + 1$ gives
-   $\operatorname{den}(s_{14})^{1/14} \approx 22.10$ at $m = 14$);
+   $\mathrm{den}(s_{14})^{1/14} \approx 22.10$ at $m = 14$);
 4. uncountably many transcendental $\theta = \frac{16}{15} + \theta_s$ with
    all post-radix hex digits in $\{1, \dots, 14\}$ (permanently avoiding `0`
    and `F`), and initialized orbit $y_0 = 0$ permanently avoiding
@@ -450,7 +450,7 @@ subcases:
   $W_{m+1} \in [\frac{1}{2}, 1.25] \cdot 16^{-(k+2)}$ inside $S(C_{k+1})$,
   advancing to $k' = k + 1$.
 Since $p_k(1 - p_k) \ge 0.1971 > 5.08^{-1}$, $Q_m = O(5.08^m)$ odd gives
-$\operatorname{den}(s_m) \mid 3^m Q_m = O(15.25^m) = O(16^m)$, and
+$\mathrm{den}(s_m) \mid 3^m Q_m = O(15.25^m) = O(16^m)$, and
 $\tilde{s}_0 = \frac{1}{35}$ starts the induction with zero carries when added
 to $\frac{16}{15} = 1.\overline{1}_{16}$ and tail $< 0.0035$. $\square$
 

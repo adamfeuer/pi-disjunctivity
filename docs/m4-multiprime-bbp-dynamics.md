@@ -132,9 +132,9 @@ $v_p(R_m) > 0$ is an accidental pre-pole numerator factor at $p = 17, m = 3$
 For 1-prime Stoneham $\alpha_{b,c} = \sum_{k \ge 1} c^{-k} b^{-c^k}$
 ($\gcd(b,c) = 1$), Bailey–Crandall (2002, *Exp. Math.* 11, 527–546) obtain
 $b$-normality because each kick-free plateau has length
-$(c-1)c^k \ge \operatorname{ord}_{c^k}(b)$ (complete periods). Once $s \ge 2$
+$(c-1)c^k \ge \mathrm{ord}_{c^k}(b)$ (complete periods). Once $s \ge 2$
 primes interact, denominators grow as $D_N \asymp N^s$ with
-$\operatorname{ord}_{D_N}(b) \asymp N^s$, while plateaus stay $\le N \approx D_N^{1/s}$
+$\mathrm{ord}_{D_N}(b) \asymp N^s$, while plateaus stay $\le N \approx D_N^{1/s}$
 ($N^{s-1}$ times shorter than a single period).
 
 ### 3.1 Theorem A (Elementary multi-prime incomplete geometric progression bound)
@@ -152,9 +152,9 @@ $$\left|\sum_{n=0}^{L-1} e\!\left(\frac{a b^n}{M}\right)\right| \ll_{b, S, \delt
 (where $\sigma > 0$ since $d > 1/\delta \implies \delta > \frac{1}{d} > \frac{1}{d+1}$ and $d\delta > 1$).*
 
 **Proof.**
-1. *Simultaneous LTE base period:* Set $t_r := \operatorname{ord}_{p_r}(b)$ for
-   odd $p_r$, $t_r := \operatorname{ord}_4(b) \in \{1, 2\}$ if $p_r = 2$, and
-   $t_0 := \operatorname{lcm}(t_1, \dots, t_s)$. Put
+1. *Simultaneous LTE base period:* Set $t_r := \mathrm{ord}_{p_r}(b)$ for
+   odd $p_r$, $t_r := \mathrm{ord}_4(b) \in \{1, 2\}$ if $p_r = 2$, and
+   $t_0 := \mathrm{lcm}(t_1, \dots, t_s)$. Put
    $s_r' := v_{p_r}(b^{t_0} - 1) \ge 1$ ($\ge 2$ if $p_r = 2$).
 2. *Simultaneous degree-$d$ truncation:* Set
    $a_r := \max(s_r', \lceil e_r/(d+1) \rceil)$, $j_r := a_r - s_r' \ge 0$, and
@@ -179,7 +179,7 @@ $$\left|\sum_{n=0}^{L-1} e\!\left(\frac{a b^n}{M}\right)\right| \ll_{b, S, \delt
    $$c_1(b, S, d)\, M^{\frac{1}{d+1}} \le \prod_{e_r > d a_r} p_r^{e_r - d a_r} \le Q_d(w) \le d! \prod_{e_r > d a_r} p_r^{e_r - d a_r} \le d!\, M^{\frac{1}{d+1}}.$$
    (`checker.py` `[1C-1]` verifies exact degree-$d$ polynomialization and
    $Q_d$ bounds across 8 diverse cases including unbalanced/boundary exponents,
-   base 16, $p = 2$, and the prime-order resonance $3 \mid \operatorname{ord}_7(2)$.)
+   base 16, $p = 2$, and the prime-order resonance $3 \mid \mathrm{ord}_7(2)$.)
 4. *Weyl differencing & $L > M$ block-splitting:* If $L < 2 t_0 P$, the bound is
    trivial since $M^{1/(d+1)}/L \gg 1$. Otherwise $\frac{L}{2 t_0 P} \le Z_w \le \frac{3 L}{2 t_0 P}$,
    so $t_0 P \cdot Z_w^{1+\varepsilon} \le (\frac{3}{2})^{1+\varepsilon} L^{1+\varepsilon} / (t_0 P)^\varepsilon \le (\frac{3}{2})^{1+\varepsilon} L^{1+\varepsilon}$
@@ -235,7 +235,7 @@ in (1) and $K(N) = O_s(\log N)$ in (2).
   On $I_j'$, $b^n \theta \equiv \frac{A_j b^{n-n_0}}{D_j} + O(N^{-2}) \pmod 1$
   with $S_{\mathrm{all}}$-smooth denominator $D_j \le N^s$ (for (1),
   $D_j = \prod_{r=1}^s p_r^{\lfloor \log_{p_r} n_0 \rfloor} \le N^s$; for (2),
-  $D_j = \operatorname{lcm}_r c_r^{\lfloor \log_{c_r} n_0 \rfloor} \le \prod_{r=1}^s n_0 = n_0^s \le N^s$).
+  $D_j = \mathrm{lcm}_r c_r^{\lfloor \log_{c_r} n_0 \rfloor} \le \prod_{r=1}^s n_0 = n_0^s \le N^s$).
   Write $\frac{h A_j}{D_j} = \frac{a_j}{M_j}$ in lowest terms ($\gcd(a_j, M_j)=1$):
   - *Case (1) — Smallest-Prime Non-Cancellation Lemma:* For $p_1 = \min S$ and
     $e_1 = \lfloor \log_{p_1} n_0 \rfloor$, any $S$-smooth $m \le n_0$ divisible
@@ -280,7 +280,7 @@ in (1) and $K(N) = O_s(\log N)$ in (2).
 Interpolating $\Theta_b(y) := \sum_{P^+(m) \le y,\; \gcd(m, b) = 1} \frac{1}{m b^m}$
 from Stoneham ($y = 3$) to $\frac{1}{2}\log 3$ ($y \to \infty$ for $b = 2$) exposes five sharp
 regimes (and fails Cycle 4's Priority 1C transfer gate to dense-prime $\pi$):
-1. **Regime 0 ($s = 1$, Stoneham):** $L \ge \operatorname{ord}_{D_N}(b)$ —
+1. **Regime 0 ($s = 1$, Stoneham):** $L \ge \mathrm{ord}_{D_N}(b)$ —
    complete periods (Bailey–Crandall 2002).
 2. **Regime 1 (Fixed $s = O(1)$, M1/M2/M3):** $D_N \asymp N^s$,
    $L \approx D_N^{1/s}$ ($\delta = 1/s > 0$) — proved unconditionally by

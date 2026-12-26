@@ -47,7 +47,7 @@ Cycle 4 Proposition 6.1(3) constructed an avoiding rational-orbit countermodel
 $Y_n^{\mathrm{fake}}$ with $y_0 = 0$ and $D_n \mid L_n$, leaving open whether
 combining **strict positivity**, **slow BBP-rate decay** $c_n \asymp 1/n^2$,
 **monotonicity/convexity**, and **odd polynomial denominators**
-$\operatorname{den}(c_n) = O(n^D)$ forces density (or rules out $\mu(\theta) = 2$).
+$\mathrm{den}(c_n) = O(n^D)$ forces density (or rules out $\mu(\theta) = 2$).
 The mechanism below resolves that question sharply in the negative.
 
 For any integer $r \ge 1$, the denominator $q_r := 16^r + 1$ is **odd**.
@@ -74,7 +74,7 @@ $\theta$ with $\mu(\theta) = \infty$; see §1.4), a positive $(16^r + 1)$-dipole
 **Base forcing.** Set
 $$t_n := \frac{1}{(8n+1)(8n+5)}, \qquad f_n := 16 t_n - t_{n+1} \qquad (n \ge 0).$$
 Then $t_0 = \frac{1}{5}$, $t_1 = \frac{1}{117}$,
-$\operatorname{den}(f_n) \mid (8n+1)(8n+5)(8n+9)(8n+13)$ is odd and $O(n^4)$,
+$\mathrm{den}(f_n) \mid (8n+1)(8n+5)(8n+9)(8n+13)$ is odd and $O(n^4)$,
 and
 $$f_n = \int_0^1 z^{8n} G(z)\,dz, \qquad G(z) := \frac{(16 - z^8)(1 - z^4)}{4} > 0 \quad (z \in (0, 1)),$$
 so $f_n$ is completely monotone with exact BBP leading asymptotic
@@ -114,8 +114,8 @@ $y_0 = 0$, $y_{n+1} = \{16 y_n + c_n\}$ satisfy simultaneously:
 3. **Strictly odd polynomial denominators for both $c_n$ and $y_n$:** At
    $n = 0$, $s_0 = \sigma_0 = 0$ gives $c_0 = f_0 = \frac{1867}{585}$, $y_0 = 0$,
    and $y_1 = \frac{112}{585}$ (all odd). For every $n \ge 1$,
-   $$\operatorname{den}(c_n) \mid \operatorname{den}(f_n)\bigl(16^{r_K(n)}+1\bigr)\bigl(16^{r_K(n)+1}+1\bigr) = O(n^{2K+8}),$$
-   $$\operatorname{den}(y_{n+1}) \mid 5(8n+9)(8n+13)\bigl(16^{r_K(n)}+1\bigr)\bigl(16^{r_K(n)+1}+1\bigr) = O(n^{2K+6}),$$
+   $$\mathrm{den}(c_n) \mid \mathrm{den}(f_n)\bigl(16^{r_K(n)}+1\bigr)\bigl(16^{r_K(n)+1}+1\bigr) = O(n^{2K+8}),$$
+   $$\mathrm{den}(y_{n+1}) \mid 5(8n+9)(8n+13)\bigl(16^{r_K(n)}+1\bigr)\bigl(16^{r_K(n)+1}+1\bigr) = O(n^{2K+6}),$$
    all odd (in particular $O(n^{10})$ and $O(n^8)$ for $K = 1$).
 4. **Exact weighted sum, transcendence, and $\mu(\theta) = 2$:**
    $$\theta := \sum_{n=0}^{\infty} c_n 16^{-n} = \frac{16}{5} + \sum_{m=m_0}^{\infty} b_m 16^{-m} = 3 + \sum_{m=1}^{m_0-1} 3 \cdot 16^{-m} + \sum_{m=m_0}^{\infty} (3 + b_m) 16^{-m}.$$
@@ -140,10 +140,10 @@ $y_0 = 0$, $y_{n+1} = \{16 y_n + c_n\}$ satisfy simultaneously:
   $s_n$, either $m = n$ or $m - r_K(m) = n$, so monotonicity of $r_K$ and
   Condition 3 yield $r_K(n) \le r_K(m) \le r_K(n) + 1$. Since
   $16^{r_K(n)} < 16^{R_K + 1} n^{K+2}$, clearing denominators gives the exact
-  odd divisibility bounds for $\operatorname{den}(c_n)$ ($O(n^{2K+8})$) and,
+  odd divisibility bounds for $\mathrm{den}(c_n)$ ($O(n^{2K+8})$) and,
   since every active dipole in $\sigma_n$ satisfies $n < m$ and
   $m - r_K(m) \le n$ (hence $r_K(m - r_K(m)) \le r_K(n) \le r_K(m) \le r_K(m-r_K(m))+1 \le r_K(n)+1$),
-  the exact odd divisibility bound for $\operatorname{den}(y_{n+1})$ ($O(n^{2K+6})$).
+  the exact odd divisibility bound for $\mathrm{den}(y_{n+1})$ ($O(n^{2K+6})$).
 - *Weighted sum and orbit:* Non-negativity allows grouping
   $\sum_{n \ge 0} s_n 16^{-n}$ by $m \ge m_0$, giving
   $\sum_{m \ge m_0} b_m 16^{-m}$ by Dipole Identity 1. Grouping
@@ -184,13 +184,13 @@ $y_0 = 0$, $y_{n+1} = \{16 y_n + c_n\}$ satisfy simultaneously:
    every $n \ge m_0$, all active dipoles touching $n$ share the *single*
    denominator $16^{r_1(n)} + 1 = O(n^3)$.
    - With cubic base $t_n = \frac{3}{5(2n+1)(2n+3)}$ ($f_n \sim \frac{9}{4n^2}$,
-     $\operatorname{den}(f_n) = O(n^3)$, and $K = 1$ strict decrease holds a
+     $\mathrm{den}(f_n) = O(n^3)$, and $K = 1$ strict decrease holds a
      fortiori since $f_n - f_{n+1} = \frac{3}{10}\int_0^1 z^{2n}(16-z^2)(1-z^2)^2\,dz$
-     is $\approx 9.6\times$ larger than the BBP base): $\operatorname{den}(c_n) = O(n^6)$,
-     $\operatorname{den}(y_n) = O(n^5)$ (all odd, single-denominator divisibility
+     is $\approx 9.6\times$ larger than the BBP base): $\mathrm{den}(c_n) = O(n^6)$,
+     $\mathrm{den}(y_n) = O(n^5)$ (all odd, single-denominator divisibility
      asserted in `checker.py`), $y_{n+1} \in [\frac{4}{25}, \frac{4}{15})$.
    - With BBP base $t_n = \frac{1}{(8n+1)(8n+5)}$ ($f_n \sim \frac{15}{64 n^2}$):
-     $\operatorname{den}(c_n) = O(n^7)$, $\operatorname{den}(y_n) = O(n^5)$ (all odd,
+     $\mathrm{den}(c_n) = O(n^7)$, $\mathrm{den}(y_n) = O(n^5)$ (all odd,
      single-denominator divisibility asserted in `checker.py`),
      $y_{n+1} \in [\frac{112}{585}, \frac{4}{15})$.
    - *Irrationality:* Between consecutive buffers lie unmodified Thue–Morse
@@ -215,11 +215,11 @@ $y_0 = 0$, $y_{n+1} = \{16 y_n + c_n\}$ satisfy simultaneously:
      (verified $\min_{500 \le n \le 1000} v_2(s_n) = 8$). Every dipole $m \ge 30$
      contributing to $s_n$ or active in $\sigma_n$ satisfies
      $m \in [n - v(n),\, n + r(m) - v(m)]$, where $m_{\max} < 2 m_{\min}$ for
-     all $n \ge 30$, so $r(m_{\max}) - r(m_{\min}) \le 1$; hence $\operatorname{den}(s_n)$
-     and $\operatorname{den}(\sigma_n)$ divide the product of at most two
+     all $n \ge 30$, so $r(m_{\max}) - r(m_{\min}) \le 1$; hence $\mathrm{den}(s_n)$
+     and $\mathrm{den}(\sigma_n)$ divide the product of at most two
      consecutive odd factors $(16^r + 1)$ ($r \in \{r(n)-1, r(n), r(n)+1\}$),
-     which is $O((n^4)^2) = O(n^8)$, yielding $\operatorname{den}(c_n) = O(n^{12})$
-     and $\operatorname{den}(y_{n+1}) = O(n^{10})$ (exact two-factor
+     which is $O((n^4)^2) = O(n^8)$, yielding $\mathrm{den}(c_n) = O(n^{12})$
+     and $\mathrm{den}(y_{n+1}) = O(n^{10})$ (exact two-factor
      divisibility asserted in `checker.py`), with exact Thue–Morse sum $\theta$
      ($\mu(\theta) = 2$);
    - active dipoles split into $n < m$ (positive sum $< \frac{1}{15}$) and
@@ -243,13 +243,13 @@ $m_k = 2^k$, $n_k = 2^{2^k} + 2^{k-1}$ ($v_2(n_k) = k-1$),
 $q_k := 16^{2^k} - 1 < n_k^4$, $s_{n_k} = 1/q_k \sim n_k^{-4}$
 ($s_{n_k} \le \frac{625}{255} n_k^{-4}$; `checker.py` Model 5) still
 give strictly positive decreasing odd-polynomial-denominator forcing
-($\operatorname{den}(c_n) = O(n^8)$), permanent avoidance
+($\mathrm{den}(c_n) = O(n^8)$), permanent avoidance
 $y_{n+1} \in [\frac{112}{585}, \frac{4}{15})$ (since the disjoint partition
 $\{d \ge 1 : v_2(d+n) = k-1\}$ of $\mathbb{Z}_{\ge 1}$ yields
 $\sum_{k=1}^K \frac{16^{(n - n_k)\bmod 2^k}}{16^{2^k}-1} = \sum_{d \ge 1,\, v_2(d+n) < K} 16^{-d} < \frac{1}{15}$),
 and irrational $\theta$. Moreover, because $2^k \mid 2^K$, the LCM collapses
-identically to $\operatorname{lcm}_{k \le K}(16^{2^k} - 1) = 16^{2^K} - 1 < n_K^4 \le n^4$,
-so even Model 5 has polynomial orbit denominators $\operatorname{den}(y_{n+1}) = O(n^6)$
+identically to $\mathrm{lcm}_{k \le K}(16^{2^k} - 1) = 16^{2^K} - 1 < n_K^4 \le n^4$,
+so even Model 5 has polynomial orbit denominators $\mathrm{den}(y_{n+1}) = O(n^6)$
 (whereas non-divisible periods without cancellation would blow up the LCM).
 **However**, $q_k \le n_k^D$ forces doubly exponential spacing
 $n_k \ge 16^{2^k/D}$, making $\theta$ **Liouville ($\mu(\theta) = \infty$)**
@@ -263,7 +263,7 @@ All 7 models plus the Variant B $n = 4096$ jump-boundary check were verified in
 exact `fractions.Fraction` arithmetic with zero floating-point drift
 (`receipt.txt` SHA-256 `f69f49ec...`, exit 0):
 
-| Model | $N$ | $K$-monotone | $\operatorname{den}(c_n)$ (odd) | $\operatorname{den}(y_n)$ (odd) | Verified $y_{n+1}$ range | $\theta$ status |
+| Model | $N$ | $K$-monotone | $\mathrm{den}(c_n)$ (odd) | $\mathrm{den}(y_n)$ (odd) | Verified $y_{n+1}$ range | $\theta$ status |
 | --- | ---: | --- | --- | --- | --- | --- |
 | **1 (Primary)** | 1500 | $K=1$ | $O(n^{10})$ | $O(n^8)$ | $[0.191453, 0.266422]$ | Transcendental, $\mu=2$ |
 | **2A** | 800 | $K=2$ | $O(n^{12})$ | $O(n^{10})$ | $[0.191453, 0.266421]$ | Transcendental, $\mu=2$ |
@@ -336,10 +336,10 @@ Every valid proof of `V` must therefore cross one of the **exact three global
 analytic/algebraic walls** broken by Theorem 1.1:
 1. **Wall A (Complete monotonicity $K = \infty$ + polynomial odd denominators):**
    $c_n = \int_0^1 x^n\,d\mu(x)$ for a positive Borel Hausdorff-moment measure
-   $\mu \ge 0$ on $[0,1]$ *jointly with* $\operatorname{den}(c_n) = O(n^D)$ odd.
+   $\mu \ge 0$ on $[0,1]$ *jointly with* $\mathrm{den}(c_n) = O(n^D)$ odd.
 2. **Wall B (Global $2$-adic continuity/analyticity on $\mathbb{Z}_2$ + polynomial odd denominators):**
    $n \mapsto c_n$ extends continuously (or locally analytically) to
-   $\mathbb{Z}_2$ *jointly with* $\operatorname{den}(c_n) = O(n^D)$ odd and
+   $\mathbb{Z}_2$ *jointly with* $\mathrm{den}(c_n) = O(n^D)$ odd and
    real BBP decay $c_n \asymp 1/n^2$ (`m4-two-adic-models.md` kept $\mathbb{Z}_2$-analyticity
    only with exponential odd denominators $3^{4n+12}$).
 3. **Wall C (Global rational-function forcing $c_n = R(n) \in \mathbb{Q}(n)$):**
@@ -351,14 +351,14 @@ analytic/algebraic walls** broken by Theorem 1.1:
    - *Track 8A (Wall B):* Determine whether any non-rational sequence
      $c_n \in \mathbb{Z}_{(2)}$ can simultaneously be globally continuous (or
      locally analytic) on $\mathbb{Z}_2$, have polynomial odd denominators
-     $\operatorname{den}(c_n) = O(n^D)$, and decay in $\mathbb{R}$ like
+     $\mathrm{den}(c_n) = O(n^D)$, and decay in $\mathbb{R}$ like
      $c_n \asymp 1/n^2$ (probing real+$2$-adic Pólya–Carlson / Mahler-basis
      rigidity: either prove such a sequence must be rational, collapsing Wall B
      directly onto Wall C, or construct a $\mathbb{Z}_2$-continuous polynomial-denominator
      avoiding countermodel!).
    - *Track 8B (Wall A):* Determine whether a non-rational Hausdorff moment
      sequence $c_n = \int_0^1 x^n\,d\mu(x)$ ($\mu \ge 0$ on $[0,1]$) can have
-     polynomial odd denominators $\operatorname{den}(c_n) = O(n^D)$ and produce
+     polynomial odd denominators $\mathrm{den}(c_n) = O(n^D)$ and produce
      an irrational avoiding $\theta$ (testing Stieltjes/Hankel/Bernstein
      positivity constraints vs. explicit non-rational completely monotone
      rational-moment constructions).

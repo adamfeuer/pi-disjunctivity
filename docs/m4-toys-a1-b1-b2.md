@@ -22,7 +22,7 @@ $y(m) = \max(\mathrm{minFac}(b+1), \lfloor \log_2\log_2\log_2 m \rfloor)$).
    $\theta_{\mathrm{grow}}(b; y)$,
    $$\theta = \theta_{\mathrm{sm}} + \sum_{j = 1}^\infty \frac{1}{p_j \, b^{n_j}},$$
    is **unconditionally base-$b$ normal and disjunctive** via arithmetic-progression
-   splitting mod $T_j = \operatorname{ord}_{Q_j}(b)$ + **adaptive Weyl degree
+   splitting mod $T_j = \mathrm{ord}_{Q_j}(b)$ + **adaptive Weyl degree
    $d \in \{2, \dots, \lceil 3s/2 \rceil\}$**, giving the **$s$-independent
    universal exponent $n_j \ge Q_j^{3 + \varepsilon}$** ($Q_j = \prod_{i=1}^j p_i$)—and
    even **sub-polynomial $n_j = Q_j^{o(1)}$** for consecutive primes via
@@ -48,13 +48,13 @@ $y(m) = \max(\mathrm{minFac}(b+1), \lfloor \log_2\log_2\log_2 m \rfloor)$).
 
 ## 1. Toy A1: First $e_p = 1$ Squarefree-Prime Normal BBP
 
-### 1.1 Exact AP-Splitting mod $T = \operatorname{ord}_Q(b)$ & LTE Shift Control
+### 1.1 Exact AP-Splitting mod $T = \mathrm{ord}_Q(b)$ & LTE Shift Control
 
 On a kick-free trimmed plateau $[n_0, n_1 - \Delta)$ (length $L$), write
 $h q(n_0) = h q_{\mathrm{sm}}(n_0) + h q_{\mathrm{rg}}(n_0)$ **additively**
 (preserving `smallest_prime_no_cancellation` and `growSmooth_no_cancellation`
 verbatim, even when growing $y(n_0)$ overtakes earlier $p_j$). With
-$Q = \prod_{n_i \le n_0} p_i$ and $T = \operatorname{ord}_Q(b)$, splitting
+$Q = \prod_{n_i \le n_0} p_i$ and $T = \mathrm{ord}_Q(b)$, splitting
 $k = T m + r$ ($0 \le r < T$, $0 \le m < L_r \approx L/T$) freezes the rough
 phase $b^{Tm+r} h q_{\mathrm{rg}}(n_0) \equiv b^r h q_{\mathrm{rg}}(n_0) \pmod 1$,
 reducing to a smooth exponential sum in base $b' = b^T$:
@@ -91,8 +91,8 @@ $$\inf_{\mu \in [1, s]} \max_{d \ge 2} \min\!\left(\frac{\mu}{d+1},\; 1 - \frac{
   small $T_j$ becomes an **asset**, yielding a 100% elementary proof for all
   consecutive primes.
 - **Hard wall of AP-splitting:** $T_j \asymp L$ (including true BBP $n_j = p_j$
-  where $\operatorname{ord}_{p_j}(b) \asymp p_j$), and adversarial resonance
-  $\operatorname{ord}_{M_{\mathrm{sm}}}(b) \mid T_j$ (`b=2, M=81, Q=163` gives
+  where $\mathrm{ord}_{p_j}(b) \asymp p_j$), and adversarial resonance
+  $\mathrm{ord}_{M_{\mathrm{sm}}}(b) \mid T_j$ (`b=2, M=81, Q=163` gives
   `AP-tri/L = 1.00000`).
 - **Python verification:** `/tmp/verify_toy_a1.py` (171 configs, `max ratio = 1.000000`,
   adaptive-$d$ minima `0.3333333333` and `0.2500000000`) and

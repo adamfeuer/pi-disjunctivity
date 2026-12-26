@@ -35,9 +35,9 @@ At the same time, the audit establishes **three sharp new quantitative/structura
 facts** that tighten the project's obstruction map and pinpoint the exact
 remaining targets:
 1. **Unconditional near-squarefreeness kills effective $abc$ on Wall C:** For
-   every Wall-C orbit with $v_{n+1} \mid \operatorname{lcm}(1, \dots, cn + O(1))$
+   every Wall-C orbit with $v_{n+1} \mid \mathrm{lcm}(1, \dots, cn + O(1))$
    and $\log v_{n+1} = \lambda n + o(n)$,
-   $\log\operatorname{rad}(v_{n+1}) / \log v_{n+1} = 1 - O(n^{-1/2}) \to 1$
+   $\log\mathrm{rad}(v_{n+1}) / \log v_{n+1} = 1 - O(n^{-1/2}) \to 1$
    unconditionally (exact $q_{abc} \approx 0.37\text{–}0.45 \ll 1$), rendering
    effective $abc$ automatically satisfied and vacuous.
 2. **Exact asymptotic reach of the Cycle 5 `Stoneham/` smooth-BBP engine:**
@@ -64,13 +64,13 @@ remaining targets:
 | Track / Playbook Mechanism | Target(s) Tested | Countermodel Seal | Exact First Unsupported Implication | Minimal Missing Bridge Lemma |
 | --- | --- | --- | --- | --- |
 | **1. Schanuel ($\mathbb{C}, \mathbb{C}_2$), GPC/AGPC, Tensor Rank** | (a) $\pi \notin 3 + K_w$<br>(b) $\pi, \log 2 \notin \mathcal{M}_2$<br>(c) $2$-adic $H(16)$ at $z=16$ | $\mu_w$-a.e. $\xi \in 3 + K_w$ is alg. indep. of $\overline{\mathbb{Q}}(e, \log p, \mathcal{P}^{\mathrm{exp}})$ with $\mu = 2, w_d = d$; $K_{\mathrm{TM}}(z)$ satisfies $(-255)Y^*(16) = 16(H(16)-K_{\mathrm{TM}}(16))$ in $\mathbb{Z}_2$ | (a) Digit omission forces a finite algebraic/exponential/motivic relation.<br>(b) $H(1/16)=D(1/16)$ gives $D$ a motive or joint finite $(\theta,\sigma_2)$-rank.<br>(c) $2$-automatic $K$ makes $Y(16)$ a $2$-Mahler value. | Value-level differential–Mahler disjointness ($H(\alpha) \neq D(\alpha)$ despite $\theta \circ \sigma_2 = 2\,\sigma_2 \circ \theta$); or Archimedean-to-$2$-adic coupling ($y_n \in [0,1)$) + hybrid $\exp_2$/Mahler independence. |
-| **2. Effective $abc$ & Vojta's Conjecture** | (a) $\pi \notin 3 + K_w$<br>(b) Subspace non-automaticity<br>(c) Wall-C orbits / carries $P_n(16)$ | $3 + (K_w \cap \mathrm{Bad})$ has full $\dim_H$; $\xi_{\mathrm{TM}}$ satisfies stammering $S$-unit inequalities ($\delta' = 1/2$); Wall-C has $\operatorname{rad}(v_{n+1}) = v_{n+1}^{1-O(n^{-1/2})}$ ($q_{abc} \approx 0.4$) | Replacing $\alpha \in \overline{\mathbb{Q}}$ by transcendental $\pi, \log 2$ in a $\overline{\mathbb{Q}}$-divisor $D$; or expecting $v_{n+1}$ to have large prime-power defect. | Transcendental Subspace Theorem for mixed-Tate periods (failing on $\xi_{\mathrm{TM}}$); or Bailey–Crandall Hypothesis A itself. |
+| **2. Effective $abc$ & Vojta's Conjecture** | (a) $\pi \notin 3 + K_w$<br>(b) Subspace non-automaticity<br>(c) Wall-C orbits / carries $P_n(16)$ | $3 + (K_w \cap \mathrm{Bad})$ has full $\dim_H$; $\xi_{\mathrm{TM}}$ satisfies stammering $S$-unit inequalities ($\delta' = 1/2$); Wall-C has $\mathrm{rad}(v_{n+1}) = v_{n+1}^{1-O(n^{-1/2})}$ ($q_{abc} \approx 0.4$) | Replacing $\alpha \in \overline{\mathbb{Q}}$ by transcendental $\pi, \log 2$ in a $\overline{\mathbb{Q}}$-divisor $D$; or expecting $v_{n+1}$ to have large prime-power defect. | Transcendental Subspace Theorem for mixed-Tate periods (failing on $\xi_{\mathrm{TM}}$); or Bailey–Crandall Hypothesis A itself. |
 | **3. ERH/GRH, Stepanov / Behrend / Theta-Lifts, Growing $S(N)$** | $\log 2$ ($c_n = 1/(n+1)$) and $\pi$ ($A(n)$) across Regime-4 cliff | $4C(n)$ shares $\pi$'s exact top-octave $1 \bmod 4$ Sylow components and beats $\pi$'s height ($8n > 6n$); $F(n)$ is CM with height $8n$; altered seeds on $\log 2$ preserve $1/(n+1)$ and Sylow tower | Single-prime order/character bounds transfer to dynamic $\Theta(N/\log N)$-prime product sums of length $N \asymp \log M_N \ll (\log M_N)^2$; or non-multiplicative conductor $M_N \approx e^{cN}$ admits $\sqrt{M_N}$-length Stepanov/theta-lift chains. | Irrationality-sensitive global cross-shell decoupling separating $\log 2$ and $\pi$ from $4C(n)$ and $F(n)$ at $L = O(1)$ and $e_p = 1$. |
 | **4. Function Fields ($\mathbb{F}_q((T^{-1}))$) & Fractal Rigidity (Shmerkin/Wu, Baker–Banaji)** | (a) Carlitz $\tilde{\pi}, \theta_{\log,\mathbb{F}_q}$<br>(b) $e^{i\pi}=-1$ pushforward & base-$16 \cap$ base-$5$ Cantor intersection | $\Pi_q^{-1}$ is provably non-disjunctive ($\forall q \ge 2$); $f^{-1}(\overline{\mathbb{Q}}) \cap (3+K_w)$ has $\mu_w$-measure $0$; $\dim_H X_{16,1} + \dim_H X_{5,1} - 1 \approx 0.838 > 0$ | Christol's carry-free Frobenius transfers to base-$16$ carries; or $\mu_w$-a.e. nonlinear Fourier decay / dimension intersection bounds constrain a single point $\pi$. | Pointwise (non-measure-theoretic) period rigidity excluding $\pi \in 3 + X_w$, or superlinear complexity on carry-free $\theta_{\log,\mathbb{F}_q}$. |
 
 *Note on remaining Playbook §1.2 items (BSD, Geometric Langlands, Murmurations):*
 BSD relates algebraic ranks of elliptic curves $E/\mathbb{Q}$ to $L(E,1)$, and
-Geometric Langlands concerns sheaves on $\operatorname{Bun}_G$; neither supplies
+Geometric Langlands concerns sheaves on $\mathrm{Bun}_G$; neither supplies
 any mechanism touching base-$b$ digit avoidance, $K_w$, $\xi_{\mathrm{TM}}$,
 $4C(n)$, or $F(n)$.
 
@@ -103,13 +103,13 @@ $4C(n)$, or $F(n)$.
    exact BBP $H(z)$ produces $Y^*(z) \in \mathbb{Z}_{(2)}[[z]]$ satisfying the
    identical $2$-adic relation $(-255)Y^*(16) = 16(H(16) - K_{\mathrm{TM}}(16))$
    (failing only Archimedean boundedness $y_n^* \in [0,1)$). Upgrading Brumer /
-   Fuchs–Pham via $p$-adic Schanuel to $\operatorname{tr.deg}_{\mathbb{Q}}\mathbb{Q}(\log_2\alpha_1,\dots,\log_2\alpha_5) = 5$
+   Fuchs–Pham via $p$-adic Schanuel to $\mathrm{tr.deg}_{\mathbb{Q}}\mathbb{Q}(\log_2\alpha_1,\dots,\log_2\alpha_5) = 5$
    neither couples $y_n \in [0,1)$ into $\mathbb{Z}_2$ nor yields hybrid
    $\exp_2$/Mahler independence.
 4. **Tensor / matrix-multiplication rank:** Strassen/interpolation-determinant
    rank methods require a closed finite-rank functional/algebraic module.
    $K_w$ has full generic Hankel rank, and $\theta \circ \sigma_2 = 2\,\sigma_2 \circ \theta$
-   forces $\operatorname{rank}_{\sigma_2}(H) = \infty$ and $\operatorname{rank}_\theta(D) = \infty$.
+   forces $\mathrm{rank}_{\sigma_2}(H) = \infty$ and $\mathrm{rank}_\theta(D) = \infty$.
 
 ### Track 2: Effective $abc$ & Vojta's Conjecture
 
@@ -127,12 +127,12 @@ $4C(n)$, or $F(n)$.
    $\log 3 / \log 2$ exponential height blowup yields only doubly exponential
    bounds $3^{-\varepsilon q_k}$.
 2. **Unconditional near-squarefreeness seals Wall-C orbits:** For any Wall-C
-   orbit with $v_{n+1} \mid L_{n+1} = \operatorname{lcm}(1, \dots, cn + O(1))$
+   orbit with $v_{n+1} \mid L_{n+1} = \mathrm{lcm}(1, \dots, cn + O(1))$
    and $\log v_{n+1} = \lambda n + o(n)$ ($\lambda = 6$ for $\pi$, $8$ for
    $4C, F$), every prime $p > \sqrt{cn + O(1)}$ divides $v_{n+1}$ at most once,
    so
-   $$0 \le \log\frac{v_{n+1}}{\operatorname{rad}(v_{n+1})} \le \psi(cn + O(1)) - \theta(cn + O(1)) = O(\sqrt{n}) \implies \frac{\log\operatorname{rad}(v_{n+1})}{\log v_{n+1}} = 1 - O(n^{-1/2}) \to 1.$$
-   Hence for every rational target $a/b$, $\operatorname{rad}(u_{n+1} \cdot b v_{n+1} \cdot (b u_{n+1} - a v_{n+1})) \ge v_{n+1}^{1 - O(n^{-1/2})}$,
+   $$0 \le \log\frac{v_{n+1}}{\mathrm{rad}(v_{n+1})} \le \psi(cn + O(1)) - \theta(cn + O(1)) = O(\sqrt{n}) \implies \frac{\log\mathrm{rad}(v_{n+1})}{\log v_{n+1}} = 1 - O(n^{-1/2}) \to 1.$$
+   Hence for every rational target $a/b$, $\mathrm{rad}(u_{n+1} \cdot b v_{n+1} \cdot (b u_{n+1} - a v_{n+1})) \ge v_{n+1}^{1 - O(n^{-1/2})}$,
    making effective $abc$ automatically satisfied. Exact rational checks confirm
    $q_{abc}(u, v-u, v)$ averages $\approx 0.37$ ($\pi$), $0.39$ ($4C$), $0.36$
    ($F$), and $0.42$ ($\log 2$), and $q_{abc}(v P_n, u, N_n) \approx 0.43$
@@ -141,7 +141,7 @@ $4C(n)$, or $F(n)$.
 ### Track 3: ERH/GRH, Stepanov/Behrend Techniques & the Smooth-BBP Cliff
 
 1. **Scale mismatch + Cycle-9 filter seal ERH/GRH:** Under ERH/GRH,
-   $\operatorname{ord}_p(b) \ge p / \psi(p)$ for almost all $p$, and short
+   $\mathrm{ord}_p(b) \ge p / \psi(p)$ for almost all $p$, and short
    character-sum thresholds drop to $H > (\log q)^{2+\varepsilon}$. However, the
    top-octave squarefree modulus is $M_N \approx e^{cN}$, so the entire Weyl sum
    has length $N \asymp \log M_N \ll (\log M_N)^2$ (with plateaus $L = O(1)$).
@@ -149,7 +149,7 @@ $4C(n)$, or $F(n)$.
    $4C(n)$ shares $\pi$'s exact top-octave $1 \bmod 4$ Sylow components
    $y_{n+1}^{(4C,p)} = y_{n+1}^{(A,p)} = \{4 \cdot 16^n / p\}$ and beats $\pi$'s
    exponential height ($8n$ vs. $6n$), no argument factoring through
-   $\operatorname{ord}_p(b)$, prime distributions, or single-prime/shell
+   $\mathrm{ord}_p(b)$, prime distributions, or single-prime/shell
    character sums can separate $A(n)$ from $4C(n)$ or $F(n)$.
 2. **Quantitative ceiling of growing-$S(N)$ smooth BBP:** Letting
    $S(N) = \{p \le y(N) : p \nmid b\}$, $s = |S(N)|$, on plateaus $L \ge N^\theta$
@@ -187,7 +187,7 @@ $4C(n)$, or $F(n)$.
    - *Exact Regime-4 reproduction without carries:* For the carry-free dense-prime
      BBP toy $\theta_{\log,\mathbb{F}_q} = \sum_{n=1}^\infty \frac{1}{P_n(T) T^n}$,
      the exact identity $\sum_{k \mid m} k I_q(k) = q^m$ gives
-     $$\deg \operatorname{lcm}\{P \in \mathbb{F}_q[T]^+ : 1 \le \deg P \le d\} = \sum_{m=1}^d q^m = \frac{q^{d+1} - q}{q - 1} = N$$
+     $$\deg \mathrm{lcm}\{P \in \mathbb{F}_q[T]^+ : 1 \le \deg P \le d\} = \sum_{m=1}^d q^m = \frac{q^{d+1} - q}{q - 1} = N$$
      at every full degree shell—reproducing critical $\rho_{\mathrm{BBP}} = 1$
      (up to $\frac{q}{q-1} > 1$ mid-shell), $O(1)$ plateaus, and $e_P = 1$
      squarefree irreducibles even with zero carries. Disjunctivity of

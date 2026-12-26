@@ -56,7 +56,7 @@ establishes four complementary bodies of work:
      [AffineOrbit.lean](PiDisjunctivity/AffineOrbit.lean)).
    - Unconditional BBP series identity, exact recurrence-to-orbit bridge
      ($H(\pi) \iff V$, where `V` asserts arbitrarily late visits of the
-     zero-initialized recurrence $y_0 = 0,\; y_{n+1} = \operatorname{fract}(16 y_n + A(n))$
+     zero-initialized recurrence $y_0 = 0,\; y_{n+1} = \mathrm{fract}(16 y_n + A(n))$
      at index $n + 1$ to every nonempty open $(a, b) \subseteq [0, 1]$, via
      `fract_pow_mul_pi_eq_bbpRecurrence_add_bbpTail` and `tendsto_bbpTail`),
      odd denominators, shifted tail moments/shadows, and conditional
@@ -96,7 +96,7 @@ establishes four complementary bodies of work:
 3. **Active M4 reductions, accelerated $5$-adic shadows & exceptional-direction lifts (2026-12-25 unified process Cycles 1–6 completed, Cycle 7 queued — 5 modules in `PiDisjunctivity/BBP/`, 6,391 LOC):**
    - **Permitted dyadic shifts & multi-shift non-collapse ([DyadicComparison.lean](PiDisjunctivity/BBP/DyadicComparison.lean), [MultiShiftNonCollapse.lean](PiDisjunctivity/BBP/MultiShiftNonCollapse.lean)):**
      Proves `↔` equivalence with `V` on sparse `2^s + J_s` windows and for
-     every finite integer weight vector $u : \operatorname{Fin} d \to \mathbb{Z}$
+     every finite integer weight vector $u : \mathrm{Fin}\, d \to \mathbb{Z}$
      with $M_u = \sum u_j 16^j \neq 0$, establishes unconditional cofinal
      $(\delta, 1 - \delta)$ visits for all $\delta < 1/17$ via `irrational_pi`,
      and separates two specific linear combinations from rational-sum avoiding
@@ -105,11 +105,11 @@ establishes four complementary bodies of work:
      ($u = (-1, 0, 0, 1)$, $M_u = 4095$, $n \ge 15$) for $F(n)$.
    - **Accelerated $5$-adic shadows, collision-to-`V` bridge & uniform $O_I(1)$ exceptional-direction lifts ([AcceleratedFiveAdicShadow.lean](PiDisjunctivity/BBP/AcceleratedFiveAdicShadow.lean), [CollisionVisitationBridge.lean](PiDisjunctivity/BBP/CollisionVisitationBridge.lean), [ExceptionalDirectionLift.lean](PiDisjunctivity/BBP/ExceptionalDirectionLift.lean)):**
      Formalizes Borel–Laplace integral shadows $R_{N,k}$ with Euler-cover-free
-     denominator factorization $Q_{N_r,k} = \operatorname{den}(R_{N_r,k}) = 5^{2r+k} D_{N_r,k}$
+     denominator factorization $Q_{N_r,k} = \mathrm{den}(R_{N_r,k}) = 5^{2r+k} D_{N_r,k}$
      ($\gcd(D_{N_r,k}, 10) = 1$) and $< 1/5^k$ complete-period discrepancy at
      $N_r = (5^{2r} - 1)/8$ for $r \ge 1$ and $2k \le N_r + 1$; conditional
      sufficiency for `V` of the (still-open) cofinal arbitrarily-small-exponent
-     collision hypothesis ($\forall \varepsilon > 0,\; \forall r_0,\; \exists r \ge r_0,\; \operatorname{ratHexNearCollisionCount}(R_{N_r, k_r}, L_r, H_r) \le L_r^{1+\varepsilon}$
+     collision hypothesis ($\forall \varepsilon > 0,\; \forall r_0,\; \exists r \ge r_0,\; \mathrm{ratHexNearCollisionCount}(R_{N_r, k_r}, L_r, H_r) \le L_r^{1+\varepsilon}$
      at $k_r = \lfloor N_r/2 \rfloor$, $L_r = \lfloor N_r/5 \rfloor$,
      $H_r = 16^{\lfloor \log_{16} L_r \rfloor}$) plus an unconditional
      $O(L \log L)$ slope-averaged first-moment bound; closed-form $\mathbb{Q}$
@@ -290,7 +290,7 @@ Hypothesis A)**:
 | **Non-autonomous rational-orbit rigidity (Cycle 7)** | **Closed.** Positive odd-polynomial-denominator cancelling dipoles ($O(n^{2K+8})$, $O(n^6)$ buffered) achieve $y_0 = 0$, arbitrary finite $K$-monotonicity, exact BBP decay $\frac{15}{64 n^2}$, transcendental $\mu(\theta) = 2$, and $>92.4\%$ permanent avoidance. | [m4-rational-orbit-rigidity.md](docs/m4-rational-orbit-rigidity.md) |
 | **Wall A ($K = \infty$ complete monotonicity) & Wall B ($2$-adic regularity) (Cycle 8)** | **Collapsed onto Wall C.** Wall B breaks for all finite $C^r(\mathbb{Z}_2)$ (down to $O(n^4)$ odd $3$-power denominators) and super-poly $C^\infty(\mathbb{Z}_2)$, then collapses to piecewise/global rationality past $C^{12D+3}(\mathbb{Z}_2)$ and Tate analyticity. Wall A collapses 100% onto $c_n \in \mathbb{Q}(n)$ for all polynomial and subexponential denominators ($\rho \le 1.0201$), sharp at exponential $O(n^4 \cdot 16^n)$ denominators. | [m4-global-rigidity-collapse.md](docs/m4-global-rigidity-collapse.md) |
 | **Wall C global adelic / height / Sylow probes (Cycle 9)** | **Non-separating.** Avoiding Wall-C rational-forcing models $4 C(n)$ and $F(n)$ strictly *beat* $\pi$'s exponential Weil height ($\log v_{n+1} = 8n + o(n)$ vs. $6n + o(n)$) and match its top-octave Sylow/Rayleigh statistics; the sole surviving invariant separating $A(n)$ from $4 C(n)$ and $F(n)$ is irrationality of $\pi$ itself (Hypothesis A). | [m4-adelic-wall-c.md](docs/m4-adelic-wall-c.md) |
-| **2026 playbook axioms & cross-field translations (Tier-1 audit)** | **Closed.** Schanuel ($\mathbb{C}, \mathbb{C}_2$), GPC/AGPC, effective $abc$ (vacuous via unconditional near-squarefreeness $\operatorname{rad}(v_{n+1}) = v_{n+1}^{1-O(n^{-1/2})}$), Vojta, ERH/GRH, Stepanov/Behrend chains, Carlitz $\mathbb{F}_q((T^{-1}))$ analogs ($\theta_{\log,\mathbb{F}_q}$ reproduces $\rho_{\mathrm{BBP}}=1$), and Shmerkin–Wu / Baker–Banaji fractal rigidity yield zero conditional bridges to $\pi$, $\log 2$, or non-automaticity. | [m4-2026-playbook-audit.md](docs/m4-2026-playbook-audit.md) |
+| **2026 playbook axioms & cross-field translations (Tier-1 audit)** | **Closed.** Schanuel ($\mathbb{C}, \mathbb{C}_2$), GPC/AGPC, effective $abc$ (vacuous via unconditional near-squarefreeness $\mathrm{rad}(v_{n+1}) = v_{n+1}^{1-O(n^{-1/2})}$), Vojta, ERH/GRH, Stepanov/Behrend chains, Carlitz $\mathbb{F}_q((T^{-1}))$ analogs ($\theta_{\log,\mathbb{F}_q}$ reproduces $\rho_{\mathrm{BBP}}=1$), and Shmerkin–Wu / Baker–Banaji fractal rigidity yield zero conditional bridges to $\pi$, $\log 2$, or non-automaticity. | [m4-2026-playbook-audit.md](docs/m4-2026-playbook-audit.md) |
 
 ## Promising ideas and frontier benchmarks for forward progress
 

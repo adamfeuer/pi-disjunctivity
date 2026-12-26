@@ -33,7 +33,7 @@ For a detailed side-by-side comparison of this attempt's formalizations and proo
 | --- | --- | --- | --- |
 | 1 | Minor (Testing gap) | Lean examples | `Examples.lean` tests only rational numbers and never verifies any hexadecimal digit of `Real.pi` itself. |
 | 2 | Minor (Domain edge cases) | Lean definitions | `baseDigit` and `IsDisjunctive` are total functions: for `x < 0` (`b ≥ 2`), `IsDisjunctive b x` is always `False` (even when `hexadecimalOrbit x` has closure `[0, 1]`), and for `b ∈ {0, 1}`, `IsDisjunctive b x` is vacuously/trivially `True` for all `x`. Harmless for `b = 16, x = Real.pi`, and properly guarded in theorems. |
-| 3 | Minor (Completeness) | Lean / English bridge | Infinite-series convergence ($\operatorname{fract}(x) = \sum_{n=0}^{\infty} d_b(x, n)/b^{n+1}$) and equivalence with including the integer part / occurring infinitely often are only noted informally or omitted, rather than proved in the library. |
+| 3 | Minor (Completeness) | Lean / English bridge | Infinite-series convergence ($\mathrm{fract}(x) = \sum_{n=0}^{\infty} d_b(x, n)/b^{n+1}$) and equivalence with including the integer part / occurring infinitely often are only noted informally or omitted, rather than proved in the library. |
 | 4 | Minor (Notation) | English spec | In `docs/problem-formulation.md`, $s : \{0,\ldots,k-1\} \to \{0,\ldots,b-1\}$ for $k \in \mathbb{N}$ relies on the implicit convention $\{0,\ldots,-1\} = \emptyset$ when $k = 0$ (though clarified immediately in prose and exact in Lean via `Fin k`). |
 | 5 | Minor (Scope) | Lean generality | `blockValue`, `hexadecimalOrbit`, `Cylinders.lean`, and `OrbitEquivalence.lean` are hardcoded to base `16`, whereas `baseDigit`, `IsDisjunctive`, and `Digits.lean` are parameterized by arbitrary `b`. |
 | 6 | Minor (Repo hygiene) | Repository | A stray 0-byte file `pi-disjunctivity/import` is tracked in Git (from initial commit `e85a8c85`) and was missed by the Milestone C review. |
@@ -79,8 +79,8 @@ The primary English specification lives in [`docs/problem-formulation.md`](../pr
 4. **Ambiguity of terminating expansions:** For any $b$-adic rational $m/b^k$, the floor convention selects the canonical representation with trailing zeros rather than trailing $(b-1)$s. Moreover, since $\pi$ is irrational, its base-16 expansion is unique and never hits a dyadic boundary anyway.
 5. **Word–interval correspondence and orbit-closure equivalence:**
    - $m_s = \sum_{i=0}^{k-1} s(i) 16^{k-1-i}$ encodes length-$k$ words bijectively onto $\{0, \dots, 16^k - 1\}$.
-   - Occurrence of $s$ at position $n$ is equivalent to $\operatorname{fract}(16^n x) \in [m_s / 16^k, (m_s + 1) / 16^k)$ (left-closed, right-open).
-   - For $x \ge 0$, $\operatorname{Disjunctive}_{16}(x) \iff \overline{O_{16}(x)} = [0, 1]$ (closure in $\mathbb{R}$), where $O_{16}(x) = \{\operatorname{fract}(16^n x) : n \in \mathbb{N}\}$. Both boundary subtleties—approximating $1 \notin O_{16}(x)$ in the forward direction and using the open interior $(m_s/16^k, (m_s+1)/16^k)$ in the reverse direction—are explained accurately.
+   - Occurrence of $s$ at position $n$ is equivalent to $\mathrm{fract}(16^n x) \in [m_s / 16^k, (m_s + 1) / 16^k)$ (left-closed, right-open).
+   - For $x \ge 0$, $\mathrm{Disjunctive}_{16}(x) \iff \overline{O_{16}(x)} = [0, 1]$ (closure in $\mathbb{R}$), where $O_{16}(x) = \{\mathrm{fract}(16^n x) : n \in \mathbb{N}\}$. Both boundary subtleties—approximating $1 \notin O_{16}(x)$ in the forward direction and using the open interior $(m_s/16^k, (m_s+1)/16^k)$ in the reverse direction—are explained accurately.
 6. **BBP motivation and scope discipline:** The documentation clearly explains that the Bailey–Borwein–Plouffe (1997) identity motivates choosing base 16, while explicitly acknowledging that digit extraction does not by itself prove disjunctivity and that the conjecture about $\pi$ remains completely open and unproved.
 
 ### Minor English observations

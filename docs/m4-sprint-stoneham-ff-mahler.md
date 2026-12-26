@@ -65,8 +65,8 @@ Write $W(E) := \sum_{a_r \mid E} W_{a_r}$ (periodic of period $6$) and
 $X_j := 247^{5-j} W(j+1)$ for $j \in \{0, 1, 2, 3, 4, 5\}$.
 
 - **Exact resonance identities:**
-  - At $p = 13$: $\operatorname{ord}_{13}(2) = 12$ and $247 \equiv 7 \pmod{12}$, so the Teichmüller lift $\omega_{13}(2)^{247^E}$ alternates $\pm\omega_{13}(2)$ with **period $2$**.
-  - At $p = 19$: $\operatorname{ord}_{19}(2) = 18$ and $247 \equiv 13 \pmod{18}$ ($13^3 \equiv 1 \pmod{18}$), so $\omega_{19}(2)^{247^E}$ cycles through $\omega_{19}(2)\{1, \eta, \eta^2\}$ ($1 + \eta + \eta^2 = 0$) with **period $3$**.
+  - At $p = 13$: $\mathrm{ord}_{13}(2) = 12$ and $247 \equiv 7 \pmod{12}$, so the Teichmüller lift $\omega_{13}(2)^{247^E}$ alternates $\pm\omega_{13}(2)$ with **period $2$**.
+  - At $p = 19$: $\mathrm{ord}_{19}(2) = 18$ and $247 \equiv 13 \pmod{18}$ ($13^3 \equiv 1 \pmod{18}$), so $\omega_{19}(2)^{247^E}$ cycles through $\omega_{19}(2)\{1, \eta, \eta^2\}$ ($1 + \eta + \eta^2 = 0$) with **period $3$**.
   - The weights satisfy **both** exact integer systems simultaneously:
     $$X_0 + X_2 + X_4 = X_1 + X_3 + X_5, \qquad X_0 + X_3 = X_1 + X_4 = X_2 + X_5.$$
 - **Blockwise exact integer collapse (all $m \ge 1$):**
