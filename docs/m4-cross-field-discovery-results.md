@@ -56,7 +56,7 @@ Sylow reconstruction error $\le 4.4 \times 10^{-14}$):
 
 | Route | Gate Seal(s) | Exact First Unsupported Implication |
 | --- | --- | --- |
-| **II.1 Real $2$-Kernel Hankel / MPS / WFA Rank** | Gates 1 & 3 | For $d_n \in \{0,1\}$, $\operatorname{rank}_{\mathbb{R}}(M) < \infty \iff 2$-automatic; deriving bit-correlation rank lower bounds from a scalar BBP/Padé value fails on $4C, 2E$ (rank 1) and altered-seed $\log 2$ ($y_0 = \xi_{\mathrm{TM}} - \log 2$, rank 2). |
+| **II.1 Real $2$-Kernel Hankel / MPS / WFA Rank** | Gates 1 & 3 | For $d_n \in \{0,1\}$, $\mathrm{rank}_{\mathbb{R}}(M) < \infty \iff 2$-automatic; deriving bit-correlation rank lower bounds from a scalar BBP/Padé value fails on $4C, 2E$ (rank 1) and altered-seed $\log 2$ ($y_0 = \xi_{\mathrm{TM}} - \log 2$, rank 2). |
 | **II.2 Hartmanis–Stearns & Carry Communication** | Gates 1 & 3 | Upgrading an algorithmic space bound on the spigot recurrence to a non-uniform state bound on the fixed sequence $(d_n)$; real-time TM remains open even for $\sqrt{2}$. |
 | **II.3 Mellin / Dirichlet / Natural Boundary** | Gate 3 | $D_{\mathrm{TM}}(e^{-t}) = \frac{1}{2(1-e^{-t})} - \frac{1}{2}\prod_{k \ge 0}(1-e^{-2^k t})$ has entire $\sum (-1)^{s_2(n)} n^{-s}$ (zero off-axis periodic Mellin poles); $Y^*(z) = \frac{z}{1-2z}(H_{\log 2} - K_{\mathrm{TM}})$ matches $Y(z)$ at every finite prime and differs solely by one residue at $z = 1/2$. |
 | **III.1 Machin / $\tan$ / $e^{i\pi}=-1$ + Bourgain Sum-Product** | Gates 2 & 4 | $\dim_H(K_w) \ge 0.925 > 1/2$; $f_*\mu_w$-a.e. normality cannot forbid atomic points $f^{-1}(\overline{\mathbb{Q}}) \cap (3+K_w)$ (treats $e^{ix}$ and $e^{i(x-\xi_0+\pi)}$ identically). |

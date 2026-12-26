@@ -68,7 +68,7 @@ Treating Schanuel or ERH as a black-box axiom gave zero traction. Extracting the
 
 While classical TRIZ is not used explicitly in mainstream pure math (its 39 physical engineering parameters don't fit deductive math), its **Physical Contradiction + 4 Separation Principles** and **Principle 22 ("Blessing in Disguise")** map directly onto our exact mathematical bottlenecks:
 - *Physical Contradictions we actually face:*
-  - Line 1 Double Squeeze on $\log 2$: $T_N = \operatorname{ord}_{Q_N}(2)$ must be **small** ($T_N \ll L$, for AP-splitting) AND **large** ($T_N \gg Q_N^{1/2}$, for Korobov/BGK).
+  - Line 1 Double Squeeze on $\log 2$: $T_N = \mathrm{ord}_{Q_N}(2)$ must be **small** ($T_N \ll L$, for AP-splitting) AND **large** ($T_N \gg Q_N^{1/2}$, for Korobov/BGK).
   - Non-automaticity tension: the operator must commute with $\theta = z\frac{d}{dz}$ AND $\sigma_2 : z \mapsto z^2$.
 - *TRIZ Separation + Principle 22:* Scale separation already produced Toy A1 and Line 1 Theorem 1.6; Principle 22 already flipped tiny Carmichael $\lambda(Q_j) = Q_j^{o(1)}$ from a fatal harm into an asset. The next untested Principle-22 move is exploiting the **extreme hyper-fragility** of avoiding Wall-C orbits ($4C(n)$ and $F(n)$ lose $100\%$ of avoidance coherence when just 3–6 top-octave primes are dropped).
 

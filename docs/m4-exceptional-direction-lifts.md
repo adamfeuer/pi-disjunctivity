@@ -48,7 +48,7 @@ $M_r := \lfloor L_r^{3/4} \rfloor$ hexadecimal digits inside $[N_r, N_r + L_r)$ 
 $\sum_{r \le R} M_r / N_R = o(1)$, this modifies a density-zero index set (preserving base-$16$
 normality and universal late visitation). Retaining the $M_r - s_r + 1$ window offsets
 $0 \le i \le M_r - s_r$ that still have at least $s_r := \lceil \log_{16} H_r \rceil + 1 = O(\log L_r)$
-consecutive zero digits remaining inside the run guarantees $\operatorname{fract}(16^{N_r + i} x) < 16^{1 - s_r} \le 1 / H_r$,
+consecutive zero digits remaining inside the run guarantees $\mathrm{fract}(16^{N_r + i} x) < 16^{1 - s_r} \le 1 / H_r$,
 producing at least
 $$\binom{M_r - s_r + 1}{2} = \Theta(L_r^{3/2}) > L_r^{1+\varepsilon}$$
 near-collisions at resolution $H_r \le L_r$ for all sufficiently large $r$. (This exhibits a
@@ -63,11 +63,11 @@ needed. For $r \ge 1$, $L \ge 1$, integer frequency $h \in \mathbb{Z}$, **any** 
 $Y \in \mathbb{R}$ (not required to be rational or $5$-integral), and direction
 $c \in \{0, \dots, 5^{2r} - 1\}$, define (`fiveAdicWindowExpSum`):
 
-$$A_h(c) := \frac{1}{L} \sum_{i=0}^{L-1} \operatorname{eCircle}\!\left(h \cdot 16^i \left(Y + \frac{c}{5^{2r}}\right)\right), \qquad \operatorname{eCircle}(t) = e^{2\pi i t}.$$
+$$A_h(c) := \frac{1}{L} \sum_{i=0}^{L-1} \mathrm{eCircle}\!\left(h \cdot 16^i \left(Y + \frac{c}{5^{2r}}\right)\right), \qquad \mathrm{eCircle}(t) = e^{2\pi i t}.$$
 
 1. **Modulo-$5^{2r}$ character orthogonality (`sum_norm_sq_fiveAdicWindowExpSum_le`):**
    Summing $\|A_h(c)\|^2$ over $c \in \mathrm{Finset.range}(5^{2r})$ eliminates the unknown real
-   residual phase $\operatorname{eCircle}(h(16^i - 16^j)Y)$ by unit-modulus bounding on the
+   residual phase $\mathrm{eCircle}(h(16^i - 16^j)Y)$ by unit-modulus bounding on the
    congruence support $5^{2r} \mid h(16^i - 16^j)$. By $5$-adic lifting-the-exponent
    ($v_5(16^d - 1) = 1 + v_5(d)$ for $d \ge 1$), putting
    $e = \min(v_5(|h|), 2r - 1)$ and $T = 5^{2r - 1 - e}$ forces $i \equiv j \pmod T$. Partitioning
@@ -78,16 +78,16 @@ $$A_h(c) := \frac{1}{L} \sum_{i=0}^{L-1} \operatorname{eCircle}\!\left(h \cdot 1
 
 2. **Fixed-hole Fejér witness (`card_fiveAdicExceptionalDirections_le` and
    `exists_uniform_bound_fiveAdicExceptionalDirections`):**
-   Put $x_0 = \frac{a + b}{2}$. Whenever $\operatorname{fract}(t) \notin (a, b)$,
-   $\delta := \operatorname{fract}(t - x_0) \in [\frac{b - a}{2}, 1 - \frac{b - a}{2}]$, so
+   Put $x_0 = \frac{a + b}{2}$. Whenever $\mathrm{fract}(t) \notin (a, b)$,
+   $\delta := \mathrm{fract}(t - x_0) \in [\frac{b - a}{2}, 1 - \frac{b - a}{2}]$, so
    Jordan's inequality (`Real.mul_le_sin`) yields
-   $\|\operatorname{eCircle}(t - x_0) - 1\| = 2\sin(\pi \delta) \ge 2(b - a)$ and bounds the
-   length-$m$ Dirichlet sum $D_m(t - x_0) = \sum_{u=0}^{m-1} \operatorname{eCircle}(u(t - x_0))$
+   $\|\mathrm{eCircle}(t - x_0) - 1\| = 2\sin(\pi \delta) \ge 2(b - a)$ and bounds the
+   length-$m$ Dirichlet sum $D_m(t - x_0) = \sum_{u=0}^{m-1} \mathrm{eCircle}(u(t - x_0))$
    by $\frac{1}{m}\|D_m(t - x_0)\|^2 \le \frac{1}{m(b - a)^2}$. For every natural
    $m > \frac{2}{(b - a)^2}$ (automatically $m \ge 3$), expanding $\frac{1}{m}\|D_m(t_i - x_0)\|^2$
    into its diagonal $1$ plus $m(m - 1)$ off-diagonal frequencies $h = u - v \neq 0$
    ($1 \le |h| \le m - 1$) and applying Cauchy–Schwarz over those $m(m - 1)$ pairs proves:
-   $$\#\left\{0 \le c < 5^{2r} : \forall i < L,\ \operatorname{fract}\!\left(16^i\left(Y + \frac{c}{5^{2r}}\right)\right) \notin (a, b)\right\} \le 4(m - 1)^2\left(\frac{5^{2r}}{L} + 5(m - 1)\right).$$
+   $$\#\left\{0 \le c < 5^{2r} : \forall i < L,\ \mathrm{fract}\!\left(16^i\left(Y + \frac{c}{5^{2r}}\right)\right) \notin (a, b)\right\} \le 4(m - 1)^2\left(\frac{5^{2r}}{L} + 5(m - 1)\right).$$
    Along the accelerated anchors $r \ge 2$ with $L_r = \lfloor ((5^{2r} - 1)/8) / 5 \rfloor$,
    $5^{2r} / L_r \le 625 / 15 < 43$, supplying the explicit $(r, Y)$-independent constant
    $C_{\mathrm{exc}}(a, b) = 4(m - 1)^2(43 + 5(m - 1))$ with
@@ -137,15 +137,15 @@ $w(d) \in \{4, -2, -1, -1, 0\}$ depends only on $d \bmod 8$, passing from $r$ to
 
 [`ExceptionalDirectionLift.lean`](../PiDisjunctivity/BBP/ExceptionalDirectionLift.lean) proves for
 every $r \in \mathbb{N}$:
-- `not_five_dvd_mul_bbpCutoffPrefixRat_den`: $5 \nmid \operatorname{den}(5^{2r} T_r)$;
+- `not_five_dvd_mul_bbpCutoffPrefixRat_den`: $5 \nmid \mathrm{den}(5^{2r} T_r)$;
 - `five_pow_dvd_bbpCutoffPrefixRat_step_num`:
-  $5^{2r + 1} \mid \operatorname{num}(5^{2(r+1)} T_{r+1} - 5^{2r} T_r)$;
+  $5^{2r + 1} \mid \mathrm{num}(5^{2(r+1)} T_{r+1} - 5^{2r} T_r)$;
 - Defining `bbpPrimaryDir r` ($a_r \in \{0, \dots, 5^{2r} - 1\}$) as the $\mathrm{ZMod}(5^{2r})$
   reduction of $5^{2r} T_r$:
   - `bbpPrimaryDir_zero` ($a_0 = 0$), `bbpPrimaryDir_one` ($a_1 = 9$),
     `bbpPrimaryDir_lt` ($a_r < 5^{2r}$);
   - `not_five_dvd_sub_bbpPrimaryDir_den`:
-    $5 \nmid \operatorname{den}(T_r - a_r / 5^{2r})$ ($a_r / 5^{2r}$ is the exact $5$-adic
+    $5 \nmid \mathrm{den}(T_r - a_r / 5^{2r})$ ($a_r / 5^{2r}$ is the exact $5$-adic
     principal part of $T_r$);
   - `bbpPrimaryDir_succ_mod`: $a_{r+1} \bmod 5^{2r} = a_r$;
   - `bbpPrimaryDir_mod_five`: $a_r \bmod 5 = 4$ for all $r \ge 1$.
@@ -164,7 +164,7 @@ interior-margin decay automatically).
 
 **Translation invariance and the remaining selection burden:** For **any** chosen direction
 $d_r < 5^{2r}$, putting $Y'_r := R_{N_r, k_r} - d_r / 5^{2r}$ gives the tautological equivalence
-$$d_r \notin \mathcal{E}_r(Y'_r, I') \iff \exists i < L_r,\ \operatorname{fract}\!\left(16^i R_{N_r, k_r}\right) \in I'.$$
+$$d_r \notin \mathcal{E}_r(Y'_r, I') \iff \exists i < L_r,\ \mathrm{fract}\!\left(16^i R_{N_r, k_r}\right) \in I'.$$
 Accordingly, the transfer proof uses only the range bound `bbpPrimaryDir_lt r` ($a_r < 5^{2r}$) and
 does not consume the projective arithmetic of $a_r$. This explains directly why uniform list
 cardinality $\mathrm{card}(\mathcal{E}_r(Y_r, I')) = O_{I'}(1)$ together with projective
@@ -197,7 +197,7 @@ BBP $A - 4 C$, Gate-2 Wall-C $F$, and telescoping $A_*$:
 | Telescoping $A_*$ ($T_r^* = 16^{N_r + 1}$) | `0` | `0` | `0` | `0` | Exact integer cutoff ($a_r^* = 0$) |
 
 Evaluating the exact exceptional-direction lists
-$\mathcal{E}_r(I) = \{0 \le c < 5^{2r} : \forall i < L_r,\ \operatorname{fract}(16^i(Y_r + c/5^{2r})) \notin I\}$
+$\mathcal{E}_r(I) = \{0 \le c < 5^{2r} : \forall i < L_r,\ \mathrm{fract}(16^i(Y_r + c/5^{2r})) \notin I\}$
 for $Y_r = R_{N_r, k_r} - a_r / 5^{2r}$ at $r = 2$ ($q_2 = 625, N_2 = 78, k_2 = 39, L_2 = 15$) and
 $r = 3$ ($q_3 = 15625, N_3 = 1953, k_3 = 976, L_3 = 390$):
 
@@ -233,14 +233,14 @@ coefficient height or $3$-adic denominators, consider
 $$\widetilde{R}_B(m) := 4 C(m) + 3^{-B}\bigl(A(m) - 4 C(m)\bigr).$$
 Its infinite series sum is $\sum_{m \ge 0} 16^{-m} \widetilde{R}_B(m) = 3^{-B} \pi \notin \mathbb{Q}$
 (and by [`AffineOrbit.lean`](../PiDisjunctivity/AffineOrbit.lean), universal late open-interval
-visitation of $\operatorname{fract}(16^n \cdot 3^{-B}\pi)$ is equivalent to `V` for $\pi$).
-Choosing $B$ divisible by $\operatorname{lcm}(\operatorname{ord}_{2^u}(3), \operatorname{ord}_{5^v}(3))$
+visitation of $\mathrm{fract}(16^n \cdot 3^{-B}\pi)$ is equivalent to `V` for $\pi$).
+Choosing $B$ divisible by $\mathrm{lcm}(\mathrm{ord}_{2^u}(3), \mathrm{ord}_{5^v}(3))$
 forces $3^{-B} \equiv 1 \pmod{2^u 5^v}$ in $\mathbb{Z}_{(2)} \cap \mathbb{Z}_{(5)}$.
 
-Concretely, at $B = 200,000 = \operatorname{lcm}(64, 12500)$, `checker_v3.py` verifies:
+Concretely, at $B = 200,000 = \mathrm{lcm}(64, 12500)$, `checker_v3.py` verifies:
 - $3^{200000} \equiv 1 \pmod{256 \cdot 15625}$, so $\widetilde{R}_{200000}$ has the **exact same**
   $r = 1, 2, 3$ primary $5$-adic directions `[9, 409, 14159]` as actual BBP $A$, and because
-  $\operatorname{den}(S_n^{(A - 4C)})$ has $2$-adic valuation at most $4$,
+  $\mathrm{den}(S_n^{(A - 4C)})$ has $2$-adic valuation at most $4$,
   $S_n^{(\widetilde{R}_{200000})} \equiv S_n^{(A)} \pmod{2^4 \mathbb{Z}_{(2)}}$ (verified for
   $0 \le n \le 20$, and holding for all $n$ since $2^8 \mid (3^B - 1)$);
 - Simultaneously, $3^{200000} > 16^{2347}$, so across the entire $r = 3$ window $0 \le i < 390$,
@@ -250,19 +250,19 @@ Concretely, at $B = 200,000 = \operatorname{lcm}(64, 12500)$, `checker_v3.py` ve
   `[1659, 7909, 11034, 14159]`, which **contains its own primary direction $a_3 = 14159$**.
 
 **Exact scope of the $\widetilde{R}_B$ obstruction:** The exhibited witness
-$\widetilde{R}_{200000} \in \operatorname{span}_{\mathbb{Q}}\{A, 4 C\}$ (`7`-pole partial-fraction
+$\widetilde{R}_{200000} \in \mathrm{span}_{\mathbb{Q}}\{A, 4 C\}$ (`7`-pole partial-fraction
 family over $\{8m + 1, \dots, 8m + 7\}$ with $3$-adic coefficient denominator $3^{200000}$)
 establishes $a_3 = 14159 \in \mathcal{E}_3(1/4, 1/2)$ at anchor $r = 3$ while matching actual BBP
 $A$ on `a_1..a_3 = [9, 409, 14159]` and $S_n \bmod 2^4 \mathbb{Z}_{(2)}$ ($n \ge 0$) with
 irrational sum $3^{-200000}\pi$. More generally (paper lemma): fix an anchor $r \ge 2$ (so
 $L_r \ge 1$), an open subinterval $I = (a, b) \subset [0, 1]$ whose closure on $\mathbb{R}/\mathbb{Z}$
 is avoided with positive circular margin $\delta > 0$ by the **actual $4 C$ accelerated-shadow
-window** $\{\operatorname{fract}(16^i R_{N_r, k_r}^{(4C)}) : 0 \le i < L_r\}$ (which excludes
-$I = (0, 1)$ since $\operatorname{fract}(16^i R_{N_r, k_r}^{(4C)}) \neq 0$, and directly covers
+window** $\{\mathrm{fract}(16^i R_{N_r, k_r}^{(4C)}) : 0 \le i < L_r\}$ (which excludes
+$I = (0, 1)$ since $\mathrm{fract}(16^i R_{N_r, k_r}^{(4C)}) \neq 0$, and directly covers
 $I = (1/4, 1/2)$ at $r = 3$ without requiring avoidance across all $1/5^{k_r}$-grid translates),
-any degree/pole bound admitting the $7$-pole span $\operatorname{span}_{\mathbb{Q}}\{A, 4 C\}$, and
+any degree/pole bound admitting the $7$-pole span $\mathrm{span}_{\mathbb{Q}}\{A, 4 C\}$, and
 any fixed finite family of $\mathbb{Q}$-linear observations
-$\ell_1, \dots, \ell_m : \operatorname{span}_{\mathbb{Q}}\{A, 4 C\} \to \mathbb{Q}$ evaluated
+$\ell_1, \dots, \ell_m : \mathrm{span}_{\mathbb{Q}}\{A, 4 C\} \to \mathbb{Q}$ evaluated
 **modulo prescribed finite $2$-adic and $5$-adic precisions** $2^{u_0} \mathbb{Z}_{(2)}$ and
 $5^{v_0} \mathbb{Z}_{(5)}$ on elements where $\ell_j$ takes values in $\mathbb{Z}_{(2)} \cap \mathbb{Z}_{(5)}$
 (more generally, if $\max_j \max(0, -v_2(\ell_j(A - 4 C))) \le d_2$ and
@@ -270,7 +270,7 @@ $\max_j \max(0, -v_5(\ell_j(A - 4 C))) \le d_5$, put $u := u_0 + d_2$ and
 $v := \max(v_0 + d_5, 2r)$ so the primary direction modulo $5^{2r}$ is also covered; exact
 infinite-precision $\mathbb{Q}$-valued observations such as extracting the $1/(8m + 3)$ residue
 $\ell(\widetilde{R}_B) = 2(3^{-B} - 1) \neq 0 = \ell(A)$ are **not** preserved). Choosing
-$B \equiv 0 \pmod{\operatorname{lcm}(\operatorname{ord}_{2^u}(3), \operatorname{ord}_{5^v}(3))}$
+$B \equiv 0 \pmod{\mathrm{lcm}(\mathrm{ord}_{2^u}(3), \mathrm{ord}_{5^v}(3))}$
 with $3^B > \delta^{-1} \cdot 16^{L_r - 1} |R_{N_r, k_r}^{(A)} - R_{N_r, k_r}^{(4C)}|$ then gives
 $\ell_j(\widetilde{R}_B) - \ell_j(A) \in 2^{u_0} \mathbb{Z}_{(2)} \cap 5^{v_0} \mathbb{Z}_{(5)}$ for
 every $1 \le j \le m$, $a_r^{(\widetilde{R}_B)} = a_r^{(A)}$, irrational sum $3^{-B}\pi$, and
@@ -326,11 +326,11 @@ pre-consultation provisional ranking before querying an independent fresh `gpt-6
    `scratch/cycle6_provisional_strategy_ranking.md` (SHA-256
    `6ab6c3b8bf0b5f81b499bac528f7fd752a768115aff049e62ddbba2436c4b632`), diagnosing vertical shear
    invariance on $\mathrm{ZMod}(5^{2r-1})$ and complete-period $M_r = 5^{2r-1}$-coset realization
-   (for reduced shadow denominator $Q_{N_r, k_r} = \operatorname{den}(R_{N_r, k_r}) = 5^{2r + k_r} D_{N_r, k_r}$
+   (for reduced shadow denominator $Q_{N_r, k_r} = \mathrm{den}(R_{N_r, k_r}) = 5^{2r + k_r} D_{N_r, k_r}$
    with $\gcd(D_{N_r, k_r}, 10) = 1$, only the active coset $t = 0$ shadows $\pi$, whereas realizing
    an $M_r$-grid translation requires $Q_{N_r, k_r} / M_r = 5^{k_r + 1} D_{N_r, k_r} \mid (16^u - 1)$,
    so the least positive shift is
-   $u_{\min} = \operatorname{lcm}\!\left(5^{k_r},\ \operatorname{ord}_{D_{N_r, k_r}}(16)\right) \ge 5^{k_r} \gg N_r$),
+   $u_{\min} = \mathrm{lcm}\!\left(5^{k_r},\ \mathrm{ord}_{D_{N_r, k_r}}(16)\right) \ge 5^{k_r} \gg N_r$),
    proposing the closed-form rational Pochhammer step theorem alongside suspending unconditioned
    single-anchor coset reparametrizations, and ranking (1) multi-order Pochhammer/Padé Wronskians,
    (2) all-$n$ dual-stratum `{1,5}`–`{3,7} mod 8` coupling, and (3) conditional $\mu(\pi) \le \mu_0$

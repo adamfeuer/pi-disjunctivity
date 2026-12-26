@@ -166,7 +166,7 @@ For `0 ≤ x ≤ 1`, `0 ≤ q(x) ≤ 1/16 < 1`, so the geometric series has sum
 `(1-q(x))⁻¹`. Multiplying by `P(x)` gives
 
 \[
-\operatorname{HasSum}(j\mapsto f_j(x),K(x)). \tag{T2}
+\mathrm{HasSum}(j\mapsto f_j(x),K(x)). \tag{T2}
 \]
 
 Triangle inequality gives `|P(x)| ≤ 4+2+1+1 = 8`, so
@@ -177,7 +177,7 @@ These facts satisfy every premise of the interval dominated-convergence theorem
 for series, yielding
 
 \[
-\operatorname{HasSum}\left(j\mapsto\int_0^1 f_j(x)\,dx,
+\mathrm{HasSum}\left(j\mapsto\int_0^1 f_j(x)\,dx,
   \int_0^1 K(x)\,dx\right). \tag{T3}
 \]
 

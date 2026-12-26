@@ -71,7 +71,7 @@ exclude these cases, and π is positive.
 Write $[k]=\{i\in\mathbb N:i<k\}$, so $[0]=\emptyset$. Define
 
 $$
-\operatorname{Disjunctive}_b(x)
+\mathrm{Disjunctive}_b(x)
 \iff
 \forall k\in\mathbb N,\;
 \forall s:[k]\to[b],\;
@@ -82,7 +82,7 @@ $$
 The conjecture we want to formulate is
 
 $$
-\boxed{\operatorname{Disjunctive}_{16}(\pi).}
+\boxed{\mathrm{Disjunctive}_{16}(\pi).}
 $$
 
 The empty string, $k=0$, imposes no condition. In Lean, a length-$k$ word in base
@@ -131,7 +131,7 @@ supplement these general results.
 The later `hasSum_baseDigit` theorem additionally proves
 
 $$
-\sum_{n=0}^{\infty}\frac{d_b(x,n)}{b^{n+1}}=\operatorname{fract}(x)
+\sum_{n=0}^{\infty}\frac{d_b(x,n)}{b^{n+1}}=\mathrm{fract}(x)
 \qquad (b\ge 2,\ x\ge 0),
 $$
 
@@ -153,7 +153,7 @@ The central correctness lemma, now proved as `block_iff_mem_interval` in
 $$
 \bigl(\forall i<k,\ d_{16}(x,n+i)=s(i)\bigr)
 \iff
-\operatorname{fract}(16^n x)
+\mathrm{fract}(16^n x)
 \in
 \left[\frac{m_s}{16^k},\frac{m_s+1}{16^k}\right).
 $$
@@ -173,7 +173,7 @@ $[10/16^3,11/16^3)$, where the numerators are written in decimal notation.
 Define
 
 $$
-O_{16}(x)=\{\operatorname{fract}(16^n x):n\in\mathbb N\}.
+O_{16}(x)=\{\mathrm{fract}(16^n x):n\in\mathbb N\}.
 $$
 
 The theorem `isDisjunctive_iff_orbitClosure` in
@@ -181,7 +181,7 @@ The theorem `isDisjunctive_iff_orbitClosure` in
 for $x\ge 0$,
 
 $$
-\operatorname{Disjunctive}_{16}(x)
+\mathrm{Disjunctive}_{16}(x)
 \iff
 \overline{O_{16}(x)}=[0,1],
 $$

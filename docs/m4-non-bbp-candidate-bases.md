@@ -26,11 +26,11 @@ dependency on the Bailey–Borwein–Plouffe (BBP) series:
    `PiHexadecimalDisjunctivity` as `IsDisjunctive 16 Real.pi`, and
    [`OrbitEquivalence.lean`](../PiDisjunctivity/OrbitEquivalence.lean) proves
    `piHexadecimalDisjunctivity_iff_orbitClosure`:
-   $$\operatorname{Disjunctive}_{16}(\pi) \iff \overline{\{\operatorname{fract}(16^n \pi) : n \in \mathbb{N}\}} = [0, 1].$$
+   $$\mathrm{Disjunctive}_{16}(\pi) \iff \overline{\{\mathrm{fract}(16^n \pi) : n \in \mathbb{N}\}} = [0, 1].$$
 2. **Bidirectional bridge between root late visits $H(\pi)$ and BBP visitation `V`:**
-   Write $H(x)$ for arbitrarily late visits of $\operatorname{fract}(16^n x)$ to
+   Write $H(x)$ for arbitrarily late visits of $\mathrm{fract}(16^n x)$ to
    every nonempty open subinterval of $[0, 1]$:
-   $$H(x) :\iff \forall a, b \in \mathbb{R},\; 0 \le a < b \le 1 \implies \forall N \in \mathbb{N},\; \exists n \ge N,\; \operatorname{fract}(16^n x) \in (a, b).$$
+   $$H(x) :\iff \forall a, b \in \mathbb{R},\; 0 \le a < b \le 1 \implies \forall N \in \mathbb{N},\; \exists n \ge N,\; \mathrm{fract}(16^n x) \in (a, b).$$
    Combining `fract_pow_mul_pi_eq_bbpRecurrence_add_bbpTail` and
    `bbpRecurrence_mem_Ico` ([`Orbit.lean`](../PiDisjunctivity/BBP/Orbit.lean)),
    `tendsto_bbpTail` ([`Tail.lean`](../PiDisjunctivity/BBP/Tail.lean)), and
@@ -70,7 +70,7 @@ and M4's open-interval obligation directly, while keeping M5's final
    BBP representations), they motivate exploring characterizations of $\pi$ not
    tied to the 1997 base-$16$ BBP series.
 2. **BBP's internal bottlenecks:** Passing from $\pi$ to the 1D recurrence
-   $y_{n+1} = \operatorname{fract}(16 y_n + A(n))$ makes $16^n$-scaling local,
+   $y_{n+1} = \mathrm{fract}(16 y_n + A(n))$ makes $16^n$-scaling local,
    but hides global analytic and geometric identities of $\pi$ while locking
    denominators into the fixed linear progressions $(8j+1)(8j+4)(8j+5)(8j+6)$.
    Those denominators introduce $\Theta(n / \log n)$ odd primes $p \le 8n + 5$
@@ -141,7 +141,7 @@ cheap checks with negligible upside.
 In [m4-pade-residues.md](m4-pade-residues.md), Padé approximants were applied
 *to the BBP series $H(z) = \sum A(n) z^n$ evaluated at $z = 1/16$*, which still
 inherited BBP's fixed coefficient-clearing factor
-$\delta = \operatorname{lcm}(\operatorname{den}(A(0)), \dots, \operatorname{den}(A(L))) \approx e^{6L}$
+$\delta = \mathrm{lcm}(\mathrm{den}(A(0)), \dots, \mathrm{den}(A(L))) \approx e^{6L}$
 and coupled $\alpha$-height blowup.
 
 By contrast, **`(S1)` bypasses $H(z)$ completely** and starts from classical or
@@ -188,7 +188,7 @@ or exponential branches on contours over $\mathbb{Q}(i)$ or $\mathbb{Q}(\zeta_8)
    identities were derived (Gaussian norm-$5$ $\lambda_5 = 1 + 2i$ and
    Eisenstein norm-$13$ $\lambda_{13} = 1 + 2i\sqrt{3}$), and the explicit
    dynamical analysis of the Gaussian norm-$5$ case showed that taking
-   $\operatorname{Im}(\cdot)$ lost 1D real contractivity for
+   $\mathrm{Im}(\cdot)$ lost 1D real contractivity for
    $n < k < 2n - O(\log n)$ while lifting to $\mathbb{C}/\mathbb{Z}[i]$
    remained vulnerable to 2D altered-seed avoidance (the corresponding lattice
    analysis on $\mathbb{C}/\mathbb{Z}[\frac{1+\sqrt{-3}}{2}]$ for the Eisenstein
@@ -218,14 +218,14 @@ or exponential branches on contours over $\mathbb{Q}(i)$ or $\mathbb{Q}(\zeta_8)
   $p_n / q_n$ ($\gcd(p_n, q_n) = 1$, $q_n > 0$) and factor
   $q_n = 2^{a_n} q_{n,\mathrm{odd}}$ with $q_{n,\mathrm{odd}}$ odd:
   1. **Certified usable shift window:** Define the valid integer shift set
-     $$\mathcal{W}_n(\eta) := \bigl\{t \in \mathbb{N} : \operatorname{abs}\bigl(16^t (p_n / q_n - \theta)\bigr) < \eta\bigr\}$$
+     $$\mathcal{W}_n(\eta) := \bigl\{t \in \mathbb{N} : \mathrm{abs}\bigl(16^t (p_n / q_n - \theta)\bigr) < \eta\bigr\}$$
      and contiguous horizon
      $$T_n(\eta) := \begin{cases} \max\{T \in \mathbb{N} : \{0, \dots, T\} \subseteq \mathcal{W}_n(\eta)\} & \text{if } 0 \in \mathcal{W}_n(\eta), \\ -1\;\text{(empty usable prefix window)} & \text{if } 0 \notin \mathcal{W}_n(\eta). \end{cases}$$
      Require $T_n(\eta) \ge t_{0,n} := \lceil a_n / 4 \rceil$ so the
      post-preperiod shift window $J_n(\eta) := \{t_{0,n}, \dots, T_n(\eta)\}$
      is nonempty of length $L_n(\eta) := T_n(\eta) - t_{0,n} + 1$.
   2. **Period vs. exact window dispersion statistics (not order alone):** Record
-     $\operatorname{ord}_{q_{n,\mathrm{odd}}}(16) = \min\{t \ge 1 : 16^t \equiv 1 \pmod{q_{n,\mathrm{odd}}}\}$,
+     $\mathrm{ord}_{q_{n,\mathrm{odd}}}(16) = \min\{t \ge 1 : 16^t \equiv 1 \pmod{q_{n,\mathrm{odd}}}\}$,
      remembering that large multiplicative order alone does **not** certify
      interval coverage (for instance, $1/(16^m - 1)$ has odd denominator
      $16^m - 1$ and multiplicative order $m$, while its base-$16$ shifts visit
@@ -235,7 +235,7 @@ or exponential branches on contours over $\mathbb{Q}(i)$ or $\mathbb{Q}(\zeta_8)
      $\{p_n^{(j)} / q_n^{(j)}\}_{j=1}^m$, retaining each reduced denominator
      $q_n^{(j)}$ or an explicitly justified common denominator $Q_n$):
      - **Occupied $16^w$-cell count:** cardinality of
-       $\bigl\{\bigl\lfloor 16^w \operatorname{fract}(16^t p_n / q_n)\bigr\rfloor : t \in J_n(\eta)\bigr\} \subseteq \{0, \dots, 16^w - 1\}$,
+       $\bigl\{\bigl\lfloor 16^w \mathrm{fract}(16^t p_n / q_n)\bigr\rfloor : t \in J_n(\eta)\bigr\} \subseteq \{0, \dots, 16^w - 1\}$,
      - **Unordered strict-pair same-cell collision count:**
        $C_{n,w} := \sum_{c=0}^{16^w - 1} \binom{m_c}{2}$ where $m_c$ counts
        $t \in J_n(\eta)$ landing in cell $c$ (uniform independent reference
@@ -246,7 +246,7 @@ or exponential branches on contours over $\mathbb{Q}(i)$ or $\mathbb{Q}(\zeta_8)
        at post-preperiod starting rational $R_n := 16^{t_{0,n}} (p_n / q_n) \in \mathbb{Q}$,
        window length $L_n := L_n(\eta)$, and resolution $H := 16^w$ ($w \ge 1$)
        counts strict pairs $0 \le i < j < L_n(\eta)$ with
-       $\operatorname{ratCircleNorm}(16^j R_n - 16^i R_n) = d_{\mathbb{R}/\mathbb{Z}}\bigl(16^{t_{0,n}+j}(p_n / q_n),\, 16^{t_{0,n}+i}(p_n / q_n)\bigr) \le \frac{1}{16^w}$,
+       $\mathrm{ratCircleNorm}(16^j R_n - 16^i R_n) = d_{\mathbb{R}/\mathbb{Z}}\bigl(16^{t_{0,n}+j}(p_n / q_n),\, 16^{t_{0,n}+i}(p_n / q_n)\bigr) \le \frac{1}{16^w}$,
        which upper-bounds $C_{n,w}$ via
        `strictCollisionCount_cell_le_ratHexNearCollisionCount` and has uniform
        independent reference expectation $2 \binom{L_n(\eta)}{2} \cdot 16^{-w}$
@@ -317,7 +317,7 @@ $$\Omega_{16}(\pi) := \bigcap_{N \ge 0} \overline{\bigl\{(16^n \pi \bmod 1) \in 
 (working directly on the quotient circle $\mathbb{R}/\mathbb{Z}$—`AddCircle (1 : ℝ)`
 in [`AffineOrbit.lean`](../PiDisjunctivity/AffineOrbit.lean)—rather than
 $[0, 1]$, where endpoint wrap-around at $1 \sim 0$ breaks continuity of
-$x \mapsto \operatorname{fract}(16x)$). Because $\mathbb{R}/\mathbb{Z}$ is
+$x \mapsto \mathrm{fract}(16x)$). Because $\mathbb{R}/\mathbb{Z}$ is
 compact and $z \mapsto 16z$ is continuous on $\mathbb{R}/\mathbb{Z}$,
 $\Omega_{16}(\pi)$ (consisting of points $z \in \mathbb{R}/\mathbb{Z}$
 approached by $(16^{n_k}\pi \bmod 1)$ along strictly increasing indices
@@ -395,13 +395,13 @@ $\theta \circ \sigma_{16} = 16\,\sigma_{16} \circ \theta$).
 3. **Ordering of `(S3)` targets (weaker consequences of disjunctivity vs.
    separate Mahler-value separation):**
    [`MultiShiftNonCollapse.lean`](../PiDisjunctivity/BBP/MultiShiftNonCollapse.lean)
-   proves via `irrational_pi` that $\operatorname{fract}(16^n \pi)$ visits
+   proves via `irrational_pi` that $\mathrm{fract}(16^n \pi)$ visits
    $(\delta, 1 - \delta)$ cofinally for every $\delta < 1/17$, whereas the
    $2$-automatic Thue–Morse series over $\{0, \mathrm{F}\}$ satisfies
    $1/17 < 16/257 < \tau_{\mathrm{TM}} < 271/4352 < 1/16$
    ([m4-multishift-noncollapse.md](m4-multishift-noncollapse.md)). For
    irrational $\pi$ (whose base-$16$ digits cannot be eventually all $0$ or
-   eventually all $\mathrm{F}$), cofinal visits of $\operatorname{fract}(16^n \pi)$
+   eventually all $\mathrm{F}$), cofinal visits of $\mathrm{fract}(16^n \pi)$
    to $(1/16, 15/16)$ ($\delta = 1/16$) are **equivalent to infinitely many
    hexadecimal digits of $\pi$ lying in $\{1, 2, \dots, 14\}$** (outside
    $\{0, \mathrm{F}\}$—so excluding $\tau_{\mathrm{TM}}$ alone does not settle
@@ -423,7 +423,7 @@ $\theta \circ \sigma_{16} = 16\,\sigma_{16} \circ \theta$).
 
 | Rank & Candidate Basis | Defining $\pi$-Structure Used | How It Addresses the Cantor `3 + K_w` Screen (`Gate 0`) | Main Technical Risk / First Possible Break | `Gate 1` Readiness & First Probe (No Lean) |
 | --- | --- | --- | --- | --- |
-| **`(S1)`** Tunable Padé / Beukers / Wronskian period integrals *(incl. $\mathbb{Q}(i) / \mathbb{Q}(\zeta_8)$ contours)* | Multidimensional rational period integrals $A_n(P)\theta - B_n(P) = I_n(P)$ for fixed $\theta = r\pi + s$ ($r, s \in \mathbb{Q}, r \neq 0$) + verified Wronskians ($A_n \neq 0$) | Evaluates exact period-integral identities pinned to $\theta = r\pi + s$, unsustainable for $\mu_w$-typical $\xi \in 3 + K_w$ | Cancellation $\gcd(A_n, B_n) \mid \lvert W_n\rvert$, odd-denominator growth $\log q_{n,\mathrm{odd}}$, or sparse periodic blocks despite large $\operatorname{ord}_{q_{n,\mathrm{odd}}}(16)$ | **Parameterized contract (§3.1):** Fix kernel, scales, $w$ (or growing $H_n$), $\eta$, and demotion threshold; measure occupied $16^w$-cells, $C_{n,w}$ (benchmark $\binom{L_n}{2} 16^{-w}$), and `ratHexNearCollisionCount R_n L_n (16^w)` at $R_n = 16^{t_{0,n}}(p_n/q_n)$ ($\le 1/16^w$, benchmark $2\binom{L_n}{2} 16^{-w}$) on $J_n(\eta)$ vs. impostors |
+| **`(S1)`** Tunable Padé / Beukers / Wronskian period integrals *(incl. $\mathbb{Q}(i) / \mathbb{Q}(\zeta_8)$ contours)* | Multidimensional rational period integrals $A_n(P)\theta - B_n(P) = I_n(P)$ for fixed $\theta = r\pi + s$ ($r, s \in \mathbb{Q}, r \neq 0$) + verified Wronskians ($A_n \neq 0$) | Evaluates exact period-integral identities pinned to $\theta = r\pi + s$, unsustainable for $\mu_w$-typical $\xi \in 3 + K_w$ | Cancellation $\gcd(A_n, B_n) \mid \lvert W_n\rvert$, odd-denominator growth $\log q_{n,\mathrm{odd}}$, or sparse periodic blocks despite large $\mathrm{ord}_{q_{n,\mathrm{odd}}}(16)$ | **Parameterized contract (§3.1):** Fix kernel, scales, $w$ (or growing $H_n$), $\eta$, and demotion threshold; measure occupied $16^w$-cells, $C_{n,w}$ (benchmark $\binom{L_n}{2} 16^{-w}$), and `ratHexNearCollisionCount R_n L_n (16^w)` at $R_n = 16^{t_{0,n}}(p_n/q_n)$ ($\le 1/16^w$, benchmark $2\binom{L_n}{2} 16^{-w}$) on $J_n(\eta)$ vs. impostors |
 | **`(S2)`** Multi-radix / Furstenberg topological coupling ($\times 16$ with $\times 3$ or $\times 5$) | Coupled $(2, 3)$ / $(2, 5)$ Machin, Euler, or accelerated difference identities for $\pi$ | Targets $\times p$-invariance of the circle accumulation set $\Omega_{16}(\pi) \subseteq \mathbb{R}/\mathbb{Z}$ itself (not marginal $F_p(\pi)$ normality) | Integer carries and non-$p$ denominator cofactors (such as $D_N$ when $D_N > 1$ in $Q_N = 5^{2r+k} D_N$) breaking convergence to $p z \in \Omega_{16}(\pi)$ | **Pre-scout template (§3.2):** Select one concrete $(2, p)$ identity, $\Omega_{16}$ observable, scale range, and demotion threshold; test carry survival on $3 + K_w$ and $\mathbb{F}_q((T^{-1}))$ first |
 | **`(S3)`** Differential–Mahler / hybrid $\exp$–Mahler rigidity | $e^{i\pi} + 1 = 0$ and $\theta = z\frac{d}{dz}$ vs. $\sigma_2 / \sigma_{16}$-Mahler digit equations | Targets value-level disjointness between $\pi$'s period equations and $2$-automatic series (or $\mathcal{M}_2$, a separate stronger target) | Membership in $X_w$ or a non-$2^r$-uniform substitution class alone does not guarantee a finite-rank $\sigma_{16}$-Mahler equation; automatic toy hits $\kappa - \log 2 \notin \mathbb{Z}[1/2]$ | **Pre-scout template (§3.3):** Specify auxiliary functional and demotion criterion targeting weaker disjunctivity consequences (non-$2$-automaticity or $\delta = 1/16$) or separate $\pi \notin \mathcal{M}_2$ |
 | *Folded into `(S1)` (not standalone):* $\mathbb{Q}(i) / \mathbb{Q}(\zeta_8)$ logarithm & contour splitting | Ramification of $2$ and partial prime-ideal splitting in $\mathbb{Q}(i)$ or $\mathbb{Q}(\zeta_8)$ ($3$ inert in $\mathbb{Q}(i)$) | Exact Gaussian/cyclotomic period evaluation | Tested Gaussian norm-$5$ standalone BBP series lost 1D real contractivity and admitted 2D $\mathbb{C}/\mathbb{Z}[i]$ seed avoidance ([Prop. 3.1](m4-non-shadow-obstructions.md#33-exact-non-binary-algebraic-integer-bbp-formulas-for-pi-norm-5-and-norm-13); Eisenstein norm-$13$ lattice analysis unexpanded) | Tested only as contour/kernel choices inside `(S1)` via construction-specific prime-ideal and `Gate 1` checks |

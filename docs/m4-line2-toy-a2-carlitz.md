@@ -126,7 +126,7 @@ For each $0 \le j \le S - 1$, expand $\Psi_j(t) := \Omega_0(t)^{S-1-j} F_0(t)^j 
 $$|c_{j, m}|_\infty \le q^{-\frac{q^{\lceil |m|/(S-1) \rceil + 1} - q}{q - 1}} \le 1 \qquad (\forall m \in \mathbb{Z}). \tag{7}$$
 Now consider unknown polynomials $f_j(t) = \sum_{\nu=0}^N f_{j,\nu}(\theta) t^\nu \in A[t]$ with $\deg_\theta f_{j,\nu} \le H - 1$ ($0 \le j \le S - 1$), giving $S(N + 1) H$ unknowns in $\mathbb{F}_q$. Write
 $$E(t) := \sum_{j=0}^{S-1} f_j(t) \Psi_j(t) = \sum_{k=-\infty}^\infty e_k t^k, \qquad e_k = \sum_{j=0}^{S-1} \sum_{\nu=0}^N f_{j,\nu}(\theta) c_{j, k-\nu} \in \theta^{H-1} \mathbb{F}_q[[\theta^{-1}]].$$
-By (6) and (7), whenever $k \ge N + K + 1$ or $k \le -(K + 1)$, every term has $|k - \nu| \ge K + 1$, so $|e_k|_\infty \le q^{H - 1 - (H + B)} = q^{-B - 1}$ **automatically**. For the $N + 2K + 1$ intermediate indices $k \in [-K, N + K]$, requiring $|e_k|_\infty \le q^{-B - 1}$ imposes $\operatorname{coeff}_{\theta^i}(e_k) = 0$ for $i = H - 1, H - 2, \dots, -B$, a total of $(N + 2K + 1)(H + B)$ homogeneous $\mathbb{F}_q$-linear equations. Since
+By (6) and (7), whenever $k \ge N + K + 1$ or $k \le -(K + 1)$, every term has $|k - \nu| \ge K + 1$, so $|e_k|_\infty \le q^{H - 1 - (H + B)} = q^{-B - 1}$ **automatically**. For the $N + 2K + 1$ intermediate indices $k \in [-K, N + K]$, requiring $|e_k|_\infty \le q^{-B - 1}$ imposes $\mathrm{coeff}_{\theta^i}(e_k) = 0$ for $i = H - 1, H - 2, \dots, -B$, a total of $(N + 2K + 1)(H + B)$ homogeneous $\mathbb{F}_q$-linear equations. Since
 $$(N + 2K + 1)(H + B) = (2SK + 2K + 1)(S - 1)H < S(2SK + 1)H = S(N + 1)H$$
 (as $2K(S - 1) < 2SK + 1$), there exists a **nonzero** tuple $(f_0, \dots, f_{S-1}) \in A[t]^S$ such that $|e_k|_\infty \le q^{-B - 1}$ for **all** $k \in \mathbb{Z}$.
 

@@ -12,7 +12,7 @@ $$E(L) := \sum_{k=0}^{L-1} e\!\left(\frac{a_{\mathrm{sm}} b^k}{M_{\mathrm{sm}}} 
 where $S = \{q_1, \dots, q_s\}$ is a fixed finite set of primes coprime to $b \ge 2$,
 $M_{\mathrm{sm}}$ is $S$-smooth with $L \ge M_{\mathrm{sm}}^\delta$ and $\gcd(a_{\mathrm{sm}}, M_{\mathrm{sm}}) = 1$,
 and $p \notin S$ is a **single large squarefree prime ($e_p = 1$, $p \nmid b a_{\mathrm{rg}}$)
-with $t := \operatorname{ord}_p(b) \gg L$** (strictly past Toy A1's AP-splitting wall
+with $t := \mathrm{ord}_p(b) \gg L$** (strictly past Toy A1's AP-splitting wall
 $T_j \asymp L$, where $\lfloor L/t \rfloor = 0$).
 
 ---
@@ -26,7 +26,7 @@ $T_j \asymp L$, where $\lfloor L/t \rfloor = 0$).
    $M_{\mathrm{sm}}$ with a **$(d-1)$-fold Weyl degree-reduction lemma** and **prime-modulus
    twisted Korobov completion** yields an unconditional, 100% elementary power saving on
    $E(L)$ for **every** $L \ge M_{\mathrm{sm}}^\delta$ and **every** $p \le L^{2-\varepsilon}$
-   with $t = \operatorname{ord}_p(b) \ge L$—with **automatic zero resonance** ($t' \ge t/q \ge L_w/2$).
+   with $t = \mathrm{ord}_p(b) \ge L$—with **automatic zero resonance** ($t' \ge t/q \ge L_w/2$).
    Verified numerically in `/tmp/verify_line1_t_wall.py` strictly past both walls simultaneously
    ($M_{\mathrm{sm}} = 3^{21} > L = 10^{10} < p = 10{,}500{,}000{,}059$, proved $d=2$ bound $= 0.5963\,L < L$).
 2. **Upgrading the prime-modulus base case (Bourgain 2005) & Composite Bourgain–Chang (2006) break $T \asymp L$ for all polynomial $p \le L^C$:**
@@ -61,14 +61,14 @@ $T_j \asymp L$, where $\lfloor L/t \rfloor = 0$).
 
 ---
 
-## 1. Single Large Prime $p$ with $\operatorname{ord}_p(b) \gg L$
+## 1. Single Large Prime $p$ with $\mathrm{ord}_p(b) \gg L$
 
 ### 1.1 Negative Audits: Direct Weyl Differencing & Naive Korobov Decoupling
 
 #### (a) Direct van der Corput / Weyl Differencing ($k \mapsto k + h$) — Dead
-Applying van der Corput's $A$-process with shift $1 \le H \le L < t = \operatorname{ord}_p(b)$ gives
+Applying van der Corput's $A$-process with shift $1 \le H \le L < t = \mathrm{ord}_p(b)$ gives
 $$|E(L)|^2 \le \frac{L+H-1}{H}\left(L + 2\sum_{h=1}^{H-1}\left(1 - \frac{h}{H}\right)\left|\sum_{k=0}^{L-1-h} e\!\left(\frac{a_{\mathrm{sm}}(b^h - 1)b^k}{M_{\mathrm{sm}}} + \frac{a_{\mathrm{rg}}(b^h - 1)b^k}{p}\right)\right|\right).$$
-Because $1 \le h < H \le L < t = \operatorname{ord}_p(b)$, we have $p \nmid (b^h - 1)$, so
+Because $1 \le h < H \le L < t = \mathrm{ord}_p(b)$, we have $p \nmid (b^h - 1)$, so
 $a_{\mathrm{rg}}(b^h - 1) \not\equiv 0 \pmod p$ for **every** $h \ne 0$. Iterating $d$ times multiplies
 $a_{\mathrm{rg}}$ by $\prod_{i=1}^d (b^{h_i} - 1) \not\equiv 0 \pmod p$. Unlike prime powers $q^e$
 (where LTE yields a linear valuation ladder $v_q(b^{t_0 P} - 1) = v_q(b^{t_0} - 1) + v_q(P)$),
@@ -77,11 +77,11 @@ intermediate step between $h = 1$ and $h = t > L$. Thus direct shifting gives **
 
 #### (b) Direct Korobov Completion on $g(k) = e(a_{\mathrm{rg}} b^k / p)$ — Reverse-Hölder No-Go Theorem
 Write $f(k) := e(a_{\mathrm{sm}} b^k / M_{\mathrm{sm}})$ and $g(k) := e(a_{\mathrm{rg}} b^k / p)$
-(periodic of period $t = \operatorname{ord}_p(b) \ge L$). Discrete Fourier inversion on $\mathbb{Z}/t\mathbb{Z}$ gives the exact identity
+(periodic of period $t = \mathrm{ord}_p(b) \ge L$). Discrete Fourier inversion on $\mathbb{Z}/t\mathbb{Z}$ gives the exact identity
 $$E(L) = \frac{1}{t}\sum_{r=0}^{t-1} \widehat{g}(r) F(r), \qquad \widehat{g}(r) := \sum_{j=0}^{t-1} e\!\left(\frac{a_{\mathrm{rg}} b^j}{p} - \frac{rj}{t}\right), \qquad F(r) := \sum_{k=0}^{L-1} f(k) e\!\left(\frac{rk}{t}\right).$$
 
 **Lemma 1.1 (Exact Squarefree Composite Gauss-Sum Bound).** *For any squarefree integer
-$Q = p_1 \cdots p_r$ with $\gcd(b a_{\mathrm{rg}}, Q) = 1$, $T = \operatorname{ord}_Q(b)$, and all
+$Q = p_1 \cdots p_r$ with $\gcd(b a_{\mathrm{rg}}, Q) = 1$, $T = \mathrm{ord}_Q(b)$, and all
 $u \in \mathbb{Z}/T\mathbb{Z}$,*
 $$|\widehat{g}(u)| = \left|\sum_{j=0}^{T-1} e\!\left(\frac{a_{\mathrm{rg}} b^j}{Q} - \frac{uj}{T}\right)\right| \le \sqrt{Q}.$$
 *Proof.* Let $H = \langle b \rangle \le \mathbb{Z}_Q^*$ ($|H| = T$, index $m = \varphi(Q)/T$) and
@@ -100,7 +100,7 @@ $I_1(f; L, t) := \frac{1}{t}\sum_{r=0}^{t-1} |F(r)|$. Then:*
    $$I_1(f; L, t) \ge \frac{\frac{1}{t}\sum_{r=0}^{t-1} |F(r)|^2}{\max_{0 \le r < t} |F(r)|} = \frac{L}{\max_r |F(r)|}.$$
    *Hence dropping the phases of $\widehat{g}(r)$ **cannot** save over $L$ whenever $f$ is
    pseudorandom against linear phases: for $f(k) = e(a_{\mathrm{sm}} b^k / M_{\mathrm{sm}})$ with
-   $T_{\mathrm{sm}} = \operatorname{ord}_{M_{\mathrm{sm}}}(b) \gg L$, adding $rk/t$ does not alter
+   $T_{\mathrm{sm}} = \mathrm{ord}_{M_{\mathrm{sm}}}(b) \gg L$, adding $rk/t$ does not alter
    the degree-$d$ ($d \ge 2$) leading term of `polyTrunc`, so $\max_r |F(r)| \le L^{1-\sigma}$ forces
    $\sqrt{p}\, I_1(f; L, t) \ge \sqrt{p}\, L^\sigma$ (empirically $I_1 \approx 0.90\sqrt{L}$, making
    $\sqrt{p}\, I_1 / L > 1$ for all $p > 1.3 L$).*
@@ -114,11 +114,11 @@ $I_1/\sqrt{L} \in [0.8915, 0.9010]$ and $\sqrt{p}\, I_1 / L \in [1.349, 2.847]$ 
 
 ### 1.2 Elementary Breakthrough A: Dual AP-Splitting (Freezing $M_{\mathrm{sm}}$ mod $T_{\mathrm{sm}}$)
 
-When $T_{\mathrm{sm}} := \operatorname{ord}_{M_{\mathrm{sm}}}(b) \ll L / (\sqrt{p} \log p)$,
+When $T_{\mathrm{sm}} := \mathrm{ord}_{M_{\mathrm{sm}}}(b) \ll L / (\sqrt{p} \log p)$,
 $f(k)$ has $T_{\mathrm{sm}}$-sparse Fourier support and we freeze $M_{\mathrm{sm}}$ instead of $p$:
 splitting $k = T_{\mathrm{sm}} m + w$ ($0 \le w < T_{\mathrm{sm}}$, $0 \le m < L_w$) yields
 $$E(L) = \sum_{w=0}^{T_{\mathrm{sm}}-1} e\!\left(\frac{a_{\mathrm{sm}} b^w}{M_{\mathrm{sm}}}\right) \sum_{m=0}^{L_w-1} e\!\left(\frac{a_{\mathrm{rg}} b^w (b^{T_{\mathrm{sm}}})^m}{p}\right).$$
-With $t' := \operatorname{ord}_p(b^{T_{\mathrm{sm}}}) = t / \gcd(t, T_{\mathrm{sm}})$, classical Korobov
+With $t' := \mathrm{ord}_p(b^{T_{\mathrm{sm}}}) = t / \gcd(t, T_{\mathrm{sm}})$, classical Korobov
 completion on each inner sum gives
 $$|E(L)| \le \frac{L\sqrt{p}}{t'} + T_{\mathrm{sm}} \sqrt{p}(1 + \log t').$$
 Notice **automatic zero resonance**: when $t \ge L$ and $T_{\mathrm{sm}} \le L p^{-1/2-\eta}$,
@@ -152,14 +152,14 @@ by convexity of $x \mapsto 1/x$. Summing gives $H_m - \frac{1}{2} + \frac{1}{2(m
 $\max(I_{1,\mathrm{shifted}} - L_w/t' - \log t') = -1.066860 \le 1$.)*
 
 #### Corollary 1.4 (Base Case $d = 1$: Twisted Korobov for Arbitrary Squarefree $Q$)
-*For any squarefree $Q \ge 2$ with $\gcd(b' \lambda, Q) = 1$, $T' := \operatorname{ord}_Q(b') \ge 2$,
+*For any squarefree $Q \ge 2$ with $\gcd(b' \lambda, Q) = 1$, $T' := \mathrm{ord}_Q(b') \ge 2$,
 any $L_w \ge 1$, and any linear phase $\alpha m + \beta \in \mathbb{R}[m]$:*
 $$\left|T_1(L_w; \alpha m + \beta, \lambda)\right| := \left|\sum_{m=0}^{L_w-1} e(\alpha m + \beta)\, e\!\left(\frac{\lambda (b')^m}{Q}\right)\right| \le \frac{L_w \sqrt{Q}}{T'} + \sqrt{Q}(1 + \log T').$$
 *Proof.* Expand $e(\lambda (b')^m / Q) = \frac{1}{T'}\sum_{r=0}^{T'-1} \widehat{g}(r) e(rm/T')$, apply Lemma 1.1
 ($|\widehat{g}(r)| \le \sqrt{Q}$) and Lemma 1.3. $\square$
 
 #### Lemma 1.5 (Weyl Degree-Reduction Lemma for Polynomial-Twisted Prime Geometric Sums)
-*Let $p$ be prime, $p \nmid b' \lambda$, $t' := \operatorname{ord}_p(b')$, and $P \in \mathbb{R}[m]$ have
+*Let $p$ be prime, $p \nmid b' \lambda$, $t' := \mathrm{ord}_p(b')$, and $P \in \mathbb{R}[m]$ have
 $\deg P \le d$ ($d \ge 1$). Define $T_d(L_w; P, \lambda) := \sum_{m=0}^{L_w-1} e(P(m)) e(\lambda (b')^m / p)$.
 Then for every integer $1 \le H \le \min(L_w, t')$,*
 $$|T_d(L_w; P, \lambda)| \le (H - 1) + \sqrt{\frac{L_w^2}{H} + \frac{L_w}{H^2} \sum_{\substack{0 \le h_1, h_2 < H \\ h_1 \ne h_2}} \left|T_{d-1}\!\big(L_w;\; P(\cdot + h_1) - P(\cdot + h_2),\; \lambda((b')^{h_1} - (b')^{h_2})\big)\right|},$$
@@ -175,12 +175,12 @@ $m^d$ term. $\square$
 
 #### Theorem 1.6 (Elementary $T \asymp L$ Wall-Crossing Theorem via LTE + Degree-Reduction + Korobov)
 *Let $S$ be a finite set of primes coprime to $b \ge 2$, $M_{\mathrm{sm}} \ge 1$ be $S$-smooth,
-and $p \notin S$ be a prime with $p \nmid b a_{\mathrm{rg}}$ and $t := \operatorname{ord}_p(b)$.
-Fix any integer $d \ge 1$, set $t_0 := \operatorname{basePeriod}(b, S)$,
-$P := \operatorname{simultaneousStep}(b, S, d, M_{\mathrm{sm}}) \le M_{\mathrm{sm}}^{1/(d+1)}$,
-$q := t_0 P$, and $t' := \operatorname{ord}_p(b^q) = t / \gcd(t, q)$. Assume $L \ge 2q$ and $t' \ge (2L/q)^{2/3}$.*
+and $p \notin S$ be a prime with $p \nmid b a_{\mathrm{rg}}$ and $t := \mathrm{ord}_p(b)$.
+Fix any integer $d \ge 1$, set $t_0 := \mathrm{basePeriod}(b, S)$,
+$P := \mathrm{simultaneousStep}(b, S, d, M_{\mathrm{sm}}) \le M_{\mathrm{sm}}^{1/(d+1)}$,
+$q := t_0 P$, and $t' := \mathrm{ord}_p(b^q) = t / \gcd(t, q)$. Assume $L \ge 2q$ and $t' \ge (2L/q)^{2/3}$.*
 
-1. **Case $d = 1$ (valid for ANY squarefree $Q \ge 2$ with $\gcd(b a_{\mathrm{rg}}, Q) = 1$, $T' = \operatorname{ord}_Q(b^q)$):**
+1. **Case $d = 1$ (valid for ANY squarefree $Q \ge 2$ with $\gcd(b a_{\mathrm{rg}}, Q) = 1$, $T' = \mathrm{ord}_Q(b^q)$):**
    $$|E(L)| \le \frac{L\sqrt{Q}}{T'} + t_0 M_{\mathrm{sm}}^{1/2} \sqrt{Q}(1 + \log T').$$
    *Gives power saving whenever $M_{\mathrm{sm}} Q \ll L^{2-\varepsilon}$ and $T' \gg Q^{1/2+\varepsilon}$.*
 2. **Case $d \ge 2$ (prime $p$, $(d-1)$ applications of Lemma 1.5 stopping at Corollary 1.4 with $H = \lfloor L_w^{2/3}\rfloor$):**
@@ -231,24 +231,24 @@ Plugging published **prime-modulus** bounds into $\frac{|E(L)|}{L} \le 6 L_w^{-1
 Can **Bourgain–Chang (2006)** (*Exponential sum estimates over subgroups and almost subgroups of
 $\mathbb{Z}_Q^*$, where $Q$ is composite with few prime factors*, GAFA 16, 327–366) be applied
 **directly** to $E(L) = \sum_{x \in A} e(ax/M)$ for $M = M_{\mathrm{sm}} \cdot Q$ where
-$Q = p_1 \cdots p_r$ has $r = O(1)$ large primes ($L \le \operatorname{ord}_M(b)$)?
+$Q = p_1 \cdots p_r$ has $r = O(1)$ large primes ($L \le \mathrm{ord}_M(b)$)?
 
 **Verdict: YES for $r = O(1)$ fixed primes and fixed $S$; NO as $\omega(Q) \to \infty$.**
 Verify every hypothesis on $A := \{b^k \bmod M : 0 \le k < L\} \subset \mathbb{Z}_M^*$:
 1. **Bounded $\omega(M)$:** $\omega(M) \le |S| + r = s + r = O(1)$ ("few prime factors").
-2. **Almost-subgroup structure:** Since $L \le \operatorname{ord}_M(b)$ (guaranteed if $\operatorname{ord}_{p_1}(b) \ge L$),
+2. **Almost-subgroup structure:** Since $L \le \mathrm{ord}_M(b)$ (guaranteed if $\mathrm{ord}_{p_1}(b) \ge L$),
    $|A| = L \ge M^\varepsilon$ and $|A \cdot A| = |\{b^k : 0 \le k < 2L-1\}| \le 2|A|$ (doubling $K \le 2$).
 3. **Non-concentration modulo every large divisor $q_1 \mid M$:**
    Write $q_1 = d_{\mathrm{sm}} \cdot d_{\mathrm{rg}}$ ($d_{\mathrm{sm}} \mid M_{\mathrm{sm}}$, $d_{\mathrm{rg}} \mid Q$).
-   The projection size is $|\pi_{q_1}(A)| = \min(L, \operatorname{ord}_{q_1}(b))$, and fiber sizes satisfy
-   $\max_\xi |A \cap (\xi + q_1 \mathbb{Z}_M)| \le 1 + L/\operatorname{ord}_{q_1}(b)$.
+   The projection size is $|\pi_{q_1}(A)| = \min(L, \mathrm{ord}_{q_1}(b))$, and fiber sizes satisfy
+   $\max_\xi |A \cap (\xi + q_1 \mathbb{Z}_M)| \le 1 + L/\mathrm{ord}_{q_1}(b)$.
    - For $d_{\mathrm{rg}} = 1$ ($q_1 = d_{\mathrm{sm}} \mid M_{\mathrm{sm}}$): LTE on the fixed set $S$ gives
-     $\operatorname{ord}_{d_{\mathrm{sm}}}(b) \ge c(b, S) d_{\mathrm{sm}}^{1/s}$, hence
+     $\mathrm{ord}_{d_{\mathrm{sm}}}(b) \ge c(b, S) d_{\mathrm{sm}}^{1/s}$, hence
      $|\pi_{d_{\mathrm{sm}}}(A)| \ge c(b, S) d_{\mathrm{sm}}^{\min(\varepsilon, 1/s)}$.
      (Any bounded factor $M_0 \mid \prod_{q \in S} q^{v_q(b^{t_0}-1)} = O_{b,S}(1)$ lies below the large-divisor
      threshold $M^{\kappa_0}$ and can also be split out via $k = t_0 m + w$ at constant $O_{b,S}(1)$ cost.)
-   - For $d_{\mathrm{rg}} > 1$: if every prime $p_i \mid Q$ satisfies $\operatorname{ord}_{p_i}(b) \ge p_i^\eta$,
-     then $\operatorname{ord}_{q_1}(b) \ge \max(c(b, S) d_{\mathrm{sm}}^{1/s}, \max_{p_i \mid d_{\mathrm{rg}}} p_i^\eta) \ge c' q_1^{\min(1/(2s), \eta/(2r))}$,
+   - For $d_{\mathrm{rg}} > 1$: if every prime $p_i \mid Q$ satisfies $\mathrm{ord}_{p_i}(b) \ge p_i^\eta$,
+     then $\mathrm{ord}_{q_1}(b) \ge \max(c(b, S) d_{\mathrm{sm}}^{1/s}, \max_{p_i \mid d_{\mathrm{rg}}} p_i^\eta) \ge c' q_1^{\min(1/(2s), \eta/(2r))}$,
      so $|\pi_{q_1}(A)| \ge c' q_1^{\min(\varepsilon, 1/(2s), \eta/(2r))}$.
 4. **Where composite Bourgain–Chang / Bourgain (2005, J. Anal. Math. 97) breaks:**
    - In Bourgain–Chang (2006), the saving $\gamma(\varepsilon, R)$ degrades with $R = \omega(M) \to \infty$ (breaks for growing $S$ or unboundedly many unfrozen rough primes).
@@ -260,8 +260,8 @@ Verify every hypothesis on $A := \{b^k \bmod M : 0 \le k < L\} \subset \mathbb{Z
 
 For $\theta = \theta_{\mathrm{sm}}(b; S) + \sum_{j=1}^\infty \frac{1}{p_j b^{n_j}}$, on the plateau $[n_j, n_{j+1})$
 with active rough denominator $Q_j = Q_{j-1} p_j$, freeze all **prior** primes $Q_{j-1}$ mod
-$T_{j-1} := \operatorname{ord}_{Q_{j-1}}(b)$ (length $L' \asymp N / T_{j-1}$), and split by the
-residual order $t_j' := \operatorname{ord}_{p_j}(b^{T_{j-1}})$:
+$T_{j-1} := \mathrm{ord}_{Q_{j-1}}(b)$ (length $L' \asymp N / T_{j-1}$), and split by the
+residual order $t_j' := \mathrm{ord}_{p_j}(b^{T_{j-1}})$:
 - **Branch A ($t_j' \le (L')^{2/5-\varepsilon}$, or $(L')^{1/2-\varepsilon}$ for $s=1$):**
   Elementary **Toy A1+** (§2 below) handles $Q_j = Q_{j-1} p_j$ directly.
 - **Branch B ($t_j' > (L')^{2/5-\varepsilon}$):**
@@ -271,7 +271,7 @@ residual order $t_j' := \operatorname{ord}_{p_j}(b^{T_{j-1}})$:
 | --- | --- | --- | --- |
 | **Elementary (Theorem 1.6 + Toy A1+)** | **None** ($s = 1$) | $p_j \ll (n_j / T_{j-1})^{1 - 2\varepsilon}$ (zero Branch A/B gap!) | $n_{j+1} \gg T_j^{2+\varepsilon}$ |
 | **Elementary (Theorem 1.6 + Toy A1+)** | **None** ($s \ge 2$) | $p_j \ll (n_j / T_{j-1})^{4/5 - 2\varepsilon}$ (zero Branch A/B gap!) | $n_{j+1} \gg T_j^{5/2+\varepsilon}$ |
-| **Elementary (Theorem 1.6)** | $\operatorname{ord}_{p_j}(b) \ge p_j^{1/2+\varepsilon}$ ($100\%$ of primes) | **$p_j \ll (n_j / T_{j-1})^{2 - \varepsilon}$** (allows **$p_j \gg n_j$, incl. $p_j = n_j$!**) | $n_{j+1} \gg T_j^{5/2+\varepsilon}$ |
+| **Elementary (Theorem 1.6)** | $\mathrm{ord}_{p_j}(b) \ge p_j^{1/2+\varepsilon}$ ($100\%$ of primes) | **$p_j \ll (n_j / T_{j-1})^{2 - \varepsilon}$** (allows **$p_j \gg n_j$, incl. $p_j = n_j$!**) | $n_{j+1} \gg T_j^{5/2+\varepsilon}$ |
 | **Prime Bourgain (2005) (§1.4a + Toy A1+)** | **None** (any $s \ge 1$) | **Any polynomial $p_j \le (n_j / T_{j-1})^C$** (pick $\eta = \frac{1}{10C}$: zero gap!) | $n_{j+1} \gg T_j^{5/2+\varepsilon}$ |
 
 Thus the **$T_j \asymp L$ wall at a prime's own entry $n_j$ is completely shattered** (even $p_j = n_j$ or $p_j = n_j^{1.9}$ elementarily!). The obstruction shifts strictly to **accumulation**: once $p_j$ enters $Q_j$, subsequent kicks $n_{j+1}$ must still freeze $Q_j$.
@@ -288,14 +288,14 @@ eliminates Term 3 completely.**
 
 ### 2.1 Exact Multiplicity Bound & $w$-Averaged Weyl Theorem
 
-Let $b' = b^T$, $t_0' = \operatorname{basePeriod}(b', S)$, $v_q' := v_q((b')^{t_0'} - 1) = v_q(b^{t_0} - 1) + v_q(T)$,
-$P = \operatorname{simultaneousStep}(b', S, d, M_{\mathrm{sm}})$, $q = t_0' P$, and $D_d$ be the reduced
-denominator of $d! \cdot \operatorname{coeff}_d(\operatorname{polyTrunc}(b', S, d, M_{\mathrm{sm}}, a_{\mathrm{sm}} b^r, w))$
+Let $b' = b^T$, $t_0' = \mathrm{basePeriod}(b', S)$, $v_q' := v_q((b')^{t_0'} - 1) = v_q(b^{t_0} - 1) + v_q(T)$,
+$P = \mathrm{simultaneousStep}(b', S, d, M_{\mathrm{sm}})$, $q = t_0' P$, and $D_d$ be the reduced
+denominator of $d! \cdot \mathrm{coeff}_d(\mathrm{polyTrunc}(b', S, d, M_{\mathrm{sm}}, a_{\mathrm{sm}} b^r, w))$
 (independent of $w$).
 
 **Lemma 2.1 (Uniform LTE Multiplicity Bound).** *For every $p \in S$, every $e_p \ge 0$, every $d \ge 1$,
 and every $v_p' \ge 1$,*
-$$v_p(P) - v_p(\operatorname{ord}_{D_d}(b')) \le d.$$
+$$v_p(P) - v_p(\mathrm{ord}_{D_d}(b')) \le d.$$
 *Consequently, as $w$ runs over $\{0, \dots, q - 1\}$, each residue of $(b')^w \bmod D_d$ occurs with
 multiplicity $M_{\mathrm{mult}} \le t_0' \prod_{p \in S} p^d \le t_0 \prod_{p \in S} p^d = O_{b,S,d}(1)$
 (unconditionally, even when $D_d = 1$).*
@@ -303,12 +303,12 @@ multiplicity $M_{\mathrm{mult}} \le t_0' \prod_{p \in S} p^d \le t_0 \prod_{p \i
 *Proof.* Write $e_p = (d+1)k + r$ ($0 \le r \le d$). If $v_p' > \lceil e_p/(d+1) \rceil$, then $v_p(P) = 0$.
 Otherwise $v_p(P) = \lceil e_p/(d+1) \rceil - v_p'$ and
 $v_p(D_d) = \max(0, e_p - d\lceil e_p/(d+1) \rceil) \ge \lceil e_p/(d+1) \rceil - d$, while
-$v_p(\operatorname{ord}_{D_d}(b')) = \max(0, v_p(D_d) - v_p')$. Hence
-$v_p(P) - v_p(\operatorname{ord}_{D_d}(b')) \le (\lceil e_p/(d+1) \rceil - v_p') - (\lceil e_p/(d+1) \rceil - d - v_p') = d$
+$v_p(\mathrm{ord}_{D_d}(b')) = \max(0, v_p(D_d) - v_p')$. Hence
+$v_p(P) - v_p(\mathrm{ord}_{D_d}(b')) \le (\lceil e_p/(d+1) \rceil - v_p') - (\lceil e_p/(d+1) \rceil - d - v_p') = d$
 (and if $v_p(D_d) < v_p'$, then $v_p(P) \le v_p(D_d) + d - v_p' < d$). $\square$
 
 **Theorem 2.2 (Toy A1+ $w$-Averaged Weyl Bound).** *Under the hypotheses of Toy A1 ($M_{\mathrm{sm}}$ $S$-smooth,
-$T = \operatorname{ord}_Q(b)$, $T_S = \prod_{p \in S} p^{v_p(T)}$):*
+$T = \mathrm{ord}_Q(b)$, $T_S = \prod_{p \in S} p^{v_p(T)}$):*
 1. **Degree $d = 1$ (pure geometric series, whenever $D_1 \ge 2$, i.e. $M_{\mathrm{sm}} \nmid (b^{T t_0'} - 1)$):**
    $$|E(L)| \le \left(t_0 \prod_{p \in S} p\right) \cdot T \cdot M_{\mathrm{sm}}^{1/2} (1 + \log M_{\mathrm{sm}}).$$
 2. **Degree $d \ge 2$ (for all $L \ge 2 T q$):**
@@ -355,7 +355,7 @@ exponential-sum checks for $d = 1, 2$ across $S = \{3\}, \{3, 5\}$ PASS).
 
 Even though Theorem 1.6 and §1.4 completely cross the $T \asymp L$ wall for one (or $O(1)$)
 large primes $p$ on a kick-free plateau, moving to dense-prime Wall-C constants such as
-$\log 2 = \sum_{n=1}^\infty \frac{1}{n 2^n}$ ($M_N = \operatorname{lcm}(1, \dots, N) = e^{(1+o(1))N}$,
+$\log 2 = \sum_{n=1}^\infty \frac{1}{n 2^n}$ ($M_N = \mathrm{lcm}(1, \dots, N) = e^{(1+o(1))N}$,
 $Q_N = \prod_{2 < p \le N} p = e^{(1+o(1))N}$) hits a **Triple Simultaneous Collapse**:
 
 ### Cliff 1: Exponential-to-Polynomial Length Cliff ($L \ll \log M_N$ vs. $M_N^\varepsilon$)
@@ -366,17 +366,17 @@ Every exponential-sum method—elementary Korobov ($L \gg M^{1/2}$), Kerr / Bour
 - Prime-gap length between consecutive primes $p_j, p_{j+1}$: **$L = O(\log N) = O(\log\log M_N)$**.
 - Even a hypothetical full-octave freeze $[N, 2N)$: **$L = N = \Theta(\log M_N) \ll M_N^\varepsilon$**!
 
-### Cliff 2: The Double Squeeze on $\operatorname{ord}_{Q_N}(2)$
+### Cliff 2: The Double Squeeze on $\mathrm{ord}_{Q_N}(2)$
 For the primorial $Q_N = \prod_{2 < p \le N} p$, $\log Q_N \sim N$, whereas Carmichael's
-$\lambda(Q_N) = \operatorname{lcm}_{p \le N}(p - 1)$ satisfies $\log \lambda(Q_N) = \Theta(N / \log N)$:
-$$\underbrace{L \le N}_{\text{Logarithmic in } Q_N} \;\ll\; \underbrace{T_N = \operatorname{ord}_{Q_N}(2) \le \lambda(Q_N) = e^{\Theta(N/\log N)} = Q_N^{o(1)}}_{\text{Super-polynomial in } N,\text{ yet sub-polynomial in } Q_N} \;\ll\; \underbrace{Q_N^\varepsilon = e^{\varepsilon N}}_{\text{Korobov / BGK threshold}}.$$
+$\lambda(Q_N) = \mathrm{lcm}_{p \le N}(p - 1)$ satisfies $\log \lambda(Q_N) = \Theta(N / \log N)$:
+$$\underbrace{L \le N}_{\text{Logarithmic in } Q_N} \;\ll\; \underbrace{T_N = \mathrm{ord}_{Q_N}(2) \le \lambda(Q_N) = e^{\Theta(N/\log N)} = Q_N^{o(1)}}_{\text{Super-polynomial in } N,\text{ yet sub-polynomial in } Q_N} \;\ll\; \underbrace{Q_N^\varepsilon = e^{\varepsilon N}}_{\text{Korobov / BGK threshold}}.$$
 This **double squeeze** simultaneously kills **both** directions:
 - AP-splitting (Toy A1 / A1+) fails because $T_N \approx e^{c N / \log N}$ is **exponentially larger** than $L \le N$;
 - Korobov / Bourgain (2005) / Bourgain–Chang (2006) fail because $T_N = Q_N^{o(1)} \ll Q_N^\varepsilon$, $L \ll Q_N^\varepsilon$, and $\omega(Q_N) \sim N/\log N \to \infty$ (there are $\Theta(N/\log N)$ simultaneous unfrozen top-octave primes, not $O(1)$).
 
 *Python receipt (`/tmp/verify_line1_t_wall.py`, Test 6):*
 
-| $N$ | $\log Q_N$ | $\log \lambda(Q_N)$ | $\frac{\log \lambda(Q_N)}{\log Q_N}$ | Exact $\log \operatorname{ord}_{Q_N}(2)$ | $\operatorname{ord}_{Q_N}(2) / N$ | $\frac{\log(L=N)}{\log Q_N}$ |
+| $N$ | $\log Q_N$ | $\log \lambda(Q_N)$ | $\frac{\log \lambda(Q_N)}{\log Q_N}$ | Exact $\log \mathrm{ord}_{Q_N}(2)$ | $\mathrm{ord}_{Q_N}(2) / N$ | $\frac{\log(L=N)}{\log Q_N}$ |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | $100$ | $83.04$ | $24.40$ | $0.29382$ | $23.70$ | $e^{19.1}$ | $0.055460$ |
 | $500$ | $473.86$ | $125.92$ | $0.26574$ | $122.23$ | $e^{116.0}$ | $0.013115$ |
@@ -385,7 +385,7 @@ This **double squeeze** simultaneously kills **both** directions:
 | $50{,}000$ | $49{,}731.33$ | $8{,}575.21$ | $0.17243$ | — | — | $0.000218$ |
 
 ### Cliff 3: Gate-1 Sealing by $4C(n)$ and $F(n)$
-Any exponential-sum bound on $E(L) = \sum_{k < L} e(a b^k / M)$ that depends only on $(M_{\mathrm{sm}}, Q, L, \operatorname{ord})$—and
+Any exponential-sum bound on $E(L) = \sum_{k < L} e(a b^k / M)$ that depends only on $(M_{\mathrm{sm}}, Q, L, \mathrm{ord})$—and
 does not incorporate the global numerator constraint separating $\log 2$ and $\pi$ from Wall-C avoiding
 orbits—**must fail Gate 1**: $4C(n)$ and $F(n)$ share the exact same exponential denominator growth
 ($\log M_N \asymp N$) and top-octave $1 \bmod 4$ squarefree prime structure (for $4C$ vs. $\pi$), yet
