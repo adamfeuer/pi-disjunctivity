@@ -1,12 +1,18 @@
 # Research effectiveness multipliers implementation plan
 
-**Status:** Proposed plan (2026-12-25) — not yet implemented. This document
-specifies a staged, reversible implementation plan for six research
-effectiveness multipliers designed to strengthen discovery and falsification
-within M4 without adding external Lean dependencies or weakening verification
-gates. No mathematical progress on `V`, `Hπ`, M4, or
-`PiHexadecimalDisjunctivity` is claimed here, and all theorem contracts and
-[independent acceptance review](gemini-review.md) requirements remain unchanged.
+**Status:** Phase 1 and Phase 2 implemented on `meta/process` (2026-12-25);
+Multiplier 5B remains deferred (**To be implemented later**). This document
+specifies the staged, reversible implementation of six research effectiveness
+multipliers designed to strengthen discovery and falsification within M4 without
+adding external Lean dependencies or weakening verification gates. See
+[Section 11](#11-implementation-pilot-and-review-receipts-2026-12-25) and the
+dedicated implementation report
+([2026-12-25-research-multipliers-implementation.md](codex-reports/2026-12-25-research-multipliers-implementation.md))
+for exact deliverables, Scout S1 pilot receipts, offline validation, and
+independent Astra acceptance review dispositions. No mathematical progress on
+`V`, `Hπ`, M4, or `PiHexadecimalDisjunctivity` is claimed here, and all theorem
+contracts and [independent acceptance review](gemini-review.md) requirements
+remain unchanged.
 
 ---
 
@@ -37,15 +43,15 @@ Every multiplier in this plan obeys four project constraints:
 
 ## 2. Sequenced rollout overview
 
-| Phase | Multiplier | Target layer | Status | Primary payoff |
+| Phase | Multiplier | Target layer | Status | Anticipated payoff (unmeasured design estimate) |
 | --- | --- | --- | --- | --- |
-| Phase 1 | [1. Executable `Gate 0` / `Gate 1` Falsification Harness](#3-multiplier-1-executable-gate-0--gate-1-falsification-harness) | `Gate 0`–`Gate 1` | Ready to pilot | Shrinks hypothesis-to-refutation inner loop from ~30 min to seconds |
-| Phase 1 | [3. Queryable "Negative Knowledge" Obstruction Index](#5-multiplier-3-queryable-negative-knowledge-obstruction-index) | Cross-session memory & clean-room scouts | Ready to pilot | Prevents rediscovering dead ends without loading ~730 KB of prose |
-| Phase 1 | [4. $\pi$-Blind "Operation-First" Retrieval Protocol](#6-multiplier-4-pi-blind-operation-first-retrieval-protocol) | Discovery & scouts | Ready to pilot | Breaks Bailey–Crandall / $\pi$-folklore prior lock-in |
-| Phase 2 | [5A. Dedicated CAS / Exact-Arithmetic & SMT Oracles](#7-multiplier-5a-dedicated-cas--exact-arithmetic--smt-oracles) | `Gate 1` | Ready to pilot | Eliminates manual algebra drift in asymptotic & $p$-adic probes |
-| Phase 2 | [2. Evolutionary / Program-Search Loop over Constructions](#4-multiplier-2-evolutionary--program-search-loop-over-constructions) | `Gate 1` (esp. Scout S1) | Ready to pilot | Optimizes multi-parameter slack $\Delta = \mathrm{Gain} - \mathrm{Loss}$ |
-| Phase 2 | [6. Reverse-Mathematics / Hypothesis-Weakening Probes in Lean](#9-multiplier-6-reverse-mathematics--hypothesis-weakening-probes-in-lean) | `Gate 2`–`Gate 3` | Ready to pilot | Isolates minimal sufficient hypotheses `H'` and tests against `3 + K_w` |
-| Deferred | [5B. Third Frontier Model Family](#8-multiplier-5b-third-frontier-model-family-to-be-implemented-later) | Strategy reviews & clean-room scouts | **To be implemented later** | Further decorrelates model priors once a suitable model is chosen |
+| Phase 1 | [1. Executable `Gate 0` / `Gate 1` Falsification Harness](#3-multiplier-1-executable-gate-0--gate-1-falsification-harness) | `Gate 0`–`Gate 1` | Implemented on `meta/process` (`tools/gate_harness/`) | Estimated faster reusable inner-loop screening versus ad hoc countermodel scripts (pending 3-cycle evaluation) |
+| Phase 1 | [3. Queryable "Negative Knowledge" Obstruction Index](#5-multiplier-3-queryable-negative-knowledge-obstruction-index) | Cross-session memory & clean-room scouts | Implemented on `meta/process` (`docs/obstructions-index.json` + `tools/query_obstructions.py`) | Compact dead-end retrieval without loading ~730 KB of historical prose (pending 3-cycle evaluation) |
+| Phase 1 | [4. $\pi$-Blind "Operation-First" Retrieval Protocol](#6-multiplier-4-pi-blind-operation-first-retrieval-protocol) | Discovery & scouts | Implemented on `meta/process` ([proof-workflow.md](proof-workflow.md#operation-first-retrieval-and-two-step-re-grounding)) | Intended to reduce Bailey–Crandall / $\pi$-folklore prior lock-in (pending A/B scout comparison) |
+| Phase 2 | [5A. Dedicated CAS / Exact-Arithmetic & SMT Oracles](#7-multiplier-5a-dedicated-cas--exact-arithmetic--smt-oracles) | `Gate 1` | Implemented on `meta/process` (`tools/gate_harness/oracles.py` + locked `sympy`/`mpmath`) | Intended to reduce manual algebra/precision drift via replayable exact receipts (pending 3-cycle evaluation) |
+| Phase 2 | [2. Evolutionary / Program-Search Loop over Constructions](#4-multiplier-2-evolutionary--program-search-loop-over-constructions) | `Gate 1` (esp. Scout S1) | Implemented & offline-piloted on `meta/process` (`tools/evo_search/`) | Explores multi-parameter slack coordinates $\Delta = \mathrm{Gain} - \mathrm{Loss}$ on larger families (pending comparison against enumeration) |
+| Phase 2 | [6. Reverse-Mathematics / Hypothesis-Weakening Probes in Lean](#9-multiplier-6-reverse-mathematics--hypothesis-weakening-probes-in-lean) | `Gate 2`–`Gate 3` | Implemented on `meta/process` ([proof-workflow.md](proof-workflow.md#reverse-mathematics-and-hypothesis-weakening-scratch-probes-in-lean)) | Identifies demonstrated sufficiency boundaries `H'` within tested conjuncts and checks against `3 + K_w` |
+| Deferred | [5B. Third Frontier Model Family](#8-multiplier-5b-third-frontier-model-family-to-be-implemented-later) | Strategy reviews & clean-room scouts | **To be implemented later** | Intended to further decorrelate model priors once a suitable model is chosen |
 
 ---
 
@@ -255,7 +261,7 @@ than estimated by hand.
 
 ### Evaluation and rollback
 
-- **Success criterion:** Eliminates manual algebra/precision errors in `Gate 1`
+- **Success criterion:** Reduces manual algebra/precision errors in `Gate 1`
   computations (especially Scout S1 Wronskian/Padé checks and multi-radix
   order checks) while keeping `uv` offline tests fast and green.
 - **Rollback trigger:** Keep only the minimal libraries actually exercised by
@@ -316,9 +322,9 @@ When evaluating candidate third frontier models, check five criteria:
 ### Goal
 
 Use Lean not only to verify finished bridges, but as a precision instrument to
-find the **weakest sufficient hypothesis `H'`** that still discharges `V` or
-`H(Real.pi)`—and immediately test whether Cantor typicality (`3 + K_w`)
-already satisfies `H'`.
+probe **demonstrated sufficiency boundaries `H'`** within tested conjuncts that
+still discharge `V` or `H(Real.pi)`—and immediately test whether Cantor
+typicality (`3 + K_w`) already satisfies `H'`.
 
 ### Implementation steps
 
@@ -376,3 +382,114 @@ already satisfies `H'`.
      `lake build`, `lake env lean Test.lean`, and `git diff --check`.
    - Follow [independent acceptance review](gemini-review.md) at required
      gates before accepting milestone changes.
+
+---
+
+## 11. Implementation, pilot, and review receipts (2026-12-25)
+
+All Phase 1 (`Multipliers 1, 3, 4`) and Phase 2 (`Multipliers 5A, 2, 6`)
+deliverables were implemented on branch `meta/process` from baseline `62ba510`,
+leaving **Multiplier 5B** deferred (**To be implemented later**) and leaving all
+Lean pins, production `.lean` modules, `Test.lean`, `.github/workflows/lean_action_ci.yml`,
+and active `m4/bbp-5adic` worktree records untouched:
+
+1. **Multiplier 1 (`tools/gate_harness/models.py`, `cli.py`, `__main__.py`):**
+   15-entry target and countermodel gallery (explicitly revised from 14 to 15
+   entries when separating existential `cantor_typical_existence` from rational
+   `cantor_periodic_fixture`) tagged across `target_reference`,
+   `target_domain_counterexample`, `frame_specific_countermodel`, and
+   `cross_domain_analogue`, using four-valued property statuses
+   (`established_true`, `established_false`, `open_conjectured`, `inapplicable`)
+   across a complete 17-key `STANDARD_GALLERY_PROPERTIES` schema with De
+   Morgan-consistent `prop_and` / `prop_or` / `prop_not` combinators and
+   archimedean irrational-domain scoping for `optimal_mu_le_7_11`
+   (Zeilberger–Zudilin 2020 $\mu(\pi) \le 7.103206 < 7.11$) and `mu_equals_2`,
+   independently validated `target_conclusion_status`, symmetric `math_domain`
+   separation (`archimedean_real` vs. `positive_characteristic_laurent`),
+   target-relative counterexample classification across non-target same-domain
+   gallery entries, and target/basis-scope compatibility (requiring
+   `positive_characteristic_laurent` under `carlitz` scope while screening all
+   14 `archimedean_real` gallery models under representation-free `root`,
+   `mahler`, and `multiradix` scopes), executable `conclusion_params` contracts
+   for `uniform_single_anchor_dispersion` (exposing `single_anchor_geometry`,
+   validating target and countermodel reduced partial-fraction naive rational
+   height $H_{\mathrm{pf}}$, e.g. $4$ on `actual_pi_bbp` and `null_4C`,
+   $2 \cdot 16^{100}$ on `twist_RB`, and $4 \cdot 3^{320} - 2$ on `twist_pow3`,
+   enforcing the $H = 16$ circular-distance Turán floor $1/15$ alongside all 18
+   exact finite-anchor witnesses reconciled across all six Wall-C models at
+   $r \in \{1, 2, 3\}$ such as `10/105 = 2/21` at $r = 2$ and `9787/75855` at
+   $r = 3$ on `actual_pi_bbp` for universal all-anchor contracts, asymptotic
+   lower-limit certificates such as $1/3$ on `wall_F` across both quantifiers,
+   plus distinct eventual, cofinal-subsequence, and finite-range collapse
+   certificates),
+   separation of `supporting_conclusion_models` from unresolved/inapplicable
+   scrutiny warnings, `dont_inherit=True` `.pyc`-bypassing byte compilation for
+   custom `--script` probes, strictly increasing positive multi-scale `Gate 1`
+   checks (reporting single-scale comparison fields as `None` / `n/a`), and
+   `Gate 1` certified shift-window, `ratHexNearCollisionCount`, and $5$-adic
+   accelerated-shadow profiles across all six Wall-C models through anchor
+   $r = 3$ ($N_3 = 1953$).
+2. **Multiplier 3 (`docs/obstructions-index.json`, `tools/query_obstructions.py`):**
+   20-entry validated JSON index covering non-BBP (`root`, `multiradix`, `pade`,
+   `mahler`, `carlitz`) and BBP (Cycles 1–6 and structural barriers) entries
+   using seven single-line string keys (`id`, `basis`, `mechanism`, `killed_by`,
+   `missing_invariant`, `source`, `reopening_trigger`) with mandatory `#anchor`
+   links, `< 40`-line `--exclude-basis bbp` ($\pi$-aware non-BBP) and
+   `--pi-blind` (constant-blind `theta` / `base b = 2^k`) projections, shared
+   BBP-frame and case-sensitive camelCase `Pi`/`Hex` leakage guards across all
+   serialized fields (supplemented by manual semantic review), and automated
+   validation in `tools/check_docs.py`.
+3. **Multiplier 4 ([proof-workflow.md](proof-workflow.md#operation-first-retrieval-and-two-step-re-grounding)):**
+   Constant-blind, operation-first retrieval prompt template qualified for
+   general $b = 2^k$ including $b = 2$ (paired with
+   `tools/query_obstructions.py --pi-blind`) and mandatory two-step re-grounding
+   check ($\pi$ specialization + immediate executable `tools/gate_harness`
+   screen).
+4. **Multiplier 5A (`tools/gate_harness/oracles.py` + `pyproject.toml` / `uv.lock`):**
+   Locked `sympy` (`1.14.0`) and `mpmath` (`1.3.0`) in `uv.lock` (preserving
+   existing `markdown-it-py==4.3.0` and `pyyaml==6.0.4` pins) alongside
+   complete, replayable `OracleReceipt` wrappers (`format_exact_rational` and
+   `format_exact_int` hex serialization above $8{,}192$ bits across rationals,
+   continued-fraction partial quotients, Wronskian row GCDs, shift-pattern
+   bases, and window resolutions) for certified rational $\pi$ / $r\pi + s$
+   intervals, exact rational period integration (capped by `max_denom_power`),
+   Wronskian rank/determinants, Padé approximants (supporting consistent
+   underdetermined Toeplitz systems), $p$-adic valuations, modulus-bounded
+   minimality-checked multiplicative orders, continued fractions, and two-phase
+   finite-domain shift-pattern feasibility cross-checked across
+   `max_python_domain` (with nonblocking `stdin`/`stdout`/`stderr` streaming and
+   process-group-isolated subprocess wrappers enforcing remaining deadlines
+   through final exit; optional local `gp`/`z3` binary adapters remain
+   mock-tested and explicitly qualified until verified on a host with live
+   `gp`/`z3` installed).
+5. **Multiplier 2 (`tools/evo_search/evaluator.py`, `loop.py`, `__main__.py`):**
+   Bounded offline MAP-Elites evolutionary search wired to the non-scalarized
+   finite-scale eligibility + `Gate 1` fitness vector
+   (`lexicographic_key_within_bucket`) with sampled-scale symbolic period
+   pinning (`sampled_scales_symbolic_pi_integral` retaining explicit all-scale
+   $A_n \neq 0$, $\log 2$-cancellation, convergence, and dispersion obligations),
+   sentinel-scale certified error contraction, preserved `evaluation_context`,
+   `sampled_pairs`, and completed `Gate 1` / sentinel evidence across early and
+   terminal rejections, cooperative post-stage in-process deadline checks prior
+   to mathematical rejections (including duplicate-approximant checks) vs.
+   pre-ingestion bounded process-group timeouts, `(A_n, B_n, receipt)` and
+   affine-target (`TARGET_R`, `TARGET_S`) parity in `.pyc`-bypassing isolated
+   script evaluation, and a canonicalized explicit-seed-validated
+   shared-parameter-box random-proposal comparator. Verified via a deterministic
+   offline Scout `(S1)` pilot (`seed = 20261225`, `4` generations $\times$ `6`
+   offspring across scales `1, 2, 3` + sentinel `5`, `28` evaluations, `16`
+   unique eligible constructions, `5` finite-scale eligibility rejections, `0`
+   infrastructure failures, `3` populated diversity cells vs. `21` unique
+   eligible, `3` cells, best `Delta_odd = 1.93077` on matched-count random
+   proposals; routine adoption remains deferred pending held-out comparison
+   against simpler enumeration under `FINITE_EVIDENCE_CAVEAT`).
+6. **Multiplier 6 ([proof-workflow.md](proof-workflow.md#reverse-mathematics-and-hypothesis-weakening-scratch-probes-in-lean)):**
+   Single-conjunct `/tmp` Lean hypothesis-weakening scratch-probe protocol
+   requiring explicit old-versus-weakened proposition comparison, downstream
+   instantiation for non-vacuity, and immediate `Gate 0` applicability checks
+   against `cantor_typical_existence` (`3 + K_w`) and `thue_morse_avoiding`.
+
+Full verification commands, Scout `(S1)` pilot table, OpenAI `ai-usage`
+readings, and independent read-only ChatGPT Astra acceptance review findings and
+dispositions are recorded in
+[2026-12-25-research-multipliers-implementation.md](codex-reports/2026-12-25-research-multipliers-implementation.md).

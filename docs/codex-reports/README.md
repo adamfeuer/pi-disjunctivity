@@ -9,6 +9,10 @@ Reports prepared on 2026-11-24 for the hexadecimal formulation in
 - [DeepMind and linked proof comparison](2026-11-24-deepmind-comparison.md):
   detailed comparison of digit definitions, word quantifiers, interval
   correspondence, orbit density, and trust boundaries.
+- [Phase 1 & Phase 2 research multipliers implementation and review](2026-12-25-research-multipliers-implementation.md):
+  implementation receipts, deterministic Scout `(S1)` evolutionary pilot summary,
+  offline validation, and independent ChatGPT Astra acceptance review record for
+  Multipliers 1, 2, 3, 4, 5A, and 6 on `meta/process` (2026-12-25).
 
 The closest external proof source covers the same general equivalence as this
 project's milestones A and B, with arbitrary bases and a circle-valued orbit.
