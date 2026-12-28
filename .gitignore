@@ -1,0 +1,6 @@
+/.lake
+.venv/
+__pycache__/
+.obsidian/
+.DS_Store
+.gemini/
