@@ -22,7 +22,9 @@ core/standard libraries, and other project modules obeying the same rule.
   full-type checks in [Test.lean](Test.lean) whenever adding reviewed theorems.
 
 See [dependencies and trust](docs/formulation/dependencies-and-trust.md) for
-the full dependency inventory and trust boundary.
+the full dependency inventory and trust boundary, and
+[repository layout](docs/INDEX.md#repository-layout) for where Lean modules,
+documentation, tools, and tests belong.
 
 ## Validation and checks
 

@@ -41,3 +41,32 @@ orbits. **`PiHexadecimalDisjunctivity` remains open.**
   Hausdorff moment collapse, altered-seed / cancelling-dipole / $C^r(\mathbb{Z}_2)$
   / Wall-C avoiding models, $5$-adic shadow bridges and multi-anchor
   block-steering obstructions, and peer-reviewed Cantor-set barriers.
+
+## Repository layout
+
+For contributors and automated tools navigating or extending the repository:
+
+| Path | Contents |
+| --- | --- |
+| [PiDisjunctivity.lean](../PiDisjunctivity.lean) | Public library entry point re-exporting all verified Lean 4 modules. |
+| `PiDisjunctivity/` | Core definitions, base-$b$ digit/cylinder foundations, orbit equivalences, conjectures, Thue–Morse thresholds, and avoidance barriers. |
+| `PiDisjunctivity/BBP/` | BBP series identity, exact recurrence bridge, tail bounds, $5$-adic/$17$-adic rational-prefix grids, and rational-forcing countermodels. |
+| `PiDisjunctivity/Moments/` | Hausdorff moment Chebyshev-width bounds and Leibniz rational-collapse theorems. |
+| `PiDisjunctivity/Stoneham/` | Multi-prime BBP normality, finite/infinite-prime Stoneham theorems, sharp $g = 247$ dichotomy, and Weyl-free disjunctivity. |
+| [Test.lean](../Test.lean) | Explicit signature checks and guarded `#print axioms` audits across reviewed declarations. |
+| `docs/formulation/` | Mathematical problem statement, encoding validation, and trust policy. |
+| `docs/architecture/` | Reduction roadmap and declaration blueprint indexing `PiDisjunctivity/`. |
+| `docs/results/` | Thematic summaries of kernel-checked positive results and obstructions. |
+| `tools/` | Documentation link, MathJax, and repository hygiene verifier ([check_docs.py](../tools/check_docs.py)). |
+| `tests/` | Unit tests for documentation checks and CI workflow contracts. |
+| `.github/workflows/` | Continuous integration (`lake build`, `Test.lean`, unit/doc checks) and Lean API docs deployment. |
+
+**Where changes go:**
+- Place new Lean modules in `PiDisjunctivity/` (or the matching `BBP/`,
+  `Moments/`, or `Stoneham/` subfolder), re-export them from
+  [PiDisjunctivity.lean](../PiDisjunctivity.lean), and add signature and
+  `#print axioms` checks in [Test.lean](../Test.lean).
+- Update [docs/architecture/blueprint.md](architecture/blueprint.md) and the
+  relevant summary in `docs/results/` when adding or modifying theorems.
+- Follow the Mathlib-only dependency, style, and validation rules in
+  [AGENTS.md](../AGENTS.md).

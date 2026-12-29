@@ -101,7 +101,8 @@ after `lake build` and `Test.lean` pass.
 
 ## Documentation map
 
-See [docs/INDEX.md](docs/INDEX.md) for the complete index:
+See [docs/INDEX.md](docs/INDEX.md) for the complete documentation index and
+[repository layout](docs/INDEX.md#repository-layout):
 
 - **Formulation & trust:**
   [Problem formulation](docs/formulation/problem-formulation.md),
