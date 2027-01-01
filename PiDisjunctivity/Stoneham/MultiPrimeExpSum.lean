@@ -1311,7 +1311,7 @@ theorem incomplete_geom_expSum_two_tier_adaptive (b : ℕ) (hb : 2 ≤ b) (S : F
         ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ) + φ n)‖ ≤
           C * (L : ℝ) * (L : ℝ) ^ (-σ) := by
   let η : ℝ := α_min / 3 - τ
-  have hη : 0 < η := by dsimp only [η]; linarith
+  have hη : 0 < η := sub_pos.mpr hτ_lt
   let d_max : ℕ := max 2 (Nat.floor (3 * α_max / α_min))
   let σ : ℝ := min (η / (2 : ℝ) ^ d_max) ((1 : ℝ) / 2)
   have hσ_pos : 0 < σ := lt_min (by positivity) (by norm_num)
@@ -1322,11 +1322,11 @@ theorem incomplete_geom_expSum_two_tier_adaptive (b : ℕ) (hb : 2 ≤ b) (S : F
       (3 + (2 : ℝ) ^ d) ^ ((1 : ℝ) / (2 : ℝ) ^ (d - 1))
   let C : ℝ := max 2 (∑ d ∈ Finset.Icc 2 d_max, C_deg d)
   have hC_ge2 : (2 : ℝ) ≤ C := le_max_left _ _
-  have hC_pos : 0 < C := by linarith
+  have hC_pos : 0 < C := lt_of_lt_of_le (by norm_num) hC_ge2
   refine ⟨σ, hσ_pos, hσ_le1, C, hC_pos,
     fun M hM hM_smooth a ha T hT φ hφ L hL hM_lo hM_hi hT_hi => ?_⟩
   have hLge1 : (1 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL
-  have hLpos : (0 : ℝ) < (L : ℝ) := by linarith
+  have hLpos : (0 : ℝ) < (L : ℝ) := lt_of_lt_of_le zero_lt_one hLge1
   have hMpos : (0 : ℝ) < (M : ℝ) := Nat.cast_pos.mpr (by omega)
   have hTpos : (0 : ℝ) < (T : ℝ) := Nat.cast_pos.mpr (by omega)
   have htriv :
@@ -1339,12 +1339,12 @@ theorem incomplete_geom_expSum_two_tier_adaptive (b : ℕ) (hb : 2 ≤ b) (S : F
   by_cases hL1 : L = 1
   · subst hL1
     simp only [Nat.cast_one, Real.one_rpow, mul_one] at htriv ⊢
-    linarith
+    linarith only [htriv, hC_ge2]
   · have hLge2 : 2 ≤ L := by omega
     by_cases hLsmall : L < 2 * T
     · have h1_le : (1 : ℝ) ≤ 2 * (L : ℝ) ^ (-σ) := by
         have hL_le_2T : (L : ℝ) ≤ 2 * (T : ℝ) := by exact_mod_cast hLsmall.le
-        have hL_le_pow : (L : ℝ) ≤ 2 * (L : ℝ) ^ τ := hL_le_2T.trans (by linarith)
+        have hL_le_pow : (L : ℝ) ≤ 2 * (L : ℝ) ^ τ := hL_le_2T.trans (by linarith only [hT_hi])
         have hdiv : (1 : ℝ) ≤ 2 * (L : ℝ) ^ (τ - 1) := by
           have := div_le_div_of_nonneg_right hL_le_pow hLpos.le
           rw [div_self hLpos.ne', mul_div_assoc,
@@ -1352,13 +1352,13 @@ theorem incomplete_geom_expSum_two_tier_adaptive (b : ℕ) (hb : 2 ≤ b) (S : F
               conv_lhs => arg 2; rw [← Real.rpow_one (L : ℝ)]
               exact (Real.rpow_sub hLpos τ 1).symm] at this
           exact this
-        have hexp : τ - 1 ≤ -σ := by linarith
+        have hexp : τ - 1 ≤ -σ := by linarith only [hτ_lt, hα_min_le, hσ_le_half]
         have hmono : (L : ℝ) ^ (τ - 1) ≤ (L : ℝ) ^ (-σ) :=
           Real.rpow_le_rpow_of_exponent_le hLge1 hexp
-        linarith
+        linarith only [hdiv, hmono]
       calc
         ‖∑ n ∈ Finset.range L, eCircle ((a : ℝ) * (b : ℝ) ^ n / (M : ℝ) + φ n)‖
-          ≤ (L : ℝ) * 1 := by linarith
+          ≤ (L : ℝ) * 1 := by linarith only [htriv]
         _ ≤ (L : ℝ) * (2 * (L : ℝ) ^ (-σ)) := mul_le_mul_of_nonneg_left h1_le hLpos.le
         _ = 2 * (L : ℝ) * (L : ℝ) ^ (-σ) := by ring
         _ ≤ C * (L : ℝ) * (L : ℝ) ^ (-σ) := by
@@ -1382,48 +1382,58 @@ theorem incomplete_geom_expSum_two_tier_adaptive (b : ℕ) (hb : 2 ≤ b) (S : F
       set d : ℕ := Nat.floor (3 * μ / α_min - 1)
       have h3μ_ge3 : (3 : ℝ) ≤ 3 * μ / α_min := by
         rw [le_div_iff₀ hα_min]
-        linarith
-      have hd_ge2 : 2 ≤ d := Nat.le_floor (by norm_cast; linarith)
+        linarith only [hμ_lo]
+      have hd_ge2 : 2 ≤ d := Nat.le_floor (by norm_cast; linarith only [h3μ_ge3])
       have hd_le_dmax : d ≤ d_max := by
         have h1 : 3 * μ / α_min - 1 ≤ 3 * α_max / α_min := by
           have : 3 * μ / α_min ≤ 3 * α_max / α_min :=
-            div_le_div_of_nonneg_right (by linarith) hα_min.le
-          linarith
+            div_le_div_of_nonneg_right (by linarith only [hμ_hi]) hα_min.le
+          linarith only [this]
         exact (Nat.floor_mono h1).trans (le_max_right 2 _)
       have hd_mem : d ∈ Finset.Icc 2 d_max := Finset.mem_Icc.mpr ⟨hd_ge2, hd_le_dmax⟩
       have hd_pos : (0 : ℝ) < (d : ℝ) := by positivity
       have hd1_pos : (0 : ℝ) < (d : ℝ) + 1 := by positivity
-      have hd_le_real : (d : ℝ) ≤ 3 * μ / α_min - 1 := Nat.floor_le (by linarith)
+      have hd_le_real : (d : ℝ) ≤ 3 * μ / α_min - 1 := Nat.floor_le (by linarith only [h3μ_ge3])
       have hd_lt_real : 3 * μ / α_min - 1 < (d : ℝ) + 1 := Nat.lt_floor_add_one _
       have hterm1_exp : α_min / 3 ≤ μ / ((d : ℝ) + 1) := by
         rw [div_le_div_iff₀ (by norm_num) hd1_pos]
         have hmul : ((d : ℝ) + 1) * α_min ≤ 3 * μ := by
-          have h := (le_div_iff₀ hα_min).mp (by linarith : (d : ℝ) + 1 ≤ 3 * μ / α_min)
-          linarith
-        linarith
+          have h := (le_div_iff₀ hα_min).mp
+            (by linarith only [hd_le_real] : (d : ℝ) + 1 ≤ 3 * μ / α_min)
+          linarith only [h]
+        linarith only [hmul]
       have hμ_div_d_le : μ / (d : ℝ) ≤ 2 / 3 := by
         rw [div_le_div_iff₀ hd_pos (by norm_num)]
         by_cases hd2 : d = 2
         · have hlt : 3 * μ / α_min < 4 := by
             rw [hd2] at hd_lt_real
             norm_num at hd_lt_real
-            linarith
+            linarith only [hd_lt_real]
           have h3μ : 3 * μ < 4 * α_min := (div_lt_iff₀ hα_min).mp hlt
           rw [hd2]
           norm_num
-          linarith
+          linarith only [h3μ, hα_min_le, hα_min]
         · have hd3 : 3 ≤ d := by omega
           have hd3R : (3 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd3
-          have h4α : 4 * α_min ≤ 3 * μ := (le_div_iff₀ hα_min).mp (by linarith)
+          have h4α : 4 * α_min ≤ 3 * μ :=
+            (le_div_iff₀ hα_min).mp (by linarith only [hd3R, hd_le_real])
           have h2d : 3 * μ - 2 * α_min < (d : ℝ) * α_min := by
-            have := (div_lt_iff₀ hα_min).mp (by linarith : 3 * μ / α_min < (d : ℝ) + 2)
-            linarith
-          have hkey : 3 * μ * α_min ≤ 6 * μ - 4 * α_min := by nlinarith
-          nlinarith
-      have hterm3_exp : α_min / 3 ≤ 1 - μ / (d : ℝ) := by linarith
+            have := (div_lt_iff₀ hα_min).mp
+              (by linarith only [hd_lt_real] : 3 * μ / α_min < (d : ℝ) + 2)
+            linarith only [this]
+          have hμ_nn : 0 ≤ μ := by linarith only [hα_min, h4α]
+          have h1m : 0 ≤ 3 * μ * (1 - α_min) :=
+            mul_nonneg (by linarith only [hμ_nn]) (sub_nonneg.mpr hα_min_le)
+          have h1m_eq : 3 * μ * (1 - α_min) = 3 * μ - (μ * 3) * α_min := by ring
+          have h2d_eq : 2 * ((d : ℝ) * α_min) = (2 * (d : ℝ)) * α_min := by ring
+          have hkey : (μ * 3) * α_min ≤ (2 * (d : ℝ)) * α_min := by
+            linarith only [h4α, h1m, h1m_eq, h2d, h2d_eq]
+          exact le_of_mul_le_mul_right hkey hα_min
+      have hterm3_exp : α_min / 3 ≤ 1 - μ / (d : ℝ) := by
+        linarith only [hα_min_le, hμ_div_d_le]
       have hterm2_exp : μ / ((d : ℝ) + 1) ≤ 2 / 3 := by
         have hle : μ / ((d : ℝ) + 1) ≤ μ / (d : ℝ) :=
-          div_le_div_of_nonneg_left (by linarith) hd_pos (by linarith)
+          div_le_div_of_nonneg_left (by linarith only [hα_min, hμ_lo]) hd_pos (by linarith only [])
         exact hle.trans hμ_div_d_le
       -- Apply AP splitting mod `T` and `incomplete_geom_expSum_bound_pow_base` at degree `d`.
       let ε_d : ℝ := η / (2 : ℝ) ^ d
@@ -1495,7 +1505,7 @@ theorem incomplete_geom_expSum_two_tier_adaptive (b : ℕ) (hb : 2 ≤ b) (S : F
                 have hmul : μ * (-(1 : ℝ) / ((d : ℝ) + 1)) = -(μ / ((d : ℝ) + 1)) := by ring
                 rw [hmul]
                 dsimp only [η]
-                linarith
+                linarith only [hterm1_exp]
         have ht2 : (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (Z_r : ℝ) ≤ 2 * (L : ℝ) ^ (-η) := by
           have h1 : (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / (Z_r : ℝ) ≤
               (M : ℝ) ^ ((1 : ℝ) / ((d : ℝ) + 1)) / ((L : ℝ) / (2 * (T : ℝ))) :=
@@ -1519,8 +1529,8 @@ theorem incomplete_geom_expSum_two_tier_adaptive (b : ℕ) (hb : 2 ≤ b) (S : F
               _ ≤ (L : ℝ) ^ (-η) := by
                   refine Real.rpow_le_rpow_of_exponent_le hLge1 ?_
                   dsimp only [η]
-                  linarith
-          linarith
+                  linarith only [hterm2_exp, hα_min_le]
+          linarith only [h1, h2, h3]
         have ht3 : (M : ℝ) / (Z_r : ℝ) ^ d ≤ (2 : ℝ) ^ d * (L : ℝ) ^ (-η) := by
           have hZpow : ((L : ℝ) / (2 * (T : ℝ))) ^ d ≤ (Z_r : ℝ) ^ d :=
             pow_le_pow_left₀ (by positivity) hZr_lo d
@@ -1550,14 +1560,20 @@ theorem incomplete_geom_expSum_two_tier_adaptive (b : ℕ) (hb : 2 ≤ b) (S : F
                     have := mul_le_mul_of_nonneg_left hterm3_exp hd_pos.le
                     have hmul : (d : ℝ) * (1 - μ / (d : ℝ)) = (d : ℝ) - μ := by
                       field_simp [hd_pos.ne']
-                    linarith
+                    linarith only [this, hmul]
                   have hd_ge1 : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast (show 1 ≤ d by omega)
-                  dsimp only [η]
-                  nlinarith
+                  have hdη : η ≤ (d : ℝ) * η := le_mul_of_one_le_left hη.le hd_ge1
+                  have hdη_eq : (d : ℝ) * η = (d : ℝ) * (α_min / 3) - (d : ℝ) * τ := by
+                    dsimp only [η]
+                    ring
+                  linarith only [h1', hdη, hdη_eq]
           exact (h1.trans_eq h2).trans (mul_le_mul_of_nonneg_left h3 (by positivity))
         have hBr_le : B_r ≤ (3 + (2 : ℝ) ^ d) * (L : ℝ) ^ (-η) := by
+          have hsum : (3 + (2 : ℝ) ^ d) * (L : ℝ) ^ (-η) =
+              3 * (L : ℝ) ^ (-η) + (2 : ℝ) ^ d * (L : ℝ) ^ (-η) :=
+            add_mul 3 ((2 : ℝ) ^ d) ((L : ℝ) ^ (-η))
           dsimp only [B_r]
-          linarith
+          linarith only [ht1, ht2, ht3, hsum]
         have hBr_rpow : B_r ^ θ_d ≤ (3 + (2 : ℝ) ^ d) ^ θ_d * (L : ℝ) ^ (-(2 * ε_d)) := by
           calc
             B_r ^ θ_d ≤ ((3 + (2 : ℝ) ^ d) * (L : ℝ) ^ (-η)) ^ θ_d :=
@@ -1576,7 +1592,7 @@ theorem incomplete_geom_expSum_two_tier_adaptive (b : ℕ) (hb : 2 ≤ b) (S : F
             _ = (L : ℝ) ^ ε_d * (Z_r : ℝ) := mul_comm _ _
         have hL_comb : (L : ℝ) ^ ε_d * (L : ℝ) ^ (-(2 * ε_d)) ≤ (L : ℝ) ^ (-σ) := by
           rw [← Real.rpow_add hLpos]
-          exact Real.rpow_le_rpow_of_exponent_le hLge1 (by linarith)
+          exact Real.rpow_le_rpow_of_exponent_le hLge1 (by linarith only [hσ_le_εd])
         calc
           ‖∑ m ∈ Finset.range Z_r,
               eCircle (((a * (b : ℤ) ^ r : ℤ) : ℝ) * ((b ^ T : ℕ) : ℝ) ^ m / (M : ℝ))‖

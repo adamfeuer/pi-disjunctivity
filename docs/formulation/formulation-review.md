@@ -244,3 +244,19 @@ bounds, or an algorithm for finding occurrences in π is made. No proof of π
 disjunctivity or BBP formalization was attempted. The pi disjunctivity conjecture
 remains unproved, and work on either research task requires separate
 authorization.
+
+## Lean 4.36.0 toolchain re-verification addendum
+
+**Re-verified on 2026-12-29** after migrating the repository pins in
+[lean-toolchain](../../lean-toolchain), [lakefile.toml](../../lakefile.toml),
+and [lake-manifest.json](../../lake-manifest.json) to Lean and Mathlib
+`v4.36.0` (preserving the original `2026-11-24` Milestone C review evidence
+above intact):
+
+| Command or inspection | Result |
+| --- | --- |
+| `lake env lean --version` | Lean `4.36.0`, `arm64-apple-darwin24.6.0`, commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9` (Release). |
+| Manifest and import inspection | `mathlib` locked at `inputRev: "v4.36.0"` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, `"inherited": false`) as the sole direct external dependency; all eight transitive packages (`plausible`, `LeanSearchClient`, `importGraph`, `proofwidgets`, `aesop`, `Qq`, `batteries`, `Cli`) have `"inherited": true` and match Mathlib's `v4.36.0` manifest; every explicit `.lean` import is from `Mathlib` or `PiDisjunctivity`. |
+| `LEAN_NUM_THREADS=6 lake build` | Passed across all 66 modules (`7614` jobs), with zero errors and zero build or linter warnings. |
+| `lake env lean Test.lean` | Passed with no output across all exported-type checks, conjecture-definition checks, boundary checks, and 448 guarded `#print axioms` checks. Every audited declaration depends only on permitted axioms within `[propext, Classical.choice, Quot.sound]`, with `PiDisjunctivity.blockValue_injective` constructively using `[propext, Quot.sound]` on `v4.36.0`. |
+| `LEAN_NUM_THREADS=6 lake env leanchecker --fresh PiDisjunctivity` | Passed with zero errors, independently replaying the full compiled `.olean` closure through the external `4.36.0` kernel checker. |

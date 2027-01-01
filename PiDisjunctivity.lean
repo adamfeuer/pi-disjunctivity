@@ -56,6 +56,14 @@ public import PiDisjunctivity.BBP.WallCAvoidingModels
 public import PiDisjunctivity.BBP.MultiShiftNonCollapse
 public import PiDisjunctivity.BBP.ThueMorseThreshold
 public import PiDisjunctivity.BBP.ThueMorseSubshift
+public import PiDisjunctivity.BBP.ThueMorseEndpoint
+public import PiDisjunctivity.BBP.DyadicFermatEndpoint
+public import PiDisjunctivity.BBP.CriticalWaitingTime
+public import PiDisjunctivity.BBP.SupercriticalReduction
+public import PiDisjunctivity.BBP.AdelicShiftSlack
+public import PiDisjunctivity.BBP.BinaryAnnularSubshift
+public import PiDisjunctivity.BBP.CantorLinearFormBarrier
+public import PiDisjunctivity.BBP.FarkasCoboundaryThreshold
 public import PiDisjunctivity.BBP.CancellingDipoleCountermodel
 public import PiDisjunctivity.BBP.TwoAdicSmoothCountermodel
 public import PiDisjunctivity.Stoneham.Normality

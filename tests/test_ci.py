@@ -58,6 +58,23 @@ class CIContract(unittest.TestCase):
         self.assertTrue(upload["uses"].startswith("actions/upload-pages-artifact@"))
         self.assertTrue(deploy["uses"].startswith("actions/deploy-pages@"))
 
+    def test_kernel_audit_job(self):
+        workflow = self.workflow
+        audit_input = workflow["on"]["workflow_dispatch"]["inputs"]["kernel_audit"]
+        self.assertEqual((audit_input["type"], audit_input["default"]), ("boolean", "false"))
+        audit = workflow["jobs"]["kernel_audit"]
+        self.assertEqual(audit["needs"], "build")
+        self.assertEqual(
+            audit["if"].strip(),
+            "github.event_name == 'workflow_dispatch' && inputs.kernel_audit",
+        )
+        self.assertEqual(audit["runs-on"], "ubuntu-24.04")
+        run_cmds = "\n".join(step["run"] for step in audit["steps"] if "run" in step)
+        self.assertIn("lake env leanexport PiDisjunctivity", run_cmds)
+        self.assertIn("lake env con-leche --verified --jobs=4", run_cmds)
+        self.assertIn("lake env con-ron --verified --jobs=4", run_cmds)
+        self.assertIn("trap 'rm -f", run_cmds)
+
 
 if __name__ == "__main__":
     unittest.main()

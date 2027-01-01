@@ -9,6 +9,10 @@ on:
         description: Publish the Lean API documentation to GitHub Pages (main only)
         type: boolean
         default: false
+      kernel_audit:
+        description: Run independent multi-kernel audit (con-leche and con-ron --verified)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -37,6 +41,21 @@ jobs:
       - uses: leanprover/lean-action@v1
       - name: Check formulation statements and axioms
         run: lake env lean Test.lean
+
+  kernel_audit:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.kernel_audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+      - name: Run independent verified multi-kernel audit
+        run: |
+          EXPORT_FILE="${{ runner.temp }}/pi_disjunctivity.ndjson"
+          trap 'rm -f "$EXPORT_FILE"' EXIT
+          lake env leanexport PiDisjunctivity > "$EXPORT_FILE"
+          lake env con-leche --verified --jobs=4 "$EXPORT_FILE"
+          lake env con-ron --verified --jobs=4 "$EXPORT_FILE"
 
   docs:
     needs: build

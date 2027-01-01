@@ -1090,8 +1090,9 @@ theorem weylConst_le_exp_exp (d : ℕ) (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) 
     linarith [one_div_pos.mpr hε₂]
   have hC₁_ge1 : 1 ≤ C₁ := by
     have h4 : (1 : ℝ) ≤ (4 : ℝ) ^ (K - 1) := one_le_pow₀ (by norm_num)
-    have h2 : (1 : ℝ) ≤ 1 + 2 * C_div * C_log := by nlinarith
-    nlinarith
+    have h2 : (1 : ℝ) ≤ 1 + 2 * C_div * C_log :=
+      le_add_of_nonneg_right (by positivity)
+    exact one_le_mul_of_one_le_of_one_le h4 h2
   have hC_le_C₁ : C₁ ^ ((1 : ℝ) / (K : ℝ)) ≤ C₁ := by
     conv_rhs => rw [← Real.rpow_one C₁]
     exact Real.rpow_le_rpow_of_exponent_le hC₁_ge1 (div_le_one_of_le₀ hKge1 (by linarith))
@@ -1103,19 +1104,19 @@ theorem weylConst_le_exp_exp (d : ℕ) (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) 
     have h2 : (4 : ℝ) ^ K ≤ Real.exp (2 * (K : ℝ)) := by
       have h4e : (4 : ℝ) ≤ Real.exp 2 := by
         have hsq := pow_le_pow_left₀ (by norm_num) h2_le_e 2
-        rw [← Real.exp_natCast_mul] at hsq
+        rw [← Real.exp_nat_mul] at hsq
         norm_num at hsq
         exact hsq
       calc
         (4 : ℝ) ^ K ≤ (Real.exp 2) ^ K := pow_le_pow_left₀ (by norm_num) h4e K
-        _ = Real.exp ((K : ℝ) * 2) := (Real.exp_natCast_mul K 2).symm
+        _ = Real.exp ((K : ℝ) * 2) := (Real.exp_nat_mul 2 K).symm
         _ = Real.exp (2 * (K : ℝ)) := by ring_nf
     have h3 : 2 * (K : ℝ) ≤ Real.exp A := by
       have hKe : (K : ℝ) ≤ Real.exp (k : ℝ) := by
         calc
           (K : ℝ) = (2 : ℝ) ^ k := by simp only [K]; push_cast; rfl
           _ ≤ (Real.exp 1) ^ k := pow_le_pow_left₀ (by norm_num) h2_le_e k
-          _ = Real.exp (k : ℝ) := by rw [← Real.exp_natCast_mul, mul_one]
+          _ = Real.exp (k : ℝ) := by rw [← Real.exp_nat_mul, mul_one]
       have h2K : 2 * (K : ℝ) ≤ Real.exp ((k : ℝ) + 1) := by
         calc
           2 * (K : ℝ) ≤ Real.exp 1 * Real.exp (k : ℝ) :=
@@ -1218,8 +1219,9 @@ theorem weyl_inequality_exact_rat_explicit (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (
   set C₁ : ℝ := (4 : ℝ) ^ (K - 1) * (1 + 2 * C_div * C_log)
   have hC₁_ge1 : 1 ≤ C₁ := by
     have h4 : (1 : ℝ) ≤ (4 : ℝ) ^ (K - 1) := one_le_pow₀ (by norm_num)
-    have h2 : (1 : ℝ) ≤ 1 + 2 * C_div * C_log := by nlinarith
-    nlinarith
+    have h2 : (1 : ℝ) ≤ 1 + 2 * C_div * C_log :=
+      le_add_of_nonneg_right (by positivity)
+    exact one_le_mul_of_one_le_of_one_le h4 h2
   have hC₁_pos : 0 < C₁ := lt_of_lt_of_le zero_lt_one hC₁_ge1
   set C : ℝ := C₁ ^ ((1 : ℝ) / (K : ℝ))
   change ‖∑ n ∈ Finset.range Z, eCircle (P.eval (n : ℝ))‖ ≤
@@ -1254,14 +1256,15 @@ theorem weyl_inequality_exact_rat_explicit (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (
       have hratio : 1 ≤ (Q : ℝ) / (Z : ℝ) ^ d := (one_le_div (pow_pos hZpos d)).mpr hQlarge
       have h1 : 0 ≤ 1 / (Q : ℝ) := by positivity
       have h2 : 0 ≤ 1 / (Z : ℝ) := by positivity
-      linarith
+      dsimp only [D]
+      linarith only [hratio, h1, h2]
     have hStriv : ‖S‖ ≤ (Z : ℝ) := by
       calc
         ‖S‖ ≤ ∑ n ∈ Finset.range Z, ‖eCircle (P.eval (n : ℝ))‖ := norm_sum_le _ _
         _ = (Z : ℝ) := by simp [norm_eCircle]
     have hZpow : (Z : ℝ) ^ K ≤ (Z : ℝ) ^ ((K : ℝ) + (K : ℝ) * ε) := by
       rw [← Real.rpow_natCast]
-      exact Real.rpow_le_rpow_of_exponent_le hZge1 (by linarith [mul_pos hKRpos hε])
+      exact Real.rpow_le_rpow_of_exponent_le hZge1 (by linarith only [mul_pos hKRpos hε])
     calc
       ‖S‖ ^ K ≤ (Z : ℝ) ^ K := pow_le_pow_left₀ (norm_nonneg _) hStriv K
       _ ≤ (Z : ℝ) ^ ((K : ℝ) + (K : ℝ) * ε) := hZpow
@@ -1273,7 +1276,7 @@ theorem weyl_inequality_exact_rat_explicit (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (
         have h2 : C₁ * (Z : ℝ) ^ ((K : ℝ) + (K : ℝ) * ε) * 1 ≤
             C₁ * (Z : ℝ) ^ ((K : ℝ) + (K : ℝ) * ε) * D :=
           mul_le_mul_of_nonneg_left hD_ge1 (mul_nonneg hC₁_pos.le hposZ)
-        linarith
+        linarith only [h1, h2]
   · push Not at hQlarge
     have hweyl := weyl_differencing_iter d hd P hdeg Z
     set box := Fintype.piFinset (fun _ : Fin k => Finset.Ico 1 Z)
@@ -1374,19 +1377,21 @@ theorem weyl_inequality_exact_rat_explicit (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (
     have hZQ_factor :
         (Z : ℝ) + (Q : ℝ) * (Real.log (Q : ℝ) + 1) ≤
           C_log * (Z : ℝ) ^ ((K : ℝ) * ε / 2) * ((Z : ℝ) + (Q : ℝ)) := by
-      have hClogZ : 1 ≤ C_log * (Z : ℝ) ^ ((K : ℝ) * ε / 2) := by nlinarith
-      have hA : (Z : ℝ) ≤ C_log * (Z : ℝ) ^ ((K : ℝ) * ε / 2) * (Z : ℝ) := by nlinarith
+      have hClogZ : 1 ≤ C_log * (Z : ℝ) ^ ((K : ℝ) * ε / 2) :=
+        one_le_mul_of_one_le_of_one_le hC_log_ge1 hZhalf_ge1
+      have hA : (Z : ℝ) ≤ C_log * (Z : ℝ) ^ ((K : ℝ) * ε / 2) * (Z : ℝ) :=
+        le_mul_of_one_le_left hZpos.le hClogZ
       have hB : (Q : ℝ) * (Real.log (Q : ℝ) + 1) ≤
           (Q : ℝ) * (C_log * (Z : ℝ) ^ ((K : ℝ) * ε / 2)) :=
         mul_le_mul_of_nonneg_left hlogQ hQpos.le
-      linarith
+      linarith only [hA, hB]
     have hdiv_le : ((Z ^ k / Q + 1 : ℕ) : ℝ) ≤ (Z : ℝ) ^ k / (Q : ℝ) + 1 := by
       push_cast
       have hq : ((Z ^ k / Q : ℕ) : ℝ) ≤ (Z : ℝ) ^ k / (Q : ℝ) := by
         rw [le_div_iff₀ hQpos]
         have : (Z ^ k / Q) * Q ≤ Z ^ k := Nat.div_mul_le_self (Z ^ k) Q
         exact_mod_cast this
-      linarith
+      linarith only [hq]
     have hprod_D : ((Z : ℝ) ^ k / (Q : ℝ) + 1) * ((Z : ℝ) + (Q : ℝ)) ≤ 2 * (Z : ℝ) ^ d * D := by
       have hZk1 : (Z : ℝ) ^ k * (Z : ℝ) = (Z : ℝ) ^ d := by
         rw [← pow_succ]
@@ -1406,13 +1411,13 @@ theorem weyl_inequality_exact_rat_explicit (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (
           rw [div_mul_eq_mul_div, hZk1]
         have h2 : (Z : ℝ) ^ k / (Q : ℝ) * (Q : ℝ) = (Z : ℝ) ^ k :=
           div_mul_cancel₀ _ hQpos.ne'
-        linarith
+        linarith only [h1, h2]
       have hexp2 :
           (Z : ℝ) ^ d * D = (Z : ℝ) ^ d / (Q : ℝ) + (Z : ℝ) ^ k + (Q : ℝ) := by
         simp only [D]
         rw [mul_add, mul_add, mul_one_div, ← hZk_eq, mul_div_cancel₀ _ hZdp]
       have hnn1 : 0 ≤ (Z : ℝ) ^ d / (Q : ℝ) := by positivity
-      linarith
+      linarith only [hexp1, hexp2, hZle, hnn1, hQpos]
     have hR_bound :
         R ≤ 2 * C_div * C_log * (Z : ℝ) ^ ((K : ℝ) * ε) * ((Z : ℝ) ^ d * D) := by
       have hcomb_rpow :
@@ -1456,11 +1461,12 @@ theorem weyl_inequality_exact_rat_explicit (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (
       have h2 : 1 / (Z : ℝ) ≤ D := by
         have ha : 0 ≤ 1 / (Q : ℝ) := by positivity
         have hb : 0 ≤ (Q : ℝ) / (Z : ℝ) ^ d := by positivity
-        linarith
+        dsimp only [D]
+        linarith only [ha, hb]
       have h3 : (Z : ℝ) ^ K ≤ (Z : ℝ) ^ ((K : ℝ) + (K : ℝ) * ε) := by
         rw [← hZK_rpow]
         have hge : 1 ≤ (Z : ℝ) ^ ((K : ℝ) * ε) := Real.one_le_rpow hZge1 (by positivity)
-        nlinarith [pow_pos hZpos K]
+        exact le_mul_of_one_le_right (pow_nonneg hZpos.le K) hge
       calc
         (Z : ℝ) ^ (K - 1) = (Z : ℝ) ^ K * (1 / (Z : ℝ)) := h1
         _ ≤ (Z : ℝ) ^ ((K : ℝ) + (K : ℝ) * ε) * D :=

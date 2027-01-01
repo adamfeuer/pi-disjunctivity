@@ -21,6 +21,8 @@ PRIVATE_PATHS = (
     Path("PiDisjunctivity/Private"),
     Path("tools/private"),
     Path("tests/private"),
+    Path("vendor"),
+    Path("site"),
     Path(".agents"),
     Path(".codex"),
     Path("skills"),
@@ -33,6 +35,7 @@ MARKER = "<!-- current-prompt -->"
 MARKDOWN = MarkdownIt("commonmark")
 DISALLOWED_MATH_MACRO = re.compile(r"\\operatorname\b")
 PRIVATE_LEAN_IMPORT_RE = re.compile(r"\bPiDisjunctivity\.Private\b")
+PRIVATE_LAKE_VENDOR_RE = re.compile(r"(?:^|[\"'/\s])vendor(?:[\"'/\s]|$)")
 
 
 def is_private_path(relative: Path) -> bool:
@@ -144,6 +147,22 @@ def check_public_lean_imports(root: Path) -> list[str]:
     return errors
 
 
+def check_public_lakefile(root: Path) -> list[str]:
+    """Ensure public Lake configuration files do not reference private or vendored targets."""
+    errors = []
+    for name in ("lakefile.toml", "lakefile.lean"):
+        p = root / name
+        if not p.is_file():
+            continue
+        for idx, line in enumerate(p.read_text(encoding="utf-8").splitlines(), start=1):
+            stripped = line.split("#", 1)[0] if name.endswith(".toml") else line.split("--", 1)[0]
+            if PRIVATE_LEAN_IMPORT_RE.search(stripped) or PRIVATE_LAKE_VENDOR_RE.search(stripped):
+                errors.append(
+                    f"{name}:{idx}: public Lake configuration references private or vendored path"
+                )
+    return errors
+
+
 def check_public_presence(root: Path) -> list[str]:
     """Fail if any private path exists on disk or in the Git index."""
     errors = []
@@ -186,6 +205,7 @@ def check(root, files, entry_points=None, mode="public"):
 
     if mode == "public":
         errors.extend(check_public_presence(root))
+        errors.extend(check_public_lakefile(root))
         errors.extend(check_public_lean_imports(root))
         all_files = sorted(set(files) | (set(entry_points) if entry_points is not None else set()))
         for relative in all_files:

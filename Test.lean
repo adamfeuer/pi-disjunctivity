@@ -245,7 +245,7 @@ info: 'PiDisjunctivity.truncation_error' depends on axioms: [propext, Classical.
 #print axioms PiDisjunctivity.truncation_error
 
 /--
-info: 'PiDisjunctivity.blockValue_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'PiDisjunctivity.blockValue_injective' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms PiDisjunctivity.blockValue_injective
@@ -7454,3 +7454,2117 @@ info: 'PiDisjunctivity.bbp_supercritical_mem_Ioo_of_parity_free_gap_or_upper_wal
 #print axioms PiDisjunctivity.bbp_supercritical_mem_Ioo_of_parity_free_gap_or_upper_wall
 
 end ThueMorseSubshiftAudit
+
+section ThueMorseEndpointAudit
+
+open PiDisjunctivity
+
+-- Full-type signature and definitional `rfl` audit for `@[expose] SmoothPartBoundAt`,
+-- plus full-type `@` signature audits for all 4 public theorems in `ThueMorseEndpoint`.
+example : ℕ → ℝ → ℝ → Prop := @PiDisjunctivity.SmoothPartBoundAt
+
+example (b : ℕ) (ε x : ℝ) :
+    SmoothPartBoundAt b ε x =
+      (∃ Q : ℕ, 1 ≤ Q ∧ ∀ q : ℕ, Q ≤ q → ∀ n : ℕ, b ^ n ∣ q → ∀ p : ℤ,
+        (b : ℝ) ^ n * (q : ℝ) ^ (-(2 + ε)) < |x - (p : ℝ) / (q : ℝ)|) := rfl
+
+example : ∀ (x : ℝ), Irrational x → SmoothPartBoundAt 16 (1 / 150) x → ∀ (N : ℕ),
+    ∃ n ≥ N,
+      Int.fract ((16 : ℝ) ^ n * x) ∈
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+example : SmoothPartBoundAt 16 (1 / 150) Real.pi → ∀ (N : ℕ),
+    ∃ n ≥ N,
+      Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+example : ∀ {w : ℕ → ℕ}, isInTMSubshift w →
+    ¬ SmoothPartBoundAt 16 (1 / 150) (tmHexVal w) :=
+  @PiDisjunctivity.not_smoothPartBoundAt_tmHexVal
+
+example : ¬ SmoothPartBoundAt 16 (1 / 150) thueMorseHexConst :=
+  @PiDisjunctivity.not_smoothPartBoundAt_thueMorseHexConst
+
+-- Concrete boundary instantiations: `Real.pi` at `N = 0` and `N = 10` (retaining explicit
+-- `SmoothPartBoundAt 16 (1 / 150) Real.pi`), negative real `-x` (no `0 ≤ x` premise),
+-- and unconditional exclusion of `thueMorseHexConst` and shifted-complement `Ω_TM` words.
+example (hpi : SmoothPartBoundAt 16 (1 / 150) Real.pi) :
+    (∃ n ≥ 0, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+      Set.Ioo thueMorseHexConst (1 - thueMorseHexConst)) ∧
+    (∃ n ≥ 10, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+      Set.Ioo thueMorseHexConst (1 - thueMorseHexConst)) :=
+  ⟨pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt hpi 0,
+    pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt hpi 10⟩
+
+example (x : ℝ) (hx : Irrational x) (hneg : SmoothPartBoundAt 16 (1 / 150) (-x)) :
+    ∃ n ≥ 5, Int.fract ((16 : ℝ) ^ n * (-x)) ∈
+      Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+    (-x) hx.neg hneg 5
+
+example :
+    ¬ SmoothPartBoundAt 16 (1 / 150) thueMorseHexConst ∧
+    ¬ SmoothPartBoundAt 16 (1 / 150) (tmHexVal (fun n => 1 - thueMorseBit (3 + n))) :=
+  ⟨not_smoothPartBoundAt_thueMorseHexConst,
+    not_smoothPartBoundAt_tmHexVal
+      (isInTMSubshift_comp (isInTMSubshift_shift isInTMSubshift_thueMorseBit 3))⟩
+
+/--
+info: 'PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+/--
+info: 'PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+/--
+info: 'PiDisjunctivity.not_smoothPartBoundAt_tmHexVal' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_smoothPartBoundAt_tmHexVal
+
+/--
+info: 'PiDisjunctivity.not_smoothPartBoundAt_thueMorseHexConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_smoothPartBoundAt_thueMorseHexConst
+
+end ThueMorseEndpointAudit
+
+section DyadicFermatEndpointAudit
+
+open PiDisjunctivity
+
+-- Full-type signature and definitional `rfl` audits for `@[expose] DyadicFermatPlusBoundAt`
+-- and `@[expose] thueMorseTwoThreeConst`, plus full-type `@` signature audits for all 12 public
+-- theorems in `DyadicFermatEndpoint`.
+example : ℕ → ℝ → ℝ → Prop := @PiDisjunctivity.DyadicFermatPlusBoundAt
+
+example (b : ℕ) (ε x : ℝ) :
+    DyadicFermatPlusBoundAt b ε x =
+      (∃ Q : ℕ, 1 ≤ Q ∧ ∀ q : ℕ, Q ≤ q → ∀ a m : ℕ, 1 ≤ m → q = b ^ a * (b ^ m + 1) → ∀ p : ℤ,
+        (b : ℝ) ^ a * (q : ℝ) ^ (-(2 + ε)) < |x - (p : ℝ) / (q : ℝ)|) := rfl
+
+noncomputable example : ℝ := @PiDisjunctivity.thueMorseTwoThreeConst
+
+example : thueMorseTwoThreeConst = (2 : ℝ) / 15 + thueMorseHexConst / 15 := rfl
+
+example : ∀ {b : ℕ} {ε x : ℝ}, SmoothPartBoundAt b ε x → DyadicFermatPlusBoundAt b ε x :=
+  @PiDisjunctivity.DyadicFermatPlusBoundAt.of_smoothPartBoundAt
+
+example : ∀ (x : ℝ), Irrational x → DyadicFermatPlusBoundAt 16 (1 / 150) x → ∀ (N : ℕ),
+    ∃ n ≥ N,
+      Int.fract ((16 : ℝ) ^ n * x) ∈
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_dyadicFermatPlusBoundAt
+
+example : DyadicFermatPlusBoundAt 16 (1 / 150) Real.pi → ∀ (N : ℕ),
+    ∃ n ≥ N,
+      Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_dyadicFermatPlusBoundAt
+
+example : ∀ {w : ℕ → ℕ}, isInTMSubshift w →
+    ¬ DyadicFermatPlusBoundAt 16 (1 / 150) (tmHexVal w) :=
+  @PiDisjunctivity.not_dyadicFermatPlusBoundAt_tmHexVal
+
+example : ¬ DyadicFermatPlusBoundAt 16 (1 / 150) thueMorseHexConst :=
+  @PiDisjunctivity.not_dyadicFermatPlusBoundAt_thueMorseHexConst
+
+example : Irrational thueMorseTwoThreeConst :=
+  @PiDisjunctivity.irrational_thueMorseTwoThreeConst
+
+example : ∀ (n : ℕ), baseDigit 16 thueMorseTwoThreeConst n = 2 + thueMorseBit n :=
+  @PiDisjunctivity.baseDigit_sixteen_thueMorseTwoThreeConst
+
+example : ¬ IsDisjunctive 16 thueMorseTwoThreeConst :=
+  @PiDisjunctivity.not_isDisjunctive_sixteen_thueMorseTwoThreeConst
+
+example : ∀ {ε : ℝ}, 0 ≤ ε → DyadicFermatPlusBoundAt 16 ε thueMorseTwoThreeConst :=
+  @PiDisjunctivity.dyadicFermatPlusBoundAt_thueMorseTwoThreeConst_of_nonneg
+
+example : DyadicFermatPlusBoundAt 16 (1 / 150) thueMorseTwoThreeConst :=
+  @PiDisjunctivity.dyadicFermatPlusBoundAt_thueMorseTwoThreeConst
+
+example : ¬ SmoothPartBoundAt 16 (1 / 150) thueMorseTwoThreeConst :=
+  @PiDisjunctivity.not_smoothPartBoundAt_thueMorseTwoThreeConst
+
+example : ∃ x : ℝ,
+    Irrational x ∧
+    DyadicFermatPlusBoundAt 16 (1 / 150) x ∧
+    ¬ SmoothPartBoundAt 16 (1 / 150) x ∧
+    ∀ N : ℕ, ∃ n ≥ N,
+      Int.fract ((16 : ℝ) ^ n * x) ∈
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.exists_irrational_dyadicFermatPlusBoundAt_not_smoothPartBoundAt
+
+-- Concrete boundary instantiations: conditional `Real.pi` visits at `N = 0` and `N = 10`
+-- (retaining explicit `DyadicFermatPlusBoundAt 16 (1 / 150) Real.pi`), concrete `{2, 3}` digit
+-- evaluations at `n = 0, 1, 2, 3`, and unconditional cofinal visits of `thueMorseTwoThreeConst`.
+example (hpi : DyadicFermatPlusBoundAt 16 (1 / 150) Real.pi) :
+    (∃ n ≥ 0, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+      Set.Ioo thueMorseHexConst (1 - thueMorseHexConst)) ∧
+    (∃ n ≥ 10, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+      Set.Ioo thueMorseHexConst (1 - thueMorseHexConst)) :=
+  ⟨pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_dyadicFermatPlusBoundAt hpi 0,
+    pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_dyadicFermatPlusBoundAt hpi 10⟩
+
+example :
+    baseDigit 16 thueMorseTwoThreeConst 0 = 2 ∧
+    baseDigit 16 thueMorseTwoThreeConst 1 = 3 ∧
+    baseDigit 16 thueMorseTwoThreeConst 2 = 3 ∧
+    baseDigit 16 thueMorseTwoThreeConst 3 = 2 := by
+  simp [baseDigit_sixteen_thueMorseTwoThreeConst,
+    show thueMorseBit 0 = 0 by decide,
+    show thueMorseBit 1 = 1 by decide,
+    show thueMorseBit 2 = 1 by decide,
+    show thueMorseBit 3 = 0 by decide]
+
+example :
+    ∃ n ≥ 10,
+      Int.fract ((16 : ℝ) ^ n * thueMorseTwoThreeConst) ∈
+        Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_dyadicFermatPlusBoundAt
+    thueMorseTwoThreeConst irrational_thueMorseTwoThreeConst
+    dyadicFermatPlusBoundAt_thueMorseTwoThreeConst 10
+
+/--
+info: 'PiDisjunctivity.DyadicFermatPlusBoundAt.of_smoothPartBoundAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.DyadicFermatPlusBoundAt.of_smoothPartBoundAt
+
+/--
+info: 'PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_dyadicFermatPlusBoundAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_cofinal_fract_mem_Ioo_exact_thueMorse_of_dyadicFermatPlusBoundAt
+
+/--
+info: 'PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_dyadicFermatPlusBoundAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_exact_thueMorse_of_dyadicFermatPlusBoundAt
+
+/--
+info: 'PiDisjunctivity.not_dyadicFermatPlusBoundAt_tmHexVal' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_dyadicFermatPlusBoundAt_tmHexVal
+
+/--
+info: 'PiDisjunctivity.not_dyadicFermatPlusBoundAt_thueMorseHexConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_dyadicFermatPlusBoundAt_thueMorseHexConst
+
+/--
+info: 'PiDisjunctivity.irrational_thueMorseTwoThreeConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_thueMorseTwoThreeConst
+
+/--
+info: 'PiDisjunctivity.baseDigit_sixteen_thueMorseTwoThreeConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.baseDigit_sixteen_thueMorseTwoThreeConst
+
+/--
+info: 'PiDisjunctivity.not_isDisjunctive_sixteen_thueMorseTwoThreeConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_isDisjunctive_sixteen_thueMorseTwoThreeConst
+
+/--
+info: 'PiDisjunctivity.dyadicFermatPlusBoundAt_thueMorseTwoThreeConst_of_nonneg' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dyadicFermatPlusBoundAt_thueMorseTwoThreeConst_of_nonneg
+
+/--
+info: 'PiDisjunctivity.dyadicFermatPlusBoundAt_thueMorseTwoThreeConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dyadicFermatPlusBoundAt_thueMorseTwoThreeConst
+
+/--
+info: 'PiDisjunctivity.not_smoothPartBoundAt_thueMorseTwoThreeConst' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_smoothPartBoundAt_thueMorseTwoThreeConst
+
+/--
+info: 'PiDisjunctivity.exists_irrational_dyadicFermatPlusBoundAt_not_smoothPartBoundAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.exists_irrational_dyadicFermatPlusBoundAt_not_smoothPartBoundAt
+
+end DyadicFermatEndpointAudit
+
+section SupercriticalReductionAudit
+
+open PiDisjunctivity
+open MeasureTheory
+open scoped ENNReal NNReal
+
+-- Full-type `@` signature and definitional `rfl` audits for all 7 `@[expose]` definitions in
+-- `PiDisjunctivity/BBP/SupercriticalReduction.lean`.
+example : (ℕ → ℕ) → ℕ → ℕ := @PiDisjunctivity.supercritMu
+
+example (w : ℕ → ℕ) (i : ℕ) :
+    supercritMu w i = (if i % 2 = 0 then w (i / 2) else 1 - w (i / 2)) := rfl
+
+example : ℕ → ℕ := @PiDisjunctivity.supercritSeedWord
+
+example : supercritSeedWord 0 = 0 ∧ supercritSeedWord 1 = 1 ∧ supercritSeedWord 2 = 1 ∧
+    supercritSeedWord 3 = 0 ∧ supercritSeedWord 4 = 1 ∧ supercritSeedWord 5 = 0 ∧
+    supercritSeedWord 6 = 1 ∧ supercritSeedWord 7 = 0 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+example (n : ℕ) : supercritSeedWord (n + 7) = 0 := rfl
+
+example : ℕ → ℕ → ℕ := @PiDisjunctivity.supercritDeltaWord
+
+example (j i : ℕ) :
+    supercritDeltaWord j i =
+      (if i < 7 * 2 ^ (j - 1) then (supercritMu^[j - 1] supercritSeedWord) i else 0) := rfl
+
+noncomputable example : ℕ → ℝ := @PiDisjunctivity.supercritDelta
+
+example (j : ℕ) : supercritDelta j = tmHexVal (supercritDeltaWord j) := rfl
+
+example : ℕ → ℕ → ℕ := @PiDisjunctivity.supercritBlockDigit
+
+example (j b : ℕ) :
+    supercritBlockDigit j b =
+      ∑ i ∈ Finset.range (2 ^ j),
+        15 * (supercritMu^[j] (fun _ => b)) i * 16 ^ (2 ^ j - 1 - i) := rfl
+
+example : ℕ → Set ℝ := @PiDisjunctivity.supercritCantorSet
+
+example (j : ℕ) :
+    supercritCantorSet j =
+      { y : ℝ | ∃ d : ℕ → ℕ,
+          (∀ t : ℕ, d t = supercritBlockDigit j 0 ∨ d t = supercritBlockDigit j 1) ∧
+          y = ∑' t : ℕ, (d t : ℝ) / ((16 : ℝ) ^ (2 ^ j)) ^ (t + 1) } := rfl
+
+example : (j : ℕ) → ℕ → Fin (2 ^ j) → Fin 16 := @PiDisjunctivity.supercritMuHexBlock
+
+example (j b : ℕ) (r : Fin (2 ^ j)) :
+    (supercritMuHexBlock j b r).val =
+      (15 * (supercritMu^[j] (fun _ => b)) r.val) % 16 := rfl
+
+-- Full-type `@` signature checks for all 21 public theorems in `SupercriticalReduction`.
+example : supercritDelta 1 = 16715535 / 268435456 :=
+  @PiDisjunctivity.supercritDelta_one
+
+example : supercritDelta 2 = 280439906304255 / 4503599627370496 :=
+  @PiDisjunctivity.supercritDelta_two
+
+example : supercritBlockDigit 1 0 = 15 ∧ supercritBlockDigit 1 1 = 240 :=
+  @PiDisjunctivity.supercritBlockDigit_one
+
+example : supercritBlockDigit 2 0 = 4080 ∧ supercritBlockDigit 2 1 = 61455 :=
+  @PiDisjunctivity.supercritBlockDigit_two
+
+example : ∀ (j : ℕ),
+    supercritBlockDigit j 0 + supercritBlockDigit j 1 = 16 ^ (2 ^ j) - 1 :=
+  @PiDisjunctivity.supercritBlockDigit_add_symm
+
+example : ∀ (j : ℕ), 1 ≤ j →
+    14 / (16 : ℝ) ^ (6 * 2 ^ (j - 1) + 1) ≤ supercritDelta j - thueMorseHexConst :=
+  @PiDisjunctivity.supercritDelta_sub_thueMorse_ge
+
+example : ∀ (j : ℕ), 1 ≤ j →
+    14 / (16 : ℝ) ^ (6 * 2 ^ (j - 1) + 1) ≤ supercritDelta j - supercritDelta (j + 1) :=
+  @PiDisjunctivity.supercritDelta_sub_succ_ge
+
+example : ∀ (j : ℕ), 1 ≤ j →
+    thueMorseHexConst < supercritDelta (j + 1) ∧
+      supercritDelta (j + 1) < supercritDelta j ∧
+      supercritDelta j ≤ supercritDelta 1 ∧
+      supercritDelta 1 < 271 / 4352 ∧
+      (271 : ℝ) / 4352 < 1 / 16 :=
+  @PiDisjunctivity.supercritDelta_strict_chain
+
+example : ∀ {j₁ j₂ : ℕ}, 1 ≤ j₁ → j₁ ≤ j₂ →
+    supercritDelta j₂ ≤ supercritDelta j₁ :=
+  @PiDisjunctivity.supercritDelta_antitone
+
+example : Filter.Tendsto supercritDelta Filter.atTop (nhds thueMorseHexConst) :=
+  @PiDisjunctivity.tendsto_supercritDelta_thueMorse
+
+example : ∀ (j : ℕ), 1 ≤ j → ∀ (x : ℝ), Irrational x →
+    ∀ (δ : ℝ), δ < supercritDelta j → ∀ (N₀ : ℕ),
+    (∀ n ≥ N₀, Int.fract ((16 : ℝ) ^ n * x) ∉ Set.Ioo δ (1 - δ)) →
+    ∃ M ≥ N₀, ∀ N ≥ M, N ≡ M [MOD 2 ^ j] →
+      Int.fract ((16 : ℝ) ^ N * x) ∈ supercritCantorSet j :=
+  @PiDisjunctivity.irrational_avoid_supercritDelta_mem_cantorSet
+
+example : ∀ (j : ℕ), 1 ≤ j → ∀ (x : ℝ), 0 ≤ x → Irrational x →
+    ∀ (δ : ℝ), δ < supercritDelta j → ∀ (N₀ : ℕ),
+    (∀ n ≥ N₀, Int.fract ((16 : ℝ) ^ n * x) ∉ Set.Ioo δ (1 - δ)) →
+    ∃ M ≥ N₀,
+      (∀ N ≥ M, N ≡ M [MOD 2 ^ j] →
+        Int.fract ((16 : ℝ) ^ N * x) ∈ supercritCantorSet j) ∧
+      (∀ t : ℕ,
+        (fun r : Fin (2 ^ j) =>
+          (⟨baseDigit 16 x (M + t * 2 ^ j + r.val),
+            baseDigit_lt 16 (by decide) x _⟩ : Fin 16)) = supercritMuHexBlock j 0 ∨
+        (fun r : Fin (2 ^ j) =>
+          (⟨baseDigit 16 x (M + t * 2 ^ j + r.val),
+            baseDigit_lt 16 (by decide) x _⟩ : Fin 16)) = supercritMuHexBlock j 1) :=
+  @PiDisjunctivity.irrational_avoid_supercritDelta_two_block_values
+
+example : ∀ (j : ℕ),
+    μH[(1 : ℝ) / (4 * (2 : ℝ) ^ j)] (supercritCantorSet j) ≤ 1 :=
+  @PiDisjunctivity.hausdorffMeasure_supercritCantorSet_le_one
+
+example : ∀ (j : ℕ),
+    dimH (supercritCantorSet j) ≤ ENNReal.ofReal (1 / (4 * (2 : ℝ) ^ j)) :=
+  @PiDisjunctivity.dimH_supercritCantorSet_le
+
+example : Filter.Tendsto (fun j : ℕ => dimH (supercritCantorSet j)) Filter.atTop (nhds 0) :=
+  @PiDisjunctivity.tendsto_dimH_supercritCantorSet_zero
+
+example : ∀ (j : ℕ), 1 ≤ j → ∀ {y : ℝ}, y ∈ supercritCantorSet (j + 1) → ∀ (n : ℕ),
+    Int.fract ((16 : ℝ) ^ n * y) ∉ Set.Ioo (supercritDelta j) (1 - supercritDelta j) :=
+  @PiDisjunctivity.mem_cantorSet_succ_orbit_not_mem_Ioo_supercritDelta
+
+example : ∀ (x : ℝ) {δ : ℝ}, 0 < δ → δ ≤ 1 / 16 → ∀ (m : ℕ),
+    Int.fract ((2 : ℝ) ^ m * x) ∈
+      Set.Ioo (4 * δ) (1 / 2 - δ / 2) ∪ Set.Ioo (1 / 2 + δ / 2) (1 - 4 * δ) →
+    Int.fract ((16 : ℝ) ^ (m / 4) * x) ∈ Set.Ioo δ (1 - δ) ∨
+      Int.fract ((16 : ℝ) ^ (m / 4 + 1) * x) ∈ Set.Ioo δ (1 - δ) :=
+  @PiDisjunctivity.mem_Ioo_of_binary_annular_hit
+
+example : ∀ (x : ℝ) {δ : ℝ}, 0 < δ → δ ≤ 1 / 16 →
+    (∀ M : ℕ, ∃ m ≥ M,
+      Int.fract ((2 : ℝ) ^ m * x) ∈
+        Set.Ioo (4 * δ) (1 / 2 - δ / 2) ∪ Set.Ioo (1 / 2 + δ / 2) (1 - 4 * δ)) →
+    ∀ N : ℕ, ∃ n ≥ N, Int.fract ((16 : ℝ) ^ n * x) ∈ Set.Ioo δ (1 - δ) :=
+  @PiDisjunctivity.cofinal_mem_Ioo_of_binary_annular_hits
+
+example : ∀ (x : ℝ),
+    (∀ M : ℕ, ∃ m ≥ M,
+      Int.fract ((2 : ℝ) ^ m * x) ∈
+        Set.Ioo (1 / 4 : ℝ) (15 / 32) ∪ Set.Ioo (17 / 32 : ℝ) (3 / 4)) →
+    ∀ N : ℕ, ∃ n ≥ N, Int.fract ((16 : ℝ) ^ n * x) ∈ Set.Ioo (1 / 16 : ℝ) (15 / 16) :=
+  @PiDisjunctivity.cofinal_mem_Ioo_one_sixteenth_of_binary_annular
+
+example : ∀ (j : ℕ), 1 ≤ j →
+    (∀ M : ℕ, ∃ N ≥ M, N ≡ M [MOD 2 ^ j] ∧
+      Int.fract ((16 : ℝ) ^ N * Real.pi) ∉ supercritCantorSet j) →
+    ∀ (δ : ℝ), δ < supercritDelta j → ∀ (N₀ : ℕ),
+    ∃ n ≥ N₀, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈ Set.Ioo δ (1 - δ) :=
+  @PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_supercritDelta_of_not_mem_cantorSet
+
+example :
+    (∀ M : ℕ, ∃ m ≥ M,
+      Int.fract ((2 : ℝ) ^ m * Real.pi) ∈
+        Set.Ioo (1 / 4 : ℝ) (15 / 32) ∪ Set.Ioo (17 / 32 : ℝ) (3 / 4)) →
+    ∀ N : ℕ, ∃ n ≥ N, Int.fract ((16 : ℝ) ^ n * Real.pi) ∈ Set.Ioo (1 / 16 : ℝ) (15 / 16) :=
+  @PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_one_sixteenth_of_binary_annular
+
+-- Concrete end-to-end instantiations:
+-- 1. Depth-3 alignment of `thueMorseHexConst` onto `supercritCantorSet 3`, Hausdorff dimension
+--    upper bound `dimH (supercritCantorSet 3) ≤ 1 / 32`, permanent avoidance converse for the
+--    explicit Cantor point `y = ∑' t, 4080 / 65536^(t + 1) ∈ supercritCantorSet 2` at `j = 1`,
+--    and discriminating `m ≡ 3 (mod 4)` (`m = 7`) binary annular hit `x = 5 / 2048` whose first
+--    candidate shift `m / 4 = 1` misses `(1/16, 15/16)` (`5 / 128 < 1 / 16`) while its second
+--    shift `m / 4 + 1 = 2` enters `(1/16, 15/16)` (`5 / 8 ∈ (1/16, 15/16)`).
+example :
+    (∃ M ≥ 0, ∀ N ≥ M, N ≡ M [MOD 8] →
+      Int.fract ((16 : ℝ) ^ N * thueMorseHexConst) ∈ supercritCantorSet 3) ∧
+    dimH (supercritCantorSet 3) ≤ ENNReal.ofReal (1 / 32) ∧
+    Int.fract ((16 : ℝ) ^ (5 : ℕ) *
+      (∑' t : ℕ, (4080 : ℝ) / ((16 : ℝ) ^ (2 ^ 2)) ^ (t + 1))) ∉
+        Set.Ioo (supercritDelta 1) (1 - supercritDelta 1) ∧
+    (Int.fract ((16 : ℝ) ^ (7 / 4 : ℕ) * (5 / 2048 : ℝ)) ∉
+        Set.Ioo (1 / 16 : ℝ) (15 / 16) ∧
+      Int.fract ((16 : ℝ) ^ (7 / 4 + 1 : ℕ) * (5 / 2048 : ℝ)) ∈
+        Set.Ioo (1 / 16 : ℝ) (15 / 16)) := by
+  have havoid_tm : ∀ n ≥ 0,
+      Int.fract ((16 : ℝ) ^ n * thueMorseHexConst) ∉
+        Set.Ioo (supercritDelta 4) (1 - supercritDelta 4) := by
+    intro n _ hmem
+    have htm_lt4 : thueMorseHexConst < supercritDelta 4 :=
+      (supercritDelta_strict_chain 3 (by decide)).1
+    exact thueMorseHexConst_orbit_not_mem_Ioo n ⟨by linarith [hmem.1], by linarith [hmem.2]⟩
+  have h4_lt_3 : supercritDelta 4 < supercritDelta 3 :=
+    (supercritDelta_strict_chain 3 (by decide)).2.1
+  have hy_mem : (∑' t : ℕ, (4080 : ℝ) / ((16 : ℝ) ^ (2 ^ 2)) ^ (t + 1)) ∈
+      supercritCantorSet 2 :=
+    ⟨fun _ => 4080, fun _ => Or.inl supercritBlockDigit_two.1.symm, rfl⟩
+  have hdim3 : dimH (supercritCantorSet 3) ≤ ENNReal.ofReal (1 / 32) := by
+    simpa [(by norm_num : (1 : ℝ) / (4 * (2 : ℝ) ^ 3) = 1 / 32)] using
+      dimH_supercritCantorSet_le 3
+  have hbin7 : Int.fract ((2 : ℝ) ^ (7 : ℕ) * (5 / 2048 : ℝ)) ∈
+      Set.Ioo (4 * (1 / 16 : ℝ)) (1 / 2 - (1 / 16 : ℝ) / 2) ∪
+        Set.Ioo (1 / 2 + (1 / 16 : ℝ) / 2) (1 - 4 * (1 / 16 : ℝ)) := by
+    left
+    have hfr : Int.fract ((2 : ℝ) ^ (7 : ℕ) * (5 / 2048 : ℝ)) = 5 / 16 := by
+      rw [show (2 : ℝ) ^ (7 : ℕ) * (5 / 2048 : ℝ) = 5 / 16 by norm_num]
+      exact Int.fract_eq_self.mpr ⟨by norm_num, by norm_num⟩
+    rw [hfr]
+    norm_num
+  have hnot_first : Int.fract ((16 : ℝ) ^ (7 / 4 : ℕ) * (5 / 2048 : ℝ)) ∉
+      Set.Ioo (1 / 16 : ℝ) (15 / 16) := by
+    have hfr1 : Int.fract ((16 : ℝ) ^ (7 / 4 : ℕ) * (5 / 2048 : ℝ)) = 5 / 128 := by
+      rw [show (7 / 4 : ℕ) = 1 by decide,
+        show (16 : ℝ) ^ (1 : ℕ) * (5 / 2048 : ℝ) = 5 / 128 by norm_num]
+      exact Int.fract_eq_self.mpr ⟨by norm_num, by norm_num⟩
+    rw [hfr1]
+    intro hmem
+    linarith [hmem.1]
+  refine ⟨irrational_avoid_supercritDelta_mem_cantorSet 3 (by decide)
+      thueMorseHexConst irrational_thueMorseHexConst (supercritDelta 4) h4_lt_3 0 havoid_tm,
+    hdim3,
+    mem_cantorSet_succ_orbit_not_mem_Ioo_supercritDelta 1 (by decide) hy_mem 5,
+    ⟨hnot_first, ?_⟩⟩
+  have h15 : (15 / 16 : ℝ) = 1 - 1 / 16 := by norm_num
+  have hdisj := mem_Ioo_of_binary_annular_hit (5 / 2048 : ℝ) (by norm_num : (0 : ℝ) < 1 / 16)
+    le_rfl 7 hbin7
+  rw [← h15] at hdisj
+  exact hdisj.resolve_left hnot_first
+
+/--
+info: 'PiDisjunctivity.supercritDelta_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.supercritDelta_one
+
+/--
+info: 'PiDisjunctivity.supercritDelta_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.supercritDelta_two
+
+/--
+info: 'PiDisjunctivity.supercritBlockDigit_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.supercritBlockDigit_one
+
+/--
+info: 'PiDisjunctivity.supercritBlockDigit_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.supercritBlockDigit_two
+
+/--
+info: 'PiDisjunctivity.supercritBlockDigit_add_symm' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.supercritBlockDigit_add_symm
+
+/--
+info: 'PiDisjunctivity.supercritDelta_sub_thueMorse_ge' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.supercritDelta_sub_thueMorse_ge
+
+/--
+info: 'PiDisjunctivity.supercritDelta_sub_succ_ge' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.supercritDelta_sub_succ_ge
+
+/--
+info: 'PiDisjunctivity.supercritDelta_strict_chain' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.supercritDelta_strict_chain
+
+/--
+info: 'PiDisjunctivity.supercritDelta_antitone' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.supercritDelta_antitone
+
+/--
+info: 'PiDisjunctivity.tendsto_supercritDelta_thueMorse' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.tendsto_supercritDelta_thueMorse
+
+/--
+info: 'PiDisjunctivity.irrational_avoid_supercritDelta_mem_cantorSet' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_avoid_supercritDelta_mem_cantorSet
+
+/--
+info: 'PiDisjunctivity.irrational_avoid_supercritDelta_two_block_values' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_avoid_supercritDelta_two_block_values
+
+/--
+info: 'PiDisjunctivity.hausdorffMeasure_supercritCantorSet_le_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.hausdorffMeasure_supercritCantorSet_le_one
+
+/--
+info: 'PiDisjunctivity.dimH_supercritCantorSet_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.dimH_supercritCantorSet_le
+
+/--
+info: 'PiDisjunctivity.tendsto_dimH_supercritCantorSet_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.tendsto_dimH_supercritCantorSet_zero
+
+/--
+info: 'PiDisjunctivity.mem_cantorSet_succ_orbit_not_mem_Ioo_supercritDelta' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mem_cantorSet_succ_orbit_not_mem_Ioo_supercritDelta
+
+/--
+info: 'PiDisjunctivity.mem_Ioo_of_binary_annular_hit' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mem_Ioo_of_binary_annular_hit
+
+/--
+info: 'PiDisjunctivity.cofinal_mem_Ioo_of_binary_annular_hits' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.cofinal_mem_Ioo_of_binary_annular_hits
+
+/--
+info: 'PiDisjunctivity.cofinal_mem_Ioo_one_sixteenth_of_binary_annular' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.cofinal_mem_Ioo_one_sixteenth_of_binary_annular
+
+/--
+info: 'PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_supercritDelta_of_not_mem_cantorSet' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_supercritDelta_of_not_mem_cantorSet
+
+/--
+info: 'PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_one_sixteenth_of_binary_annular' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_cofinal_mem_Ioo_one_sixteenth_of_binary_annular
+
+end SupercriticalReductionAudit
+
+section CriticalWaitingTimeAudit
+
+open PiDisjunctivity
+
+-- Full-type `@` signature and definitional `rfl` audit for `@[expose] SmoothPartBound`,
+-- plus full-type `@` signature audits for all 10 public theorems in `CriticalWaitingTime`.
+example : ℕ → ℝ → Prop := @PiDisjunctivity.SmoothPartBound
+
+example (b : ℕ) (x : ℝ) :
+    SmoothPartBound b x = (∀ ε : ℝ, 0 < ε → SmoothPartBoundAt b ε x) := rfl
+
+example : ∀ (x : ℝ), Irrational x → SmoothPartBoundAt 16 (1 / 150) x →
+    ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ N ^ 2 ∧
+        Int.fract ((16 : ℝ) ^ n * x) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.quadratic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+example : ∀ (x : ℝ), Irrational x → SmoothPartBoundAt 16 (1 / 150) x →
+    ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ N ^ 3 ∧
+        Int.fract ((16 : ℝ) ^ n * x) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.cubic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+example : SmoothPartBoundAt 16 (1 / 150) Real.pi →
+    ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ N ^ 2 ∧
+        Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.pi_orbit_quadratic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+example : SmoothPartBoundAt 16 (1 / 150) Real.pi →
+    ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ N ^ 3 ∧
+        Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.pi_orbit_cubic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+example : ∀ (x : ℝ), Irrational x → SmoothPartBound 16 x →
+    ∀ {ε : ℝ}, 0 < ε →
+    ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ Nat.floor ((N : ℝ) ^ (1 + ε)) ∧
+        Int.fract ((16 : ℝ) ^ n * x) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.polynomial_waiting_floor_mem_Ioo_exact_thueMorse_of_smoothPartBound
+
+example : ∀ (x : ℝ), Irrational x → SmoothPartBound 16 x →
+    ∀ {ε : ℝ}, 0 < ε →
+    ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ (n : ℝ) ≤ (N : ℝ) ^ (1 + ε) ∧
+        Int.fract ((16 : ℝ) ^ n * x) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.polynomial_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBound
+
+example : SmoothPartBound 16 Real.pi →
+    ∀ {ε : ℝ}, 0 < ε →
+    ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ Nat.floor ((N : ℝ) ^ (1 + ε)) ∧
+        Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.pi_orbit_polynomial_waiting_floor_mem_Ioo_exact_thueMorse_of_smoothPartBound
+
+example : SmoothPartBound 16 Real.pi →
+    ∀ {ε : ℝ}, 0 < ε →
+    ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ (n : ℝ) ≤ (N : ℝ) ^ (1 + ε) ∧
+        Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.pi_orbit_polynomial_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBound
+
+example : ∀ {w : ℕ → ℕ}, isInTMSubshift w → ∀ (d : ℕ),
+    ¬ ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ N ^ d ∧
+        Int.fract ((16 : ℝ) ^ n * tmHexVal w) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  @PiDisjunctivity.tmHexVal_not_eventually_pow_waiting
+
+example : ∀ {w : ℕ → ℕ}, isInTMSubshift w →
+    ¬ SmoothPartBound 16 (tmHexVal w) :=
+  @PiDisjunctivity.not_smoothPartBound_tmHexVal
+
+-- Concrete boundary instantiations: conditional `Real.pi` at quadratic `[N, N ^ 2]`, cubic
+-- `[N, N ^ 3]`, and exponent `1 + 1 / 10` (`ε = 1 / 10`); negative irrational `-x` (no `0 ≤ x`
+-- premise); and unconditional exclusion of `thueMorseHexConst` at degree `d = 3`.
+example (h150 : SmoothPartBoundAt 16 (1 / 150) Real.pi)
+    (hall : SmoothPartBound 16 Real.pi) :
+    (∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ N ^ 2 ∧
+        Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst)) ∧
+    (∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ N ^ 3 ∧
+        Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst)) ∧
+    (∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ (n : ℝ) ≤ (N : ℝ) ^ (1 + (1 / 10 : ℝ)) ∧
+        Int.fract ((16 : ℝ) ^ n * Real.pi) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst)) :=
+  ⟨pi_orbit_quadratic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt h150,
+    pi_orbit_cubic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt h150,
+    pi_orbit_polynomial_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBound hall (by norm_num)⟩
+
+example (x : ℝ) (hx : Irrational x) (hneg : SmoothPartBoundAt 16 (1 / 150) (-x)) :
+    ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ N ^ 3 ∧
+        Int.fract ((16 : ℝ) ^ n * (-x)) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) :=
+  cubic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt (-x) hx.neg hneg
+
+example :
+    ¬ SmoothPartBound 16 thueMorseHexConst ∧
+    ¬ ∀ᶠ N : ℕ in Filter.atTop,
+      ∃ n : ℕ, N ≤ n ∧ n ≤ N ^ 3 ∧
+        Int.fract ((16 : ℝ) ^ n * thueMorseHexConst) ∈
+          Set.Ioo thueMorseHexConst (1 - thueMorseHexConst) := by
+  rw [← tmHexVal_thueMorseBit]
+  exact ⟨not_smoothPartBound_tmHexVal isInTMSubshift_thueMorseBit,
+    tmHexVal_not_eventually_pow_waiting isInTMSubshift_thueMorseBit 3⟩
+
+/--
+info: 'PiDisjunctivity.quadratic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.quadratic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+/--
+info: 'PiDisjunctivity.cubic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.cubic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+/--
+info: 'PiDisjunctivity.pi_orbit_quadratic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_quadratic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+/--
+info: 'PiDisjunctivity.pi_orbit_cubic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_cubic_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBoundAt
+
+/--
+info: 'PiDisjunctivity.polynomial_waiting_floor_mem_Ioo_exact_thueMorse_of_smoothPartBound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.polynomial_waiting_floor_mem_Ioo_exact_thueMorse_of_smoothPartBound
+
+/--
+info: 'PiDisjunctivity.polynomial_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.polynomial_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBound
+
+/--
+info: 'PiDisjunctivity.pi_orbit_polynomial_waiting_floor_mem_Ioo_exact_thueMorse_of_smoothPartBound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_polynomial_waiting_floor_mem_Ioo_exact_thueMorse_of_smoothPartBound
+
+/--
+info: 'PiDisjunctivity.pi_orbit_polynomial_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_orbit_polynomial_waiting_mem_Ioo_exact_thueMorse_of_smoothPartBound
+
+/--
+info: 'PiDisjunctivity.tmHexVal_not_eventually_pow_waiting' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.tmHexVal_not_eventually_pow_waiting
+
+/--
+info: 'PiDisjunctivity.not_smoothPartBound_tmHexVal' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.not_smoothPartBound_tmHexVal
+
+end CriticalWaitingTimeAudit
+
+/-! ## Adelic Product-Formula and Shift-Slack Conservation Audit -/
+
+section AdelicShiftSlackAudit
+
+open PiDisjunctivity
+
+example : @ratOddDen = fun q : ℚ => ordCompl[2] q.den := rfl
+example : @ratOddNum = fun q : ℚ => ordCompl[2] q.num.natAbs := rfl
+example : @ratTwoVal = fun q : ℚ =>
+    if q = 0 then 0 else (q.num.natAbs.factorization 2 : ℤ) - (q.den.factorization 2 : ℤ) := rfl
+example : @ratTwoAdicAbs = fun q : ℚ =>
+    if q = 0 then 0 else (2 : ℝ) ^ (-ratTwoVal q) := rfl
+example : ratTwoVal 0 = 0 := rfl
+example : ratTwoAdicAbs 0 = 0 := by simp [ratTwoAdicAbs]
+
+example : ∀ (q : ℚ), 0 < ratOddDen q :=
+  @PiDisjunctivity.ratOddDen_pos
+
+example : ∀ (q : ℚ), Odd (ratOddDen q) :=
+  @PiDisjunctivity.odd_ratOddDen
+
+example : ∀ {q : ℚ}, q ≠ 0 → 0 < ratOddNum q :=
+  @PiDisjunctivity.ratOddNum_pos
+
+example : ∀ {q : ℚ}, q ≠ 0 → Odd (ratOddNum q) :=
+  @PiDisjunctivity.odd_ratOddNum
+
+example : ∀ {q : ℚ}, q ≠ 0 → 0 < ratTwoAdicAbs q :=
+  @PiDisjunctivity.ratTwoAdicAbs_pos
+
+example : ∀ {q : ℚ}, q ≠ 0 →
+    |(q : ℝ)| * ratTwoAdicAbs q * ((ratOddDen q : ℝ) / (ratOddNum q : ℝ)) = 1 :=
+  @PiDisjunctivity.rat_arch_twoAdic_odd_product_eq_one
+
+example : ∀ {q : ℚ}, q ≠ 0 →
+    1 / (|(q : ℝ)| * ratTwoAdicAbs q) ≤ (ratOddDen q : ℝ) :=
+  @PiDisjunctivity.inv_arch_twoAdic_le_ratOddDen
+
+example : ∀ (r₁ r₂ : ℚ),
+    ratOddDen (r₂ - r₁) ∣ (ratOddDen r₁).lcm (ratOddDen r₂) :=
+  @PiDisjunctivity.ratOddDen_sub_dvd_lcm
+
+example : ∀ {r₁ r₂ : ℚ}, r₁ ≠ r₂ →
+    1 / (|((r₂ - r₁ : ℚ) : ℝ)| * ratTwoAdicAbs (r₂ - r₁)) ≤
+      ((ratOddDen r₁).lcm (ratOddDen r₂) : ℝ) :=
+  @PiDisjunctivity.ratOddDen_lcm_ge_inv_arch_twoAdic
+
+example : ∀ {r₁ r₂ : ℚ}, r₁ ≠ r₂ →
+    1 / (|((r₂ - r₁ : ℚ) : ℝ)| * ratTwoAdicAbs (r₂ - r₁)) ≤
+      (ratOddDen r₁ : ℝ) * (ratOddDen r₂ : ℝ) :=
+  @PiDisjunctivity.ratOddDen_mul_ge_inv_arch_twoAdic
+
+example : ∀ (ξ : ℝ) {r₁ r₂ : ℚ}, r₁ ≠ r₂ →
+    0 < |ξ - (r₁ : ℝ)| → 0 < |ξ - (r₂ : ℝ)| →
+    8 * min |ξ - (r₁ : ℝ)| |ξ - (r₂ : ℝ)| / ratTwoAdicAbs (r₂ - r₁) ≤
+      16 * |ξ - (r₁ : ℝ)| * |ξ - (r₂ : ℝ)| /
+        ((|ξ - (r₁ : ℝ)| + |ξ - (r₂ : ℝ)|) * ratTwoAdicAbs (r₂ - r₁)) ∧
+    16 * |ξ - (r₁ : ℝ)| * |ξ - (r₂ : ℝ)| /
+        ((|ξ - (r₁ : ℝ)| + |ξ - (r₂ : ℝ)|) * ratTwoAdicAbs (r₂ - r₁)) ≤
+      (4 * (ratOddDen r₁ : ℝ) * |ξ - (r₁ : ℝ)|) *
+        (4 * (ratOddDen r₂ : ℝ) * |ξ - (r₂ : ℝ)|) :=
+  @PiDisjunctivity.adelic_shift_slack_conservation
+
+example : ∀ (ξ : ℝ) {r₁ r₂ : ℚ}, r₁ ≠ r₂ →
+    0 < |ξ - (r₁ : ℝ)| → 0 < |ξ - (r₂ : ℝ)| →
+    ratTwoAdicAbs (r₂ - r₁) ≤ 8 * min |ξ - (r₁ : ℝ)| |ξ - (r₂ : ℝ)| →
+    1 ≤ max (4 * (ratOddDen r₁ : ℝ) * |ξ - (r₁ : ℝ)|)
+            (4 * (ratOddDen r₂ : ℝ) * |ξ - (r₂ : ℝ)|) :=
+  @PiDisjunctivity.max_adelic_shift_slack_ge_one
+
+example : ∀ (ξ : ℝ) {r₁ r₂ : ℚ}, r₁ ≠ r₂ →
+    0 < |ξ - (r₁ : ℝ)| → 0 < |ξ - (r₂ : ℝ)| →
+    ratTwoAdicAbs (r₂ - r₁) ≤ 8 * min |ξ - (r₁ : ℝ)| |ξ - (r₂ : ℝ)| →
+    ∀ (b m : ℕ), 1 ≤ b →
+    ¬ (4 * (ratOddDen r₁ : ℝ) * |ξ - (r₁ : ℝ)| * (b : ℝ) ^ m < 1) ∨
+      ¬ (4 * (ratOddDen r₂ : ℝ) * |ξ - (r₂ : ℝ)| * (b : ℝ) ^ m < 1) :=
+  @PiDisjunctivity.exists_neighbor_no_strict_shift
+
+example : ∀ (ξ : ℝ) {r₁ r₂ : ℚ}, r₁ ≠ r₂ → ratOddDen r₁ ∣ ratOddDen r₂ →
+    4 * |ξ - (r₂ : ℝ)| /
+      ((|ξ - (r₁ : ℝ)| + |ξ - (r₂ : ℝ)|) * ratTwoAdicAbs (r₂ - r₁)) ≤
+    4 * (ratOddDen r₂ : ℝ) * |ξ - (r₂ : ℝ)| :=
+  @PiDisjunctivity.nested_adelic_shift_slack_ge
+
+example : ∀ (ξ : ℝ) {r₁ r₂ : ℚ}, r₁ ≠ r₂ → ratOddDen r₁ = 1 → ratOddDen r₂ = 1 →
+    1 / (|ξ - (r₁ : ℝ)| + |ξ - (r₂ : ℝ)|) ≤ ratTwoAdicAbs (r₂ - r₁) :=
+  @PiDisjunctivity.pure_dyadic_ratTwoAdicAbs_ge
+
+example : ∀ {r₁ r₂ : ℚ}, r₁ ≠ r₂ →
+    8 * min |Real.pi - (r₁ : ℝ)| |Real.pi - (r₂ : ℝ)| / ratTwoAdicAbs (r₂ - r₁) ≤
+      16 * |Real.pi - (r₁ : ℝ)| * |Real.pi - (r₂ : ℝ)| /
+        ((|Real.pi - (r₁ : ℝ)| + |Real.pi - (r₂ : ℝ)|) * ratTwoAdicAbs (r₂ - r₁)) ∧
+    16 * |Real.pi - (r₁ : ℝ)| * |Real.pi - (r₂ : ℝ)| /
+        ((|Real.pi - (r₁ : ℝ)| + |Real.pi - (r₂ : ℝ)|) * ratTwoAdicAbs (r₂ - r₁)) ≤
+      (4 * (ratOddDen r₁ : ℝ) * |Real.pi - (r₁ : ℝ)|) *
+        (4 * (ratOddDen r₂ : ℝ) * |Real.pi - (r₂ : ℝ)|) :=
+  @PiDisjunctivity.pi_adelic_shift_slack_conservation
+
+example : ∀ {r₁ r₂ : ℚ}, r₁ ≠ r₂ →
+    ratTwoAdicAbs (r₂ - r₁) ≤ 8 * min |Real.pi - (r₁ : ℝ)| |Real.pi - (r₂ : ℝ)| →
+    ∀ (b m : ℕ), 1 ≤ b →
+    ¬ (4 * (ratOddDen r₁ : ℝ) * |Real.pi - (r₁ : ℝ)| * (b : ℝ) ^ m < 1) ∨
+      ¬ (4 * (ratOddDen r₂ : ℝ) * |Real.pi - (r₂ : ℝ)| * (b : ℝ) ^ m < 1) :=
+  @PiDisjunctivity.pi_exists_neighbor_no_strict_shift
+
+-- Concrete instantiation on 22/7 and 355/113 against Real.pi
+example :
+    |(355 / 113 - 22 / 7 : ℝ)| * ratTwoAdicAbs (355 / 113 - 22 / 7) *
+      ((ratOddDen (355 / 113 - 22 / 7) : ℝ) / (ratOddNum (355 / 113 - 22 / 7) : ℝ)) = 1 := by
+  simpa using rat_arch_twoAdic_odd_product_eq_one (q := (355 / 113 - 22 / 7 : ℚ)) (by norm_num)
+
+example :
+    8 * min |Real.pi - ((22 / 7 : ℚ) : ℝ)| |Real.pi - ((355 / 113 : ℚ) : ℝ)| /
+        ratTwoAdicAbs (355 / 113 - 22 / 7) ≤
+      (4 * (ratOddDen (22 / 7) : ℝ) * |Real.pi - ((22 / 7 : ℚ) : ℝ)|) *
+        (4 * (ratOddDen (355 / 113) : ℝ) * |Real.pi - ((355 / 113 : ℚ) : ℝ)|) := by
+  have h := pi_adelic_shift_slack_conservation (r₁ := 22 / 7) (r₂ := 355 / 113) (by norm_num)
+  exact h.1.trans h.2
+
+/--
+info: 'PiDisjunctivity.ratOddDen_pos' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ratOddDen_pos
+
+/--
+info: 'PiDisjunctivity.odd_ratOddDen' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.odd_ratOddDen
+
+/--
+info: 'PiDisjunctivity.ratOddNum_pos' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ratOddNum_pos
+
+/--
+info: 'PiDisjunctivity.odd_ratOddNum' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.odd_ratOddNum
+
+/--
+info: 'PiDisjunctivity.ratTwoAdicAbs_pos' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ratTwoAdicAbs_pos
+
+/--
+info: 'PiDisjunctivity.rat_arch_twoAdic_odd_product_eq_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.rat_arch_twoAdic_odd_product_eq_one
+
+/--
+info: 'PiDisjunctivity.inv_arch_twoAdic_le_ratOddDen' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.inv_arch_twoAdic_le_ratOddDen
+
+/--
+info: 'PiDisjunctivity.ratOddDen_sub_dvd_lcm' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ratOddDen_sub_dvd_lcm
+
+/--
+info: 'PiDisjunctivity.ratOddDen_lcm_ge_inv_arch_twoAdic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ratOddDen_lcm_ge_inv_arch_twoAdic
+
+/--
+info: 'PiDisjunctivity.ratOddDen_mul_ge_inv_arch_twoAdic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ratOddDen_mul_ge_inv_arch_twoAdic
+
+/--
+info: 'PiDisjunctivity.adelic_shift_slack_conservation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.adelic_shift_slack_conservation
+
+/--
+info: 'PiDisjunctivity.max_adelic_shift_slack_ge_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.max_adelic_shift_slack_ge_one
+
+/--
+info: 'PiDisjunctivity.exists_neighbor_no_strict_shift' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.exists_neighbor_no_strict_shift
+
+/--
+info: 'PiDisjunctivity.nested_adelic_shift_slack_ge' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.nested_adelic_shift_slack_ge
+
+/--
+info: 'PiDisjunctivity.pure_dyadic_ratTwoAdicAbs_ge' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pure_dyadic_ratTwoAdicAbs_ge
+
+/--
+info: 'PiDisjunctivity.pi_adelic_shift_slack_conservation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_adelic_shift_slack_conservation
+
+/--
+info: 'PiDisjunctivity.pi_exists_neighbor_no_strict_shift' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_exists_neighbor_no_strict_shift
+
+end AdelicShiftSlackAudit
+
+/-! ## Binary annular 5-bit short-run subshift and `{15, 17}` quadratic-distance audit -/
+
+section BinaryAnnularSubshiftAudit
+
+open PiDisjunctivity
+
+-- Definitional checks on all 7 public definitions (including boundary and zero branches)
+example : binaryAnnularBand =
+    Set.Ioo (1 / 4 : ℝ) (15 / 32) ∪ Set.Ioo (17 / 32 : ℝ) (3 / 4) := rfl
+example : isShortInteriorRun5 ⟨0, by decide⟩ = false := rfl
+example : isShortInteriorRun5 ⟨8, by decide⟩ = true := rfl
+example : isShortInteriorRun5 ⟨15, by decide⟩ = false := rfl
+example : isShortInteriorRun5 ⟨17, by decide⟩ = true := rfl
+example (x : ℝ) (k : ℕ) :
+    binOrbitBit x k = ⌊2 * Int.fract ((2 : ℝ) ^ k * x)⌋.toNat := rfl
+example (x : ℝ) (m : ℕ) :
+    binWindow5 x m =
+      16 * binOrbitBit x m + 8 * binOrbitBit x (m + 1) + 4 * binOrbitBit x (m + 2) +
+        2 * binOrbitBit x (m + 3) + binOrbitBit x (m + 4) := rfl
+example (u : ℝ) : distInt u = min (Int.fract u) (1 - Int.fract u) := rfl
+example : distInt (0 : ℝ) = 0 := by simp [distInt]
+example (u : ℝ) : hexEndBit u = (if u < 1 / 16 then 0 else 1) := rfl
+example : hexEndBit (0 : ℝ) = 0 := by norm_num [hexEndBit]
+example : hexEndBit (1 / 16 : ℝ) = 1 := by norm_num [hexEndBit]
+example (u : ℝ) : hexEndSigned u = u - hexEndBit u := rfl
+
+-- Full explicit `@` signature checks on all 22 public theorems
+example :
+    (Finset.univ.filter (fun w : Fin 32 => isShortInteriorRun5 w = true)).card = 14 :=
+  @PiDisjunctivity.card_shortInteriorRun5
+
+example :
+    (Finset.univ.filter (fun w : Fin 32 => isShortInteriorRun5 w = false)).card = 18 :=
+  @PiDisjunctivity.card_allowedAnnular5
+
+example : ∀ (w : Fin 32),
+    isShortInteriorRun5 w = true ↔
+      (w.1 / 8 % 2 ≠ w.1 / 16 % 2 ∧
+        (w.1 / 4 % 2 = w.1 / 16 % 2 ∨
+          w.1 / 2 % 2 = w.1 / 16 % 2 ∨
+          w.1 % 2 = w.1 / 16 % 2)) :=
+  @PiDisjunctivity.isShortInteriorRun5_iff_interiorRunLtFour
+
+example : ∀ {u : ℝ}, 0 ≤ u → u < 1 → ⌊32 * u⌋.toNat < 32 :=
+  @PiDisjunctivity.floor_thirtyTwo_mul_toNat_lt
+
+example : ∀ {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u < 1),
+    (∀ k : ℤ, u ≠ (k : ℝ) / 32) →
+    (u ∈ binaryAnnularBand ↔
+      isShortInteriorRun5 ⟨⌊32 * u⌋.toNat, floor_thirtyTwo_mul_toNat_lt hu0 hu1⟩ = true) :=
+  @PiDisjunctivity.mem_binaryAnnularBand_iff_isShortInteriorRun5
+
+example : ∀ (x : ℝ) (k : ℕ), binOrbitBit x k < 2 :=
+  @PiDisjunctivity.binOrbitBit_lt_two
+
+example : ∀ (x : ℝ) (m : ℕ), binWindow5 x m < 32 :=
+  @PiDisjunctivity.binWindow5_lt
+
+example : ∀ (x : ℝ) (m : ℕ),
+    ⌊32 * Int.fract ((2 : ℝ) ^ m * x)⌋.toNat = binWindow5 x m :=
+  @PiDisjunctivity.floor_thirtyTwo_fract_eq_binWindow5
+
+example : ∀ {x : ℝ}, Irrational x → ∀ (m : ℕ) (k : ℤ),
+    Int.fract ((2 : ℝ) ^ m * x) ≠ (k : ℝ) / 32 :=
+  @PiDisjunctivity.irrational_fract_two_pow_ne_div_thirtyTwo
+
+example : ∀ {x : ℝ}, Irrational x → ∀ (m : ℕ),
+    (Int.fract ((2 : ℝ) ^ m * x) ∈ binaryAnnularBand ↔
+      isShortInteriorRun5 ⟨binWindow5 x m, binWindow5_lt x m⟩ = true) :=
+  @PiDisjunctivity.irrational_mem_binaryAnnularBand_iff_binWindow5
+
+example : ∀ (x : ℝ) (N₀ : ℕ),
+    (∀ n ≥ N₀, Int.fract ((16 : ℝ) ^ n * x) ∉ Set.Ioo (1 / 16 : ℝ) (15 / 16)) →
+    ∀ m ≥ 4 * N₀, Int.fract ((2 : ℝ) ^ m * x) ∉ binaryAnnularBand :=
+  @PiDisjunctivity.avoid_one_sixteenth_imp_avoid_binaryAnnularBand
+
+example :
+    (∀ m : ℕ, Int.fract ((2 : ℝ) ^ m * (2 / 17 : ℝ)) ∉ binaryAnnularBand) ∧
+      (∀ n : ℕ, Int.fract ((16 : ℝ) ^ n * (2 / 17 : ℝ)) ∈
+        Set.Ioo (1 / 16 : ℝ) (15 / 16)) :=
+  @PiDisjunctivity.two_div_seventeen_avoids_binaryAnnularBand_and_hits_hex
+
+example :
+    (∀ m : ℕ, Int.fract ((2 : ℝ) ^ m * (1 / 33 : ℝ)) ∉ binaryAnnularBand) ∧
+      (∀ q : ℕ, Int.fract ((16 : ℝ) ^ (5 * q + 1) * (1 / 33 : ℝ)) ∈
+        Set.Ioo (1 / 16 : ℝ) (15 / 16)) :=
+  @PiDisjunctivity.one_div_thirtyThree_avoids_binaryAnnularBand_and_hits_hex
+
+example : ∀ (u : ℝ), 0 ≤ distInt u :=
+  @PiDisjunctivity.distInt_nonneg
+
+example : ∀ (u : ℝ), distInt u ≤ 1 / 2 :=
+  @PiDisjunctivity.distInt_le_half
+
+example : ∀ (u : ℝ) (z : ℤ), distInt (u + (z : ℝ)) = distInt u :=
+  @PiDisjunctivity.distInt_add_intCast
+
+example : ∀ (m : ℕ) (u : ℝ),
+    distInt ((m : ℝ) * Int.fract u) = distInt ((m : ℝ) * u) :=
+  @PiDisjunctivity.distInt_nat_mul_fract
+
+example : ∀ (x : ℝ) (n : ℕ),
+    (Int.fract ((16 : ℝ) ^ n * x) < 1 / 16 ∨ 15 / 16 < Int.fract ((16 : ℝ) ^ n * x)) →
+    (Int.fract ((16 : ℝ) ^ (n + 1) * x) < 1 / 16 ∨
+      15 / 16 < Int.fract ((16 : ℝ) ^ (n + 1) * x)) →
+    289 * (distInt (15 * (16 : ℝ) ^ n * x)) ^ 2 +
+        225 * (distInt (17 * (16 : ℝ) ^ n * x)) ^ 2 =
+      4 * (hexEndBit (Int.fract ((16 : ℝ) ^ (n + 1) * x)) -
+            hexEndBit (Int.fract ((16 : ℝ) ^ n * x))) ^ 2 +
+        510 * ((hexEndSigned (Int.fract ((16 : ℝ) ^ (n + 1) * x))) ^ 2 -
+            (hexEndSigned (Int.fract ((16 : ℝ) ^ n * x))) ^ 2) :=
+  @PiDisjunctivity.joint_15_17_distInt_sq_step
+
+example : ∀ {x : ℝ}, Irrational x → ∀ (N₀ N : ℕ),
+    (∀ n ∈ Finset.Icc N₀ (N₀ + N),
+      Int.fract ((16 : ℝ) ^ n * x) ∉ Set.Ioo (1 / 16 : ℝ) (15 / 16)) →
+    ∑ n ∈ Finset.Ico N₀ (N₀ + N),
+        (289 * (distInt (15 * (16 : ℝ) ^ n * x)) ^ 2 +
+          225 * (distInt (17 * (16 : ℝ) ^ n * x)) ^ 2) <
+      4 * (N : ℝ) + 255 / 128 :=
+  @PiDisjunctivity.irrational_joint_15_17_distInt_sq_sum_lt
+
+example : ∀ {x : ℝ}, Irrational x → ∀ (N₀ N : ℕ),
+    4 * (N : ℝ) + 255 / 128 ≤
+      ∑ n ∈ Finset.Ico N₀ (N₀ + N),
+        (289 * (distInt (15 * (16 : ℝ) ^ n * x)) ^ 2 +
+          225 * (distInt (17 * (16 : ℝ) ^ n * x)) ^ 2) →
+    ∃ n ∈ Finset.Icc N₀ (N₀ + N),
+      Int.fract ((16 : ℝ) ^ n * x) ∈ Set.Ioo (1 / 16 : ℝ) (15 / 16) :=
+  @PiDisjunctivity.irrational_exists_mem_Ioo_one_sixteenth_of_joint_15_17_sum_ge
+
+example : ∀ {x : ℝ}, Irrational x →
+    (∀ M : ℕ, ∃ N₀ ≥ M, ∃ N : ℕ,
+      4 * (N : ℝ) + 255 / 128 ≤
+        ∑ n ∈ Finset.Ico N₀ (N₀ + N),
+          (289 * (distInt (15 * (16 : ℝ) ^ n * x)) ^ 2 +
+            225 * (distInt (17 * (16 : ℝ) ^ n * x)) ^ 2)) →
+    ∀ M : ℕ, ∃ n ≥ M,
+      Int.fract ((16 : ℝ) ^ n * x) ∈ Set.Ioo (1 / 16 : ℝ) (15 / 16) :=
+  @PiDisjunctivity.irrational_cofinal_mem_Ioo_one_sixteenth_of_joint_15_17
+
+example :
+    (∀ M : ℕ, ∃ N₀ ≥ M, ∃ N : ℕ,
+      4 * (N : ℝ) + 255 / 128 ≤
+        ∑ n ∈ Finset.Ico N₀ (N₀ + N),
+          (289 * (distInt (15 * (16 : ℝ) ^ n * Real.pi)) ^ 2 +
+            225 * (distInt (17 * (16 : ℝ) ^ n * Real.pi)) ^ 2)) →
+    ∀ M : ℕ, ∃ n ≥ M,
+      Int.fract ((16 : ℝ) ^ n * Real.pi) ∈ Set.Ioo (1 / 16 : ℝ) (15 / 16) :=
+  @PiDisjunctivity.pi_cofinal_mem_Ioo_one_sixteenth_of_joint_15_17
+
+-- Individual guarded `#print axioms` checks on all 22 public theorems
+/--
+info: 'PiDisjunctivity.card_shortInteriorRun5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.card_shortInteriorRun5
+
+/--
+info: 'PiDisjunctivity.card_allowedAnnular5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.card_allowedAnnular5
+
+/-- info: 'PiDisjunctivity.isShortInteriorRun5_iff_interiorRunLtFour' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.isShortInteriorRun5_iff_interiorRunLtFour
+
+/--
+info: 'PiDisjunctivity.floor_thirtyTwo_mul_toNat_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.floor_thirtyTwo_mul_toNat_lt
+
+/--
+info: 'PiDisjunctivity.mem_binaryAnnularBand_iff_isShortInteriorRun5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.mem_binaryAnnularBand_iff_isShortInteriorRun5
+
+/--
+info: 'PiDisjunctivity.binOrbitBit_lt_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.binOrbitBit_lt_two
+
+/--
+info: 'PiDisjunctivity.binWindow5_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.binWindow5_lt
+
+/--
+info: 'PiDisjunctivity.floor_thirtyTwo_fract_eq_binWindow5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.floor_thirtyTwo_fract_eq_binWindow5
+
+/--
+info: 'PiDisjunctivity.irrational_fract_two_pow_ne_div_thirtyTwo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_fract_two_pow_ne_div_thirtyTwo
+
+/--
+info: 'PiDisjunctivity.irrational_mem_binaryAnnularBand_iff_binWindow5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_mem_binaryAnnularBand_iff_binWindow5
+
+/--
+info: 'PiDisjunctivity.avoid_one_sixteenth_imp_avoid_binaryAnnularBand' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.avoid_one_sixteenth_imp_avoid_binaryAnnularBand
+
+/--
+info: 'PiDisjunctivity.two_div_seventeen_avoids_binaryAnnularBand_and_hits_hex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.two_div_seventeen_avoids_binaryAnnularBand_and_hits_hex
+
+/--
+info: 'PiDisjunctivity.one_div_thirtyThree_avoids_binaryAnnularBand_and_hits_hex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.one_div_thirtyThree_avoids_binaryAnnularBand_and_hits_hex
+
+/--
+info: 'PiDisjunctivity.distInt_nonneg' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.distInt_nonneg
+
+/--
+info: 'PiDisjunctivity.distInt_le_half' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.distInt_le_half
+
+/--
+info: 'PiDisjunctivity.distInt_add_intCast' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.distInt_add_intCast
+
+/--
+info: 'PiDisjunctivity.distInt_nat_mul_fract' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.distInt_nat_mul_fract
+
+/--
+info: 'PiDisjunctivity.joint_15_17_distInt_sq_step' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.joint_15_17_distInt_sq_step
+
+/--
+info: 'PiDisjunctivity.irrational_joint_15_17_distInt_sq_sum_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_joint_15_17_distInt_sq_sum_lt
+
+/--
+info: 'PiDisjunctivity.irrational_exists_mem_Ioo_one_sixteenth_of_joint_15_17_sum_ge' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_exists_mem_Ioo_one_sixteenth_of_joint_15_17_sum_ge
+
+/--
+info: 'PiDisjunctivity.irrational_cofinal_mem_Ioo_one_sixteenth_of_joint_15_17' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_cofinal_mem_Ioo_one_sixteenth_of_joint_15_17
+
+/--
+info: 'PiDisjunctivity.pi_cofinal_mem_Ioo_one_sixteenth_of_joint_15_17' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_cofinal_mem_Ioo_one_sixteenth_of_joint_15_17
+
+end BinaryAnnularSubshiftAudit
+
+/-! ## Cantor linear-form Borel–Cantelli barrier and Machin/Størmer/Gauss audit -/
+
+section CantorLinearFormBarrierAudit
+
+open PiDisjunctivity
+
+-- Definitional checks on all 3 public definitions (including concrete evaluations)
+example (a b c : ℤ) :
+    maxCoeffHeight a b c = max (max a.natAbs b.natAbs) c.natAbs := rfl
+example : maxCoeffHeight (-5) 3 (-12) = 12 := rfl
+example : maxCoeffHeight 0 0 0 = 0 := rfl
+example (b M : ℕ) :
+    cantorRadixDim b M = Real.log (M : ℝ) / Real.log (b : ℝ) := rfl
+example (δ : ℝ) :
+    machinPerturb δ = 16 * Real.arctan (1 / 5 + δ) - 4 * Real.arctan (1 / 239) := rfl
+
+-- Full explicit `@`-signature checks on all 24 public theorems
+example : ∀ {a : ℤ} (b c : ℤ), a ≠ 0 → 0 < maxCoeffHeight a b c :=
+  @PiDisjunctivity.maxCoeffHeight_pos_of_ne_zero
+
+example : ∀ (a b : ℤ) (ξ β : ℝ),
+    ‖(b : ℂ) * (β : ℂ) + (a : ℂ) * (ξ : ℂ) * Complex.I‖ =
+      √(((b : ℝ) * β) ^ 2 + ((a : ℝ) * ξ) ^ 2) :=
+  @PiDisjunctivity.complex_orthogonality_norm
+
+example : ∀ {a b : ℤ} {ξ β : ℝ},
+    (a ≠ 0 ∨ b ≠ 0) → 0 ≤ ξ → 0 ≤ β →
+    min ξ β ≤ ‖(b : ℂ) * (β : ℂ) + (a : ℂ) * (ξ : ℂ) * Complex.I‖ :=
+  @PiDisjunctivity.complex_orthogonality_ge_min
+
+example : ∀ {a b : ℤ} {ξ : ℝ},
+    (a ≠ 0 ∨ b ≠ 0) → Real.log 2 ≤ ξ →
+    Real.log 2 ≤ ‖(b : ℂ) * (Real.log 2 : ℂ) + (a : ℂ) * (ξ : ℂ) * Complex.I‖ :=
+  @PiDisjunctivity.complex_orthogonality_log_two_ge
+
+example : ∀ {a b : ℤ},
+    (a ≠ 0 ∨ b ≠ 0) →
+    Real.log 2 ≤
+      ‖(b : ℂ) * (Real.log 2 : ℂ) + (a : ℂ) * (Real.pi : ℂ) * Complex.I‖ :=
+  @PiDisjunctivity.pi_complex_orthogonality_log_two_ge
+
+example :
+    ((5 : ℂ) + Complex.I) ^ 4 * ((239 : ℂ) - Complex.I) =
+      ((2 : ℂ) ^ 2 * 13 ^ 4) * (1 + Complex.I) :=
+  @PiDisjunctivity.machin_gaussian_factorization
+
+example :
+    ((8 : ℂ) + Complex.I) ^ 6 * ((57 : ℂ) + Complex.I) ^ 2 * ((239 : ℂ) + Complex.I) =
+      ((2 : ℂ) * 5 ^ 6 * 13 ^ 6) * (1 + Complex.I) :=
+  @PiDisjunctivity.stormer_gaussian_factorization
+
+example :
+    ((18 : ℂ) + Complex.I) ^ 12 * ((57 : ℂ) + Complex.I) ^ 8 *
+        ((239 : ℂ) - Complex.I) ^ 5 =
+      ((2 : ℂ) ^ 6 * 5 ^ 24 * 13 ^ 20) * (1 + Complex.I) :=
+  @PiDisjunctivity.gauss_gaussian_factorization
+
+example :
+    6 * Real.arctan (1 / 8) + 2 * Real.arctan (1 / 57) + Real.arctan (1 / 239) =
+      Real.pi / 4 :=
+  @PiDisjunctivity.stormer_arctan_eq_pi_div_four
+
+example :
+    12 * Real.arctan (1 / 18) + 8 * Real.arctan (1 / 57) - 5 * Real.arctan (1 / 239) =
+      Real.pi / 4 :=
+  @PiDisjunctivity.gauss_arctan_eq_pi_div_four
+
+example : machinPerturb 0 = Real.pi :=
+  @PiDisjunctivity.machinPerturb_zero
+
+example : ∀ (δ : ℝ),
+    HasDerivAt machinPerturb (16 / (1 + (1 / 5 + δ) ^ 2)) δ :=
+  @PiDisjunctivity.hasDerivAt_machinPerturb
+
+example : HasDerivAt machinPerturb (200 / 13 : ℝ) 0 :=
+  @PiDisjunctivity.hasDerivAt_machinPerturb_zero
+
+example : StrictMono machinPerturb :=
+  @PiDisjunctivity.strictMono_machinPerturb
+
+example : ∀ {δ₀ : ℝ}, 0 ≤ δ₀ →
+    Set.Icc (machinPerturb (-δ₀)) (machinPerturb δ₀) ⊆
+      machinPerturb '' Set.Icc (-δ₀) δ₀ :=
+  @PiDisjunctivity.machinPerturb_surjOn_Icc
+
+example : ∀ {b M : ℕ}, 2 ≤ M → M < b →
+    0 < cantorRadixDim b M ∧ cantorRadixDim b M < 1 :=
+  @PiDisjunctivity.cantorRadixDim_pos_and_lt_one
+
+example : cantorRadixDim 16 2 = 1 / 4 :=
+  @PiDisjunctivity.cantorRadixDim_sixteen_two
+
+example : 2 / cantorRadixDim 16 2 = 8 :=
+  @PiDisjunctivity.sharpThreshold_sixteen_two
+
+example : 2 / cantorRadixDim 16 15 ∈ Set.Ioo (43 / 21 : ℝ) (256 / 125) :=
+  @PiDisjunctivity.sharpThreshold_sixteen_fifteen_mem_Ioo
+
+example : ∀ {a c : ℤ} {u L b' ξ : ℝ},
+    a ≠ 0 → 0 ≤ L → L ≤ 1 / |(a : ℝ)| →
+    ξ ∈ Set.Icc u (u + L) →
+    |(a : ℝ) * ξ + b' + (c : ℝ)| ≤ 1 →
+    c ∈ Finset.Icc (⌊-(a : ℝ) * u - b'⌋ - 2) (⌊-(a : ℝ) * u - b'⌋ + 2) :=
+  @PiDisjunctivity.resonant_c_mem_Icc_of_cylinder
+
+example : ∀ {μ : MeasureTheory.Measure ℝ} {C₀ s : ℝ},
+    0 < s →
+    (∀ x y : ℝ, x ≤ y → μ (Set.Icc x y) ≤ ENNReal.ofReal (C₀ * (y - x) ^ s)) →
+    ∀ x : ℝ, μ {x} = 0 :=
+  @PiDisjunctivity.measure_singleton_eq_zero_of_ahlfors_upper
+
+example : ∀ (μ : MeasureTheory.Measure ℝ) (K : Set ℝ) {b M : ℕ},
+    2 ≤ M → M < b → ∀ {C₀ : ℝ}, 0 < C₀ → ∀ (β : ℝ) {κ : ℝ},
+    2 / cantorRadixDim b M < κ →
+    (∀ k : ℕ, ∃ S : Finset ℝ,
+      S.card ≤ M ^ k ∧ K ⊆ ⋃ u ∈ S, Set.Icc u (u + ((b : ℝ) ^ k)⁻¹)) →
+    (∀ x y : ℝ, x ≤ y →
+      μ (Set.Icc x y) ≤ ENNReal.ofReal (C₀ * (y - x) ^ cantorRadixDim b M)) →
+    ∀ᵐ ξ ∂μ, ξ ∈ K → ∃ c_ξ > 0, ∀ a b_coeff c : ℤ, a ≠ 0 →
+      c_ξ * (maxCoeffHeight a b_coeff c : ℝ) ^ (-κ) ≤
+        |(a : ℝ) * ξ + (b_coeff : ℝ) * β + (c : ℝ)| :=
+  @PiDisjunctivity.ae_cantor_linear_form_lower_bound
+
+example : ∀ (μ : MeasureTheory.Measure ℝ) (K : Set ℝ) {C₀ : ℝ},
+    0 < C₀ → ∀ {κ : ℝ}, (256 / 125 : ℝ) ≤ κ →
+    (∀ k : ℕ, ∃ S : Finset ℝ,
+      S.card ≤ 15 ^ k ∧ K ⊆ ⋃ u ∈ S, Set.Icc u (u + ((16 : ℝ) ^ k)⁻¹)) →
+    (∀ x y : ℝ, x ≤ y →
+      μ (Set.Icc x y) ≤ ENNReal.ofReal (C₀ * (y - x) ^ cantorRadixDim 16 15)) →
+    ∀ᵐ ξ ∂μ, ξ ∈ K → ∃ c_ξ > 0, ∀ a b_coeff c : ℤ, a ≠ 0 →
+      c_ξ * (maxCoeffHeight a b_coeff c : ℝ) ^ (-κ) ≤
+        |(a : ℝ) * ξ + (b_coeff : ℝ) * Real.log 2 + (c : ℝ)| :=
+  @PiDisjunctivity.ae_missing_hex_cantor_log_two_linear_form_lower_bound
+
+example : ∀ (μ : MeasureTheory.Measure ℝ) (K : Set ℝ) {C₀ : ℝ},
+    0 < C₀ → ∀ {κ : ℝ}, (8 : ℝ) < κ →
+    (∀ k : ℕ, ∃ S : Finset ℝ,
+      S.card ≤ 2 ^ k ∧ K ⊆ ⋃ u ∈ S, Set.Icc u (u + ((16 : ℝ) ^ k)⁻¹)) →
+    (∀ x y : ℝ, x ≤ y →
+      μ (Set.Icc x y) ≤ ENNReal.ofReal (C₀ * (y - x) ^ cantorRadixDim 16 2)) →
+    ∀ᵐ ξ ∂μ, ξ ∈ K → ∃ c_ξ > 0, ∀ a b_coeff c : ℤ, a ≠ 0 →
+      c_ξ * (maxCoeffHeight a b_coeff c : ℝ) ^ (-κ) ≤
+        |(a : ℝ) * ξ + (b_coeff : ℝ) * Real.log 2 + (c : ℝ)| :=
+  @PiDisjunctivity.ae_zerof_hex_cantor_log_two_linear_form_lower_bound
+
+-- Individual guarded `#print axioms` checks on all 24 public theorems
+/--
+info: 'PiDisjunctivity.maxCoeffHeight_pos_of_ne_zero' depends on axioms: [propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.maxCoeffHeight_pos_of_ne_zero
+
+/--
+info: 'PiDisjunctivity.complex_orthogonality_norm' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.complex_orthogonality_norm
+
+/--
+info: 'PiDisjunctivity.complex_orthogonality_ge_min' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.complex_orthogonality_ge_min
+
+/--
+info: 'PiDisjunctivity.complex_orthogonality_log_two_ge' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.complex_orthogonality_log_two_ge
+
+/--
+info: 'PiDisjunctivity.pi_complex_orthogonality_log_two_ge' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_complex_orthogonality_log_two_ge
+
+/--
+info: 'PiDisjunctivity.machin_gaussian_factorization' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.machin_gaussian_factorization
+
+/--
+info: 'PiDisjunctivity.stormer_gaussian_factorization' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.stormer_gaussian_factorization
+
+/--
+info: 'PiDisjunctivity.gauss_gaussian_factorization' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.gauss_gaussian_factorization
+
+/--
+info: 'PiDisjunctivity.stormer_arctan_eq_pi_div_four' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.stormer_arctan_eq_pi_div_four
+
+/--
+info: 'PiDisjunctivity.gauss_arctan_eq_pi_div_four' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.gauss_arctan_eq_pi_div_four
+
+/--
+info: 'PiDisjunctivity.machinPerturb_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.machinPerturb_zero
+
+/--
+info: 'PiDisjunctivity.hasDerivAt_machinPerturb' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.hasDerivAt_machinPerturb
+
+/--
+info: 'PiDisjunctivity.hasDerivAt_machinPerturb_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.hasDerivAt_machinPerturb_zero
+
+/--
+info: 'PiDisjunctivity.strictMono_machinPerturb' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.strictMono_machinPerturb
+
+/--
+info: 'PiDisjunctivity.machinPerturb_surjOn_Icc' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.machinPerturb_surjOn_Icc
+
+/--
+info: 'PiDisjunctivity.cantorRadixDim_pos_and_lt_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.cantorRadixDim_pos_and_lt_one
+
+/--
+info: 'PiDisjunctivity.cantorRadixDim_sixteen_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.cantorRadixDim_sixteen_two
+
+/--
+info: 'PiDisjunctivity.sharpThreshold_sixteen_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.sharpThreshold_sixteen_two
+
+/--
+info: 'PiDisjunctivity.sharpThreshold_sixteen_fifteen_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.sharpThreshold_sixteen_fifteen_mem_Ioo
+
+/--
+info: 'PiDisjunctivity.resonant_c_mem_Icc_of_cylinder' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.resonant_c_mem_Icc_of_cylinder
+
+/--
+info: 'PiDisjunctivity.measure_singleton_eq_zero_of_ahlfors_upper' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.measure_singleton_eq_zero_of_ahlfors_upper
+
+/--
+info: 'PiDisjunctivity.ae_cantor_linear_form_lower_bound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ae_cantor_linear_form_lower_bound
+
+/--
+info: 'PiDisjunctivity.ae_missing_hex_cantor_log_two_linear_form_lower_bound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ae_missing_hex_cantor_log_two_linear_form_lower_bound
+
+/--
+info: 'PiDisjunctivity.ae_zerof_hex_cantor_log_two_linear_form_lower_bound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.ae_zerof_hex_cantor_log_two_linear_form_lower_bound
+
+end CantorLinearFormBarrierAudit
+
+/-! ## Universal Farkas Coboundary Ceilings, Pisot Annular SFT, and `{1, 17}` `0.9514` Threshold -/
+
+section FarkasCoboundaryThresholdAudit
+
+open PiDisjunctivity
+
+-- Definitional exposure checks (`rfl`) for all 6 `@[expose]` definitions.
+example (u v : Fin 16) :
+    annularTrans4 u v =
+      ((v.1 / 2 == u.1 % 8) &&
+        !isShortInteriorRun5 ⟨2 * u.1 + v.1 % 2, by omega⟩) := rfl
+
+example (u : Fin 16) :
+    isRecurrentAnnular4 u =
+      (u.1 == 0 || u.1 == 1 || u.1 == 3 || u.1 == 7 ||
+        u.1 == 8 || u.1 == 12 || u.1 == 14 || u.1 == 15) := rfl
+
+example (t : ℝ) :
+    annularPisotQuartic t = t ^ 4 - t ^ 3 - 1 := rfl
+
+example (H : Finset ℕ) (a b : ℕ → ℝ) (x : ℝ) :
+    trigCosSinSum H a b x =
+      ∑ h ∈ H,
+        (a h * Real.cos (2 * Real.pi * (h : ℝ) * x) +
+          b h * Real.sin (2 * Real.pi * (h : ℝ) * x)) := rfl
+
+example (H : Finset ℕ) (a b : ℕ → ℝ) :
+    trigAmpSum H a b = ∑ h ∈ H, Real.sqrt ((a h) ^ 2 + (b h) ^ 2) := rfl
+
+example (x : ℝ) :
+    twoModeCoboundary3 x =
+      -(3815 / 10000 : ℝ) * Real.cos (2 * Real.pi * x) -
+        (614 / 10000 : ℝ) * Real.cos (32 * Real.pi * x) -
+        (46 / 10000 : ℝ) * Real.cos (512 * Real.pi * x) := rfl
+
+-- Exact `@`-type checks for all 21 public theorems in FarkasCoboundaryThreshold.
+example :
+    (Finset.univ.filter (fun u : Fin 16 => isRecurrentAnnular4 u = true)).card = 8 :=
+  @PiDisjunctivity.card_recurrentAnnular4
+
+example :
+    ∀ (u v w : Fin 16), isRecurrentAnnular4 u = false →
+      ¬ (annularTrans4 u v = true ∧ annularTrans4 v w = true) :=
+  @PiDisjunctivity.transientAnnular4_dies_in_two_steps
+
+example :
+    ∀ (u v : Fin 16), isRecurrentAnnular4 u = true → isRecurrentAnnular4 v = true →
+      (annularTrans4 u v = true ↔
+        (u.1 = 0 ∧ (v.1 = 0 ∨ v.1 = 1)) ∨
+        (u.1 = 1 ∧ v.1 = 3) ∨
+        (u.1 = 3 ∧ v.1 = 7) ∨
+        (u.1 = 7 ∧ v.1 = 15) ∨
+        (u.1 = 15 ∧ (v.1 = 14 ∨ v.1 = 15)) ∨
+        (u.1 = 14 ∧ v.1 = 12) ∨
+        (u.1 = 12 ∧ v.1 = 8) ∨
+        (u.1 = 8 ∧ v.1 = 0)) :=
+  @PiDisjunctivity.recurrentAnnular4_transitions
+
+example :
+    ∀ (p : ℕ), 2 ≤ p → p ≤ 7 →
+      ∀ (mask : Fin 128), mask.1 < 2 ^ p → 0 < mask.1 → mask.1 ≠ 2 ^ p - 1 →
+        ∃ i < p,
+          isShortInteriorRun5
+            ⟨16 * ((mask.1 / 2 ^ (i % p)) % 2) +
+              8 * ((mask.1 / 2 ^ ((i + 1) % p)) % 2) +
+              4 * ((mask.1 / 2 ^ ((i + 2) % p)) % 2) +
+              2 * ((mask.1 / 2 ^ ((i + 3) % p)) % 2) +
+              ((mask.1 / 2 ^ ((i + 4) % p)) % 2), by omega⟩ = true :=
+  @PiDisjunctivity.annular_no_nonconstant_period_two_to_seven
+
+example :
+    ∀ {u : ℝ}, 0 ≤ u → u < 1 → ⌊16 * u⌋.toNat < 16 :=
+  @PiDisjunctivity.floor_sixteen_mul_toNat_lt
+
+example :
+    ∀ {x : ℝ}, Irrational x → ∀ (M₀ : ℕ),
+      (∀ m ≥ M₀, Int.fract ((2 : ℝ) ^ m * x) ∉ binaryAnnularBand) →
+      ∀ m ≥ M₀,
+        isRecurrentAnnular4
+          ⟨⌊16 * Int.fract ((2 : ℝ) ^ m * x)⌋.toNat,
+            floor_sixteen_mul_toNat_lt (Int.fract_nonneg _) (Int.fract_lt_one _)⟩ = true :=
+  @PiDisjunctivity.irrational_avoid_binaryAnnularBand_four_bit_recurrent
+
+example :
+    ∀ {lam : ℝ}, 0 < lam → annularPisotQuartic lam = 0 →
+      lam ∈ Set.Ioo (1380277 / 1000000 : ℝ) (1380278 / 1000000) :=
+  @PiDisjunctivity.annularPisotRoot_mem_Ioo
+
+example :
+    ∃! lam : ℝ, 0 < lam ∧ annularPisotQuartic lam = 0 :=
+  @PiDisjunctivity.existsUnique_pos_root_annularPisotQuartic
+
+example :
+    ∀ {r₂ : ℝ}, r₂ < 0 → annularPisotQuartic r₂ = 0 →
+      r₂ ∈ Set.Ioo (-819173 / 1000000 : ℝ) (-819172 / 1000000) :=
+  @PiDisjunctivity.annularNegRoot_mem_Ioo
+
+example :
+    ∃! r₂ : ℝ, r₂ < 0 ∧ annularPisotQuartic r₂ = 0 :=
+  @PiDisjunctivity.existsUnique_neg_root_annularPisotQuartic
+
+example :
+    ∀ {lam : ℝ}, 0 < lam → annularPisotQuartic lam = 0 →
+      ∀ {z : ℂ}, z ^ 4 - z ^ 3 - 1 = 0 → z ≠ (lam : ℂ) → ‖z‖ ^ 2 < 885 / 1000 :=
+  @PiDisjunctivity.annularPisotQuartic_complex_root_pisot
+
+example :
+    ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ]
+      {T : ℝ → ℝ}, MeasureTheory.MeasurePreserving T μ μ →
+      ∀ {K : Set ℝ}, μ Kᶜ = 0 →
+      ∀ {φ : ℝ → ℝ}, MeasureTheory.Integrable φ μ →
+      ∀ (H : Finset ℕ) (a₀ : ℝ) (a b : ℕ → ℝ) (M : ℝ),
+        (∀ x ∈ K, a₀ + trigCosSinSum H a b x + φ (T x) - φ x ≤ 0) →
+        (∀ h ∈ H,
+          Real.sqrt
+            ((∫ x, Real.cos (2 * Real.pi * (h : ℝ) * x) ∂μ) ^ 2 +
+              (∫ x, Real.sin (2 * Real.pi * (h : ℝ) * x) ∂μ) ^ 2) ≤ M) →
+        a₀ ≤ M * trigAmpSum H a b :=
+  @PiDisjunctivity.farkas_coboundary_measure_ceiling
+
+example :
+    ∀ (φ : ℝ → ℝ) (a₀ : ℝ) (a b : ℕ → ℝ),
+      (∀ x ∈ Set.Icc (0 : ℝ) (1 / 16) ∪ Set.Ico (15 / 16 : ℝ) 1,
+        a₀ + trigCosSinSum ({1, 17} : Finset ℕ) a b x + φ (Int.fract (16 * x)) - φ x ≤ 0) →
+      a₀ ≤ (951481 / 1000000 : ℝ) * trigAmpSum ({1, 17} : Finset ℕ) a b :=
+  @PiDisjunctivity.farkas_two_mode_1_17_ceiling_951481
+
+example :
+    ∀ (φ : ℝ → ℝ) (a₀ : ℝ) (a b : ℕ → ℝ),
+      (∀ u ∈ Set.Ico (0 : ℝ) 1,
+        (∀ j < 4, Int.fract ((16 : ℝ) ^ j * u) ∉ Set.Ioo (1 / 16 : ℝ) (15 / 16)) →
+        a₀ + trigCosSinSum ({1, 17} : Finset ℕ) a b u + φ (Int.fract (16 * u)) - φ u ≤ 0) →
+      a₀ ≤ (951481 / 1000000 : ℝ) * trigAmpSum ({1, 17} : Finset ℕ) a b :=
+  @PiDisjunctivity.farkas_two_mode_1_17_four_step_ceiling_951481
+
+example :
+    ∀ (x : ℝ), |twoModeCoboundary3 x| ≤ 4475 / 10000 :=
+  @PiDisjunctivity.abs_twoModeCoboundary3_le
+
+example :
+    ∀ (k : ℕ) (H : Finset ℕ) (a₀ B : ℝ) (a b : ℕ → ℝ) (φ : ℝ → ℝ),
+      (∀ u ∈ Set.Ico (0 : ℝ) 1, |φ u| ≤ B) →
+      (∀ u ∈ Set.Ico (0 : ℝ) 1,
+        (∀ j < k, Int.fract ((16 : ℝ) ^ j * u) ∉ Set.Ioo (1 / 16 : ℝ) (15 / 16)) →
+        a₀ + trigCosSinSum H a b u + φ (Int.fract (16 * u)) - φ u ≤ 0) →
+      ∀ (x : ℝ),
+        (∀ M : ℕ, ∃ N₀ ≥ M, ∃ N : ℕ, ∃ ρ : ℝ,
+          0 ≤ ρ ∧
+          ρ * trigAmpSum H a b * (N : ℝ) + 2 * B < a₀ * (N : ℝ) ∧
+          ∀ h ∈ H,
+            ‖∑ n ∈ Finset.Ico N₀ (N₀ + N),
+              Complex.exp (((2 * Real.pi * (h : ℝ) * ((16 : ℝ) ^ n * x) : ℝ) : ℂ) *
+                Complex.I)‖ ≤ ρ * (N : ℝ)) →
+        ∀ M : ℕ, ∃ n ≥ M, Int.fract ((16 : ℝ) ^ n * x) ∈ Set.Ioo (1 / 16 : ℝ) (15 / 16) :=
+  @PiDisjunctivity.cofinal_mem_Ioo_of_k_step_trig_coboundary
+
+example :
+    (923879 / 1000000 : ℝ) < Real.cos (Real.pi / 8) :=
+  @PiDisjunctivity.cos_pi_div_eight_gt_923879
+
+example :
+    ∀ {u : ℝ}, u ∈ Set.Icc (0 : ℝ) (1 / 16) ∪ Set.Icc (15 / 16 : ℝ) 1 →
+      Real.cos (Real.pi / 8) - Real.cos (2 * Real.pi * u) ≤ 0 :=
+  @PiDisjunctivity.one_step_cos_pi_div_eight_minorant
+
+example :
+    ∀ {u : ℝ}, u ∈ Set.Ico (0 : ℝ) 1 →
+      (∀ j < 4, Int.fract ((16 : ℝ) ^ j * u) ∉ Set.Ioo (1 / 16 : ℝ) (15 / 16)) →
+      (9514 / 10000 : ℝ) -
+          (7190 / 10000 : ℝ) * Real.cos (2 * Real.pi * u) -
+          (2810 / 10000 : ℝ) * Real.cos (34 * Real.pi * u) +
+          twoModeCoboundary3 (Int.fract (16 * u)) - twoModeCoboundary3 u ≤ 0 :=
+  @PiDisjunctivity.two_mode_four_step_minorant_9514
+
+example :
+    ∀ (x : ℝ) {ρ : ℝ}, 0 ≤ ρ → ρ < 9514 / 10000 →
+      (∀ M N_min : ℕ, ∃ N₀ ≥ M, ∃ N ≥ N_min,
+        ‖∑ n ∈ Finset.Ico N₀ (N₀ + N),
+          Complex.exp (((2 * Real.pi * ((16 : ℝ) ^ n * x) : ℝ) : ℂ) * Complex.I)‖ ≤
+            ρ * (N : ℝ) ∧
+        ‖∑ n ∈ Finset.Ico N₀ (N₀ + N),
+          Complex.exp (((2 * Real.pi * 17 * ((16 : ℝ) ^ n * x) : ℝ) : ℂ) * Complex.I)‖ ≤
+            ρ * (N : ℝ)) →
+      ∀ M : ℕ, ∃ n ≥ M, Int.fract ((16 : ℝ) ^ n * x) ∈ Set.Ioo (1 / 16 : ℝ) (15 / 16) :=
+  @PiDisjunctivity.cofinal_mem_Ioo_one_sixteenth_of_two_mode_9514
+
+example :
+    ∀ {ρ : ℝ}, 0 ≤ ρ → ρ < 9514 / 10000 →
+      (∀ M N_min : ℕ, ∃ N₀ ≥ M, ∃ N ≥ N_min,
+        ‖∑ n ∈ Finset.Ico N₀ (N₀ + N),
+          Complex.exp (((2 * Real.pi * ((16 : ℝ) ^ n * Real.pi) : ℝ) : ℂ) * Complex.I)‖ ≤
+            ρ * (N : ℝ) ∧
+        ‖∑ n ∈ Finset.Ico N₀ (N₀ + N),
+          Complex.exp (((2 * Real.pi * 17 * ((16 : ℝ) ^ n * Real.pi) : ℝ) : ℂ) * Complex.I)‖ ≤
+            ρ * (N : ℝ)) →
+      ∀ M : ℕ, ∃ n ≥ M,
+        Int.fract ((16 : ℝ) ^ n * Real.pi) ∈ Set.Ioo (1 / 16 : ℝ) (15 / 16) :=
+  @PiDisjunctivity.pi_cofinal_mem_Ioo_one_sixteenth_of_two_mode_9514
+
+-- Concrete non-vacuous boundary and witness instantiations.
+example :
+    isRecurrentAnnular4 0 = true ∧
+    isRecurrentAnnular4 2 = false ∧
+    annularTrans4 0 1 = true ∧
+    annularTrans4 1 3 = true ∧
+    ¬ (annularTrans4 2 4 = true ∧ annularTrans4 4 8 = true) :=
+  ⟨by decide, by decide, by decide, by decide,
+    transientAnnular4_dies_in_two_steps 2 4 8 (by decide)⟩
+
+example :
+    (9514 / 10000 : ℝ) -
+        (7190 / 10000 : ℝ) * Real.cos (2 * Real.pi * (1 / 17 : ℝ)) -
+        (2810 / 10000 : ℝ) * Real.cos (34 * Real.pi * (1 / 17 : ℝ)) +
+        twoModeCoboundary3 (Int.fract (16 * (1 / 17 : ℝ))) - twoModeCoboundary3 (1 / 17 : ℝ) ≤ 0 := by
+  apply two_mode_four_step_minorant_9514 ⟨by norm_num, by norm_num⟩
+  intro j hj
+  have hj_cases : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 := by omega
+  rcases hj_cases with rfl | rfl | rfl | rfl <;> norm_num [Int.fract, Set.mem_Ioo]
+
+example :
+    Real.cos (Real.pi / 8) ≤ 951481 / 1000000 := by
+  let a : ℕ → ℝ := fun h => if h = 1 then -1 else 0
+  let b : ℕ → ℝ := fun _ => 0
+  have hceil := farkas_two_mode_1_17_ceiling_951481 (fun _ => 0) (Real.cos (Real.pi / 8)) a b (by
+    intro x hx
+    have hne : (1 : ℕ) ≠ 17 := by decide
+    have htrig : trigCosSinSum ({1, 17} : Finset ℕ) a b x = -Real.cos (2 * Real.pi * x) := by
+      unfold trigCosSinSum
+      rw [Finset.sum_pair hne]
+      simp only [a, b, ↓reduceIte]
+      norm_num
+    rw [htrig]
+    have hx' : x ∈ Set.Icc (0 : ℝ) (1 / 16) ∪ Set.Icc (15 / 16 : ℝ) 1 := by
+      rcases hx with h | ⟨h0, h1⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨h0, h1.le⟩
+    linarith [one_step_cos_pi_div_eight_minorant hx'])
+  have hne : (1 : ℕ) ≠ 17 := by decide
+  have hamp : trigAmpSum ({1, 17} : Finset ℕ) a b = 1 := by
+    unfold trigAmpSum
+    rw [Finset.sum_pair hne]
+    simp only [a, b, ↓reduceIte]
+    norm_num
+  linarith
+
+-- Common-domain `E_4` primal-dual sandwich instantiation linking `two_mode_four_step_minorant_9514`
+-- directly into `farkas_two_mode_1_17_four_step_ceiling_951481`.
+example :
+    let a : ℕ → ℝ := fun h =>
+      if h = 1 then -(7190 / 10000) else if h = 17 then -(2810 / 10000) else 0
+    let b : ℕ → ℝ := fun _ => 0
+    (9514 / 10000 : ℝ) ≤ (951481 / 1000000 : ℝ) * trigAmpSum ({1, 17} : Finset ℕ) a b := by
+  intro a b
+  apply farkas_two_mode_1_17_four_step_ceiling_951481 twoModeCoboundary3 (9514 / 10000) a b
+  intro u hu havoid
+  have hne : (1 : ℕ) ≠ 17 := by decide
+  have htrig : trigCosSinSum ({1, 17} : Finset ℕ) a b u =
+      -(7190 / 10000 : ℝ) * Real.cos (2 * Real.pi * u) -
+        (2810 / 10000 : ℝ) * Real.cos (34 * Real.pi * u) := by
+    unfold trigCosSinSum
+    rw [Finset.sum_pair hne]
+    simp only [a, b, ↓reduceIte]
+    norm_num
+    have h17 : 2 * Real.pi * 17 * u = 34 * Real.pi * u := by ring
+    rw [h17]
+    ring
+  linarith [two_mode_four_step_minorant_9514 hu havoid]
+
+-- Guarded axiom audits for FarkasCoboundaryThreshold (21 declarations).
+
+/--
+info: 'PiDisjunctivity.card_recurrentAnnular4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.card_recurrentAnnular4
+
+/--
+info: 'PiDisjunctivity.transientAnnular4_dies_in_two_steps' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.transientAnnular4_dies_in_two_steps
+
+/--
+info: 'PiDisjunctivity.recurrentAnnular4_transitions' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.recurrentAnnular4_transitions
+
+/--
+info: 'PiDisjunctivity.annular_no_nonconstant_period_two_to_seven' depends on axioms:
+[propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.annular_no_nonconstant_period_two_to_seven
+
+/--
+info: 'PiDisjunctivity.floor_sixteen_mul_toNat_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.floor_sixteen_mul_toNat_lt
+
+/--
+info: 'PiDisjunctivity.irrational_avoid_binaryAnnularBand_four_bit_recurrent' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.irrational_avoid_binaryAnnularBand_four_bit_recurrent
+
+/--
+info: 'PiDisjunctivity.annularPisotRoot_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.annularPisotRoot_mem_Ioo
+
+/--
+info: 'PiDisjunctivity.existsUnique_pos_root_annularPisotQuartic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.existsUnique_pos_root_annularPisotQuartic
+
+/--
+info: 'PiDisjunctivity.annularNegRoot_mem_Ioo' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.annularNegRoot_mem_Ioo
+
+/--
+info: 'PiDisjunctivity.existsUnique_neg_root_annularPisotQuartic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.existsUnique_neg_root_annularPisotQuartic
+
+/--
+info: 'PiDisjunctivity.annularPisotQuartic_complex_root_pisot' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.annularPisotQuartic_complex_root_pisot
+
+/--
+info: 'PiDisjunctivity.farkas_coboundary_measure_ceiling' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.farkas_coboundary_measure_ceiling
+
+/--
+info: 'PiDisjunctivity.farkas_two_mode_1_17_ceiling_951481' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.farkas_two_mode_1_17_ceiling_951481
+
+/--
+info: 'PiDisjunctivity.farkas_two_mode_1_17_four_step_ceiling_951481' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.farkas_two_mode_1_17_four_step_ceiling_951481
+
+/--
+info: 'PiDisjunctivity.abs_twoModeCoboundary3_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.abs_twoModeCoboundary3_le
+
+/--
+info: 'PiDisjunctivity.cofinal_mem_Ioo_of_k_step_trig_coboundary' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.cofinal_mem_Ioo_of_k_step_trig_coboundary
+
+/--
+info: 'PiDisjunctivity.cos_pi_div_eight_gt_923879' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.cos_pi_div_eight_gt_923879
+
+/--
+info: 'PiDisjunctivity.one_step_cos_pi_div_eight_minorant' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.one_step_cos_pi_div_eight_minorant
+
+/--
+info: 'PiDisjunctivity.two_mode_four_step_minorant_9514' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.two_mode_four_step_minorant_9514
+
+/--
+info: 'PiDisjunctivity.cofinal_mem_Ioo_one_sixteenth_of_two_mode_9514' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.cofinal_mem_Ioo_one_sixteenth_of_two_mode_9514
+
+/--
+info: 'PiDisjunctivity.pi_cofinal_mem_Ioo_one_sixteenth_of_two_mode_9514' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_cofinal_mem_Ioo_one_sixteenth_of_two_mode_9514
+
+end FarkasCoboundaryThresholdAudit

@@ -141,7 +141,50 @@ sharp structural obstructions:
    common-denominator envelope $D' \mid 3^k U_{N_r}$ still allows simultaneous
    avoidance of $(1/16, 15/16)$ across $0 \le i < L_r$ at **every** $r \ge 2$.
 
-## 5. Peer-reviewed metric barriers on missing-word Cantor sets
+## 5. Adelic shift-slack conservation and Cantor linear-form barriers
+
+**Modules:**
+[AdelicShiftSlack.lean](../../PiDisjunctivity/BBP/AdelicShiftSlack.lean),
+[CantorLinearFormBarrier.lean](../../PiDisjunctivity/BBP/CantorLinearFormBarrier.lean).
+
+1. **Adelic product-formula identity and Shift-Slack Conservation Law (`AdelicShiftSlack.lean`):**
+   Separating every nonzero rational $q \in \mathbb{Q}^\times$ into its archimedean modulus $|q|$,
+   its $2$-adic absolute value $|q|_2 = 2^{-v_2(q)}$ (`ratTwoAdicAbs`), and its positive odd
+   numerator/denominator parts (`ratOddNum`, `ratOddDen`) yields the exact three-factor Ostrowski
+   product identity $|q| \cdot |q|_2 \cdot (\mathrm{ratOddDen}(q) / \mathrm{ratOddNum}(q)) = 1$.
+   For any real target $\xi \in \mathbb{R}$ and any two distinct rational approximations
+   $r_1 \neq r_2 \in \mathbb{Q}$ with $\varepsilon_j = |\xi - r_j| > 0$, odd-denominator LCM
+   divisibility forces the parameter-free **Adelic Shift-Slack Conservation Law**:
+   $$
+   \frac{8 \min(\varepsilon_1, \varepsilon_2)}{|r_2 - r_1|_2}
+   \le \frac{16 \varepsilon_1 \varepsilon_2}{(\varepsilon_1 + \varepsilon_2)\,|r_2 - r_1|_2}
+   \le \bigl(4\,\mathrm{ratOddDen}(r_1)\,\varepsilon_1\bigr)\bigl(4\,\mathrm{ratOddDen}(r_2)\,\varepsilon_2\bigr).
+   $$
+   Whenever two approximations are $2$-adically closer than $8 \min(\varepsilon_1, \varepsilon_2)$,
+   at least one neighbor has $4\,\mathrm{ratOddDen}(r_j)\,\varepsilon_j \ge 1$ and admits no
+   strict feasible radix-$b$ shift (`exists_neighbor_no_strict_shift`, instantiated on `Real.pi`),
+   whereas purely dyadic approximants must diverge $2$-adically at least as fast as
+   $1 / (\varepsilon_1 + \varepsilon_2)$.
+2. **Complex orthogonality, Machin-type Gaussian factorizations, and Cantor linear-form bounds (`CantorLinearFormBarrier.lean`):**
+   In $\mathbb{C}$, real multiples $b \beta$ and purely imaginary multiples $a \xi i$ are
+   orthogonal (`complex_orthogonality_norm`), forcing $\|b \log 2 + a \xi i\| \ge \log 2$ for every
+   $\xi \ge \log 2$ and nonzero $(a, b) \in \mathbb{Z}^2$ (including $\xi = \pi$ and every
+   $\xi \in [3, 4]$). The module also verifies exact $\mathbb{Z}[i]$ phase factorizations over
+   $\{2, 5, 13\}$ and real $\pi/4$ arctangent identities for Machin, Størmer, and Gauss alongside
+   strict monotonicity, derivative $200/13$ at $0$, and interval surjectivity of the smooth
+   perturbed Machin family $16\arctan(1/5 + \delta) - 4\arctan(1/239)$. Finally, for any radix-$b$
+   set $K \subseteq \mathbb{R}$ covered at depth $k$ by at most $M^k$ intervals of length $b^{-k}$
+   ($2 \le M < b$, similarity dimension $s = \log M / \log b \in (0, 1)$) and any Borel measure
+   $\mu$ satisfying the Ahlfors upper bound $\mu([x, y]) \le C_0 (y - x)^s$, cylinder covering
+   cancels $|a|^s$ against $|a|^{-s}$ in the First Borel–Cantelli Lemma to establish that for each
+   fixed slope $\beta \in \mathbb{R}$ and exponent $\kappa > 2 / s$, $\mu$-almost every $\xi$
+   (conditional on $\xi \in K$) satisfies
+   $c_\xi \max(|a|, |b_{\mathrm{coeff}}|, |c|)^{-\kappa} \le |a \xi + b_{\mathrm{coeff}} \beta + c|$
+   for all $(a, b_{\mathrm{coeff}}, c) \in \mathbb{Z}^3$ with $a \neq 0$
+   (`ae_cantor_linear_form_lower_bound`, giving $2/s = 8$ for $\{0, \mathrm{F}\}$ and
+   $2/s \in (43/21, 256/125)$ for single-missing-digit hexadecimal sets at $\beta = \log 2$).
+
+## 6. Peer-reviewed metric barriers on missing-word Cantor sets
 
 Outside the Lean library, published theorems on self-similar fractal measures
 supported on missing-word base-$16$ Cantor sets $K_w$ (Kleinbock–Lindenstrauss–Weiss

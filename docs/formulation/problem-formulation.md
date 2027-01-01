@@ -283,10 +283,12 @@ and correspondence are in [`Cylinders.lean`](../../PiDisjunctivity/Cylinders.lea
 with a private helper proving invariance under removal of the integer part.
 
 **Validation:** `lake build`, `lake env lean Test.lean`, and `git diff --check`
-pass without warnings on the unchanged Lean and Mathlib `v4.37.0-rc1` pins. The
+pass without warnings on the pinned Lean and Mathlib `v4.36.0` versions. The
 seven foundational statements and checks are preserved. Three new exported-type
 checks and guarded `#print axioms` results cover the signatures above; these ten
-theorems use exactly `propext`, `Classical.choice`, and `Quot.sound`.
+theorems use only permitted axioms within `propext`, `Classical.choice`, and
+`Quot.sound` (with `blockValue_injective` using `[propext, Quot.sound]` on
+`v4.36.0`).
 The audit rejects unexpected dependencies, and CI runs it after building.
 
 New examples recover `00A` from its length and value, specialize the correspondence
@@ -343,10 +345,10 @@ interval containing the midpoint; it includes `k = 0` without excluding the
 empty word.
 
 **Validation:** `lake build`, `lake env lean Test.lean`, and `git diff --check`
-pass without warnings on the unchanged Lean and Mathlib `v4.37.0-rc1` pins. The
+pass without warnings on the pinned Lean and Mathlib `v4.36.0` versions. The
 ten earlier checks remain, and the general equivalence and its π specialization
 have exported-type checks and guarded axiom audits. All twelve audited theorems
-use exactly `propext`, `Classical.choice`, and `Quot.sound`. CI runs the expanded
+use only permitted axioms within `propext`, `Classical.choice`, and `Quot.sound`. CI runs the expanded
 audit after building.
 
 New examples derive membership of both endpoints in the closure from
@@ -377,7 +379,7 @@ The completion criteria, now met, are:
   universal proof. Examples supplement that proof.
 - Run `lake build`, `lake env lean Test.lean`, and `git diff --check`. Keep CI
   running the expanded audit after the build. Resolve warnings with the checks
-  enabled; use the pinned Lean and Mathlib `v4.37.0-rc1` versions.
+  enabled; use the pinned Lean and Mathlib `v4.36.0` versions.
 - Add no `sorry`, `admit`, project-specific axioms, `native_decide` proof bypasses,
   or unsafe proof shortcuts. Preserve `module` and public-export conventions,
   MIT SPDX headers, the header linter, and Adam Feuer attribution.
@@ -392,8 +394,8 @@ consequence of the existing foundations explicit, without changing their meaning
 
 **Validation:** `lake build`, `lake env lean Test.lean`, and `git diff --check`
 pass without final warnings. The twelve original exported types and exact axiom
-guards remain; the new theorem brings the total to thirteen, each with actual
-dependencies `propext`, `Classical.choice`, and `Quot.sound`. Two additional
+guards remain; the new theorem brings the total to thirteen, each within
+`propext`, `Classical.choice`, and `Quot.sound`. Two additional
 checks expand the named π statements to the reviewed digit and orbit formulas.
 Configuration, manifest, package checkouts, source imports, and CI were reviewed
 separately. Mathlib remains the sole direct external library, with all pins and
@@ -473,7 +475,9 @@ assumes open-interval visits and yields hexadecimal-cell visits. Both are
 general conditional results, with no BBP or global range hypothesis.
 Two further checks expand the π proposition definitions; the BBP coefficient
 expansion and zero-index value are also checked. Guarded `#print axioms` results
-require exactly `propext`, `Classical.choice`, and `Quot.sound` for each theorem. The audit rejects
+restrict each audited theorem strictly to `propext`, `Classical.choice`, and
+`Quot.sound` (or a subset thereof, such as `[propext, Quot.sound]` for
+`blockValue_injective`). The audit rejects
 a changed axiom list, including any introduction of `sorryAx` or a project-specific
 axiom. CI runs this check after building. These checks and `git diff --check` pass
 with the pinned Lean and Mathlib versions.

@@ -18,8 +18,8 @@ record this policy in [AGENTS.md](../../AGENTS.md).
 
 | Component | Role and source |
 | --- | --- |
-| Lean `v4.37.0-rc1` | The foundational logic, proof-checking kernel, core/standard libraries, and toolchain, pinned in [lean-toolchain](../../lean-toolchain). |
-| Mathlib `v4.37.0-rc1` | The only direct external library in [lakefile.toml](../../lakefile.toml). It supplies the mathematics used by the formulation, including real numbers, floors, intervals, topology, and `Real.pi`. |
+| Lean `v4.36.0` | The foundational logic, proof-checking kernel, core/standard libraries, and toolchain, pinned in [lean-toolchain](../../lean-toolchain). |
+| Mathlib `v4.36.0` | The only direct external library in [lakefile.toml](../../lakefile.toml). It supplies the mathematics used by the formulation, including real numbers, floors, intervals, topology, and `Real.pi`. |
 | Mathlib's transitive dependencies | The current [lake-manifest.json](../../lake-manifest.json) includes `plausible`, `LeanSearchClient`, `importGraph`, `proofwidgets`, `aesop`, `Qq`, `batteries`, and `Cli`, all marked as inherited dependencies. Exact revisions are recorded there. |
 | Project code | Definitions of digits, finite words, disjunctivity, and the hexadecimal orbit, plus proved foundational lemmas and formulation equivalences. All explicit imports in the current project Lean source are from Mathlib or this project. |
 
@@ -83,6 +83,25 @@ review remain necessary. Documentation hygiene checks (`tools/check_docs.py`)
 are Python utilities outside the Lean proof stack and are not part of any
 theorem's logical assumptions.
 
+For release-level independent kernel verification beyond Lean's built-in C++
+kernel, Lean `v4.36.0` bundles `leanexport` together with the formally verified
+external checkers `con-leche` and `con-ron` (whose `--verified` mode establishes
+consistency in Lean). Re-verify the exported `PiDisjunctivity` closure locally
+or via the manual `workflow_dispatch` `kernel_audit` job in
+[lean_action_ci.yml](../../.github/workflows/lean_action_ci.yml):
+
+```sh
+EXPORT_FILE="/tmp/pi_disjunctivity.ndjson"
+trap 'rm -f "$EXPORT_FILE"' EXIT
+lake env leanexport PiDisjunctivity > "$EXPORT_FILE"
+lake env con-leche --verified --jobs=4 "$EXPORT_FILE"
+lake env con-ron --verified --jobs=4 "$EXPORT_FILE"
+```
+
+Independent kernel replay checks type-theoretic soundness of the exported proof
+terms; [Test.lean](../../Test.lean) remains necessary for exact theorem
+signatures and permitted-axiom enforcement.
+
 ## Completed formulation review and trust boundary
 
 Kernel checking establishes that formal proofs follow from their formal
@@ -98,12 +117,17 @@ and both equivalences with the intended problem, including the general arguments
 for termination and closure endpoints. It records successful compilation and
 audits as distinct from the mathematical review of meaning.
 
-The separate dependency inspection confirmed one direct Mathlib dependency,
-unchanged Lean/Mathlib `v4.37.0-rc1` pins, eight inherited entries matching the
-pinned Mathlib manifest, and nine package checkouts at the recorded revisions
-with no tracked changes. Every explicit project import is from Mathlib or this
-project; no vendored or additional library was introduced. CI retains its
-build-then-audit sequence. See the report for commands, results, and limitations.
+The initial formulation dependency inspection confirmed one direct Mathlib
+dependency, eight inherited entries matching the pinned Mathlib manifest, and
+nine package checkouts at the recorded revisions with no tracked changes. Upon
+pinning Lean and Mathlib to `v4.36.0`
+(`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`), full manifest, source-import,
+`Test.lean` `#print axioms`, and `leanchecker --fresh` re-verification confirmed
+the same Mathlib-only dependency closure across all 66 modules. Every explicit
+project import is from Mathlib or this project; no vendored or additional
+library was introduced. CI retains its build-then-audit sequence. See the
+[review report](formulation-review.md#lean-4360-toolchain-re-verification-addendum)
+for commands, results, and limitations.
 
 Formulation verification is complete. The pi disjunctivity conjecture itself
 remains unproved; see the

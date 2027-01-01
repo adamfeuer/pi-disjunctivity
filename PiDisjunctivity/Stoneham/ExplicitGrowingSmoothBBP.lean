@@ -204,7 +204,7 @@ private lemma max_den_period_le_exp_exp (b : ℕ) (hb : 2 ≤ b) (y d : ℕ)
     calc
       (t₀ : ℝ) ≤ (y : ℝ) ^ y := h1
       _ ≤ (Real.exp (y : ℝ)) ^ y := pow_le_pow_left₀ (by linarith) hy_exp y
-      _ = Real.exp ((y : ℝ) * (y : ℝ)) := (Real.exp_natCast_mul y (y : ℝ)).symm
+      _ = Real.exp ((y : ℝ) * (y : ℝ)) := (Real.exp_nat_mul (y : ℝ) y).symm
       _ = Real.exp ((y : ℝ) ^ 2) := by ring_nf
   apply max_le
   · have hD_nat : (leadingDenLowerFactor b S d : ℝ) ≤
@@ -214,7 +214,7 @@ private lemma max_den_period_le_exp_exp (b : ℕ) (hb : 2 ≤ b) (y d : ℕ)
       have hb_exp : (b : ℝ) ≤ Real.exp (b : ℝ) := by linarith [Real.add_one_le_exp (b : ℝ)]
       calc
         (b : ℝ) ^ t₀ ≤ (Real.exp (b : ℝ)) ^ t₀ := pow_le_pow_left₀ hbR_nn hb_exp t₀
-        _ = Real.exp ((t₀ : ℝ) * (b : ℝ)) := (Real.exp_natCast_mul t₀ (b : ℝ)).symm
+        _ = Real.exp ((t₀ : ℝ) * (b : ℝ)) := (Real.exp_nat_mul (b : ℝ) t₀).symm
         _ ≤ Real.exp ((b : ℝ) * Real.exp ((y : ℝ) ^ 2)) := by
             apply Real.exp_le_exp.mpr
             rw [mul_comm]
@@ -223,7 +223,7 @@ private lemma max_den_period_le_exp_exp (b : ℕ) (hb : 2 ≤ b) (y d : ℕ)
       have hy_exp : (y : ℝ) ≤ Real.exp (y : ℝ) := by linarith [Real.add_one_le_exp (y : ℝ)]
       calc
         (y : ℝ) ^ d ≤ (Real.exp (y : ℝ)) ^ d := pow_le_pow_left₀ (by linarith) hy_exp d
-        _ = Real.exp ((d : ℝ) * (y : ℝ)) := (Real.exp_natCast_mul d (y : ℝ)).symm
+        _ = Real.exp ((d : ℝ) * (y : ℝ)) := (Real.exp_nat_mul (y : ℝ) d).symm
     have hprod_le : (b : ℝ) ^ t₀ * (y : ℝ) ^ d ≤
         Real.exp ((b : ℝ) * Real.exp ((y : ℝ) ^ 2) + (d : ℝ) * (y : ℝ)) := by
       rw [Real.exp_add]
@@ -235,7 +235,7 @@ private lemma max_den_period_le_exp_exp (b : ℕ) (hb : 2 ≤ b) (y d : ℕ)
           ≤ (Real.exp ((b : ℝ) * Real.exp ((y : ℝ) ^ 2) + (d : ℝ) * (y : ℝ))) ^ y :=
             pow_le_pow_left₀ (by positivity) hprod_le y
         _ = Real.exp ((y : ℝ) * ((b : ℝ) * Real.exp ((y : ℝ) ^ 2) + (d : ℝ) * (y : ℝ))) :=
-            (Real.exp_natCast_mul y _).symm
+            (Real.exp_nat_mul _ y).symm
     have hexp_le : (y : ℝ) * ((b : ℝ) * Real.exp ((y : ℝ) ^ 2) + (d : ℝ) * (y : ℝ)) ≤
         Real.exp ((b : ℝ) + 2 * (y : ℝ) ^ 2 + 6) := by
       have hy_exp : (y : ℝ) ≤ Real.exp (y : ℝ) := by linarith [Real.add_one_le_exp (y : ℝ)]
@@ -292,7 +292,7 @@ private lemma max_den_period_le_exp_exp (b : ℕ) (hb : 2 ≤ b) (y d : ℕ)
       calc
         (2 * (t₀ : ℝ)) ^ d ≤ (Real.exp (1 + (y : ℝ) ^ 2)) ^ d :=
           pow_le_pow_left₀ (by positivity) h2t0_le d
-        _ = Real.exp ((d : ℝ) * (1 + (y : ℝ) ^ 2)) := (Real.exp_natCast_mul d _).symm
+        _ = Real.exp ((d : ℝ) * (1 + (y : ℝ) ^ 2)) := (Real.exp_nat_mul _ d).symm
     have hexp_le : (d : ℝ) * (1 + (y : ℝ) ^ 2) ≤
         Real.exp ((b : ℝ) + 2 * (y : ℝ) ^ 2 + 6) := by
       have hd_exp : (d : ℝ) ≤ Real.exp (2 * (y : ℝ) + 1) :=
@@ -388,24 +388,24 @@ private lemma exp_le_incompleteGeomExp_inv_two_mul {s y : ℕ} (hs : 1 ≤ s) (h
   have h2_le_e : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
   have h8_le : (8 : ℝ) ≤ Real.exp 3 := by
     have h := pow_le_pow_left₀ (by norm_num) h2_le_e 3
-    rw [← Real.exp_natCast_mul] at h
+    rw [← Real.exp_nat_mul] at h
     norm_num at h
     exact h
   have hy2_le : (y : ℝ) ^ 2 ≤ Real.exp (2 * (y : ℝ)) := by
     have hy_exp : (y : ℝ) ≤ Real.exp (y : ℝ) := by linarith [Real.add_one_le_exp (y : ℝ)]
     have h := pow_le_pow_left₀ (by linarith) hy_exp 2
-    rw [← Real.exp_natCast_mul] at h
+    rw [← Real.exp_nat_mul] at h
     simpa only [Nat.cast_ofNat] using h
   have h4s_le : (4 : ℝ) ^ s ≤ Real.exp (2 * (y : ℝ)) := by
     have h4e : (4 : ℝ) ≤ Real.exp 2 := by
       have h := pow_le_pow_left₀ (by norm_num) h2_le_e 2
-      rw [← Real.exp_natCast_mul] at h
+      rw [← Real.exp_nat_mul] at h
       norm_num at h
       exact h
     calc
       (4 : ℝ) ^ s ≤ (4 : ℝ) ^ y := pow_le_pow_right₀ (by norm_num) hsy
       _ ≤ (Real.exp 2) ^ y := pow_le_pow_left₀ (by norm_num) h4e y
-      _ = Real.exp ((y : ℝ) * 2) := (Real.exp_natCast_mul y 2).symm
+      _ = Real.exp ((y : ℝ) * 2) := (Real.exp_nat_mul 2 y).symm
       _ = Real.exp (2 * (y : ℝ)) := by ring_nf
   have hden_le : 4 * (s : ℝ) * ((s : ℝ) + 1) * (4 : ℝ) ^ s ≤ Real.exp (3 + 4 * (y : ℝ)) := by
     have hpoly : 4 * (s : ℝ) * ((s : ℝ) + 1) ≤ 8 * (y : ℝ) ^ 2 := by nlinarith
@@ -506,7 +506,7 @@ private lemma incompleteGeomConst_coprimePrimesUpTo_le (b : ℕ) (hb : 2 ≤ b) 
   have h6_le_e3 : (6 : ℝ) ≤ Real.exp 3 := by
     have h3 : (8 : ℝ) ≤ Real.exp 3 := by
       have := pow_le_pow_left₀ (by norm_num) h2_le_e 3
-      rw [← Real.exp_natCast_mul] at this
+      rw [← Real.exp_nat_mul] at this
       norm_num at this
       exact this
     linarith
@@ -686,7 +686,7 @@ private lemma tendsto_explicit_expSum_error (b : ℕ) (hb : 2 ≤ b) :
         rwa [Real.log_pow] at h
       have h2_ge : Real.exp ((1 : ℝ) / 2 * (2 : ℝ) ^ y) ≤ ((2 ^ (2 ^ y) : ℕ) : ℝ) := by
         have heq2 : ((2 ^ (2 ^ y) : ℕ) : ℝ) = Real.exp (((2 ^ y : ℕ) : ℝ) * Real.log 2) := by
-          rw [Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+          rw [Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
           push_cast
           rfl
         rw [heq2]
@@ -703,7 +703,7 @@ private lemma tendsto_explicit_expSum_error (b : ℕ) (hb : 2 ≤ b) :
     have h2_le_e : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
     have h8_le_e4 : (8 : ℝ) ≤ Real.exp 4 := by
       have h := pow_le_pow_left₀ (by norm_num) h2_le_e 4
-      rw [← Real.exp_natCast_mul] at h
+      rw [← Real.exp_nat_mul] at h
       norm_num at h
       linarith
     have hterm_ge : 2 * Real.exp A_y ≤ (incompleteGeomExp δ / 2) * Real.log (N : ℝ) := by
@@ -864,7 +864,7 @@ private lemma tendsto_explicit_kick_error (b : ℕ) :
         pow_le_pow_left₀ (by positivity) hlog2N_le s
       _ ≤ (5 * X) ^ y := pow_le_pow_right₀ (by linarith) hsy
       _ = Real.exp ((y : ℝ) * Real.log (5 * X)) := by
-          rw [Real.exp_natCast_mul, Real.exp_log (by linarith)]
+          rw [Real.exp_nat_mul, Real.exp_log (by linarith)]
       _ ≤ Real.exp ((1 : ℝ) / 8 * X) := Real.exp_le_exp.mpr hprod_le
       _ = (N : ℝ) ^ ((1 : ℝ) / 8) := by
           rw [Real.rpow_def_of_pos hN_pos]

@@ -32,7 +32,8 @@ class PublicModeCheckDocsTests(unittest.TestCase):
     def test_public_mode_rejects_private_paths_on_disk(self):
         for rel in ("docs/private/notes.md", "GEMINI.md", ".agents/skills/a/SKILL.md",
                     ".codex/config.toml", "PiDisjunctivity/Private/Draft.lean",
-                    "tools/private/x.py", "tests/private/test_x.py", "docs/.obsidian/app.json"):
+                    "tools/private/x.py", "tests/private/test_x.py",
+                    "vendor/pkg/LICENSE", "site/README.md", "docs/.obsidian/app.json"):
             with self.subTest(rel=rel):
                 temp = tempfile.TemporaryDirectory()
                 self.addCleanup(temp.cleanup)
@@ -48,6 +49,19 @@ class PublicModeCheckDocsTests(unittest.TestCase):
         self.write("PiDisjunctivity.lean", "import PiDisjunctivity.Private.Scratch\n")
         errors = check(self.root, self.md_files(), mode="public")
         self.assertTrue(any("PiDisjunctivity.Private" in e for e in errors), errors)
+
+    def test_public_mode_rejects_private_targets_in_lakefile(self):
+        for snippet in (
+            '[[lean_lib]]\nname = "Ext"\nsrcDir = "vendor/pkg/lean"\n',
+            '[[lean_lib]]\nname = "Research"\nglobs = ["PiDisjunctivity.Private.+*"]\n',
+        ):
+            with self.subTest(snippet=snippet):
+                self.write("lakefile.toml", snippet)
+                errors = check(self.root, self.md_files(), mode="public")
+                self.assertTrue(
+                    any("lakefile.toml:" in e and "private or vendored path" in e for e in errors),
+                    errors,
+                )
 
     def test_public_mode_rejects_missing_target_anchor_and_operatorname(self):
         self.write("docs/formulation/bad.md",

@@ -2030,7 +2030,7 @@ theorem sum_chordSlopeCollisionCount_le (s L : ℕ) (hL : L ≤ 5 ^ s)
     · change solSet.card ≤ _
       rw [hempty, Finset.card_empty]
       positivity
-    · obtain ⟨c₀, hc₀⟩ := Finset.ne_empty_iff_nonempty.mp hempty
+    · obtain ⟨c₀, hc₀⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
       have hc₀_eq : b p.1 + c₀ * xMod p.1 = b p.2 + c₀ * xMod p.2 :=
         (Finset.mem_filter.mp hc₀).2
       have hstep_dvd (c : ZMod (5 ^ s)) (hc : c ∈ solSet) :

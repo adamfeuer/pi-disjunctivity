@@ -240,7 +240,7 @@ theorem divisorBoundConst_le_exp_exp {ε : ℝ} (hε : 0 < ε) :
   calc
     divisorBoundConst ε = K ^ P₀ := rfl
     _ ≤ (Real.exp (1 + 2 / ε)) ^ P₀ := pow_le_pow_left₀ hKnn hK_le P₀
-    _ = Real.exp ((P₀ : ℝ) * (1 + 2 / ε)) := (Real.exp_natCast_mul _ _).symm
+    _ = Real.exp ((P₀ : ℝ) * (1 + 2 / ε)) := (Real.exp_nat_mul _ _).symm
     _ ≤ Real.exp (Real.exp (1 + 1 / ε) * Real.exp (1 + 2 / ε)) := by
         apply Real.exp_le_exp.mpr
         have h12 : 1 + 2 / ε ≤ Real.exp (1 + 2 / ε) := by
@@ -423,7 +423,7 @@ theorem prodTupleBoundConst_le_exp_exp (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
         ≤ (Real.exp (Real.exp (2 + 3 / (ε / ((k - 1 : ℕ) : ℝ))))) ^ (k - 1) :=
           pow_le_pow_left₀ (divisorBoundConst_pos _).le hdiv_le (k - 1)
       _ = Real.exp (((k - 1 : ℕ) : ℝ) * Real.exp (2 + 3 / (ε / ((k - 1 : ℕ) : ℝ)))) :=
-          (Real.exp_natCast_mul _ _).symm
+          (Real.exp_nat_mul _ _).symm
       _ ≤ Real.exp (Real.exp (k : ℝ) * Real.exp (2 + 3 * (k : ℝ) / ε)) := by
           apply Real.exp_le_exp.mpr
           exact mul_le_mul hk_exp (Real.exp_le_exp.mpr harg_le) (Real.exp_pos _).le

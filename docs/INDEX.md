@@ -1,7 +1,7 @@
 # Documentation index
 
 This repository formalizes the hexadecimal disjunctivity conjecture for π in
-Lean 4 + Mathlib (`v4.37.0-rc1`), proves Steps 1–4 of the BBP reduction, and
+Lean 4 + Mathlib (`v4.36.0`), proves Steps 1–4 of the BBP reduction, and
 establishes standalone positive normality theorems, sharp irrational avoidance
 thresholds, and kernel-checked countermodels for Bailey–Crandall rational
 orbits. **`PiHexadecimalDisjunctivity` remains open.**
@@ -12,7 +12,7 @@ orbits. **`PiHexadecimalDisjunctivity` remains open.**
   statement of hexadecimal disjunctivity, digit/cylinder/orbit definitions, and
   validation of the Lean encoding.
 - [Dependencies and trust](formulation/dependencies-and-trust.md): Mathlib-only
-  dependency policy, Lean `v4.37.0-rc1` pins, permitted foundational axioms,
+  dependency policy, Lean `v4.36.0` pins, permitted foundational axioms,
   and the boundary between kernel checking and semantic review.
 - [Formulation review](formulation/formulation-review.md): semantic comparison
   between the English problem statement and the Lean definitions, theorems, and

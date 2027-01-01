@@ -410,13 +410,13 @@ private theorem pow_shift_le_factorial_geom (k r : ℕ) (t : ℝ) (ht : t ∈ Se
   have he2 : Real.exp (2 : ℝ) ≤ 9 := by
     have he := pow_le_pow_left₀ he1 Real.exp_one_lt_three.le 2
     have heq : Real.exp (2 : ℝ) = (Real.exp 1) ^ 2 := by
-      simpa only [Nat.cast_ofNat, mul_one] using Real.exp_natCast_mul 2 1
+      simpa only [Nat.cast_ofNat, mul_one] using Real.exp_nat_mul 1 2
     rw [heq]
     norm_num at he ⊢
     exact he
   have her : Real.exp (r : ℝ) ≤ (3 : ℝ) ^ r := by
     have heq : Real.exp (r : ℝ) = (Real.exp 1) ^ r := by
-      simpa only [mul_one] using Real.exp_natCast_mul r 1
+      simpa only [mul_one] using Real.exp_nat_mul 1 r
     rw [heq]
     exact pow_le_pow_left₀ he1 Real.exp_one_lt_three.le r
   have heu : Real.exp ((r : ℝ) + 1 + t / 8) ≤ 9 * (3 : ℝ) ^ r := by

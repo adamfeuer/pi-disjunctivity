@@ -24,7 +24,7 @@ identity for π.
 
 ## Verified library summary
 
-Across **66 Lean 4 + Mathlib (`v4.37.0-rc1`) modules under `PiDisjunctivity/`**
+Across **74 Lean 4 + Mathlib (`v4.36.0`) modules under `PiDisjunctivity/`**
 built and exposed via [PiDisjunctivity.lean](PiDisjunctivity.lean) and audited in
 [Test.lean](Test.lean) with **zero `sorry`**, **zero custom axioms**, and all
 guarded `#print axioms` checks strictly within
@@ -54,8 +54,26 @@ bodies of kernel-checked mathematics:
    - Sharp universal irrational central-interval threshold
      $\tau_{\mathrm{TM}} = 15\sum_{j \ge 0} t_j 16^{-(j+1)} \approx 0.0622701682$
      (sharp at irrational $\tau_{\mathrm{TM}}$), minimal Thue–Morse subshift
-     $\Omega_{\mathrm{TM}}$ consequences, one-sided asymmetric thresholds, and
-     conditional parity-free supercritical $271/4352$ BBP criteria
+     $\Omega_{\mathrm{TM}}$ consequences, one-sided asymmetric thresholds,
+     conditional parity-free supercritical $271/4352$ BBP criteria, clean-room
+     Mathlib-only conditional exact critical $\delta = \tau_{\mathrm{TM}}$
+     endpoints under `SmoothPartBoundAt 16 (1 / 150)` and pure `+1`
+     `DyadicFermatPlusBoundAt 16 (1 / 150)` (with unconditional `{2, 3}`
+     2-automatic strict-weakening separation), conditional quadratic/cubic and
+     $[N, \lfloor N^{1+\varepsilon} \rfloor]$ critical waiting-time deadlines,
+     and all-depth supercritical $\delta_j \to C^{(j)}$ Cantor reductions with
+     binary annular visitation transfer, exact non-`1/32`-grid (and irrational
+     binary-orbit) 5-bit short-interior-run subshift characterization (`14`
+     forbidden / `18` allowed windows, strict one-way `2 / 17` and `1 / 33`
+     separation) with `8`-state 4-bit run-length-`≥ 4` recurrent pruning and
+     Pisot–Vijayaraghavan Perron quartic $t^4 - t^3 - 1$, universal
+     measure-invariance Farkas coboundary ceilings ($a_0 \le \frac{951481}{1000000}$
+     for unit-$\ell^1$ $\{1, 17\}$ minorants via the Fermat $1/17 + 1/257$
+     cycle mixture), a certified 4-step $9514 / 10000 = 0.9514$ $\{1, 17\}$
+     coboundary minorant reducing cofinal `(1 / 16, 15 / 16)` visits to a
+     `< 0.9514` two-mode Weyl saving, and an exact `{15, 17}` quadratic-distance
+     telescoping criterion for conditional cofinal `(1 / 16, 15 / 16)` visits from
+     qualifying finitary window sums at arbitrarily late starting indices
      ([thuemorse-avoidance-thresholds.md](docs/results/thuemorse-avoidance-thresholds.md)).
 4. **Countermodels, rigidity collapses, and structural obstructions:**
    - Hausdorff moment Chebyshev width and Leibniz rational-collapse theorems;
@@ -63,8 +81,14 @@ bodies of kernel-checked mathematics:
      odd-polynomial-denominator cancelling dipoles; global $C^r(\mathbb{Z}_2)$
      isometries; Wall-C rational-forcing avoiding models ($4C(n)$, $F(n)$);
      accelerated $5$-adic shadow collision/exceptional-direction bridges;
-     two-order $5$-adic bounded-height rigidity vs. growing-height twists; and
-     a single-series multi-anchor block-steering obstruction
+     two-order $5$-adic bounded-height rigidity vs. growing-height twists;
+     a single-series multi-anchor block-steering obstruction; the global
+     product-formula Adelic Shift-Slack Conservation Law governing simultaneous
+     $\mathbb{R} \times \mathbb{Q}_2$ rational approximations; and two-term
+     complex orthogonality for nonzero integer pairs, Machin/Størmer/Gauss
+     Gaussian-integer factorizations, and the conditional $\kappa > 2 / s$
+     cylinder-covering Ahlfors-upper Cantor Borel–Cantelli inhomogeneous
+     linear-form lower bound
      ([countermodels-and-rigidity-walls.md](docs/results/countermodels-and-rigidity-walls.md)).
 
 ## Quick start: build and audit
@@ -82,8 +106,8 @@ lake env lean Test.lean
 ```
 
 Pinned toolchain and dependency revisions:
-- **Lean:** `leanprover/lean4:v4.37.0-rc1` ([lean-toolchain](lean-toolchain))
-- **Mathlib:** `v4.37.0-rc1` ([lakefile.toml](lakefile.toml),
+- **Lean:** `leanprover/lean4:v4.36.0` ([lean-toolchain](lean-toolchain))
+- **Mathlib:** `v4.36.0` ([lakefile.toml](lakefile.toml),
   [lake-manifest.json](lake-manifest.json)) — the sole direct external Lean
   library.
 

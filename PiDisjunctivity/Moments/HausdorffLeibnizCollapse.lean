@@ -144,10 +144,10 @@ theorem pow_mul_one_sub_pow_le (a b : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) (x : �
   have hu_nonneg : 0 ≤ u := div_nonneg hx.1 ht_pos.le
   have hv_nonneg : 0 ≤ v := div_nonneg (sub_nonneg.mpr hx.2) h1t_pos.le
   have hu_exp : u ^ a ≤ Real.exp ((a : ℝ) * (u - 1)) := by
-    rw [Real.exp_natCast_mul]
+    rw [Real.exp_nat_mul]
     exact pow_le_pow_left₀ hu_nonneg (by linarith [Real.add_one_le_exp (u - 1)]) a
   have hv_exp : v ^ b ≤ Real.exp ((b : ℝ) * (v - 1)) := by
-    rw [Real.exp_natCast_mul]
+    rw [Real.exp_nat_mul]
     exact pow_le_pow_left₀ hv_nonneg (by linarith [Real.add_one_le_exp (v - 1)]) b
   have hsum_zero : (a : ℝ) * (u - 1) + (b : ℝ) * (v - 1) = 0 := by
     simp only [u, v, h1t_eq, t]

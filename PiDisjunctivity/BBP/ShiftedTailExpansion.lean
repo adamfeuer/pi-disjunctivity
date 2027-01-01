@@ -99,7 +99,7 @@ theorem shiftedTail_expansion (K N D : ℕ) (hN : 0 < N) (hD : D ≤ N) :
 private theorem shifted_power_geometric_bound (a : ℝ) (ha : 0 ≤ a) (K r : ℕ) :
     (a + (r : ℝ)) ^ K ≤ (a + (K : ℝ)) ^ K * (3 : ℝ) ^ r := by
   have he : Real.exp (r : ℝ) ≤ (3 : ℝ) ^ r := by
-    rw [show (r : ℝ) = 1 * r by ring, Real.exp_mul_natCast]
+    rw [show (r : ℝ) = (r : ℝ) * 1 by ring, Real.exp_nat_mul]
     exact pow_le_pow_left₀ (Real.exp_pos 1).le Real.exp_one_lt_three.le r
   have hp (i : ℕ) (hi : i ≤ K) : (r : ℝ) ^ i ≤ (K : ℝ) ^ i * (3 : ℝ) ^ r := by
     have h := (div_le_iff₀ (by positivity : (0 : ℝ) < (Nat.factorial i : ℝ))).mp
