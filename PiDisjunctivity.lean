@@ -40,6 +40,7 @@ public import PiDisjunctivity.BBP.DenominatorGrid
 public import PiDisjunctivity.BBP.DyadicGrid
 public import PiDisjunctivity.BBP.DyadicComparison
 public import PiDisjunctivity.FiniteWordDiscrepancy
+public import PiDisjunctivity.LeVequeDiscrepancy
 public import PiDisjunctivity.OneSidedBBPDisjunctivity
 public import PiDisjunctivity.RationalGridDiscrepancy
 public import PiDisjunctivity.RationalLock

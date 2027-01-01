@@ -9568,3 +9568,394 @@ info: 'PiDisjunctivity.pi_cofinal_mem_Ioo_one_sixteenth_of_two_mode_9514' depend
 #print axioms PiDisjunctivity.pi_cofinal_mem_Ioo_one_sixteenth_of_two_mode_9514
 
 end FarkasCoboundaryThresholdAudit
+
+/-! ## LeVeque `L²` Discrepancy Inequality, Hexadecimal Word Consumers, and `6 / π²` Sharpness -/
+
+namespace LeVequeDiscrepancyAudit
+
+open PiDisjunctivity
+
+-- Definitional exposure checks (`rfl`) for all 4 `@[expose]` definitions.
+example {ι : Type*} (s : Finset ι) (x : ι → ℝ) (h : ℕ) :
+    finsetWeylMean s x h =
+      (1 / (s.card : ℂ)) *
+        ∑ t ∈ s, Complex.exp (2 * Real.pi * Complex.I * (h : ℂ) * (x t : ℂ)) := rfl
+
+example (x : ℕ → ℝ) (P h : ℕ) :
+    prefixWeylMean x P h =
+      (1 / (P : ℂ)) *
+        ∑ t ∈ Finset.range P,
+          Complex.exp (2 * Real.pi * Complex.I * (h : ℂ) * (x t : ℂ)) := rfl
+
+example {ι : Type*} (s : Finset ι) (x : ι → ℝ) (u v : ℝ) :
+    finsetFractIcoCount s x u v =
+      (by classical exact (s.filter (fun t : ι => Int.fract (x t) ∈ Set.Ico u v)).card) := rfl
+
+example (x : ℕ → ℝ) (P : ℕ) (u v : ℝ) :
+    prefixFractIcoCount x P u v =
+      (by classical
+          exact ((Finset.range P).filter (fun t : ℕ => Int.fract (x t) ∈ Set.Ico u v)).card) := rfl
+
+-- Exact `@`-type checks for all 19 public theorems in LeVequeDiscrepancy.
+example :
+    ∀ (x : ℕ → ℝ) (P h : ℕ),
+      prefixWeylMean x P h = finsetWeylMean (Finset.range P) x h :=
+  @PiDisjunctivity.prefixWeylMean_eq_finsetWeylMean
+
+example :
+    ∀ (x : ℕ → ℝ) (P : ℕ) (u v : ℝ),
+      prefixFractIcoCount x P u v = finsetFractIcoCount (Finset.range P) x u v :=
+  @PiDisjunctivity.prefixFractIcoCount_eq_finsetFractIcoCount
+
+example :
+    ∀ (x : ℝ) (P : ℕ) (u v : ℝ),
+      hexadecimalPrefixIcoCount x P u v =
+        prefixFractIcoCount (fun t : ℕ => (16 : ℝ) ^ t * x) P u v :=
+  @PiDisjunctivity.hexadecimalPrefixIcoCount_eq_prefixFractIcoCount
+
+example :
+    ∀ {ι : Type*} (s : Finset ι) (x : ι → ℝ) (h : ℕ),
+      ‖finsetWeylMean s x h‖ ≤ 1 :=
+  @PiDisjunctivity.norm_finsetWeylMean_le
+
+example :
+    ∀ (x : ℕ → ℝ) (P h : ℕ),
+      ‖prefixWeylMean x P h‖ ≤ 1 :=
+  @PiDisjunctivity.norm_prefixWeylMean_le
+
+example :
+    ∀ {ι : Type*} (s : Finset ι), s.Nonempty →
+      ∀ (x : ι → ℝ) {u v : ℝ}, 0 ≤ u → u < v → v ≤ 1 →
+        |(finsetFractIcoCount s x u v : ℝ) / (s.card : ℝ) - (v - u)| ^ 3 ≤
+          (6 / Real.pi ^ 2) *
+            ∑' k : ℕ, ‖finsetWeylMean s x (k + 1)‖ ^ 2 / ((k + 1 : ℕ) : ℝ) ^ 2 :=
+  @PiDisjunctivity.finset_leveque_discrepancy_cubed_le_tsum
+
+example :
+    ∀ {ι : Type*} (s : Finset ι), s.Nonempty →
+      ∀ (x : ι → ℝ) (H : ℕ) {u v : ℝ}, 0 ≤ u → u < v → v ≤ 1 →
+        |(finsetFractIcoCount s x u v : ℝ) / (s.card : ℝ) - (v - u)| ^ 3 ≤
+          (6 / Real.pi ^ 2) *
+            (∑ h ∈ Finset.Icc 1 H, ‖finsetWeylMean s x h‖ ^ 2 / (h : ℝ) ^ 2) +
+          6 / (Real.pi ^ 2 * ((H : ℝ) + 1 / 2)) :=
+  @PiDisjunctivity.finset_leveque_discrepancy_cubed_le
+
+example :
+    ∀ (x : ℕ → ℝ) (P : ℕ), 0 < P →
+      ∀ {u v : ℝ}, 0 ≤ u → u < v → v ≤ 1 →
+        |(prefixFractIcoCount x P u v : ℝ) / (P : ℝ) - (v - u)| ^ 3 ≤
+          (6 / Real.pi ^ 2) *
+            ∑' k : ℕ, ‖prefixWeylMean x P (k + 1)‖ ^ 2 / ((k + 1 : ℕ) : ℝ) ^ 2 :=
+  @PiDisjunctivity.prefix_leveque_discrepancy_cubed_le_tsum
+
+example :
+    ∀ (x : ℕ → ℝ) (P : ℕ), 0 < P → ∀ (H : ℕ) {u v : ℝ}, 0 ≤ u → u < v → v ≤ 1 →
+      |(prefixFractIcoCount x P u v : ℝ) / (P : ℝ) - (v - u)| ^ 3 ≤
+        (6 / Real.pi ^ 2) *
+          (∑ h ∈ Finset.Icc 1 H, ‖prefixWeylMean x P h‖ ^ 2 / (h : ℝ) ^ 2) +
+        6 / (Real.pi ^ 2 * ((H : ℝ) + 1 / 2)) :=
+  @PiDisjunctivity.prefix_leveque_discrepancy_cubed_le
+
+example :
+    ∀ (x : ℕ → ℝ) (P : ℕ), 0 < P → ∀ (H : ℕ) {u v : ℝ}, 0 ≤ u → u < v → v ≤ 1 →
+      |(((Finset.range P).filter
+            (fun t : ℕ => Int.fract (x t) ∈ Set.Ico u v)).card : ℝ) / (P : ℝ) -
+          (v - u)| ^ 3 ≤
+        (6 / Real.pi ^ 2) *
+          (∑ h ∈ Finset.Icc 1 H,
+            ‖(1 / (P : ℂ)) *
+              ∑ t ∈ Finset.range P,
+                Complex.exp (2 * Real.pi * Complex.I * (h : ℂ) * (x t : ℂ))‖ ^ 2 /
+              (h : ℝ) ^ 2) +
+        6 / (Real.pi ^ 2 * ((H : ℝ) + 1 / 2)) :=
+  @PiDisjunctivity.leveque_discrepancy_cubed_le
+
+example :
+    ∀ (x : ℝ) (P : ℕ), 0 < P → ∀ (H : ℕ) {u v : ℝ}, 0 ≤ u → u < v → v ≤ 1 →
+      |(hexadecimalPrefixIcoCount x P u v : ℝ) / (P : ℝ) - (v - u)| ^ 3 ≤
+        (6 / Real.pi ^ 2) *
+          (∑ h ∈ Finset.Icc 1 H,
+            ‖prefixWeylMean (fun t : ℕ => (16 : ℝ) ^ t * x) P h‖ ^ 2 / (h : ℝ) ^ 2) +
+        6 / (Real.pi ^ 2 * ((H : ℝ) + 1 / 2)) :=
+  @PiDisjunctivity.hexadecimalPrefixIcoCount_leveque_discrepancy_cubed_le
+
+example :
+    ∀ (x : ℝ), 0 ≤ x → ∀ (P : ℕ), 0 < P → ∀ (H w : ℕ),
+      (6 / Real.pi ^ 2) *
+          (∑ h ∈ Finset.Icc 1 H,
+            ‖prefixWeylMean (fun t : ℕ => (16 : ℝ) ^ t * x) P h‖ ^ 2 / (h : ℝ) ^ 2) +
+        6 / (Real.pi ^ 2 * ((H : ℝ) + 1 / 2)) < (1 / (16 : ℝ) ^ w) ^ 3 →
+      ∀ (s : Fin w → Fin 16),
+        ∃ t < P, ∀ i : Fin w, baseDigit 16 x (t + i.val) = (s i).val :=
+  @PiDisjunctivity.word_occurs_before_of_leveque_discrepancy
+
+example :
+    ∀ (P : ℕ), 0 < P → ∀ (H w : ℕ),
+      (6 / Real.pi ^ 2) *
+          (∑ h ∈ Finset.Icc 1 H,
+            ‖prefixWeylMean (fun t : ℕ => (16 : ℝ) ^ t * Real.pi) P h‖ ^ 2 / (h : ℝ) ^ 2) +
+        6 / (Real.pi ^ 2 * ((H : ℝ) + 1 / 2)) < (1 / (16 : ℝ) ^ w) ^ 3 →
+      ∀ (s : Fin w → Fin 16),
+        ∃ t < P, ∀ i : Fin w, baseDigit 16 Real.pi (t + i.val) = (s i).val :=
+  @PiDisjunctivity.pi_word_occurs_before_of_leveque_discrepancy
+
+example :
+    (∀ w : ℕ, ∃ P H : ℕ, 0 < P ∧
+      (6 / Real.pi ^ 2) *
+          (∑ h ∈ Finset.Icc 1 H,
+            ‖prefixWeylMean (fun t : ℕ => (16 : ℝ) ^ t * Real.pi) P h‖ ^ 2 / (h : ℝ) ^ 2) +
+        6 / (Real.pi ^ 2 * ((H : ℝ) + 1 / 2)) < (1 / (16 : ℝ) ^ w) ^ 3) →
+      PiHexadecimalDisjunctivity :=
+  @PiDisjunctivity.piHexadecimalDisjunctivity_of_leveque_discrepancy
+
+example :
+    ∀ (h : ℕ), prefixWeylMean (fun _ : ℕ => (0 : ℝ)) 1 h = 1 :=
+  @PiDisjunctivity.prefixWeylMean_zero_one
+
+example :
+    (∑' k : ℕ,
+        ‖prefixWeylMean (fun _ : ℕ => (0 : ℝ)) 1 (k + 1)‖ ^ 2 / ((k + 1 : ℕ) : ℝ) ^ 2) =
+      Real.pi ^ 2 / 6 :=
+  @PiDisjunctivity.tsum_norm_sq_prefixWeylMean_zero_one
+
+example :
+    (6 / Real.pi ^ 2) *
+        (∑' k : ℕ,
+          ‖prefixWeylMean (fun _ : ℕ => (0 : ℝ)) 1 (k + 1)‖ ^ 2 / ((k + 1 : ℕ) : ℝ) ^ 2) =
+      1 :=
+  @PiDisjunctivity.six_div_pi_sq_mul_tsum_zero_one
+
+example :
+    ∀ (C : ℝ),
+      (∀ u v : ℝ, 0 ≤ u → u < v → v ≤ 1 →
+        |(prefixFractIcoCount (fun _ : ℕ => (0 : ℝ)) 1 u v : ℝ) / (1 : ℝ) - (v - u)| ^ 3 ≤
+          C * ∑' k : ℕ,
+            ‖prefixWeylMean (fun _ : ℕ => (0 : ℝ)) 1 (k + 1)‖ ^ 2 / ((k + 1 : ℕ) : ℝ) ^ 2) →
+      6 / Real.pi ^ 2 ≤ C :=
+  @PiDisjunctivity.leveque_constant_six_div_pi_sq_sharp
+
+example :
+    ∀ (C : ℝ),
+      (∀ (H : ℕ) (u v : ℝ), 0 ≤ u → u < v → v ≤ 1 →
+        |(prefixFractIcoCount (fun _ : ℕ => (0 : ℝ)) 1 u v : ℝ) / (1 : ℝ) - (v - u)| ^ 3 ≤
+          C * (∑ h ∈ Finset.Icc 1 H,
+            ‖prefixWeylMean (fun _ : ℕ => (0 : ℝ)) 1 h‖ ^ 2 / (h : ℝ) ^ 2) +
+          6 / (Real.pi ^ 2 * ((H : ℝ) + 1 / 2))) →
+      6 / Real.pi ^ 2 ≤ C :=
+  @PiDisjunctivity.leveque_truncated_constant_six_div_pi_sq_sharp
+
+-- Concrete non-vacuous instantiations:
+-- 1. Two-point uniform grid `x(t) = t / 2` (`P = 2, H = 1`): vanishing first harmonic
+--    `prefixWeylMean x 2 1 = 0` yields cubed discrepancy `≤ 4 / π²` on every `[u, v) ⊆ [0, 1)`.
+example {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (hv : v ≤ 1) :
+    |(prefixFractIcoCount (fun t : ℕ => (t : ℝ) / 2) 2 u v : ℝ) / 2 - (v - u)| ^ 3 ≤
+      4 / Real.pi ^ 2 := by
+  have hlev :=
+    prefix_leveque_discrepancy_cubed_le (fun t : ℕ => (t : ℝ) / 2) 2 (by decide) 1 hu huv hv
+  have hmean : prefixWeylMean (fun t : ℕ => (t : ℝ) / 2) 2 1 = 0 := by
+    unfold prefixWeylMean
+    rw [Finset.sum_range_succ, Finset.sum_range_one]
+    have h0 : 2 * (Real.pi : ℂ) * Complex.I * ((1 : ℕ) : ℂ) * (((0 : ℕ) / 2 : ℝ) : ℂ) = 0 := by
+      push_cast
+      ring
+    have h1 :
+        2 * (Real.pi : ℂ) * Complex.I * ((1 : ℕ) : ℂ) * (((1 : ℕ) / 2 : ℝ) : ℂ) =
+          (Real.pi : ℂ) * Complex.I := by
+      push_cast
+      ring
+    rw [h0, h1, Complex.exp_zero, Complex.exp_pi_mul_I]
+    ring
+  have hsum :
+      (∑ h ∈ Finset.Icc 1 1,
+          ‖prefixWeylMean (fun t : ℕ => (t : ℝ) / 2) 2 h‖ ^ 2 / (h : ℝ) ^ 2) = 0 := by
+    rw [Finset.Icc_self, Finset.sum_singleton, hmean, norm_zero]
+    norm_num
+  rw [hsum] at hlev
+  have htail :
+      (6 / Real.pi ^ 2) * 0 + 6 / (Real.pi ^ 2 * (((1 : ℕ) : ℝ) + 1 / 2)) =
+        4 / Real.pi ^ 2 := by
+    push_cast
+    ring
+  linarith
+
+-- 2. Concrete non-vacuous consumer execution of `word_occurs_before_of_leveque_discrepancy`
+--    on `x = 1 / 2, P = 2, H = 1, w = 0`.
+example (s : Fin 0 → Fin 16) :
+    ∃ t < 2, ∀ i : Fin 0, baseDigit 16 (1 / 2 : ℝ) (t + i.val) = (s i).val := by
+  apply word_occurs_before_of_leveque_discrepancy (1 / 2) (by norm_num) 2 (by decide) 1 0
+  have hmean : prefixWeylMean (fun t : ℕ => (16 : ℝ) ^ t * (1 / 2)) 2 1 = 0 := by
+    unfold prefixWeylMean
+    rw [Finset.sum_range_succ, Finset.sum_range_one]
+    have h0 :
+        2 * (Real.pi : ℂ) * Complex.I * ((1 : ℕ) : ℂ) * (((16 : ℝ) ^ 0 * (1 / 2) : ℝ) : ℂ) =
+          (Real.pi : ℂ) * Complex.I := by
+      push_cast
+      ring
+    have h1 :
+        2 * (Real.pi : ℂ) * Complex.I * ((1 : ℕ) : ℂ) * (((16 : ℝ) ^ 1 * (1 / 2) : ℝ) : ℂ) =
+          (8 : ℕ) * (2 * (Real.pi : ℂ) * Complex.I) := by
+      push_cast
+      ring
+    rw [h0, h1, Complex.exp_pi_mul_I, Complex.exp_nat_mul_two_pi_mul_I]
+    ring
+  have hsum :
+      (∑ h ∈ Finset.Icc 1 1,
+          ‖prefixWeylMean (fun t : ℕ => (16 : ℝ) ^ t * (1 / 2)) 2 h‖ ^ 2 / (h : ℝ) ^ 2) = 0 := by
+    rw [Finset.Icc_self, Finset.sum_singleton, hmean, norm_zero]
+    norm_num
+  rw [hsum]
+  have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
+  have hpi2 : (9 : ℝ) < Real.pi ^ 2 := by nlinarith
+  have hlt : 4 / Real.pi ^ 2 < 1 := (div_lt_one (by positivity)).mpr (by linarith)
+  have hval :
+      (6 / Real.pi ^ 2) * 0 + 6 / (Real.pi ^ 2 * (((1 : ℕ) : ℝ) + 1 / 2)) =
+        4 / Real.pi ^ 2 := by
+    push_cast
+    ring
+  rw [hval]
+  norm_num
+  exact hlt
+
+-- 3. Primal-dual constant-sharpness check feeding `prefix_leveque_discrepancy_cubed_le` directly
+--    into `leveque_truncated_constant_six_div_pi_sq_sharp`.
+example : 6 / Real.pi ^ 2 ≤ 6 / Real.pi ^ 2 :=
+  leveque_truncated_constant_six_div_pi_sq_sharp (6 / Real.pi ^ 2) fun H _u _v hu huv hv => by
+    simpa only [Nat.cast_one] using
+      prefix_leveque_discrepancy_cubed_le (fun _ : ℕ => (0 : ℝ)) 1 (by decide) H hu huv hv
+
+-- Guarded axiom audits for LeVequeDiscrepancy (19 public theorems).
+
+/--
+info: 'PiDisjunctivity.prefixWeylMean_eq_finsetWeylMean' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.prefixWeylMean_eq_finsetWeylMean
+
+/--
+info: 'PiDisjunctivity.prefixFractIcoCount_eq_finsetFractIcoCount' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.prefixFractIcoCount_eq_finsetFractIcoCount
+
+/--
+info: 'PiDisjunctivity.hexadecimalPrefixIcoCount_eq_prefixFractIcoCount' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.hexadecimalPrefixIcoCount_eq_prefixFractIcoCount
+
+/--
+info: 'PiDisjunctivity.norm_finsetWeylMean_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.norm_finsetWeylMean_le
+
+/--
+info: 'PiDisjunctivity.norm_prefixWeylMean_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.norm_prefixWeylMean_le
+
+/--
+info: 'PiDisjunctivity.finset_leveque_discrepancy_cubed_le_tsum' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.finset_leveque_discrepancy_cubed_le_tsum
+
+/--
+info: 'PiDisjunctivity.finset_leveque_discrepancy_cubed_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.finset_leveque_discrepancy_cubed_le
+
+/--
+info: 'PiDisjunctivity.prefix_leveque_discrepancy_cubed_le_tsum' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.prefix_leveque_discrepancy_cubed_le_tsum
+
+/--
+info: 'PiDisjunctivity.prefix_leveque_discrepancy_cubed_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.prefix_leveque_discrepancy_cubed_le
+
+/--
+info: 'PiDisjunctivity.leveque_discrepancy_cubed_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.leveque_discrepancy_cubed_le
+
+/--
+info: 'PiDisjunctivity.hexadecimalPrefixIcoCount_leveque_discrepancy_cubed_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.hexadecimalPrefixIcoCount_leveque_discrepancy_cubed_le
+
+/--
+info: 'PiDisjunctivity.word_occurs_before_of_leveque_discrepancy' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.word_occurs_before_of_leveque_discrepancy
+
+/--
+info: 'PiDisjunctivity.pi_word_occurs_before_of_leveque_discrepancy' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.pi_word_occurs_before_of_leveque_discrepancy
+
+/--
+info: 'PiDisjunctivity.piHexadecimalDisjunctivity_of_leveque_discrepancy' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.piHexadecimalDisjunctivity_of_leveque_discrepancy
+
+/--
+info: 'PiDisjunctivity.prefixWeylMean_zero_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.prefixWeylMean_zero_one
+
+/--
+info: 'PiDisjunctivity.tsum_norm_sq_prefixWeylMean_zero_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.tsum_norm_sq_prefixWeylMean_zero_one
+
+/--
+info: 'PiDisjunctivity.six_div_pi_sq_mul_tsum_zero_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.six_div_pi_sq_mul_tsum_zero_one
+
+/--
+info: 'PiDisjunctivity.leveque_constant_six_div_pi_sq_sharp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.leveque_constant_six_div_pi_sq_sharp
+
+/--
+info: 'PiDisjunctivity.leveque_truncated_constant_six_div_pi_sq_sharp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms PiDisjunctivity.leveque_truncated_constant_six_div_pi_sq_sharp
+
+end LeVequeDiscrepancyAudit

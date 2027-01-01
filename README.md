@@ -24,7 +24,7 @@ identity for π.
 
 ## Verified library summary
 
-Across **74 Lean 4 + Mathlib (`v4.36.0`) modules under `PiDisjunctivity/`**
+Across **75 Lean 4 + Mathlib (`v4.36.0`) modules under `PiDisjunctivity/`**
 built and exposed via [PiDisjunctivity.lean](PiDisjunctivity.lean) and audited in
 [Test.lean](Test.lean) with **zero `sorry`**, **zero custom axioms**, and all
 guarded `#print axioms` checks strictly within
@@ -35,7 +35,10 @@ bodies of kernel-checked mathematics:
    - Arbitrary-base digit foundations, finite-word-to-cylinder correspondence,
      orbit-closure equivalence (`PiHexadecimalDisjunctivity ↔ PiHexadecimalOrbitClosure`),
      rational-affine orbit invariance ($H(r\pi + s) \iff H(\pi)$ for nonzero
-     $r, s \in \mathbb{Q}$), and general vanishing-error interval transfer
+     $r, s \in \mathbb{Q}$), general vanishing-error interval transfer, and
+     untruncated + finite-$H$ truncated LeVeque $L^2$ circle discrepancy bounds
+     with $6/\pi^2$ Basel sharpness and finite-window hexadecimal word-occurrence
+     consumers
      ([reduction-roadmap.md](docs/architecture/reduction-roadmap.md)).
    - Unconditional BBP series identity (`hasSum_bbpCoeff`), exact
      recurrence-to-orbit bridge (`fract_pow_mul_pi_eq_bbpRecurrence_add_bbpTail`),
